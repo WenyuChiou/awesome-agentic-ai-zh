@@ -1187,6 +1187,7 @@ _NOTE_MARK = re.compile(
 # ---- Sections that open on demand -------------------------------------------------
 # A lesson used to show 10 to 30 phone screens at once. The site now shows the opening,
 # the first section, and one line for each later title. Readers open what they need.
+# The chapters that all tracks share also show their core terms and exercises.
 # This runs after the search plugin has read the page, so results still name a section.
 _FOLD_LABELS = {
     "zh-TW": ("展開全部段落", "收合全部段落"),
@@ -1205,6 +1206,11 @@ _ANCHOR_OF_THE_TITLE = re.compile(
 )
 _SAFETY_HEADING = re.compile(r"<h2\b[^>]*>\s*[🛡⚠🛑]")
 _TERMS_HEADING = re.compile(r"<h2\b[^>]*>\s*🧩")
+# All three tracks start with these four chapters, so everyone needs their terms and exercises.
+_FOUNDATION_PAGE = re.compile(r"stages/(?:00-foundations|01-llm-basics|02-prompt-engineering|tools-and-skills)\.")
+_FOUNDATION_HEADING = re.compile(
+    r"核心名?[詞词]|[動动]手[練练][習习]|\bcore terms\b|\bhands-on exercises\b|^practice:", re.I
+)
 # Policies and other one-minute pages stay whole.
 _FOLD_MIN_BLOCKS = 32
 # An old anchor on its own line makes a paragraph that shows nothing, so it does not count.
@@ -1334,7 +1340,13 @@ def _fold_steps(body: str) -> str:
     )
 
 
-def fold_sections(content: str, *, locale: str) -> str:
+def _everyone_needs(title: str) -> bool:
+    """Tell whether a section of a shared chapter holds its core terms or its exercises."""
+    text = html_lib.unescape(re.sub(r'<a class="headerlink".*?</a>|<[^>]+>', "", title))
+    return bool(_FOUNDATION_HEADING.search(_PICTOGRAPH.sub("", text).strip()))
+
+
+def fold_sections(content: str, *, locale: str, foundation: bool = False) -> str:
     """Show the opening, the first section and every other title of a long page."""
     head, landing, page = content.partition(_LANDING)
     if landing:
@@ -1352,7 +1364,10 @@ def fold_sections(content: str, *, locale: str) -> str:
     )
     folds = []
     for index, (title, body) in enumerate(sections):
-        opened = index == 0 or bool(_SAFETY_HEADING.search(title)) or _holds_little(body)
+        opened = (
+            index == 0 or bool(_SAFETY_HEADING.search(title)) or _holds_little(body)
+            or (foundation and _everyone_needs(title))
+        )
         folds.append(_folded(
             title, _fold_steps(body), level=2, opened=opened, hinted=bool(landing),
             # A list of core terms is not a list of exercises, and its title already says what it holds.
@@ -1366,7 +1381,9 @@ def on_page_context(context, *, page, config, nav):
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     if src.endswith(".md"):
         try:
-            page.content = fold_sections(page.content, locale=_locale_for_page(src, page.url))
+            page.content = fold_sections(
+                page.content, locale=_locale_for_page(src, page.url), foundation=bool(_FOUNDATION_PAGE.match(src)),
+            )
         except ValueError as error:
             # The line number counts lines of the built page, so name the source file.
             raise ValueError(

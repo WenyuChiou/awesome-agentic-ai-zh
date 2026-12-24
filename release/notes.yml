@@ -1,64 +1,90 @@
 schema_version: 1
-release_version: v2026.12.22
+release_version: v2026.12.24
 changes:
-- id: choose-a-learning-path
-  category: website
-  zh-TW: 打開文件站，先選 A 用現成的助手，或選 B 自己做助手。兩個入口下方就是課程地圖。章號和標題分開顯示，深色和淺色模式的目錄與表格也更容易讀。
-  zh-Hans: 打开文档站，先选 A 用现成的助手，或选 B 自己做助手。两个入口下方就是课程地图。章节编号和标题分开显示，深色和浅色模式下的目录与表格也更容易读。
-  en: Choose A to use an existing assistant or B to build your own. The course map sits just below those choices on the docs site. Chapter numbers and titles now appear on separate lines, with clearer tables and navigation in both themes.
+- id: three-tracks
+  category: tracks
+  zh-TW: >-
+    Meta Muse、Grok Bot 這類個人助手越來越常見，學 Agent 不一定要從寫程式開始。學習地圖因此從兩條路線改成三條：A 用 Personal Agent，約 2 週。B 用 Coding Agent，約 8–10 週。C 自己做 Agent，約 16–22 週。以每週 5–8 小時估算，都包含共用基礎。
+  zh-Hans: >-
+    Meta Muse、Grok Bot 这类个人助手越来越常见，学 Agent 不一定要从写代码开始。学习地图因此从两条路线改成三条：A 用 Personal Agent，约 2 周。B 用 Coding Agent，约 8–10 周。C 自己做 Agent，约 16–22 周。以每周 5–8 小时估算，都包含共用基础。
+  en: >-
+    Personal assistants such as Meta Muse and Grok Bot are becoming common, so learning about agents does not have to start with code. The map now has three tracks instead of two: A, use a personal agent (about 2 weeks); B, use a coding agent (about 8–10 weeks); and C, build your own agent (about 16–22 weeks). The estimates assume 5–8 hours a week and include the shared foundation.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/442
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/501
-- id: shared-foundations
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/510
+- id: shared-foundation
   category: basics
-  zh-TW: Stage 0–2 用一趟東京旅行介紹 AI 代理人、語言模型和提示詞。先試著改雨天行程，再把「不要太趕」說清楚。GitHub 和 Python 入門改為選讀。
-  zh-Hans: Stage 0–2 用一趟东京旅行介绍 AI 智能体、语言模型和提示词。先试着调整雨天行程，再把“不要太赶”说清楚。GitHub 和 Python 入门改为选读。
-  en: Stage 0–2 use a trip to Tokyo to introduce AI agents, language models and prompts. Adapt the itinerary for rain, then spell out what “not too rushed” means. The introductions to GitHub and Python are optional.
+  zh-TW: >-
+    三條路線都從 Stage 0–3 開始，熟悉的可以跳過。新的 Stage 3 用煮晚餐認識工具、連接器、MCP、記憶和 Skill。README 直接列出這四章，文件站上這四章的核心詞和第一個練習也一打開就看得到。
+  zh-Hans: >-
+    三条路线都从 Stage 0–3 开始，熟悉的可以跳过。新的 Stage 3 用做晚饭认识工具、连接器、MCP、记忆和 Skill。README 直接列出这四章，文档站上这四章的核心词和第一个练习也一打开就看得到。
+  en: >-
+    Every track starts with Stages 0–3, and you can skip what you already know. The new Stage 3 uses cooking dinner to explain tools, connectors, MCP, memory and Skills. The README lists all four chapters up front, and on the docs site their core terms and first exercise are open from the start.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/489
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/492
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/493
-- id: practice-with-an-assistant
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/512
+- id: use-a-personal-agent
   category: track-a
-  zh-TW: 用聊天 App 就能開始。先看助手有沒有把海報交稿日和活動日弄混，再用同一條規則核對兩則通知。A1–A3 也示範怎麼用檔案副本練習，讓同學接手檢查講義。
-  zh-Hans: 用聊天 App 就能开始。先看助手有没有把海报交稿日和活动日弄混，再用同一条规则核对两条通知。A1–A3 也演示怎么用文件副本练习，让同学接手检查讲义。
-  en: Start in a chat app. Check whether the assistant mixed up the poster deadline and the event date, then apply the same rule to two notices. A1–A3 also show how to practice on file copies and ask a classmate to take over checking the handout.
+  zh-TW: >-
+    路線 A 用一場聚餐走完 A1–A4：交代一則訊息，決定要不要讓助手看行事曆，把約飯步驟做成 Skill，再串成一套會停下來問你的流程。用手機就能做，不用學終端機。
+  zh-Hans: >-
+    路线 A 用一场聚餐走完 A1–A4：交代一条消息，决定要不要让助手看日历，把约饭步骤做成 Skill，再串成一套会停下来问你的流程。用手机就能做，不用学终端。
+  en: >-
+    Track A plans one group dinner across A1–A4. Hand over a message, decide whether the assistant may see your calendar, turn the steps into a Skill, then connect them into a workflow that stops to ask you. A phone is enough, and you never open a terminal.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/494
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/495
-- id: build-and-test-an-agent
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/510
+- id: use-a-coding-agent
   category: track-b
-  zh-TW: Stage 3–8 從模擬查詢台北氣溫開始，接著練習查開館時間、比較答案、請人核准，再操作網頁。Stage 7 的新圖說明何時要停下來等人確認，以及怎麼評測結果。
-  zh-Hans: Stage 3–8 从模拟查询台北气温开始，接着练习查开放时间、比较答案、请人批准，再操作网页。Stage 7 的新图说明何时要停下来等人确认，以及怎么评测结果。
-  en: Stage 3–8 start with a simulated Taipei weather lookup. Practice finding opening hours, comparing answers, asking for approval and interacting with a web page. New Stage 7 diagrams show when to pause for human input and how to evaluate results.
+  zh-TW: >-
+    路線 B 用一個買菜清單小專案走完 B1–B5：改一行再還原，用測試和 Git 修好程式，存規則和 Skill，接上只能讀的食譜資料夾，最後放上 GitHub，由你決定要不要合併。用哪一家的助手都能做。
+  zh-Hans: >-
+    路线 B 用一个买菜清单小项目走完 B1–B5：改一行再还原，用测试和 Git 修好程序，存规则和 Skill，接上只能读的食谱文件夹，最后放上 GitHub，由你决定要不要合并。用哪一家的助手都能做。
+  en: >-
+    Track B follows one small shopping list project through B1–B5. Change a line and undo it, fix a bug with tests and Git, save rules and a Skill, connect a read-only recipe folder, then put the change on GitHub and decide whether to merge it. It works with any vendor’s agent.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/496
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/499
-- id: quotation-capstone
-  category: capstone
-  zh-TW: 兩條路線共用報價專題。A 用助手核對兩批共 18 封練習信，更新同一份 Excel，寫三行週報。B 在本機改比價工具，用 5 題比較改動前後的結果，最後再用 3 題新案例驗收。
-  zh-Hans: 两条路线共用报价专题。A 用助手核对两批共 18 封练习邮件，更新同一份 Excel，写三行周报。B 在本地修改比价工具，用 5 题比较改动前后的结果，最后再用 3 题新案例验收。
-  en: Both tracks use the same capstone. In A, review 18 practice emails in two batches with an assistant, update one Excel workbook and write a three-line weekly report. In B, modify a local price comparison tool, compare results on 5 cases and check the final version on 3 unseen cases.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
+- id: build-your-own-agent
+  category: track-c
+  zh-TW: >-
+    路線 C 依序學 C1 工具與 Agent Loop、C2 查資料與記偏好、C3 排流程、C4 上線。路線 B 和 C 還會共讀兩頁：先練習設邊界、讓 Git 在測試沒過時拒絕存檔、試三次就停，再學模型更新後怎麼檢查舊規則還適不適用。
+  zh-Hans: >-
+    路线 C 依次学 C1 工具与 Agent Loop、C2 查资料与记偏好、C3 排流程、C4 上线。路线 B 和 C 还会共读两页：先练习设边界、让 Git 在测试没过时拒绝存档、试三次就停，再学模型更新后怎么检查旧规则还适不适用。
+  en: >-
+    Track C covers tools and the agent loop in C1, looking things up and remembering preferences in C2, workflows in C3, and going live in C4. Tracks B and C also share two pages. The first practices setting limits, making Git refuse a commit when tests fail, and stopping after three tries. The second shows how to check whether old rules still help after a model update.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/487
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/497
-- id: role-practice-and-courses
-  category: resources
-  zh-TW: 五條角色路線都有工作情境。研究人員可以從一句文獻回顧開始，回到論文核對證據。課程表列出先備知識和證書的限制，各章也補上可對照練習的開源專案與免費教材，包括 Hugging Face 的課程。
-  zh-Hans: 五条角色路线都有工作场景。研究人员可以从一句文献综述开始，回到论文核对证据。课程表列出预备知识和证书的限制，各章也补充了可对照练习的开源项目与免费教材，包括 Hugging Face 的课程。
-  en: The five role paths use tasks you might face at work or at home. Researchers can check a sentence in a literature review against the papers it cites. Course listings explain prerequisites and what certificates cover. Chapters pair exercises with open-source projects and free lessons, including courses from Hugging Face.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/510
+- id: clearer-pictures
+  category: images
+  zh-TW: >-
+    主圖、分享圖和教材裡的圖都重畫了，圖裡的例子和旁邊的練習一致。所有圖的總大小從 83 MB 降到 14 MB，手機開得比較快。
+  zh-Hans: >-
+    主图、分享图和教材里的图都重画了，图里的例子和旁边的练习一致。所有图的总大小从 83 MB 降到 14 MB，手机打开得更快。
+  en: >-
+    The main map, the share card and the lesson pictures are redrawn, and each picture uses the same example as the exercise beside it. All images together went from 83 MB to 14 MB, so pages load faster on a phone.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/443
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/497
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/498
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/499
-- id: claude-56-reference
-  category: models
-  zh-TW: Stage 1 更新 Claude Opus 5.6 和 Sonnet 5.6 的 API 型號、費用試算與官方連結，補上 Opus 的資料保留條件。設定指南改用 Sonnet 5.6，七步教學保留 Sonnet 5 範例並說明如何升級。
-  zh-Hans: Stage 1 更新 Claude Opus 5.6 和 Sonnet 5.6 的 API 型号、费用估算和官方链接，补充了 Opus 的数据保留条件。设置指南改用 Sonnet 5.6，七步教程保留 Sonnet 5 示例并说明如何升级。
-  en: Stage 1 updates the API model IDs, cost examples and official links for Claude Opus 5.6 and Sonnet 5.6, including data retention conditions for Opus. The setup guide uses Sonnet 5.6. The seven-step walkthrough keeps the Sonnet 5 example and explains how to upgrade.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/510
+- id: open-what-you-need
+  category: reading
+  zh-TW: >-
+    文件站的長頁先列標題，覺得需要再點開。安全提醒一直看得到。點連結或搜尋結果，會自己打開對的段落。
+  zh-Hans: >-
+    文档站的长页面先列标题，觉得需要再点开。安全提醒一直看得到。点链接或搜索结果，会自动打开对的段落。
+  en: >-
+    Long pages on the docs site show their titles first, so you open only what you need. Safety notes always stay in view. A link or a search result opens the right section for you.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/502
-  - https://platform.claude.com/docs/en/models/opus-5-6/overview
-  - https://platform.claude.com/docs/en/models/sonnet-5-6/overview
-  - https://platform.claude.com/docs/en/about-claude/pricing
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/512
+- id: fixed-commands
+  category: fixes
+  zh-TW: >-
+    改正照著做會卡住的指令。如果你做過繁中或英文版的七步教學，請再檢查一次 `.gitignore`：那兩版的舊指令在 bash 沒有讓 Git 略過存金鑰的 `.env`。`.env` 曾經提交或推送過的話，請換一把金鑰。
+  zh-Hans: >-
+    改正照着做会卡住的指令。如果你照繁体中文或英文版做过七步教程，请再检查一次 `.gitignore`：那两版的旧指令在 bash 没有让 Git 忽略存密钥的 `.env`。`.env` 曾经提交或推送过的话，请换一把密钥。
+  en: >-
+    Commands that broke when copied now work. If you followed the English or Traditional Chinese seven-step walkthrough, check your `.gitignore` again: in bash, the old command in those two versions did not make Git skip `.env`, the file that holds your key. If you ever committed or pushed `.env`, replace the key.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/506
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507

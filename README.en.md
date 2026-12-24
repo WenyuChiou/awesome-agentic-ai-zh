@@ -60,9 +60,6 @@ All three tracks use the first four chapters. Skip what you know, [pick a task b
 ### Shared foundation: Stages 0–3
 [Try a meal expense report](stages/00-foundations.en.md#expense-practice)　List three meals. Check what you can claim.
 
-<details class="readme-fold" markdown="1">
-<summary>See the four chapters</summary>
-
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Shared foundation chapters">
 <table align="center">
 <thead><tr><th scope="col" width="31%">Chapter</th><th scope="col">What you’ll learn</th></tr></thead>
@@ -74,7 +71,6 @@ All three tracks use the first four chapters. Skip what you know, [pick a task b
 </tbody>
 </table>
 </div>
-</details>
 
 <a id="track-a-use-an-existing-agent"></a><a id="-track-a-use-an-ai-agent-directly"></a>
 ### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Track A: Use a personal agent

@@ -78,30 +78,24 @@ def test_current_model_reference_keeps_public_api_ids(locale: str) -> None:
 @pytest.mark.parametrize("locale", rm.LOCALES)
 def test_current_notes_cover_the_release_window(locale: str) -> None:
     notes = rm.validate_notes_manifest()
-    assert notes["release_version"] == "v2026.12.22"
+    assert notes["release_version"] == "v2026.12.24"
     expected_changes = [
-        ("choose-a-learning-path", (442, 501), ("A", "B")),
-        ("shared-foundations", (489, 492, 493), ("Stage 0–2", "GitHub", "Python")),
-        ("practice-with-an-assistant", (494, 495), ("A1–A3",)),
-        ("build-and-test-an-agent", (496, 499), ("Stage 3–8", "Stage 7")),
-        ("quotation-capstone", (487, 497), ("18", "Excel", "5", "3")),
-        ("role-practice-and-courses", (443, 497, 498, 499), ("Hugging Face",)),
-        ("claude-56-reference", (502,), ("Opus 5.6", "Sonnet 5.6", "API")),
+        ("three-tracks", (507, 510), ("Personal Agent", "Coding Agent", "2", "8–10", "16–22")),
+        ("shared-foundation", (507, 512), ("0–3", "Stage 3", "MCP", "Skill")),
+        ("use-a-personal-agent", (507, 510), ("A1–A4", "Skill")),
+        ("use-a-coding-agent", (507,), ("B1–B5", "Git", "GitHub")),
+        ("build-your-own-agent", (507, 510), ("C1", "C2", "C3", "C4", "Agent Loop")),
+        ("clearer-pictures", (507, 510), ("83 MB", "14 MB")),
+        ("open-what-you-need", (507, 512), ()),
+        ("fixed-commands", (506, 507), (".gitignore", ".env")),
     ]
     assert [change["id"] for change in notes["changes"]] == [row[0] for row in expected_changes]
     for change, (_, prs, terms) in zip(notes["changes"], expected_changes, strict=True):
         for term in terms:
-            assert term in change[locale], (locale, change["id"], term)
-        expected_links = [
+            assert term.lower() in change[locale].lower(), (locale, change["id"], term)
+        assert change["links"] == [
             f"https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/{pr}" for pr in prs
         ]
-        if change["id"] == "claude-56-reference":
-            expected_links.extend([
-                "https://platform.claude.com/docs/en/models/opus-5-6/overview",
-                "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
-                "https://platform.claude.com/docs/en/about-claude/pricing",
-            ])
-        assert change["links"] == expected_links
 
 
 def test_validate_version_uses_utc_date(monkeypatch: pytest.MonkeyPatch) -> None:

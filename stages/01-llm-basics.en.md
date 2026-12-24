@@ -179,7 +179,9 @@ Each local model API call costs $0, though it still uses electricity and time. C
 
 ## 🛠 Hands-on exercises
 
-Exercise 1 gets a reply, Exercise 2 counts tokens, and Exercise 3 estimates time and cost.
+**These three exercises run code on a computer and are mainly for Track C.** On Track A, go straight to the first four questions in the [self-check](#self-check). On Track B, read the first two items under [required reading](#-required-reading) before those questions.
+
+If you haven’t installed the tools, start with the [entry requirements](#-entry-requirements). Exercise 1 gets a reply, Exercise 2 counts tokens, and Exercise 3 estimates time and cost.
 
 <a id="exercise-1-llm-api-hello-world"></a>
 ### Exercise 1: Ask a model from code

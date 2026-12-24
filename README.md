@@ -61,21 +61,17 @@
 ### 共用基礎：Stage 0–3
 [試一次餐費報帳](stages/00-foundations.md#expense-practice)　用三筆餐費，請助手分開算出花了多少、能報多少。
 
-<details class="readme-fold" markdown="1">
-<summary>看 Stage 0–3 各章學什麼</summary>
-
 <div class="reader-route-table" role="region" tabindex="0" aria-label="共用基礎各章">
 <table align="center">
 <thead><tr><th scope="col" width="31%">章節</th><th scope="col">這章學什麼</th></tr></thead>
 <tbody>
-<tr><td nowrap><a href="stages/00-foundations.md"><img class="course-symbol" src="resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""> <strong>0</strong><br>認識 AI 代理人</a></td><td><strong>個人助手也算 AI Agent 嗎？</strong><br>看看它怎麼改行程，什麼事該先問你。</td></tr>
-<tr><td><a href="stages/01-llm-basics.md"><img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> <strong>1</strong><br>認識語言模型</a></td><td><strong>AI 代理人的「大腦」是什麼？</strong><br>看語言模型怎麼回答，哪些資訊得另外查。</td></tr>
-<tr><td><a href="stages/02-prompt-engineering.md"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>2</strong><br>提示詞設計</a></td><td><strong>怎麼說，助手才知道我要什麼？</strong><br>用東京行程練習寫提示詞，檢查每天安排得會不會太趕。</td></tr>
-<tr><td><a href="stages/tools-and-skills.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>3</strong><br>工具、連接、技能與記憶</a></td><td><strong>助手怎麼知道家裡還有沒有蛋？</strong><br>用煮晚餐認識工具、連接、<strong>Skill</strong> 和<strong>記憶</strong>，再用步驟卡檢查買菜清單。</td></tr>
+<tr><td nowrap><a href="stages/00-foundations.md"><img class="course-symbol" src="resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""> <strong>0</strong><br>認識 AI 代理人</a></td><td><strong>個人助手也算 AI&nbsp;Agent&nbsp;嗎？</strong><br>看看它怎麼改行程，什麼事該先問你。</td></tr>
+<tr><td><a href="stages/01-llm-basics.md"><img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> <strong>1</strong><br>認識語言模型</a></td><td><strong>AI 代理人的「大腦」是&#8288;什&#8288;麼？</strong><br>看語言模型怎麼回答，哪些資訊得另外查。</td></tr>
+<tr><td><a href="stages/02-prompt-engineering.md"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>2</strong><br>提示詞設計</a></td><td><strong>怎麼說，助手才知道我&#8288;要&#8288;什&#8288;麼？</strong><br>用東京行程練習寫提示詞，檢查每天安排得會&#8288;不&#8288;會&#8288;太&#8288;趕。</td></tr>
+<tr><td><a href="stages/tools-and-skills.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>3</strong><br>工具、連接、技能與記憶</a></td><td><strong>助手怎麼知道家裡還&#8288;有&#8288;沒&#8288;有&#8288;蛋？</strong><br>用煮晚餐認識工具、連接、<strong>Skill</strong> 和<strong>記憶</strong>，再用步驟卡檢查買菜清單。</td></tr>
 </tbody>
 </table>
 </div>
-</details>
 
 <a id="track-a使用現成的-agent"></a><a id="track-a直接使用-ai-agent"></a><a id="-路線-a直接用-ai-agent"></a>
 ### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> 路線 A：用 Personal Agent

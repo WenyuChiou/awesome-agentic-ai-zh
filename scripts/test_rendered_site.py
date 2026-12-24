@@ -881,6 +881,30 @@ def test_a_long_lesson_opens_with_its_first_section_and_one_line_for_the_others(
         assert hooks.fold_sections(short, locale="zh-TW") == short
 
 
+def test_the_shared_chapters_open_their_core_terms_and_exercises(tmp_path):
+    # All three tracks start with these four chapters. Everything else still waits for a tap.
+    import markdown
+    from mkdocs.config import load_config
+
+    config = load_config(str(ROOT / "mkdocs.yml"), docs_dir=str(tmp_path))
+    needed = {"": ("核心", "動手練習"), ".zh-Hans": ("核心", "动手练习"), ".en": ("core terms", "hands-on exercises|^practice:")}
+    for suffix, words in needed.items():
+        for name in ("00-foundations", "01-llm-basics", "02-prompt-engineering", "tools-and-skills", "05-claude-code-ecosystem"):
+            src = f"stages/{name}{suffix}.md"
+            raw = markdown.markdown(
+                (ROOT / src).read_text(encoding="utf-8"),
+                extensions=config["markdown_extensions"], extension_configs=config["mdx_configs"],
+            )
+            page = SimpleNamespace(url=f"stages/{name}/", file=SimpleNamespace(src_path=src))
+            page.content = hooks.on_page_content(raw, page=page, config=None, files=None)
+            hooks.on_page_context({}, page=page, config=None, nav=None)
+            sections = [(title.replace("\xb6", "").strip(), opened) for level, title, opened in _titles(page.content) if level == 2]
+            assert any(not opened for _, opened in sections[1:]), src
+            for word in words:
+                found = [opened for title, opened in sections if re.search(word, title, re.I)]
+                assert found == [name != "05-claude-code-ecosystem"], (src, word, sections)
+
+
 @pytest.mark.parametrize("body,opened", [
     ("<p>到 Stage 1 看模型怎麼回答。</p>", True),
     ('<p><a id="old"></a></p>\n<details><summary>怎麼進去，怎麼出來？</summary>\n' + "<p>內容</p>\n" * 9 + "</details>", True),
