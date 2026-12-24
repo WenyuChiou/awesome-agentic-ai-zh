@@ -561,15 +561,17 @@ Collaboration tools may create issues, update PRs, or send messages; keep human 
 
 </div>
 
-**What it does**: Gives coding agents persistent cross-session memory via MCP. Uses 3-step progressive recall (`search` -> `timeline` -> `get_observations`) with per-project isolation.
+**What it does**: Gives coding agents persistent cross-session memory via MCP. Uses 3-step progressive recall (`search` -> `timeline` -> `get_observations`) with per-project isolation. Configuring MCP alone lets any client query existing memories or invoke `save_memory` explicitly; hosts with capture hooks (such as Claude Code, OpenCode, or Codex) also record sessions automatically once initialized.
 **Audience**: Developers using Claude Code or other MCP clients across long-running projects. Useful when you want prior decisions recalled without bloating context.
-**Notes**: Local `stdio` uses SQLite/FTS5 with zero API key required. Requires Node `20.19+` or `22.12+` and Bun `>=1.2.16`. Optional remote Streamable HTTP uses OAuth 2.1 PKCE and Dynamic Client Registration (DCR), with no static API key. Memory writes store session context locally or in your signed-in workspace, so review storage scope on sensitive repos.
+**Notes**: Local `stdio` uses SQLite Full-Text Search 5 (FTS5) with zero API key required. Requires Node.js `^20.19.0 || >=22.12.0` (excluding Node 21) and Bun `>=1.2.16`. Optional remote Streamable HTTP uses OAuth 2.1 Proof Key for Code Exchange (PKCE) and Dynamic Client Registration (DCR), with no static API key. Memory writes store session context locally or in your signed-in workspace, so review storage scope on sensitive repos.
 **How to run**:
 ```bash
-# Local stdio (zero API key)
+# 1. Run once on a clean machine (initializes local worker + installs hooks on supported capture hosts)
+npx -y claude-mem@17.18.1 install
+
+# 2. Configure your MCP client: local stdio (zero API key) or hosted Streamable HTTP (OAuth 2.1 PKCE + DCR)
 npx -y claude-mem@17.18.1 mcp
-# Hosted Streamable HTTP (OAuth 2.1 PKCE + DCR)
-# https://cmem.ai/api/mcp
+# Hosted endpoint: https://cmem.ai/api/mcp
 # DCR registration endpoint: https://cmem.ai/oauth/register
 ```
 
