@@ -46,7 +46,7 @@ Wanted to surface a proposal for when you're ready:
 
 I maintain [awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh)
 — a trilingual (zh-TW canonical · zh-Hans · English) learning roadmap for
-agentic AI. **Track B teaches people to develop with a coding agent**, and
+agentic AI. **Track B teaches people to use a coding agent**, and
 station B4 has a Claude Code reference section (MCP, Skills, Plugins,
 Subagents) plus an integration catalog by use case.
 

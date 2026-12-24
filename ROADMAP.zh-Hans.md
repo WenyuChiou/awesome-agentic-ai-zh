@@ -22,9 +22,9 @@
 
 三条路线都先走共用基础 `Stage 0 → 1 → 2 → 3`，再各走各的。
 
-- **路线 A · 直接用 AI Agent**　`A1 → A2 → A3 → A4`。[核对过提醒草稿](branches/for-everyday-users.zh-Hans.md#reminder-practice)，就能[用助手比价](CAPSTONE.zh-Hans.md#track-a-project)，不用学终端。
-- **路线 B · 用 Coding agent 开发**　`B1 → B2 → B3 → B4 → B、C 共用 → B5`。通过 B5，也能做“用助手比价”。
-- **路线 C · 自己建一套 Agentic Workflow**　`C1 → C2 → C3 → B、C 共用 → C4`。进阶设计选修。通过 C4，就能[做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)。
+- **路线 A · 用 Personal Agent**　`A1 → A2 → A3 → A4`。[核对过提醒草稿](branches/for-everyday-users.zh-Hans.md#reminder-practice)，就能[用助手比价](CAPSTONE.zh-Hans.md#track-a-project)，不用学终端。
+- **路线 B · 用 Coding Agent**　`B1 → B2 → B3 → B4 → B、C 共用 → B5`。通过 B5，也能做“用助手比价”。
+- **路线 C · 自己做 Agent**　`C1 → C2 → C3 → B、C 共用 → C4`。进阶设计选修。通过 C4，就能[做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)。
 
 在哪一站卡住了？欢迎[告诉作者](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)，最好附上你卡在哪一步。
 

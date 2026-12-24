@@ -2,7 +2,7 @@
 
 > [繁體中文](./PROGRESS.md) | **简体中文** | [English](./PROGRESS.en.md)
 
-先学共用基础，再选一条路线。想直接用助手选 **路线 A**，想请助手改文件或写程序选 **路线 B**，想自己写程序建流程选 **路线 C**。
+先学共用基础，再选一条路线。想用手机交代小事选 **路线 A**，想请助手改文件或写程序选 **路线 B**，想自己做 Agent 选 **路线 C**。
 
 **怎么用这份清单**
 
@@ -29,7 +29,8 @@
 ---
 
 <a id="track-a--只用-app"></a>
-## 路线 A · 直接用 AI Agent
+<a id="路线-a--直接用-ai-agent"></a>
+## 路线 A · 用 Personal Agent
 
 - [ ] 我能[核对提醒草稿](branches/for-everyday-users.zh-Hans.md#reminder-practice)，确认助手没猜时间、没发送。（A1）
 - [ ] 我能说出[哪些权限这次用不到](branches/for-everyday-users.zh-Hans.md#agent-permissions)。时间对不上时，助手会问我。（A2）
@@ -43,7 +44,8 @@
 <a id="track-a--cli-power-user"></a>
 
 <a id="track-a--让助手读文件检查修改"></a><a id="track-a--让助手读文件和检查修改"></a>
-## 路线 B · 用 Coding agent 开发
+<a id="路线-b--用-coding-agent-开发"></a>
+## 路线 B · 用 Coding Agent
 
 想让助手读文件、改文件，从 B1 开始。
 
@@ -59,7 +61,8 @@
 ---
 
 <a id="track-b--agent-builder"></a>
-## 路线 C · 自己建一套 Agentic Workflow
+<a id="路线-c--自己建一套-agentic-workflow"></a>
+## 路线 C · 自己做 Agent
 
 > 想自己构建助手？先让它用一个工具，再试着把几个步骤连成工作流程。
 
@@ -105,9 +108,9 @@
 
 先学共用基础 `Stage 0 → 1 → 2 → 3`，再选一条路线。
 
-- **路线 A**（直接用 AI Agent）　`A1 → A2 → A3 → A4`。做完 A1 就能做专题“用助手比价”，A1–A4 都做过会更顺。
-- **路线 B**（用 Coding agent 开发）　`B1 → B2 → B3 → B4 → B、C 共用 → B5`。通过 B5 就能做专题“用助手比价”。
-- **路线 C**（自己建一套 Agentic Workflow）　`C1 → C2 → C3 → B、C 共用 → C4`。进阶设计选修。
+- **路线 A**（用 Personal Agent）　`A1 → A2 → A3 → A4`。做完 A1 就能做专题“用助手比价”，A1–A4 都做过会更顺。
+- **路线 B**（用 Coding Agent）　`B1 → B2 → B3 → B4 → B、C 共用 → B5`。通过 B5 就能做专题“用助手比价”。
+- **路线 C**（自己做 Agent）　`C1 → C2 → C3 → B、C 共用 → C4`。进阶设计选修。
 
 想让助手操作网页，三条路线都可以选修[最后一章](stages/08-agent-interfaces.zh-Hans.md)。
 

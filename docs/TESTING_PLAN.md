@@ -7,8 +7,8 @@
 
 ## Current automated inventory
 
-On 2026-12-23, the repository contained 88 `scripts/test_*.py` modules and
-`python -m pytest scripts --collect-only -q` collected 2,662 tests. This is a dated
+On 2026-12-24, the repository contained 89 `scripts/test_*.py` modules and
+`python -m pytest scripts --collect-only -q` collected 2,688 tests. This is a dated
 inventory, not a permanent badge. The required PR gate and a fresh collection run are
 the source of truth after any later change; historical exercise counts below must not
 be quoted as the current whole-repository total.
@@ -107,9 +107,10 @@ image budgets are not raised. The reproducibility contract records four routes:
 - Track C: C1 → C2 → C3 → shared by B and C → C4
 
 The banner forbids mutable duration, price, version, year, and stars metrics. The separate social
-preview cards (`scripts/build-social-card.cjs`) may show study time, because they are uploaded by hand
-and are not embedded in a page. Human review still checks text rendering, alignment, and arrow／icon
-overlap.
+preview cards (`scripts/build-social-card.cjs`) may show study time, because they appear only as link
+previews. `scripts/test_social_card.py` keeps their weeks, hours, and readers equal to the README, and
+the rendered-site audit requires a share picture on every page. Human review still checks text
+rendering, alignment, and arrow／icon overlap.
 
 `scripts/test_banner_svg.py` locks the original embedded artwork hashes, shared route topology,
 18-second timeline, safe SVG surface, exact regeneration, matching PNG pixels,

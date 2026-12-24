@@ -2,7 +2,7 @@
 
 > [繁體中文](./code-and-test.md) | [简体中文](./code-and-test.zh-Hans.md) | **English**
 
-> [← B1 Change one line, then undo it](A1-cli-intro.en.md) · **Track B · Develop with a coding agent** · [Next: B3](A2-cli-workflow.en.md)
+> [← B1 Change one line, then undo it](A1-cli-intro.en.md) · **Track B · Use a coding agent** · [Next: B3](A2-cli-workflow.en.md)
 
 <!-- freshness: canonical=tracks/cli/code-and-test.md; verified_on=2026-12-22; scope=licenses,project-status; max_age_days=90 -->
 

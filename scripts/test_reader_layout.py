@@ -299,7 +299,7 @@ def test_b1_groups_the_five_visible_terms(suffix: str) -> None:
     assert terms.count('class="reader-core-terms"') == 1
     groups = re.findall(r"<tbody>(.*?)</tbody>", terms, re.S)
     assert len(groups) == 2
-    for group, labels in zip(groups, (("Coding agent", "Workspace", "Read-only"), ("Diff", "Restore")), strict=True):
+    for group, labels in zip(groups, (("Coding agent" if suffix == ".en" else "Coding Agent", "Workspace", "Read-only"), ("Diff", "Restore")), strict=True):
         assert f'scope="rowgroup" rowspan="{len(labels)}"' in group
         rows = re.findall(r"<tr>(.*?)</tr>", group, re.S)
         for row, label in zip(rows, labels, strict=True):

@@ -30,7 +30,7 @@
 
 第一次用 AI 助手？三條路都建議先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
 
-已經天天在用 Coding agent？直接看[加一道檢查](../stages/harness-and-loop.md#harness)和 [B5 的完整流程](../tracks/cli/A3-cli-production.md)。
+已經天天在用 Coding Agent？直接看[加一道檢查](../stages/harness-and-loop.md#harness)和 [B5 的完整流程](../tracks/cli/A3-cli-production.md)。
 
 ## 🎯 學習目標
 

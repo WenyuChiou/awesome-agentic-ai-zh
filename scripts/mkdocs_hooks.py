@@ -146,10 +146,10 @@ _BANNER_MOTION_LABELS = {
     "zh-Hans": ("播放动画", "停止动画", "动画已停用：系统偏好减少动态效果"),
 }
 _BANNER_ROUTE_HINTS = {
-    "zh-TW": "先學共用基礎，再選一條：A 直接用 AI Agent，B 用 Coding agent 開發，C 自己建一套 Agentic Workflow。",
-    "en": "Start with the shared foundation. Then choose A: use an AI agent directly, "
-    "B: develop with a coding agent, or C: build your own agentic workflow.",
-    "zh-Hans": "先学共用基础，再选一条：A 直接用 AI Agent，B 用 Coding agent 开发，C 自己建一套 Agentic Workflow。",
+    "zh-TW": "先學共用基礎，再選一條：A 用 Personal Agent，B 用 Coding Agent，C 自己做 Agent。",
+    "en": "Start with the shared foundation. Then choose A: use a personal agent, "
+    "B: use a coding agent, or C: build your own agent.",
+    "zh-Hans": "先学共用基础，再选一条：A 用 Personal Agent，B 用 Coding Agent，C 自己做 Agent。",
 }
 _ROLE_ROUTE_HINTS = {
     "zh-TW": "依需求選一條延伸路線，不必全部走完。",
@@ -932,7 +932,9 @@ def keep_short_labels_whole(html: str) -> str:
     return _SHORT_CELL.sub(keep, _TABLE_LABEL.sub(replace, html))
 
 
-_HEADING_NAME = re.compile(r"(Claude|AI|Coding|Agentic|Prompt) (Code|Agent|Workflow|Engineering)", re.I)
+# 用 goes with the name after it: 路線 A：用 Personal Agent never leaves 用 at the end of a line.
+_USE = r"(?:(?<=[\s：>])用 )"
+_HEADING_NAME = re.compile(_USE + r"?(Claude|AI|Personal|Coding|Agentic|Prompt) (Code|Agent|Workflow|Engineering)", re.I)
 
 
 def keep_heading_marks_on_their_line(html: str) -> str:
@@ -1050,13 +1052,17 @@ def keep_last_two_characters_together(html: str) -> str:
     )
 
 
-# An entry in a menu, or the title of the next page at the foot of this one.
-_MENU_LABEL = re.compile(r'(<(span|div) class="md-ellipsis">)([^<]+)(?=</\2>)')
+# An entry in a menu, the title of the open phone menu, or the title of the next page at the foot of this one.
+_MENU_LABEL = re.compile(
+    r'(<(span|div) class="md-ellipsis">|<(label) class="md-nav__title"[^>]*>\s*<span class="md-nav__icon md-icon"></span>)'
+    r"(?P<name>[^<]+)(?=</(?:\2|\3)>)"
+)
 # The last four characters of a long Chinese name. 是否 and 一個 are not cut in half to get there.
 _MENU_END = re.compile(
     "(?<=[\u4e00-\u9fff]{4})(?:是(?=否)|一(?=[個个]))?[\u4e00-\u9fff]{3}[\u4e00-\u9fff？！）]\\s*\\Z"
 )
 _SHORT_HYPHEN = re.compile(r"(?<![\w-])[A-Za-z]{2,7}-[A-Za-z]{2,7}(?![\w-])")
+_MENU_TRACK_NAME = re.compile(_USE + r"(?:Personal|Coding) Agent")
 
 
 def break_menu_labels_between_phrases(output: str) -> str:
@@ -1064,15 +1070,16 @@ def break_menu_labels_between_phrases(output: str) -> str:
 
     def replace(match: re.Match[str]) -> str:
         # "1." and 100 句 stay together, and no line starts with a dash or a slash.
-        label = match[3].replace(" — ", "\u00a0— ").replace(" / ", "\u00a0/ ")
+        label = match["name"].replace(" — ", "\u00a0— ").replace(" / ", "\u00a0/ ")
         label = re.sub(r"(?<=\d\.) ", "\u00a0", label)
         label = _NUMBER_AND_UNIT.sub(lambda unit: unit[0].replace(" ", "\u00a0"), label)
         label = break_between_phrases(label).replace("／", "\u2060／")
         # TauricResearch/TradingAgents continues after its slash. 5.1–5.8 is one word, as in the text.
         label = re.sub(r"(?<=[\w.-]{5})/(?=[\w.-]{5})", "/<wbr>", label)
-        for word in (_DATE, _RANGE, _SHORT_HYPHEN, _TRACK, _EXERCISE, _MENU_END):
+        for word in (_DATE, _RANGE, _SHORT_HYPHEN, _TRACK, _EXERCISE, _MENU_END, _MENU_TRACK_NAME):
             label = word.sub(r'<span class="aaz-menu-word">\g<0></span>', label)
-        return match[1] + label
+        # The title of the phone menu is a flex box, where every loose piece would get a line of its own.
+        return match[1] + (f"<span>{label}</span>" if match[3] else label)
 
     return _MENU_LABEL.sub(replace, output)
 
@@ -1180,6 +1187,7 @@ _NOTE_MARK = re.compile(
 # ---- Sections that open on demand -------------------------------------------------
 # A lesson used to show 10 to 30 phone screens at once. The site now shows the opening,
 # the first section, and one line for each later title. Readers open what they need.
+# The chapters that all tracks share also show their core terms and exercises.
 # This runs after the search plugin has read the page, so results still name a section.
 _FOLD_LABELS = {
     "zh-TW": ("展開全部段落", "收合全部段落"),
@@ -1198,6 +1206,11 @@ _ANCHOR_OF_THE_TITLE = re.compile(
 )
 _SAFETY_HEADING = re.compile(r"<h2\b[^>]*>\s*[🛡⚠🛑]")
 _TERMS_HEADING = re.compile(r"<h2\b[^>]*>\s*🧩")
+# All three tracks start with these four chapters, so everyone needs their terms and exercises.
+_FOUNDATION_PAGE = re.compile(r"stages/(?:00-foundations|01-llm-basics|02-prompt-engineering|tools-and-skills)\.")
+_FOUNDATION_HEADING = re.compile(
+    r"核心名?[詞词]|[動动]手[練练][習习]|\bcore terms\b|\bhands-on exercises\b|^practice:", re.I
+)
 # Policies and other one-minute pages stay whole.
 _FOLD_MIN_BLOCKS = 32
 # An old anchor on its own line makes a paragraph that shows nothing, so it does not count.
@@ -1327,7 +1340,13 @@ def _fold_steps(body: str) -> str:
     )
 
 
-def fold_sections(content: str, *, locale: str) -> str:
+def _everyone_needs(title: str) -> bool:
+    """Tell whether a section of a shared chapter holds its core terms or its exercises."""
+    text = html_lib.unescape(re.sub(r'<a class="headerlink".*?</a>|<[^>]+>', "", title))
+    return bool(_FOUNDATION_HEADING.search(_PICTOGRAPH.sub("", text).strip()))
+
+
+def fold_sections(content: str, *, locale: str, foundation: bool = False) -> str:
     """Show the opening, the first section and every other title of a long page."""
     head, landing, page = content.partition(_LANDING)
     if landing:
@@ -1345,7 +1364,10 @@ def fold_sections(content: str, *, locale: str) -> str:
     )
     folds = []
     for index, (title, body) in enumerate(sections):
-        opened = index == 0 or bool(_SAFETY_HEADING.search(title)) or _holds_little(body)
+        opened = (
+            index == 0 or bool(_SAFETY_HEADING.search(title)) or _holds_little(body)
+            or (foundation and _everyone_needs(title))
+        )
         folds.append(_folded(
             title, _fold_steps(body), level=2, opened=opened, hinted=bool(landing),
             # A list of core terms is not a list of exercises, and its title already says what it holds.
@@ -1359,7 +1381,9 @@ def on_page_context(context, *, page, config, nav):
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     if src.endswith(".md"):
         try:
-            page.content = fold_sections(page.content, locale=_locale_for_page(src, page.url))
+            page.content = fold_sections(
+                page.content, locale=_locale_for_page(src, page.url), foundation=bool(_FOUNDATION_PAGE.match(src)),
+            )
         except ValueError as error:
             # The line number counts lines of the built page, so name the source file.
             raise ValueError(

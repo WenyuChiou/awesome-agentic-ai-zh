@@ -243,8 +243,8 @@ description: >-
 
 觀念都一樣，只是動手的地方不同。
 
-- **[路線 A · 直接用 AI Agent](../branches/for-everyday-users.md)**　用手機就能做，約 2 週。選連接器、管好權限，把常做的事存成 Skill。最後串出「約一次聚餐」。
-- **[路線 B · 用 Coding agent 開發](../tracks/cli/A1-cli-intro.md)**　要用電腦，不用先會寫程式，約 8–10 週。請助手改檔、跑測試、接工具。最後把一個需求做到可以合併。
-- **[路線 C · 自己建一套 Agentic Workflow](03-tool-use-and-hello-agent.md)**　要用電腦，也要寫 Python，約 16–22 週。自己決定每一步何時跑、何時停。第一次寫程式，建議先看[開發前準備](../resources/first-python.md#developer-tools)。
+- **[路線 A · 用 Personal Agent](../branches/for-everyday-users.md)**　現成的個人助手，用手機就能做，約 2 週。選連接器、管好權限，把常做的事存成 Skill。最後串出「約一次聚餐」。
+- **[路線 B · 用 Coding Agent](../tracks/cli/A1-cli-intro.md)**　要用電腦，不用先會寫程式，約 8–10 週。請助手改檔、跑測試、接工具。最後把一個需求做到可以合併。
+- **[路線 C · 自己做 Agent](03-tool-use-and-hello-agent.md)**　要用電腦，也要寫 Python，約 16–22 週。自己決定每一步何時跑、何時停。第一次寫程式，建議先看[開發前準備](../resources/first-python.md#developer-tools)。
 
 週數以每週 5–8 小時計算，包含前面四章。還沒想好的話，建議先走 A，不用安裝任何東西。

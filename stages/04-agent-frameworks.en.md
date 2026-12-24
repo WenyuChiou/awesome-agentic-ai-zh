@@ -2,7 +2,7 @@
 
 > [繁體中文](./04-agent-frameworks.md) | [简体中文](./04-agent-frameworks.zh-Hans.md) | **English**
 
-> [← C2 Look things up and remember preferences](06-memory-rag.en.md) · **Track C · Build your own agentic workflow** · [Next: Shared by B and C](harness-and-loop.en.md)
+> [← C2 Look things up and remember preferences](06-memory-rag.en.md) · **Track C · Build your own agent** · [Next: Shared by B and C](harness-and-loop.en.md)
 
 <a id="stage-4--workflow-graphs--agent-frameworks"></a>
 

@@ -4,7 +4,7 @@
 
 <a id="stage-5--claude-code-生態系claude-code-ecosystem"></a>
 
-> [← B3 存規則，做 Skill](../tracks/cli/A2-cli-workflow.md) · **路線 B · 用 Coding agent 開發** · [下一站：B、C 共用](harness-and-loop.md)
+> [← B3 存規則，做 Skill](../tracks/cli/A2-cli-workflow.md) · **路線 B · 用 Coding Agent** · [下一站：B、C 共用](harness-and-loop.md)
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
@@ -208,7 +208,7 @@ tomato-egg.txt。
 <details markdown="1">
 <summary>為什麼要特別說「不要用別的工具」？</summary>
 
-Coding agent 本來就有自己的讀檔工具，那是另一條路。`recipes` 擋得住的，只有從它這裡走的請求。
+Coding Agent 本來就有自己的讀檔工具，那是另一條路。`recipes` 擋得住的，只有從它這裡走的請求。
 
 想連另一條路也關上，要到助手的權限設定，把專案外的資料夾設成不能讀。[B、C 共用](harness-and-loop.md#boundaries)會練怎麼分「自己做、先問我、不能做」。
 

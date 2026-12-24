@@ -20,8 +20,8 @@
 
 ```
 A free, trilingual, staged roadmap for learning agentic AI — shared basics,
-then three tracks: use an agent, develop with a coding agent, or build your
-own workflow. Curated projects, runnable exercises, and a self-check at
+then three tracks: use a personal agent, use a coding agent, or build your
+own agent. Curated projects, runnable exercises, and a self-check at
 every stop. MIT. Rendered site: https://wenyuchiou.github.io/awesome-agentic-ai-zh/
 ```
 
@@ -30,9 +30,8 @@ every stop. MIT. Rendered site: https://wenyuchiou.github.io/awesome-agentic-ai-
 ```
 Most "awesome-AI-agents" lists are flat link dumps — useful to look
 things up, useless as a path. This is a sequenced roadmap instead:
-everyone reads the shared basics, then picks one of three tracks (use an
-agent directly, develop with a coding agent, build your own agentic
-workflow). It adds first exercises for five roles, curated
+everyone reads the shared basics, then picks one of three tracks (use a
+personal agent, use a coding agent, build your own agent). It adds first exercises for five roles, curated
 projects with "what it teaches / how to run", and small runnable
 exercises that work locally (Ollama) before any paid API. Trilingual and
 MIT; the English edition is fully maintained, not machine-translated.

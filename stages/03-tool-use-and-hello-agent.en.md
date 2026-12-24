@@ -2,7 +2,7 @@
 
 > [繁體中文](./03-tool-use-and-hello-agent.md) | [简体中文](./03-tool-use-and-hello-agent.zh-Hans.md) | **English**
 
-> [← Stage 3 Tools and skills](tools-and-skills.en.md) · **Track C · Build your own agentic workflow** · [Next: C2 Look things up and remember preferences](06-memory-rag.en.md)
+> [← Stage 3 Tools and skills](tools-and-skills.en.md) · **Track C · Build your own agent** · [Next: C2 Look things up and remember preferences](06-memory-rag.en.md)
 
 <a id="stage-3--tool-use--your-first-agent-loop-"></a>
 

@@ -4,7 +4,7 @@
 
 <a id="stage-3--工具使用与第一个-agent-loop-"></a>
 
-> [← Stage 3 工具与技能](tools-and-skills.zh-Hans.md) · **路线 C · 自己建一套 Agentic Workflow** · [下一站：C2 查资料、记偏好](06-memory-rag.zh-Hans.md)
+> [← Stage 3 工具与技能](tools-and-skills.zh-Hans.md) · **路线 C · 自己做 Agent** · [下一站：C2 查资料、记偏好](06-memory-rag.zh-Hans.md)
 
 “台北现在多少度？”如果模型没有最新的气温，要去哪里查？
 

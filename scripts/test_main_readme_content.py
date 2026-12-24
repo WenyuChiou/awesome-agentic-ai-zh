@@ -294,7 +294,7 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     assert re.findall(r"^<img[^>]+> <strong>([ABC])<br>", "\n".join(rows), re.M) == ["A", "B", "C"]
     assert "app" in rows[0].lower() and '<a href="https://muse.ai/">Meta Muse</a>' in rows[0]
     assert "coding agent" in rows[1].lower()
-    workflow = {"zh-TW": "工作流程", "zh-Hans": "工作流程", "en": "Design a workflow"}[locale]
+    workflow = {"zh-TW": "工作流程", "zh-Hans": "工作流程", "en": "in code"}[locale]
     assert workflow in rows[2] and "agentic workflow" in rows[2].lower() and "C1" in rows[2]
     # Each old heading now leads to the track that took over its lessons.
     legacy_app, legacy_cli, legacy_builder = {
@@ -521,29 +521,31 @@ def test_stage_zero_links_to_the_existing_exercise_from_its_opening(locale: str)
 
 @pytest.mark.parametrize("locale,page", PAGES.items())
 def test_readme_starts_with_titles_and_one_line_each(locale: str, page: Path) -> None:
-    """A newcomer sees where to start and what each part is for. Tables wait until opened."""
+    """A newcomer sees where to start and what each part is for. Most tables wait until opened."""
     text = _text(page)
     first = _plain_titles(_first_view(text))
     # The definition, the three choices and the study time need no click.
     start = _section(first, HEADINGS[locale][1], HEADINGS[locale][2])
     assert len(re.findall(r"<tr><td\b", start)) == 3
     assert "**AI Agent**" in first and "16–22" in first
-    # Below that, the first view holds no other table.
-    assert first.count("<table") == 1
+    # Every track starts with the four shared chapters, so their table is open. No other table is.
     course = _section(first, HEADINGS[locale][2], HEADINGS[locale][3])
     parts = re.split(r"^### ", course, flags=re.MULTILINE)[1:]
     assert len(parts) == 7
+    assert first.count("<table") == 2 and parts[0].count("<tr><td") == 4
     for part in parts:
         title, line = part.split("\n")[:2]
         assert title and line.strip(), f"{title} needs one line that says what it is for"
     # Every row names what is inside, in a few words.
     rows = [label for label, _ in _README_FOLD.findall(text)]
-    assert len(set(rows)) == 9
+    assert len(set(rows)) == 8
     assert all(5 <= len(label) <= 32 and "<" not in label for label in rows)
     # Before this change the same page showed two to three times as much text at once.
     prose = re.sub(r"<[^>]+>|\]\([^)]+\)|[\s|*#\[]", "", first[first.index("# awesome-agentic-ai-zh"):])
     assert len(prose) <= (4_200 if locale == "en" else 2_400)
-    assert len(first.splitlines()) <= 160
+    # Nobody sees a line that only opens or closes a table, so it does not count. Its rows do.
+    frame = re.compile(r"</?(?:div|table|tbody)\b[^>]*>")
+    assert len([line for line in first.splitlines() if not frame.fullmatch(line)]) <= 150
 
 
 @pytest.mark.parametrize(("locale", "page"), PAGES.items())
@@ -631,10 +633,10 @@ def test_only_secondary_homepage_information_is_collapsed(page: Path) -> None:
     text = _text(page)
     openings = re.findall(r'^<details markdown="1">$', text, flags=re.MULTILINE)
     assert len(openings) == 2
-    # Nine more rows hold a table or a list, each right under its title.
-    assert len(_README_FOLD.findall(text)) == 9
+    # Eight more rows hold a table or a list, each right under its title.
+    assert len(_README_FOLD.findall(text)) == 8
     assert not re.search(r"<details[^>]*\sopen(?:\s|>)", text)
-    assert text.count("<details") == text.count("</details>") == 11
+    assert text.count("<details") == text.count("</details>") == 10
     # C1 tells builders how to get the files, so the homepage needs no commands.
     assert "git clone" not in text
     suffix = page.name.removeprefix("README")
@@ -815,6 +817,26 @@ def test_trilingual_links_and_stable_facts_match() -> None:
     assert rated["zh-TW"] == rated["en"] == rated["zh-Hans"]
 
 
+PREVIOUS_TRACK_TITLES = {
+    "zh-TW": ("路線-a{}直接用-ai-agent", "路線-b{}用-coding-agent-開發", "路線-c{}自己建一套-agentic-workflow"),
+    "zh-Hans": ("路线-a{}直接用-ai-agent", "路线-b{}用-coding-agent-开发", "路线-c{}自己建一套-agentic-workflow"),
+    "en": ("track-a{}use-an-ai-agent-directly", "track-b{}develop-with-a-coding-agent", "track-c{}build-your-own-agentic-workflow"),
+}
+
+
+@pytest.mark.parametrize("locale", PREVIOUS_TRACK_TITLES)
+def test_links_to_the_previous_track_titles_still_land(locale: str) -> None:
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    # The contributor list has one page for all three languages.
+    pages = ("index", "PROGRESS", "README") + (("CONTRIBUTORS",) if locale == "zh-TW" else ())
+    for name in pages:
+        text = (ROOT / f"{name}{suffix}.md").read_text(encoding="utf-8")
+        for title in PREVIOUS_TRACK_TITLES[locale]:
+            # GitHub starts the link with a hyphen where a title starts with a picture.
+            link = "-" + title.format("-" if locale == "en" else "") if name == "README" else title.format("--")
+            assert re.search(rf'<a id="{re.escape(link)}"></a>\n###? ', text), (name, link)
+
+
 @pytest.mark.parametrize("page", PAGES.values())
 def test_homepage_is_shorter_without_deleting_key_terms(page: Path) -> None:
     text = _text(page)
@@ -869,6 +891,9 @@ def test_homepage_is_shorter_without_deleting_key_terms(page: Path) -> None:
     measured, aliases = re.subn(
         r'^<a id="-[^"]+"></a>\n(?=## )', "", measured, flags=re.MULTILINE,
     )
+    # The previous names of the three tracks, on the line that already holds their older links.
+    measured, track_aliases = re.subn(r'<a id="-[^"]+"></a>(?=\n### )', "", measured)
+    assert track_aliases == 3
     # Eleven sections, three tracks, four shared steps, two optional chapters, two background
     # rows, the capstone line and two lines for visitors. The map test checks the ones in tables.
     assert (images, aliases) == (25, 9)

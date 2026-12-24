@@ -19,7 +19,7 @@
 
 > 「想用 Hello-Agents 但不確定該從哪裡入手？」
 >
-> awesome-agentic-ai-zh 先帶你讀共用基礎，再選一條路線。選「自己建一套 Agentic Workflow」的人，從 C1 就能接到 @datawhalechina 的 Hello-Agents。
+> awesome-agentic-ai-zh 先帶你讀共用基礎，再選一條路線。選「自己做 Agent」的人，從 C1 就能接到 @datawhalechina 的 Hello-Agents。
 >
 > 三語（zh-TW / zh-Hans / en）· 分組整理的 curated projects · MIT
 > 👉 https://github.com/WenyuChiou/awesome-agentic-ai-zh

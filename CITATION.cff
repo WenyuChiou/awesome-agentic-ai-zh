@@ -12,10 +12,10 @@ url: "https://github.com/WenyuChiou/awesome-agentic-ai-zh"
 abstract: >-
   A community-curated, trilingual (Traditional Chinese / Simplified
   Chinese / English) learning roadmap for AI agents. A shared foundation
-  leads to three tracks: using a ready-made AI assistant, developing with
-  a coding agent, or building your own agentic workflow with tools,
-  memory/RAG, frameworks, evaluation, and deployment. Role pages offer
-  exercises for researchers, developers, teachers, and knowledge workers.
+  leads to three tracks: using a personal agent, using a coding agent, or
+  building your own agent with tools, memory/RAG, frameworks, evaluation,
+  and deployment. Role pages offer exercises for researchers, developers,
+  teachers, and knowledge workers.
 license: MIT
 version: "2026.09.10"
 date-released: "2026-09-10"

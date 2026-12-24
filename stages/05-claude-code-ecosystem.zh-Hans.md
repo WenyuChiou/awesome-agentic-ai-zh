@@ -6,7 +6,7 @@
 
 <a id="stage-5--claude-code-生态系claude-code-ecosystem"></a>
 
-> [← B3 存规则，做 Skill](../tracks/cli/A2-cli-workflow.zh-Hans.md) · **路线 B · 用 Coding agent 开发** · [下一站：B、C 共用](harness-and-loop.zh-Hans.md)
+> [← B3 存规则，做 Skill](../tracks/cli/A2-cli-workflow.zh-Hans.md) · **路线 B · 用 Coding Agent** · [下一站：B、C 共用](harness-and-loop.zh-Hans.md)
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
@@ -211,7 +211,7 @@ tomato-egg.txt。
 <details markdown="1">
 <summary>为什么要特别说“不要用别的工具”？</summary>
 
-Coding agent 本来就有自己的读文件工具，那是另一条路。`recipes` 挡得住的，只有从它这里走的请求。
+Coding Agent 本来就有自己的读文件工具，那是另一条路。`recipes` 挡得住的，只有从它这里走的请求。
 
 想连另一条路也关上，要到助手的权限设置，把项目外的文件夹设成不能读。[B、C 共用](harness-and-loop.zh-Hans.md#boundaries)会练怎么分“自己做、先问我、不能做”。
 

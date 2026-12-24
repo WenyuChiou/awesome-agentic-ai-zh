@@ -5,7 +5,7 @@
 <a id="a1--choose-a-cli-agent-and-safely-complete-your-first-small-task"></a>
 <a id="a1--ask-for-one-edit-and-learn-to-undo-it"></a>
 
-> <a href="../../stages/tools-and-skills.en.md">← Stage 3 Tools and skills</a> · **Track B · Develop with a coding agent** · [Next: B2](code-and-test.en.md)
+> <a href="../../stages/tools-and-skills.en.md">← Stage 3 Tools and skills</a> · **Track B · Use a coding agent** · [Next: B2](code-and-test.en.md)
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 

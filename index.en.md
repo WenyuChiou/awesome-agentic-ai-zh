@@ -18,13 +18,13 @@ hide:
 
 # The AI Agent learning map
 
-Use a ready-made **AI Agent**, change a project with a coding agent, or write your own workflow. Find your first exercise and next step in plain language.
+Use a ready-made **AI Agent**, change a project with a **coding agent**, or write your own workflow. Find your first exercise and next step in plain language.
 
 <div class="aaz-start-actions" markdown="1">
 
-[<span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · Use an AI agent directly</strong> <span class="aaz-choice-task">Turn a message into a reminder with no code.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.en.md#reminder-practice){ .aaz-primary }
-[<span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · Develop or write code</strong> <span class="aaz-choice-task">Ask a coding agent to change one line, then undo it.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](tracks/cli/A1-cli-intro.en.md){ .aaz-coding }
-[<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · Build your own agentic workflow</strong> <span class="aaz-choice-task">Start at C1: write code that lets it check the temperature.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.en.md){ .aaz-build }
+[<span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · Use a personal agent</strong> <span class="aaz-choice-task">Let a ready-made assistant write a reminder, no code.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.en.md#reminder-practice){ .aaz-primary }
+[<span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · Use a coding agent</strong> <span class="aaz-choice-task">Ask an assistant that edits files to change one line.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](tracks/cli/A1-cli-intro.en.md){ .aaz-coding }
+[<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · Build your own agent</strong> <span class="aaz-choice-task">Start at C1: write code that lets it check the temperature.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.en.md){ .aaz-build }
 
 At 5–8 hours a week: A takes about 2 weeks, B 8–10 and C 16–22.
 
@@ -36,7 +36,7 @@ At 5–8 hours a week: A takes about 2 weeks, B 8–10 and C 16–22.
 
 ## Course map
 
-Stages 0–3 are the shared foundation. Choose A to use an assistant directly, B to edit files or write code, or C to build your own workflow. You can also [pick a role exercise](#role-exercises).<a id="shared-foundations"></a>
+Stages 0–3 are the shared foundation. Choose A to hand over small tasks on your phone, B to have an assistant edit files or write code, or C to build your own agent. You can also [pick a role exercise](#role-exercises).<a id="shared-foundations"></a>
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -58,7 +58,7 @@ Stages 0–3 are the shared foundation. Choose A to use an assistant directly, B
 <div class="aaz-map-lane aaz-map-lane-a">
 <a href="branches/for-everyday-users.en.md#reminder-practice" class="aaz-map-track">
   <span class="aaz-map-letter">Track A</span>
-  <strong>Use an AI agent directly</strong>
+  <strong>Use a personal agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
@@ -72,7 +72,7 @@ Stages 0–3 are the shared foundation. Choose A to use an assistant directly, B
 <div class="aaz-map-lane aaz-map-lane-b">
 <a href="tracks/cli/A1-cli-intro.en.md" class="aaz-map-track">
   <span class="aaz-map-letter">Track B</span>
-  <strong>Develop with a coding agent</strong>
+  <strong>Use a coding agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
@@ -88,7 +88,7 @@ Stages 0–3 are the shared foundation. Choose A to use an assistant directly, B
 <div class="aaz-map-lane aaz-map-lane-c">
 <a href="stages/03-tool-use-and-hello-agent.en.md" class="aaz-map-track">
   <span class="aaz-map-letter">Track C</span>
-  <strong>Build your own agentic workflow</strong>
+  <strong>Build your own agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
@@ -115,7 +115,7 @@ An **AI Agent** works toward your goal in steps. It picks the next step and uses
 
 Rain ruins your park plans. The agent can check museum hours and prices. Even with permission to buy tickets, it should ask you first.
 
-**New here?** [Meet AI agents in Stage 0](stages/00-foundations.en.md){ target="_self" }. Choose A to use an app like [Meta Muse](https://muse.ai/) directly. Choose B to develop or write code. Choose C to build your own agentic workflow.
+**New here?** [Meet AI agents in Stage 0](stages/00-foundations.en.md){ target="_self" }. Choose A to use a **personal agent**, such as the [Meta Muse](https://muse.ai/) app. Choose B to have a **coding agent** edit files or write code. Choose C to build your own agent and join its steps into an **agentic workflow**.
 
 [Try a meal expense report](stages/00-foundations.en.md#expense-practice){ target="_self" }　Give the agent three meal costs. Check what you spent and what you can claim.
 
@@ -238,7 +238,8 @@ Try the shared Stages 0–3 first, then pick a track to follow.
   </a></li>
 </ul>
 
-### Track A · Use an AI agent directly
+<a id="track-a--use-an-ai-agent-directly"></a>
+### Track A · Use a personal agent
 
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="branches/for-everyday-users.en.md#reminder-practice" class="aaz-route-link">
@@ -271,7 +272,8 @@ Try the shared Stages 0–3 first, then pick a track to follow.
   </a></li>
 </ul>
 
-### Track B · Develop with a coding agent
+<a id="track-b--develop-with-a-coding-agent"></a>
+### Track B · Use a coding agent
 
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="tracks/cli/A1-cli-intro.en.md" class="aaz-route-link">
@@ -325,7 +327,8 @@ Try the shared Stages 0–3 first, then pick a track to follow.
   </a></li>
 </ul>
 
-### Track C · Build your own agentic workflow
+<a id="track-c--build-your-own-agentic-workflow"></a>
+### Track C · Build your own agent
 
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="stages/03-tool-use-and-hello-agent.en.md" class="aaz-route-link">

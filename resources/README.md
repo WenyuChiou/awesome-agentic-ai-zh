@@ -73,7 +73,7 @@
 
 - 想先弄懂原理，從 [Stage 0](../stages/00-foundations.md) 開始。
 - 用現成助手，從 [A1 寫一則提醒](../branches/for-everyday-users.md#reminder-practice)開始。
-- 請 Coding agent 改檔案，到 [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md)。
+- 請 Coding Agent 改檔案，到 [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md)。
 - 想自己做 Agent，到 [C1 接上第一個工具](../stages/03-tool-use-and-hello-agent.md)。
 - 想讀更完整的中文教材，挑 [Hello-Agents](https://github.com/datawhalechina/hello-agents) 的對應章節。它從基本原理講到實作。
 - <a href="../index.md#course-map">回到課程地圖</a>

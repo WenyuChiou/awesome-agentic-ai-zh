@@ -18,13 +18,13 @@ hide:
 
 # AI Agent 学习地图
 
-不管想用现成的 **AI Agent**、用 Coding agent 改项目，还是自己写一套流程，都能找到通俗讲解、第一个练习和下一步。
+不管想用现成的 **AI Agent**、用 **Coding Agent** 改项目，还是自己写一套流程，都能找到通俗讲解、第一个练习和下一步。
 
 <div class="aaz-start-actions" markdown="1">
 
-[<span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 直接用 AI Agent</strong> <span class="aaz-choice-task">把一条消息变成提醒，不用写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.zh-Hans.md#reminder-practice){ .aaz-primary }
-[<span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 开发或写程序</strong> <span class="aaz-choice-task">请 Coding agent 改一行，再还原。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](tracks/cli/A1-cli-intro.zh-Hans.md){ .aaz-coding }
-[<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己建一套 Agentic Workflow</strong> <span class="aaz-choice-task">从&nbsp;C1&nbsp;开始，写程序教它查气温。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.zh-Hans.md){ .aaz-build }
+[<span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用现成的助手写提醒，不用写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.zh-Hans.md#reminder-practice){ .aaz-primary }
+[<span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">请会改文件的助手改一行。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](tracks/cli/A1-cli-intro.zh-Hans.md){ .aaz-coding }
+[<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己做 Agent</strong> <span class="aaz-choice-task">从&nbsp;C1&nbsp;开始，写程序教它查气温。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.zh-Hans.md){ .aaz-build }
 
 每周学 5–8 小时：A 约 2 周、B 约 8–10 周、C 约 16–22 周。
 
@@ -38,7 +38,7 @@ hide:
 
 ## 课程地图
 
-Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程序选 B，想自己建流程选 C。也可以[按情境挑练习](#role-exercises)。
+Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改文件、写程序，选 B。想自己做 Agent，选 C。也可以[按情境挑练习](#role-exercises)。
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -60,7 +60,7 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
 <div class="aaz-map-lane aaz-map-lane-a">
 <a href="branches/for-everyday-users.zh-Hans.md#reminder-practice" class="aaz-map-track">
   <span class="aaz-map-letter">路线 A</span>
-  <strong>直接用 AI Agent</strong>
+  <strong>用 Personal Agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
@@ -74,7 +74,7 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
 <div class="aaz-map-lane aaz-map-lane-b">
 <a href="tracks/cli/A1-cli-intro.zh-Hans.md" class="aaz-map-track">
   <span class="aaz-map-letter">路线 B</span>
-  <strong>用 Coding agent 开发</strong>
+  <strong>用 Coding Agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
@@ -90,7 +90,7 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
 <div class="aaz-map-lane aaz-map-lane-c">
 <a href="stages/03-tool-use-and-hello-agent.zh-Hans.md" class="aaz-map-track">
   <span class="aaz-map-letter">路线 C</span>
-  <strong>自己建 Agentic Workflow</strong>
+  <strong>自己做 Agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
@@ -117,7 +117,7 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
 
 下雨了，你想把逛公园改成参观博物馆。助手可以查哪几家开放、票价多少。即使有购票权限，也得先问你要不要买票。
 
-**第一次接触？** [从 Stage 0 认识 AI 智能体](stages/00-foundations.zh-Hans.md){ target="_self" }。想直接用 [Meta Muse](https://muse.ai/) 这类 App，选 A。想开发或写程序，选 B。想自己建一套 Agentic Workflow，选 C。
+**第一次接触？** [从 Stage 0 认识 AI 智能体](stages/00-foundations.zh-Hans.md){ target="_self" }。想用 [Meta Muse](https://muse.ai/) 这类个人助手（**Personal Agent**），选 A。想请 **Coding Agent** 改文件、写程序，选 B。想自己做 Agent，把步骤接成 **Agentic Workflow**（工作流程），选 C。
 
 [试试报销餐费](stages/00-foundations.zh-Hans.md#expense-practice){ target="_self" }　用三笔餐费，请助手分别算出花了多少、能报销多少。
 
@@ -240,7 +240,8 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
   </a></li>
 </ul>
 
-### 路线 A · 直接用 AI Agent
+<a id="路线-a--直接用-ai-agent"></a>
+### 路线 A · 用 Personal Agent
 
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="branches/for-everyday-users.zh-Hans.md#reminder-practice" class="aaz-route-link">
@@ -273,7 +274,8 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
   </a></li>
 </ul>
 
-### 路线 B · 用 Coding agent 开发
+<a id="路线-b--用-coding-agent-开发"></a>
+### 路线 B · 用 Coding Agent
 
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="tracks/cli/A1-cli-intro.zh-Hans.md" class="aaz-route-link">
@@ -327,7 +329,8 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
   </a></li>
 </ul>
 
-### 路线 C · 自己建一套 Agentic Workflow
+<a id="路线-c--自己建一套-agentic-workflow"></a>
+### 路线 C · 自己做 Agent
 
 <ul class="aaz-route-list aaz-catalog" role="list">
 <li><a href="stages/03-tool-use-and-hello-agent.zh-Hans.md" class="aaz-route-link">

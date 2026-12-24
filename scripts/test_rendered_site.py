@@ -81,6 +81,7 @@ def _page(
     lang: str,
     *,
     href: str = "asset.txt",
+    picture: str | None = None,
     alternate_overrides: dict[str, str] | None = None,
 ) -> str:
     links = {
@@ -94,7 +95,10 @@ def _page(
         f'<link rel="alternate" hreflang="{item}" href="{destination}">'
         for item, destination in links.items()
     )
-    return f'<html lang="{lang}"><head>{alternates}</head><body><a href="{href}">x</a></body></html>'
+    if picture is None:
+        picture = links.get(lang, SITE_URL) + audit.SHARE_PICTURE
+    share = f'<meta property="og:image" content="{picture}">'
+    return f'<html lang="{lang}"><head>{alternates}{share}</head><body><a href="{href}">x</a></body></html>'
 
 
 def _good_site(tmp_path: Path) -> Path:
@@ -104,6 +108,8 @@ def _good_site(tmp_path: Path) -> Path:
         target.mkdir(parents=True)
         (target / "index.html").write_text(_page(lang), encoding="utf-8")
         (target / "asset.txt").write_text("ok", encoding="utf-8")
+        (target / audit.SHARE_PICTURE).parent.mkdir(parents=True)
+        (target / audit.SHARE_PICTURE).write_text("ok", encoding="utf-8")
         search = target / "search"
         search.mkdir()
         (search / "search_index.json").write_text(json.dumps({"docs": []}), encoding="utf-8")
@@ -313,6 +319,29 @@ def test_dangerous_first_duplicate_href_cannot_hide_from_audit(tmp_path: Path) -
     problems = audit.audit_site(site, base_path="/docs/", site_url=SITE_URL)
     assert any("duplicate URL attribute on <a> href" in item for item in problems)
     assert any("forbidden active-content" in item for item in problems)
+
+
+@pytest.mark.parametrize(
+    "picture",
+    [
+        "",
+        audit.SHARE_PICTURE,
+        SITE_URL + audit.SHARE_PICTURE,  # the Traditional Chinese one
+        SITE_URL + "resources/ui/social/social-preview.en.png",  # its name in the repository
+    ],
+)
+def test_every_page_shares_the_picture_of_its_own_language(tmp_path: Path, picture: str) -> None:
+    site = _good_site(tmp_path)
+    (site / "en" / "index.html").write_text(_page("en", picture=picture), encoding="utf-8")
+    problems = audit.audit_site(site, base_path="/docs/", site_url=SITE_URL)
+    assert len(problems) == 1 and f"share picture is {picture!r}" in problems[0]
+
+
+def test_a_share_picture_must_be_in_the_site(tmp_path: Path) -> None:
+    site = _good_site(tmp_path)
+    (site / "en" / audit.SHARE_PICTURE).unlink()
+    problems = audit.audit_site(site, base_path="/docs/", site_url=SITE_URL)
+    assert len(problems) == 1 and "share picture is not in the site" in problems[0]
 
 
 def test_hreflang_destination_and_x_default_must_match_page(tmp_path: Path) -> None:
@@ -533,15 +562,15 @@ def test_every_title_icon_is_on_disk_and_matches_the_home_page_map():
 def test_track_tabs_are_short_and_keep_the_full_name_as_a_tooltip():
     tab = '<a href="../x/" class="md-tabs__link">\n  {}\n</a>'
     for full, short, rest in (
-        ("路線 B — 用 Coding agent 開發", "路線 B", "用 Coding agent 開發"),
-        ("路线 C — 自己建一套 Agentic Workflow", "路线 C", "自己建一套 Agentic Workflow"),
-        ("Track A — Use an AI agent directly", "Track A", "Use an AI agent directly"),
+        ("路線 B — 用 Coding Agent", "路線 B", "用 Coding Agent"),
+        ("路线 C — 自己做 Agent", "路线 C", "自己做 Agent"),
+        ("Track A — Use a personal agent", "Track A", "Use a personal agent"),
     ):
         assert hooks.shorten_track_tabs(tab.format(full)) == tab.format(short).replace(
             'class="md-tabs__link"', f'class="md-tabs__link" title="{rest}"'
         )
     # Other tabs and the sidebar are left alone.
-    for other in (tab.format("B、C 共用"), '<span class="md-ellipsis">路線 B — 用 Coding agent 開發</span>'):
+    for other in (tab.format("B、C 共用"), '<span class="md-ellipsis">路線 B — 用 Coding Agent</span>'):
         assert hooks.shorten_track_tabs(other) == other
 
 
@@ -684,9 +713,11 @@ def test_no_heading_line_starts_with_a_dash_or_a_slash():
     # A product name stays whole too, until the screen is too small for it.
     assert tidy("<h3>問 Claude Code 的功能</h3>") == '<h3>問 <span class="aaz-name">Claude Code</span> 的功能</h3>'
     # An icon or a command in front does not switch this off. Code stays as written.
-    assert tidy("<h1><span></span>直接用 AI Agent，把小事交給它</h1>") == (
-        '<h1><span></span>直接用 <span class="aaz-name">AI Agent</span>，把小事交給它</h1>'
+    assert tidy("<h1><span></span>路線 A：用 Personal Agent，把小事交給它</h1>") == (
+        '<h1><span></span>路線 A：<span class="aaz-name">用 Personal Agent</span>，把小事交給它</h1>'
     )
+    # 使用 is one word, so only the name after it is kept whole.
+    assert '使用 <span class="aaz-name">Claude Code</span>' in tidy("<h3>使用 Claude Code</h3>")
     assert tidy("<h3><code>a — b</code> — 說明</h3>") == "<h3><code>a — b</code>\u00a0— 說明</h3>"
 
 
@@ -848,6 +879,30 @@ def test_a_long_lesson_opens_with_its_first_section_and_one_line_for_the_others(
     anchored = _lesson("一", "二", "三", paragraphs=10).replace("<h2", '<p><a id="old" name="older"></a></p>\n<h2')
     for short in (_lesson("一", "二", paragraphs=30), _lesson("一", "二", "三", paragraphs=3), anchored):
         assert hooks.fold_sections(short, locale="zh-TW") == short
+
+
+def test_the_shared_chapters_open_their_core_terms_and_exercises(tmp_path):
+    # All three tracks start with these four chapters. Everything else still waits for a tap.
+    import markdown
+    from mkdocs.config import load_config
+
+    config = load_config(str(ROOT / "mkdocs.yml"), docs_dir=str(tmp_path))
+    needed = {"": ("核心", "動手練習"), ".zh-Hans": ("核心", "动手练习"), ".en": ("core terms", "hands-on exercises|^practice:")}
+    for suffix, words in needed.items():
+        for name in ("00-foundations", "01-llm-basics", "02-prompt-engineering", "tools-and-skills", "05-claude-code-ecosystem"):
+            src = f"stages/{name}{suffix}.md"
+            raw = markdown.markdown(
+                (ROOT / src).read_text(encoding="utf-8"),
+                extensions=config["markdown_extensions"], extension_configs=config["mdx_configs"],
+            )
+            page = SimpleNamespace(url=f"stages/{name}/", file=SimpleNamespace(src_path=src))
+            page.content = hooks.on_page_content(raw, page=page, config=None, files=None)
+            hooks.on_page_context({}, page=page, config=None, nav=None)
+            sections = [(title.replace("\xb6", "").strip(), opened) for level, title, opened in _titles(page.content) if level == 2]
+            assert any(not opened for _, opened in sections[1:]), src
+            for word in words:
+                found = [opened for title, opened in sections if re.search(word, title, re.I)]
+                assert found == [name != "05-claude-code-ecosystem"], (src, word, sections)
 
 
 @pytest.mark.parametrize("body,opened", [
@@ -1025,6 +1080,8 @@ def test_the_back_link_on_the_examples_page_stays_on_the_home_page(src, url):
     ("練習 2：Few-Shot（給例子）", "[練習 2]：<wbr>[Few-Shot]<wbr>（給例子）"),
     ("Exercise 2 (Track C): Check first", "[Exercise 2] ([Track C]): Check first"),
     ("B4 — 接工具", "B4~— 接工具"),
+    ("路線 A — 用 Personal Agent", "[路線 A]~— [用 Personal Agent]"),
+    ("路線 A：用 Personal Agent", "[路線 A]：<wbr>[用 Personal Agent]"),
     ("反思（Reflexion / Self-Refine）", "反思<wbr>（Reflexion~/ [Self-Refine]）"),
     ("上線：Approval／Recovery", "上線：<wbr>Approval^／<wbr>Recovery"),
     ("Don’t stop: “read” it", "Don’t stop: “read” it"),
@@ -1046,6 +1103,10 @@ def test_the_built_page_gets_the_menu_breaks():
     for tag in ("span", "div"):
         html = f'<html lang="zh"><head></head><body><{tag} class="md-ellipsis">\n  要讓助手讀取我的檔案嗎？\n</{tag}></body></html>'
         assert "要讓助手讀取我的<wbr>" in hooks.on_post_page(html, page=page, config=config)
+    # The title of the open phone menu stays one piece, because that box is a flex box.
+    title = '<label class="md-nav__title" for="__nav_4">\n<span class="md-nav__icon md-icon"></span>\n路線 A — 用 Personal Agent\n</label>'
+    html = hooks.break_menu_labels_between_phrases(title)
+    assert re.search(r'</span><span>\s*<span class="aaz-menu-word">路線 A</span>.*用 Personal Agent</span>\s*</span></label>', html)
 
 
 def test_safari_can_break_the_home_page_and_the_line_under_a_title_after_a_comma():

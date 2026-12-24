@@ -1,5 +1,5 @@
 site_name: awesome-agentic-ai-zh
-site_description: A trilingual learning roadmap for agentic AI (English / 繁中 / 简中) — a shared foundation and three tracks to use an AI agent, develop with a coding agent, or build your own agentic workflow, with hands-on exercises and curated projects.
+site_description: A trilingual learning roadmap for agentic AI (English / 繁中 / 简中) — a shared foundation and three tracks to use a personal agent, use a coding agent, or build your own agent, with hands-on exercises and curated projects.
 site_url: https://wenyuchiou.github.io/awesome-agentic-ai-zh/
 repo_url: https://github.com/WenyuChiou/awesome-agentic-ai-zh
 repo_name: WenyuChiou/awesome-agentic-ai-zh
@@ -79,9 +79,12 @@ plugins:
           default: true
           name: 繁體中文
           build: true
+          # The first sentence of each home page. Search results and shared links show it.
+          site_description: 不管想用現成的 AI Agent、用 Coding Agent 改專案，還是自己寫一套流程，都能找到白話解說、第一個練習和下一步。
         - locale: en
           name: English
           build: true
+          site_description: Use a ready-made AI Agent, change a project with a coding agent, or write your own workflow. Find your first exercise and next step in plain language.
           nav_translations:
             首頁: Home
             專案說明: Project overview
@@ -97,9 +100,9 @@ plugins:
             接下來的規劃: What’s planned
             書本版: Book (Traditional Chinese)
             共用基礎: Foundations
-            路線 A — 直接用 AI Agent: Track A — Use an AI agent directly
+            路線 A — 用 Personal Agent: Track A — Use a personal agent
             A1–A4 — 交代、連接、Skill、流程: A1–A4 — Hand over, connect, Skill, workflow
-            路線 B — 用 Coding agent 開發: Track B — Develop with a coding agent
+            路線 B — 用 Coding Agent: Track B — Use a coding agent
             B1 — 改一行，再還原: B1 — Change one line, then undo it
             B2 — 改程式，跑測試: B2 — Change code, run tests
             B3 — 存規則，做 Skill: B3 — Save rules, make a Skill
@@ -110,7 +113,7 @@ plugins:
             Stage 2 — 提示詞設計: Stage 2 — Prompt Engineering
             Stage 3 — 工具、連接、技能與記憶: Stage 3 — Tools, connections, skills, and memory
             B、C 共用: Shared by B and C
-            路線 C — 自己建一套 Agentic Workflow: Track C — Build your own agentic workflow
+            路線 C — 自己做 Agent: Track C — Build your own agent
             C1 — 工具使用與第一個 Agent Loop: C1 — Tool Use & Your First Agent Loop
             C3 — 排流程: C3 — Arrange the workflow
             B4 — 接工具: B4 — Connect a tool
@@ -140,6 +143,7 @@ plugins:
         - locale: zh-Hans
           name: 简体中文
           build: true
+          site_description: 不管想用现成的 AI Agent、用 Coding Agent 改项目，还是自己写一套流程，都能找到通俗讲解、第一个练习和下一步。
           nav_translations:
             首頁: 首页
             專案說明: 项目说明
@@ -155,9 +159,9 @@ plugins:
             接下來的規劃: 接下来的规划
             書本版: 书本版（繁体中文）
             共用基礎: 共用基础
-            路線 A — 直接用 AI Agent: 路线 A — 直接用 AI Agent
+            路線 A — 用 Personal Agent: 路线 A — 用 Personal Agent
             A1–A4 — 交代、連接、Skill、流程: A1–A4 — 交代、连接、Skill、流程
-            路線 B — 用 Coding agent 開發: 路线 B — 用 Coding agent 开发
+            路線 B — 用 Coding Agent: 路线 B — 用 Coding Agent
             B1 — 改一行，再還原: B1 — 改一行，再还原
             B2 — 改程式，跑測試: B2 — 改程序，跑测试
             B3 — 存規則，做 Skill: B3 — 存规则，做 Skill
@@ -168,7 +172,7 @@ plugins:
             Stage 2 — 提示詞設計: Stage 2 — 提示词设计
             Stage 3 — 工具、連接、技能與記憶: Stage 3 — 工具、连接、技能与记忆
             B、C 共用: B、C 共用
-            路線 C — 自己建一套 Agentic Workflow: 路线 C — 自己建一套 Agentic Workflow
+            路線 C — 自己做 Agent: 路线 C — 自己做 Agent
             C1 — 工具使用與第一個 Agent Loop: C1 — 工具使用与第一个 Agent Loop
             C3 — 排流程: C3 — 排流程
             B4 — 接工具: B4 — 接工具
@@ -258,15 +262,15 @@ nav:
           - 模型訓練與調整（選讀）: resources/model-training-guide.md
       - Stage 2 — 提示詞設計: stages/02-prompt-engineering.md
       - Stage 3 — 工具、連接、技能與記憶: stages/tools-and-skills.md
-  - 路線 A — 直接用 AI Agent:
+  - 路線 A — 用 Personal Agent:
       - A1–A4 — 交代、連接、Skill、流程: branches/for-everyday-users.md
-  - 路線 B — 用 Coding agent 開發:
+  - 路線 B — 用 Coding Agent:
       - B1 — 改一行，再還原: tracks/cli/A1-cli-intro.md
       - B2 — 改程式，跑測試: tracks/cli/code-and-test.md
       - B3 — 存規則，做 Skill: tracks/cli/A2-cli-workflow.md
       - B4 — 接工具: stages/05-claude-code-ecosystem.md
       - B5 — 從需求跑到合併: tracks/cli/A3-cli-production.md
-  - 路線 C — 自己建一套 Agentic Workflow:
+  - 路線 C — 自己做 Agent:
       - C1 — 工具使用與第一個 Agent Loop: stages/03-tool-use-and-hello-agent.md
       - C2 — 查資料、記偏好:
           - C2 — 查資料、記偏好: stages/06-memory-rag.md
