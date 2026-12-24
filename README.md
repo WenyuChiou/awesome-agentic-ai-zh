@@ -61,9 +61,6 @@
 ### 共用基礎：Stage 0–3
 [試一次餐費報帳](stages/00-foundations.md#expense-practice)　用三筆餐費，請助手分開算出花了多少、能報多少。
 
-<details class="readme-fold" markdown="1">
-<summary>看 Stage 0–3 各章學什麼</summary>
-
 <div class="reader-route-table" role="region" tabindex="0" aria-label="共用基礎各章">
 <table align="center">
 <thead><tr><th scope="col" width="31%">章節</th><th scope="col">這章學什麼</th></tr></thead>
@@ -75,7 +72,6 @@
 </tbody>
 </table>
 </div>
-</details>
 
 <a id="track-a使用現成的-agent"></a><a id="track-a直接使用-ai-agent"></a><a id="-路線-a直接用-ai-agent"></a>
 ### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> 路線 A：用 Personal Agent

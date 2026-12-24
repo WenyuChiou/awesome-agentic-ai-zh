@@ -61,9 +61,6 @@
 ### 共用基础：Stage 0–3
 [试试报销餐费](stages/00-foundations.zh-Hans.md#expense-practice)　用三笔餐费，请助手分别算出花了多少、能报销多少。
 
-<details class="readme-fold" markdown="1">
-<summary>看 Stage 0–3 各章学什么</summary>
-
 <div class="reader-route-table" role="region" tabindex="0" aria-label="共用基础各章">
 <table align="center">
 <thead><tr><th scope="col" width="31%">章节</th><th scope="col">这章学什么</th></tr></thead>
@@ -75,7 +72,6 @@
 </tbody>
 </table>
 </div>
-</details>
 
 <a id="track-a使用现成的-agent"></a><a id="track-a直接使用-ai-agent"></a><a id="-路线-a直接用-ai-agent"></a>
 ### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> 路线 A：用 Personal Agent
