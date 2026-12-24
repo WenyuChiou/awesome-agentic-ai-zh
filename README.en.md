@@ -54,7 +54,7 @@ Rain ruins your park plans. The agent can check museum hours and prices. Even wi
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Course map
 All three tracks use the first four chapters. Skip what you know, [pick a task by role](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
 
-**How long?** At 5–8 hours a week, **Track A takes about 2 weeks, B 8–10 and C 16–22**, reading and retries included. Chapter times cover one pass.
+**How long?** At 5–8 hours a week, **Track A takes about 2 weeks, B 8–10 and C 16–22**, counting the foundation, reading and retries. Chapter times cover one pass.
 
 <a id="shared-foundations-stages-02"></a>
 ### Shared foundation: Stages 0–3

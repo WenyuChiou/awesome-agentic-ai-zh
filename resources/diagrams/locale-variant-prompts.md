@@ -73,8 +73,8 @@ node scripts/build-lesson-diagrams.cjs
 - 路線 C：`C1 → C2 → C3 → B、C 共用 → C4`。
 - 最後匯到選修與結業專題。五個角色可直接選讀。
 
-圖上把「B、C 共用」寫成「B＋C」。不得放週數、月份、每週時數、價格、版本、年份、GitHub stars 或其他容易漂移的指標。箭頭不得穿過文字、icon 或框線。
-附時程的社群分享圖另由 `scripts/build-social-card.cjs` 產生。
+英文圖把「B、C 共用」寫成「B + C」。不得放週數、月份、每週時數、價格、版本、年份、GitHub stars 或其他容易漂移的指標。箭頭不得穿過文字、icon 或框線。
+附時程和五種讀者的社群分享圖另由 `scripts/build-social-card.cjs` 產生。
 
 ---
 

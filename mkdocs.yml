@@ -79,9 +79,12 @@ plugins:
           default: true
           name: 繁體中文
           build: true
+          # The first sentence of each home page. Search results and shared links show it.
+          site_description: 不管想用現成的 AI Agent、用 Coding agent 改專案，還是自己寫一套流程，都能找到白話解說、第一個練習和下一步。
         - locale: en
           name: English
           build: true
+          site_description: Use a ready-made AI Agent, change a project with a coding agent, or write your own workflow. Find your first exercise and next step in plain language.
           nav_translations:
             首頁: Home
             專案說明: Project overview
@@ -140,6 +143,7 @@ plugins:
         - locale: zh-Hans
           name: 简体中文
           build: true
+          site_description: 不管想用现成的 AI Agent、用 Coding agent 改项目，还是自己写一套流程，都能找到通俗讲解、第一个练习和下一步。
           nav_translations:
             首頁: 首页
             專案說明: 项目说明

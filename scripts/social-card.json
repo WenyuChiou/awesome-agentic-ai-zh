@@ -1,0 +1,23 @@
+{
+  "zh-TW": {
+    "file": "social-preview.png", "font": "Noto Sans CJK TC", "nameSize": 31, "roleSize": 26,
+    "title": [["AI Agent", 78], ["學習路徑", 71]], "subtitle": "三條路線，找到你的路", "hours": "每週 5–8 小時，含共用基礎",
+    "base": ["共用基礎"], "shared": ["B、C", "共用"], "unit": "",
+    "routes": [["直接用助手", "約 2 週"], ["開發寫程式", "8–10 週"], ["自己建流程", "16–22 週"]],
+    "for": "適合", "readers": ["研究人員", "開發者", "教師", "知識工作者", "日常使用者"]
+  },
+  "zh-Hans": {
+    "file": "social-preview.zh-Hans.png", "font": "Noto Sans CJK SC", "nameSize": 31, "roleSize": 26,
+    "title": [["AI Agent", 78], ["学习路径", 71]], "subtitle": "三条路线，找到你的路", "hours": "每周 5–8 小时，含共用基础",
+    "base": ["共用基础"], "shared": ["B、C", "共用"], "unit": "",
+    "routes": [["直接用助手", "约 2 周"], ["开发写程序", "8–10 周"], ["自己建流程", "16–22 周"]],
+    "for": "适合", "readers": ["研究人员", "开发者", "教师", "知识工作者", "日常用户"]
+  },
+  "en": {
+    "file": "social-preview.en.png", "font": "Noto Sans CJK TC", "nameSize": 28, "roleSize": 22,
+    "title": [["AI Agent Learning Path", 68]], "subtitle": "Three tracks, find your path", "hours": "5–8 hours a week, basics included",
+    "base": ["Shared", "basics"], "shared": ["B + C", "shared"], "unit": "weeks",
+    "routes": [["Use an agent", "~2"], ["Code with AI", "8–10"], ["Build a workflow", "16–22"]],
+    "for": "For", "readers": ["Researchers", "Developers", "Teachers", "Knowledge workers", "Everyday users"]
+  }
+}

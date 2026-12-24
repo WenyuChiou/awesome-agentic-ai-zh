@@ -14,6 +14,8 @@ from urllib.parse import unquote, urlsplit
 
 DEFAULT_BASE_PATH = "/awesome-agentic-ai-zh/"
 DEFAULT_SITE_URL = "https://wenyuchiou.github.io/awesome-agentic-ai-zh/"
+# The build moves each translated picture into the folder of its language and gives all three this name.
+SHARE_PICTURE = "resources/ui/social/social-preview.png"
 EXPECTED_ALTERNATES = {"zh-TW", "zh-Hans", "en", "x-default"}
 FORBIDDEN_SCHEMES = {"javascript", "vbscript"}
 IGNORED_TEXT_TAGS = {"code", "pre", "script", "style"}
@@ -37,6 +39,7 @@ class PageData:
     literal_emphasis: list[str] = field(default_factory=list)
     unparsed_details_markdown: list[str] = field(default_factory=list)
     run_together: list[str] = field(default_factory=list)
+    share_picture: str = ""
 
 
 class PageParser(HTMLParser):
@@ -67,6 +70,8 @@ class PageParser(HTMLParser):
             self.data.refs.extend(url_values)
             if len(url_values) > 1:
                 self.data.duplicate_url_attributes.append(f"<{tag}> {key}")
+        if tag == "meta" and values.get("property") == ["og:image"]:
+            self.data.share_picture = next(iter(values.get("content", [])), "")
         rel = next(iter(values.get("rel", [])), None)
         if tag == "link" and rel == "alternate":
             hreflang = next(iter(values.get("hreflang", [])), None)
@@ -223,6 +228,12 @@ def audit_site(
                     f"{relative}: hreflang {language!r} points to {actual_href!r}, "
                     f"expected {wanted_href!r}"
                 )
+        picture = ("" if wanted_lang == "zh-TW" else wanted_lang + "/") + SHARE_PICTURE
+        wanted_picture = site_url.rstrip("/") + "/" + picture
+        if data.share_picture != wanted_picture:
+            problems.append(f"{relative}: share picture is {data.share_picture!r}, expected {wanted_picture!r}")
+        elif not (site / picture).is_file():
+            problems.append(f"{relative}: share picture is not in the site: {picture}")
         for raw in data.refs:
             scheme = urlsplit(raw).scheme.lower()
             if scheme in FORBIDDEN_SCHEMES:

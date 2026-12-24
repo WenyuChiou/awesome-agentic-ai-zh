@@ -31,7 +31,7 @@ function routeOf(id) {
   return id[0];
 }
 
-function bannerText(lang, { art, size: [width, height], nodes, paths, cards, clear, subtitle, circles, stations }) {
+function bannerText(lang, { art, size: [width, height], nodes, paths, cards, clear, subtitle, roles, circles, stations }) {
   const b = banner[lang];
   const en = lang === "en";
   const out = [];
@@ -43,6 +43,7 @@ function bannerText(lang, { art, size: [width, height], nodes, paths, cards, cle
 
   for (const [x, y, w, h, fill] of clear) out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`);
   text(subtitle.x, subtitle.y, b.subtitle.slice(0, subtitle.replace || undefined), subtitle.size, "#0b1138", 700, "start");
+  if (roles) text(roles.x, roles.y, b.roles, roles.size, NAVY);
 
   for (const [id, route, d] of paths)
     out.push(`<path data-edge="${id}" d="${d}" fill="none" stroke="${colors[route].line}" stroke-width="3.6" marker-end="url(#tip-${route})"/>`);

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{# A shared link shows the same picture as the GitHub page, in the language of the page. #}
+{% block extrahead %}
+  {% if page %}
+    {# The site build moves each translated picture into the folder of its language.
+       The theme calls Simplified Chinese “zh”. #}
+    {% set cards = {
+      "zh-TW": ["", "AI Agent 學習路徑，三條路線各要幾週：直接用助手、開發寫程式、自己建流程"],
+      "zh": ["zh-Hans/", "AI Agent 学习路径，三条路线各要几周：直接用助手、开发写程序、自己建流程"],
+      "en": ["en/", "AI Agent Learning Path, with the weeks each track takes: Use an agent, Code with AI, Build a workflow"]
+    } %}
+    {% set folder, alt = cards[config.theme.language] %}
+    {# The menu calls the home page “Home”, so a shared link uses its heading instead. #}
+    {% set title = (page.toc | first).title if nav.homepage and page.url == nav.homepage.url else page.title %}
+    {% set about = page.meta.description if page.meta and page.meta.description else config.site_description %}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ config.site_name }}">
+    <meta property="og:title" content="{{ title | striptags | e }}">
+    <meta property="og:description" content="{{ about | e }}">
+    <meta property="og:url" content="{{ page.canonical_url }}">
+    <meta property="og:image" content="{{ config.site_url }}{{ folder }}resources/ui/social/social-preview.png">
+    <meta property="og:image:width" content="2560">
+    <meta property="og:image:height" content="1280">
+    <meta property="og:image:alt" content="{{ alt }}">
+    <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
+{% endblock %}

@@ -81,6 +81,7 @@ def _page(
     lang: str,
     *,
     href: str = "asset.txt",
+    picture: str | None = None,
     alternate_overrides: dict[str, str] | None = None,
 ) -> str:
     links = {
@@ -94,7 +95,10 @@ def _page(
         f'<link rel="alternate" hreflang="{item}" href="{destination}">'
         for item, destination in links.items()
     )
-    return f'<html lang="{lang}"><head>{alternates}</head><body><a href="{href}">x</a></body></html>'
+    if picture is None:
+        picture = links.get(lang, SITE_URL) + audit.SHARE_PICTURE
+    share = f'<meta property="og:image" content="{picture}">'
+    return f'<html lang="{lang}"><head>{alternates}{share}</head><body><a href="{href}">x</a></body></html>'
 
 
 def _good_site(tmp_path: Path) -> Path:
@@ -104,6 +108,8 @@ def _good_site(tmp_path: Path) -> Path:
         target.mkdir(parents=True)
         (target / "index.html").write_text(_page(lang), encoding="utf-8")
         (target / "asset.txt").write_text("ok", encoding="utf-8")
+        (target / audit.SHARE_PICTURE).parent.mkdir(parents=True)
+        (target / audit.SHARE_PICTURE).write_text("ok", encoding="utf-8")
         search = target / "search"
         search.mkdir()
         (search / "search_index.json").write_text(json.dumps({"docs": []}), encoding="utf-8")
@@ -313,6 +319,29 @@ def test_dangerous_first_duplicate_href_cannot_hide_from_audit(tmp_path: Path) -
     problems = audit.audit_site(site, base_path="/docs/", site_url=SITE_URL)
     assert any("duplicate URL attribute on <a> href" in item for item in problems)
     assert any("forbidden active-content" in item for item in problems)
+
+
+@pytest.mark.parametrize(
+    "picture",
+    [
+        "",
+        audit.SHARE_PICTURE,
+        SITE_URL + audit.SHARE_PICTURE,  # the Traditional Chinese one
+        SITE_URL + "resources/ui/social/social-preview.en.png",  # its name in the repository
+    ],
+)
+def test_every_page_shares_the_picture_of_its_own_language(tmp_path: Path, picture: str) -> None:
+    site = _good_site(tmp_path)
+    (site / "en" / "index.html").write_text(_page("en", picture=picture), encoding="utf-8")
+    problems = audit.audit_site(site, base_path="/docs/", site_url=SITE_URL)
+    assert len(problems) == 1 and f"share picture is {picture!r}" in problems[0]
+
+
+def test_a_share_picture_must_be_in_the_site(tmp_path: Path) -> None:
+    site = _good_site(tmp_path)
+    (site / "en" / audit.SHARE_PICTURE).unlink()
+    problems = audit.audit_site(site, base_path="/docs/", site_url=SITE_URL)
+    assert len(problems) == 1 and "share picture is not in the site" in problems[0]
 
 
 def test_hreflang_destination_and_x_default_must_match_page(tmp_path: Path) -> None:

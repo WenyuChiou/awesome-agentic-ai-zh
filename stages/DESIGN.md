@@ -216,14 +216,17 @@ README 的三條路線、總時程和每一段的一句話直接看得到，表�
 複製／執行 `starter.py`，一次只改一件事並重跑測試；不要求先抄空白檔案或整份重寫。
 
 三語 banner 是本次明確核准的動畫 SVG 例外，畫布是 `1672×1012`。共用基礎畫成一個大圓，拉出三條路線。
-B 和 C 中間匯進「B＋C」圓圈，再各自接到 B5 和 C4。每一站有圖示和編號，最後匯到選修與結業專題。
+B 和 C 中間匯進「B、C 共用」圓圈，再各自接到 B5 和 C4。每一站有圖示和編號，最後匯到選修與結業專題。
 圖上不放週數、月份、每週時數、價格、版本、年份或 stars；箭頭、文字、icon 與框線不得重疊。
 
 Banner 沿用原有的紙張質感、插圖風格與配色，由 `scripts/build-banner.py` 和 `scripts/roadmap-labels.json` 產生。
 18 秒循環中，光點依序走過共用基礎、A、B 和 C，收尾時五個角色同時淡亮，提醒讀者可按需求選讀。標題、卡片和接線固定。
 
-**社群分享圖另外畫。** `resources/ui/social/social-preview*.png` 由 `scripts/build-social-card.cjs` 產生，只留三條路線、
-站號、圖示和時程，縮成小圖也看得清楚。分享圖可以放週數，README 主圖不放。上傳到 GitHub 的 Social preview 要由維護者手動操作。
+**社群分享圖另外畫。** `resources/ui/social/social-preview*.png` 由 `scripts/build-social-card.cjs` 產生，字在 `scripts/social-card.json`。
+只留三條路線、站號、時程和五種讀者。畫面以留白為主，顏色只用在線條和重點字，縮成手機貼文的大小也讀得到路線和週數。
+五種讀者的圖示用同一種灰藍色，因為每種讀者都能選任何一條路線。分享圖可以放週數，README 主圖不放。
+
+文件站的每一頁都用這張圖當連結預覽（`docs/overrides/main.html`）。GitHub 的 Social preview 要由維護者手動上傳。
 
 三份 PNG 從同版 SVG 內嵌的原圖解碼輸出，沿用原檔名；減少動態模式只顯示這張原圖。README 的 banner 下方不再放靜態圖或文件站捷徑，避免首屏重複入口；文件站仍可從下方徽章與徽章下面的第一行進入。PNG 繼續供文件站的停止／播放控制、無 JavaScript 或系統偏好減少動態時的 fallback，以及 PDF 組稿。GitHub 是否播放必須以 README 嵌入實測，不能把檔案預覽等同 README；不支援時 SVG 本身仍須呈現完整靜態內容，不轉 GIF，也不提高圖片容量上限。
 

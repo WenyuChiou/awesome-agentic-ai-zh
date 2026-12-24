@@ -65,15 +65,19 @@ ROLE_DROP, STRIP_DROP = 43, 70
 # Both big nodes are circles (x, y, width, height, radius). The shared stages are
 # the start of every route, and the hub meets the original role lines on its right.
 # strip: the part that is redrawn. wrench: centre-aligned square crop.
-def place(*, paper, right, wrench, subtitle, strip, top=738):
+# roles: the line above the role cards, only where it needs redrawing.
+def place(*, paper, right, wrench, subtitle, strip, top=738, roles=None):
     x, y, size = wrench
     return dict(paper=paper, base=(22, 368, 264, 264, 132), hub=(right - 216, 392, 216, 216, 108),
-        wrench=(x, y + STRIP_DROP, size), subtitle=subtitle, strip=(36, top + STRIP_DROP, strip - 38, 896 - top))
+        wrench=(x, y + STRIP_DROP, size), subtitle=subtitle, roles=roles, strip=(36, top + STRIP_DROP, strip - 38, 896 - top))
 
 
 PLACES = {
     "zh-TW": place(paper="#fefefe", right=1334, wrench=(454, 766, 98), strip=1155,
-        subtitle=dict(x=135.5, y=236, size=33, replace=1, clear=(133, 204, 36, 38))),
+        # The original had a Simplified Chinese comma and a thinner line above the cards,
+        # so the whole subtitle (replace=0) and that line are redrawn.
+        subtitle=dict(x=139, y=237.5, size=34.7, replace=0, clear=(133, 204, 360, 42)),
+        roles=dict(x=1524.5, y=193.5, size=28.6, clear=(1418, 164, 214, 38))),
     "zh-Hans": place(paper="#fefefe", right=1361, wrench=(475, 773, 92), strip=1155, top=746,
         subtitle=dict(x=131.5, y=242, size=33, replace=1, clear=(129, 210, 36, 38))),
     "en": place(paper="#fdfdfc", right=1348, wrench=(488, 761, 101), strip=1155,
@@ -201,7 +205,7 @@ BADGE = 45  # Radius of the round route icons in the strip.
 # Pin the compressed artwork payloads independently of overlay generation.
 ART_QUALITY = 92
 ART_HASHES = {
-    "zh-TW": "c21dfbb05079d3f23a8136c6220f636b69f15be7c7b66f80f50c3f95f9ac8d6a",
+    "zh-TW": "a2a619c2b3ccbea40434c508e618f38be632c580b9881e4a3ab7558ae28258dd",
     "en": "869eb4e95996b27f84e2f86ac03634bfc68b552d332d24bd37aabe8a3524e62b",
     "zh-Hans": "67dd7c0cee488fd806a2916364e887aa8d499f05a774d8893bdaeca7b8d19b18",
 }
@@ -407,10 +411,12 @@ def import_original(locale):
         "nodes": nodes,
         "paths": [(name, route, paths[name]) for name, route, *_ in EDGES],
         "cards": {"boxes": card_boxes(locale), "wrench": place["wrench"], "badge": BADGE},
-        # The three general tips and the first words of the subtitle are being replaced.
-        "clear": [(*box, place["paper"]) for box in (place["strip"], place["subtitle"]["clear"])],
+        # The three general tips and part of the subtitle are being replaced.
+        "clear": [(*box, place["paper"]) for box in
+                  (place["strip"], *(place[name]["clear"] for name in ("subtitle", "roles") if place[name]))],
         "size": (WIDTH, HEIGHT),
         "subtitle": place["subtitle"],
+        "roles": place["roles"],
         "circles": {name: {**spec, "icons": [course_icon(icon) for icon in spec["icons"]]} for name, spec in CIRCLES.items()},
         "stations": {name: course_icon(icon) for name, icon in STATIONS.items()},
     }
