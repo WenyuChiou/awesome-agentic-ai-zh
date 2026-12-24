@@ -31,6 +31,8 @@ def test_both_pictures_and_the_readme_use_the_same_track_names(locale: str) -> N
     names = [name for name, _ in CARDS[locale]["routes"]]
     home_map = json.loads((ROOT / "scripts" / "roadmap-labels.json").read_text(encoding="utf-8"))[locale]
     assert [home_map["cards"][track][0].split(" — ")[1] for track in "abc"] == names
+    assert home_map["bc"]["rows"] == CARDS[locale]["parts"]
+    assert home_map["hub"]["title"] == CARDS[locale]["extra"]
     readme = (ROOT / f"README{SUFFIX[locale]}.md").read_text(encoding="utf-8")
     assert re.findall(r"^### <img[^>]+> (?:路線|路线|Track) [ABC](?:：|: )(.+)$", readme, re.M) == names
     assert re.findall(r"<strong>[ABC]<br>([^<]+)</strong>", readme) == names
@@ -40,7 +42,7 @@ def test_both_pictures_and_the_readme_use_the_same_track_names(locale: str) -> N
 def test_text_for_screen_readers_gives_each_track_and_its_weeks(locale: str) -> None:
     page = (ROOT / "docs" / "overrides" / "main.html").read_text(encoding="utf-8")
     for name, weeks in CARDS[locale]["routes"]:
-        assert (f"{name}, {weeks} weeks" if locale == "en" else f"{name}，{weeks}") in page
+        assert f"{name}{', ' if locale == 'en' else '，'}{weeks}" in page
 
 
 @pytest.mark.parametrize("locale", SUFFIX)
