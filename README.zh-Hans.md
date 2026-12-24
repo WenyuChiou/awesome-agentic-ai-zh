@@ -46,7 +46,7 @@
 <tbody>
 <tr><td nowrap><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>用 Personal Agent</strong></td><td>现成的个人助手，例如 <a href="https://muse.ai/">Meta Muse</a> 这类 App。先<a href="branches/for-everyday-users.zh-Hans.md#reminder-practice">把一条消息整理成提醒草稿</a>，不用写代码。</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>用 Coding Agent</strong></td><td>会在你的文件夹里改文件的助手，例如 Claude Code、Codex。先<a href="tracks/cli/A1-cli-intro.zh-Hans.md">改一行，再还原</a>，不用先会写代码。</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>自己做 Agent</strong></td><td>自己写程序，把步骤接成 Agentic Workflow（工作流程）。先到 C1 做一个<a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">会回答“台北几度”的小工具</a>。第一次写程序，先看<a href="resources/first-python.zh-Hans.md#developer-tools">开发前准备</a>。</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>自己做 Agent</strong></td><td>自己写程序，把步骤接成 <strong>Agentic Workflow</strong>（工作流程）。先到 C1 做一个<a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">会回答“台北几度”的小工具</a>。第一次写程序，先看<a href="resources/first-python.zh-Hans.md#developer-tools">开发前准备</a>。</td></tr>
 </tbody>
 </table>
 </div>

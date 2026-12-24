@@ -825,7 +825,9 @@ PREVIOUS_TRACK_TITLES = {
 @pytest.mark.parametrize("locale", PREVIOUS_TRACK_TITLES)
 def test_links_to_the_previous_track_titles_still_land(locale: str) -> None:
     suffix = "" if locale == "zh-TW" else f".{locale}"
-    for name in ("index", "PROGRESS", "README"):
+    # The contributor list has one page for all three languages.
+    pages = ("index", "PROGRESS", "README") + (("CONTRIBUTORS",) if locale == "zh-TW" else ())
+    for name in pages:
         text = (ROOT / f"{name}{suffix}.md").read_text(encoding="utf-8")
         for title in PREVIOUS_TRACK_TITLES[locale]:
             # GitHub starts the link with a hyphen where a title starts with a picture.

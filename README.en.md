@@ -44,7 +44,7 @@ Rain ruins your park plans. The agent can check museum hours and prices. Even wi
 <tbody>
 <tr><td><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>Use a personal agent</strong></td><td>A ready-made app like <a href="https://muse.ai/">Meta Muse</a>. First, <a href="branches/for-everyday-users.en.md#reminder-practice">draft a reminder from a message</a> (no code).</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>Use a coding agent</strong></td><td>Claude Code or Codex can edit your files. <a href="tracks/cli/A1-cli-intro.en.md">Change one line, then undo it</a> (no coding skills needed).</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>Build your own agent</strong></td><td>Design an agentic workflow in code. In C1, <a href="stages/03-tool-use-and-hello-agent.en.md">build a weather tool</a>. New to code? See <a href="resources/first-python.en.md#developer-tools">coding basics</a>.</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>Build your own agent</strong></td><td>Design an <strong>agentic workflow</strong> in code. In C1, <a href="stages/03-tool-use-and-hello-agent.en.md">build a weather tool</a>. New to code? See <a href="resources/first-python.en.md#developer-tools">coding basics</a>.</td></tr>
 </tbody>
 </table>
 </div>
@@ -120,7 +120,7 @@ A **coding agent** can read and edit files and run commands. On a computer, try 
 
 <a id="track-b-build-an-agent-from-scratch"></a><a id="-track-c-build-your-own-agentic-workflow"></a>
 ### <img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Track C: Build your own agent
-Check the temperature, write an alert, send it once you approve. That’s a **workflow**. Track C codes it into your agent.
+Check the temperature, write an alert, send it once you approve. That’s a **workflow**. Track C codes it as your own agent.
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters C1–C4</summary>
@@ -227,7 +227,7 @@ New word? See the [glossary](resources/glossary.en.md). First install? Use the [
 <table align="center">
 <thead><tr><th scope="col">Purpose</th><th scope="col">Resource</th><th scope="col">When to use it</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Start</th><td><a href="resources/setup-guide.en.md">Setup guide</a><br>⭐⭐⭐⭐⭐</td><td>Install your tools</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Start</th><td><a href="resources/setup-guide.en.md">Setup guide</a><br>⭐⭐⭐⭐⭐</td><td>Install tools</td></tr>
 <tr><td><a href="docs/HOW_TO_USE.en.md">How to do Track C exercises</a><br>⭐⭐⭐⭐⭐</td><td>Your first exercise</td></tr>
 <tr><td><a href="PROGRESS.en.md">Progress tracker</a><br>⭐⭐⭐⭐</td><td>Save your place</td></tr>
 </tbody>

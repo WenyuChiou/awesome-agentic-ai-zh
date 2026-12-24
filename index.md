@@ -117,7 +117,7 @@ Stage 0–3 是共用基礎。想用手機交代小事，選 A。想請助手改
 
 下雨了，你想把逛公園改成逛博物館。助手可以查哪幾間有開、票價多少。就算有購票權限，也得先問你要不要買票。
 
-**第一次接觸？** [從 Stage 0 認識 AI 代理人](stages/00-foundations.md){ target="_self" }。想用 [Meta Muse](https://muse.ai/) 這類個人助手（Personal Agent），選 A。想請 Coding Agent 改檔案、寫程式，選 B。想自己做 Agent，把步驟接成 Agentic Workflow（工作流程），選 C。
+**第一次接觸？** [從 Stage 0 認識 AI 代理人](stages/00-foundations.md){ target="_self" }。想用 [Meta Muse](https://muse.ai/) 這類個人助手（Personal Agent），選 A。想請 Coding Agent 改檔案、寫程式，選 B。想自己做 Agent，把步驟接成 **Agentic Workflow**（工作流程），選 C。
 
 [試一次餐費報帳](stages/00-foundations.md#expense-practice){ target="_self" }　用三筆餐費，請助手分開算出花了多少、能報多少。
 
