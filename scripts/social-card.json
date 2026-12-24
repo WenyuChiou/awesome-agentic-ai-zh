@@ -1,24 +1,24 @@
 {
   "zh-TW": {
-    "file": "social-preview.png", "font": "Noto Sans CJK TC", "nameSize": 23, "baseSize": 23, "roleSize": 23, "partSize": 16, "stop": 20, "room": 15,
+    "file": "social-preview.png", "font": "Noto Sans CJK TC", "nameSize": 24, "baseSize": 23, "roleSize": 23, "partSize": 16, "stop": 20, "room": 15,
     "title": [["AI Agent", 78], ["學習路徑", 71]], "subtitle": "三條路線，找到你的路",
-    "base": "共用基礎", "shared": "B、C 共用", "parts": ["設邊界", "調 Harness", "跑 Loop"], "extra": "共用選修", "track": "路線", "included": "含基礎",
+    "base": "共用基礎", "shared": "B、C 共用", "parts": ["設邊界", "調 Harness", "跑 Loop"], "extra": "共用選修", "stages": "Stage 0–3", "roles": "也可從角色開始", "track": "路線", "included": "含基礎",
     "routes": [["用 Personal Agent", "約 2 週"], ["用 Coding Agent", "8–10 週"], ["自己做 Agent", "16–22 週"]],
     "pace": "每週學習", "hours": "5–8 小時",
     "readers": ["研究人員", "開發者", "教師", "知識工作者", "日常使用者"]
   },
   "zh-Hans": {
-    "file": "social-preview.zh-Hans.png", "font": "Noto Sans CJK SC", "nameSize": 23, "baseSize": 23, "roleSize": 23, "partSize": 16, "stop": 20, "room": 15,
+    "file": "social-preview.zh-Hans.png", "font": "Noto Sans CJK SC", "nameSize": 24, "baseSize": 23, "roleSize": 23, "partSize": 16, "stop": 20, "room": 15,
     "title": [["AI Agent", 78], ["学习路径", 71]], "subtitle": "三条路线，找到你的路",
-    "base": "共用基础", "shared": "B、C 共用", "parts": ["设边界", "调 Harness", "跑 Loop"], "extra": "共用选修", "track": "路线", "included": "含基础",
+    "base": "共用基础", "shared": "B、C 共用", "parts": ["设边界", "调 Harness", "跑 Loop"], "extra": "共用选修", "stages": "Stage 0–3", "roles": "也可从角色开始", "track": "路线", "included": "含基础",
     "routes": [["用 Personal Agent", "约 2 周"], ["用 Coding Agent", "8–10 周"], ["自己做 Agent", "16–22 周"]],
     "pace": "每周学习", "hours": "5–8 小时",
     "readers": ["研究人员", "开发者", "教师", "知识工作者", "日常用户"]
   },
   "en": {
-    "file": "social-preview.en.png", "font": "Noto Sans CJK TC", "nameSize": 19, "baseSize": 16, "roleSize": 17, "partSize": 15, "stop": 17, "room": 13,
+    "file": "social-preview.en.png", "font": "Noto Sans CJK TC", "nameSize": 22, "baseSize": 16, "roleSize": 19, "partSize": 16, "stop": 18, "room": 13,
     "title": [["AI Agent Learning Path", 70]], "subtitle": "Three tracks, find your path",
-    "base": "Shared basics", "shared": "B + C shared", "parts": ["Boundaries", "Harness", "Loop"], "extra": "Optional", "track": "Track", "included": "basics included",
+    "base": "Shared basics", "shared": "B + C shared", "parts": ["Boundaries", "Harness", "Loop"], "extra": "Optional", "stages": "Stages 0–3", "roles": "Or start by role", "track": "Track", "included": "basics included",
     "routes": [["Use a personal agent", "~2 weeks"], ["Use a coding agent", "8–10 weeks"], ["Build your own agent", "16–22 weeks"]],
     "pace": "Every week", "hours": "5–8 hours",
     "readers": ["Researchers", "Developers", "Teachers", "Knowledge workers", "Everyday users"]

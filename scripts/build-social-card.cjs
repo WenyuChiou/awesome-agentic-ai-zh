@@ -2,7 +2,7 @@
  * Each route has its own colour, and purple marks what the routes share. The routes meet and lead to
  * five kinds of readers. The page stays white, so the colours carry the picture.
  * Every position follows the measured width of the words.
- * It stops when words overlap, leave their box or come too close to the edge.
+ * It stops when words overlap, leave their box or come too close to an icon or the edge.
  * The words are in social-card.json. The weeks include the shared stages, as in the README.
  * Needs Playwright and Noto Sans CJK Bold. The Latin font is in scripts/fonts.
  * Usage: node scripts/build-social-card.cjs (writes resources/ui/social/*.png, or into the folder in OUT) */
@@ -77,7 +77,7 @@ async function draw(card, width) {
 
   // Columns, from both sides inwards: the shared stages and the route cards on the left, the readers
   // on the right, the stops between.
-  const base = LEFT + 62, start = LEFT + 163, seats = 57 + await widest(card.readers, card.roleSize) + 15, desk = RIGHT - seats;
+  const base = LEFT + 62, start = LEFT + 163, seats = 57 + await widest(card.readers.flatMap(name => name.split(" ")), card.roleSize) + 15, desk = RIGHT - seats;
   const wide = 67 + await widest(card.routes.map(([name]) => name), card.nameSize) + 15;
   // The shared parts are purple boxes across the routes. Around them and the stops, the gaps are equal.
   const { stop, room } = card, narrow = 40, share = 22 + Math.max(await width(card.shared, card.partSize + 3, 800), 34 + await widest(card.parts, card.partSize));
@@ -101,9 +101,9 @@ async function draw(card, width) {
   // The first bit of line belongs to all three routes, so it has the colour of what they share.
   line(`M${base + 62} ${middle}H${base + 68}`, PURPLE.line);
   ring(base, middle, 62, PURPLE.paper, PURPLE.line);
-  add(`<g transform="translate(${base} ${middle - 27})" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M-19 9.5L0 19L19 9.5" stroke="${ORANGE.line}"/><path d="M-19 1.8L0 11.3L19 1.8" stroke="${GREEN.line}"/><path d="M0 -15.4L19 -6L0 3.4L-19 -6z" fill="${BLUE.line}" stroke="${BLUE.line}"/></g>`);
-  text(base, middle + 20, card.base, card.baseSize, PURPLE.ink, "middle", 800);
-  text(base, middle + 41, "Stage 0–3", 16, SLATE, "middle");
+  add(`<g transform="translate(${base} ${middle - 31})" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M-19 9.5L0 19L19 9.5" stroke="${ORANGE.line}"/><path d="M-19 1.8L0 11.3L19 1.8" stroke="${GREEN.line}"/><path d="M0 -15.4L19 -6L0 3.4L-19 -6z" fill="${BLUE.line}" stroke="${BLUE.line}"/></g>`);
+  text(base, middle + 16, card.base, card.baseSize, PURPLE.ink, "middle", 800);
+  text(base, middle + 37, card.stages, 16, SLATE, "middle");
   box(hub, middle - 34, share, LANES[2] - middle + 68, PURPLE.paper, PURPLE.line, 3);
   text(hub + share / 2, middle - 6, card.shared, card.partSize + 3, PURPLE.ink, "middle", 800);
   line(`M${hub + 14} ${middle + 7}H${hub + share - 14}`, PURPLE.edge, 1.6);
@@ -118,16 +118,19 @@ async function draw(card, width) {
     add(`<g data-icon="1" transform="translate(${meet - narrow / 2} ${n ? LANES[2] + 9 : LANES[0] - 9})" fill="none" stroke="${colour}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${sign}</g>`));
   // Chinese runs down the narrow box. English is turned on its side.
   if (/^\w/.test(card.extra)) add(`<text data-turned="1" transform="translate(${meet - narrow / 2 + 7} ${middle}) rotate(-90)" font-size="19" font-weight="800" fill="${PURPLE.ink}" text-anchor="middle">${card.extra}</text>`);
-  else [...card.extra].forEach((sign, n) => text(meet - narrow / 2, middle - 36 + n * 29, sign, 22, PURPLE.ink, "middle", 800));
+  else [...card.extra].forEach((sign, n) => text(meet - narrow / 2, middle + 8 + (n - (card.extra.length - 1) / 2) * 29, sign, 22, PURPLE.ink, "middle", 800));
 
-  // From there, lines lead to every kind of reader: each of them can pick any route.
+  // From there, lines lead to every kind of reader: each of them can pick any route, or start here.
+  // The lines leave the box one below another, and the outer ones turn first, so none covers another.
+  text(desk + 1, 164, card.roles, 17, SLATE);
   crowd.forEach(({ line: colour, ink, paper, edge }, n) => {
     const y = middle + (n - 2) * 65;
-    line(bend(meet + 2, middle, meet + 19, y, desk - 12, 13), colour);
+    line(bend(meet + 3, middle + (n - 2) * 8, meet + (n % 4 ? 26 : 14), y, desk - 12, 10), colour);
     add(`<path d="M${desk - 14} ${y - 7.5}L${desk - 2} ${y}L${desk - 14} ${y + 7.5}z" fill="${colour}"/>`);
     box(desk, y - 26, seats, 52, paper, edge, 2, 13);
     add(`<g data-icon="1" transform="translate(${desk + 13} ${y - 16.5}) scale(1.375)" fill="${colour}" stroke="${colour}" stroke-linecap="round" stroke-linejoin="round">${people[n]}</g>`);
-    text(desk + 57, y + card.roleSize * .362, card.readers[n], card.roleSize, ink);
+    card.readers[n].split(" ").forEach((value, k, all) =>
+      text(desk + 57, y + card.roleSize * .362 + (k - (all.length - 1) / 2) * (card.roleSize + 2), value, card.roleSize, ink));
   });
 
   // How long it takes. The numbers are what people compare, so the words around them are smaller.
@@ -152,7 +155,7 @@ async function draw(card, width) {
 // Runs in the page. Returns every place where words are too close to something.
 const problems = () => {
   const area = (e, trim = 0) => { const b = e.getBBox(); return { x: b.x, y: b.y + b.height * trim, r: b.x + b.width, b: b.y + b.height * (1 - trim) }; };
-  const hit = (p, q, room = 0) => p.x < q.r + room && q.x < p.r + room && p.y < q.b && q.y < p.b;
+  const hit = (p, q, room = 0, above = 0) => p.x < q.r + room && q.x < p.r + room && p.y < q.b + above && q.y < p.b + above;
   // Turned words and moved icons are measured where they end up on the page.
   const placed = (e, trim = 0) => { const b = e.getBoundingClientRect(); return { x: b.x + b.width * trim, y: b.y, r: b.right - b.width * trim, b: b.bottom }; };
   const words = [...document.querySelectorAll("#card text")].map(e => [e.textContent, e.dataset.turned ? placed(e, .16) : area(e, .16)]), found = [];
@@ -163,7 +166,7 @@ const problems = () => {
       const c = area(e);
       if (hit(p, c) && (p.x < c.x + 8 || p.r > c.r - 8 || p.y < c.y + 4 || p.b > c.b - 4)) found.push(`${a} / box`);
     }
-    for (const e of document.querySelectorAll("[data-icon]")) if (hit(p, placed(e), 4)) found.push(`${a} / icon`);
+    for (const e of document.querySelectorAll("[data-icon]")) if (hit(p, placed(e), 4, 4)) found.push(`${a} / icon`);
     for (const c of document.querySelectorAll("[data-node]")) {
       const [x, y, r] = ["cx", "cy", "r"].map(k => +c.getAttribute(k));
       const inside = [[p.x, p.y], [p.r, p.y], [p.x, p.b], [p.r, p.b]].filter(([u, v]) => Math.hypot(u - x, v - y) < r - 3).length;
