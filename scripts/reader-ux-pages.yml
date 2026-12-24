@@ -1864,10 +1864,10 @@ pages:
         zh-TW: {heading: "🎯 精選 Projects 與學習資源", anchor: -精選-projects-與學習資源}
         en: {heading: "🎯 Curated projects and learning resources", anchor: -curated-projects-and-learning-resources}
         zh-Hans: {heading: "🎯 精选项目与学习资源", anchor: -精选项目与学习资源}
-    # "required-reading" needed 12 before. The links to look up later are in "reference" now: 2 + 26.
+    # "required-reading" needed 12 before. The links to look up later are in "reference" now: 2 + 29.
     visible_section_minimums:
       required-reading: {min_links: 2}
-      reference: {min_links: 26}
+      reference: {min_links: 29}
       projects: {min_links: 35, min_ratings: 35}
     core_terms:
       section_id: core-terms
@@ -3058,10 +3058,10 @@ pages:
           zh-TW: {term: "Review", label: "審查（Review）"}
           en: {term: "Review", label: "Review"}
           zh-Hans: {term: "Review", label: "审查（Review）"}
-    # "required-reading" needed 4 before. The links for going further are in "three-questions" now: 2 + 4.
+    # "required-reading" needed 4 before. The links for going further are in "three-questions" now: 2 + 6.
     visible_section_minimums:
       required-reading: {min_links: 2}
-      three-questions: {min_links: 4}
+      three-questions: {min_links: 6}
       projects: {min_links: 19, min_ratings: 19}
     resource_group_rowspans: [4, 6, 4, 3, 2]
 

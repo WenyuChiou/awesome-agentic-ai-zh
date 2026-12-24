@@ -68,8 +68,12 @@ REMOTE_HTML_IMAGE_RE = re.compile(
     r"<img\b[^>]*\bsrc\s*=\s*([\"'])https?://.*?\1[^>]*>",
     re.IGNORECASE | re.DOTALL,
 )
-# A static badge carries its words in the address. The colour and style stay comparable.
-STATIC_BADGE_RE = re.compile(r"(?<=^https://img\.shields\.io/badge/)[^?]+-([a-z0-9]+)(?=\?|$)")
+# The badge that opens the site carries translated words in its address. Only these three count
+# as one. Every other badge, such as the license, must be the same in each language.
+SITE_BADGE_RE = re.compile(
+    r"(?<=^https://img\.shields\.io/badge/)(?:線上閱讀-立即開始|在线阅读-立即开始|docs-start_reading)-"
+    r"(?=2ea44f\?style=flat$)"
+)
 LOCAL_BANNER_IMAGE_RE = re.compile(
     r'(?P<embed>!\[[^\]\n]*\]\()'
     r'(resources/diagrams/(?:banner|branch-decision-tree)(?:\.en|\.zh-Hans)?)\.svg(?=\))'
@@ -134,7 +138,7 @@ def _external_urls(text: str, source: str) -> set[str]:
     # that leads there is translated. Treat only those exact addresses as equivalent.
     site = "https://wenyuchiou.github.io/awesome-agentic-ai-zh/"
     same = {f"{site}{locale}/{page}": site + page for locale in ("en", "zh-Hans") for page in ("", "about/")}
-    return {same.get(url, STATIC_BADGE_RE.sub(r"\1", url)) for url in urls}
+    return {same.get(url, SITE_BADGE_RE.sub("", url)) for url in urls}
 
 
 def _heading(text: str, source: str) -> str:

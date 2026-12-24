@@ -140,7 +140,7 @@ To **undo the change** (rollback), check that nobody else has edited that senten
 <td align="left">Plan mode reads files and lists steps; it edits after you agree</td>
 </tr>
 <tr>
-<td align="left">Use an open, Provider-flexible tool</td>
+<td align="left">Use an open-source, Provider-flexible tool</td>
 <td align="left"><a href="https://github.com/anomalyco/opencode"><img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt='' width="24" height="24" align="absmiddle" /> OpenCode</a></td>
 <td align="left">Keep Agent, Provider, and Router distinct</td>
 </tr>
