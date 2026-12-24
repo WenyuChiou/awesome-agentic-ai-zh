@@ -18,7 +18,7 @@ hide:
 
 # AI Agent 學習地圖
 
-不管想用現成的 **AI Agent**、用 Coding Agent 改專案，還是自己寫一套流程，都能找到白話解說、第一個練習和下一步。
+不管想用現成的 **AI Agent**、用 **Coding Agent** 改專案，還是自己寫一套流程，都能找到白話解說、第一個練習和下一步。
 
 <div class="aaz-start-actions" markdown="1">
 

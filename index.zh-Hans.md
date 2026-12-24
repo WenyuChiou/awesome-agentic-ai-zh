@@ -18,7 +18,7 @@ hide:
 
 # AI Agent 学习地图
 
-不管想用现成的 **AI Agent**、用 Coding Agent 改项目，还是自己写一套流程，都能找到通俗讲解、第一个练习和下一步。
+不管想用现成的 **AI Agent**、用 **Coding Agent** 改项目，还是自己写一套流程，都能找到通俗讲解、第一个练习和下一步。
 
 <div class="aaz-start-actions" markdown="1">
 

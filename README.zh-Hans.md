@@ -26,7 +26,7 @@
 <a id="-这份地图怎么用"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> 这份地图能帮你什么？
 
-不管想用现成的 **AI Agent**、用 Coding Agent 改项目，还是自己写一套流程，都能找到通俗讲解、第一个练习和下一步。
+不管想用现成的 **AI Agent**、用 **Coding Agent** 改项目，还是自己写一套流程，都能找到通俗讲解、第一个练习和下一步。
 
 这里也整理了[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)和[**免费课程**](resources/courses.zh-Hans.md)，让你参考别人的做法，解决工作或生活中遇到的问题。
 

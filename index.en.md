@@ -18,7 +18,7 @@ hide:
 
 # The AI Agent learning map
 
-Use a ready-made **AI Agent**, change a project with a coding agent, or write your own workflow. Find your first exercise and next step in plain language.
+Use a ready-made **AI Agent**, change a project with a **coding agent**, or write your own workflow. Find your first exercise and next step in plain language.
 
 <div class="aaz-start-actions" markdown="1">
 

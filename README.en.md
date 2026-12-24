@@ -19,13 +19,13 @@
 
 </div>
 
-> <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" align="absmiddle" alt=""> **Here to learn?** Read the [docs site](https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/). It works on phones too.<br>
+> <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" align="absmiddle" alt=""> **Here to learn?** Read the [docs site](https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/). Works on phones too.<br>
 > <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> **Here for the code?** Run an [example](examples/README.en.md#first-run). Offline tests are free.
 
 <a id="-what-does-this-map-help-you-do"></a><a id="what-does-this-map-help-you-do"></a>
 <a id="-how-to-use-this-roadmap"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> What will you learn?
-Use a ready-made **AI Agent**, change a project with a coding agent, or write your own workflow. Find your first exercise and next step in plain language.
+Use a ready-made **AI Agent**, change a project with a **coding agent**, or write your own workflow. Find your first exercise and next step in plain language.
 
 Also here: [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and [**free courses**](resources/courses.en.md).
 
