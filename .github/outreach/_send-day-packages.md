@@ -4,7 +4,7 @@
 >
 > **Stable facts checked 2026-12-22 UTC**:
 > - Trilingual: **繁中 (canonical) / English / 简中** — all three hand-maintained, not machine-translated
-> - Route: shared basics (Stages 0–3), then one of three tracks: use an AI agent directly, develop with a coding agent, or build your own agentic workflow. Role-based exercises sit alongside.
+> - Route: shared basics (Stages 0–3), then one of three tracks: use a personal agent, use a coding agent, or build your own agent. Role-based exercises sit alongside.
 > - **Curated resources and runnable examples** · MIT · CI lints links + anchors + banned-words on every PR
 > - Repo: https://github.com/WenyuChiou/awesome-agentic-ai-zh · Docs: https://wenyuchiou.github.io/awesome-agentic-ai-zh/
 > - Popularity numbers are intentionally omitted because they drift. Do not paste a cached star or traffic total.
@@ -47,7 +47,7 @@ Hi Hannibal046,
 
 Adding awesome-agentic-ai-zh to LLM Tutorials and Courses (move it if another spot fits better).
 
-It's a trilingual learning roadmap for agentic AI — Traditional Chinese (canonical), English, and Simplified Chinese, all three hand-maintained. Everyone starts with the same basics: what an agent is, how a model picks the next word, prompts, tools and Skills. Then you pick one of three tracks: use an assistant directly, develop with a coding agent, or build your own agentic workflow with retrieval, evals, and deployment. It has curated resources and small runnable examples. MIT licensed; CI checks links and anchors on every PR.
+It's a trilingual learning roadmap for agentic AI — Traditional Chinese (canonical), English, and Simplified Chinese, all three hand-maintained. Everyone starts with the same basics: what an agent is, how a model picks the next word, prompts, tools and Skills. Then you pick one of three tracks: use a personal agent, use a coding agent, or build your own agent with retrieval, evals, and deployment. It has curated resources and small runnable examples. MIT licensed; CI checks links and anchors on every PR.
 
 Thanks for maintaining Awesome-LLM.
 
@@ -64,7 +64,7 @@ Thanks for maintaining Awesome-LLM.
 ```markdown
 * awesome-agentic-ai-zh:
     * 地址:[https://github.com/WenyuChiou/awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh)
-    * 简介:三语(繁中 / English / 简中)agentic AI 学习地图。先读共用基础（Stage 0–3）,再从 3 条路线选一条：直接用 AI Agent、用 Coding agent 开发、自己建一套 Agentic Workflow。附分组整理的 curated 资源和可跑的范例。MIT。
+    * 简介:三语(繁中 / English / 简中)agentic AI 学习地图。先读共用基础（Stage 0–3）,再从 3 条路线选一条：用 Personal Agent、用 Coding Agent、自己做 Agent。附分组整理的 curated 资源和可跑的范例。MIT。
 ```
 
 **PR title**: `添加 awesome-agentic-ai-zh(三语 agentic AI 学习地图)到 7. LLM教程`
@@ -126,7 +126,7 @@ If a different section works better, happy to redirect. Thanks for maintaining a
 **Entry line**:
 
 ```markdown
-- [WenyuChiou/awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh) — agentic AI 的三语学习地图（繁中 / English / 简中）。先读共用基础，再从三条路线选一条：直接用 AI Agent、用 Coding agent 开发、自己建一套 Agentic Workflow。包含 curated 资源与可运行范例，采用 MIT。和 ai-guide 互补：ai-guide 找 project，这份找学习顺序。
+- [WenyuChiou/awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh) — agentic AI 的三语学习地图（繁中 / English / 简中）。先读共用基础，再从三条路线选一条：用 Personal Agent、用 Coding Agent、自己做 Agent。包含 curated 资源与可运行范例，采用 MIT。和 ai-guide 互补：ai-guide 找 project，这份找学习顺序。
 ```
 
 **PR title**: `添加 awesome-agentic-ai-zh(三语 agentic AI 学习地图)到「AI 学习路线」`
@@ -138,7 +138,7 @@ If a different section works better, happy to redirect. Thanks for maintaining a
 
 想把 [awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 加到「AI 学习路线」或「相关资源」section(放哪边你决定)。
 
-这份是 agentic AI 的三语学习地图（繁中 canonical / 简中 / English，三语手工维护，不是机翻）。先读共用基础，再从三条路线选一条：直接用 AI Agent、用 Coding agent 开发、自己建一套 Agentic Workflow。每条路线标了预估时程，每站写明入门条件与该读什么，并提供分组整理的 curated 资源，采用 MIT 协议。
+这份是 agentic AI 的三语学习地图（繁中 canonical / 简中 / English，三语手工维护，不是机翻）。先读共用基础，再从三条路线选一条：用 Personal Agent、用 Coding Agent、自己做 Agent。每条路线标了预估时程，每站写明入门条件与该读什么，并提供分组整理的 curated 资源，采用 MIT 协议。
 
 定位上和 ai-guide 互补,不是取代:ai-guide 是资源大全,这份补的是「该按什么顺序学」。常见读者是想学但不知道先学哪个的工程师,走完阶段后回 ai-guide 找具体 project 用。
 
@@ -187,7 +187,7 @@ If a different section works better, happy to redirect. Thanks for maintaining a
 **Entry line** (matches their `*   [Name](URL) - desc ![stars]` format):
 
 ```markdown
-*   [awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh) - Trilingual (Traditional Chinese / English / Simplified Chinese) learning roadmap for agentic AI: shared basics, then three tracks (use an agent, develop with a coding agent, build your own workflow), with curated resources and runnable examples. [![GitHub Repo stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?style=social)](https://github.com/WenyuChiou/awesome-agentic-ai-zh)
+*   [awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh) - Trilingual (Traditional Chinese / English / Simplified Chinese) learning roadmap for agentic AI: shared basics, then three tracks (use a personal agent, use a coding agent, build your own agent), with curated resources and runnable examples. [![GitHub Repo stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?style=social)](https://github.com/WenyuChiou/awesome-agentic-ai-zh)
 ```
 
 **PR title**: `Add awesome-agentic-ai-zh (trilingual agentic-AI learning roadmap) to Related`
@@ -199,7 +199,7 @@ Hi Jenqyang,
 
 Proposing awesome-agentic-ai-zh for the Related section — happy to move it wherever fits best, I wasn't sure which subsection is right.
 
-It's a trilingual learning roadmap for agentic AI: Traditional Chinese (canonical), English, and Simplified Chinese, all three hand-maintained rather than machine-translated. Everyone starts with the same basics, then picks one of three tracks: use an assistant directly, develop with a coding agent, or build your own agentic workflow with retrieval, evals, and deployment. It has curated resources and small runnable examples.
+It's a trilingual learning roadmap for agentic AI: Traditional Chinese (canonical), English, and Simplified Chinese, all three hand-maintained rather than machine-translated. Everyone starts with the same basics, then picks one of three tracks: use a personal agent, use a coding agent, or build your own agent with retrieval, evals, and deployment. It has curated resources and small runnable examples.
 
 The gap it fills: most agent lists, including yours, are catalogs you reach for once you know what you want. This is the "where do I start, and in what order" layer for people who don't yet. MIT licensed; CI checks links and anchors on every PR.
 

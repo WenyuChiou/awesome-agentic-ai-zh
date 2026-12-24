@@ -2,7 +2,7 @@
 
 > [繁體中文](./07-multi-agent-production.md) | [简体中文](./07-multi-agent-production.zh-Hans.md) | **English**
 
-> [← Shared by B and C](review-and-trim.en.md) · **Track C · Build your own agentic workflow** · Next: [Capstone](../CAPSTONE.en.md#track-b-project)
+> [← Shared by B and C](review-and-trim.en.md) · **Track C · Build your own agent** · Next: [Capstone](../CAPSTONE.en.md#track-b-project)
 
 <a id="stage-7--agent-production-engineering-testable-observable-stoppable-and-recoverable"></a>
 

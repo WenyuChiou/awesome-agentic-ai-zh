@@ -23,9 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_COMMIT = "46f80af72075f8eb9d2344879385a0792fe63800"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 LOCALES = {
-    "zh-TW": dict(suffix="", title="AI Agent 學習路徑", desc="先讀共用基礎 Stage 0–3：認識 Agent、語言模型、提示詞、工具與技能。再選一條路線。路線 A 用手機或網頁直接用助手，A1 到 A4 是交代事情、連接與權限、做成 Skill、串成流程。路線 B 用 Coding agent 開發，B1 到 B4 是改檔案、改程式、存規則、接工具。路線 C 自己建一套 Agentic Workflow，C1 到 C3 是工具與迴圈、記憶與 RAG、排流程。B 和 C 接著走同一段路：設邊界、調 Harness、跑 Loop。之後 B5 跑流程，C4 上線。三條路線最後匯集到共用選修：操作網頁、結業專題。也可直接選角色。"),
-    "en": dict(suffix=".en", title="AI Agent Learning Paths", desc="Start with the shared Stages 0–3: agents, language models, prompts, tools and skills. Then pick a track. Track A uses an agent on your phone or the web, from A1 to A4: hand over a task, connections and permissions, make a Skill, build a workflow. Track B develops with a coding agent, from B1 to B4: edit a file, edit code, save rules, connect a tool. Track C builds your own agentic workflow, from C1 to C3: tools and the loop, memory and RAG, arrange the workflow. B and C then share one stretch: set boundaries, tune the harness, run the loop. After that, B5 runs the full flow and C4 goes live. All three tracks end at the shared optional stops: operate web pages and the capstone. You can also start by role."),
-    "zh-Hans": dict(suffix=".zh-Hans", title="AI Agent 学习路径", desc="先读共用基础 Stage 0–3：认识 Agent、语言模型、提示词、工具与技能。再选一条路线。路线 A 用手机或网页直接用助手，A1 到 A4 是交代事情、连接与权限、做成 Skill、串成流程。路线 B 用 Coding agent 开发，B1 到 B4 是改文件、改程序、存规则、接工具。路线 C 自己建一套 Agentic Workflow，C1 到 C3 是工具与循环、记忆与 RAG、排流程。B 和 C 接着走同一段路：设边界、调 Harness、跑 Loop。之后 B5 跑流程，C4 上线。三条路线最后汇集到共用选修：操作网页、结业专题。也可直接选角色。"),
+    "zh-TW": dict(suffix="", title="AI Agent 學習路徑", desc="先讀共用基礎 Stage 0–3：認識 Agent、語言模型、提示詞、工具與技能。再選一條路線。路線 A 用 Personal Agent，在手機或網頁就能做，A1 到 A4 是交代事情、連接與權限、做成 Skill、串成流程。路線 B 用 Coding Agent，B1 到 B4 是改檔案、改程式、存規則、接工具。路線 C 自己做 Agent，C1 到 C3 是工具與迴圈、記憶與 RAG、排流程。B 和 C 接著走同一段路：設邊界、調 Harness、跑 Loop。之後 B5 跑流程，C4 上線。三條路線最後匯集到共用選修：操作網頁、結業專題。也可直接選角色。"),
+    "en": dict(suffix=".en", title="AI Agent Learning Paths", desc="Start with the shared Stages 0–3: agents, language models, prompts, tools and skills. Then pick a track. Track A uses a personal agent on your phone or the web, from A1 to A4: hand over a task, connections and permissions, make a Skill, build a workflow. Track B uses a coding agent, from B1 to B4: edit a file, edit code, save rules, connect a tool. Track C builds your own agent, from C1 to C3: tools and the loop, memory and RAG, arrange the workflow. B and C then share one stretch: set boundaries, tune the harness, run the loop. After that, B5 runs the full flow and C4 goes live. All three tracks end at the shared optional stops: operate web pages and the capstone. You can also start by role."),
+    "zh-Hans": dict(suffix=".zh-Hans", title="AI Agent 学习路径", desc="先读共用基础 Stage 0–3：认识 Agent、语言模型、提示词、工具与技能。再选一条路线。路线 A 用 Personal Agent，在手机或网页就能做，A1 到 A4 是交代事情、连接与权限、做成 Skill、串成流程。路线 B 用 Coding Agent，B1 到 B4 是改文件、改程序、存规则、接工具。路线 C 自己做 Agent，C1 到 C3 是工具与循环、记忆与 RAG、排流程。B 和 C 接着走同一段路：设边界、调 Harness、跑 Loop。之后 B5 跑流程，C4 上线。三条路线最后汇集到共用选修：操作网页、结业专题。也可直接选角色。"),
 }
 COLORS = {"common": "#626b79", "a": "#0668ff", "b": "#00965a", "c": "#ff8500", "hub": "#5820bd"}
 # B and C walk the same stretch in the middle: limits, the harness and the loop.
@@ -65,15 +65,19 @@ ROLE_DROP, STRIP_DROP = 43, 70
 # Both big nodes are circles (x, y, width, height, radius). The shared stages are
 # the start of every route, and the hub meets the original role lines on its right.
 # strip: the part that is redrawn. wrench: centre-aligned square crop.
-def place(*, paper, right, wrench, subtitle, strip, top=738):
+# roles: the line above the role cards, only where it needs redrawing.
+def place(*, paper, right, wrench, subtitle, strip, top=738, roles=None):
     x, y, size = wrench
     return dict(paper=paper, base=(22, 368, 264, 264, 132), hub=(right - 216, 392, 216, 216, 108),
-        wrench=(x, y + STRIP_DROP, size), subtitle=subtitle, strip=(36, top + STRIP_DROP, strip - 38, 896 - top))
+        wrench=(x, y + STRIP_DROP, size), subtitle=subtitle, roles=roles, strip=(36, top + STRIP_DROP, strip - 38, 896 - top))
 
 
 PLACES = {
     "zh-TW": place(paper="#fefefe", right=1334, wrench=(454, 766, 98), strip=1155,
-        subtitle=dict(x=135.5, y=236, size=33, replace=1, clear=(133, 204, 36, 38))),
+        # The original had a Simplified Chinese comma and a thinner line above the cards,
+        # so the whole subtitle (replace=0) and that line are redrawn.
+        subtitle=dict(x=139, y=237.5, size=34.7, replace=0, clear=(133, 204, 360, 42)),
+        roles=dict(x=1524.5, y=193.5, size=28.6, clear=(1418, 164, 214, 38))),
     "zh-Hans": place(paper="#fefefe", right=1361, wrench=(475, 773, 92), strip=1155, top=746,
         subtitle=dict(x=131.5, y=242, size=33, replace=1, clear=(129, 210, 36, 38))),
     "en": place(paper="#fdfdfc", right=1348, wrench=(488, 761, 101), strip=1155,
@@ -195,15 +199,15 @@ def card_boxes(locale):
     return {route: (round(x + width * index / 3), y, round(width / 3), height) for index, route in enumerate(ROUTES)}
 
 
-BADGE = 45  # Radius of the round route icons in the strip.
+BADGE, BADGE_X = 45, 65  # Round route icons in the strip: radius, and centre from the left of the section.
 
 
 # Pin the compressed artwork payloads independently of overlay generation.
 ART_QUALITY = 92
 ART_HASHES = {
-    "zh-TW": "c21dfbb05079d3f23a8136c6220f636b69f15be7c7b66f80f50c3f95f9ac8d6a",
-    "en": "869eb4e95996b27f84e2f86ac03634bfc68b552d332d24bd37aabe8a3524e62b",
-    "zh-Hans": "67dd7c0cee488fd806a2916364e887aa8d499f05a774d8893bdaeca7b8d19b18",
+    "zh-TW": "3f806def83c4852cf48fbad2e0cee8da1c1b65f5ebfe2c1b9fa0e7c44cab80c2",
+    "en": "cec75c554bdd458b014c03af04feb351d9bb715743f6b09b101e1fda9e88c7f9",
+    "zh-Hans": "ccee821a4ec801e34605d33b8b26b599cbfcca9691f54cdfabafbe61ac76bef5",
 }
 
 
@@ -252,7 +256,7 @@ FIXED_ICONS = {
 def icon_boxes(locale):
     boxes = {name: (x, y + ROLE_DROP, w, h) for name, (x, y, w, h) in FIXED_ICONS[locale].items()}
     for route, (x, y, _, h) in card_boxes(locale).items():
-        cx, cy = x + 74, y + h // 2
+        cx, cy = x + BADGE_X, y + h // 2
         boxes[f"card-{route}"] = {"a": (cx-17, cy-25, 34, 50), "b": (cx-3, cy+4, 26, 14), "c": (cx-47, cy-47, 94, 94)}[route]
     for name, (cx, cy) in circle_icons(locale).items():
         # Crop only the icon, so its movement never cuts the circle outline.
@@ -406,11 +410,13 @@ def import_original(locale):
     drawing = {
         "nodes": nodes,
         "paths": [(name, route, paths[name]) for name, route, *_ in EDGES],
-        "cards": {"boxes": card_boxes(locale), "wrench": place["wrench"], "badge": BADGE},
-        # The three general tips and the first words of the subtitle are being replaced.
-        "clear": [(*box, place["paper"]) for box in (place["strip"], place["subtitle"]["clear"])],
+        "cards": {"boxes": card_boxes(locale), "wrench": place["wrench"], "badge": BADGE, "center": BADGE_X},
+        # The three general tips and part of the subtitle are being replaced.
+        "clear": [(*box, place["paper"]) for box in
+                  (place["strip"], *(place[name]["clear"] for name in ("subtitle", "roles") if place[name]))],
         "size": (WIDTH, HEIGHT),
         "subtitle": place["subtitle"],
+        "roles": place["roles"],
         "circles": {name: {**spec, "icons": [course_icon(icon) for icon in spec["icons"]]} for name, spec in CIRCLES.items()},
         "stations": {name: course_icon(icon) for name, icon in STATIONS.items()},
     }

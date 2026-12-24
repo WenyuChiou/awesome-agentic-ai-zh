@@ -4,7 +4,7 @@
 
 <a id="a1--請助手改一行改錯了怎麼還原"></a><a id="a1--選一個-cli-agent安全地完成第一個小任務"></a>
 
-> <a href="../../stages/tools-and-skills.md">← Stage 3 工具與技能</a> · **路線 B · 用 Coding agent 開發** · [下一站：B2](code-and-test.md)
+> <a href="../../stages/tools-and-skills.md">← Stage 3 工具與技能</a> · **路線 B · 用 Coding Agent** · [下一站：B2](code-and-test.md)
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
@@ -51,7 +51,7 @@
 <table align="center">
 <thead><tr><th scope="col">什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">動手前</th><td><strong>Coding agent（程式開發助手）</strong></td><td>會進門動手的師傅，不只在電話裡給建議。</td><td>它能讀檔、改檔、執行指令。</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">動手前</th><td><strong>Coding Agent（程式開發助手）</strong></td><td>會進門動手的師傅，不只在電話裡給建議。</td><td>它能讀檔、改檔、執行指令。</td></tr>
 <tr><td><strong>工作資料夾（Workspace）</strong></td><td>這次讓它進哪個房間。</td><td>只開 <code>shopping-list</code>，別開整個桌面。</td></tr>
 <tr><td><strong>唯讀（Read-only）</strong></td><td>可以看，不能動。</td><td>先讓它找出錯在哪一行。</td></tr>
 </tbody>
@@ -136,7 +136,7 @@ README.txt 哪一行
 
 它應該說**第 4 行**。說明檔寫 `shoping.py`，資料夾裡的檔名是 `shopping.py`，少了一個 p。
 
-只看文字找不出這個錯，要打開資料夾對照檔名。這就是 Coding agent 比聊天 App 多做的事。
+只看文字找不出這個錯，要打開資料夾對照檔名。這就是 Coding Agent 比聊天 App 多做的事。
 
 <details markdown="1">
 <summary>唯讀也有漏洞嗎？</summary>
@@ -221,7 +221,7 @@ README.txt 哪一行
 
 星號代表這份教材的推薦度。先看跟你有關的五顆星就好。**沙箱**（Sandbox）會限制助手能碰哪些檔案。
 
-<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精選 Coding agent" data-stage-projects="true">
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精選 Coding Agent" data-stage-projects="true">
 <table align="center">
 <thead>
 <tr><th scope="col">分類</th><th scope="col">Project</th><th scope="col">推薦度</th><th scope="col">適合誰</th><th scope="col">先注意什麼</th></tr>

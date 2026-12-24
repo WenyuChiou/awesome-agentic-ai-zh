@@ -27,8 +27,8 @@ Add awesome-agentic-ai-zh — trilingual staged roadmap (LLM basics → multi-ag
 Adding **awesome-agentic-ai-zh** to the [learning/tutorials] section.
 
 What it is: a staged learning roadmap for agentic AI (not a flat list) —
-shared basics, then 3 tracks (use an agent directly, develop with a
-coding agent, build your own workflow), role-based exercises, curated
+shared basics, then 3 tracks (use a personal agent, use a
+coding agent, build your own agent), role-based exercises, curated
 projects, runnable examples. MIT.
 
 Why it fits this list: it's the "where do I start / in what order"
@@ -47,7 +47,7 @@ Rendered site: https://wenyuchiou.github.io/awesome-agentic-ai-zh/
 ## Suggested one-line list entry (match each list's existing format)
 
 ```
-- [awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh) — Trilingual staged roadmap: shared basics, then 3 tracks (use an agent, develop with a coding agent, build your own workflow) + curated projects. MIT.
+- [awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh) — Trilingual staged roadmap: shared basics, then 3 tracks (use a personal agent, use a coding agent, build your own agent) + curated projects. MIT.
 ```
 
 ## Don'ts

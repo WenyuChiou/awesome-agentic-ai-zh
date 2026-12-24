@@ -31,7 +31,7 @@ function routeOf(id) {
   return id[0];
 }
 
-function bannerText(lang, { art, size: [width, height], nodes, paths, cards, clear, subtitle, circles, stations }) {
+function bannerText(lang, { art, size: [width, height], nodes, paths, cards, clear, subtitle, roles, circles, stations }) {
   const b = banner[lang];
   const en = lang === "en";
   const out = [];
@@ -43,6 +43,7 @@ function bannerText(lang, { art, size: [width, height], nodes, paths, cards, cle
 
   for (const [x, y, w, h, fill] of clear) out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`);
   text(subtitle.x, subtitle.y, b.subtitle.slice(0, subtitle.replace || undefined), subtitle.size, "#0b1138", 700, "start");
+  if (roles) text(roles.x, roles.y, b.roles, roles.size, NAVY);
 
   for (const [id, route, d] of paths)
     out.push(`<path data-edge="${id}" d="${d}" fill="none" stroke="${colors[route].line}" stroke-width="3.6" marker-end="url(#tip-${route})"/>`);
@@ -77,8 +78,8 @@ function bannerText(lang, { art, size: [width, height], nodes, paths, cards, cle
 
   Object.entries(cards.boxes).forEach(([id, [x, y, w, h]], i) => {
     const { line, title } = colors[id];
-    const cx = x + 74, cy = y + h / 2, left = cx + cards.badge + 22;
-    if (i) out.push(`<path d="M${x} ${y + 20}V${y + h - 22}" stroke="#d6dce1" stroke-width="1.6"/>`);
+    const cx = x + cards.center, cy = y + h / 2, left = cx + cards.badge + 17;
+    if (i) out.push(`<path data-edge="card ${id}" d="M${x} ${y + 20}V${y + h - 22}" stroke="#d6dce1" stroke-width="1.6"/>`);
     if (id === "c") {
       const [sx, sy, side] = cards.wrench;
       out.push(`<clipPath id="badge"><circle cx="${cx}" cy="${cy}" r="${cards.badge + 1}"/></clipPath>` +
@@ -89,7 +90,7 @@ function bannerText(lang, { art, size: [width, height], nodes, paths, cards, cle
     }
     const [route, purpose] = b.cards[id][0].split(" — ");
     text(left, cy - 23, route, en ? 20 : 21, title, 700, "start");
-    text(left, cy + 9, purpose, en ? 23 : 26, NAVY, 700, "start");
+    text(left, cy + 9, purpose, en ? 22 : 25, NAVY, 700, "start");
     text(left, cy + 37, b.cards[id][1], en ? 16.5 : 18, "#33435c", 500, "start");
   });
 

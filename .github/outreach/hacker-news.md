@@ -29,8 +29,8 @@ reference, useless as a path if you don't already know what you don't
 know.
 
 Everyone starts with the same basics, then picks one of three tracks: use
-an AI agent directly (no code), develop with a coding agent, or build your
-own agentic workflow with retrieval, evals, and deployment. Each stop has
+a personal agent (no code), use a coding agent, or build your
+own agent with retrieval, evals, and deployment. Each stop has
 entry conditions and a self-check at the end, plus first exercises for five
 roles (researcher / developer / teacher / knowledge worker / everyday user).
 

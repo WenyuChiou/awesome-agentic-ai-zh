@@ -271,8 +271,8 @@ All optional. Handy when you write a Skill or connect an account.
 
 The ideas are the same. Only the place where you work is different.
 
-- **[Track A · Use an AI agent directly](../branches/for-everyday-users.en.md)** A phone is enough. About 2 weeks. Choose connectors, manage permissions and save what you often do as Skills. At the end, you’ll plan a dinner with friends from start to finish.
-- **[Track B · Develop with a coding agent](../tracks/cli/A1-cli-intro.en.md)** You need a computer, but you don’t have to know how to code. About 8–10 weeks. Have an assistant change files, run tests and connect tools. At the end, you’ll take one request all the way to a merge.
-- **[Track C · Build your own agentic workflow](03-tool-use-and-hello-agent.en.md)** You need a computer, and you’ll write Python. About 16–22 weeks. You decide when each step runs and when it stops. New to code? Start with [the setup page for beginners](../resources/first-python.en.md#developer-tools).
+- **[Track A · Use a personal agent](../branches/for-everyday-users.en.md)** A ready-made assistant. A phone is enough. About 2 weeks. Choose connectors, manage permissions and save what you often do as Skills. At the end, you’ll plan a dinner with friends from start to finish.
+- **[Track B · Use a coding agent](../tracks/cli/A1-cli-intro.en.md)** You need a computer, but you don’t have to know how to code. About 8–10 weeks. Have an assistant change files, run tests and connect tools. At the end, you’ll take one request all the way to a merge.
+- **[Track C · Build your own agent](03-tool-use-and-hello-agent.en.md)** You need a computer, and you’ll write Python. About 16–22 weeks. You decide when each step runs and when it stops. New to code? Start with [the setup page for beginners](../resources/first-python.en.md#developer-tools).
 
 The weeks assume 5–8 hours a week and include the four shared chapters. Not sure yet? Try A first. There’s nothing to install.

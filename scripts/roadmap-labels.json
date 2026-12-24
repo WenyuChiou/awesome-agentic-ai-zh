@@ -3,15 +3,15 @@
     "subtitle": "三條路線，找到你的路",
     "cards": {
       "a": [
-        "路線 A — 直接用助手",
+        "路線 A — 用 Personal Agent",
         "手機或網頁就能做"
       ],
       "b": [
-        "路線 B — 開發寫程式",
-        "用 Coding agent 改檔案"
+        "路線 B — 用 Coding Agent",
+        "讓它改檔案、寫程式"
       ],
       "c": [
-        "路線 C — 自己建流程",
+        "路線 C — 自己做 Agent",
         "做一套 Agentic Workflow"
       ]
     },
@@ -63,15 +63,15 @@
     "subtitle": "三条路线，找到你的路",
     "cards": {
       "a": [
-        "路线 A — 直接用助手",
+        "路线 A — 用 Personal Agent",
         "手机或网页就能做"
       ],
       "b": [
-        "路线 B — 开发写程序",
-        "用 Coding agent 改文件"
+        "路线 B — 用 Coding Agent",
+        "让它改文件、写程序"
       ],
       "c": [
-        "路线 C — 自己建流程",
+        "路线 C — 自己做 Agent",
         "做一套 Agentic Workflow"
       ]
     },
@@ -123,15 +123,15 @@
     "subtitle": "Three tracks, find your path",
     "cards": {
       "a": [
-        "A — Use an agent",
+        "A — Use a personal agent",
         "On your phone or the web"
       ],
       "b": [
-        "B — Code with an agent",
-        "Let it edit your files"
+        "B — Use a coding agent",
+        "Let it edit files and code"
       ],
       "c": [
-        "C — Build a workflow",
+        "C — Build your own agent",
         "Plan each step yourself"
       ]
     },

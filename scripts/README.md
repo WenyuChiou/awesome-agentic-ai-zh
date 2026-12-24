@@ -155,7 +155,7 @@ python scripts/release_manifest.py validate-pdfs \
 | `build-banner.py` | 首頁主圖（SVG 動畫和 PNG）。字在 `roadmap-labels.json` | 平常重跑只要 Python；`--png` 要 Pillow；`--import-original` 要 Chromium、Noto Sans CJK 和完整的 git 歷史 | `python scripts/build-banner.py --check` |
 | `build-role-map.py` | 把首頁角色圖的 PNG 做成會動的 SVG。先用上面的 `build-lesson-diagrams.cjs branch-decision-tree` 畫圖 | Python、Pillow | `python scripts/build-role-map.py --check` |
 | `build-dark-roadmap.py` | 網站深色模式的主圖 | Playwright、Chrome | 沒有自動比對，重跑後看圖 |
-| `build-social-card.cjs` | GitHub 社群分享圖（`resources/ui/social/`） | Node、Playwright、Noto Sans CJK | 沒有自動比對，重跑後看圖，再手動上傳到 GitHub 的 Social preview |
+| `build-social-card.cjs` | GitHub 和文件站的社群分享圖（`resources/ui/social/`）。字在 `social-card.json` | Node、Playwright、Noto Sans CJK Bold。英文字型 Plus Jakarta Sans 已放在 `fonts/`，用 SIL OFL 1.1 授權，不適用這個 repo 的 MIT | 字重疊、超出框線或太靠邊時會直接停下。再跑 `python -m pytest scripts/test_social_card.py -q` 核對週數和讀者，看過圖後手動上傳到 GitHub 的 Social preview |
 | `build-shopping-list.py` | B1–B5 用的買菜清單練習包（三個 ZIP） | Python | `python -m pytest scripts/test_shopping_list.py -q` |
 
 設計規則和每張教材圖的用途，寫在 [`locale-variant-prompts.md`](../resources/diagrams/locale-variant-prompts.md)。

@@ -4,7 +4,7 @@
 
 <a id="a3--讓-github-自動檢查連結"></a><a id="a3--把-cli-agent-接進安全的團隊流程"></a>
 
-> [← B、C 共用](../../stages/review-and-trim.md) · **路線 B · 用 Coding agent 開發** · 下一站：[結業專題](../../CAPSTONE.md#track-a-project)
+> [← B、C 共用](../../stages/review-and-trim.md) · **路線 B · 用 Coding Agent** · 下一站：[結業專題](../../CAPSTONE.md#track-a-project)
 
 家人說：「番茄明天就到期了，清單能不能提醒先用掉？」
 

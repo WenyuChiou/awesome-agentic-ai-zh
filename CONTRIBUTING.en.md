@@ -7,7 +7,7 @@ Thanks for considering a contribution. **This is a curated learning roadmap, not
 
 This repo is **designed for community-driven improvement** — one person can't keep pace with the AI agent ecosystem alone. The maintainer's quarterly review isn't enough; more eyes are needed.
 
-After the shared foundation (Stages 0–3), the catalog is split into **three tracks**: **Track A** (Use an AI agent directly, `branches/for-everyday-users`), **Track B** (Develop with a coding agent, `tracks/cli/` and `stages/05`), and **Track C** (Build your own agentic workflow, `stages/03`, `04`, `06` and `07`). When contributing, please say which track you're changing — each one has a different audience.
+After the shared foundation (Stages 0–3), the catalog is split into **three tracks**: **Track A** (Use a personal agent, `branches/for-everyday-users`), **Track B** (Use a coding agent, `tracks/cli/` and `stages/05`), and **Track C** (Build your own agent, `stages/03`, `04`, `06` and `07`). When contributing, please say which track you're changing — each one has a different audience.
 
 ## 🚪 First-time contribution: 5 easy starting points
 

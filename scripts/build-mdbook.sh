@@ -26,11 +26,11 @@ cat > "$SRC_DIR/SUMMARY.md" <<'EOF'
 - [Stage 2 — 提示詞設計](stages/02-prompt-engineering.md)
 - [Stage 3 — 工具、連接、技能與記憶](stages/tools-and-skills.md)
 
-# 路線 A — 直接用 AI Agent
+# 路線 A — 用 Personal Agent
 
 - [A1–A4 — 交代、連接、Skill、流程](branches/for-everyday-users.md)
 
-# 路線 B — 用 Coding agent 開發
+# 路線 B — 用 Coding Agent
 
 - [B1 — 改一行，再還原](tracks/cli/A1-cli-intro.md)
 - [B2 — 改程式，跑測試](tracks/cli/code-and-test.md)
@@ -40,7 +40,7 @@ cat > "$SRC_DIR/SUMMARY.md" <<'EOF'
 - [B、C 共用 — 挑錯與精簡規則](stages/review-and-trim.md)
 - [B5 — 從需求跑到合併](tracks/cli/A3-cli-production.md)
 
-# 路線 C — 自己建一套 Agentic Workflow
+# 路線 C — 自己做 Agent
 
 - [C1 — 工具使用與第一個 Agent Loop](stages/03-tool-use-and-hello-agent.md)
 - [C2 — 查資料、記偏好](stages/06-memory-rag.md)

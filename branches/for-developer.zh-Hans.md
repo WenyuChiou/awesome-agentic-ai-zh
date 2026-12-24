@@ -29,7 +29,7 @@
 
 第一次用 AI 助手？三条路都建议先读[共用基础 Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，约一周。
 
-已经天天在用 Coding agent？直接看[加一道检查](../stages/harness-and-loop.zh-Hans.md#harness)和 [B5 的完整流程](../tracks/cli/A3-cli-production.zh-Hans.md)。
+已经天天在用 Coding Agent？直接看[加一道检查](../stages/harness-and-loop.zh-Hans.md#harness)和 [B5 的完整流程](../tracks/cli/A3-cli-production.zh-Hans.md)。
 
 ## 🎯 学习目标
 

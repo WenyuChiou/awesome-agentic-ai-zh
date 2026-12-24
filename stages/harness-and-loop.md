@@ -87,7 +87,7 @@ git commit -m "Start"
 - 看到 `Ran 0 tests`：先執行 `cd shopping-list`，進到裡面那一層再跑。
 - 看到 `Author identity unknown`：先[設定作者名稱](../resources/first-python.md#first-commit-author)，再存一次。
 
-**手邊沒有 Coding agent？** 這一頁照樣能做完。練習 1 做第 ① 步的分類，練習 2 全部自己動手，練習 3 改做「換成程式怎麼寫」。
+**手邊沒有 Coding Agent？** 這一頁照樣能做完。練習 1 做第 ① 步的分類，練習 2 全部自己動手，練習 3 改做「換成程式怎麼寫」。
 
 自我檢查的第 1、3、4 項，改看 `guarded_loop.py` 印出來的字：
 

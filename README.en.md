@@ -4,7 +4,7 @@
 
 <div align="center" markdown="1">
 
-![Read the shared foundation, Stages 0–3, first. Then choose A to use an assistant directly, B to develop and write code, or C to build your own workflow. B and C share a section in the middle, and all three tracks end at the shared optional chapters. You can also pick a role exercise at any time.](resources/diagrams/banner.en.svg)
+![Read the shared foundation, Stages 0–3, first. Then choose A to use a personal agent, B to use a coding agent, or C to build your own agent. B and C share a section in the middle, and all three tracks end at the shared optional chapters. You can also pick a role exercise at any time.](resources/diagrams/banner.en.svg)
 
 # awesome-agentic-ai-zh
 
@@ -19,13 +19,13 @@
 
 </div>
 
-> <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" align="absmiddle" alt=""> **Here to learn?** Read the [docs site](https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/). It works on phones too.<br>
+> <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" align="absmiddle" alt=""> **Here to learn?** Read the [docs site](https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/). Works on phones too.<br>
 > <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> **Here for the code?** Run an [example](examples/README.en.md#first-run). Offline tests are free.
 
 <a id="-what-does-this-map-help-you-do"></a><a id="what-does-this-map-help-you-do"></a>
 <a id="-how-to-use-this-roadmap"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> What will you learn?
-Use a ready-made **AI Agent**, change a project with a coding agent, or write your own workflow. Find your first exercise and next step in plain language.
+Use a ready-made **AI Agent**, change a project with a **coding agent**, or write your own workflow. Find your first exercise and next step in plain language.
 
 Also here: [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and [**free courses**](resources/courses.en.md).
 
@@ -42,9 +42,9 @@ Rain ruins your park plans. The agent can check museum hours and prices. Even wi
 <table align="center">
 <thead><tr><th scope="col" width="31%">I want to…</th><th scope="col">Start here</th></tr></thead>
 <tbody>
-<tr><td><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>Use an AI agent directly</strong></td><td>Try an app like <a href="https://muse.ai/">Meta Muse</a> to <a href="branches/for-everyday-users.en.md#reminder-practice">draft a reminder from a message</a> (no code).</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>Develop or write code</strong></td><td>Ask a <strong>coding agent</strong> to edit files in your folder. First, <a href="tracks/cli/A1-cli-intro.en.md">change one line, then undo it</a>.</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>Build your own agentic workflow</strong></td><td>Design a workflow in code. In C1, <a href="stages/03-tool-use-and-hello-agent.en.md">build a small weather tool</a>. New to coding? See <a href="resources/first-python.en.md#developer-tools">coding basics</a>.</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>Use a personal agent</strong></td><td>A ready-made app like <a href="https://muse.ai/">Meta Muse</a>. First, <a href="branches/for-everyday-users.en.md#reminder-practice">draft a reminder from a message</a> (no code).</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>Use a coding agent</strong></td><td>Claude Code or Codex can edit your files. <a href="tracks/cli/A1-cli-intro.en.md">Change one line, then undo it</a> (no coding skills needed).</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>Build your own agent</strong></td><td>Design an <strong>agentic workflow</strong> in code. In C1, <a href="stages/03-tool-use-and-hello-agent.en.md">build a weather tool</a>. New to code? See <a href="resources/first-python.en.md#developer-tools">coding basics</a>.</td></tr>
 </tbody>
 </table>
 </div>
@@ -54,7 +54,7 @@ Rain ruins your park plans. The agent can check museum hours and prices. Even wi
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Course map
 All three tracks use the first four chapters. Skip what you know, [pick a task by role](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
 
-**How long?** At 5–8 hours a week, **Track A takes about 2 weeks, B 8–10 and C 16–22**, reading and retries included. Chapter times cover one pass.
+**How long?** At 5–8 hours a week, **Track A takes about 2 weeks, B 8–10 and C 16–22**, counting the foundation, reading and retries. Chapter times cover one pass.
 
 <a id="shared-foundations-stages-02"></a>
 ### Shared foundation: Stages 0–3
@@ -67,18 +67,18 @@ All three tracks use the first four chapters. Skip what you know, [pick a task b
 <table align="center">
 <thead><tr><th scope="col" width="31%">Chapter</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><a href="stages/00-foundations.en.md"><img class="course-symbol" src="resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""> <strong>0</strong><br>Meet AI agents</a></td><td><strong>Is a personal assistant an AI agent?</strong><br>See when it should ask you first.</td></tr>
-<tr><td><a href="stages/01-llm-basics.en.md"><img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> <strong>1</strong><br>Language models</a></td><td><strong>What’s the “brain” of an AI agent?</strong><br>Learn which answers need checking.</td></tr>
+<tr><td><a href="stages/00-foundations.en.md"><img class="course-symbol" src="resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""> <strong>0</strong><br>Meet AI agents</a></td><td><strong>Is a personal assistant an AI agent?</strong><br>See when it should ask first.</td></tr>
+<tr><td><a href="stages/01-llm-basics.en.md"><img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> <strong>1</strong><br>Language models</a></td><td><strong>What’s the “brain” of an AI agent?</strong><br>Learn which answers to check.</td></tr>
 <tr><td><a href="stages/02-prompt-engineering.en.md"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>2</strong><br>Writing prompts</a></td><td><strong>How do I explain what I need?</strong><br>Write a prompt for a relaxed Tokyo trip.</td></tr>
-<tr><td><a href="stages/tools-and-skills.en.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>3</strong><br>Tools, connections, skills, and memory</a></td><td><strong>How does the assistant know if you have eggs?</strong><br>Cook dinner to learn about tools, Model Context Protocol (<strong>MCP</strong>), <strong>Skills</strong> and <strong>memory</strong>.</td></tr>
+<tr><td><a href="stages/tools-and-skills.en.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>3</strong><br>Tools, connections, skills, and memory</a></td><td><strong>How does the assistant know if you have eggs?</strong><br>Cook dinner to learn tools, Model Context Protocol (<strong>MCP</strong>), <strong>Skills</strong> and <strong>memory</strong>.</td></tr>
 </tbody>
 </table>
 </div>
 </details>
 
-<a id="track-a-use-an-existing-agent"></a>
-### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Track A: Use an AI agent directly
-A phone or browser is enough.
+<a id="track-a-use-an-existing-agent"></a><a id="-track-a-use-an-ai-agent-directly"></a>
+### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Track A: Use a personal agent
+A **personal agent** is a ready-made assistant like Meta Muse, Grok Bot or ChatGPT. Use a phone or browser, no terminal.
 
 <details class="readme-fold" markdown="1">
 <summary>See stops A1–A4</summary>
@@ -90,15 +90,15 @@ A phone or browser is enough.
 <tr><td><a href="branches/for-everyday-users.en.md#reminder-practice"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A1</strong><br>Hand over a task</a></td><td><strong>Your friend didn’t say what time. Will the assistant guess?</strong><br>Check the draft: missing time marked, message unsent.</td></tr>
 <tr><td><a href="branches/for-everyday-users.en.md#agent-permissions"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A2</strong><br>Connections and permissions</a></td><td><strong>It wants to see your calendar. What should you allow?</strong><br>Find a dinner time for two. Skip permissions you don’t need.</td></tr>
 <tr><td><a href="branches/for-everyday-users.en.md#make-a-skill"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A3</strong><br>Make a Skill</a></td><td><strong>Do you explain every dinner plan from scratch?</strong><br>Save the steps as a Skill, then change the people and times.</td></tr>
-<tr><td><a href="branches/for-everyday-users.en.md#build-a-workflow"><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A4</strong><br>Build a workflow</a></td><td><strong>Can it plan a dinner from start to finish?</strong><br>Link four small steps. It stops when it should ask you.</td></tr>
+<tr><td><a href="branches/for-everyday-users.en.md#build-a-workflow"><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A4</strong><br>Build a workflow</a></td><td><strong>Can it plan a dinner from start to finish?</strong><br>Link four small steps. It stops when it should ask.</td></tr>
 </tbody>
 </table>
 </div>
 </details>
 
-<a id="track-a-get-work-done-with-a-cli-agent"></a>
-### <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> Track B: Develop with a coding agent
-A **coding agent** can read files, edit them and run commands. On your computer, try [B1](tracks/cli/A1-cli-intro.en.md) in a desktop app, an editor or a terminal (command-line interface, CLI).
+<a id="track-a-get-work-done-with-a-cli-agent"></a><a id="-track-b-develop-with-a-coding-agent"></a>
+### <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> Track B: Use a coding agent
+A **coding agent** can read and edit files and run commands. On a computer, try [B1](tracks/cli/A1-cli-intro.en.md) in a desktop app, an editor or a terminal (command-line interface, CLI).
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters B1–B5</summary>
@@ -108,9 +108,9 @@ A **coding agent** can read files, edit them and run commands. On your computer,
 <thead><tr><th scope="col" width="31%">Chapter</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
 <tr><td><a href="tracks/cli/A1-cli-intro.en.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>Change one line, then undo it</a></td><td><strong>Why can’t the command find the file?</strong><br>Let the assistant find the cause and fix that line.</td></tr>
-<tr><td><a href="tracks/cli/code-and-test.en.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>Change code, run tests</a></td><td><strong>Did the change break anything?</strong><br>The shopping list missed expired eggs. Fix it, then prove it with tests and Git.</td></tr>
+<tr><td><a href="tracks/cli/code-and-test.en.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>Change code, run tests</a></td><td><strong>Did the change break anything?</strong><br>The shopping list missed expired eggs. Fix it. Prove it with tests and Git.</td></tr>
 <tr><td><a href="tracks/cli/A2-cli-workflow.en.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>Save rules, make a Skill</a></td><td><strong>Do you have to repeat yourself?</strong><br>Save “run the tests” as a rule and your final check as a <strong>Skill</strong>.</td></tr>
-<tr><td><a href="stages/05-claude-code-ecosystem.en.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>Connect a tool</a></td><td><strong>Can it read recipes in another folder?</strong><br>Connect them with <strong>MCP</strong>, read-only. Check it can’t read the diary beside them.</td></tr>
+<tr><td><a href="stages/05-claude-code-ecosystem.en.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>Connect a tool</a></td><td><strong>Can it read recipes in another folder?</strong><br>Connect them read-only with <strong>MCP</strong>. Check it can’t read the diary beside them.</td></tr>
 <tr><td><a href="stages/harness-and-loop.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>Shared by B and C</strong><br>Boundaries, harness, and loop</a></td><td><strong>What can it do alone, and when should it ask?</strong><br>Adjust its settings.</td></tr>
 <tr><td><a href="tracks/cli/A3-cli-production.en.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>From request to merge</a></td><td><strong>How does a one-sentence request become a new version?</strong><br>Approve a plan, let GitHub test it, then decide whether to merge.</td></tr>
 </tbody>
@@ -118,9 +118,9 @@ A **coding agent** can read files, edit them and run commands. On your computer,
 </div>
 </details>
 
-<a id="track-b-build-an-agent-from-scratch"></a>
-### <img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Track C: Build your own agentic workflow
-Check the temperature, write an alert, send it once you approve. Those steps are a **workflow**. Track C connects them with code.
+<a id="track-b-build-an-agent-from-scratch"></a><a id="-track-c-build-your-own-agentic-workflow"></a>
+### <img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Track C: Build your own agent
+Check the temperature, write an alert, send it once you approve. That’s a **workflow**. Track C codes it as your own agent.
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters C1–C4</summary>
@@ -143,7 +143,7 @@ Check the temperature, write an alert, send it once you approve. Those steps are
 
 <a id="bc-shared"></a>
 ### Shared by B and C: boundaries, harness, and loop
-After B4 or C3, both tracks meet here. **Track B adjusts existing settings. Track C writes its own.**
+Both meet here after B4 or C3. **B adjusts settings. C writes its own.**
 
 <details class="readme-fold" markdown="1">
 <summary>See the four steps</summary>
@@ -151,7 +151,7 @@ After B4 or C3, both tracks meet here. **Track B adjusts existing settings. Trac
 - <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> [Set boundaries](stages/harness-and-loop.en.md#boundaries): will it ask before deleting a file?
 - <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> [Tune the harness](stages/harness-and-loop.en.md#harness): how do checks run every time?
 - <img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> [Run the loop](stages/harness-and-loop.en.md#loop): how many more tries?
-- <img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> [Get a second check](stages/review-and-trim.en.md#review), then [trim your rules](stages/review-and-trim.en.md#trim) for a newer model.
+- <img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> [Get a second check](stages/review-and-trim.en.md#review), then [trim your rules](stages/review-and-trim.en.md#trim) for a new model.
 </details>
 
 ### Optional: pick one after your track
@@ -227,14 +227,14 @@ New word? See the [glossary](resources/glossary.en.md). First install? Use the [
 <table align="center">
 <thead><tr><th scope="col">Purpose</th><th scope="col">Resource</th><th scope="col">When to use it</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Start</th><td><a href="resources/setup-guide.en.md">Setup guide</a><br>⭐⭐⭐⭐⭐</td><td>Install your tools</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Start</th><td><a href="resources/setup-guide.en.md">Setup guide</a><br>⭐⭐⭐⭐⭐</td><td>Install tools</td></tr>
 <tr><td><a href="docs/HOW_TO_USE.en.md">How to do Track C exercises</a><br>⭐⭐⭐⭐⭐</td><td>Your first exercise</td></tr>
 <tr><td><a href="PROGRESS.en.md">Progress tracker</a><br>⭐⭐⭐⭐</td><td>Save your place</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Learn</th><td><a href="resources/glossary.en.md">Glossary</a><br>⭐⭐⭐⭐⭐</td><td>Look up terms like Chain-of-Thought (CoT)</td></tr>
 <tr><td><a href="examples/README.en.md">Runnable examples</a><br>⭐⭐⭐⭐⭐</td><td>Run offline tests</td></tr>
-<tr><td><a href="resources/cookbook.en.md">Hands-on cookbook</a><br>⭐⭐⭐⭐</td><td>Create a Skill from an example</td></tr>
+<tr><td><a href="resources/cookbook.en.md">Hands-on cookbook</a><br>⭐⭐⭐⭐</td><td>Make a Skill from an example</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Look it up</th><td><a href="resources/README.en.md">Learning resources</a><br>⭐⭐⭐⭐⭐</td><td>Find guides by task</td></tr>

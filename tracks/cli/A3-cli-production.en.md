@@ -5,7 +5,7 @@
 <a id="a3--check-links-with-github"></a>
 <a id="a3--connect-a-cli-agent-to-a-safe-team-workflow"></a>
 
-> [← Shared by B and C](../../stages/review-and-trim.en.md) · **Track B · Develop with a coding agent** · Next: [Capstone](../../CAPSTONE.en.md#track-a-project)
+> [← Shared by B and C](../../stages/review-and-trim.en.md) · **Track B · Use a coding agent** · Next: [Capstone](../../CAPSTONE.en.md#track-a-project)
 
 “The tomatoes expire tomorrow. Can the list remind us to use them first?”
 

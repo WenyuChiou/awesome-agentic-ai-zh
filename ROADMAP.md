@@ -22,9 +22,9 @@
 
 三條路線都先走共用基礎 `Stage 0 → 1 → 2 → 3`，再各走各的。
 
-- **路線 A · 直接用 AI Agent**　`A1 → A2 → A3 → A4`。[核對過提醒草稿](branches/for-everyday-users.md#reminder-practice)，就能[用助手比價](CAPSTONE.md#track-a-project)，不用學終端機。
-- **路線 B · 用 Coding agent 開發**　`B1 → B2 → B3 → B4 → B、C 共用 → B5`。通過 B5，也能做「用助手比價」。
-- **路線 C · 自己建一套 Agentic Workflow**　`C1 → C2 → C3 → B、C 共用 → C4`。進階設計選修。通過 C4，就能[做一個比價工具](CAPSTONE.md#track-b-project)。
+- **路線 A · 用 Personal Agent**　`A1 → A2 → A3 → A4`。[核對過提醒草稿](branches/for-everyday-users.md#reminder-practice)，就能[用助手比價](CAPSTONE.md#track-a-project)，不用學終端機。
+- **路線 B · 用 Coding Agent**　`B1 → B2 → B3 → B4 → B、C 共用 → B5`。通過 B5，也能做「用助手比價」。
+- **路線 C · 自己做 Agent**　`C1 → C2 → C3 → B、C 共用 → C4`。進階設計選修。通過 C4，就能[做一個比價工具](CAPSTONE.md#track-b-project)。
 
 在哪一站卡住了？歡迎[告訴作者](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)，最好附上你卡在哪一步。
 

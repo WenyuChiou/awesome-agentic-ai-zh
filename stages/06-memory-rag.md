@@ -4,7 +4,7 @@
 
 <a id="stage-6--查資料記偏好"></a>
 
-> [← C1 工具與迴圈](03-tool-use-and-hello-agent.md) · **路線 C · 自己建一套 Agentic Workflow** · [下一站：C3 排流程](04-agent-frameworks.md)
+> [← C1 工具與迴圈](03-tool-use-and-hello-agent.md) · **路線 C · 自己做 Agent** · [下一站：C3 排流程](04-agent-frameworks.md)
 
 <!-- freshness: canonical=stages/06-memory-rag.md; verified_on=2026-12-16; scope=rag,retrieval,embeddings,vector-stores,memory,evaluation,project-status; max_age_days=90 -->
 

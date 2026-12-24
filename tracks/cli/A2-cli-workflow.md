@@ -4,7 +4,7 @@
 
 <a id="a2--換一則通知還要重講一次嗎"></a><a id="a2--讓-cli-agent-每次都照同一套方法做事"></a>
 
-> [← B2 改程式，跑測試](code-and-test.md) · **路線 B · 用 Coding agent 開發** · [下一站：B4 接工具](../../stages/05-claude-code-ecosystem.md)
+> [← B2 改程式，跑測試](code-and-test.md) · **路線 B · 用 Coding Agent** · [下一站：B4 接工具](../../stages/05-claude-code-ecosystem.md)
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 

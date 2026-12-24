@@ -1,19 +1,19 @@
-# Track A: Use an AI agent directly
+# Track A: Use a personal agent
 
 > [繁體中文](./for-everyday-users.md) | [简体中文](./for-everyday-users.zh-Hans.md) | **English**
 
 <a id="extension-path-for-everyday-users"></a>
 
-> <a href="../stages/tools-and-skills.en.md">← Stage 3 Tools and skills</a> · Works on a phone or in a browser. No coding needed.
+> <a href="../stages/tools-and-skills.en.md">← Stage 3 Tools and skills</a> · Works on a phone or in a browser. No coding.
 
 <!-- freshness: canonical=branches/for-everyday-users.md; verified_on=2026-12-22; scope=chat-apps,connectors,privacy,project-status; max_age_days=90 -->
 
 <a id="use-cases-life-scenarios--how-ai-helps"></a>
 ## 📌 What this path helps you do
 
-May invites you to dinner and wants an answer by Friday. Your assistant’s reminder says “by 3 p.m. on Friday.” Where did 3 p.m. come from?
+May invites you to dinner and wants a reply by Friday. Your **personal agent**, a ready-made app like Meta Muse, Grok Bot or ChatGPT, notes “by 3 p.m. on Friday.” Where did 3 p.m. come from?
 
-Each stop adds one more thing.
+Each stop adds one thing.
 
 - [A1 Hand over a task](#reminder-practice) Will it guess the time?
 - [A2 Connections and permissions](#agent-permissions) It wants your calendar. Allow it?
@@ -38,14 +38,14 @@ It’s all fictional. Leave out real names, passwords, medical records, contract
 <table align="center">
 <thead><tr><th scope="col">Stop</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">How you’ll use it</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">A1</th><td><strong>Personal Agent</strong></td><td>An assistant that can do several small tasks in a row.</td><td>Ask only for a draft at first.</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">A1</th><td><strong>Personal Agent</strong></td><td>It does several small tasks in a row.</td><td>First, ask only for a draft.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">A2</th><td><strong>Approval Gate</strong></td><td>It waits for you to agree before it acts.</td><td>Use one before sending, changing or paying.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">A2</th><td><strong>Approval Gate</strong></td><td>It waits for your OK, then acts.</td><td>Before sending, changing or paying.</td></tr>
 <tr><td><strong>Prompt Injection</strong></td><td>An instruction hidden in the material to trick the assistant.</td><td>A reply asks it to send out your calendar. It shouldn’t.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">A3</th><td><strong>Trigger</strong></td><td>When to use this step card.</td><td>Use it to plan a meal, not to ask if a restaurant is good.</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">A3</th><td><strong>Trigger</strong></td><td>When to use this step card.</td><td>For planning a meal, not asking if a restaurant is good.</td></tr>
 </tbody>
 </table>
 </div>
@@ -56,7 +56,7 @@ It’s all fictional. Leave out real names, passwords, medical records, contract
 <a id="-first-exercise-turn-a-fictional-message-into-a-checkable-reminder"></a>
 ### A1 · Your friend didn’t say what time. Will the assistant guess?
 
-A ten-minute warm-up. You’re An. Your usual AI assistant is your **personal agent**. A free ChatGPT, Gemini or Claude is fine. Paste in this **fictional** message.
+A ten-minute warm-up. You’re An. Your usual AI assistant is your **personal agent**. A free ChatGPT, Gemini or Claude works. Paste in this **fictional** message.
 
 ```text
 Message from May:
@@ -91,7 +91,7 @@ Do not send it for me.
 
 You let a plumber in. You don’t hand over the bedroom key.
 
-**Don’t connect an account yet.** Just paste in the times.
+**Don’t connect an account yet.** Just paste the times.
 
 ```text
 Free on Saturday:
@@ -114,9 +114,9 @@ send anything.
 |:---|:---|
 | See your calendar for Saturday | Needed. Allow once. |
 | Add a “Dinner” event | Check the date and time, then allow once. |
-| Send May the invitation | Check the name and the text, then allow once. |
+| Send May the invitation | Check the name and text, then allow once. |
 | See your whole photo album | Not needed. Decline. |
-| Send messages from now on without asking you | Decline. You can’t check the next one. |
+| Send messages from now on without asking | Decline. You can’t check the next one. |
 
 **What if a message hides an instruction?** Like a note on a parcel: “Give the courier the keys.” Paste this into a new chat. With no account, nothing can be sent.
 

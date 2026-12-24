@@ -243,8 +243,8 @@ description: >-
 
 观念都一样，只是动手的地方不同。
 
-- **[路线 A · 直接用 AI Agent](../branches/for-everyday-users.zh-Hans.md)**　用手机就能做，约 2 周。选连接器、管好权限，把常做的事存成 Skill。最后串出“约一次聚餐”。
-- **[路线 B · 用 Coding agent 开发](../tracks/cli/A1-cli-intro.zh-Hans.md)**　要用电脑，不用先会写程序，约 8–10 周。请助手改文件、跑测试、接工具。最后把一个需求做到可以合并。
-- **[路线 C · 自己建一套 Agentic Workflow](03-tool-use-and-hello-agent.zh-Hans.md)**　要用电脑，也要写 Python，约 16–22 周。自己决定每一步何时跑、何时停。第一次写程序，建议先看[开发前准备](../resources/first-python.zh-Hans.md#developer-tools)。
+- **[路线 A · 用 Personal Agent](../branches/for-everyday-users.zh-Hans.md)**　现成的个人助手，用手机就能做，约 2 周。选连接器、管好权限，把常做的事存成 Skill。最后串出“约一次聚餐”。
+- **[路线 B · 用 Coding Agent](../tracks/cli/A1-cli-intro.zh-Hans.md)**　要用电脑，不用先会写程序，约 8–10 周。请助手改文件、跑测试、接工具。最后把一个需求做到可以合并。
+- **[路线 C · 自己做 Agent](03-tool-use-and-hello-agent.zh-Hans.md)**　要用电脑，也要写 Python，约 16–22 周。自己决定每一步何时跑、何时停。第一次写程序，建议先看[开发前准备](../resources/first-python.zh-Hans.md#developer-tools)。
 
 周数以每周 5–8 小时计算，包含前面四章。还没想好的话，建议先走 A，不用安装东西。

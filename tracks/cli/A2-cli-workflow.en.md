@@ -5,7 +5,7 @@
 <a id="a2--make-cli-agents-follow-the-same-method-every-time"></a>
 <a id="a2--do-i-have-to-repeat-the-rule-for-every-notice"></a>
 
-> [← B2 Change code, run tests](code-and-test.en.md) · **Track B · Develop with a coding agent** · [Next: B4 Connect a tool](../../stages/05-claude-code-ecosystem.en.md)
+> [← B2 Change code, run tests](code-and-test.en.md) · **Track B · Use a coding agent** · [Next: B4 Connect a tool](../../stages/05-claude-code-ecosystem.en.md)
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 

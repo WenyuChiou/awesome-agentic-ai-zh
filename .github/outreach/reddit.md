@@ -27,8 +27,8 @@ and I'd like this sub to poke holes in the sequencing.
 
 - Shared basics first: what an agent is, how a model works, prompts, tools and
   Skills. No code needed.
-- Then 3 tracks: use an agent directly, develop with a coding agent, or build
-  your own workflow (Agent Loop → RAG/memory → graphs → evals and deployment).
+- Then 3 tracks: use a personal agent, use a coding agent, or build
+  your own agent (Agent Loop → RAG/memory → graphs → evals and deployment).
   Each stop has entry conditions + an end self-check.
 - First exercises for 5 roles (researcher / dev / teacher / knowledge worker /
   everyday user).

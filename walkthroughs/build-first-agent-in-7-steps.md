@@ -115,7 +115,7 @@ $env:ANTHROPIC_API_KEY = "sk-ant-..."
 - `langfuse`：記下助手做了哪些步驟（C4）。
 - `fastapi`、`uvicorn`、`pydantic`：把助手變成別的程式能呼叫的服務（C4）。
 
-**後面還會用到三樣。** B3 那一步要用 Coding agent，還沒有的話，照 [B1](../tracks/cli/A1-cli-intro.md#choose-cli) 選一個。用的不是 Claude Code？Skill 資料夾照 [B3 的表](../tracks/cli/A2-cli-workflow.md#cli-5)換。7.1 的評測工具要用 `npx`，裝好 [Node.js](https://nodejs.org/) 就有。7.4 要用 Docker。沒裝也沒關係，這三段可以先讀過，不用跑。
+**後面還會用到三樣。** B3 那一步要用 Coding Agent，還沒有的話，照 [B1](../tracks/cli/A1-cli-intro.md#choose-cli) 選一個。用的不是 Claude Code？Skill 資料夾照 [B3 的表](../tracks/cli/A2-cli-workflow.md#cli-5)換。7.1 的評測工具要用 `npx`，裝好 [Node.js](https://nodejs.org/) 就有。7.4 要用 Docker。沒裝也沒關係，這三段可以先讀過，不用跑。
 
 **大概花多少？** 依 2026-12-22 的[官方價目](https://platform.claude.com/docs/en/about-claude/pricing)，`claude-sonnet-5` 每百萬 tokens 的輸入和輸出費用是 `$2 / $10`。
 
