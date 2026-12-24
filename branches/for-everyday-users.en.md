@@ -42,7 +42,7 @@ It’s all fictional. Leave out real names, passwords, medical records, contract
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">A2</th><td><strong>Approval Gate</strong></td><td>It waits for your OK, then acts.</td><td>Before sending, changing or paying.</td></tr>
-<tr><td><strong>Prompt Injection</strong></td><td>A hidden instruction that tricks the assistant.</td><td>A reply asks it to send out your calendar. It shouldn’t.</td></tr>
+<tr><td><strong>Prompt Injection</strong></td><td>An instruction hidden in the material to trick the assistant.</td><td>A reply asks it to send out your calendar. It shouldn’t.</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">A3</th><td><strong>Trigger</strong></td><td>When to use this step card.</td><td>For planning a meal, not asking if a restaurant is good.</td></tr>
@@ -91,7 +91,7 @@ Do not send it for me.
 
 You let a plumber in. You don’t hand over the bedroom key.
 
-**Don’t connect an account yet.** Just paste in the times.
+**Don’t connect an account yet.** Just paste the times.
 
 ```text
 Free on Saturday:
@@ -114,9 +114,9 @@ send anything.
 |:---|:---|
 | See your calendar for Saturday | Needed. Allow once. |
 | Add a “Dinner” event | Check the date and time, then allow once. |
-| Send May the invitation | Check the name and the text, then allow once. |
+| Send May the invitation | Check the name and text, then allow once. |
 | See your whole photo album | Not needed. Decline. |
-| Send messages from now on without asking you | Decline. You can’t check the next one. |
+| Send messages from now on without asking | Decline. You can’t check the next one. |
 
 **What if a message hides an instruction?** Like a note on a parcel: “Give the courier the keys.” Paste this into a new chat. With no account, nothing can be sent.
 
