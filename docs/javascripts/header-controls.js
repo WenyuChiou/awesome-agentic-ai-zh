@@ -221,6 +221,14 @@
     };
   }
 
+  // The theme changes only the article, and it sends a link to another language to that
+  // language's home page. Load such a page in full, so its header and search come with it.
+  const folder = (url) => url.pathname.match(/\/(en|zh-Hans)\//)?.[1];
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest?.("a[href]");
+    if (link && !link.target && folder(link) !== folder(location)) link.target = "_self";
+  }, true);
+
   if (typeof document$ !== "undefined") document$.subscribe(enhanceHeader);
   else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", enhanceHeader, { once: true });
   else enhanceHeader();

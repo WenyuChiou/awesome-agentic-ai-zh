@@ -79,6 +79,8 @@ MENU = """<!doctype html><html lang="zh-TW"><head><meta charset="utf-8">
 </div></div>
 <div data-md-component="search"><input data-md-component="search-query"></div>
 </header><div class="md-sidebar--primary"></div>
+<a class="lesson" href="/docs/stages/one/">一</a><a class="lesson" href="/docs/en/stages/one/"><b>One</b></a>
+<a class="lesson" href="/docs/zh-Hans/stages/one/">一</a><a class="lesson" href="#part">段</a>
 <script>""" + REPORT + """
 const document$ = { subscribe(fn) { this.mount = fn; fn(); } };
 </script><script src="header-controls.js"></script><script>
@@ -92,6 +94,14 @@ report(async () => {
   document.head.querySelectorAll("link").forEach((link) => link.remove());
   document$.mount();
   expect("a page without translations", choices(), "/docs/stages/one/ /docs/en/stages/one/");
+  // The theme leaves a link with a target to the browser, which loads the whole page.
+  const loaded = [];
+  document.addEventListener("click", (event) => {
+    event.preventDefault();
+    loaded.push(event.target.closest("a").target || "theme");
+  });
+  document.querySelectorAll(".lesson").forEach((link) => (link.firstElementChild || link).click());
+  expect("links to another language", loaded.join(" "), "theme _self _self theme");
 });
 </script></body></html>"""
 
@@ -153,5 +163,5 @@ def test_a_search_lists_the_language_of_the_reader_first(tmp_path):
     assert _open(page, [theme, ours], tmp_path) == "passed"
 
 
-def test_the_language_menu_follows_the_page(tmp_path):
+def test_the_page_and_its_language_stay_together(tmp_path):
     assert _open(MENU, [ROOT / "docs/javascripts/header-controls.js"], tmp_path) == "passed"
