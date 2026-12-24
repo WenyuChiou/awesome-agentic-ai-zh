@@ -1432,10 +1432,24 @@ def shorten_track_tabs(output: str) -> str:
     return _TRACK_TAB.sub(r'\1 title="\4"\2\3\5', output)
 
 
+# The theme names its search worker in the settings it writes into every page.
+_SEARCH_WORKER = re.compile(
+    r'("search": "[^"]*assets/javascripts/workers/)(search\.[0-9a-f]+\.min\.js)(")'
+)
+
+
+def search_one_language(output: str, *, locale: str) -> str:
+    """Let a reader find pages in their own language, not the same page three times."""
+    return _SEARCH_WORKER.sub(
+        rf"\1search-one-language.js?language={locale}&theme=\2\3", output, count=1
+    )
+
+
 def on_post_page(output: str, *, page, config) -> str:
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     output = shorten_track_tabs(illustrate_sections(sanitize_theme_placeholders(output)))
     output = break_menu_labels_between_phrases(output)
+    output = search_one_language(output, locale=_locale_for_page(src, page.url))
     return add_locale_metadata(
         output, src_path=src, site_url=config.site_url, page_url=page.url
     )

@@ -1282,3 +1282,44 @@ def test_core_footers_keep_optional_lessons_in_the_sidebar(prefix: str) -> None:
     assert advanced.next_page is None
     assert training.next_page is two and rag.next_page is memory and memory.next_page is c3
     assert researcher.next_page is project
+
+
+THEME_SEARCH = "search.0a1b2c3d.min.js"
+
+
+def _page_with_search(site: Path, folder: str, lang: str) -> Path:
+    workers = site / "assets/javascripts/workers"
+    workers.mkdir(parents=True, exist_ok=True)
+    (workers / THEME_SEARCH).write_text("", encoding="utf-8")
+    (workers / "search-one-language.js").write_text("", encoding="utf-8")
+    up = "../" if folder else ""
+    settings = json.dumps({"base": ".", "search": f"{up}assets/javascripts/workers/{THEME_SEARCH}"})
+    page = site / folder / "index.html"
+    built = _page(lang).replace(
+        "</body>", f'<script id="__config" type="application/json">{settings}</script></body>'
+    )
+    page.write_text(built, encoding="utf-8")
+    return page
+
+
+@pytest.mark.parametrize("folder,lang", [("", "zh-TW"), ("en", "en"), ("zh-Hans", "zh-Hans")])
+def test_search_stays_in_the_language_of_the_page(tmp_path: Path, folder: str, lang: str) -> None:
+    site = _good_site(tmp_path)
+    page = _page_with_search(site, folder, lang)
+
+    def problems() -> list[str]:
+        return audit.audit_site(site, base_path="/docs/", site_url=SITE_URL)
+
+    theme_only = page.read_text(encoding="utf-8")
+    assert any("search does not stay in" in item for item in problems())
+
+    page.write_text(hooks.search_one_language(theme_only, locale=lang), encoding="utf-8")
+    assert problems() == []
+
+    other = "en" if lang != "en" else "zh-TW"
+    page.write_text(hooks.search_one_language(theme_only, locale=other), encoding="utf-8")
+    assert any("search does not stay in" in item for item in problems())
+
+    page.write_text(hooks.search_one_language(theme_only, locale=lang), encoding="utf-8")
+    (site / "assets/javascripts/workers" / THEME_SEARCH).unlink()
+    assert any("search cannot start" in item for item in problems())
