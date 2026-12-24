@@ -10,7 +10,7 @@ import sys
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 DEFAULT_BASE_PATH = "/awesome-agentic-ai-zh/"
 DEFAULT_SITE_URL = "https://wenyuchiou.github.io/awesome-agentic-ai-zh/"
@@ -166,6 +166,26 @@ def local_target(site: Path, page: Path, raw: str, base_path: str) -> Path | Non
     return (page.parent / path).resolve()
 
 
+THEME_SETTINGS_RE = re.compile(r'<script id="__config" type="application/json">(.*?)</script>', re.S)
+
+
+def search_problem(page: Path, lang: str) -> str | None:
+    """Every page starts a search that knows the language of the page."""
+    settings = THEME_SETTINGS_RE.search(page.read_text(encoding="utf-8"))
+    if not settings:
+        return "the settings of the theme are missing, so its search cannot be checked"
+    raw = json.loads(settings[1]).get("search", "")
+    address = urlsplit(raw)
+    asked = parse_qs(address.query)
+    worker = page.parent / address.path
+    if worker.name != "search-one-language.js" or asked.get("language") != [lang]:
+        return f"search is not set to {lang}: {raw!r}"
+    theme = asked.get("theme", [""])[0]
+    if not worker.is_file() or not theme or not (worker.parent / theme).is_file():
+        return f"search cannot start: {raw!r}"
+    return None
+
+
 def target_exists(target: Path) -> bool:
     return (target.exists() and target.is_file()) or (target / "index.html").is_file()
 
@@ -190,6 +210,8 @@ def audit_site(
         wanted_lang = expected_lang(page.relative_to(site).parts)
         if data.lang != wanted_lang:
             problems.append(f"{relative}: html lang={data.lang!r}, expected {wanted_lang!r}")
+        if search := search_problem(page, wanted_lang):
+            problems.append(f"{relative}: {search}")
         for snippet in data.unparsed_details_markdown:
             problems.append(
                 f"{relative}: unparsed Markdown inside <details>: {snippet!r}"

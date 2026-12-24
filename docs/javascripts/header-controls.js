@@ -110,6 +110,10 @@
       languagePanel.querySelectorAll("a[hreflang]").forEach((link) => {
         // Cross-locale navigation needs the matching document language and search index.
         link.target = "_self";
+        // Moving to another page keeps the header, so each choice has to follow the page.
+        const translation = document.head.querySelector(
+          'link[rel="alternate"][hreflang="' + link.hreflang + '"]');
+        if (translation) link.href = new URL(translation.href).pathname;
         if (link.hreflang.toLowerCase() === lang) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
       });
@@ -216,6 +220,15 @@
       themeObserver?.disconnect();
     };
   }
+
+  // The theme changes only the article, and it sends a link to another language to that
+  // language's home page. Load such a page in full, so its header and search come with it.
+  const folder = (url) => url.pathname.match(/\/(en|zh-Hans)\//)?.[1];
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest?.("a[href]");
+    if (!link || link.target || link.origin !== location.origin) return;
+    if (folder(link) !== folder(location)) link.target = "_self";
+  }, true);
 
   if (typeof document$ !== "undefined") document$.subscribe(enhanceHeader);
   else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", enhanceHeader, { once: true });
