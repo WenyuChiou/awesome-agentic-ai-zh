@@ -776,13 +776,14 @@ SDK 會執行指令，也會保存對話狀態，和只回文字的 API 不一�
 <tr><td><a href="https://github.com/alirezarezvani/claude-skills">claude-skills</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>找不同工作的例子。當參考就好，不是官方標準。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Plugins／Marketplaces</th><td><a href="https://github.com/anthropics/claude-plugins-official">claude-plugins-official</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>官方的 Plugin 目錄。想看結構，先從這裡開始。</td></tr>
+<tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">Plugins／Marketplaces</th><td><a href="https://github.com/anthropics/claude-plugins-official">claude-plugins-official</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>官方的 Plugin 目錄。想看結構，先從這裡開始。</td></tr>
 <tr><td><a href="https://github.com/anthropics/knowledge-work-plugins">knowledge-work-plugins</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看銷售、財務這類工作的 Plugin 各裝了什麼。</td></tr>
 <tr><td><a href="https://github.com/obra/superpowers-marketplace">superpowers-marketplace</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>很小的 Marketplace 範例。它只列清單，Plugin 放在別的 repo。</td></tr>
 <tr><td><a href="https://code.claude.com/docs/en/plugins/install">Claude Code · 安裝外掛</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>安裝前，先看來源和適用範圍。</td></tr>
 <tr><td><a href="https://github.com/rohitg00/awesome-claude-code-toolkit">awesome-claude-code-toolkit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>社群整理的 Agent、Skill、Hook 和範本。</td></tr>
 <tr><td><a href="https://code.claude.com/docs/en/plugins/create-marketplace">Claude Code · 分享外掛</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想分享給同事？先看 <code>marketplace.json</code> 怎麼列出外掛來源。</td></tr>
 <tr><td><a href="https://github.com/anthropics/claude-for-legal">claude-for-legal</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看一整套法律工作的 Plugin 怎麼分工，哪些要由人把關。</td></tr>
+<tr><td><a href="https://github.com/AL-Global-Org/martllm-claude-plugin">martllm-claude-plugin</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐</span></td><td>一個 plugin 只帶一個 MCP server 與一串 skills，用來產生商品圖與五秒商品影片。可以看單一用途的 skill 樹怎麼打包成 marketplace。<strong>限制</strong>：生成 API 付費、沒有免費額度；plugin 本身 MIT。2026-12-23 查核。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Subagents</th><td><a href="https://github.com/anthropics/claude-cookbooks">claude-cookbooks</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>官方的範例筆記本，練工具呼叫和多助手分工。</td></tr>

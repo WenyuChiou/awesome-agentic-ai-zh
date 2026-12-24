@@ -1886,7 +1886,7 @@ pages:
           zh-TW: {term: "Connector", label: "連接器（Connector）"}
           en: {term: "Connector", label: "Connector"}
           zh-Hans: {term: "Connector", label: "连接器（Connector）"}
-    resource_group_rowspans: [4, 8, 8, 7, 4, 4]
+    resource_group_rowspans: [4, 8, 8, 8, 4, 4]
 
   - id: stage-06
     canonical: stages/06-memory-rag.md
