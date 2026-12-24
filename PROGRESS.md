@@ -29,6 +29,7 @@
 ---
 
 <a id="track-a--只用-app"></a>
+<a id="路線-a--直接用-ai-agent"></a>
 ## 路線 A · 用 Personal Agent
 
 - [ ] 我能[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，確認助手沒猜時間、沒送出。（A1）
@@ -43,6 +44,7 @@
 <a id="track-a--cli-power-user"></a>
 
 <a id="track-a--讓助手讀檔和檢查修改"></a>
+<a id="路線-b--用-coding-agent-開發"></a>
 ## 路線 B · 用 Coding Agent
 
 想讓助手讀檔、改檔，從 B1 開始。
@@ -59,6 +61,7 @@
 ---
 
 <a id="track-b--agent-builder"></a>
+<a id="路線-c--自己建一套-agentic-workflow"></a>
 ## 路線 C · 自己做 Agent
 
 > 想自己打造助手？先讓它用一個工具，再試著把幾個步驟接成工作流程。

@@ -359,7 +359,7 @@ def test_json_schema_standard_name_is_not_split_by_an_expansion(locale: str) -> 
 
 
 # Hashes bind the six manually inspected originals; they are not semantic proof.
-REVIEWED_IMAGE_HASHES = {'resources/diagrams/model-lifecycle-to-agent.png': '8be9cadeecd4a46efb36c6b8d1fb8531921a6a7431c48e7205b740343e28ef89', 'resources/diagrams/model-lifecycle-to-agent.en.png': 'a47564944482b3375a8a14a9cd710beb3dc743f1d57c097e27ecd67245ad6247', 'resources/diagrams/model-lifecycle-to-agent.zh-Hans.png': 'a78c9c58ec51575e39a8dfaad65a5e30f242b1490bf1986506b91718c6647d34', 'resources/diagrams/banner.png': '3d2cf38e1330b5b6557d6cb4b81b562db216e1fc3c42fda4023a57b7054c0c87', 'resources/diagrams/banner.en.png': 'a92723ddc6be0d39cb5390f6e580d7191584eeb905d73e8308f11c841f99ebf2', 'resources/diagrams/banner.zh-Hans.png': 'b51acbff41579231920ae98ad7237fdb14ec224d50d671b695236512da9fd200'}
+REVIEWED_IMAGE_HASHES = {'resources/diagrams/model-lifecycle-to-agent.png': '8be9cadeecd4a46efb36c6b8d1fb8531921a6a7431c48e7205b740343e28ef89', 'resources/diagrams/model-lifecycle-to-agent.en.png': 'a47564944482b3375a8a14a9cd710beb3dc743f1d57c097e27ecd67245ad6247', 'resources/diagrams/model-lifecycle-to-agent.zh-Hans.png': 'a78c9c58ec51575e39a8dfaad65a5e30f242b1490bf1986506b91718c6647d34', 'resources/diagrams/banner.png': '3d2cf38e1330b5b6557d6cb4b81b562db216e1fc3c42fda4023a57b7054c0c87', 'resources/diagrams/banner.en.png': 'ede8e8fbb17aa4e4c101160264ec126ba2981a8456828a40a53076310f9c9deb', 'resources/diagrams/banner.zh-Hans.png': 'b51acbff41579231920ae98ad7237fdb14ec224d50d671b695236512da9fd200'}
 
 @pytest.mark.parametrize("path,expected", REVIEWED_IMAGE_HASHES.items())
 def test_first_image_label_inventory_stays_bound_to_reviewed_pixels(path: str, expected: str) -> None:

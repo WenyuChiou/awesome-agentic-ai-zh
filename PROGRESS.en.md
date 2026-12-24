@@ -30,6 +30,7 @@ You can work through all four chapters on a phone. Try the code examples if you 
 ---
 
 <a id="track-a--app-only"></a>
+<a id="track-a--use-an-ai-agent-directly"></a>
 ## Track A · Use a personal agent
 
 - [ ] I can [check a draft reminder](branches/for-everyday-users.en.md#reminder-practice) against its source. The assistant didn’t guess a time and nothing was sent. (A1)
@@ -45,6 +46,7 @@ Once you finish A1, you can [try the quote project](CAPSTONE.en.md#track-a-proje
 
 <a id="track-a--work-with-files-and-check-changes"></a>
 
+<a id="track-b--develop-with-a-coding-agent"></a>
 ## Track B · Use a coding agent
 
 Want an assistant to read and edit files? Start at B1.
@@ -62,6 +64,7 @@ Want an assistant to read and edit files? Start at B1.
 
 <a id="track-b--agent-builder"></a>
 
+<a id="track-c--build-your-own-agentic-workflow"></a>
 ## Track C · Build your own agent
 
 > Want to build your own assistant? Give it one tool first, then connect several steps into a workflow.

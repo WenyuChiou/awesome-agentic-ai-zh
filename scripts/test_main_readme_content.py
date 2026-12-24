@@ -815,6 +815,24 @@ def test_trilingual_links_and_stable_facts_match() -> None:
     assert rated["zh-TW"] == rated["en"] == rated["zh-Hans"]
 
 
+PREVIOUS_TRACK_TITLES = {
+    "zh-TW": ("路線-a{}直接用-ai-agent", "路線-b{}用-coding-agent-開發", "路線-c{}自己建一套-agentic-workflow"),
+    "zh-Hans": ("路线-a{}直接用-ai-agent", "路线-b{}用-coding-agent-开发", "路线-c{}自己建一套-agentic-workflow"),
+    "en": ("track-a{}use-an-ai-agent-directly", "track-b{}develop-with-a-coding-agent", "track-c{}build-your-own-agentic-workflow"),
+}
+
+
+@pytest.mark.parametrize("locale", PREVIOUS_TRACK_TITLES)
+def test_links_to_the_previous_track_titles_still_land(locale: str) -> None:
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    for name in ("index", "PROGRESS", "README"):
+        text = (ROOT / f"{name}{suffix}.md").read_text(encoding="utf-8")
+        for title in PREVIOUS_TRACK_TITLES[locale]:
+            # GitHub starts the link with a hyphen where a title starts with a picture.
+            link = "-" + title.format("-" if locale == "en" else "") if name == "README" else title.format("--")
+            assert re.search(rf'<a id="{re.escape(link)}"></a>\n###? ', text), (name, link)
+
+
 @pytest.mark.parametrize("page", PAGES.values())
 def test_homepage_is_shorter_without_deleting_key_terms(page: Path) -> None:
     text = _text(page)
@@ -869,6 +887,9 @@ def test_homepage_is_shorter_without_deleting_key_terms(page: Path) -> None:
     measured, aliases = re.subn(
         r'^<a id="-[^"]+"></a>\n(?=## )', "", measured, flags=re.MULTILINE,
     )
+    # The previous names of the three tracks, on the line that already holds their older links.
+    measured, track_aliases = re.subn(r'<a id="-[^"]+"></a>(?=\n### )', "", measured)
+    assert track_aliases == 3
     # Eleven sections, three tracks, four shared steps, two optional chapters, two background
     # rows, the capstone line and two lines for visitors. The map test checks the ones in tables.
     assert (images, aliases) == (25, 9)

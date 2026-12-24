@@ -240,6 +240,7 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
   </a></li>
 </ul>
 
+<a id="路线-a--直接用-ai-agent"></a>
 ### 路线 A · 用 Personal Agent
 
 <ul class="aaz-route-list aaz-catalog" role="list">
@@ -273,6 +274,7 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
   </a></li>
 </ul>
 
+<a id="路线-b--用-coding-agent-开发"></a>
 ### 路线 B · 用 Coding Agent
 
 <ul class="aaz-route-list aaz-catalog" role="list">
@@ -327,6 +329,7 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
   </a></li>
 </ul>
 
+<a id="路线-c--自己建一套-agentic-workflow"></a>
 ### 路线 C · 自己做 Agent
 
 <ul class="aaz-route-list aaz-catalog" role="list">

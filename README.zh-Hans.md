@@ -77,7 +77,7 @@
 </div>
 </details>
 
-<a id="track-a使用现成的-agent"></a><a id="track-a直接使用-ai-agent"></a>
+<a id="track-a使用现成的-agent"></a><a id="track-a直接使用-ai-agent"></a><a id="-路线-a直接用-ai-agent"></a>
 ### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> 路线 A：用 Personal Agent
 **Personal Agent** 是现成的个人助手，例如 Meta Muse、Grok Bot。用 ChatGPT 这类聊天 App 也能练。手机或网页就能做，不用学终端。
 
@@ -97,7 +97,7 @@
 </div>
 </details>
 
-<a id="track-a使用-cli-agent-把工作做完"></a><a id="track-b用-coding-agent-开发"></a>
+<a id="track-a使用-cli-agent-把工作做完"></a><a id="track-b用-coding-agent-开发"></a><a id="-路线-b用-coding-agent-开发"></a>
 ### <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> 路线 B：用 Coding Agent
 **Coding Agent** 是能读文件、改文件、执行指令的助手。需要一台电脑。到 [B1](tracks/cli/A1-cli-intro.zh-Hans.md) 试改一行，桌面程序或编辑器都能练。
 
@@ -121,7 +121,7 @@
 </div>
 </details>
 
-<a id="track-b从零打造-agent"></a><a id="track-c自己建一套-agentic-workflow"></a>
+<a id="track-b从零打造-agent"></a><a id="track-c自己建一套-agentic-workflow"></a><a id="-路线-c自己建一套-agentic-workflow"></a>
 ### <img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> 路线 C：自己做 Agent
 先查气温，再写通知，等你确认后才发出。这一连串步骤就是**工作流程（Workflow）**。路线 C 会带你用程序把它们接起来，做出自己的 Agent。
 

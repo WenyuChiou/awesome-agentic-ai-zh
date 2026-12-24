@@ -238,6 +238,7 @@ Try the shared Stages 0–3 first, then pick a track to follow.
   </a></li>
 </ul>
 
+<a id="track-a--use-an-ai-agent-directly"></a>
 ### Track A · Use a personal agent
 
 <ul class="aaz-route-list aaz-catalog" role="list">
@@ -271,6 +272,7 @@ Try the shared Stages 0–3 first, then pick a track to follow.
   </a></li>
 </ul>
 
+<a id="track-b--develop-with-a-coding-agent"></a>
 ### Track B · Use a coding agent
 
 <ul class="aaz-route-list aaz-catalog" role="list">
@@ -325,6 +327,7 @@ Try the shared Stages 0–3 first, then pick a track to follow.
   </a></li>
 </ul>
 
+<a id="track-c--build-your-own-agentic-workflow"></a>
 ### Track C · Build your own agent
 
 <ul class="aaz-route-list aaz-catalog" role="list">

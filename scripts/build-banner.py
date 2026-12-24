@@ -206,7 +206,7 @@ BADGE, BADGE_X = 45, 65  # Round route icons in the strip: radius, and centre fr
 ART_QUALITY = 92
 ART_HASHES = {
     "zh-TW": "3f806def83c4852cf48fbad2e0cee8da1c1b65f5ebfe2c1b9fa0e7c44cab80c2",
-    "en": "629cf81a061ea0e5d473667ac09b24c2cbf2d5d183ca7fc78f060db57237b9ad",
+    "en": "cec75c554bdd458b014c03af04feb351d9bb715743f6b09b101e1fda9e88c7f9",
     "zh-Hans": "ccee821a4ec801e34605d33b8b26b599cbfcca9691f54cdfabafbe61ac76bef5",
 }
 
