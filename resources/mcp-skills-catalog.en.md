@@ -561,16 +561,17 @@ Collaboration tools may create issues, update PRs, or send messages; keep human 
 
 </div>
 
-**What it does**: Gives coding agents persistent cross-session memory via MCP. Uses 3-step progressive recall (`search` -> `timeline` -> `get_observations`) with per-project isolation. Configuring MCP alone lets any client query existing memories or invoke `save_memory` explicitly; hosts with capture hooks (such as Claude Code, OpenCode, or Codex) also record sessions automatically once initialized.
+**What it does**: Gives coding agents persistent cross-session memory via MCP. Uses 3-step progressive recall (`search` -> `timeline` -> `get_observations`) with per-project isolation to avoid context bloat. Configuring MCP alone lets any client query existing memories or invoke `save_memory` explicitly. For automatic session capture on supported local hosts (Claude Code, OpenCode), run the one-time installer; Codex users must also approve registered hooks via `/hooks` in an interactive session. For hosted recall over already-synced memories, connect directly via OAuth without running the local installer.
 **Audience**: Developers using Claude Code or other MCP clients across long-running projects. Useful when you want prior decisions recalled without bloating context.
 **Notes**: Local `stdio` uses SQLite Full-Text Search 5 (FTS5) with zero API key required. Requires Node.js `^20.19.0 || >=22.12.0` (excluding Node 21) and Bun `>=1.2.16`. Optional remote Streamable HTTP uses OAuth 2.1 Proof Key for Code Exchange (PKCE) and Dynamic Client Registration (DCR), with no static API key. Memory writes store session context locally or in your signed-in workspace, so review storage scope on sensitive repos.
 **How to run**:
 ```bash
-# 1. Run once on a clean machine (initializes local worker + installs hooks on supported capture hosts)
+# Option A: Local stdio (run install once on a clean machine for worker + capture hooks)
 npx -y claude-mem@17.18.1 install
-
-# 2. Configure your MCP client: local stdio (zero API key) or hosted Streamable HTTP (OAuth 2.1 PKCE + DCR)
+# Codex users: approve registered hooks via /hooks in an interactive Codex session
 npx -y claude-mem@17.18.1 mcp
+
+# Option B: Hosted Streamable HTTP (connect directly over OAuth 2.1 PKCE + DCR; no local install needed)
 # Hosted endpoint: https://cmem.ai/api/mcp
 # DCR registration endpoint: https://cmem.ai/oauth/register
 ```

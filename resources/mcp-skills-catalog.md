@@ -559,16 +559,17 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 </div>
 
-**教什麼**：為 coding agent 提供跨 session 持續記憶的 MCP server。採三步驟漸進召回（`search`、`timeline`、`get_observations`），並依專案隔離記憶，避免塞滿 context。僅接上 `stdio` MCP 時可查詢既有記憶或顯式呼叫 `save_memory`；若要讓支援的宿主代理（如 Claude Code、OpenCode、Codex）自動記錄工作階段，需另跑一次安裝步驟。
+**教什麼**：為 coding agent 提供跨 session 持續記憶的 MCP server。它採三步驟漸進召回（`search`、`timeline`、`get_observations`）。透過這三步與專案隔離機制，可避免塞滿 context。只接 MCP 可查詢既有記憶或明確呼叫 `save_memory`。想讓 Claude Code 或 OpenCode 自動記錄，需跑本機安裝。使用 Codex 時，安裝後須在互動工作階段執行 `/hooks` 核准。若只用遠端記憶，可直接連線，不需本機安裝。
 **適合誰**：在長週期專案使用 Claude Code 或其他 MCP host 的開發者。適合想保留先前決策、又不想每次重貼背景的人。
-**備註**：本機 `stdio` 以 SQLite 全文檢索（FTS5，Full-Text Search 5）運作，讀取不需 API key。本機執行需 Node.js `^20.19.0 || >=22.12.0`（不含 Node 21）與 Bun `>=1.2.16`。遠端連線採 OAuth 2.1 授權碼交換金鑰驗證（PKCE，Proof Key for Code Exchange）與動態客戶端註冊（DCR，Dynamic Client Registration）。兩種方式都不需設定靜態 API key。寫入的記憶會存在本機或已登入的雲端空間，在敏感 repo 使用前請先確認保存範圍。
+**備註**：本機 `stdio` 用 SQLite 全文檢索（FTS5，Full-Text Search 5）運作。本機讀取不需 API key。本機需 Node.js `^20.19.0 || >=22.12.0`（不含 Node 21）。同時需要 Bun `>=1.2.16`。遠端採 OAuth 2.1 PKCE（Proof Key for Code Exchange）驗證。並搭配動態客戶端註冊（DCR，Dynamic Client Registration）。兩種傳輸方式都不需設定靜態 API key。記憶會存在本機或已登入的雲端空間。在敏感 repo 使用前，請先確認保存範圍。
 **怎麼跑**：
 ```bash
-# 1. 全新環境先執行一次（初始化本機 worker，並為支援的宿主安裝自動擷取 hook）
+# 選項 A：本機 stdio（全新環境需先執行一次 install，初始化本機 worker 與自動擷取 hook）
 npx -y claude-mem@17.18.1 install
-
-# 2. 再設定 MCP client：本機 stdio（不需 API key）或遠端 Streamable HTTP（OAuth 2.1 PKCE + DCR）
+# 若使用 Codex，請在互動工作階段執行 /hooks 核准已註冊的 hook
 npx -y claude-mem@17.18.1 mcp
+
+# 選項 B：遠端 Streamable HTTP（記憶已同步時可直接以 OAuth 2.1 PKCE + DCR 連線，不需本機 install）
 # 遠端端點：https://cmem.ai/api/mcp
 # DCR 註冊端點：https://cmem.ai/oauth/register
 ```
