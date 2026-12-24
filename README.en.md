@@ -248,6 +248,8 @@ New word? See the [glossary](resources/glossary.en.md). First install? Use the [
 
 ### AI tools and model providers
 
+- [computer-use-mini](https://github.com/joenayer/computer-use-mini) ⭐⭐⭐ (MIT / Apache-2.0, Rust) — **Teaches**: how a single-binary local MCP server and Chrome MV3 extension drive signed-in browser tabs, desktop apps, and PTYs in the background using incremental snapshots, 1-click 2FA human takeover, and double-Esc emergency stop. **For**: developers building or connecting local browser/desktop Agent tooling. **Status & limits**: active `v0.10.27` release; Chrome extension loads unpacked locally and remote cloud AI access requires a tunnel.
+
 <details class="readme-fold" markdown="1">
 <summary>See seven common names</summary>
 

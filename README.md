@@ -248,6 +248,7 @@
 </details>
 
 ### 認識這些 AI 工具與模型
+- [computer-use-mini](https://github.com/joenayer/computer-use-mini) ⭐⭐⭐（MIT / Apache-2.0，Rust）— **教什麼**：示範單一執行檔本機 MCP 伺服器與 Chrome 擴充功能如何以增量快照與背景操控已登入分頁、桌面與終端機，並內建一鍵接管 2FA 與雙擊 Esc 急停。**適合誰**：想實作本機瀏覽器／桌面 Agent 工具整合的開發者。**狀態與限制**：目前為 `v0.10.27` 活躍開發中，Chrome 擴充功能需手動載入未封裝版本，且僅支援本機或透過自架隧道連線。
 看到不認識的名字，可以從這裡連到官方網站。
 
 <details class="readme-fold" markdown="1">

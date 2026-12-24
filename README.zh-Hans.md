@@ -248,6 +248,8 @@
 </details>
 
 ### 认识这些 AI 工具与模型
+
+- [computer-use-mini](https://github.com/joenayer/computer-use-mini) ⭐⭐⭐（MIT / Apache-2.0，Rust）— **教什么**：示范单文件本地 MCP 服务与 Chrome 扩展如何通过增量快照在后台操控已登录标签页、桌面应用与终端，并内置一键接管 2FA 与双击 Esc 急停。**适合谁**：希望实践本地浏览器／桌面 Agent 工具集成的开发者。**状态与限制**：当前为 `v0.10.27` 活跃开发版本，Chrome 扩展需本地加载未打包版本，云端 AI 远程连接需配合隧道使用。
 看到不认识的名字，可以从这里打开官方网站。
 
 <details class="readme-fold" markdown="1">
