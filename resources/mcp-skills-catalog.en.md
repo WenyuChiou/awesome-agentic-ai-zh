@@ -565,15 +565,32 @@ Collaboration tools may create issues, update PRs, or send messages; keep human 
 **Audience**: Developers using Claude Code or other MCP clients across long-running projects. Useful when you want prior decisions recalled without bloating context.
 **Notes**: Local `stdio` uses SQLite Full-Text Search 5 (FTS5) with zero API key required. Requires Node.js `^20.19.0 || >=22.12.0` (excluding Node 21) and Bun `>=1.2.16`. Optional remote Streamable HTTP uses OAuth 2.1 Proof Key for Code Exchange (PKCE) and Dynamic Client Registration (DCR), with no static API key. Memory writes store session context locally or in your signed-in workspace, so review storage scope on sensitive repos.
 **How to run**:
-```bash
-# Option A: Local stdio (run install once on a clean machine for worker + capture hooks)
-npx -y claude-mem@17.18.1 install
-# Codex users: approve registered hooks via /hooks in an interactive Codex session
-npx -y claude-mem@17.18.1 mcp
 
-# Option B: Hosted Streamable HTTP (connect directly over OAuth 2.1 PKCE + DCR; no local install needed)
-# Hosted endpoint: https://cmem.ai/api/mcp
-# DCR registration endpoint: https://cmem.ai/oauth/register
+1. **Option A (Local `stdio`)**: Add this entry to your MCP client configuration (do not run `mcp` as a standalone terminal command).
+```json
+{
+  "mcpServers": {
+    "claude-mem": {
+      "command": "npx",
+      "args": ["-y", "claude-mem@17.18.1", "mcp"]
+    }
+  }
+}
+```
+To enable automatic session capture (Claude Code, OpenCode, Codex), also run the one-time installer in a terminal; Codex users must then approve hooks via `/hooks` in an interactive session.
+```bash
+npx -y claude-mem@17.18.1 install
+```
+2. **Option B (Hosted Streamable HTTP)**: If your memories are already synced, register the hosted endpoint in your MCP client and sign in via OAuth 2.1 PKCE + DCR (`https://cmem.ai/oauth/register`), with no local `install` needed.
+```json
+{
+  "mcpServers": {
+    "claude-mem": {
+      "type": "http",
+      "url": "https://cmem.ai/api/mcp"
+    }
+  }
+}
 ```
 
 <small>License and transport specs checked · 2026-12-24 UTC.</small>

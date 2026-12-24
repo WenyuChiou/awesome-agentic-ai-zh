@@ -563,15 +563,32 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：在长周期项目使用 Claude Code 或其他 MCP host 的开发者。适合想保留此前决策、又不想每次重贴背景的人。
 **备注**：本地 `stdio` 基于 SQLite 全文检索（FTS5，Full-Text Search 5）运行。本地读取无需 API key。本地需 Node.js `^20.19.0 || >=22.12.0`（不含 Node 21）。同时需要 Bun `>=1.2.16`。远程采用 OAuth 2.1 PKCE（Proof Key for Code Exchange）验证。并配合动态客户端注册（DCR，Dynamic Client Registration）。两种传输方式都无需配置静态 API key。记忆会保存在本地或已登录的云端空间。在敏感 repo 使用前，请先确认保存范围。
 **怎么跑**：
-```bash
-# 选项 A：本地 stdio（全新环境需先执行一次 install，初始化本地 worker 与自动捕获 hook）
-npx -y claude-mem@17.18.1 install
-# 若使用 Codex，请在交互会话中执行 /hooks 批准已注册的 hook
-npx -y claude-mem@17.18.1 mcp
 
-# 选项 B：远程 Streamable HTTP（记忆已同步时可直接通过 OAuth 2.1 PKCE + DCR 连接，无需本地 install）
-# 远程端点：https://cmem.ai/api/mcp
-# DCR 注册端点：https://cmem.ai/oauth/register
+1. **选项 A（本地 `stdio`）**：将以下配置加入你的 MCP client 配置文件。
+```json
+{
+  "mcpServers": {
+    "claude-mem": {
+      "command": "npx",
+      "args": ["-y", "claude-mem@17.18.1", "mcp"]
+    }
+  }
+}
+```
+如需自动捕获（如 Claude Code、OpenCode、Codex），再在终端运行一次安装。使用 Codex 时，安装后须在交互会话中执行 `/hooks` 批准。
+```bash
+npx -y claude-mem@17.18.1 install
+```
+2. **选项 B（远程 Streamable HTTP）**：若记忆已同步，将以下配置加入 MCP client。登录采用 OAuth 2.1 PKCE 与 DCR，无需本地 `install`。DCR 端点为 `https://cmem.ai/oauth/register`。
+```json
+{
+  "mcpServers": {
+    "claude-mem": {
+      "type": "http",
+      "url": "https://cmem.ai/api/mcp"
+    }
+  }
+}
 ```
 
 <small>许可与传输规格核查 · 2026-12-24 UTC。</small>
