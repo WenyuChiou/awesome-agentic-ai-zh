@@ -1057,6 +1057,7 @@ def test_the_back_link_on_the_examples_page_stays_on_the_home_page(src, url):
     ("Exercise 2 (Track C): Check first", "[Exercise 2] ([Track C]): Check first"),
     ("B4 — 接工具", "B4~— 接工具"),
     ("路線 A — 用 Personal Agent", "[路線 A]~— [用 Personal Agent]"),
+    ("路線 A：用 Personal Agent", "[路線 A]：<wbr>[用 Personal Agent]"),
     ("反思（Reflexion / Self-Refine）", "反思<wbr>（Reflexion~/ [Self-Refine]）"),
     ("上線：Approval／Recovery", "上線：<wbr>Approval^／<wbr>Recovery"),
     ("Don’t stop: “read” it", "Don’t stop: “read” it"),

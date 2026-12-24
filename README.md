@@ -79,7 +79,7 @@
 
 <a id="track-a使用現成的-agent"></a><a id="track-a直接使用-ai-agent"></a>
 ### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> 路線 A：用 Personal Agent
-**Personal Agent** 是現成的個人助手，例如 Meta Muse、Grok Bot。第一站用 ChatGPT 這類聊天 App 也行。用手機或網頁就能做，不用學終端機。
+**Personal Agent** 是現成的個人助手，例如 Meta Muse、Grok Bot。用 ChatGPT 這類聊天 App 也能練。手機或網頁就能做，不用學終端機。
 
 <details class="readme-fold" markdown="1">
 <summary>看 A1–A4 各站學什麼</summary>

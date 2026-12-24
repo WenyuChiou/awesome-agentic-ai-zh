@@ -933,7 +933,7 @@ def keep_short_labels_whole(html: str) -> str:
 
 
 # 用 goes with the name after it: 路線 A：用 Personal Agent never leaves 用 at the end of a line.
-_USE = r"(?:(?<=[\s：])用 )"
+_USE = r"(?:(?<=[\s：>])用 )"
 _HEADING_NAME = re.compile(_USE + r"?(Claude|AI|Personal|Coding|Agentic|Prompt) (Code|Agent|Workflow|Engineering)", re.I)
 
 
