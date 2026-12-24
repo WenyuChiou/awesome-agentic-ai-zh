@@ -68,7 +68,10 @@ theme:
         name: 切換淺色 / Light mode
 
 plugins:
-  - search
+  - search:
+      # The theme shortens English words in the pages but not in what a reader types,
+      # so "Hermes" and "Claude" miss most of their pages. Compare whole words instead.
+      pipeline: []
   - i18n:
       docs_structure: suffix
       fallback_to_default: true

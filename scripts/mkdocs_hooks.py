@@ -1439,7 +1439,7 @@ _SEARCH_WORKER = re.compile(
 
 
 def search_one_language(output: str, *, locale: str) -> str:
-    """Let a reader find pages in their own language, not the same page three times."""
+    """Let a search answer in the language of the page, not with every lesson three times."""
     return _SEARCH_WORKER.sub(
         rf"\1search-one-language.js?language={locale}&theme=\2\3", output, count=1
     )

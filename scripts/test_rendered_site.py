@@ -77,6 +77,9 @@ hooks = _load("mkdocs_hooks")
 SITE_URL = "https://example.test/docs/"
 
 
+THEME_SEARCH = "search.0a1b2c3d.min.js"
+
+
 def _page(
     lang: str,
     *,
@@ -98,14 +101,24 @@ def _page(
     if picture is None:
         picture = links.get(lang, SITE_URL) + audit.SHARE_PICTURE
     share = f'<meta property="og:image" content="{picture}">'
-    return f'<html lang="{lang}"><head>{alternates}{share}</head><body><a href="{href}">x</a></body></html>'
+    up = "" if lang == "zh-TW" else "../"
+    settings = json.dumps({"base": ".", "search": f"{up}assets/javascripts/workers/{THEME_SEARCH}"})
+    settings = f'<script id="__config" type="application/json">{settings}</script>'
+    return (
+        f'<html lang="{lang}"><head>{alternates}{share}</head>'
+        f'<body><a href="{href}">x</a>{hooks.search_one_language(settings, locale=lang)}</body></html>'
+    )
 
 
 def _good_site(tmp_path: Path) -> Path:
     site = tmp_path / "site"
+    workers = site / "assets/javascripts/workers"
+    workers.mkdir(parents=True)
+    for name in (THEME_SEARCH, "search-one-language.js"):
+        (workers / name).write_text("", encoding="utf-8")
     for directory, lang in ((Path(), "zh-TW"), (Path("en"), "en"), (Path("zh-Hans"), "zh-Hans")):
         target = site / directory
-        target.mkdir(parents=True)
+        target.mkdir(parents=True, exist_ok=True)
         (target / "index.html").write_text(_page(lang), encoding="utf-8")
         (target / "asset.txt").write_text("ok", encoding="utf-8")
         (target / audit.SHARE_PICTURE).parent.mkdir(parents=True)
@@ -1284,42 +1297,21 @@ def test_core_footers_keep_optional_lessons_in_the_sidebar(prefix: str) -> None:
     assert researcher.next_page is project
 
 
-THEME_SEARCH = "search.0a1b2c3d.min.js"
-
-
-def _page_with_search(site: Path, folder: str, lang: str) -> Path:
-    workers = site / "assets/javascripts/workers"
-    workers.mkdir(parents=True, exist_ok=True)
-    (workers / THEME_SEARCH).write_text("", encoding="utf-8")
-    (workers / "search-one-language.js").write_text("", encoding="utf-8")
-    up = "../" if folder else ""
-    settings = json.dumps({"base": ".", "search": f"{up}assets/javascripts/workers/{THEME_SEARCH}"})
-    page = site / folder / "index.html"
-    built = _page(lang).replace(
-        "</body>", f'<script id="__config" type="application/json">{settings}</script></body>'
-    )
-    page.write_text(built, encoding="utf-8")
-    return page
-
-
 @pytest.mark.parametrize("folder,lang", [("", "zh-TW"), ("en", "en"), ("zh-Hans", "zh-Hans")])
-def test_search_stays_in_the_language_of_the_page(tmp_path: Path, folder: str, lang: str) -> None:
+def test_every_page_tells_the_search_its_language(tmp_path: Path, folder: str, lang: str) -> None:
     site = _good_site(tmp_path)
-    page = _page_with_search(site, folder, lang)
+    page = site / folder / "index.html"
+    good = page.read_text(encoding="utf-8")
+    ours = f"search-one-language.js?language={lang}&theme={THEME_SEARCH}"
+    assert ours in good
 
-    def problems() -> list[str]:
-        return audit.audit_site(site, base_path="/docs/", site_url=SITE_URL)
+    def problems(html: str) -> str:
+        page.write_text(html, encoding="utf-8")
+        return "\n".join(audit.audit_site(site, base_path="/docs/", site_url=SITE_URL))
 
-    theme_only = page.read_text(encoding="utf-8")
-    assert any("search does not stay in" in item for item in problems())
-
-    page.write_text(hooks.search_one_language(theme_only, locale=lang), encoding="utf-8")
-    assert problems() == []
-
-    other = "en" if lang != "en" else "zh-TW"
-    page.write_text(hooks.search_one_language(theme_only, locale=other), encoding="utf-8")
-    assert any("search does not stay in" in item for item in problems())
-
-    page.write_text(hooks.search_one_language(theme_only, locale=lang), encoding="utf-8")
+    assert problems(good) == ""
+    assert f"search is not set to {lang}" in problems(good.replace(ours, THEME_SEARCH))
+    assert f"search is not set to {lang}" in problems(good.replace(f"language={lang}&", "language=fr&"))
+    assert "settings of the theme are missing" in problems(good.replace('id="__config"', 'id="other"'))
     (site / "assets/javascripts/workers" / THEME_SEARCH).unlink()
-    assert any("search cannot start" in item for item in problems())
+    assert "search cannot start" in problems(good)

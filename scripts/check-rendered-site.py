@@ -170,16 +170,16 @@ THEME_SETTINGS_RE = re.compile(r'<script id="__config" type="application/json">(
 
 
 def search_problem(page: Path, lang: str) -> str | None:
-    """Every page of the theme starts a search that lists only pages in its own language."""
+    """Every page starts a search that knows the language of the page."""
     settings = THEME_SETTINGS_RE.search(page.read_text(encoding="utf-8"))
     if not settings:
-        return None  # The book has a search of its own.
+        return "the settings of the theme are missing, so its search cannot be checked"
     raw = json.loads(settings[1]).get("search", "")
     address = urlsplit(raw)
     asked = parse_qs(address.query)
     worker = page.parent / address.path
     if worker.name != "search-one-language.js" or asked.get("language") != [lang]:
-        return f"search does not stay in {lang}: {raw!r}"
+        return f"search is not set to {lang}: {raw!r}"
     theme = asked.get("theme", [""])[0]
     if not worker.is_file() or not theme or not (worker.parent / theme).is_file():
         return f"search cannot start: {raw!r}"

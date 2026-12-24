@@ -110,6 +110,10 @@
       languagePanel.querySelectorAll("a[hreflang]").forEach((link) => {
         // Cross-locale navigation needs the matching document language and search index.
         link.target = "_self";
+        // Moving to another page keeps the header, so each choice has to follow the page.
+        const translation = document.head.querySelector(
+          'link[rel="alternate"][hreflang="' + link.hreflang + '"]');
+        if (translation) link.href = new URL(translation.href).pathname;
         if (link.hreflang.toLowerCase() === lang) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
       });
