@@ -390,6 +390,69 @@ def test_the_real_file_renders_all_its_headings() -> None:
             )
 
 
+def test_nested_quote_markers_may_be_indented() -> None:
+    """Issue #504. Up to three columns may come before EVERY `>`, not just one.
+
+    The gates checked example links inside such a block as if they were live.
+    """
+    import md_fences
+
+    for gap in ("", " ", "  ", "   "):
+        # One column after the first `>` belongs to that marker, the rest is indent.
+        prefix = f"> {gap}> "
+        md = "\n".join([f"{prefix}~~~", f"{prefix}# code", f"{prefix}~~~", "after"])
+        assert md_fences.code_line_flags(md) == [True, True, True, False], repr(prefix)
+        assert md_fences.fence_marker_count(md) == 2, repr(prefix)
+
+    md = "\n".join([">   > ~~~", ">   > ## Hidden", ">   > ~~~", "", "## Visible"])
+    got = _visible(md)
+    assert "visible" in got
+    assert "hidden" not in got
+
+
+def test_four_columns_never_start_a_quote() -> None:
+    """The other half of #504: too much indentation used to hide real prose."""
+    import md_fences
+
+    for line in ("    > ~~~", "\t> ~~~", "  \t> ~~~"):
+        assert md_fences.code_line_flags(f"{line}\n> real") == [False, False], repr(line)
+    # The same bound applies to an inner marker, counted from its own level.
+    for line in (">     > ~~~", ">\t\t> ~~~"):
+        assert md_fences.code_line_flags(f"{line}\n> real") == [False, False], repr(line)
+
+
+def test_tabs_after_a_quote_marker_count_as_columns() -> None:
+    """A tab after `>` gives one column to the marker and keeps the rest."""
+    import md_fences
+
+    assert md_fences.code_line_flags(">\t~~~\n> x\n> ~~~") == [True, True, True]
+    assert md_fences.code_line_flags(">\t> ~~~\n> > x\n> > ~~~") == [True, True, True]
+    # Two columns left over from the first tab plus four from the second.
+    assert md_fences.code_line_flags(">\t\t~~~\n> real") == [False, False]
+
+
+def test_quoted_fence_keeps_its_own_indentation() -> None:
+    """Indentation past the marker belongs to the fence, so its limit still holds."""
+    import md_fences
+
+    assert md_fences.code_line_flags(">    ~~~\n> x\n>    ~~~\n> after") == [
+        True, True, True, False,
+    ]
+    # Four columns inside the quote: an indented code line, not an opener or a closer.
+    assert md_fences.code_line_flags(">     ~~~\n> real") == [False, False]
+    assert md_fences.code_line_flags("> ~~~\n>     ~~~\n> x\n> ~~~\n> after") == [
+        True, True, True, True, False,
+    ]
+
+
+def test_returning_to_an_outer_quote_ends_the_inner_fence() -> None:
+    import md_fences
+
+    md = "\n".join([">   > ~~~", ">   > x", "> outer prose", "> ~~~", "> y", "> ~~~", "> z"])
+    assert md_fences.code_line_flags(md) == [True, True, False, True, True, True, False]
+    assert md_fences.fence_marker_count(md) == 3
+
+
 def test_marker_count_and_flags_cannot_fork() -> None:
     """`fence_marker_count` and `code_line_flags` must stay one state machine.
 
@@ -407,6 +470,7 @@ def test_marker_count_and_flags_cannot_fork() -> None:
         "> ```\n> x\nplain\n",                 # quoted fence, bailed
         "~~~\nx\n```\ny\n~~~\n",               # tilde outer, backtick inside
         "```foo`bar\n\n## Visible\n",          # not a fence at all
+        ">   > ~~~\n>   > x\n>   > ~~~\n",     # indented nested quote (#504)
     ]
     fixtures += [p.read_text(encoding="utf-8") for p in sorted((REPO / "scripts").glob("*.py"))[:3]]
 

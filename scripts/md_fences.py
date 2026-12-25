@@ -32,7 +32,8 @@ The rules the naive "toggle on any ``` line" version gets wrong:
    parsers handled `> ```bash`; only `zh-hans-localize.py`'s DOTALL regex did,
    by ignoring line structure entirely. So the shared parser has to be at least
    as good as the BEST of the six on every axis, not the average — hence the
-   blockquote support here.
+   blockquote support here. Nested quotes count indentation level by level; see
+   `_split_quote`.
 
 4. **`~~~` fences exist**, and a backtick fence cannot be closed by a tilde one
    (or vice versa).
@@ -54,6 +55,9 @@ renders and what `check-anchors.py` validates against. The site's renderer
     superfences declines to make a block. Warns when a source is named.
   * 4-space indented code blocks — not handled. No fence marker in this repo is
     indented that far.
+  * Quotes inside list items — list indentation is not tracked, so a quote
+    marker indented four or more columns is never a quote here, even where a
+    list item would allow it. No quoted fence in this repo is indented that far.
 
 Usage:  from md_fences import strip_code_blocks, code_line_flags, fence_marker_count
 Tests:  scripts/test_check_anchors.py
@@ -67,12 +71,7 @@ __all__ = [
     "code_line_flags",
     "fence_marker_count",
     "FENCE_RE",
-    "BLOCKQUOTE_PREFIX_RE",
 ]
-
-# Leading blockquote markers, e.g. "> ", ">> ", "  > > ". Captured separately so
-# a fence inside a quote is recognised and only closed at the same quote depth.
-BLOCKQUOTE_PREFIX_RE = re.compile(r"^(\s*(?:>\s?)*)(.*)$")
 
 # A fence marker: 3+ backticks or tildes, up to 3 leading spaces, then the info
 # string (which must be empty for a closer).
@@ -82,19 +81,48 @@ FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 def _split_quote(line: str) -> tuple[int, str]:
     """Return (blockquote depth, the line with its quote markers removed).
 
+    Follows CommonMark one quote level at a time. Each `>` may be indented up to
+    three columns, measured from where the previous level's content starts, and
+    takes at most one following column with it. Whatever indentation is left
+    belongs to the content, so FENCE_RE still sees it and its own up-to-3-space
+    bound still applies. Tabs count as columns to the next multiple of four, and
+    a tab after `>` can be split: one column goes to the marker, the rest stays.
+
+    Both directions of getting this wrong have been seen (issue #504). Allowing
+    one space between markers missed `>   > ~~~`, so example links inside a real
+    code block were checked as live ones. Allowing any indentation before the
+    first `>` turned `    > ~~~` into a fence and hid the prose after it.
+
     When there is no quote marker the line is returned UNCHANGED, indentation
-    included. BLOCKQUOTE_PREFIX_RE's leading whitespace class matches even with
-    zero `>`, so stripping unconditionally would hand FENCE_RE a left-trimmed
-    line and its up-to-3-space bound would never fire — a lone fence indented
-    four spaces (an indented code block, not a fence) would then open a block
-    and swallow the rest of the document.
+    included: a lone fence indented four spaces is an indented code block, and
+    FENCE_RE can only reject it if the indentation is still there.
     """
-    m = BLOCKQUOTE_PREFIX_RE.match(line)
-    prefix, body = m.group(1), m.group(2)
-    depth = prefix.count(">")
-    if depth == 0:
-        return 0, line
-    return depth, body
+    depth = 0
+    body = line
+    pos = column = 0  # just after the last marker, and the column that is
+    pending = 0       # columns of a split tab that still belong to the content
+
+    while True:
+        start = pos
+        indent = pending
+        while start < len(line) and line[start] in " \t":
+            indent += 1 if line[start] == " " else 4 - (column + indent) % 4
+            start += 1
+
+        if depth:
+            body = " " * indent + line[start:]
+        if indent > 3 or start >= len(line) or line[start] != ">":
+            return depth, body
+
+        depth += 1
+        pos = start + 1
+        column += indent + 1
+        pending = 0
+        if pos < len(line) and line[pos] in " \t":
+            width = 1 if line[pos] == " " else 4 - column % 4
+            pos += 1
+            column += 1
+            pending = width - 1
 
 
 class _Walk:

@@ -760,7 +760,7 @@ SDK 会执行指令，也会保存对话状态，和只返回文字的 API 不�
 <tr><td><a href="https://github.com/KimYx0207/AI-Coding-Guide-Zh">AI-Coding-Guide-Zh</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看简体中文、一步一步带的教程，可以读这份。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">MCP</th><td><a href="https://github.com/modelcontextprotocol/servers">servers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>官方的示范程序，用来看懂 MCP。不保证适合正式上线。</td></tr>
+<tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">MCP</th><td><a href="https://github.com/modelcontextprotocol/servers">servers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>官方的示范程序，用来看懂 MCP。不保证适合正式上线。</td></tr>
 <tr><td><a href="https://github.com/modelcontextprotocol/python-sdk">python-sdk</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想用 Python 自己写服务器时读。先看它支持哪一版规范。</td></tr>
 <tr><td><a href="https://github.com/modelcontextprotocol/typescript-sdk">typescript-sdk</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想用 TypeScript 写，就看这份官方工具包。</td></tr>
 <tr><td><a href="https://github.com/wong2/awesome-mcp-servers">wong2/awesome-mcp-servers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>自己写之前，先找有没有现成的。每个都要看作者和权限。</td></tr>
@@ -768,6 +768,7 @@ SDK 会执行指令，也会保存对话状态，和只返回文字的 API 不�
 <tr><td><a href="https://github.com/github/github-mcp-server">github-mcp-server</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看大型的官方服务器怎么分工具、管权限。</td></tr>
 <tr><td><a href="https://github.com/21st-dev/magic-mcp">magic-mcp</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>看助手怎么通过 MCP 生成网页组件。使用前先查授权条款和最近的维护记录。</td></tr>
 <tr><td><a href="https://github.com/yamadashy/repomix">repomix</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>把整个项目打包成一份给 AI 读，还会先检查有没有敏感数据。</td></tr>
+<tr><td><a href="https://github.com/mvanhorn/cli-printing-press">cli-printing-press</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>看同一个 API 怎么同时做成命令行工具、Skill 和 MCP。练习时给它官方公开的 API 规范。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">Skills</th><td><a href="https://github.com/anthropics/skills">anthropics/skills</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>官方模板、规范，还有处理文档的 Skill。自己写之前先看。</td></tr>

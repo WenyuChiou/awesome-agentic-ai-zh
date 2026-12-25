@@ -555,10 +555,11 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
     <tr><td><a href="https://academy.langchain.com/">LangChain Academy</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>免費官方課程，從查資料回答問題（RAG）學到使用 Agent。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">本機執行</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>跟著本章的本機版，在自己的電腦上跑模型。</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">本機執行</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>跟著本章的本機版，在自己的電腦上跑模型。</td></tr>
     <tr><td><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看模型如何減少佔用的空間，再在本機產生回答。</td></tr>
     <tr><td><a href="https://github.com/mudler/LocalAI">LocalAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>自己架設相容於 OpenAI API 的服務。</td></tr>
     <tr><td><a href="https://github.com/ml-explore/mlx">mlx</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>用 Apple Silicon 電腦做機器學習。</td></tr>
+    <tr><td><a href="https://github.com/raullenchai/Rapid-MLX">Rapid-MLX</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>在 Apple Silicon Mac 上開本機服務，OpenAI 和 Anthropic 的 SDK 都能連。還沒實測。</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">從零理解</th><td><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY">Karpathy — Let's build GPT from scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>跟著影片用 PyTorch 從頭做出 GPT。</td></tr>

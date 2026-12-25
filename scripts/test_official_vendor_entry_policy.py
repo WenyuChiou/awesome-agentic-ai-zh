@@ -79,3 +79,20 @@ def test_other_curation_criteria_remain_verbatim(filename: str, criteria: list[s
     text = (ROOT / filename).read_text(encoding="utf-8")
     for criterion in criteria:
         assert criterion in text
+
+
+STAR_FLOOR = {
+    "CONTRIBUTING.md": "5. **夠多人在用**：第三方 GitHub repo 在審查當下至少要有 1,000 stars。",
+    "CONTRIBUTING.zh-Hans.md": "5. **够多人在用**：第三方 GitHub repo 在审查时至少要有 1,000 stars。",
+    "CONTRIBUTING.en.md": "5. **Enough people using it**: a third-party GitHub repo needs at least 1,000 stars when reviewed.",
+    ".github/ISSUE_TEMPLATE/project-suggestion.md": "- [ ] 第三方 GitHub repo 目前至少有 1,000 stars",
+    ".github/PULL_REQUEST_TEMPLATE.md": "- [ ] 第三方 GitHub repo 目前至少有 1,000 stars",
+}
+
+
+@pytest.mark.parametrize("filename,rule", STAR_FLOOR.items())
+def test_star_floor_is_visible_before_anyone_submits(filename: str, rule: str) -> None:
+    """The floor used to live only in the style guide, so people met it after submitting."""
+    line = next((x for x in (ROOT / filename).read_text(encoding="utf-8").splitlines() if x.startswith(rule)), None)
+    assert line, f"{filename} does not state the 1,000-star floor"
+    assert "model card" in line, f"{filename} must name what is exempt"

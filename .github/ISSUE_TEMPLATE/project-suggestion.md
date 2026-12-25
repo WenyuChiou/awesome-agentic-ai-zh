@@ -23,6 +23,7 @@ labels: suggestion
 - [ ] 大廠官方工具：符合 [30 分鐘例外](../../CONTRIBUTING.md#策展標準)，已揭露實測狀態與限制；未實測時依指南標註
 - [ ] License 明確（MIT / Apache-2 / BSD / 等）
 - [ ] 維護者可信（知名組織 / 個人 / 公司）
+- [ ] 第三方 GitHub repo 目前至少有 1,000 stars（官方文件、標準規格、model card 和無可替代的原始來源除外）
 
 ## 提議的 entry 草稿（選填）/ Draft entry (optional)
 <!-- 如果你願意直接附 entry 文字，貼在這裡。格式見 resources/style-guide.md -->
