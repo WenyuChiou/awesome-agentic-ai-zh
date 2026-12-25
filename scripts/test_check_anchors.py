@@ -427,6 +427,9 @@ def test_tabs_after_a_quote_marker_count_as_columns() -> None:
 
     assert md_fences.code_line_flags(">\t~~~\n> x\n> ~~~") == [True, True, True]
     assert md_fences.code_line_flags(">\t> ~~~\n> > x\n> > ~~~") == [True, True, True]
+    # A tab only reaches the next multiple of four, so what comes before it counts.
+    assert md_fences.code_line_flags("> \t~~~\n> x\n> ~~~") == [True, True, True]
+    assert md_fences.code_line_flags(">\t ~~~\n> x\n> ~~~") == [True, True, True]
     # Two columns left over from the first tab plus four from the second.
     assert md_fences.code_line_flags(">\t\t~~~\n> real") == [False, False]
 

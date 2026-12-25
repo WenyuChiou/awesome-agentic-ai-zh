@@ -23,7 +23,7 @@
 - [ ] 大廠官方工具：符合[30 分鐘例外](../CONTRIBUTING.md#策展標準)，已揭露實測狀態與限制；未實測時依指南標註
 - [ ] License 明確
 - [ ] 維護者可信
-- [ ] 第三方 GitHub repo 目前至少有 1,000 stars（官方文件、標準規格、model card 和無可替代的原始來源除外）
+- [ ] 第三方 GitHub repo 目前至少有 1,000 stars，或屬於官方文件、標準規格、model card、無可替代的原始來源
 - [ ] 我可以一句話說明它**教這個 stage 的什麼**
 
 ## 如果是翻譯 / 文字修正：style-guide check

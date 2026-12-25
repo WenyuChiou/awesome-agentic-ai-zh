@@ -8,9 +8,9 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ## 2026-12-25
 
-- **新增兩個工具（三語）** · 都是讀者推薦的。Stage 1 加上 Rapid-MLX，在 Apple Silicon Mac 上開本機服務，OpenAI 和 Anthropic 的 SDK 都能連，還沒實測。B4 加上 cli-printing-press，看同一個 API 怎麼同時做成指令列工具、Skill 和 MCP。
+- **新增兩個工具（三語）** · 都是讀者推薦的。Stage 1 加上 Rapid-MLX，在 Apple Silicon Mac 上跑本機模型，OpenAI 和 Anthropic 的 SDK 都能連，還沒實測。B4 加上 cli-printing-press，看同一個 API 怎麼同時做成指令列工具、Skill 和 MCP。
 - **投稿規則寫清楚（三語）** · 第三方 GitHub repo 至少要有 1,000 stars。這條原本只寫在風格指南，現在貢獻指南、推薦表單和 PR 範本都看得到。
-- **檢查工具修正** · 引用裡再放引用、中間又多空幾格時，檢查工具會把範例程式碼當成一般內文。縮排四格以上的 `>` 則被誤認成引用，後面的內文就沒檢查到。兩種都修好了，目前沒有頁面受影響。
+- **檢查工具修正** · 以前引用裡再放引用、中間又多空幾格時，檢查工具會把範例程式碼當成一般內文。縮排四格以上的 `>` 則會被誤認成引用，後面的內文就沒檢查到。兩種都修好了，目前沒有頁面受影響。
 
 ## 2026-12-24
 

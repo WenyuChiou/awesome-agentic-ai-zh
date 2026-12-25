@@ -99,8 +99,9 @@ def _split_quote(line: str) -> tuple[int, str]:
     """
     depth = 0
     body = line
-    pos = column = 0  # just after the last marker, and the column that is
-    pending = 0       # columns of a split tab that still belong to the content
+    pos = 0      # index just after the last marker
+    column = 0   # the column `pos` stands for, with tabs expanded
+    pending = 0  # columns of a split tab that still belong to the content
 
     while True:
         start = pos
