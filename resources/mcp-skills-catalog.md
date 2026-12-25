@@ -559,12 +559,12 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 </div>
 
-**教什麼**：為 coding agent 提供跨 session 持續記憶的 MCP server。它採三步驟漸進召回（`search`、`timeline`、`get_observations`）。透過這三步與專案隔離機制，可避免塞滿 context。只接 MCP 可查詢既有記憶或明確呼叫 `save_memory`。用本機 `stdio` 即使只做查詢，也需先跑一次本機安裝並啟動本機 worker。這樣也會同時啟用 Claude Code 或 OpenCode 的自動記錄。使用 Codex 時，安裝後須在互動工作階段執行 `/hooks` 核准。若只用遠端記憶，可直接連線，不需本機安裝。
+**教什麼**：為 coding agent 提供跨 session 持續記憶的 MCP server。它採三步驟漸進召回（`search`、`timeline`、`get_observations`）。透過這三步與專案隔離機制，可避免塞滿 context。只接 MCP 可查詢既有記憶或明確呼叫 `save_memory`。用本機 `stdio` 即使只做查詢，也需先跑一次本機安裝。安裝後 MCP server 會自動啟動背景 worker，不需手動常駐。在安裝器勾選對應 host，即可啟用 Claude Code 或 OpenCode 自動記錄。若要在 Codex 啟用自動記錄，須在互動工作階段跑 `/hooks` 核准。若只用遠端記憶，可直接連線，不需本機安裝。
 **適合誰**：在長週期專案使用 Claude Code 或其他 MCP host 的開發者。適合想保留先前決策、又不想每次重貼背景的人。
 **備註**：本機 `stdio` 用 SQLite 全文檢索（FTS5，Full-Text Search 5）運作。本機讀取不需 API key。本機需 Node.js `^20.19.0 || >=22.12.0`（不含 Node 21）。同時需要 Bun `>=1.2.16`。遠端採 OAuth 2.1 PKCE（Proof Key for Code Exchange）驗證。並搭配動態客戶端註冊（DCR，Dynamic Client Registration）。兩種傳輸方式都不需設定靜態 API key。記憶會存在本機或已登入的雲端空間。在敏感 repo 使用前，請先確認保存範圍。
 **怎麼跑**：
 
-1. **選項 A（本機 `stdio`）**：先在終端機跑一次安裝。這會初始化本機 worker 與資料庫。即使只做查詢也須先安裝。使用 Codex 時，安裝後須在互動工作階段執行 `/hooks` 核准。
+1. **選項 A（本機 `stdio`）**：先在終端機跑一次安裝，初始化本機 worker 與資料庫。即使只做查詢也須安裝，之後 MCP server 會自動背景啟動 worker。若要在 Codex 啟用自動記錄，才須在互動工作階段跑 `/hooks` 核准。
 ```bash
 npx -y claude-mem@17.18.1 install
 ```
@@ -579,7 +579,7 @@ npx -y claude-mem@17.18.1 install
   }
 }
 ```
-2. **選項 B（遠端 Streamable HTTP）**：若記憶已同步，可改用遠端端點。把以下設定加入 Claude Code `.mcp.json`。此段一樣是 `mcpServers` JSON 格式。Codex 與 OpenCode 須改用各自設定格式。支援 OAuth 2.1 PKCE 與 [DCR](https://cmem.ai/oauth/register)。此方式不需本機 `install`。
+2. **選項 B（遠端 Streamable HTTP）**：若記憶已同步，可改用遠端端點。把以下設定加入 Claude Code `.mcp.json`。此段一樣是 `mcpServers` JSON 格式。Codex 與 OpenCode 須改用各自設定格式。設定後在 Claude Code 執行 `/mcp` 選 `claude-mem` 登入。登入採 OAuth 2.1 PKCE 與 DCR，不需本機 `install`。
 ```json
 {
   "mcpServers": {

@@ -559,12 +559,12 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 </div>
 
-**教什么**：为 coding agent 提供跨 session 持续记忆的 MCP server。它采用三步渐进召回（`search`、`timeline`、`get_observations`）。通过这三步与项目隔离机制，可避免占满 context。仅配置 MCP 可查询已有记忆或显式调用 `save_memory`。用本地 `stdio` 即使只做查询，也需先跑一次本地安装并启动本地 worker。这样也会同时启用 Claude Code 或 OpenCode 的自动记录。使用 Codex 时，安装后须在交互会话中执行 `/hooks` 批准。若仅使用远程记忆，可直接连接，无需本地安装。
+**教什么**：为 coding agent 提供跨 session 持续记忆的 MCP server。它采用三步渐进召回（`search`、`timeline`、`get_observations`）。通过这三步与项目隔离机制，可避免占满 context。仅配置 MCP 可查询已有记忆或显式调用 `save_memory`。用本地 `stdio` 即使只做查询，也需先跑一次本地安装。安装后 MCP server 会自动启动后台 worker，无需手动常驻。在安装器中勾选对应 host，即可启用 Claude Code 或 OpenCode 自动记录。若要在 Codex 启用自动记录，须在交互会话中跑 `/hooks` 批准。若仅使用远程记忆，可直接连接，无需本地安装。
 **适合谁**：在长周期项目使用 Claude Code 或其他 MCP host 的开发者。适合想保留此前决策、又不想每次重贴背景的人。
 **备注**：本地 `stdio` 基于 SQLite 全文检索（FTS5，Full-Text Search 5）运行。本地读取无需 API key。本地需 Node.js `^20.19.0 || >=22.12.0`（不含 Node 21）。同时需要 Bun `>=1.2.16`。远程采用 OAuth 2.1 PKCE（Proof Key for Code Exchange）验证。并配合动态客户端注册（DCR，Dynamic Client Registration）。两种传输方式都无需配置静态 API key。记忆会保存在本地或已登录的云端空间。在敏感 repo 使用前，请先确认保存范围。
 **怎么跑**：
 
-1. **选项 A（本地 `stdio`）**：先在终端运行一次安装。这会初始化本地 worker 与数据库。即使只做查询也须先安装。使用 Codex 时，安装后须在交互会话中执行 `/hooks` 批准。
+1. **选项 A（本地 `stdio`）**：先在终端运行一次安装，初始化本地 worker 与数据库。即使只做查询也须安装，之后 MCP server 会自动后台启动 worker。若要在 Codex 启用自动记录，才须在交互会话中跑 `/hooks` 批准。
 ```bash
 npx -y claude-mem@17.18.1 install
 ```
@@ -579,7 +579,7 @@ npx -y claude-mem@17.18.1 install
   }
 }
 ```
-2. **选项 B（远程 Streamable HTTP）**：若记忆已同步，可改用远程端点。把以下配置加入 Claude Code `.mcp.json`。此段同样是 `mcpServers` JSON 格式。Codex 与 OpenCode 须改用各自配置格式。支持 OAuth 2.1 PKCE 与 [DCR](https://cmem.ai/oauth/register)。此方式无需本地 `install`。
+2. **选项 B（远程 Streamable HTTP）**：若记忆已同步，可改用远程端点。把以下配置加入 Claude Code `.mcp.json`。此段同样是 `mcpServers` JSON 格式。Codex 与 OpenCode 须改用各自配置格式。配置后在 Claude Code 执行 `/mcp` 选 `claude-mem` 登录。登录采用 OAuth 2.1 PKCE 与 DCR，无需本地 `install`。
 ```json
 {
   "mcpServers": {
