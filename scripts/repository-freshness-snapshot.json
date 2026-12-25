@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "verified_at": "2026-12-22T18:32:29Z",
-  "repository_count": 269,
+  "verified_at": "2026-12-24T16:32:48Z",
+  "repository_count": 270,
   "repositories": {
     "01-ai/yi": {
       "requested": "01-ai/Yi",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "01-ai/Yi",
       "html_url": "https://github.com/01-ai/Yi",
@@ -28,7 +28,7 @@
     "21st-dev/magic-mcp": {
       "requested": "21st-dev/magic-mcp",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "21st-dev/magic-mcp",
       "html_url": "https://github.com/21st-dev/magic-mcp",
@@ -38,7 +38,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "ISC",
-      "pushed_at": "2026-12-09T21:09:03Z",
+      "pushed_at": "2026-12-23T10:02:06Z",
       "latest_release": {
         "tag": "v0.2.3",
         "published_at": "2026-09-09T20:06:21Z"
@@ -53,7 +53,7 @@
     "567-labs/instructor": {
       "requested": "567-labs/instructor",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "567-labs/instructor",
       "html_url": "https://github.com/567-labs/instructor",
@@ -63,7 +63,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-14T22:49:08Z",
+      "pushed_at": "2026-12-22T21:56:15Z",
       "latest_release": {
         "tag": "v1.18.0",
         "published_at": "2026-11-26T21:02:33Z"
@@ -81,7 +81,7 @@
     "aaif-goose/goose": {
       "requested": "aaif-goose/goose",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "aaif-goose/goose",
       "html_url": "https://github.com/aaif-goose/goose",
@@ -91,7 +91,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T18:15:04Z",
+      "pushed_at": "2026-12-24T16:25:53Z",
       "latest_release": {
         "tag": "v1.64.0",
         "published_at": "2026-12-17T17:58:54Z"
@@ -119,7 +119,7 @@
     "agentscope-ai/agentscope": {
       "requested": "agentscope-ai/agentscope",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "agentscope-ai/agentscope",
       "html_url": "https://github.com/agentscope-ai/agentscope",
@@ -129,7 +129,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T10:43:17Z",
+      "pushed_at": "2026-12-24T11:09:23Z",
       "latest_release": {
         "tag": "v2.0.13",
         "published_at": "2026-12-08T03:49:20Z"
@@ -144,7 +144,7 @@
     "agentscope-ai/qwenpaw": {
       "requested": "agentscope-ai/QwenPaw",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "agentscope-ai/QwenPaw",
       "html_url": "https://github.com/agentscope-ai/QwenPaw",
@@ -154,7 +154,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T09:41:50Z",
+      "pushed_at": "2026-12-24T11:40:43Z",
       "latest_release": {
         "tag": "v2.3.1",
         "published_at": "2026-12-15T07:21:44Z"
@@ -169,7 +169,7 @@
     "agentsmd/agents.md": {
       "requested": "agentsmd/agents.md",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "agentsmd/agents.md",
       "html_url": "https://github.com/agentsmd/agents.md",
@@ -191,7 +191,7 @@
     "agno-agi/agno": {
       "requested": "agno-agi/agno",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "agno-agi/agno",
       "html_url": "https://github.com/agno-agi/agno",
@@ -201,10 +201,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T18:28:13Z",
+      "pushed_at": "2026-12-24T16:10:03Z",
       "latest_release": {
-        "tag": "v3.3.5",
-        "published_at": "2026-12-18T22:00:41Z"
+        "tag": "v3.3.6",
+        "published_at": "2026-12-23T19:42:54Z"
       },
       "reference_count": 3,
       "sources": [
@@ -216,7 +216,7 @@
     "ai-boost/awesome-harness-engineering": {
       "requested": "ai-boost/awesome-harness-engineering",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "ai-boost/awesome-harness-engineering",
       "html_url": "https://github.com/ai-boost/awesome-harness-engineering",
@@ -226,7 +226,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T09:23:32Z",
+      "pushed_at": "2026-12-24T09:14:55Z",
       "latest_release": null,
       "reference_count": 9,
       "sources": [
@@ -244,7 +244,7 @@
     "ai-openshell/openshell": {
       "requested": "ai-openshell/openshell",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "ai-openshell/openshell",
       "html_url": "https://github.com/ai-openshell/openshell",
@@ -254,7 +254,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T18:31:12Z",
+      "pushed_at": "2026-12-24T13:07:51Z",
       "latest_release": {
         "tag": "v0.1.14",
         "published_at": "2026-12-22T16:02:49Z"
@@ -270,7 +270,7 @@
     "aider-ai/aider": {
       "requested": "Aider-AI/aider",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "Aider-AI/aider",
       "html_url": "https://github.com/Aider-AI/aider",
@@ -307,7 +307,7 @@
     "aihubcn/awesome-chinese-llm": {
       "requested": "AiHubCN/Awesome-Chinese-LLM",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "AiHubCN/Awesome-Chinese-LLM",
       "html_url": "https://github.com/AiHubCN/Awesome-Chinese-LLM",
@@ -328,7 +328,7 @@
     "alirezarezvani/claude-skills": {
       "requested": "alirezarezvani/claude-skills",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "alirezarezvani/claude-skills",
       "html_url": "https://github.com/alirezarezvani/claude-skills",
@@ -353,7 +353,7 @@
     "amap-ml/longhorizon-harness": {
       "requested": "AMAP-ML/LongHorizon-Harness",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "AMAP-ML/LongHorizon-Harness",
       "html_url": "https://github.com/AMAP-ML/LongHorizon-Harness",
@@ -378,7 +378,7 @@
     "ankimcp/anki-mcp-server": {
       "requested": "ankimcp/anki-mcp-server",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "ankimcp/anki-mcp-server",
       "html_url": "https://github.com/ankimcp/anki-mcp-server",
@@ -403,7 +403,7 @@
     "anomalyco/opencode": {
       "requested": "anomalyco/opencode",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "anomalyco/opencode",
       "html_url": "https://github.com/anomalyco/opencode",
@@ -413,7 +413,7 @@
       "visibility": "public",
       "default_branch": "dev",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:31:12Z",
+      "pushed_at": "2026-12-24T16:20:57Z",
       "latest_release": {
         "tag": "v2.6.7",
         "published_at": "2026-12-22T10:06:34Z"
@@ -446,7 +446,7 @@
     "anthropics/anthropic-sdk-python": {
       "requested": "anthropics/anthropic-sdk-python",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "anthropics/anthropic-sdk-python",
       "html_url": "https://github.com/anthropics/anthropic-sdk-python",
@@ -456,10 +456,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-21T19:31:37Z",
+      "pushed_at": "2026-12-22T18:33:10Z",
       "latest_release": {
-        "tag": "v2.24.0",
-        "published_at": "2026-12-21T19:31:37Z"
+        "tag": "v2.25.0",
+        "published_at": "2026-12-22T18:33:11Z"
       },
       "reference_count": 3,
       "sources": [
@@ -471,7 +471,7 @@
     "anthropics/claude-agent-sdk-python": {
       "requested": "anthropics/claude-agent-sdk-python",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "anthropics/claude-agent-sdk-python",
       "html_url": "https://github.com/anthropics/claude-agent-sdk-python",
@@ -481,10 +481,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:20:47Z",
+      "pushed_at": "2026-12-24T04:39:45Z",
       "latest_release": {
-        "tag": "v0.2.202",
-        "published_at": "2026-12-22T06:45:51Z"
+        "tag": "v0.2.205",
+        "published_at": "2026-12-24T04:39:47Z"
       },
       "reference_count": 6,
       "sources": [
@@ -499,7 +499,7 @@
     "anthropics/claude-code": {
       "requested": "anthropics/claude-code",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "anthropics/claude-code",
       "html_url": "https://github.com/anthropics/claude-code",
@@ -509,10 +509,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T06:55:26Z",
+      "pushed_at": "2026-12-24T03:55:01Z",
       "latest_release": {
-        "tag": "v2.1.355",
-        "published_at": "2026-12-22T05:55:45Z"
+        "tag": "v2.1.358",
+        "published_at": "2026-12-24T03:55:01Z"
       },
       "reference_count": 15,
       "sources": [
@@ -530,7 +530,7 @@
     "anthropics/claude-code-action": {
       "requested": "anthropics/claude-code-action",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "anthropics/claude-code-action",
       "html_url": "https://github.com/anthropics/claude-code-action",
@@ -540,7 +540,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T06:04:39Z",
+      "pushed_at": "2026-12-24T04:04:43Z",
       "latest_release": {
         "tag": "v1",
         "published_at": "2025-08-26T17:01:10Z"
@@ -555,7 +555,7 @@
     "anthropics/claude-cookbooks": {
       "requested": "anthropics/claude-cookbooks",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "anthropics/claude-cookbooks",
       "html_url": "https://github.com/anthropics/claude-cookbooks",
@@ -565,7 +565,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-15T18:39:55Z",
+      "pushed_at": "2026-12-22T18:36:35Z",
       "latest_release": null,
       "reference_count": 18,
       "sources": [
@@ -592,7 +592,7 @@
     "anthropics/claude-for-legal": {
       "requested": "anthropics/claude-for-legal",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "anthropics/claude-for-legal",
       "html_url": "https://github.com/anthropics/claude-for-legal",
@@ -602,7 +602,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-16T17:05:42Z",
+      "pushed_at": "2026-12-23T18:22:33Z",
       "latest_release": null,
       "reference_count": 3,
       "sources": [
@@ -614,7 +614,7 @@
     "anthropics/claude-plugins-official": {
       "requested": "anthropics/claude-plugins-official",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "anthropics/claude-plugins-official",
       "html_url": "https://github.com/anthropics/claude-plugins-official",
@@ -642,7 +642,7 @@
     "anthropics/claude-quickstarts": {
       "requested": "anthropics/claude-quickstarts",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "anthropics/claude-quickstarts",
       "html_url": "https://github.com/anthropics/claude-quickstarts",
@@ -670,7 +670,7 @@
     "anthropics/courses": {
       "requested": "anthropics/courses",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "anthropics/courses",
       "html_url": "https://github.com/anthropics/courses",
@@ -698,7 +698,7 @@
     "anthropics/knowledge-work-plugins": {
       "requested": "anthropics/knowledge-work-plugins",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "anthropics/knowledge-work-plugins",
       "html_url": "https://github.com/anthropics/knowledge-work-plugins",
@@ -720,7 +720,7 @@
     "anthropics/prompt-eng-interactive-tutorial": {
       "requested": "anthropics/prompt-eng-interactive-tutorial",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "anthropics/prompt-eng-interactive-tutorial",
       "html_url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
@@ -745,7 +745,7 @@
     "anthropics/skills": {
       "requested": "anthropics/skills",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "anthropics/skills",
       "html_url": "https://github.com/anthropics/skills",
@@ -755,7 +755,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T17:26:00Z",
+      "pushed_at": "2026-12-22T19:50:01Z",
       "latest_release": null,
       "reference_count": 42,
       "sources": [
@@ -785,7 +785,7 @@
     "arize-ai/phoenix": {
       "requested": "Arize-ai/phoenix",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "Arize-ai/phoenix",
       "html_url": "https://github.com/Arize-ai/phoenix",
@@ -795,10 +795,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T18:11:16Z",
+      "pushed_at": "2026-12-24T13:19:39Z",
       "latest_release": {
-        "tag": "arize-phoenix-v23.2.0",
-        "published_at": "2026-12-19T00:26:40Z"
+        "tag": "arize-phoenix-v23.3.0",
+        "published_at": "2026-12-23T21:40:01Z"
       },
       "reference_count": 9,
       "sources": [
@@ -816,7 +816,7 @@
     "asreview/asreview": {
       "requested": "asreview/asreview",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "asreview/asreview",
       "html_url": "https://github.com/asreview/asreview",
@@ -841,7 +841,7 @@
     "assafelovic/gpt-researcher": {
       "requested": "assafelovic/gpt-researcher",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "assafelovic/gpt-researcher",
       "html_url": "https://github.com/assafelovic/gpt-researcher",
@@ -866,7 +866,7 @@
     "awslabs/mcp": {
       "requested": "awslabs/mcp",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "awslabs/mcp",
       "html_url": "https://github.com/awslabs/mcp",
@@ -876,7 +876,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-21T09:37:17Z",
+      "pushed_at": "2026-12-24T01:55:17Z",
       "latest_release": {
         "tag": "2026.12.20261221092635",
         "published_at": "2026-12-21T09:44:13Z"
@@ -891,7 +891,7 @@
     "benborla/mcp-server-mysql": {
       "requested": "benborla/mcp-server-mysql",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "benborla/mcp-server-mysql",
       "html_url": "https://github.com/benborla/mcp-server-mysql",
@@ -916,7 +916,7 @@
     "bentoml/bentoml": {
       "requested": "bentoml/BentoML",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "bentoml/BentoML",
       "html_url": "https://github.com/bentoml/BentoML",
@@ -941,7 +941,7 @@
     "berriai/litellm": {
       "requested": "BerriAI/litellm",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "BerriAI/litellm",
       "html_url": "https://github.com/BerriAI/litellm",
@@ -951,10 +951,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T18:31:23Z",
+      "pushed_at": "2026-12-24T16:30:18Z",
       "latest_release": {
-        "tag": "v1.114.2",
-        "published_at": "2026-12-19T02:37:14Z"
+        "tag": "v1.115.0",
+        "published_at": "2026-12-22T21:49:52Z"
       },
       "reference_count": 3,
       "sources": [
@@ -966,7 +966,7 @@
     "browser-use/browser-use": {
       "requested": "browser-use/browser-use",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "browser-use/browser-use",
       "html_url": "https://github.com/browser-use/browser-use",
@@ -994,7 +994,7 @@
     "browserbase/mcp-server-browserbase": {
       "requested": "browserbase/mcp-server-browserbase",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "browserbase/mcp-server-browserbase",
       "html_url": "https://github.com/browserbase/mcp-server-browserbase",
@@ -1019,7 +1019,7 @@
     "bytebase/dbhub": {
       "requested": "bytebase/dbhub",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "bytebase/dbhub",
       "html_url": "https://github.com/bytebase/dbhub",
@@ -1029,10 +1029,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T13:30:41Z",
+      "pushed_at": "2026-12-24T16:20:47Z",
       "latest_release": {
-        "tag": "v2.4.0",
-        "published_at": "2026-12-21T17:27:55Z"
+        "tag": "v2.6.0",
+        "published_at": "2026-12-24T14:34:39Z"
       },
       "reference_count": 3,
       "sources": [
@@ -1044,7 +1044,7 @@
     "bytedance/ui-tars-desktop": {
       "requested": "bytedance/UI-TARS-desktop",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "bytedance/UI-TARS-desktop",
       "html_url": "https://github.com/bytedance/UI-TARS-desktop",
@@ -1069,7 +1069,7 @@
     "cft0808/edict": {
       "requested": "cft0808/edict",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "cft0808/edict",
       "html_url": "https://github.com/cft0808/edict",
@@ -1092,7 +1092,7 @@
     "chatchat-space/langchain-chatchat": {
       "requested": "chatchat-space/Langchain-Chatchat",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "chatchat-space/Langchain-Chatchat",
       "html_url": "https://github.com/chatchat-space/Langchain-Chatchat",
@@ -1117,7 +1117,7 @@
     "chroma-core/chroma": {
       "requested": "chroma-core/chroma",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "chroma-core/chroma",
       "html_url": "https://github.com/chroma-core/chroma",
@@ -1142,7 +1142,7 @@
     "chromedevtools/chrome-devtools-mcp": {
       "requested": "ChromeDevTools/chrome-devtools-mcp",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "ChromeDevTools/chrome-devtools-mcp",
       "html_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
@@ -1152,7 +1152,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "BSD-3-Clause",
-      "pushed_at": "2026-12-22T15:19:12Z",
+      "pushed_at": "2026-12-24T10:13:33Z",
       "latest_release": {
         "tag": "chrome-devtools-mcp-v1.17.0",
         "published_at": "2026-12-17T15:50:49Z"
@@ -1167,7 +1167,7 @@
     "cline/cline": {
       "requested": "cline/cline",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "cline/cline",
       "html_url": "https://github.com/cline/cline",
@@ -1177,7 +1177,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-21T02:21:50Z",
+      "pushed_at": "2026-12-23T21:24:18Z",
       "latest_release": {
         "tag": "v4.1.30",
         "published_at": "2026-12-16T20:55:44Z"
@@ -1192,7 +1192,7 @@
     "cloudflare/mcp-server-cloudflare": {
       "requested": "cloudflare/mcp-server-cloudflare",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "cloudflare/mcp-server-cloudflare",
       "html_url": "https://github.com/cloudflare/mcp-server-cloudflare",
@@ -1217,7 +1217,7 @@
     "cloudflare/sandbox-sdk": {
       "requested": "cloudflare/sandbox-sdk",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "cloudflare/sandbox-sdk",
       "html_url": "https://github.com/cloudflare/sandbox-sdk",
@@ -1242,7 +1242,7 @@
     "coddingtonbear/obsidian-local-rest-api": {
       "requested": "coddingtonbear/obsidian-local-rest-api",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "coddingtonbear/obsidian-local-rest-api",
       "html_url": "https://github.com/coddingtonbear/obsidian-local-rest-api",
@@ -1267,7 +1267,7 @@
     "composiohq/composio": {
       "requested": "ComposioHQ/composio",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "ComposioHQ/composio",
       "html_url": "https://github.com/ComposioHQ/composio",
@@ -1277,7 +1277,7 @@
       "visibility": "public",
       "default_branch": "next",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:30:30Z",
+      "pushed_at": "2026-12-24T10:06:36Z",
       "latest_release": {
         "tag": "@composio/cli@0.6.9",
         "published_at": "2026-12-20T23:50:21Z"
@@ -1292,7 +1292,7 @@
     "continuedev/continue": {
       "requested": "continuedev/continue",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "continuedev/continue",
       "html_url": "https://github.com/continuedev/continue",
@@ -1302,7 +1302,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-20T11:00:14Z",
+      "pushed_at": "2026-12-24T07:39:23Z",
       "latest_release": {
         "tag": "v2.0.0-vscode",
         "published_at": "2026-06-19T00:24:01Z"
@@ -1320,7 +1320,7 @@
     "cortex-docs/cortex": {
       "requested": "cortex-docs/cortex",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "cortex-docs/cortex",
       "html_url": "https://github.com/cortex-docs/cortex",
@@ -1345,7 +1345,7 @@
     "coze-dev/coze-loop": {
       "requested": "coze-dev/coze-loop",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "coze-dev/coze-loop",
       "html_url": "https://github.com/coze-dev/coze-loop",
@@ -1370,7 +1370,7 @@
     "coze-dev/coze-studio": {
       "requested": "coze-dev/coze-studio",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "coze-dev/coze-studio",
       "html_url": "https://github.com/coze-dev/coze-studio",
@@ -1395,7 +1395,7 @@
     "crewaiinc/crewai": {
       "requested": "crewAIInc/crewAI",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "crewAIInc/crewAI",
       "html_url": "https://github.com/crewAIInc/crewAI",
@@ -1405,7 +1405,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T17:35:41Z",
+      "pushed_at": "2026-12-24T16:31:10Z",
       "latest_release": {
         "tag": "1.15.54",
         "published_at": "2026-12-19T01:12:48Z"
@@ -1426,7 +1426,7 @@
     "crewaiinc/crewai-examples": {
       "requested": "crewAIInc/crewAI-examples",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "crewAIInc/crewAI-examples",
       "html_url": "https://github.com/crewAIInc/crewAI-examples",
@@ -1448,7 +1448,7 @@
     "dair-ai/prompt-engineering-guide": {
       "requested": "dair-ai/Prompt-Engineering-Guide",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "dair-ai/Prompt-Engineering-Guide",
       "html_url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
@@ -1470,7 +1470,7 @@
     "datawhalechina/agentic-ai": {
       "requested": "datawhalechina/agentic-ai",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "datawhalechina/agentic-ai",
       "html_url": "https://github.com/datawhalechina/agentic-ai",
@@ -1492,7 +1492,7 @@
     "datawhalechina/happy-llm": {
       "requested": "datawhalechina/happy-llm",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "datawhalechina/happy-llm",
       "html_url": "https://github.com/datawhalechina/happy-llm",
@@ -1517,7 +1517,7 @@
     "datawhalechina/hello-agents": {
       "requested": "datawhalechina/hello-agents",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "datawhalechina/hello-agents",
       "html_url": "https://github.com/datawhalechina/hello-agents",
@@ -1626,7 +1626,7 @@
     "datawhalechina/llm-cookbook": {
       "requested": "datawhalechina/llm-cookbook",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "datawhalechina/llm-cookbook",
       "html_url": "https://github.com/datawhalechina/llm-cookbook",
@@ -1651,7 +1651,7 @@
     "datawhalechina/llm-universe": {
       "requested": "datawhalechina/llm-universe",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "datawhalechina/llm-universe",
       "html_url": "https://github.com/datawhalechina/llm-universe",
@@ -1676,7 +1676,7 @@
     "deepseek-ai/deepseek-harness": {
       "requested": "deepseek-ai/deepseek-harness",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "deepseek-ai/deepseek-harness",
       "html_url": "https://github.com/deepseek-ai/deepseek-harness",
@@ -1686,7 +1686,7 @@
       "visibility": "public",
       "default_branch": "master",
       "license": "MIT",
-      "pushed_at": "2026-12-17T11:51:47Z",
+      "pushed_at": "2026-12-23T13:48:56Z",
       "latest_release": null,
       "reference_count": 4,
       "sources": [
@@ -1699,7 +1699,7 @@
     "deepset-ai/haystack": {
       "requested": "deepset-ai/haystack",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "deepset-ai/haystack",
       "html_url": "https://github.com/deepset-ai/haystack",
@@ -1709,7 +1709,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T14:23:10Z",
+      "pushed_at": "2026-12-24T14:24:35Z",
       "latest_release": {
         "tag": "v3.6.0",
         "published_at": "2026-12-10T15:04:44Z"
@@ -1727,7 +1727,7 @@
     "deusdata/codebase-memory-mcp": {
       "requested": "DeusData/codebase-memory-mcp",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "DeusData/codebase-memory-mcp",
       "html_url": "https://github.com/DeusData/codebase-memory-mcp",
@@ -1737,7 +1737,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:29:12Z",
+      "pushed_at": "2026-12-24T14:55:04Z",
       "latest_release": {
         "tag": "v0.13.0",
         "published_at": "2026-12-09T20:37:26Z"
@@ -1752,7 +1752,7 @@
     "dottxt-ai/outlines": {
       "requested": "dottxt-ai/outlines",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "dottxt-ai/outlines",
       "html_url": "https://github.com/dottxt-ai/outlines",
@@ -1777,7 +1777,7 @@
     "e2b-dev/e2b": {
       "requested": "e2b-dev/E2B",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "e2b-dev/E2B",
       "html_url": "https://github.com/e2b-dev/E2B",
@@ -1787,10 +1787,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T15:49:09Z",
+      "pushed_at": "2026-12-24T07:14:48Z",
       "latest_release": {
-        "tag": "e2b@2.68.0",
-        "published_at": "2026-12-14T15:25:46Z"
+        "tag": "@e2b/acp-python@0.1.5",
+        "published_at": "2026-12-23T19:30:54Z"
       },
       "reference_count": 9,
       "sources": [
@@ -1802,7 +1802,7 @@
     "earendil-works/pi": {
       "requested": "earendil-works/pi",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "earendil-works/pi",
       "html_url": "https://github.com/earendil-works/pi",
@@ -1812,7 +1812,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:10:32Z",
+      "pushed_at": "2026-12-24T14:39:25Z",
       "latest_release": {
         "tag": "v1.11.0",
         "published_at": "2026-12-21T22:24:09Z"
@@ -1846,7 +1846,7 @@
     "ehmatthes/pcc_3e": {
       "requested": "ehmatthes/pcc_3e",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "ehmatthes/pcc_3e",
       "html_url": "https://github.com/ehmatthes/pcc_3e",
@@ -1871,7 +1871,7 @@
     "ergut/mcp-logseq": {
       "requested": "ergut/mcp-logseq",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "ergut/mcp-logseq",
       "html_url": "https://github.com/ergut/mcp-logseq",
@@ -1896,7 +1896,7 @@
     "ethanyoq/pagekin": {
       "requested": "EthanYoQ/Pagekin",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "EthanYoQ/Pagekin",
       "html_url": "https://github.com/EthanYoQ/Pagekin",
@@ -1906,7 +1906,7 @@
       "visibility": "public",
       "default_branch": "master",
       "license": "GPL-3.0",
-      "pushed_at": "2026-12-22T15:24:08Z",
+      "pushed_at": "2026-12-24T12:50:48Z",
       "latest_release": {
         "tag": "v1.5.6",
         "published_at": "2026-12-12T21:54:25Z"
@@ -1921,7 +1921,7 @@
     "exa-labs/exa-mcp-server": {
       "requested": "exa-labs/exa-mcp-server",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "exa-labs/exa-mcp-server",
       "html_url": "https://github.com/exa-labs/exa-mcp-server",
@@ -1943,7 +1943,7 @@
     "excalidraw/excalidraw-mcp": {
       "requested": "excalidraw/excalidraw-mcp",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "excalidraw/excalidraw-mcp",
       "html_url": "https://github.com/excalidraw/excalidraw-mcp",
@@ -1968,7 +1968,7 @@
     "f/prompts.chat": {
       "requested": "f/prompts.chat",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "f/prompts.chat",
       "html_url": "https://github.com/f/prompts.chat",
@@ -1978,7 +1978,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T07:02:49Z",
+      "pushed_at": "2026-12-24T07:09:33Z",
       "latest_release": null,
       "reference_count": 9,
       "sources": [
@@ -1993,7 +1993,7 @@
     "firecracker-microvm/firecracker": {
       "requested": "firecracker-microvm/firecracker",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "firecracker-microvm/firecracker",
       "html_url": "https://github.com/firecracker-microvm/firecracker",
@@ -2003,7 +2003,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T17:36:08Z",
+      "pushed_at": "2026-12-23T05:14:11Z",
       "latest_release": {
         "tag": "v1.19.0",
         "published_at": "2026-12-17T16:41:08Z"
@@ -2018,7 +2018,7 @@
     "firecrawl/firecrawl-mcp-server": {
       "requested": "firecrawl/firecrawl-mcp-server",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "firecrawl/firecrawl-mcp-server",
       "html_url": "https://github.com/firecrawl/firecrawl-mcp-server",
@@ -2028,7 +2028,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:25:31Z",
+      "pushed_at": "2026-12-24T12:14:22Z",
       "latest_release": {
         "tag": "v3.36.1",
         "published_at": "2026-11-03T19:15:58Z"
@@ -2043,7 +2043,7 @@
     "flonat/flonat-research": {
       "requested": "flonat/flonat-research",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "flonat/flonat-research",
       "html_url": "https://github.com/flonat/flonat-research",
@@ -2068,7 +2068,7 @@
     "future-house/paper-qa": {
       "requested": "Future-House/paper-qa",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "Future-House/paper-qa",
       "html_url": "https://github.com/Future-House/paper-qa",
@@ -2093,7 +2093,7 @@
     "getsentry/toolkit": {
       "requested": "getsentry/toolkit",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "getsentry/toolkit",
       "html_url": "https://github.com/getsentry/toolkit",
@@ -2103,7 +2103,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T18:21:03Z",
+      "pushed_at": "2026-12-24T16:29:37Z",
       "latest_release": {
         "tag": "wizard@10.0.0",
         "published_at": "2026-12-06T15:12:09Z"
@@ -2118,7 +2118,7 @@
     "getzep/graphiti": {
       "requested": "getzep/graphiti",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "getzep/graphiti",
       "html_url": "https://github.com/getzep/graphiti",
@@ -2128,7 +2128,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-21T10:05:45Z",
+      "pushed_at": "2026-12-24T08:29:42Z",
       "latest_release": {
         "tag": "v1.0.1",
         "published_at": "2026-12-17T15:35:50Z"
@@ -2143,7 +2143,7 @@
     "getzep/zep": {
       "requested": "getzep/zep",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "getzep/zep",
       "html_url": "https://github.com/getzep/zep",
@@ -2168,7 +2168,7 @@
     "ggml-org/llama.cpp": {
       "requested": "ggml-org/llama.cpp",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "ggml-org/llama.cpp",
       "html_url": "https://github.com/ggml-org/llama.cpp",
@@ -2178,7 +2178,7 @@
       "visibility": "public",
       "default_branch": "master",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:30:56Z",
+      "pushed_at": "2026-12-24T16:14:18Z",
       "latest_release": {
         "tag": "v1.2.0",
         "published_at": "2026-12-16T10:52:54Z"
@@ -2193,7 +2193,7 @@
     "github/github-mcp-server": {
       "requested": "github/github-mcp-server",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "github/github-mcp-server",
       "html_url": "https://github.com/github/github-mcp-server",
@@ -2203,7 +2203,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T15:46:32Z",
+      "pushed_at": "2026-12-24T16:24:22Z",
       "latest_release": {
         "tag": "v2.4.2",
         "published_at": "2026-12-22T14:34:40Z"
@@ -2227,7 +2227,7 @@
     "glips/figma-context-mcp": {
       "requested": "GLips/Figma-Context-MCP",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "GLips/Figma-Context-MCP",
       "html_url": "https://github.com/GLips/Figma-Context-MCP",
@@ -2252,7 +2252,7 @@
     "gongrzhe/office-powerpoint-mcp-server": {
       "requested": "GongRzhe/Office-PowerPoint-MCP-Server",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "GongRzhe/Office-PowerPoint-MCP-Server",
       "html_url": "https://github.com/GongRzhe/Office-PowerPoint-MCP-Server",
@@ -2277,7 +2277,7 @@
     "google-gemini/cookbook": {
       "requested": "google-gemini/cookbook",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "google-gemini/cookbook",
       "html_url": "https://github.com/google-gemini/cookbook",
@@ -2287,7 +2287,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T11:04:55Z",
+      "pushed_at": "2026-12-24T10:23:52Z",
       "latest_release": null,
       "reference_count": 3,
       "sources": [
@@ -2299,7 +2299,7 @@
     "google-gemini/gemini-cli": {
       "requested": "google-gemini/gemini-cli",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "google-gemini/gemini-cli",
       "html_url": "https://github.com/google-gemini/gemini-cli",
@@ -2309,7 +2309,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-21T20:12:43Z",
+      "pushed_at": "2026-12-24T01:27:37Z",
       "latest_release": {
         "tag": "v0.74.1",
         "published_at": "2026-12-17T20:49:21Z"
@@ -2330,7 +2330,7 @@
     "google/adk-python": {
       "requested": "google/adk-python",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "google/adk-python",
       "html_url": "https://github.com/google/adk-python",
@@ -2340,7 +2340,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-21T22:59:40Z",
+      "pushed_at": "2026-12-24T03:17:39Z",
       "latest_release": {
         "tag": "v2.17.1",
         "published_at": "2026-12-17T23:22:02Z"
@@ -2355,7 +2355,7 @@
     "google/elephant-goldfish-model": {
       "requested": "google/elephant-goldfish-model",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "google/elephant-goldfish-model",
       "html_url": "https://github.com/google/elephant-goldfish-model",
@@ -2365,7 +2365,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T17:54:21Z",
+      "pushed_at": "2026-12-22T21:46:05Z",
       "latest_release": {
         "tag": "v0.2.0",
         "published_at": "2026-12-04T01:28:10Z"
@@ -2380,7 +2380,7 @@
     "googleapis/mcp-toolbox": {
       "requested": "googleapis/mcp-toolbox",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "googleapis/mcp-toolbox",
       "html_url": "https://github.com/googleapis/mcp-toolbox",
@@ -2390,7 +2390,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T18:28:25Z",
+      "pushed_at": "2026-12-24T09:36:34Z",
       "latest_release": {
         "tag": "v1.21.0",
         "published_at": "2026-12-18T02:36:47Z"
@@ -2405,7 +2405,7 @@
     "googlecloudplatform/generative-ai": {
       "requested": "GoogleCloudPlatform/generative-ai",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "GoogleCloudPlatform/generative-ai",
       "html_url": "https://github.com/GoogleCloudPlatform/generative-ai",
@@ -2415,7 +2415,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T18:18:21Z",
+      "pushed_at": "2026-12-23T13:07:27Z",
       "latest_release": null,
       "reference_count": 3,
       "sources": [
@@ -2427,7 +2427,7 @@
     "grafana/mcp-grafana": {
       "requested": "grafana/mcp-grafana",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "grafana/mcp-grafana",
       "html_url": "https://github.com/grafana/mcp-grafana",
@@ -2437,7 +2437,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T18:22:40Z",
+      "pushed_at": "2026-12-24T03:24:39Z",
       "latest_release": {
         "tag": "v2.10.0",
         "published_at": "2026-12-18T13:53:10Z"
@@ -2452,7 +2452,7 @@
     "graphify-labs/graphify": {
       "requested": "Graphify-Labs/graphify",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "Graphify-Labs/graphify",
       "html_url": "https://github.com/Graphify-Labs/graphify",
@@ -2462,10 +2462,10 @@
       "visibility": "public",
       "default_branch": "v8",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-20T21:13:47Z",
+      "pushed_at": "2026-12-23T23:33:17Z",
       "latest_release": {
-        "tag": "v0.9.132",
-        "published_at": "2026-12-20T21:13:47Z"
+        "tag": "v0.9.133",
+        "published_at": "2026-12-23T23:33:18Z"
       },
       "reference_count": 3,
       "sources": [
@@ -2477,7 +2477,7 @@
     "harbor-framework/terminal-bench-1": {
       "requested": "harbor-framework/terminal-bench-1",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "harbor-framework/terminal-bench-1",
       "html_url": "https://github.com/harbor-framework/terminal-bench-1",
@@ -2499,7 +2499,7 @@
     "haris-musa/excel-mcp-server": {
       "requested": "haris-musa/excel-mcp-server",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "haris-musa/excel-mcp-server",
       "html_url": "https://github.com/haris-musa/excel-mcp-server",
@@ -2524,7 +2524,7 @@
     "helicone/helicone": {
       "requested": "Helicone/helicone",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "Helicone/helicone",
       "html_url": "https://github.com/Helicone/helicone",
@@ -2549,7 +2549,7 @@
     "hesreallyhim/awesome-claude-code": {
       "requested": "hesreallyhim/awesome-claude-code",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "hesreallyhim/awesome-claude-code",
       "html_url": "https://github.com/hesreallyhim/awesome-claude-code",
@@ -2559,7 +2559,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T18:06:46Z",
+      "pushed_at": "2026-12-24T15:52:52Z",
       "latest_release": null,
       "reference_count": 11,
       "sources": [
@@ -2579,7 +2579,7 @@
     "heymrun/heym": {
       "requested": "heymrun/heym",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "heymrun/heym",
       "html_url": "https://github.com/heymrun/heym",
@@ -2589,10 +2589,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T16:46:36Z",
+      "pushed_at": "2026-12-24T16:29:00Z",
       "latest_release": {
-        "tag": "v0.0.192",
-        "published_at": "2026-12-22T11:27:33Z"
+        "tag": "v0.0.194",
+        "published_at": "2026-12-24T07:47:31Z"
       },
       "reference_count": 9,
       "sources": [
@@ -2604,7 +2604,7 @@
     "hindsightai/hindsight": {
       "requested": "hindsightai/hindsight",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "hindsightai/hindsight",
       "html_url": "https://github.com/hindsightai/hindsight",
@@ -2614,7 +2614,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T16:47:52Z",
+      "pushed_at": "2026-12-23T21:02:23Z",
       "latest_release": {
         "tag": "v1.4.1",
         "published_at": "2026-12-22T14:01:13Z"
@@ -2629,7 +2629,7 @@
     "hkuds/lightrag": {
       "requested": "HKUDS/LightRAG",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "HKUDS/LightRAG",
       "html_url": "https://github.com/HKUDS/LightRAG",
@@ -2654,7 +2654,7 @@
     "httpie/cli": {
       "requested": "httpie/cli",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "httpie/cli",
       "html_url": "https://github.com/httpie/cli",
@@ -2679,7 +2679,7 @@
     "huggingface/agents-course": {
       "requested": "huggingface/agents-course",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "huggingface/agents-course",
       "html_url": "https://github.com/huggingface/agents-course",
@@ -2701,7 +2701,7 @@
     "huggingface/smolagents": {
       "requested": "huggingface/smolagents",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "huggingface/smolagents",
       "html_url": "https://github.com/huggingface/smolagents",
@@ -2711,10 +2711,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-21T09:10:50Z",
+      "pushed_at": "2026-12-24T08:59:24Z",
       "latest_release": {
-        "tag": "v1.26.1",
-        "published_at": "2026-12-16T19:34:24Z"
+        "tag": "v1.26.2",
+        "published_at": "2026-12-24T09:12:52Z"
       },
       "reference_count": 9,
       "sources": [
@@ -2732,7 +2732,7 @@
     "infiniflow/ragflow": {
       "requested": "infiniflow/ragflow",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "infiniflow/ragflow",
       "html_url": "https://github.com/infiniflow/ragflow",
@@ -2742,7 +2742,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T13:57:36Z",
+      "pushed_at": "2026-12-24T15:10:32Z",
       "latest_release": {
         "tag": "v1.1.0",
         "published_at": "2026-12-07T11:54:31Z"
@@ -2760,7 +2760,7 @@
     "jd/tenacity": {
       "requested": "jd/tenacity",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "jd/tenacity",
       "html_url": "https://github.com/jd/tenacity",
@@ -2785,7 +2785,7 @@
     "jingyaogong/minimind": {
       "requested": "jingyaogong/minimind",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "jingyaogong/minimind",
       "html_url": "https://github.com/jingyaogong/minimind",
@@ -2810,7 +2810,7 @@
     "jjyaoao/helloagents": {
       "requested": "jjyaoao/HelloAgents",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "jjyaoao/HelloAgents",
       "html_url": "https://github.com/jjyaoao/HelloAgents",
@@ -2838,7 +2838,7 @@
     "jlevy/the-art-of-command-line": {
       "requested": "jlevy/the-art-of-command-line",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "jlevy/the-art-of-command-line",
       "html_url": "https://github.com/jlevy/the-art-of-command-line",
@@ -2860,7 +2860,7 @@
     "jqlang/jq": {
       "requested": "jqlang/jq",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "jqlang/jq",
       "html_url": "https://github.com/jqlang/jq",
@@ -2870,7 +2870,7 @@
       "visibility": "public",
       "default_branch": "master",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T07:31:26Z",
+      "pushed_at": "2026-12-23T23:48:47Z",
       "latest_release": {
         "tag": "jq-1.8.2",
         "published_at": "2026-06-20T14:11:27Z"
@@ -2885,7 +2885,7 @@
     "jupyterhub/repo2docker": {
       "requested": "jupyterhub/repo2docker",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "jupyterhub/repo2docker",
       "html_url": "https://github.com/jupyterhub/repo2docker",
@@ -2910,7 +2910,7 @@
     "k88hudson/git-flight-rules": {
       "requested": "k88hudson/git-flight-rules",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "k88hudson/git-flight-rules",
       "html_url": "https://github.com/k88hudson/git-flight-rules",
@@ -2932,7 +2932,7 @@
     "kaixindelele/chatpaper": {
       "requested": "kaixindelele/ChatPaper",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "kaixindelele/ChatPaper",
       "html_url": "https://github.com/kaixindelele/ChatPaper",
@@ -2954,7 +2954,7 @@
     "karpathy/llm101n": {
       "requested": "karpathy/LLM101n",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "karpathy/LLM101n",
       "html_url": "https://github.com/karpathy/LLM101n",
@@ -2976,7 +2976,7 @@
     "khoj-ai/khoj": {
       "requested": "khoj-ai/khoj",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "khoj-ai/khoj",
       "html_url": "https://github.com/khoj-ai/khoj",
@@ -3001,7 +3001,7 @@
     "kimtaeyoon83/mcp-server-youtube-transcript": {
       "requested": "kimtaeyoon83/mcp-server-youtube-transcript",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "kimtaeyoon83/mcp-server-youtube-transcript",
       "html_url": "https://github.com/kimtaeyoon83/mcp-server-youtube-transcript",
@@ -3023,7 +3023,7 @@
     "kimyx0207/ai-coding-guide-zh": {
       "requested": "KimYx0207/AI-Coding-Guide-Zh",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "KimYx0207/AI-Coding-Guide-Zh",
       "html_url": "https://github.com/KimYx0207/AI-Coding-Guide-Zh",
@@ -3048,7 +3048,7 @@
     "kyrolabs/awesome-agents": {
       "requested": "kyrolabs/awesome-agents",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "kyrolabs/awesome-agents",
       "html_url": "https://github.com/kyrolabs/awesome-agents",
@@ -3058,7 +3058,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-09T12:42:43Z",
+      "pushed_at": "2026-12-23T05:46:38Z",
       "latest_release": null,
       "reference_count": 1,
       "sources": [
@@ -3068,7 +3068,7 @@
     "kyrolabs/awesome-langchain": {
       "requested": "kyrolabs/awesome-langchain",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "kyrolabs/awesome-langchain",
       "html_url": "https://github.com/kyrolabs/awesome-langchain",
@@ -3078,7 +3078,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "CC0-1.0",
-      "pushed_at": "2026-12-03T03:56:58Z",
+      "pushed_at": "2026-12-23T05:53:28Z",
       "latest_release": null,
       "reference_count": 1,
       "sources": [
@@ -3088,7 +3088,7 @@
     "langchain-ai/deepagents": {
       "requested": "langchain-ai/deepagents",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "langchain-ai/deepagents",
       "html_url": "https://github.com/langchain-ai/deepagents",
@@ -3098,10 +3098,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:14:15Z",
+      "pushed_at": "2026-12-24T09:08:33Z",
       "latest_release": {
-        "tag": "deepagents==0.7.55",
-        "published_at": "2026-12-22T09:46:19Z"
+        "tag": "deepagents==0.7.56",
+        "published_at": "2026-12-23T00:44:09Z"
       },
       "reference_count": 9,
       "sources": [
@@ -3119,7 +3119,7 @@
     "langchain-ai/langchain": {
       "requested": "langchain-ai/langchain",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "langchain-ai/langchain",
       "html_url": "https://github.com/langchain-ai/langchain",
@@ -3129,7 +3129,7 @@
       "visibility": "public",
       "default_branch": "master",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:24:56Z",
+      "pushed_at": "2026-12-24T08:10:03Z",
       "latest_release": {
         "tag": "langchain-core==1.9.6",
         "published_at": "2026-12-21T06:45:44Z"
@@ -3145,7 +3145,7 @@
     "langchain-ai/langgraph": {
       "requested": "langchain-ai/langgraph",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "langchain-ai/langgraph",
       "html_url": "https://github.com/langchain-ai/langgraph",
@@ -3155,10 +3155,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:16:35Z",
+      "pushed_at": "2026-12-22T18:54:43Z",
       "latest_release": {
-        "tag": "1.3.5",
-        "published_at": "2026-12-18T16:12:26Z"
+        "tag": "1.3.6",
+        "published_at": "2026-12-22T18:54:43Z"
       },
       "reference_count": 15,
       "sources": [
@@ -3179,7 +3179,7 @@
     "langchain-ai/langmem": {
       "requested": "langchain-ai/langmem",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "langchain-ai/langmem",
       "html_url": "https://github.com/langchain-ai/langmem",
@@ -3201,7 +3201,7 @@
     "langchain-ai/open_deep_research": {
       "requested": "langchain-ai/open_deep_research",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "langchain-ai/open_deep_research",
       "html_url": "https://github.com/langchain-ai/open_deep_research",
@@ -3223,7 +3223,7 @@
     "langchain-ai/openwiki": {
       "requested": "langchain-ai/openwiki",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "langchain-ai/openwiki",
       "html_url": "https://github.com/langchain-ai/openwiki",
@@ -3233,7 +3233,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T10:00:46Z",
+      "pushed_at": "2026-12-24T09:05:50Z",
       "latest_release": {
         "tag": "v0.11.0",
         "published_at": "2026-12-20T20:41:21Z"
@@ -3248,7 +3248,7 @@
     "langflow-ai/langflow": {
       "requested": "langflow-ai/langflow",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "langflow-ai/langflow",
       "html_url": "https://github.com/langflow-ai/langflow",
@@ -3258,7 +3258,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:30:49Z",
+      "pushed_at": "2026-12-24T15:45:05Z",
       "latest_release": {
         "tag": "v1.14.1",
         "published_at": "2026-12-15T23:06:13Z"
@@ -3273,7 +3273,7 @@
     "langfuse/langfuse": {
       "requested": "langfuse/langfuse",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "langfuse/langfuse",
       "html_url": "https://github.com/langfuse/langfuse",
@@ -3283,10 +3283,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T18:30:55Z",
+      "pushed_at": "2026-12-24T16:31:19Z",
       "latest_release": {
-        "tag": "v4.103.0",
-        "published_at": "2026-12-22T14:15:22Z"
+        "tag": "v4.105.0",
+        "published_at": "2026-12-24T10:26:34Z"
       },
       "reference_count": 9,
       "sources": [
@@ -3304,7 +3304,7 @@
     "langgenius/dify": {
       "requested": "langgenius/dify",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "langgenius/dify",
       "html_url": "https://github.com/langgenius/dify",
@@ -3314,7 +3314,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T17:42:56Z",
+      "pushed_at": "2026-12-24T16:31:15Z",
       "latest_release": {
         "tag": "1.21.0",
         "published_at": "2026-12-11T07:49:12Z"
@@ -3329,7 +3329,7 @@
     "leemysw/feishu-docx": {
       "requested": "leemysw/feishu-docx",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "leemysw/feishu-docx",
       "html_url": "https://github.com/leemysw/feishu-docx",
@@ -3357,7 +3357,7 @@
     "letta-ai/letta": {
       "requested": "letta-ai/letta",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "letta-ai/letta",
       "html_url": "https://github.com/letta-ai/letta",
@@ -3382,7 +3382,7 @@
     "letta-ai/letta-code": {
       "requested": "letta-ai/letta-code",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "letta-ai/letta-code",
       "html_url": "https://github.com/letta-ai/letta-code",
@@ -3392,10 +3392,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T17:55:02Z",
+      "pushed_at": "2026-12-24T07:35:39Z",
       "latest_release": {
-        "tag": "v0.34.112",
-        "published_at": "2026-12-22T15:55:43Z"
+        "tag": "v0.34.120",
+        "published_at": "2026-12-24T06:07:28Z"
       },
       "reference_count": 12,
       "sources": [
@@ -3413,7 +3413,7 @@
     "liaokongvfx/langchain-chinese-getting-started-guide": {
       "requested": "liaokongVFX/LangChain-Chinese-Getting-Started-Guide",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "liaokongVFX/LangChain-Chinese-Getting-Started-Guide",
       "html_url": "https://github.com/liaokongVFX/LangChain-Chinese-Getting-Started-Guide",
@@ -3437,7 +3437,7 @@
     "livekit/agents": {
       "requested": "livekit/agents",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "livekit/agents",
       "html_url": "https://github.com/livekit/agents",
@@ -3447,10 +3447,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T18:27:09Z",
+      "pushed_at": "2026-12-24T15:09:16Z",
       "latest_release": {
-        "tag": "livekit-agents@1.9.6",
-        "published_at": "2026-12-18T19:41:13Z"
+        "tag": "livekit-agents@1.9.7",
+        "published_at": "2026-12-22T21:06:19Z"
       },
       "reference_count": 3,
       "sources": [
@@ -3462,7 +3462,7 @@
     "liyupi/ai-guide": {
       "requested": "liyupi/ai-guide",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "liyupi/ai-guide",
       "html_url": "https://github.com/liyupi/ai-guide",
@@ -3485,7 +3485,7 @@
     "lobehub/lobehub": {
       "requested": "lobehub/lobehub",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "lobehub/lobehub",
       "html_url": "https://github.com/lobehub/lobehub",
@@ -3495,7 +3495,7 @@
       "visibility": "public",
       "default_branch": "canary",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T18:31:18Z",
+      "pushed_at": "2026-12-24T16:27:44Z",
       "latest_release": {
         "tag": "v2.3.11",
         "published_at": "2026-12-20T04:00:55Z"
@@ -3510,7 +3510,7 @@
     "lsdefine/genericagent": {
       "requested": "lsdefine/GenericAgent",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "lsdefine/GenericAgent",
       "html_url": "https://github.com/lsdefine/GenericAgent",
@@ -3535,7 +3535,7 @@
     "markuspfundstein/mcp-obsidian": {
       "requested": "MarkusPfundstein/mcp-obsidian",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "MarkusPfundstein/mcp-obsidian",
       "html_url": "https://github.com/MarkusPfundstein/mcp-obsidian",
@@ -3560,7 +3560,7 @@
     "mattpocock/skills": {
       "requested": "mattpocock/skills",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "mattpocock/skills",
       "html_url": "https://github.com/mattpocock/skills",
@@ -3570,7 +3570,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-21T11:32:25Z",
+      "pushed_at": "2026-12-23T14:30:54Z",
       "latest_release": {
         "tag": "v1.3.2",
         "published_at": "2026-10-29T10:27:41Z"
@@ -3588,7 +3588,7 @@
     "maximhq/bifrost": {
       "requested": "maximhq/bifrost",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "maximhq/bifrost",
       "html_url": "https://github.com/maximhq/bifrost",
@@ -3598,7 +3598,7 @@
       "visibility": "public",
       "default_branch": "dev",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T18:17:23Z",
+      "pushed_at": "2026-12-24T16:18:26Z",
       "latest_release": {
         "tag": "ent-v2.9.2-base",
         "published_at": "2026-12-18T15:18:57Z"
@@ -3613,7 +3613,7 @@
     "mem0ai/mem0": {
       "requested": "mem0ai/mem0",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "mem0ai/mem0",
       "html_url": "https://github.com/mem0ai/mem0",
@@ -3641,7 +3641,7 @@
     "mem0ai/memory-benchmarks": {
       "requested": "mem0ai/memory-benchmarks",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "mem0ai/memory-benchmarks",
       "html_url": "https://github.com/mem0ai/memory-benchmarks",
@@ -3663,7 +3663,7 @@
     "merill/lokka": {
       "requested": "merill/lokka",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "merill/lokka",
       "html_url": "https://github.com/merill/lokka",
@@ -3685,7 +3685,7 @@
     "microsoft/ai-agents-for-beginners": {
       "requested": "microsoft/ai-agents-for-beginners",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "microsoft/ai-agents-for-beginners",
       "html_url": "https://github.com/microsoft/ai-agents-for-beginners",
@@ -3716,7 +3716,7 @@
     "microsoft/autogen": {
       "requested": "microsoft/autogen",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "microsoft/autogen",
       "html_url": "https://github.com/microsoft/autogen",
@@ -3744,7 +3744,7 @@
     "microsoft/graphrag": {
       "requested": "microsoft/graphrag",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "microsoft/graphrag",
       "html_url": "https://github.com/microsoft/graphrag",
@@ -3770,7 +3770,7 @@
     "microsoft/omniparser": {
       "requested": "microsoft/OmniParser",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "microsoft/OmniParser",
       "html_url": "https://github.com/microsoft/OmniParser",
@@ -3795,7 +3795,7 @@
     "microsoft/playwright-cli": {
       "requested": "microsoft/playwright-cli",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "microsoft/playwright-cli",
       "html_url": "https://github.com/microsoft/playwright-cli",
@@ -3820,7 +3820,7 @@
     "microsoft/playwright-mcp": {
       "requested": "microsoft/playwright-mcp",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "microsoft/playwright-mcp",
       "html_url": "https://github.com/microsoft/playwright-mcp",
@@ -3830,7 +3830,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-21T23:24:25Z",
+      "pushed_at": "2026-12-23T16:55:22Z",
       "latest_release": {
         "tag": "v0.0.88",
         "published_at": "2026-12-17T23:28:40Z"
@@ -3848,7 +3848,7 @@
     "microsoft/prompt-engine": {
       "requested": "microsoft/prompt-engine",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "microsoft/prompt-engine",
       "html_url": "https://github.com/microsoft/prompt-engine",
@@ -3870,7 +3870,7 @@
     "microsoft/promptflow": {
       "requested": "microsoft/promptflow",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "microsoft/promptflow",
       "html_url": "https://github.com/microsoft/promptflow",
@@ -3895,7 +3895,7 @@
     "microsoft/semantic-kernel": {
       "requested": "microsoft/semantic-kernel",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "microsoft/semantic-kernel",
       "html_url": "https://github.com/microsoft/semantic-kernel",
@@ -3905,7 +3905,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-21T22:24:29Z",
+      "pushed_at": "2026-12-24T16:12:06Z",
       "latest_release": {
         "tag": "python-1.48.0",
         "published_at": "2026-12-08T15:20:01Z"
@@ -3920,7 +3920,7 @@
     "mintplex-labs/anything-llm": {
       "requested": "Mintplex-Labs/anything-llm",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "Mintplex-Labs/anything-llm",
       "html_url": "https://github.com/Mintplex-Labs/anything-llm",
@@ -3930,7 +3930,7 @@
       "visibility": "public",
       "default_branch": "master",
       "license": "MIT",
-      "pushed_at": "2026-12-22T02:23:25Z",
+      "pushed_at": "2026-12-24T05:06:15Z",
       "latest_release": {
         "tag": "v1.21.0",
         "published_at": "2026-12-11T01:11:55Z"
@@ -3945,7 +3945,7 @@
     "ml-explore/mlx": {
       "requested": "ml-explore/mlx",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "ml-explore/mlx",
       "html_url": "https://github.com/ml-explore/mlx",
@@ -3955,7 +3955,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T09:47:23Z",
+      "pushed_at": "2026-12-24T10:59:49Z",
       "latest_release": {
         "tag": "v0.33.0",
         "published_at": "2026-12-18T07:28:54Z"
@@ -3970,7 +3970,7 @@
     "ml-explore/mlx-lm": {
       "requested": "ml-explore/mlx-lm",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "ml-explore/mlx-lm",
       "html_url": "https://github.com/ml-explore/mlx-lm",
@@ -3995,7 +3995,7 @@
     "mlflow/mlflow": {
       "requested": "mlflow/mlflow",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "mlflow/mlflow",
       "html_url": "https://github.com/mlflow/mlflow",
@@ -4005,7 +4005,7 @@
       "visibility": "public",
       "default_branch": "master",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T18:01:49Z",
+      "pushed_at": "2026-12-24T16:01:04Z",
       "latest_release": {
         "tag": "v3.19.0",
         "published_at": "2026-12-21T05:24:01Z"
@@ -4020,7 +4020,7 @@
     "modelcontextprotocol/python-sdk": {
       "requested": "modelcontextprotocol/python-sdk",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "modelcontextprotocol/python-sdk",
       "html_url": "https://github.com/modelcontextprotocol/python-sdk",
@@ -4030,7 +4030,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-21T13:12:46Z",
+      "pushed_at": "2026-12-23T10:42:02Z",
       "latest_release": {
         "tag": "v2.4.1",
         "published_at": "2026-12-21T13:12:47Z"
@@ -4048,7 +4048,7 @@
     "modelcontextprotocol/servers": {
       "requested": "modelcontextprotocol/servers",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "modelcontextprotocol/servers",
       "html_url": "https://github.com/modelcontextprotocol/servers",
@@ -4082,7 +4082,7 @@
     "modelcontextprotocol/typescript-sdk": {
       "requested": "modelcontextprotocol/typescript-sdk",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "modelcontextprotocol/typescript-sdk",
       "html_url": "https://github.com/modelcontextprotocol/typescript-sdk",
@@ -4092,7 +4092,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T15:13:17Z",
+      "pushed_at": "2026-12-24T16:11:01Z",
       "latest_release": {
         "tag": "v2.6.0",
         "published_at": "2026-12-17T19:00:23Z"
@@ -4107,7 +4107,7 @@
     "mongodb-js/mongodb-mcp-server": {
       "requested": "mongodb-js/mongodb-mcp-server",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "mongodb-js/mongodb-mcp-server",
       "html_url": "https://github.com/mongodb-js/mongodb-mcp-server",
@@ -4117,7 +4117,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T14:45:31Z",
+      "pushed_at": "2026-12-24T11:55:57Z",
       "latest_release": {
         "tag": "v3.6.0",
         "published_at": "2026-12-15T20:11:43Z"
@@ -4132,7 +4132,7 @@
     "moonshotai/kimi-k2": {
       "requested": "MoonshotAI/Kimi-K2",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "MoonshotAI/Kimi-K2",
       "html_url": "https://github.com/MoonshotAI/Kimi-K2",
@@ -4154,7 +4154,7 @@
     "morluto/jacobian": {
       "requested": "morluto/jacobian",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "morluto/jacobian",
       "html_url": "https://github.com/morluto/jacobian",
@@ -4179,7 +4179,7 @@
     "mozilla/inclusion": {
       "requested": "mozilla/inclusion",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "mozilla/inclusion",
       "html_url": "https://github.com/mozilla/inclusion",
@@ -4201,7 +4201,7 @@
     "mudler/localai": {
       "requested": "mudler/LocalAI",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "mudler/LocalAI",
       "html_url": "https://github.com/mudler/LocalAI",
@@ -4211,10 +4211,10 @@
       "visibility": "public",
       "default_branch": "master",
       "license": "MIT",
-      "pushed_at": "2026-12-22T15:47:06Z",
+      "pushed_at": "2026-12-24T16:27:58Z",
       "latest_release": {
-        "tag": "v5.3.0",
-        "published_at": "2026-12-18T23:37:30Z"
+        "tag": "v5.3.1",
+        "published_at": "2026-12-23T17:11:33Z"
       },
       "reference_count": 3,
       "sources": [
@@ -4226,7 +4226,7 @@
     "muisedestiny/zotero-gpt": {
       "requested": "MuiseDestiny/zotero-gpt",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "MuiseDestiny/zotero-gpt",
       "html_url": "https://github.com/MuiseDestiny/zotero-gpt",
@@ -4257,7 +4257,7 @@
     "mvanhorn/last30days-skill": {
       "requested": "mvanhorn/last30days-skill",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "mvanhorn/last30days-skill",
       "html_url": "https://github.com/mvanhorn/last30days-skill",
@@ -4267,7 +4267,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T06:28:06Z",
+      "pushed_at": "2026-12-24T06:27:57Z",
       "latest_release": {
         "tag": "v5.1.2",
         "published_at": "2026-12-21T14:23:19Z"
@@ -4282,7 +4282,7 @@
     "n8n-io/n8n": {
       "requested": "n8n-io/n8n",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "n8n-io/n8n",
       "html_url": "https://github.com/n8n-io/n8n",
@@ -4292,10 +4292,10 @@
       "visibility": "public",
       "default_branch": "master",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T18:30:07Z",
+      "pushed_at": "2026-12-24T16:28:16Z",
       "latest_release": {
-        "tag": "n8n@3.7.4",
-        "published_at": "2026-12-18T10:12:32Z"
+        "tag": "n8n@3.7.6",
+        "published_at": "2026-12-24T08:27:21Z"
       },
       "reference_count": 3,
       "sources": [
@@ -4307,7 +4307,7 @@
     "netease-youdao/lobsterai": {
       "requested": "netease-youdao/LobsterAI",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "netease-youdao/LobsterAI",
       "html_url": "https://github.com/netease-youdao/LobsterAI",
@@ -4317,7 +4317,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T16:19:29Z",
+      "pushed_at": "2026-12-24T15:33:20Z",
       "latest_release": {
         "tag": "2026.12.22",
         "published_at": "2026-12-22T15:30:29Z"
@@ -4332,7 +4332,7 @@
     "nirdiamant/prompt_engineering": {
       "requested": "NirDiamant/Prompt_Engineering",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "NirDiamant/Prompt_Engineering",
       "html_url": "https://github.com/NirDiamant/Prompt_Engineering",
@@ -4354,7 +4354,7 @@
     "nirdiamant/rag_techniques": {
       "requested": "NirDiamant/RAG_Techniques",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "NirDiamant/RAG_Techniques",
       "html_url": "https://github.com/NirDiamant/RAG_Techniques",
@@ -4379,7 +4379,7 @@
     "nolabs-ai/nono": {
       "requested": "nolabs-ai/nono",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "nolabs-ai/nono",
       "html_url": "https://github.com/nolabs-ai/nono",
@@ -4389,7 +4389,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T17:01:57Z",
+      "pushed_at": "2026-12-24T10:07:09Z",
       "latest_release": {
         "tag": "v0.84.0",
         "published_at": "2026-12-16T12:47:53Z"
@@ -4405,7 +4405,7 @@
     "nousresearch/hermes-agent": {
       "requested": "NousResearch/hermes-agent",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "NousResearch/hermes-agent",
       "html_url": "https://github.com/NousResearch/hermes-agent",
@@ -4415,10 +4415,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T18:30:35Z",
+      "pushed_at": "2026-12-24T16:28:41Z",
       "latest_release": {
-        "tag": "v1.0.8",
-        "published_at": "2026-12-20T08:07:16Z"
+        "tag": "v1.1.0",
+        "published_at": "2026-12-23T20:36:48Z"
       },
       "reference_count": 16,
       "sources": [
@@ -4440,7 +4440,7 @@
     "nvidia/nemoclaw": {
       "requested": "NVIDIA/NemoClaw",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "NVIDIA/NemoClaw",
       "html_url": "https://github.com/NVIDIA/NemoClaw",
@@ -4450,10 +4450,10 @@
       "visibility": "public",
       "default_branch": "v1",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T18:28:56Z",
+      "pushed_at": "2026-12-24T13:37:02Z",
       "latest_release": {
-        "tag": "v0.1.1",
-        "published_at": "2026-12-17T06:38:37Z"
+        "tag": "v0.1.2",
+        "published_at": "2026-12-23T11:08:16Z"
       },
       "reference_count": 1,
       "sources": [
@@ -4463,7 +4463,7 @@
     "obra/superpowers": {
       "requested": "obra/superpowers",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "obra/superpowers",
       "html_url": "https://github.com/obra/superpowers",
@@ -4473,7 +4473,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-18T17:52:18Z",
+      "pushed_at": "2026-12-24T02:10:43Z",
       "latest_release": {
         "tag": "v7.1.0",
         "published_at": "2026-12-12T00:03:32Z"
@@ -4503,7 +4503,7 @@
     "obra/superpowers-marketplace": {
       "requested": "obra/superpowers-marketplace",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "obra/superpowers-marketplace",
       "html_url": "https://github.com/obra/superpowers-marketplace",
@@ -4528,7 +4528,7 @@
     "ollama/ollama": {
       "requested": "ollama/ollama",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "ollama/ollama",
       "html_url": "https://github.com/ollama/ollama",
@@ -4538,7 +4538,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:08:23Z",
+      "pushed_at": "2026-12-24T04:44:23Z",
       "latest_release": {
         "tag": "v0.40.25",
         "published_at": "2026-12-19T09:09:59Z"
@@ -4559,7 +4559,7 @@
     "onyx-dot-app/onyx": {
       "requested": "onyx-dot-app/onyx",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "onyx-dot-app/onyx",
       "html_url": "https://github.com/onyx-dot-app/onyx",
@@ -4569,10 +4569,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T18:32:06Z",
+      "pushed_at": "2026-12-24T15:23:14Z",
       "latest_release": {
-        "tag": "v5.2.9",
-        "published_at": "2026-12-17T22:43:12Z"
+        "tag": "v6.0.1",
+        "published_at": "2026-12-24T01:33:10Z"
       },
       "reference_count": 3,
       "sources": [
@@ -4584,7 +4584,7 @@
     "open-slide/open-slide": {
       "requested": "open-slide/open-slide",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "open-slide/open-slide",
       "html_url": "https://github.com/open-slide/open-slide",
@@ -4594,7 +4594,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-21T08:33:28Z",
+      "pushed_at": "2026-12-23T17:39:01Z",
       "latest_release": {
         "tag": "@open-slide/cli@2.0.1",
         "published_at": "2026-11-28T14:15:35Z"
@@ -4609,7 +4609,7 @@
     "openai/codex": {
       "requested": "openai/codex",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "openai/codex",
       "html_url": "https://github.com/openai/codex",
@@ -4619,10 +4619,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T18:31:35Z",
+      "pushed_at": "2026-12-24T15:29:21Z",
       "latest_release": {
-        "tag": "rust-v0.179.0",
-        "published_at": "2026-12-17T22:51:58Z"
+        "tag": "rust-v0.180.0",
+        "published_at": "2026-12-23T01:47:07Z"
       },
       "reference_count": 18,
       "sources": [
@@ -4643,7 +4643,7 @@
     "openai/codex-action": {
       "requested": "openai/codex-action",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "openai/codex-action",
       "html_url": "https://github.com/openai/codex-action",
@@ -4668,7 +4668,7 @@
     "openai/openai-agents-python": {
       "requested": "openai/openai-agents-python",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "openai/openai-agents-python",
       "html_url": "https://github.com/openai/openai-agents-python",
@@ -4678,10 +4678,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:04:30Z",
+      "pushed_at": "2026-12-24T13:08:55Z",
       "latest_release": {
-        "tag": "v0.29.0",
-        "published_at": "2026-12-21T21:11:58Z"
+        "tag": "v0.30.0",
+        "published_at": "2026-12-24T08:30:07Z"
       },
       "reference_count": 3,
       "sources": [
@@ -4693,7 +4693,7 @@
     "openai/openai-cookbook": {
       "requested": "openai/openai-cookbook",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "openai/openai-cookbook",
       "html_url": "https://github.com/openai/openai-cookbook",
@@ -4703,7 +4703,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T17:16:51Z",
+      "pushed_at": "2026-12-24T16:14:48Z",
       "latest_release": null,
       "reference_count": 6,
       "sources": [
@@ -4718,7 +4718,7 @@
     "openai/openai-python": {
       "requested": "openai/openai-python",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "openai/openai-python",
       "html_url": "https://github.com/openai/openai-python",
@@ -4728,10 +4728,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T17:05:26Z",
+      "pushed_at": "2026-12-23T11:09:44Z",
       "latest_release": {
-        "tag": "v3.74.1",
-        "published_at": "2026-12-18T21:48:54Z"
+        "tag": "v3.76.1",
+        "published_at": "2026-12-23T03:12:19Z"
       },
       "reference_count": 3,
       "sources": [
@@ -4743,7 +4743,7 @@
     "openai/swarm": {
       "requested": "openai/swarm",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "openai/swarm",
       "html_url": "https://github.com/openai/swarm",
@@ -4766,7 +4766,7 @@
     "openclaw/openclaw": {
       "requested": "openclaw/openclaw",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "openclaw/openclaw",
       "html_url": "https://github.com/openclaw/openclaw",
@@ -4776,10 +4776,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:30:26Z",
+      "pushed_at": "2026-12-24T16:31:59Z",
       "latest_release": {
-        "tag": "v2026.12.18",
-        "published_at": "2026-12-22T17:47:28Z"
+        "tag": "v2026.12.20",
+        "published_at": "2026-12-24T13:03:28Z"
       },
       "reference_count": 6,
       "sources": [
@@ -4791,7 +4791,7 @@
     "openhands/openhands": {
       "requested": "OpenHands/OpenHands",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "OpenHands/OpenHands",
       "html_url": "https://github.com/OpenHands/OpenHands",
@@ -4801,10 +4801,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T17:42:03Z",
+      "pushed_at": "2026-12-24T13:18:01Z",
       "latest_release": {
-        "tag": "v1.58.0",
-        "published_at": "2026-12-21T23:19:18Z"
+        "tag": "v1.60.0",
+        "published_at": "2026-12-24T11:55:30Z"
       },
       "reference_count": 3,
       "sources": [
@@ -4816,7 +4816,7 @@
     "osu-nlp-group/mind2web": {
       "requested": "OSU-NLP-Group/Mind2Web",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "OSU-NLP-Group/Mind2Web",
       "html_url": "https://github.com/OSU-NLP-Group/Mind2Web",
@@ -4838,7 +4838,7 @@
     "pbakaus/impeccable": {
       "requested": "pbakaus/impeccable",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "pbakaus/impeccable",
       "html_url": "https://github.com/pbakaus/impeccable",
@@ -4848,7 +4848,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T18:31:25Z",
+      "pushed_at": "2026-12-24T16:30:44Z",
       "latest_release": {
         "tag": "skill-v4.13.20",
         "published_at": "2026-12-21T13:13:26Z"
@@ -4863,7 +4863,7 @@
     "pcottle/learngitbranching": {
       "requested": "pcottle/learnGitBranching",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "pcottle/learnGitBranching",
       "html_url": "https://github.com/pcottle/learnGitBranching",
@@ -4885,7 +4885,7 @@
     "pguso/ai-agents-from-scratch": {
       "requested": "pguso/ai-agents-from-scratch",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "pguso/ai-agents-from-scratch",
       "html_url": "https://github.com/pguso/ai-agents-from-scratch",
@@ -4910,7 +4910,7 @@
     "pgvector/pgvector": {
       "requested": "pgvector/pgvector",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "pgvector/pgvector",
       "html_url": "https://github.com/pgvector/pgvector",
@@ -4920,7 +4920,7 @@
       "visibility": "public",
       "default_branch": "master",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T14:55:58Z",
+      "pushed_at": "2026-12-23T05:27:08Z",
       "latest_release": null,
       "reference_count": 6,
       "sources": [
@@ -4935,7 +4935,7 @@
     "pleaseprompto/notebooklm-skill": {
       "requested": "PleasePrompto/notebooklm-skill",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "PleasePrompto/notebooklm-skill",
       "html_url": "https://github.com/PleasePrompto/notebooklm-skill",
@@ -4963,7 +4963,7 @@
     "pre-commit/pre-commit": {
       "requested": "pre-commit/pre-commit",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "pre-commit/pre-commit",
       "html_url": "https://github.com/pre-commit/pre-commit",
@@ -4988,7 +4988,7 @@
     "promptfoo/promptfoo": {
       "requested": "promptfoo/promptfoo",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "promptfoo/promptfoo",
       "html_url": "https://github.com/promptfoo/promptfoo",
@@ -4998,7 +4998,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T05:40:14Z",
+      "pushed_at": "2026-12-24T06:20:35Z",
       "latest_release": {
         "tag": "0.128.0",
         "published_at": "2026-12-13T07:33:50Z"
@@ -5034,7 +5034,7 @@
     "punkpeye/awesome-mcp-servers": {
       "requested": "punkpeye/awesome-mcp-servers",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "punkpeye/awesome-mcp-servers",
       "html_url": "https://github.com/punkpeye/awesome-mcp-servers",
@@ -5044,7 +5044,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-16T21:59:06Z",
+      "pushed_at": "2026-12-23T01:38:15Z",
       "latest_release": null,
       "reference_count": 13,
       "sources": [
@@ -5065,7 +5065,7 @@
     "pydantic/pydantic": {
       "requested": "pydantic/pydantic",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "pydantic/pydantic",
       "html_url": "https://github.com/pydantic/pydantic",
@@ -5075,7 +5075,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T17:16:43Z",
+      "pushed_at": "2026-12-24T14:16:37Z",
       "latest_release": {
         "tag": "v2.14.4",
         "published_at": "2026-11-19T13:50:36Z"
@@ -5090,7 +5090,7 @@
     "pydantic/pydantic-ai": {
       "requested": "pydantic/pydantic-ai",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "pydantic/pydantic-ai",
       "html_url": "https://github.com/pydantic/pydantic-ai",
@@ -5100,10 +5100,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:31:51Z",
+      "pushed_at": "2026-12-24T16:32:39Z",
       "latest_release": {
-        "tag": "v2.83.0",
-        "published_at": "2026-12-19T13:25:09Z"
+        "tag": "v2.84.0",
+        "published_at": "2026-12-22T23:46:34Z"
       },
       "reference_count": 3,
       "sources": [
@@ -5115,7 +5115,7 @@
     "pytest-dev/pytest": {
       "requested": "pytest-dev/pytest",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "pytest-dev/pytest",
       "html_url": "https://github.com/pytest-dev/pytest",
@@ -5125,7 +5125,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T13:06:59Z",
+      "pushed_at": "2026-12-24T10:35:12Z",
       "latest_release": {
         "tag": "9.2.0",
         "published_at": "2026-10-27T21:30:44Z"
@@ -5143,7 +5143,7 @@
     "qdrant/qdrant": {
       "requested": "qdrant/qdrant",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "qdrant/qdrant",
       "html_url": "https://github.com/qdrant/qdrant",
@@ -5153,7 +5153,7 @@
       "visibility": "public",
       "default_branch": "master",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T16:01:12Z",
+      "pushed_at": "2026-12-24T16:16:50Z",
       "latest_release": {
         "tag": "v1.21.0",
         "published_at": "2026-12-21T17:30:50Z"
@@ -5171,7 +5171,7 @@
     "qwenlm/qwen-agent": {
       "requested": "QwenLM/Qwen-Agent",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "QwenLM/Qwen-Agent",
       "html_url": "https://github.com/QwenLM/Qwen-Agent",
@@ -5196,7 +5196,7 @@
     "rasbt/llms-from-scratch": {
       "requested": "rasbt/LLMs-from-scratch",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "rasbt/LLMs-from-scratch",
       "html_url": "https://github.com/rasbt/LLMs-from-scratch",
@@ -5218,7 +5218,7 @@
     "redis/mcp-redis": {
       "requested": "redis/mcp-redis",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "redis/mcp-redis",
       "html_url": "https://github.com/redis/mcp-redis",
@@ -5243,7 +5243,7 @@
     "rohitg00/awesome-claude-code-toolkit": {
       "requested": "rohitg00/awesome-claude-code-toolkit",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "rohitg00/awesome-claude-code-toolkit",
       "html_url": "https://github.com/rohitg00/awesome-claude-code-toolkit",
@@ -5253,7 +5253,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-21T22:47:38Z",
+      "pushed_at": "2026-12-24T10:54:35Z",
       "latest_release": {
         "tag": "v0.5.0",
         "published_at": "2026-05-11T19:44:23Z"
@@ -5268,7 +5268,7 @@
     "run-llama/llama_index": {
       "requested": "run-llama/llama_index",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "run-llama/llama_index",
       "html_url": "https://github.com/run-llama/llama_index",
@@ -5278,7 +5278,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T04:19:37Z",
+      "pushed_at": "2026-12-22T22:04:05Z",
       "latest_release": {
         "tag": "v0.14.26",
         "published_at": "2026-11-13T22:38:15Z"
@@ -5299,7 +5299,7 @@
     "ryaker/outlook-mcp": {
       "requested": "ryaker/outlook-mcp",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "ryaker/outlook-mcp",
       "html_url": "https://github.com/ryaker/outlook-mcp",
@@ -5321,7 +5321,7 @@
     "sakanaai/ai-scientist-v2": {
       "requested": "SakanaAI/AI-Scientist-v2",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "SakanaAI/AI-Scientist-v2",
       "html_url": "https://github.com/SakanaAI/AI-Scientist-v2",
@@ -5343,7 +5343,7 @@
     "saseq/discord-mcp": {
       "requested": "SaseQ/discord-mcp",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "SaseQ/discord-mcp",
       "html_url": "https://github.com/SaseQ/discord-mcp",
@@ -5368,7 +5368,7 @@
     "shubhamsaboo/awesome-llm-apps": {
       "requested": "Shubhamsaboo/awesome-llm-apps",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "Shubhamsaboo/awesome-llm-apps",
       "html_url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
@@ -5378,7 +5378,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T07:19:47Z",
+      "pushed_at": "2026-12-24T03:47:16Z",
       "latest_release": null,
       "reference_count": 1,
       "sources": [
@@ -5388,7 +5388,7 @@
     "sierra-research/tau2-bench": {
       "requested": "sierra-research/tau2-bench",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "sierra-research/tau2-bench",
       "html_url": "https://github.com/sierra-research/tau2-bench",
@@ -5416,7 +5416,7 @@
     "simonlin1212/a-stock-data": {
       "requested": "simonlin1212/a-stock-data",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "simonlin1212/a-stock-data",
       "html_url": "https://github.com/simonlin1212/a-stock-data",
@@ -5441,7 +5441,7 @@
     "softeria/ms-365-mcp-server": {
       "requested": "Softeria/ms-365-mcp-server",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "Softeria/ms-365-mcp-server",
       "html_url": "https://github.com/Softeria/ms-365-mcp-server",
@@ -5451,10 +5451,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-21T21:30:01Z",
+      "pushed_at": "2026-12-24T14:21:19Z",
       "latest_release": {
-        "tag": "v0.207.2",
-        "published_at": "2026-12-21T21:30:07Z"
+        "tag": "v0.208.0",
+        "published_at": "2026-12-24T14:21:25Z"
       },
       "reference_count": 3,
       "sources": [
@@ -5466,7 +5466,7 @@
     "sooperset/mcp-atlassian": {
       "requested": "sooperset/mcp-atlassian",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "sooperset/mcp-atlassian",
       "html_url": "https://github.com/sooperset/mcp-atlassian",
@@ -5476,10 +5476,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-21T14:34:07Z",
+      "pushed_at": "2026-12-23T14:05:35Z",
       "latest_release": {
-        "tag": "v0.24.10",
-        "published_at": "2026-12-10T00:27:02Z"
+        "tag": "v0.24.11",
+        "published_at": "2026-12-23T14:05:35Z"
       },
       "reference_count": 3,
       "sources": [
@@ -5491,7 +5491,7 @@
     "stablyai/orca": {
       "requested": "stablyai/orca",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "stablyai/orca",
       "html_url": "https://github.com/stablyai/orca",
@@ -5501,10 +5501,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:32:02Z",
+      "pushed_at": "2026-12-24T16:32:20Z",
       "latest_release": {
-        "tag": "v1.4.319",
-        "published_at": "2026-12-22T11:31:19Z"
+        "tag": "v1.4.322",
+        "published_at": "2026-12-24T15:06:49Z"
       },
       "reference_count": 7,
       "sources": [
@@ -5517,7 +5517,7 @@
     "stacklok/toolhive": {
       "requested": "stacklok/toolhive",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "stacklok/toolhive",
       "html_url": "https://github.com/stacklok/toolhive",
@@ -5527,10 +5527,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T18:31:49Z",
+      "pushed_at": "2026-12-24T15:00:54Z",
       "latest_release": {
-        "tag": "v0.81.0",
-        "published_at": "2026-12-17T23:45:07Z"
+        "tag": "v0.82.0",
+        "published_at": "2026-12-23T18:36:11Z"
       },
       "reference_count": 4,
       "sources": [
@@ -5543,7 +5543,7 @@
     "stanford-oval/storm": {
       "requested": "stanford-oval/storm",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "stanford-oval/storm",
       "html_url": "https://github.com/stanford-oval/storm",
@@ -5568,7 +5568,7 @@
     "stanfordnlp/dspy": {
       "requested": "stanfordnlp/dspy",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "stanfordnlp/dspy",
       "html_url": "https://github.com/stanfordnlp/dspy",
@@ -5578,7 +5578,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T13:48:01Z",
+      "pushed_at": "2026-12-23T22:36:34Z",
       "latest_release": {
         "tag": "3.5.1",
         "published_at": "2026-12-18T22:02:53Z"
@@ -5599,7 +5599,7 @@
     "strands-agents/harness-sdk": {
       "requested": "strands-agents/harness-sdk",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "strands-agents/harness-sdk",
       "html_url": "https://github.com/strands-agents/harness-sdk",
@@ -5609,10 +5609,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T15:10:05Z",
+      "pushed_at": "2026-12-24T15:46:19Z",
       "latest_release": {
-        "tag": "harness-cli/v0.7.1",
-        "published_at": "2026-12-16T18:53:45Z"
+        "tag": "typescript/v1.30.0",
+        "published_at": "2026-12-23T19:42:49Z"
       },
       "reference_count": 3,
       "sources": [
@@ -5624,7 +5624,7 @@
     "stripe/ai": {
       "requested": "stripe/ai",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "stripe/ai",
       "html_url": "https://github.com/stripe/ai",
@@ -5634,7 +5634,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T02:16:08Z",
+      "pushed_at": "2026-12-23T19:10:29Z",
       "latest_release": null,
       "reference_count": 3,
       "sources": [
@@ -5646,7 +5646,7 @@
     "supabase/mcp": {
       "requested": "supabase/mcp",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "supabase/mcp",
       "html_url": "https://github.com/supabase/mcp",
@@ -5656,10 +5656,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T06:14:33Z",
+      "pushed_at": "2026-12-24T06:03:36Z",
       "latest_release": {
-        "tag": "mcp-server-supabase-v0.22.0",
-        "published_at": "2026-12-16T10:40:10Z"
+        "tag": "mcp-server-supabase-v0.23.0",
+        "published_at": "2026-12-23T13:16:01Z"
       },
       "reference_count": 3,
       "sources": [
@@ -5671,7 +5671,7 @@
     "swe-bench/swe-bench": {
       "requested": "SWE-bench/SWE-bench",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "SWE-bench/SWE-bench",
       "html_url": "https://github.com/SWE-bench/SWE-bench",
@@ -5693,7 +5693,7 @@
     "tauricresearch/tradingagents": {
       "requested": "TauricResearch/TradingAgents",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "TauricResearch/TradingAgents",
       "html_url": "https://github.com/TauricResearch/TradingAgents",
@@ -5703,10 +5703,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-15T21:48:11Z",
+      "pushed_at": "2026-12-23T21:09:35Z",
       "latest_release": {
-        "tag": "v1.0.3",
-        "published_at": "2026-12-13T20:33:34Z"
+        "tag": "v1.0.4",
+        "published_at": "2026-12-23T21:15:09Z"
       },
       "reference_count": 3,
       "sources": [
@@ -5718,7 +5718,7 @@
     "tavily-ai/tavily-mcp": {
       "requested": "tavily-ai/tavily-mcp",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "tavily-ai/tavily-mcp",
       "html_url": "https://github.com/tavily-ai/tavily-mcp",
@@ -5728,7 +5728,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:22:23Z",
+      "pushed_at": "2026-12-24T10:10:44Z",
       "latest_release": null,
       "reference_count": 3,
       "sources": [
@@ -5740,7 +5740,7 @@
     "taylorwilsdon/google_workspace_mcp": {
       "requested": "taylorwilsdon/google_workspace_mcp",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "taylorwilsdon/google_workspace_mcp",
       "html_url": "https://github.com/taylorwilsdon/google_workspace_mcp",
@@ -5750,10 +5750,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T16:01:26Z",
+      "pushed_at": "2026-12-23T19:37:51Z",
       "latest_release": {
-        "tag": "v2.10.2",
-        "published_at": "2026-12-13T22:28:04Z"
+        "tag": "v2.11.0",
+        "published_at": "2026-12-22T22:05:57Z"
       },
       "reference_count": 3,
       "sources": [
@@ -5765,7 +5765,7 @@
     "temporalio/sdk-python": {
       "requested": "temporalio/sdk-python",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "temporalio/sdk-python",
       "html_url": "https://github.com/temporalio/sdk-python",
@@ -5775,7 +5775,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T17:14:52Z",
+      "pushed_at": "2026-12-24T11:46:07Z",
       "latest_release": {
         "tag": "1.38.0",
         "published_at": "2026-12-09T00:36:45Z"
@@ -5790,7 +5790,7 @@
     "tencentcloud/tencentdb-agent-memory": {
       "requested": "TencentCloud/TencentDB-Agent-Memory",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "TencentCloud/TencentDB-Agent-Memory",
       "html_url": "https://github.com/TencentCloud/TencentDB-Agent-Memory",
@@ -5800,7 +5800,7 @@
       "visibility": "public",
       "default_branch": "feat/server_team",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T14:08:33Z",
+      "pushed_at": "2026-12-24T14:07:56Z",
       "latest_release": {
         "tag": "v2.0.4",
         "published_at": "2026-11-19T12:16:09Z"
@@ -5815,7 +5815,7 @@
     "teng-lin/notebooklm-py": {
       "requested": "teng-lin/notebooklm-py",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "teng-lin/notebooklm-py",
       "html_url": "https://github.com/teng-lin/notebooklm-py",
@@ -5846,7 +5846,7 @@
     "tfriedel/claude-office-skills": {
       "requested": "tfriedel/claude-office-skills",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "tfriedel/claude-office-skills",
       "html_url": "https://github.com/tfriedel/claude-office-skills",
@@ -5868,10 +5868,35 @@
         "resources/mcp-skills-catalog.zh-Hans.md"
       ]
     },
+    "thedotmack/claude-mem": {
+      "requested": "thedotmack/claude-mem",
+      "state": "verified",
+      "checked_at": "2026-12-24T16:32:48Z",
+      "api_status": 200,
+      "canonical": "thedotmack/claude-mem",
+      "html_url": "https://github.com/thedotmack/claude-mem",
+      "redirected": false,
+      "archived": false,
+      "disabled": false,
+      "visibility": "public",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-24T16:23:20Z",
+      "latest_release": {
+        "tag": "v17.20.2",
+        "published_at": "2026-12-24T12:11:04Z"
+      },
+      "reference_count": 3,
+      "sources": [
+        "resources/mcp-skills-catalog.en.md",
+        "resources/mcp-skills-catalog.md",
+        "resources/mcp-skills-catalog.zh-Hans.md"
+      ]
+    },
     "timescale/pg-aiguide": {
       "requested": "timescale/pg-aiguide",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "timescale/pg-aiguide",
       "html_url": "https://github.com/timescale/pg-aiguide",
@@ -5896,7 +5921,7 @@
     "tldr-pages/tldr": {
       "requested": "tldr-pages/tldr",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "tldr-pages/tldr",
       "html_url": "https://github.com/tldr-pages/tldr",
@@ -5906,7 +5931,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T14:42:55Z",
+      "pushed_at": "2026-12-24T14:34:04Z",
       "latest_release": {
         "tag": "v2.3",
         "published_at": "2025-03-07T10:33:27Z"
@@ -5922,7 +5947,7 @@
     "tobi/qmd": {
       "requested": "tobi/qmd",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "tobi/qmd",
       "html_url": "https://github.com/tobi/qmd",
@@ -5947,7 +5972,7 @@
     "trailofbits/skills": {
       "requested": "trailofbits/skills",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "trailofbits/skills",
       "html_url": "https://github.com/trailofbits/skills",
@@ -5957,7 +5982,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "CC-BY-SA-4.0",
-      "pushed_at": "2026-12-17T16:36:14Z",
+      "pushed_at": "2026-12-23T13:44:49Z",
       "latest_release": null,
       "reference_count": 4,
       "sources": [
@@ -5970,7 +5995,7 @@
     "travisvn/awesome-claude-skills": {
       "requested": "travisvn/awesome-claude-skills",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "travisvn/awesome-claude-skills",
       "html_url": "https://github.com/travisvn/awesome-claude-skills",
@@ -6001,7 +6026,7 @@
     "treeverse/dvc": {
       "requested": "treeverse/dvc",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "treeverse/dvc",
       "html_url": "https://github.com/treeverse/dvc",
@@ -6026,7 +6051,7 @@
     "truera/trulens": {
       "requested": "truera/trulens",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "truera/trulens",
       "html_url": "https://github.com/truera/trulens",
@@ -6051,7 +6076,7 @@
     "trycua/cua": {
       "requested": "trycua/cua",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "trycua/cua",
       "html_url": "https://github.com/trycua/cua",
@@ -6061,10 +6086,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:31:23Z",
+      "pushed_at": "2026-12-24T16:32:41Z",
       "latest_release": {
-        "tag": "cua-spaces-v0.43.12",
-        "published_at": "2026-12-22T17:21:09Z"
+        "tag": "cua-spaces-v0.44.14",
+        "published_at": "2026-12-23T20:38:05Z"
       },
       "reference_count": 3,
       "sources": [
@@ -6076,7 +6101,7 @@
     "ukgovernmentbeis/inspect_ai": {
       "requested": "UKGovernmentBEIS/inspect_ai",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "UKGovernmentBEIS/inspect_ai",
       "html_url": "https://github.com/UKGovernmentBEIS/inspect_ai",
@@ -6086,7 +6111,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:24:49Z",
+      "pushed_at": "2026-12-24T13:34:47Z",
       "latest_release": {
         "tag": "0.3.298",
         "published_at": "2026-12-16T13:53:21Z"
@@ -6101,7 +6126,7 @@
     "upstash/context7": {
       "requested": "upstash/context7",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "upstash/context7",
       "html_url": "https://github.com/upstash/context7",
@@ -6111,7 +6136,7 @@
       "visibility": "public",
       "default_branch": "master",
       "license": "MIT",
-      "pushed_at": "2026-12-22T14:23:12Z",
+      "pushed_at": "2026-12-24T16:02:38Z",
       "latest_release": {
         "tag": "@upstash/context7-mcp@4.9.19",
         "published_at": "2026-12-22T14:22:47Z"
@@ -6126,7 +6151,7 @@
     "usewhale/whale": {
       "requested": "usewhale/whale",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "usewhale/Whale",
       "html_url": "https://github.com/usewhale/Whale",
@@ -6151,7 +6176,7 @@
     "varunneal/spotify-mcp": {
       "requested": "varunneal/spotify-mcp",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "varunneal/spotify-mcp",
       "html_url": "https://github.com/varunneal/spotify-mcp",
@@ -6173,7 +6198,7 @@
     "vercel-labs/skills": {
       "requested": "vercel-labs/skills",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "vercel-labs/skills",
       "html_url": "https://github.com/vercel-labs/skills",
@@ -6183,7 +6208,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T08:06:07Z",
+      "pushed_at": "2026-12-23T06:25:26Z",
       "latest_release": {
         "tag": "v1.12.2",
         "published_at": "2026-12-22T08:06:17Z"
@@ -6198,7 +6223,7 @@
     "vercel/eve": {
       "requested": "vercel/eve",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "vercel/eve",
       "html_url": "https://github.com/vercel/eve",
@@ -6208,10 +6233,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T18:24:22Z",
+      "pushed_at": "2026-12-24T16:24:23Z",
       "latest_release": {
-        "tag": "eve@1.24.0",
-        "published_at": "2026-12-22T03:09:45Z"
+        "tag": "eve@1.27.0",
+        "published_at": "2026-12-23T23:01:11Z"
       },
       "reference_count": 3,
       "sources": [
@@ -6223,7 +6248,7 @@
     "vibrantlabsai/ragas": {
       "requested": "vibrantlabsai/ragas",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "vibrantlabsai/ragas",
       "html_url": "https://github.com/vibrantlabsai/ragas",
@@ -6252,7 +6277,7 @@
     "virattt/ai-hedge-fund": {
       "requested": "virattt/ai-hedge-fund",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "virattt/ai-hedge-fund",
       "html_url": "https://github.com/virattt/ai-hedge-fund",
@@ -6277,7 +6302,7 @@
     "vllm-project/vllm": {
       "requested": "vllm-project/vllm",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "vllm-project/vllm",
       "html_url": "https://github.com/vllm-project/vllm",
@@ -6287,7 +6312,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T18:12:03Z",
+      "pushed_at": "2026-12-24T16:26:46Z",
       "latest_release": {
         "tag": "v0.35.0",
         "published_at": "2026-12-08T11:07:57Z"
@@ -6305,7 +6330,7 @@
     "volcengine/openviking": {
       "requested": "volcengine/OpenViking",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "volcengine/OpenViking",
       "html_url": "https://github.com/volcengine/OpenViking",
@@ -6315,10 +6340,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "AGPL-3.0",
-      "pushed_at": "2026-12-22T17:50:16Z",
+      "pushed_at": "2026-12-24T16:02:31Z",
       "latest_release": {
-        "tag": "v0.5.10",
-        "published_at": "2026-12-21T03:11:48Z"
+        "tag": "v0.6.0",
+        "published_at": "2026-12-24T11:31:58Z"
       },
       "reference_count": 6,
       "sources": [
@@ -6330,7 +6355,7 @@
     "voltagent/claude-code-skills": {
       "requested": "VoltAgent/claude-code-skills",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "VoltAgent/claude-code-skills",
       "html_url": "https://github.com/VoltAgent/claude-code-skills",
@@ -6352,7 +6377,7 @@
     "vshulcz/deja-vu": {
       "requested": "vshulcz/deja-vu",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "vshulcz/deja-vu",
       "html_url": "https://github.com/vshulcz/deja-vu",
@@ -6362,10 +6387,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T16:40:33Z",
+      "pushed_at": "2026-12-24T16:26:10Z",
       "latest_release": {
-        "tag": "v0.26.2",
-        "published_at": "2026-12-21T16:49:17Z"
+        "tag": "v0.26.3",
+        "published_at": "2026-12-24T09:49:50Z"
       },
       "reference_count": 3,
       "sources": [
@@ -6377,7 +6402,7 @@
     "wangrongsheng/awesome-llm-resources": {
       "requested": "WangRongsheng/awesome-LLM-resources",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "WangRongsheng/awesome-LLM-resources",
       "html_url": "https://github.com/WangRongsheng/awesome-LLM-resources",
@@ -6398,7 +6423,7 @@
     "weaviate/weaviate": {
       "requested": "weaviate/weaviate",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "weaviate/weaviate",
       "html_url": "https://github.com/weaviate/weaviate",
@@ -6408,7 +6433,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "NOASSERTION",
-      "pushed_at": "2026-12-22T17:38:44Z",
+      "pushed_at": "2026-12-24T10:43:56Z",
       "latest_release": {
         "tag": "v1.41.3",
         "published_at": "2026-12-10T10:37:53Z"
@@ -6423,7 +6448,7 @@
     "web-arena-x/webarena": {
       "requested": "web-arena-x/webarena",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "web-arena-x/webarena",
       "html_url": "https://github.com/web-arena-x/webarena",
@@ -6448,7 +6473,7 @@
     "wenyuchiou/academic-writing-skills": {
       "requested": "WenyuChiou/academic-writing-skills",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "WenyuChiou/academic-writing-skills",
       "html_url": "https://github.com/WenyuChiou/academic-writing-skills",
@@ -6458,10 +6483,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T14:13:21Z",
+      "pushed_at": "2026-12-23T05:19:44Z",
       "latest_release": {
-        "tag": "v2.6.0",
-        "published_at": "2026-12-22T14:13:22Z"
+        "tag": "v2.8.2",
+        "published_at": "2026-12-23T05:19:41Z"
       },
       "reference_count": 3,
       "sources": [
@@ -6473,7 +6498,7 @@
     "wenyuchiou/agent-collab-skills": {
       "requested": "WenyuChiou/agent-collab-skills",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "WenyuChiou/agent-collab-skills",
       "html_url": "https://github.com/WenyuChiou/agent-collab-skills",
@@ -6501,7 +6526,7 @@
     "wenyuchiou/ai-research-skills": {
       "requested": "WenyuChiou/ai-research-skills",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "WenyuChiou/ai-research-skills",
       "html_url": "https://github.com/WenyuChiou/ai-research-skills",
@@ -6511,10 +6536,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T15:44:53Z",
+      "pushed_at": "2026-12-23T05:22:06Z",
       "latest_release": {
-        "tag": "v1.11.0",
-        "published_at": "2026-12-22T15:44:54Z"
+        "tag": "v1.11.4",
+        "published_at": "2026-12-23T05:22:06Z"
       },
       "reference_count": 6,
       "sources": [
@@ -6529,7 +6554,7 @@
     "wenyuchiou/awesome-agentic-ai-zh": {
       "requested": "WenyuChiou/awesome-agentic-ai-zh",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "WenyuChiou/awesome-agentic-ai-zh",
       "html_url": "https://github.com/WenyuChiou/awesome-agentic-ai-zh",
@@ -6539,10 +6564,10 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:30:28Z",
+      "pushed_at": "2026-12-24T14:32:49Z",
       "latest_release": {
-        "tag": "v2026.12.22",
-        "published_at": "2026-12-22T06:09:39Z"
+        "tag": "v2026.12.24",
+        "published_at": "2026-12-24T09:28:23Z"
       },
       "reference_count": 152,
       "sources": [
@@ -6617,7 +6642,7 @@
     "wenyuchiou/awesome-mcp-servers": {
       "requested": "WenyuChiou/awesome-mcp-servers",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "WenyuChiou/awesome-mcp-servers",
       "html_url": "https://github.com/WenyuChiou/awesome-mcp-servers",
@@ -6637,7 +6662,7 @@
     "wenyuchiou/codex-delegate": {
       "requested": "WenyuChiou/codex-delegate",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "WenyuChiou/codex-delegate",
       "html_url": "https://github.com/WenyuChiou/codex-delegate",
@@ -6665,7 +6690,7 @@
     "wenyuchiou/gemini-delegate-skill": {
       "requested": "WenyuChiou/gemini-delegate-skill",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "WenyuChiou/gemini-delegate-skill",
       "html_url": "https://github.com/WenyuChiou/gemini-delegate-skill",
@@ -6687,7 +6712,7 @@
     "wenyuchiou/research-hub": {
       "requested": "WenyuChiou/research-hub",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "WenyuChiou/research-hub",
       "html_url": "https://github.com/WenyuChiou/research-hub",
@@ -6697,7 +6722,7 @@
       "visibility": "public",
       "default_branch": "master",
       "license": "MIT",
-      "pushed_at": "2026-12-22T15:11:07Z",
+      "pushed_at": "2026-12-23T05:02:19Z",
       "latest_release": {
         "tag": "v1.16.0",
         "published_at": "2026-12-22T15:11:07Z"
@@ -6718,7 +6743,7 @@
     "wenyuchiou/zotero-skills": {
       "requested": "WenyuChiou/zotero-skills",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "WenyuChiou/zotero-skills",
       "html_url": "https://github.com/WenyuChiou/zotero-skills",
@@ -6728,7 +6753,7 @@
       "visibility": "public",
       "default_branch": "master",
       "license": "MIT",
-      "pushed_at": "2026-12-18T12:55:25Z",
+      "pushed_at": "2026-12-23T05:02:25Z",
       "latest_release": {
         "tag": "v0.4.0",
         "published_at": "2026-12-18T12:55:25Z"
@@ -6749,7 +6774,7 @@
     "winor30/mcp-server-datadog": {
       "requested": "winor30/mcp-server-datadog",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "winor30/mcp-server-datadog",
       "html_url": "https://github.com/winor30/mcp-server-datadog",
@@ -6774,7 +6799,7 @@
     "wong2/awesome-mcp-servers": {
       "requested": "wong2/awesome-mcp-servers",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "wong2/awesome-mcp-servers",
       "html_url": "https://github.com/wong2/awesome-mcp-servers",
@@ -6802,7 +6827,7 @@
     "wshobson/agents": {
       "requested": "wshobson/agents",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "wshobson/agents",
       "html_url": "https://github.com/wshobson/agents",
@@ -6812,7 +6837,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T17:41:51Z",
+      "pushed_at": "2026-12-24T16:29:12Z",
       "latest_release": null,
       "reference_count": 9,
       "sources": [
@@ -6824,7 +6849,7 @@
     "xai-org/grok-build": {
       "requested": "xai-org/grok-build",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "xai-org/grok-build",
       "html_url": "https://github.com/xai-org/grok-build",
@@ -6851,7 +6876,7 @@
     "xberg-io/xberg": {
       "requested": "xberg-io/xberg",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "xberg-io/xberg",
       "html_url": "https://github.com/xberg-io/xberg",
@@ -6861,7 +6886,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:10:39Z",
+      "pushed_at": "2026-12-24T16:19:24Z",
       "latest_release": {
         "tag": "v1.5.5",
         "published_at": "2026-11-30T12:48:08Z"
@@ -6876,7 +6901,7 @@
     "xing5/mcp-google-sheets": {
       "requested": "xing5/mcp-google-sheets",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "xing5/mcp-google-sheets",
       "html_url": "https://github.com/xing5/mcp-google-sheets",
@@ -6901,7 +6926,7 @@
     "xlang-ai/osworld": {
       "requested": "xlang-ai/OSWorld",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "xlang-ai/OSWorld",
       "html_url": "https://github.com/xlang-ai/OSWorld",
@@ -6911,7 +6936,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-22T18:28:07Z",
+      "pushed_at": "2026-12-22T22:30:18Z",
       "latest_release": {
         "tag": "desktop-env-v1.0.3",
         "published_at": "2026-11-10T17:30:17Z"
@@ -6929,7 +6954,7 @@
     "yamadashy/repomix": {
       "requested": "yamadashy/repomix",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "yamadashy/repomix",
       "html_url": "https://github.com/yamadashy/repomix",
@@ -6939,7 +6964,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T17:12:08Z",
+      "pushed_at": "2026-12-24T15:29:39Z",
       "latest_release": {
         "tag": "v1.19.0",
         "published_at": "2026-11-08T03:04:45Z"
@@ -6960,7 +6985,7 @@
     "yc-software/qm": {
       "requested": "yc-software/qm",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "yc-software/qm",
       "html_url": "https://github.com/yc-software/qm",
@@ -6970,7 +6995,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-12-22T18:22:43Z",
+      "pushed_at": "2026-12-24T16:30:13Z",
       "latest_release": {
         "tag": "desktop-v0.1.16",
         "published_at": "2026-12-17T05:49:25Z"
@@ -6986,7 +7011,7 @@
     "yctimlin/mcp_excalidraw": {
       "requested": "yctimlin/mcp_excalidraw",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "yctimlin/mcp_excalidraw",
       "html_url": "https://github.com/yctimlin/mcp_excalidraw",
@@ -6996,7 +7021,7 @@
       "visibility": "public",
       "default_branch": "main",
       "license": "MIT",
-      "pushed_at": "2026-11-28T16:29:01Z",
+      "pushed_at": "2026-12-23T08:43:56Z",
       "latest_release": {
         "tag": "v2.2.0",
         "published_at": "2026-11-10T10:59:29Z"
@@ -7011,7 +7036,7 @@
     "zai-org/glm-4.5": {
       "requested": "zai-org/GLM-4.5",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "zai-org/GLM-4.5",
       "html_url": "https://github.com/zai-org/GLM-4.5",
@@ -7033,7 +7058,7 @@
     "zhanghandong/harness-engineering-from-cc-to-ai-coding": {
       "requested": "ZhangHanDong/harness-engineering-from-cc-to-ai-coding",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "ZhangHanDong/harness-engineering-from-cc-to-ai-coding",
       "html_url": "https://github.com/ZhangHanDong/harness-engineering-from-cc-to-ai-coding",
@@ -7055,7 +7080,7 @@
     "zilliztech/vectordbbench": {
       "requested": "zilliztech/VectorDBBench",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "zilliztech/VectorDBBench",
       "html_url": "https://github.com/zilliztech/VectorDBBench",
@@ -7080,7 +7105,7 @@
     "zubeidhendricks/youtube-mcp-server": {
       "requested": "ZubeidHendricks/youtube-mcp-server",
       "state": "verified",
-      "checked_at": "2026-12-22T18:32:29Z",
+      "checked_at": "2026-12-24T16:32:48Z",
       "api_status": 200,
       "canonical": "ZubeidHendricks/youtube-mcp-server",
       "html_url": "https://github.com/ZubeidHendricks/youtube-mcp-server",
