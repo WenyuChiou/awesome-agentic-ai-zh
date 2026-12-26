@@ -556,44 +556,13 @@ Collaboration tools may create issues, update PRs, or send messages; keep human 
 | Field | Value |
 |:---|:---|
 | License | Apache-2.0 |
-| Delivery | Local `stdio` (`npx -y claude-mem@17.18.1 mcp`); remote Streamable HTTP `https://cmem.ai/api/mcp` |
 | Rating | ⭐⭐⭐⭐ (cross-session agent memory) |
 
 </div>
 
-**What it does**: Gives coding agents persistent cross-session memory via MCP. Uses 3-step progressive recall (`search` -> `timeline` -> `get_observations`) with per-project isolation to avoid context bloat. Configuring MCP alone lets any client query existing memories or invoke `save_memory` explicitly. Local `stdio` requires the one-time installer even for recall-only use; once installed, the MCP server starts the background local worker automatically, so you do not need to run a separate worker process. Selecting your host integration in the installer enables automatic session capture on Claude Code or OpenCode; on Codex, automatic capture additionally requires approving hooks via `/hooks` in an interactive session. For hosted recall over already-synced memories, connect directly via OAuth without running the local installer.
-**Audience**: Developers using Claude Code or other MCP clients across long-running projects. Useful when you want prior decisions recalled without bloating context.
-**Notes**: Local `stdio` uses SQLite Full-Text Search 5 (FTS5) with zero API key required. Requires Node.js `^20.19.0 || >=22.12.0` (excluding Node 21) and Bun `>=1.2.16`. Optional remote Streamable HTTP uses OAuth 2.1 Proof Key for Code Exchange (PKCE) and Dynamic Client Registration (DCR), with no static API key. Memory writes store session context locally or in your signed-in workspace, so review storage scope on sensitive repos.
-**How to run**:
-
-1. **Option A (Local `stdio`, Claude Code `.mcp.json`)**: First run the one-time installer in a terminal to initialize the local store and background worker (required even for local recall-only use; once installed, the MCP server starts the worker automatically, and Codex users only need to approve `/hooks` in an interactive session if they also want automatic session capture).
-```bash
-npx -y claude-mem@17.18.1 install
-```
-Then add this `mcpServers` JSON entry to Claude Code's `.mcp.json` (do not run `mcp` as a standalone terminal command). Other hosts use different config schemas: Codex uses `[mcp_servers.<name>]` in `config.toml`, and OpenCode uses its own `mcp` schema.
-```json
-{
-  "mcpServers": {
-    "claude-mem": {
-      "command": "npx",
-      "args": ["-y", "claude-mem@17.18.1", "mcp"]
-    }
-  }
-}
-```
-2. **Option B (Hosted Streamable HTTP, Claude Code `.mcp.json`)**: If your memories are already synced, add this `mcpServers` JSON entry to Claude Code's `.mcp.json` (Codex and OpenCode require their own config schemas), then run `/mcp` in Claude Code and select `claude-mem` to complete browser sign-in via OAuth 2.1 PKCE + DCR — no local `install` needed.
-```json
-{
-  "mcpServers": {
-    "claude-mem": {
-      "type": "http",
-      "url": "https://cmem.ai/api/mcp"
-    }
-  }
-}
-```
-
-<small>License and transport specs checked · 2026-12-24 UTC.</small>
+**What it does**: Gives coding agents persistent cross-session memory via MCP using 3-step progressive recall (`search` -> `timeline` -> `get_observations`) with per-project isolation. See the [upstream docs](https://docs.claude-mem.ai/) for local `stdio` and optional hosted OAuth setup.
+**Audience**: Developers using Claude Code or other MCP clients across long-running projects who want prior decisions recalled without bloating context.
+**Notes**: Captures coding-session observations (and explicit `save_memory` notes) into a local SQLite database under `~/.claude-mem/` (Cloud Sync to `cmem.ai` is opt-in). To remove it, run `npx claude-mem uninstall` to remove hooks and configs, then delete `~/.claude-mem/` to wipe local data (and clear synced data in `cmem.ai` if you enabled Cloud Sync).
 
 </details>
 
