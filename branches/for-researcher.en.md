@@ -86,7 +86,7 @@ Check methods and results. With only an abstract, flag what you can’t verify.
 
 A **Skill** is a set of steps. If supported, try `paper-summarize` from [AI Research Skills and Zotero Skills](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit). You can also paste the prompt into a chat.
 
-**Can it see my papers?** Open Zotero, enable local access and try finding a saved paper with `zotero-skills`.
+**Can’t find a paper?** Local searches with `zotero-skills` need Zotero open and local access enabled. Try finding a saved paper.
 
 Check licenses and tool terms. Share only permitted text. Keep private data in approved systems.
 

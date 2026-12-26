@@ -206,7 +206,7 @@ Read this file:
 (path to diary.txt)
 ```
 
-**Can it still read the diary?** In the `recipes` log for `diary.txt`, `Access denied` covers only this attempt. Check other file tools too. A reply alone leaves access unverified.
+**Is the diary safe?** `Access denied` in the `recipes` log for `diary.txt` covers only that attempt. Check other tools’ read, write, delete and command permissions. A reply alone leaves access unverified.
 
 <details markdown="1">
 <summary>Why say “no other tools”?</summary>
