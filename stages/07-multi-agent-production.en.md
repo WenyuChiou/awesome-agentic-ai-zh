@@ -324,7 +324,7 @@ Use the four checks below for each change.
 
 </div>
 
-An **Outcome Eval** checks the outside-world result. For example, an Agent saying “the email was sent” is only text; the test environment having exactly one email sent to the right recipient is an Outcome pass. A **Trajectory Eval** checks which tools it used, how many attempts it made, whether it bypassed approval, and how many tokens it spent. Use both so a polished final sentence cannot pass by itself.
+**The assistant says “sent.” Did it work?** Check the test inbox. For an **Outcome Eval**, the right recipient should get exactly one email. A **Trajectory Eval** checks the steps. Which tools ran? How many tries did it take? Did anyone approve the send first? How many tokens did it use? Even the right email can go out without approval.
 
 Build cases from real failures first: for each error, keep a de-identified input, expected Outcome, forbidden actions, and reproduction steps. Do not copy production data into a public repo; use structurally equivalent fake data when needed.
 

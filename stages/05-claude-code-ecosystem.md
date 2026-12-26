@@ -203,7 +203,7 @@ tomato-egg.txt。
 （diary.txt 的路徑）
 ```
 
-看 **`recipes` 讀取 `diary.txt` 的工具紀錄**。結果是 `Access denied` 才算擋住。只看到助手回話？先記「未確認」。其他工具的權限要另查。
+**日記安全嗎？** `recipes` 讀 `diary.txt` 的紀錄顯示 `Access denied`，只表示這次被擋。其他讀檔工具要另查。只有回話就記「未確認」。
 
 <details markdown="1">
 <summary>為什麼要特別說「不要用別的工具」？</summary>

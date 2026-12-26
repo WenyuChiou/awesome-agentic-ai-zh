@@ -15,7 +15,7 @@ You ask the assistant to change the shopping list and go to wash the dishes. Whe
 ## 📌 Learning goals
 
 - Sort the assistant’s work into three groups: do it, ask me first, and never do it.
-- Add a check that keeps broken code from being saved.
+- Add a check that blocks commits when tests fail.
 - Let the assistant try, read the result, and stop at a limit.
 
 ## 🚪 Entry requirements
@@ -75,7 +75,7 @@ Work in the `shopping-list` folder. Track B keeps the one from B4. Track C gets 
     if food in fridge and fridge[food]["expires"] >= today:
     ```
 
-4. Run `python -m unittest` again. `OK` is a green light. Then save it in Git.
+4. Run `python -m unittest` again. `OK` is a green light. Then commit.
 
 ```bash
 git init
@@ -157,7 +157,7 @@ Put the same cook in a different kitchen, and the food can turn out very differe
 
 </div>
 
-The rules in B3 say “run the tests after a change,” but the assistant may still forget. This time let Git guard the door: **no commit until the tests pass**.
+**Do failed tests erase my edits?** The B3 rule reminds the assistant to test. Here Git can block the commit if tests fail. You keep your edits.
 
 **① Create a check file.** In `shopping-list`, add a folder named `hooks`. Inside it, add a file named `pre-commit` with no file extension. It has only two lines.
 

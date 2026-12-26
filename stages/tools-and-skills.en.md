@@ -169,7 +169,9 @@ It should pick the tomato and egg stir-fry and the stir-fried cabbage, with a on
 
 **It picked something spicy?** The assistant probably has no memory feature, or it didn’t save the habit this time. Save the first message in your phone’s notes and paste it in with the menu each time.
 
-**③ Ask it to forget.** Say “Forget that I don’t eat spicy food.” Then start another new chat and ask “Do you remember what I don’t eat?” It should say no. If it still knows, delete that memory in settings and the chat from step ①.
+**③ Ask it to forget.** Try “Forget that I don’t eat spicy food.” In a new chat, ask “Do you remember what I don’t eat?”
+
+**If it says no, is the memory gone?** Chats and memories may be stored separately. You can look for the entry in memory settings. To clean up after the exercise, delete the saved entry and the chat from step ①.
 
 **What is a good fit for memory?**
 

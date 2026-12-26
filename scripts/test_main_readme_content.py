@@ -977,12 +977,13 @@ def test_tool_brand_references_match_in_readme_and_website(locale):
     repo_links, repo_images = brands(PAGES[locale])
     assert brands(LANDING_PAGES[locale]) == (repo_links, repo_images)
     assert [name for _, name in repo_links] == [
-        "Anthropic · Claude Code", "Google Antigravity", "OpenAI", "DeepSeek", "Hermes Agent",
+        "Anthropic · Claude Code", "Google Antigravity", "Gemini", "OpenAI", "DeepSeek", "Hermes Agent",
         "Meta Muse", "Grok Bot",
     ]
     assert repo_images == [
         "resources/ui/brands/claude.svg",
         "resources/ui/brands/antigravity.svg",
+        "resources/ui/brands/gemini.svg",
         "resources/ui/brands/openai-dark.svg",
         "resources/ui/brands/openai.svg",
         "resources/ui/brands/deepseek.svg",

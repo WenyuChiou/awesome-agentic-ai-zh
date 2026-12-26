@@ -22,7 +22,7 @@ A GitHub **pull request (PR)** lets your family see the changes before you merge
 
 ## 🚪 Entry requirements
 
-- You’ve finished [Shared by B and C](../../stages/harness-and-loop.en.md), and `shopping-list` has a rules file, a Skill and a check before each save.
+- You’ve finished [Shared by B and C](../../stages/harness-and-loop.en.md), and `shopping-list` has a rules file, a Skill and a pre-commit check.
 - You have a GitHub account. New to it? Read [Getting started with GitHub](../../resources/github-guide.en.md).
 
 <details markdown="1">
@@ -179,7 +179,7 @@ Use soon: tomato
 
 Your wording may differ. Just check for the tomato reminder. Then change the date back to `2026-10-12`. `git diff` should show only the new feature.
 
-**All correct? Save and upload.** First run `git branch --show-current`. It should say `use-soon`. If it says `main`, run `git switch -c use-soon`.
+**Ready? Commit and push.** First run `git branch --show-current`. It should say `use-soon`. If it says `main`, run `git switch -c use-soon`.
 
 ```bash
 git add shopping.py test_shopping.py
@@ -217,7 +217,7 @@ Scroll down until **Tests** shows a green check mark.
 <summary>No Tests, or is it red?</summary>
 
 - **You can’t see Tests.** The check file must be in `main`, at `.github/workflows/tests.yml`. Save the check file first, then open the PR.
-- **Green on your computer, red on GitHub.** Click in and see which test failed. A common cause is a file you forgot to save to Git.
+- **Green on your computer, red on GitHub.** Click in and see which test failed. A common cause is a file missing from the commit.
 
 </details>
 
@@ -232,7 +232,7 @@ The check on your computer doesn’t cover the web page, so it saves. Soon the P
 <a id="you-decide"></a>
 ### Exercise 6: You decide whether to merge
 
-Open **Files changed** in the PR and check each item before you decide.
+**Green?** Check the PR’s **Files changed** for unintended edits.
 
 - [ ] Only `shopping.py` and `test_shopping.py` changed.
 - [ ] All the original tests are still there, with the same answers.

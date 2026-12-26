@@ -326,7 +326,7 @@ Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystif
 
 </div>
 
-**Outcome Eval** 要检查外部世界的结果。例如 Agent 说“邮件已发出”只是文本；测试环境真的只有一封邮件、收件人正确，才是 Outcome 通过。**Trajectory Eval** 则检查它用了哪些工具、尝试几次、是否绕过批准、花多少 token。两种一起看，才不会只因最后一句很漂亮就放行。
+**助手说“发出去了”，就算成功吗？** 可以先查测试邮箱。收件人正确，而且只收到一封，才算通过**结果评测（Outcome Eval）**。再看**过程评测（Trajectory Eval）**。用了哪些工具？试了几次？有没有先获得批准？用了多少 token？就算邮件发对了，也可能漏了批准这一步。
 
 案例先从真实失败创建：每遇到一次错误，就留下去识别化的输入、预期 Outcome、禁止动作与重现步骤。正式数据不能直接拷贝进公开 repo；必要时改成结构相同的假数据。
 

@@ -326,7 +326,7 @@ Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystif
 
 </div>
 
-**Outcome Eval** 要檢查外部世界的結果。例如 Agent 說「信已寄出」只是文字；測試環境真的只有一封信、收件者正確，才是 Outcome 通過。**Trajectory Eval** 則檢查它用了哪些工具、嘗試幾次、是否繞過核准、花多少 token。兩種一起看，才不會只因最後一句很漂亮就放行。
+**助手說「寄出了」，就算成功嗎？** 可以先查測試信箱。收件者正確，而且只收到一封，才算通過**結果評測（Outcome Eval）**。再看**過程評測（Trajectory Eval）**。用了哪些工具？試了幾次？有沒有先取得核准？花了多少 token？就算信寄對了，也可能少了核准這一步。
 
 案例先從真實失敗建立：每遇到一次錯誤，就留下去識別化的輸入、預期 Outcome、禁止動作與重現步驟。正式資料不能直接複製進公開 repo；必要時改成結構相同的假資料。
 

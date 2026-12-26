@@ -329,7 +329,7 @@ Don’t send it to May.
 
 Find it in your [list of schedules](#product-settings). After it goes off, delete it if it’s still there. Can’t set one that soon? Use one hour.
 
-- **Closing the app doesn’t stop it.** A weekly one runs until you delete it.
+- **Close the app?** Cloud tasks can still run. Local ones may need your computer awake.
 - **Pausing isn’t deleting.** It can come back.
 
 **Missing from the list?** It’s unconfirmed. Use a phone alarm for step 5.

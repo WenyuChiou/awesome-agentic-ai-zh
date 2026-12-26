@@ -960,7 +960,7 @@ current_frontier_models:
     - "Kimi K3 (previous generation)"
   tencent:
     - "Hy4 / hy4"
-    - "Hy4 Flash / hy4-flash"
+    - "Hy4.1 Flash / hy4-flash"
     - "Hy3 / hy3"
   minimax:
     - "MiniMax M4 / MiniMax-M4"
@@ -1091,12 +1091,12 @@ stale_patterns:
   - pattern: 'Hunyuan T1|TurboS'
     include_files: ['stages/01-llm-basics.md']
     qualifier_terms: ['前身', '歷史', '历史', '舊', '旧', 'legacy', 'historical', 'migrated', 'migration', 'closed', '關閉', '关闭', '遷移', '迁移']
-    note: 'Tencent migrated or closed the former Hunyuan model line; see Hy4 and Hy4 Flash'
+    note: 'Tencent migrated or closed the former Hunyuan model line; see Hy4 and Hy4.1 Flash'
 
   - pattern: 'hy3-preview'
     include_files: ['stages/01-llm-basics.md']
     qualifier_terms: ['sunset', 'shutdown', 'shuts down', '2026-08-31', '下線', '下线', '歷史', '历史', 'legacy']
-    note: 'Tencent shut down hy3-preview on 2026-08-31; see Hy4 and Hy4 Flash'
+    note: 'Tencent shut down hy3-preview on 2026-08-31; see Hy4 and Hy4.1 Flash'
 
   - pattern: 'deepseek-chat|deepseek-reasoner'
     include_files: ['stages/01-llm-basics.md']

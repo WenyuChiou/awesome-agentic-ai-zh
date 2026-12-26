@@ -105,7 +105,7 @@ All amounts are in New Taiwan dollars, including tax. Check the unit on each quo
 | B | Q28 lists 10 drives per box. 12 boxes × 800 = **9,600**, shipping included | E10 says it ships today. Ask when it will arrive |
 | C | The 75 on the site buys a 16 GB drive | Ask for a 32 GB quote, shipping and delivery date |
 
-B costs **900 less**. If you have to decide now, only A has confirmed delivery in time. Check that a forwarded attachment hasn’t undone A’s discount.
+**B costs 900 less. Why pick A for now?** B said it would ship today, but only A confirmed on-time delivery. You can check the email dates to make sure a forwarded older attachment hasn’t replaced A’s discount.
 
 ### 4. Enter only the values you checked
 
