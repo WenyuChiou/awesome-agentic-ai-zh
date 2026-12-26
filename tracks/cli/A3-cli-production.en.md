@@ -38,7 +38,7 @@ About an hour. The example is small, so each check usually takes less than a min
 - **Branch** — A separate copy of the project. Changes there don’t touch the main version, `main`.
 - **Pull request (PR)** — Shows a change to people. It joins the main version only after someone agrees.
 - **Continuous integration (CI)** — Checks every submitted change automatically. Here **GitHub Actions** runs the tests.
-- **Review** — Before merging, a person looks at the differences and check results, then decides.
+- **Review** — Before merging, a person reads the changes and check results, then decides whether to accept them.
 
 ## 📚 Required reading
 
@@ -52,7 +52,7 @@ About an hour. The example is small, so each check usually takes less than a min
 
 **① Look at what you’re about to upload.** The folder should hold only the example. No passwords, phone numbers or addresses. You can also ask “Is this project ready to share?” and let the Skill from B3 check.
 
-**② Create a new project on GitHub.** Name it `shopping-list` and choose **Private**. Leave every other option unchecked. The page then gives you a web address.
+**② Create a new project on GitHub.** Name it `shopping-list` and choose **Private**. Leave the rest unchecked. The page then gives you a web address.
 
 **③ Send the folder up.** Replace `YOUR_URL` with that address.
 
@@ -80,7 +80,7 @@ Don’t paste passwords or keys to your assistant.
 
 The check from the last stop runs only on your computer. It misses edits made on another computer or on the web page.
 
-**① Add the check file.** On the GitHub project page, choose **Add file → Create new file**. Name it `.github/workflows/tests.yml` and paste this.
+**① Add the check file.** On the project page, choose **Add file → Create new file**. Name it `.github/workflows/tests.yml` and paste this.
 
 ```yaml
 name: Tests
