@@ -561,10 +561,11 @@ For code, try the official examples. For training, pick a Chinese tutorial or En
     <tr><td><a href="https://academy.langchain.com/">LangChain Academy</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Free official lessons on RAG and agents.</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Local runtime</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Run the model for this chapter’s local version.</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Local runtime</th><td><a href="https://github.com/ollama/ollama">ollama</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Run the model for this chapter’s local version.</td></tr>
     <tr><td><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Explore quantization and local inference.</td></tr>
     <tr><td><a href="https://github.com/mudler/LocalAI">LocalAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Host an OpenAI-compatible API yourself.</td></tr>
     <tr><td><a href="https://github.com/ml-explore/mlx">mlx</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Try machine learning on Apple silicon.</td></tr>
+    <tr><td><a href="https://github.com/raullenchai/Rapid-MLX">Rapid-MLX</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Serve a local model on an Apple silicon Mac to both the OpenAI and Anthropic SDKs. Not tested here yet.</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">From-scratch</th><td><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY">Karpathy — Let's build GPT from scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Build GPT from scratch with PyTorch.</td></tr>

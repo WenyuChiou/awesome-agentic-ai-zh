@@ -125,7 +125,7 @@ def test_stage1_project_preserves_the_limit_of_the_evidence(locale: str, page: P
     pending = {"zh-TW": "待確認", "zh-Hans": "待确认", "en": "unconfirmed"}[locale]
     assert pending in summary and pending in project.split(summary, 1)[1]
     assert project.count('rowspan="') == 5
-    assert project.count("<tr>") == 18  # Header plus 17 resources.
+    assert project.count("<tr>") == 19  # Header plus 18 resources.
 
 
 @pytest.mark.parametrize("page", STAGE1.values())
