@@ -342,7 +342,7 @@ Most companies tested their own tools, so your results may vary. Borrow the meth
 
 | Published by | What they saw | What you can borrow |
 |:---|:---|:---|
-| OpenAI<br />[Can people keep up?](https://openai.com/index/human-oversight-of-ai-research/) | They quizzed their own researchers on what their agent had decided. With three choices each, they got only 51% right on the decisions that mattered most. | Ask “What did you decide for me?” before you look at the result. |
+| OpenAI<br />[Can people keep up?](https://openai.com/index/human-oversight-of-ai-research/) | Researchers had three possible answers to “What did Codex do in this situation?” On questions they rated 7/7 for importance, 51% of the answers they attempted were correct. | Ask “What did you decide for me?” before you look at the result. |
 | OpenAI<br />[One rule at a time](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) | The GPT-6.3 guide suggests trying to remove broad rules about formatting and style. | Remove one at a time and compare on the same tasks. |
 | Anthropic<br />[Say how much checking you want](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) | Opus 5.6 checks its own work more often, so some tasks take longer. | For a small fix, just say “Check once, then stop.” |
 

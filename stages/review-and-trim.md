@@ -327,7 +327,7 @@ Anthropic 的工程師發現，每多加一道步驟，都是在<a href="https:/
 
 | 誰公開的 | 他們看到什麼 | 你可以先學這招 |
 |:---|:---|:---|
-| OpenAI<br />[人還跟得上嗎](https://openai.com/index/human-oversight-of-ai-research/) | 他們考自家研究員：助手替你做了哪個決定？三選一，最重要的那幾題只答對 51%。 | 請它列出「你替我決定了哪些事」，再看成果。 |
+| OpenAI<br />[人還跟得上嗎](https://openai.com/index/human-oversight-of-ai-research/) | 「遇到這個選擇時，Codex 是怎麼做的？」研究員從三個答案中選一個。只算他們把重要性評為 7/7 且選了答案的題目，答對率是 51%。 | 請它列出「你替我決定了哪些事」，再看成果。 |
 | OpenAI<br />[一次拿掉一條](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) | GPT-6.3 的使用指南建議，格式、寫法這類籠統的規則，可以試著拿掉。 | 一次只拿掉一條，用同一組題目比。 |
 | Anthropic<br />[先說要查幾次](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) | Opus 5.6 會自己多檢查幾次，有些工作因此變久。 | 小修改就直接說：「改完查一次就停。」 |
 

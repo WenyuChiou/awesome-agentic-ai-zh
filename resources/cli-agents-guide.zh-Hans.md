@@ -103,7 +103,7 @@ OpenRouter 是 Router，不列入上面的 11 个 coding CLI；它提供统一 A
 
 - Claude Code 的项目规则是 `CLAUDE.md`；Codex 使用 `AGENTS.md`。OpenCode 以 `AGENTS.md` 优先，没有时才使用 `CLAUDE.md` 兼容 fallback；不要把不存在的 `OPENCODE.md` 当作通用格式。
 - Gemini CLI 的项目上下文和 `.gemini/` 设置以官方文档为准；`--sandbox`、approval mode 和 `--yolo` 的风险不同，第一次不要跳过确认。
-- Codex CLI 从 0.180.0 起，能改文件的对话可能先由另一个 AI 审核请求，不一定每次都问你。想每次都自己决定，在 `config.toml` 写 `approvals_reviewer = "user"`。[官方说明](https://learn.chatgpt.com/docs/agent-approvals-security#automatic-approval-reviews) · 2026-12-26 UTC 核查
+- Codex CLI 0.180.0 起，有些允许修改文件的会话（`workspace-write`）会默认由 AI 审核请求。如果政策允许，在 `config.toml` 设置 `approvals_reviewer = "user"`，就由你审核需要批准的请求。[官方说明](https://learn.chatgpt.com/docs/agent-approvals-security#automatic-approval-reviews) · 2026-12-26 UTC 核查
 - Pi 的 project trust 不是 sandbox，官方安全文档明确提醒它会以启动用户的权限运行；需要隔离时改用容器或其他 OS 层边界。
 - Aider 官方文档说明编辑后的 git 集成和 auto-commit；先在干净的 demo repo 中观察，确认 commit 内容后再带入工作 repo。
 - goose、Hermes Agent 和其他能连接 MCP / extension 的 agent，先开启一个低权限、只读的集成；不要把 Gmail、Slack 或 production DB 作为第一次外部连接。
