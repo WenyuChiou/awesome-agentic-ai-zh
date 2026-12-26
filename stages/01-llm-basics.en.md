@@ -1201,7 +1201,7 @@ A **Typed Decision Model** works with predefined answers. Which team should hand
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Limits</th><td>Thinking is always on. <code>reasoning_effort</code> supports <code>low</code>/<code>high</code>/<code>max</code>, default <code>max</code>. Preserve complete assistant messages in tool conversations.</td></tr>
-    <tr><td>K2.5 is deprecated. K2.6 and K2.7 Code, including the high-speed variants, are expected to retire in late 2026-12. Don’t choose them for new work. The new K3.2 Flash isn’t open yet; ask Kimi’s sales team for access.</td></tr>
+    <tr><td>K2.5 is deprecated. K2.6 and K2.7 Code, including the high-speed variants, are expected to retire around the end of 2026-12. Don’t choose them for new work. The new K3.2 Flash isn’t open yet; ask Kimi’s sales team for access.</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">Official source</th><td><a href="https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart">K3.1 Pro guide</a> · <a href="https://platform.kimi.ai/docs/models">Models and migration</a> · <a href="https://platform.kimi.ai/">International API pricing</a> · <a href="https://platform.kimi.ai/docs/pricing/chat">Billing guide</a> · <a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart">K3.2 Flash</a> · <a href="https://platform.kimi.ai/docs/guide/context-caching">Cache billing</a></td></tr>
