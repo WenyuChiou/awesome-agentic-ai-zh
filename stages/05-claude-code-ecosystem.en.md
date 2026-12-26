@@ -766,10 +766,11 @@ Try the [`tool-calling-tutor`](../examples/stage-5/tool-calling-tutor/README.en.
 <tr><th scope="col">Topic</th><th scope="col">Resource</th><th scope="col">Rating</th><th scope="col">Who it is for / what to read</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Claude Code fundamentals</th><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>See new releases, known issues and current features.</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Claude Code fundamentals</th><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>See new releases, known issues and current features.</td></tr>
 <tr><td><a href="https://code.claude.com/docs/en/overview">Official Claude Code documentation</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Check here first for settings, permissions or commands.</td></tr>
 <tr><td><a href="https://github.com/hesreallyhim/awesome-claude-code">awesome-claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>What the community built. Do the official quickstart first.</td></tr>
 <tr><td><a href="https://github.com/KimYx0207/AI-Coding-Guide-Zh">AI-Coding-Guide-Zh</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>A step-by-step guide in Simplified Chinese.</td></tr>
+<tr><td><a href="https://github.com/alookai/alook">alookai/alook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Connect local Claude Code, Codex, and OpenCode sessions into shared team channels.</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">MCP</th><td><a href="https://github.com/modelcontextprotocol/servers">servers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Official examples for learning MCP. Not guaranteed for production.</td></tr>

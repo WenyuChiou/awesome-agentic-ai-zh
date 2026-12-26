@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "verified_at": "2026-12-25T15:34:33Z",
-  "repository_count": 271,
+  "repository_count": 272,
   "repositories": {
     "01-ai/yi": {
       "requested": "01-ai/Yi",
@@ -343,6 +343,28 @@
         "tag": "v2.14.20",
         "published_at": "2026-12-03T05:15:55Z"
       },
+      "reference_count": 3,
+      "sources": [
+        "stages/05-claude-code-ecosystem.en.md",
+        "stages/05-claude-code-ecosystem.md",
+        "stages/05-claude-code-ecosystem.zh-Hans.md"
+      ]
+    },
+    "alookai/alook": {
+      "requested": "alookai/alook",
+      "state": "verified",
+      "checked_at": "2026-12-25T15:34:33Z",
+      "api_status": 200,
+      "canonical": "alookai/alook",
+      "html_url": "https://github.com/alookai/alook",
+      "redirected": false,
+      "archived": false,
+      "disabled": false,
+      "visibility": "public",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-25T15:31:52Z",
+      "latest_release": null,
       "reference_count": 3,
       "sources": [
         "stages/05-claude-code-ecosystem.en.md",
