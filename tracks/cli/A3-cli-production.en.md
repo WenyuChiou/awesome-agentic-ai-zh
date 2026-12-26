@@ -38,7 +38,7 @@ About an hour. The example is small, so each check usually takes less than a min
 - **Branch** — A separate copy of the project. Changes there don’t touch the main version, `main`.
 - **Pull request (PR)** — Shows a change to people. It joins the main version only after someone agrees.
 - **Continuous integration (CI)** — Checks every submitted change automatically. Here **GitHub Actions** runs the tests.
-- **Review** — Before merging, a person looks at the differences and check results, then decides whether to accept them.
+- **Review** — Before merging, a person looks at the differences and check results, then decides.
 
 ## 📚 Required reading
 
@@ -98,7 +98,7 @@ jobs:
       - run: python3 -m unittest
 ```
 
-When someone opens a PR, this runs the tests on a clean computer. `contents: read` lets it only read files. `timeout-minutes` gives it five minutes at most.
+Each PR runs the tests on a clean computer. `contents: read` lets it only read files. `timeout-minutes` gives it five minutes at most.
 
 **② Click Commit changes** and save it straight to `main`.
 
@@ -347,9 +347,10 @@ Claude Code and Codex both have official GitHub Actions that can comment on a PR
 <a id="hands-on-exercise-cli-9-connect-only-one-mcp-server"></a>
 ### What else would you like to learn?
 
-- **Connect outside data** — Go back to [B4](../../stages/05-claude-code-ecosystem.en.md#connect-recipes) and open just one folder through the Model Context Protocol (MCP).
+- **Connect outside data** — Go back to [B4](../../stages/05-claude-code-ecosystem.en.md#connect-recipes) and practice reading just one folder.
 - **Split work between two assistants** — One looks things up while the other edits files. See [5.5 in B4](../../stages/05-claude-code-ecosystem.en.md#track-b-start) and the [Subagent cookbook](../../resources/subagent-cookbook.en.md).
-- **Compare results from many runs** — Start with [evaluation and records in C4](../../stages/07-multi-agent-production.en.md), then pick a tool from the list below.
+- **Compare results from many runs** — Start with [evaluation and records in C4](../../stages/07-multi-agent-production.en.md), then pick a tool below.
+- **Follow along by phone** — Steps are below. Don’t approve a command you can’t follow.
 
 <a id="from-your-phone"></a>
 <details markdown="1">
@@ -359,7 +360,7 @@ You can leave your desk while the assistant works. From your phone, check its pr
 
 - **Claude Code** — Type `/remote-control` inside a Claude Code session and scan the QR code with the Claude app. It needs a paid plan; an API key alone won’t work. [Official guide](https://code.claude.com/docs/en/remote-control)
 - **Codex** — In the ChatGPT desktop app, open **Settings → Connections → Control this Mac or PC** and scan the QR code with your phone. The official steps cover ChatGPT for iOS. [Official guide](https://learn.chatgpt.com/docs/mobile)
-- **Antigravity** — Turn it on at your computer first: go to **Settings → Environments → Remote Control** in the desktop app, or type `/remote-control` in the CLI. Then scan the QR code with the Antigravity app on your phone, signed in to the same Google Account. It isn’t available in the European Economic Area, the UK or Switzerland. [Setup steps](https://antigravity.google/docs/mobile/getting-started/) · [Where it’s available](https://antigravity.google/docs/mobile/overview/)
+- **Antigravity** — In the desktop app, turn it on under **Settings → Environments → Remote Control** and scan the QR code with the phone app. In the CLI, type `/remote-control`, open the link it prints on your phone and keep the terminal window open. Sign in to the same Google Account on both. The phone app isn’t available in the European Economic Area, the UK or Switzerland. [Setup steps](https://antigravity.google/docs/remote-control/) · [Where it’s available](https://antigravity.google/docs/mobile/overview/)
 
 **Keep your computer on and online.** All three do the work on your computer, so it stops when the computer sleeps. If you want to turn the computer off, use their cloud versions instead. The work then runs on the vendor’s machines. On a company account, an admin may need to turn this on first.
 

@@ -52,10 +52,13 @@ def test_phone_section_stays_closed_and_links_each_official_guide(locale: str) -
     for url in (
         "https://code.claude.com/docs/en/remote-control",
         "https://learn.chatgpt.com/docs/mobile",
-        "https://antigravity.google/docs/mobile/getting-started/",
+        "https://antigravity.google/docs/remote-control/",
         "https://antigravity.google/docs/mobile/overview/",
     ):
         assert url in section
+    # The approval warning stays visible; the steps are optional and stay folded.
+    before = text.split('<a id="from-your-phone"></a>', 1)[0].rstrip().splitlines()[-1]
+    assert any(word in before for word in ("不要按同意", "Don’t approve")), before
     # Claude Code and Antigravity both have to be turned on at the computer first.
     assert section.count("`/remote-control`") == 2 and "2026-12-26 UTC" in section
 
