@@ -84,7 +84,9 @@ Check Liu’s paper against the [Crossref](https://api.crossref.org/works/10.186
 
 Check methods and results. With only an abstract, flag what you can’t verify.
 
-A **Skill** gives an assistant repeatable steps. Install [AI Research Skills and Zotero Skills](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit). Use `paper-summarize` for notes and `zotero-skills` to find saved papers. Or paste the prompt into a chat.
+A **Skill** is a set of steps. If supported, try `paper-summarize` from [AI Research Skills and Zotero Skills](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit). You can also paste the prompt into a chat.
+
+**Can it see my papers?** Open Zotero, enable local access and try finding a saved paper with `zotero-skills`.
 
 Check licenses and tool terms. Share only permitted text. Keep private data in approved systems.
 

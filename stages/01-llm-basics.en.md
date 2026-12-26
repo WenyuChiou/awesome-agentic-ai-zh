@@ -150,6 +150,8 @@ See <a href="00-foundations.en.md#agent-types" target="_self">what other assista
 
 Your program sends a question and receives the answer through an **Application Programming Interface (API)**. Pick one path.
 
+**Do these rates apply when I chat?** The API prices below apply to requests from a program. If you only use the chat window, you can check your chat plan instead.
+
 - **Local Ollama** runs on your computer with no model API fees.
 - **Anthropic cloud** needs an API key. Check prices first.
 
@@ -1077,7 +1079,7 @@ Want to interrupt the assistant while it speaks? [Gemini Live Duplex 1](https://
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Price or license</th><td>TypeSafe direct costs US$0.042 per million input tokens. Output is unmetered. Check the Cloudflare route separately.</td></tr>
-    <tr><td>Only Jev 1.16 has an introductory rate of US$0.021 through 2026-12-31 UTC. It returns to US$0.042 on 2027-01-01 UTC.</td></tr>
+    <tr><td>Jev 1.16 costs US$0.021 per million input tokens through 2026-12-31 UTC and US$0.042 from 2027-01-01 UTC. Output stays free.</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">Good for</th><td>Sort mail into returns, exchanges and other requests for the right team (routing). Score messages against a rubric to flag those needing human review (a guardrail).</td></tr>
@@ -1359,30 +1361,28 @@ A **Typed Decision Model** works with predefined answers. Which team should hand
 <table data-model-family="Hunyuan" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Models</th><td>Hy4 · <code>hy4</code></td></tr>
-    <tr><td>Hy4 Flash · <code>hy4-flash</code></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Models</th><td>Hy4 · <code>hy4</code></td></tr>
+    <tr><td>Hy4.1 Flash · <code>hy4-flash</code></td></tr>
     <tr><td>Hy3 · <code>hy3</code></td></tr>
-    <tr><td>Hy4.1 Flash · downloadable weights</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Status</th><td>Hy4, Hy4 Flash and Hy3 are available through Tencent TokenHub.</td></tr>
-    <tr><td>Hy4.1 Flash weights came out on 2026-12-22. It reads text and images. To call it by API, check the TokenHub model list first.</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Status</th><td>Hy4, Hy4.1 Flash and Hy3 are available through Tencent TokenHub.</td></tr>
+    <tr><td>Hy4.1 Flash reads text and images. To run it locally, you can download the weights released on 2026-12-22.</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Context</th><td>Hy4 / Hy4 Flash · 1M (960K input, 64K output)</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Context</th><td>Hy4 / Hy4.1 Flash · 1M (960K input, 64K output)</td></tr>
     <tr><td>Hy3 · 256K</td></tr>
-    <tr><td>Hy4.1 Flash · 1M</td></tr>
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Price or license</th><td>Guangzhou list prices in CNY per million tokens, in input / cache hit / output order.</td></tr>
     <tr><td>Hy4 · 6/0.30/18</td></tr>
     <tr><td>Hy4 alone receives a 50% discount through 2026-12-31 23:59:59 Beijing time. List prices apply afterwards.</td></tr>
-    <tr><td>Hy4 Flash · 0.50/0.02/2</td></tr>
+    <tr><td>Hy4.1 Flash · 0.50/0.02/2</td></tr>
     <tr><td>Hy3 · 1/0.25/4</td></tr>
     <tr><td>Hy4.1 Flash weights · Tencent Hy License 1.0</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Try the same image with Hy4 and Hy4 Flash to compare the fields they extract.</td></tr>
+    <tr><th scope="row">Good for</th><td>Try the same image with Hy4 and Hy4.1 Flash to compare the fields they extract.</td></tr>
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Limits</th><td>Legacy versions <code>hy4-preview</code> and <code>hy3-preview</code> shut down on 2026-12-07 and 2026-08-31 respectively.</td></tr>

@@ -765,7 +765,7 @@ def test_december_prices_and_limited_offers_stay_with_their_models(page: Path) -
         ("MiniMax", "M4 Highspeed", "US$1.60/$0.10/$6.20"),
         ("Mistral", "5 Nano", "US$0.105/$0.0125/$0.30"),
         ("Mistral", "5 Flash", "US$0.21/$0.025/$0.60"),
-        ("Hunyuan", "Hy4 Flash", "0.50/0.02/2"),
+        ("Hunyuan", "Hy4.1 Flash", "0.50/0.02/2"),
         ("Gemma", "Gemma 4", "Apache 2.0"),
         ("Gemini", "3.8 Flash", "$0.75/$3.75"),
         ("Muse", "Ember", "US$0.07/$0.002/$0.35"),
@@ -777,4 +777,8 @@ def test_december_prices_and_limited_offers_stay_with_their_models(page: Path) -
     assert any("2027-01-12" in r and "1.25" in r for r in parser.records["Gemini"]["pricing"])
     jev_price = family_cells(page.read_text(encoding="utf-8"), "Jev")[4]
     assert "2027-01-01" in jev_price and "$0.021" in jev_price
+    assert any("Hy4.1 Flash" in row and "hy4-flash" in row for row in parser.records["Hunyuan"]["models"])
+    jev = next(fields for name, fields in parser.records.items() if name.startswith("Jev"))
+    promo = next(row for row in jev["pricing"] if "$0.021" in row)
+    assert any(unit in promo for unit in ("每百萬輸入 token", "每百万输入 token", "per million input tokens"))
     assert "Glimmer 1.5" in " ".join(parser.records["Muse"]["models"])

@@ -123,7 +123,7 @@ need to verify.
 
 **Check** Is there at most one sight each day? Is day 3 indoors? Do you get an hour off each afternoon? Does the total fit the TWD 30,000 per person budget?
 
-Want the assistant to look things up online? [The next chapter](#next-steps) covers tools.
+**Different sights?** Check the four conditions first. [Next](#next-steps), try using tools to look things up.
 
 **Extension · Did it help?** Many itineraries work. To score your prompts, try six support messages with known labels. Exercises 2 and 3 compare adding examples with adding a rule. Try both on B or C. On A, skip to [the next chapter](#next-steps).
 

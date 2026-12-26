@@ -151,7 +151,7 @@ How much can I claim?
 | Total spent | 80 + 130 + 150 = **TWD 360** |
 | Amount to claim | 80 + 130 = **TWD 210** |
 
-Dinner’s TWD 150 stays in total spent.
+**Got TWD 210?** Check that dinner still counts as spending.
 
 If you haven’t said whether you can claim dinner, the assistant should ask or mark it as unconfirmed.
 
