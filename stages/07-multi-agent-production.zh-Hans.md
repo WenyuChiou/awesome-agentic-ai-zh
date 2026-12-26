@@ -229,6 +229,11 @@ Agent Loop 负责“要不要再做一次”。Workflow Graph 负责“接下来
 - 网络默认不限对外连接；先设 allowlist 与最小工具权限。搜索与 URL 获取不代表 GUI 浏览器控制；目前 `computer_use` 不支持。Sandbox 也不能取代本章的 Eval、批准与恢复。
 - Google 文档说明：以 managed credential ID 引用秘密。Egress proxy 注入秘密，不暴露在 sandbox。Agent 能使用所提供 credential 的完整权限范围；只授予任务需要的最小范围。
 
+- [OpenAI Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview) 也是这种做法。OpenAI 帮你管对话、压缩和中断后的恢复，你决定给哪些工具、在哪里运行。SDK 里还放在 `beta`，模型按 API 费率计费。
+- 想让它做到合格才停，看 [Outcomes](https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes)。主助手做完，另一个评审照你写的标准检查，没过就退回去改。`max_iterations` 设最多检查几次，可以填 1 到 10。填 1 只给意见，不会重做。
+
+<small>OpenAI Agents API 核查 · 2026-12-26 UTC · 未实测</small>
+
 **工程名称的用法**
 
 Loop Engineering **不是 Harness 的下一代产品，也不会自动淘汰 Harness**。Anthropic 说的 Harness，本身就包含调用模型与路由工具的 loop。IBM 的 Loop Engineering 范围更大，连目标、检查、subagent 与持久状态都算进去。各家划分的界线不同，记住每一层负责什么就好。来源：[IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering)、[Anthropic — Managed Agents](https://www.anthropic.com/engineering/managed-agents)。

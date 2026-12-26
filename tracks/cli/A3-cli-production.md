@@ -324,6 +324,24 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 - **請兩個助手分工**　一個查資料、一個改檔案，看 [B4 的 5.5](../../stages/05-claude-code-ecosystem.md#track-b-start) 和[派工範例集](../../resources/subagent-cookbook.md)。
 - **比較很多次的結果**　先看 [C4 的評測和紀錄](../../stages/07-multi-agent-production.md)，再挑下面的工具。
 
+<a id="from-your-phone"></a>
+<details markdown="1">
+<summary>想離開電腦，用手機接著看？</summary>
+
+助手還在做，你可以先離開座位。用手機就能看進度、補一句話，或決定要不要讓它執行。
+
+- **Claude Code**　在專案裡輸入 `/remote-control`，用手機的 Claude App 掃 QR code。要有付費方案，只有 API 金鑰不能用。[官方說明](https://code.claude.com/docs/en/remote-control)
+- **Codex**　打開 ChatGPT 桌面版的 **Settings → Connections → Control this Mac or PC**，用手機掃 QR code。官方步驟寫的是 iOS 版 ChatGPT。[官方說明](https://learn.chatgpt.com/docs/mobile)
+- **Antigravity**　手機裝 Antigravity App，選 **Remote Control** 連到自己的電腦。歐洲經濟區、英國和瑞士還不能用。[官方說明](https://antigravity.google/docs/mobile/overview/)
+
+**電腦要開著，也要連網。** 上面三種都是在你的電腦上做事，電腦一睡著就停住。想關掉電腦，改用它們的雲端版。
+
+**小螢幕上，看清楚再按同意。** 指令看不懂，或差異沒看完，就先不要同意，回到電腦再決定。合併 PR 也一樣。
+
+<small>官方文件查核 · 2026-12-26 UTC · 未實測</small>
+
+</details>
+
 ## 🎯 精選 Projects
 
 星號代表本教材的推薦度。五星是優先閱讀的入口。安裝前先確認來源和權限。

@@ -228,6 +228,11 @@ Outside writing sometimes calls this engineering work **Graph Engineering**. The
 - Outbound network access is unrestricted by default; set an allowlist and minimal tool permissions. Search and URL fetching do not imply GUI browser control; `computer_use` is unsupported. A sandbox still needs this chapter's Evals, approval, and recovery.
 - Google's docs describe referencing secrets by managed credential ID: the egress proxy injects them without exposing them in the sandbox. An Agent can use the full scope of a supplied credential; grant only the minimum scope needed.
 
+- The [OpenAI Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview) works in a similar way. OpenAI manages sessions, compaction and recovery. You choose the tools and where the work runs. It still sits under `beta` in the SDK, and model use is billed at API rates.
+- To keep going until the work passes, see [Outcomes](https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes). When the main agent finishes, a separate evaluator checks the work against your criteria and sends it back if it falls short. `max_iterations` caps the number of checks, from 1 to 10. Setting it to 1 gives feedback without a redo.
+
+<small>OpenAI Agents API checked · 2026-12-26 UTC · not run</small>
+
 **Engineering terminology**
 
 Loop Engineering **is not the next Harness product generation and does not automatically replace a Harness**. Anthropic’s Harness already includes the loop that calls the model and routes tools. IBM’s Loop Engineering is broader and also covers goals, checks, subagents and persistent state. Sources draw the line differently, so remember what each part is responsible for. Sources: [IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering) and [Anthropic — Managed Agents](https://www.anthropic.com/engineering/managed-agents).

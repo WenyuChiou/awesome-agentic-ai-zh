@@ -6,6 +6,14 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ---
 
+## 2026-12-26
+
+- **模型資訊更新（三語）** · 重看各家官方文件。新增騰訊 Hy4.1 Flash 和 Google Gemini Decision 2。GLM-5.4 和 MiniMax M3.1 Flash 的權重可以下載了。拿掉 Gemini 4 Carbon 已結束的優惠價，更正 Mistral 5 的授權名稱，也補上 GPT-Ada 目前誰能用。
+- **B5 新增「用手機接著看」（三語）** · 離開電腦時，怎麼用手機看 Claude Code、Codex 和 Antigravity 的進度，按同意前先看清楚什麼。
+- **B、C 共用的檢查章新增三份 12 月的公開報告（三語）** · 包括 OpenAI 考自家研究員，助手替他們做的重要決定只答對 51%。
+- **C4 新增 OpenAI Agents API（三語）** · 由 OpenAI 代管助手，也能請另一個評審檢查，沒過就退回去改。
+- **Codex CLI 的審核方式改了（三語）** · 0.180.0 起，請求可能先由另一個 AI 審核。設定指南寫了怎麼改回自己看。
+
 ## 2026-12-25
 
 - **新增兩個工具（三語）** · 都是讀者推薦的。Stage 1 加上 Rapid-MLX，在 Apple Silicon Mac 上跑本機模型，OpenAI 和 Anthropic 的 SDK 都能連，還沒實測。B4 加上 cli-printing-press，看同一個 API 怎麼同時做成指令列工具、Skill 和 MCP。

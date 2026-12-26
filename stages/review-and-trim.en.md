@@ -307,7 +307,7 @@ Anthropic’s engineers found that every extra step <a href="https://www.anthrop
 <a id="reports"></a>
 ## 📊 What do the public reports say?
 
-Most of these companies measured their own tools, so your numbers may differ. The methods are still worth borrowing.
+Most companies tested their own tools, so yours may vary. The methods are worth borrowing.
 
 **Do more rules help?**
 
@@ -334,6 +334,23 @@ Most of these companies measured their own tools, so your numbers may differ. Th
 | OpenAI<br />[Rules for the reviewer](https://developers.openai.com/blog/custom-code-review-rules-for-codex) | With written rules, reviews found 98% of the target problems. Without them, 58.3%. | Tell the checker the two or three things you worry about most. |
 
 </div>
+
+<details markdown="1">
+<summary>🆕 Three from December 2026</summary>
+
+<div align="center" markdown="1">
+
+| Published by | What they saw | What you can borrow |
+|:---|:---|:---|
+| OpenAI<br />[Can people keep up?](https://openai.com/index/human-oversight-of-ai-research/) | They quizzed their own researchers on what their agent had decided. With three choices each, they got only 51% right on the decisions that mattered most. | Ask “What did you decide for me?” before you look at the result. |
+| OpenAI<br />[One rule at a time](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) | The GPT-6.3 guide suggests trying to remove broad rules about formatting and style. | Remove one at a time and compare on the same tasks. |
+| Anthropic<br />[Say how much checking you want](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) | Opus 5.6 checks its own work more often, so some tasks take longer. | For a small fix, just say “Check once, then stop.” |
+
+</div>
+
+<small>Checked · 2026-12-26 UTC</small>
+
+</details>
 
 ## 🎯 Curated projects
 

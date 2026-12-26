@@ -292,7 +292,7 @@ Anthropic 的工程師發現，每多加一道步驟，都是在<a href="https:/
 <a id="reports"></a>
 ## 📊 公開的報告怎麼說？
 
-這些數字大多是各公司測自己的工具，換成你的專案不一定一樣。做法倒是可以先學。
+數字大多由各公司自己測，你的專案不一定一樣。做法可以先學。
 
 **規則越寫越多，有用嗎？**
 
@@ -319,6 +319,23 @@ Anthropic 的工程師發現，每多加一道步驟，都是在<a href="https:/
 | OpenAI<br />[寫給審查的規則](https://developers.openai.com/blog/custom-code-review-rules-for-codex) | 寫了專屬規則，指定的問題找到 98%。沒寫是 58.3%。 | 把最怕的兩三件事寫給挑錯的助手。 |
 
 </div>
+
+<details markdown="1">
+<summary>🆕 2026 年 12 月的三份</summary>
+
+<div align="center" markdown="1">
+
+| 誰公開的 | 他們看到什麼 | 你可以先學這招 |
+|:---|:---|:---|
+| OpenAI<br />[人還跟得上嗎](https://openai.com/index/human-oversight-of-ai-research/) | 他們考自家研究員：助手替你做了哪個決定？三選一，最重要的那幾題只答對 51%。 | 請它列出「你替我決定了哪些事」，再看成果。 |
+| OpenAI<br />[一次拿掉一條](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) | GPT-6.3 的使用指南建議，格式、寫法這類籠統的規則，可以試著拿掉。 | 一次只拿掉一條，用同一組題目比。 |
+| Anthropic<br />[先說要查幾次](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) | Opus 5.6 會自己多檢查幾次，有些工作因此變久。 | 小修改就直接說：「改完查一次就停。」 |
+
+</div>
+
+<small>資料查核 · 2026-12-26 UTC</small>
+
+</details>
 
 ## 🎯 精選 Projects
 

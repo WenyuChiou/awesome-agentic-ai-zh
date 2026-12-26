@@ -351,6 +351,24 @@ Claude Code and Codex both have official GitHub Actions that can comment on a PR
 - **Split work between two assistants** — One looks things up while the other edits files. See [5.5 in B4](../../stages/05-claude-code-ecosystem.en.md#track-b-start) and the [Subagent cookbook](../../resources/subagent-cookbook.en.md).
 - **Compare results from many runs** — Start with [evaluation and records in C4](../../stages/07-multi-agent-production.en.md), then pick a tool from the list below.
 
+<a id="from-your-phone"></a>
+<details markdown="1">
+<summary>Want to follow along from your phone?</summary>
+
+You can leave your desk while the assistant works. From your phone, check its progress, add a message, or decide whether it may run something.
+
+- **Claude Code** — Enter `/remote-control` in your project and scan the QR code with the Claude app. It needs a paid plan; an API key alone won’t work. [Official guide](https://code.claude.com/docs/en/remote-control)
+- **Codex** — In the ChatGPT desktop app, open **Settings → Connections → Control this Mac or PC** and scan the QR code with your phone. The official steps cover ChatGPT for iOS. [Official guide](https://learn.chatgpt.com/docs/mobile)
+- **Antigravity** — Install the Antigravity app and use **Remote Control** to connect to your computer. It isn’t available in the European Economic Area, the UK or Switzerland. [Official guide](https://antigravity.google/docs/mobile/overview/)
+
+**Keep your computer on and online.** All three do the work on your computer, so it stops when the computer sleeps. To shut it down, use their cloud versions instead.
+
+**Read carefully before you approve on a small screen.** If a command isn’t clear, or you haven’t seen the whole diff, don’t approve it. Decide when you’re back at your computer. The same goes for merging a PR.
+
+<small>Official docs checked · 2026-12-26 UTC · not run</small>
+
+</details>
+
 ## 🎯 Curated projects
 
 Stars show this course’s recommendations. Start with five-star entries.
