@@ -1761,6 +1761,12 @@ def test_research_question_has_sources_a_comparison_and_a_copyable_prompt(locale
         assert f"](#{landing})" in start
         assert warmup.count(f'id="{landing}"') == 1
     assert "10.18653/v1/2023.findings-emnlp.467" in warmup
+    doi = "10.18653/v1/2023.findings-emnlp.467"
+    assert "](https://aclanthology.org/2023.findings-emnlp.467/)" in warmup
+    assert f"](https://api.crossref.org/works/{doi})" in warmup
+    assert "https://search.crossref.org/" not in warmup
+    for field in ("title", "author", "given", "family", "published", "date-parts"):
+        assert f"`{field}`" in warmup
     assert "2023.findings-emnlp.467.pdf#page=7" in warmup
     assert "2023.emnlp-main.398.pdf#page=4" in warmup
     assert "Citation Checker" in warmup
