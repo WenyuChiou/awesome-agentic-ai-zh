@@ -24,11 +24,11 @@ changes:
 - id: local-models-and-tools
   category: projects
   zh-TW: >-
-    想在 Apple Silicon Mac 跑本機模型，可以參考 Rapid-MLX。想把公開 API 做成命令列工具、Skill 或 MCP 伺服器，可以看 cli-printing-press。推薦第三方專案前，請先確認它在 GitHub 至少有 1,000 stars。達標後還會看它能教讀者什麼。
+    想在 Apple Silicon Mac 跑本機模型，可以參考 Rapid-MLX。想把公開 API 做成命令列工具、Skill 或 MCP 伺服器，可以看 cli-printing-press。新推薦的第三方 GitHub 專案在審查時須有至少 1,000 stars，也要有教學價值。官方文件、標準規格、模型卡和無可替代的原始來源不受星數限制。
   zh-Hans: >-
-    想在 Apple Silicon Mac 上运行本地模型，可以参考 Rapid-MLX。想把公开 API 做成命令行工具、Skill 或 MCP 服务器，可以看 cli-printing-press。推荐第三方项目前，请先确认它在 GitHub 至少有 1,000 stars。达标后还会看它能教读者什么。
+    想在 Apple Silicon Mac 上运行本地模型，可以参考 Rapid-MLX。想把公开 API 做成命令行工具、Skill 或 MCP 服务器，可以看 cli-printing-press。新推荐的第三方 GitHub 项目在审核时须有至少 1,000 stars，也要有教学价值。官方文档、标准规范、模型卡和不可替代的原始来源不受星数限制。
   en: >-
-    Explore Rapid-MLX to run models locally on an Apple Silicon Mac. See how cli-printing-press turns a public API into a command-line tool, a Skill or an MCP server. Third-party projects need at least 1,000 GitHub stars at review time. We also consider what readers can learn from them.
+    Explore Rapid-MLX to run models locally on an Apple Silicon Mac. See how cli-printing-press turns a public API into a command-line tool, a Skill or an MCP server. New third-party GitHub repositories need at least 1,000 stars at review time and a clear teaching purpose. The star threshold exempts official documentation, standards, model cards and irreplaceable primary sources.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/518
 - id: december-models
