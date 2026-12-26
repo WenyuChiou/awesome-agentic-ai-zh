@@ -1636,7 +1636,7 @@ pages:
       en: 11600
       zh-Hans: 6150
     max_open_details: 0
-    required_details_count: 4
+    required_details_count: 5
     visible_section_order:
       - learning-goals
       - entry-requirements
@@ -2954,7 +2954,7 @@ pages:
       en: 11263
       zh-Hans: 7017
     max_open_details: 0
-    required_details_count: 5
+    required_details_count: 6
     visible_section_order: [learning-goals, core-terms, required-reading, hands-on, exercise-1, exercise-2, exercise-3, exercise-4, exercise-5, exercise-6, exercise-7, exercise-8, three-questions, ai-review, projects, completion]
     forbidden_terms:
       zh-TW: [plan.yml, max_cost_usd, CLAUDE.zh-Hans.md, ★, 1-2 分鐘, 1–2 分鐘]

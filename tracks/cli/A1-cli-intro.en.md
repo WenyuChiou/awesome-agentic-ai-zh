@@ -181,7 +181,7 @@ If it asks, approve only a one-line change. If not, check in ③ and restore in 
 <summary>Want to start a new chat instead?</summary>
 
 - Start Claude Code with `claude --permission-mode manual`.
-- Start Codex CLI with `codex --sandbox read-only --ask-for-approval on-request`. This was checked against `codex --help` in 0.179.0.
+- Start Codex CLI with `codex --sandbox read-only --ask-for-approval on-request`. This was checked against `codex --help` in 0.180.0.
 - To make Antigravity CLI ask first every time you open it, enter `/config` and set **Agent Mode** to `default`.
 - Grok Build starts from a new chat when you change modes. To carry on, copy its last answer first, switch, then paste the answer back.
 
