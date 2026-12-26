@@ -5028,7 +5028,7 @@
         "tag": "0.128.0",
         "published_at": "2026-12-13T07:33:50Z"
       },
-      "reference_count": 27,
+      "reference_count": 30,
       "sources": [
         "examples/stage-2/01-prompt-eval-loop/README.en.md",
         "examples/stage-2/01-prompt-eval-loop/README.md",
