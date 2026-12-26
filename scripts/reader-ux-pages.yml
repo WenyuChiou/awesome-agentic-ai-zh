@@ -702,7 +702,7 @@ pages:
           zh-TW: {term: Top-P, label: Top-P}
           en: {term: Top-P, label: Top-P}
           zh-Hans: {term: Top-P, label: Top-P}
-    resource_group_rowspans: [4, 4, 2, 4, 3]
+    resource_group_rowspans: [4, 4, 2, 5, 3]
     parity:
       ordered_external_urls: true
       resource_url_ratings: true
@@ -1636,7 +1636,7 @@ pages:
       en: 11600
       zh-Hans: 6150
     max_open_details: 0
-    required_details_count: 4
+    required_details_count: 5
     visible_section_order:
       - learning-goals
       - entry-requirements
@@ -1886,7 +1886,7 @@ pages:
           zh-TW: {term: "Connector", label: "連接器（Connector）"}
           en: {term: "Connector", label: "Connector"}
           zh-Hans: {term: "Connector", label: "连接器（Connector）"}
-    resource_group_rowspans: [4, 8, 8, 7, 4, 4]
+    resource_group_rowspans: [4, 9, 8, 7, 4, 4]
 
   - id: stage-06
     canonical: stages/06-memory-rag.md
@@ -2954,7 +2954,7 @@ pages:
       en: 11263
       zh-Hans: 7017
     max_open_details: 0
-    required_details_count: 5
+    required_details_count: 6
     visible_section_order: [learning-goals, core-terms, required-reading, hands-on, exercise-1, exercise-2, exercise-3, exercise-4, exercise-5, exercise-6, exercise-7, exercise-8, three-questions, ai-review, projects, completion]
     forbidden_terms:
       zh-TW: [plan.yml, max_cost_usd, CLAUDE.zh-Hans.md, ★, 1-2 分鐘, 1–2 分鐘]

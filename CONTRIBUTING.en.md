@@ -78,6 +78,7 @@ A project worth listing must have:
 2. **Documented hello-world**: a reader should be able to run something within 30 minutes
 3. **Clear license**: MIT, Apache 2, BSD, or comparable. Avoid no-license repos.
 4. **Trustworthy maintainer**: well-known org, company, or individual with track record
+5. **Enough people using it**: a third-party GitHub repo needs at least 1,000 stars when reviewed. Official docs, standards, model cards and irreplaceable original sources are exempt. Reaching 1,000 doesn’t guarantee a listing; what it teaches still decides.
 
 **Official AI tools from major vendors**: Official tools and documentation from established major vendors are exempt only from the 30-minute onboarding threshold above.
 Examples include official sources from OpenAI, Anthropic, Google, Meta, and xAI. This does not cover third-party wrappers or community repositories.

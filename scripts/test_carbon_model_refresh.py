@@ -32,7 +32,7 @@ def carbon_field_rows(text: str, field: str) -> list[str]:
     parser.feed(text)
     rows = [row for row in parser.records["Gemini"][field]
             if re.match(r"^Carbon(?=[:：\s])", row)]
-    assert len(rows) == {"context": 1, "pricing": 2}[field]
+    assert len(rows) == 1, field
     return rows
 
 
@@ -44,9 +44,10 @@ def test_carbon_and_neon_have_separate_pricing_and_limits(locale: str) -> None:
     context_separator = ": " if locale == ".en" else "："
     assert carbon_context.startswith(f"Carbon{context_separator}")
     assert all(value in carbon_context for value in ("1,048,576", "65,536"))
-    introductory, current = carbon_field_rows(text, "pricing")
-    assert "2026-11-30" in introductory and "$2/$0.10/$10" in introductory
-    assert "2026-12-01" in current and "$4/$0.20/$20" in current
+    # The launch discount ended on 2026-11-30, so only today's price is listed.
+    current = carbon_field_rows(text, "pricing")[0]
+    assert "$4/$0.20/$20" in current and "2026-11-30" in current
+    assert "$2/$0.10/$10" not in current
     parser = ModelReferenceParser()
     parser.feed(text)
     fields = parser.records["Gemini"]
@@ -96,17 +97,18 @@ def test_carbon_row_selection_excludes_hydrogen_but_preserves_carbon_facts(hydro
                for value in ("1,048,576", "65,536"))
 
 
-def test_carbon_price_selection_keeps_both_rows_and_rejects_missing_rows() -> None:
+def test_carbon_price_selection_keeps_one_row_and_rejects_missing_or_extra_rows() -> None:
     text = ('<table data-model-family="Gemini"><tbody data-field="pricing">'
             '<tr><td>Argon: 2026-11-30</td></tr>'
-            '<tr><td>Carbon introductory: $2/$10; 5%; $0.10</td></tr>'
-            '<tr><td>Carbon post-promotion: $4/$20; end not published</td></tr>'
+            '<tr><td>Carbon: $4/$20; 5%; $0.20</td></tr>'
             '<tr><td>Hydrogen: $1.50/$7.50; 2026-12-01</td></tr>'
             '</tbody></table>')
     rows = carbon_field_rows(text, "pricing")
-    assert len(rows) == 2 and all(row.startswith("Carbon") for row in rows)
+    assert rows == ["Carbon: $4/$20; 5%; $0.20"]
     assert "2026-11-30" not in "; ".join(rows) and "2026-12-01" not in "; ".join(rows)
-    contaminated = text.replace("Carbon introductory:", "Carbon introductory: 2026-11-30")
+    contaminated = text.replace("Carbon:", "Carbon: 2026-11-30")
     assert "2026-11-30" in "; ".join(carbon_field_rows(contaminated, "pricing"))
     with pytest.raises(AssertionError):
-        carbon_field_rows(text.replace("Carbon post-promotion:", "Hydrogen post-promotion:"), "pricing")
+        carbon_field_rows(text.replace("Carbon:", "Neon:"), "pricing")
+    with pytest.raises(AssertionError):
+        carbon_field_rows(text.replace("Hydrogen:", "Carbon introductory:"), "pricing")

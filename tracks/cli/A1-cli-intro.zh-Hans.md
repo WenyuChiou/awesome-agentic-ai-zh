@@ -176,7 +176,7 @@ README.txt 哪一行
 <summary>想重新开一个对话？</summary>
 
 - Claude Code 用 `claude --permission-mode manual` 打开。
-- Codex CLI 用 `codex --sandbox read-only --ask-for-approval on-request` 打开。指令核对自 0.179.0 的 `codex --help`。
+- Codex CLI 用 `codex --sandbox read-only --ask-for-approval on-request` 打开。指令核对自 0.180.0 的 `codex --help`。
 - Antigravity CLI 想每次打开都先问你，就输入 `/config`，把 **Agent Mode** 设成 `default`。
 - Grok Build 换模式时，会从新的对话开始。要接着谈的话，先复制它刚才的回答，换好再贴回去。
 

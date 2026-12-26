@@ -155,11 +155,13 @@ def test_stage01_fact_pack_separates_full_table_and_gpt_update_dates() -> None:
     assert "verified_on: '2026-12-20'" in fact_pack
     assert "gpt: '2026-11-19'" in fact_pack
     assert "gpt_astra63: '2026-12-19'" in fact_pack
-    for provider in ("kimi", "grok", "mistral", "muse", "gemma4", "llama", "phi", "yi", "glm54_public_api"):
+    for provider in ("grok", "muse", "gemma4", "llama", "phi", "yi"):
         assert f"{provider}: '2026-12-21'" in fact_pack
+    for provider in ("kimi", "mistral", "glm54_public_api", "typesafe_jev", "minimax"):
+        assert f"{provider}: '2026-12-26'" in fact_pack
     assert "gemini: '2026-10-29'" in fact_pack
     assert "gpt_features: '2026-12-21'" in fact_pack
-    for provider in ("typesafe_jev", "minimax", "gemini_flash38", "hunyuan"):
+    for provider in ("gemini_flash38", "hunyuan"):
         assert f"{provider}: '2026-12-20'" in fact_pack
     assert "anthropic: '2026-10-08'" in fact_pack
     assert "claude_opus_sonnet_56: '2026-12-22'" in fact_pack
@@ -274,7 +276,7 @@ def test_stage01_argon_deprecation_is_separate_from_current_models(page: Path) -
     assert "2026-12-15" in deprecation and "Gemini 4 Carbon" in deprecation
     assert "https://aistudio.google.com/docs/changelog#12-15-2026" in deprecation
     assert "1,048,576" in cells[3] and "65,536" in cells[3]
-    assert "2026-12-01" in cells[4] and "$4/$0.20/$20" in cells[4]
+    assert "$4/$0.20/$20" in cells[4] and "$2/$0.10/$10" not in cells[4]
     assert "https://aistudio.google.com/docs/models/gemini-4-live" in text
     assert "https://aistudio.google.com/docs/models/gemini-4-live-translate" in text
     index = text.split('<a id="model-reference"', 1)[1].split('<h3 id="model-access-local">', 1)[0]
@@ -302,7 +304,7 @@ def test_october_preview_and_product_boundaries(page: Path) -> None:
     assert any(label in mistral[2] for label in ("已棄用", "已弃用", "deprecated"))
     assert "$1.50/$7.50" not in mistral[4]
     note = re.split(r"<summary>[^\n]* Mistral</strong></summary>", text, maxsplit=1)[1].split("</table>", 1)[1].split("</details>", 1)[0]
-    assert "2026-12-21 UTC" in note
+    assert "2026-12-26 UTC" in note
     for suffix in ("models/mistral-large-4", "resources/release-notes"):
         assert f"https://docs.mistral.ai/{suffix}" in mistral[7].split()
     assert "2026-10-29" in mistral[2]
@@ -388,7 +390,7 @@ def test_refreshed_model_review_date_sentences_fit_written_style(page: Path) -> 
     text = page.read_text(encoding="utf-8")
     kimi = text.split('id="model-family-kimi"', 1)[1].split("</details>", 1)[0]
     summary = next(line for line in kimi.splitlines() if line.startswith("<small>"))
-    assert "2026-12-21 UTC" in summary
+    assert "2026-12-26 UTC" in summary
     visible = re.sub(r"<[^>]+>", "", summary)
     for sentence in re.split(r"(?<=[。！？])", visible):
         if sentence.strip():

@@ -285,7 +285,7 @@ def test_any_agent_exercise_comes_before_the_claude_code_reference(page: Path, s
     assert "(#connect-recipes)" in basics and "(#before-you-connect)" in basics
     assert "(#stage5-terms)" in advanced.split("### 5.6")[0]
     assert "docs-finder" in advanced.split("### 5.6")[0]
-    assert advanced.count('data-field="rating"') == 35
+    assert advanced.count('data-field="rating"') == 36
 
 
 @pytest.mark.parametrize("page", PAGES)

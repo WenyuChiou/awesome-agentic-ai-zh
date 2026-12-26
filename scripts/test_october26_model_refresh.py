@@ -111,7 +111,7 @@ def test_fact_pack_tracks_only_this_scoped_refresh() -> None:
     pack = config["stage01_fact_pack"]
     assert pack["verified_on"] == "2026-12-20"
     assert pack["provider_updates"]["gpt"] == "2026-11-19"
-    assert pack["provider_updates"]["kimi"] == "2026-12-21"
+    assert pack["provider_updates"]["kimi"] == "2026-12-26"
     assert pack["provider_updates"]["anthropic"] == "2026-10-08"
     assert pack["provider_updates"]["deepseek"] == "2026-12-20"
     assert pack["official_sources"]["gpt_terra"] == TERRA

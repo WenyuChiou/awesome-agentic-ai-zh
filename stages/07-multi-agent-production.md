@@ -228,6 +228,10 @@ Agent Loop 負責「要不要再做一次」。Workflow Graph 負責「接下來
 - [Google Managed Agents](https://aistudio.google.com/docs/antigravity-agent#model-selection) 的 Antigravity 是 Public Preview。這裡說的是透過程式呼叫的雲端助手。`antigravity-preview-09-2026` 預設用 Gemini 4 Hydrogen。助手在 Google 管理的 Linux 隔離環境工作，下一輪還能讀到先前的檔案。它能執行程式、呼叫自訂函式，也能連接遠端 MCP 伺服器。
 - 網路預設不限對外連線；先設 allowlist 與最小工具權限。搜尋與 URL 擷取不代表 GUI 瀏覽器控制；目前 `computer_use` 不支援。Sandbox 也不能取代本章的 Eval、核准與復原。
 - Google 文件說明：以 managed credential ID 引用秘密。Egress proxy 注入秘密，不暴露在 sandbox。Agent 能使用所提供 credential 的完整權限範圍；只授予任務需要的最小範圍。
+- [OpenAI Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview) 也是廠商代管的雲端助手。對話紀錄、太長時的壓縮、中斷後的復原都由 OpenAI 處理，你決定給哪些工具、在哪裡執行。SDK 裡還放在 `beta`，模型照 API 費率計費。
+- 想讓它做到合格才停，看 [Outcomes](https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes)。主助手做完，另一個評審照你寫的標準檢查，沒過就退回去改。`max_iterations` 設最多檢查幾次，可以填 1 到 10。填 1 只給意見，不會重做。
+
+<small>OpenAI Agents API 查核 · 2026-12-26 UTC · 未實測</small>
 
 **工程名稱的用法**
 

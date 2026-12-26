@@ -323,6 +323,25 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 - **接外部资料**　回到 [B4](../../stages/05-claude-code-ecosystem.zh-Hans.md#connect-recipes)，练习只读一个文件夹。
 - **请两个助手分工**　一个查资料、一个改文件，看 [B4 的 5.5](../../stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start) 和[派工示例集](../../resources/subagent-cookbook.zh-Hans.md)。
 - **比较很多次的结果**　先看 [C4 的评测和记录](../../stages/07-multi-agent-production.zh-Hans.md)，再挑下面的工具。
+- **用手机接着看**　做法收在下面。小屏幕上看不懂的指令，先不要按同意。
+
+<a id="from-your-phone"></a>
+<details markdown="1">
+<summary>想离开电脑，用手机接着看？</summary>
+
+助手还在做，你可以先离开座位。用手机就能看进度、补一句话，或决定要不要让它执行。
+
+- **Claude Code**　在 Claude Code 的对话里输入 `/remote-control`，用手机的 Claude App 扫 QR code。要有付费方案，只有 API 密钥不能用。[官方说明](https://code.claude.com/docs/en/remote-control)
+- **Codex**　打开 ChatGPT 桌面版的 **Settings → Connections → Control this Mac or PC**，用手机扫 QR code。官方步骤写的是 iOS 版 ChatGPT。[官方说明](https://learn.chatgpt.com/docs/mobile)
+- **Antigravity**　用桌面版，到 **Settings → Environments → Remote Control** 打开，再用手机 App 扫 QR code。用 CLI，输入 `/remote-control`，再用手机打开它打印出的链接，终端窗口不要关。手机和电脑要登录同一个 Google 账号。手机 App 在欧洲经济区、英国和瑞士还不能用。[设置步骤](https://antigravity.google/docs/remote-control/) · [适用地区](https://antigravity.google/docs/mobile/overview/)
+
+**电脑要开着，也要联网。** 上面三种都是在你的电脑上做事，电脑一睡着就停住。想关掉电脑，就改用它们的云端版，工作会在厂商的机器上跑。用公司账号的话，可能要管理员先开启。
+
+**小屏幕上，看清楚再按同意。** 指令看不懂，或差异没看完，就先不要同意，回到电脑再决定。合并 PR 也一样。
+
+<small>官方文档核查 · 2026-12-26 UTC · 未实测</small>
+
+</details>
 
 ## 🎯 精选 Projects
 
