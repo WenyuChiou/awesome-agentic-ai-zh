@@ -78,16 +78,15 @@ def test_current_model_reference_keeps_public_api_ids(locale: str) -> None:
 @pytest.mark.parametrize("locale", rm.LOCALES)
 def test_current_notes_cover_the_release_window(locale: str) -> None:
     notes = rm.validate_notes_manifest()
-    assert notes["release_version"] == "v2026.12.24"
+    assert notes["release_version"] == "v2026.12.26"
     expected_changes = [
-        ("three-tracks", (507, 510), ("Personal Agent", "Coding Agent", "2", "8–10", "16–22")),
-        ("shared-foundation", (507, 512), ("0–3", "Stage 3", "MCP", "Skill")),
-        ("use-a-personal-agent", (507, 510), ("A1–A4", "Skill")),
-        ("use-a-coding-agent", (507,), ("B1–B5", "Git", "GitHub")),
-        ("build-your-own-agent", (507, 510), ("C1", "C2", "C3", "C4", "Agent Loop")),
-        ("clearer-pictures", (507, 510), ("83 MB", "14 MB")),
-        ("open-what-you-need", (507, 512), ()),
-        ("fixed-commands", (506, 507), (".gitignore", ".env")),
+        ("search-by-language", (513,), ("Claude",)),
+        ("share-the-map", (515,), ("Personal Agent", "Coding Agent")),
+        ("local-models-and-tools", (518,), ("Rapid-MLX", "Apple Silicon", "cli-printing-press", "Skill", "MCP", "1,000")),
+        ("december-models", (520,), ("Gemini Decision 2", "Hy4.1 Flash", "GLM-5.4", "MiniMax M3.1 Flash", "TokenHub", "MiMo")),
+        ("check-from-your-phone", (520,), ("B5", "Claude Code", "Codex", "Antigravity")),
+        ("review-agent-work", (520,), ("Codex CLI", "C4", "OpenAI Agents API", "Outcomes")),
+        ("pages-upload", (491,), ("upload-pages-artifact", "5.0.1", "GitHub Pages")),
     ]
     assert [change["id"] for change in notes["changes"]] == [row[0] for row in expected_changes]
     for change, (_, prs, terms) in zip(notes["changes"], expected_changes, strict=True):

@@ -17,8 +17,8 @@ abstract: >-
   and deployment. Role pages offer exercises for researchers, developers,
   teachers, and knowledge workers.
 license: MIT
-version: "2026.09.10"
-date-released: "2026-09-10"
+version: "2026.12.26"
+date-released: "2026-12-26"
 keywords:
   - agentic-ai
   - ai-agents

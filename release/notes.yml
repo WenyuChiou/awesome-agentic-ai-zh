@@ -1,90 +1,73 @@
 schema_version: 1
-release_version: v2026.12.24
+release_version: v2026.12.26
 changes:
-- id: three-tracks
-  category: tracks
+- id: search-by-language
+  category: search
   zh-TW: >-
-    Meta Muse、Grok Bot 這類個人助手越來越常見，學 Agent 不一定要從寫程式開始。學習地圖因此從兩條路線改成三條：A 用 Personal Agent，約 2 週。B 用 Coding Agent，約 8–10 週。C 自己做 Agent，約 16–22 週。以每週 5–8 小時估算，都包含共用基礎。
+    在文件站搜尋 Claude，會優先顯示你正在讀的語言。只有找不到結果時，才會列出其他語言的頁面。切換語言也能留在同一章。
   zh-Hans: >-
-    Meta Muse、Grok Bot 这类个人助手越来越常见，学 Agent 不一定要从写代码开始。学习地图因此从两条路线改成三条：A 用 Personal Agent，约 2 周。B 用 Coding Agent，约 8–10 周。C 自己做 Agent，约 16–22 周。以每周 5–8 小时估算，都包含共用基础。
+    在文档站搜索 Claude，会优先显示你正在读的语言。只有找不到结果时，才会列出其他语言的页面。切换语言也能留在同一章。
   en: >-
-    Personal assistants such as Meta Muse and Grok Bot are becoming common, so learning about agents does not have to start with code. The map now has three tracks instead of two: A, use a personal agent (about 2 weeks); B, use a coding agent (about 8–10 weeks); and C, build your own agent (about 16–22 weeks). The estimates assume 5–8 hours a week and include the shared foundation.
+    Search the docs for Claude and you’ll see results in the language you’re reading. Other languages appear only if there are no matches in yours. Switching languages keeps you in the same chapter.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/510
-- id: shared-foundation
-  category: basics
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/513
+- id: share-the-map
+  category: roadmap
   zh-TW: >-
-    三條路線都從 Stage 0–3 開始，熟悉的可以跳過。新的 Stage 3 用煮晚餐認識工具、連接器、MCP、記憶和 Skill。README 直接列出這四章，文件站上這四章的核心詞和第一個練習也一打開就看得到。
+    分享網站時，新的預覽圖把三條路線和預估時間放在一起。朋友一眼就能比較 A 用 Personal Agent、B 用 Coding Agent 和 C 自己做 Agent。
   zh-Hans: >-
-    三条路线都从 Stage 0–3 开始，熟悉的可以跳过。新的 Stage 3 用做晚饭认识工具、连接器、MCP、记忆和 Skill。README 直接列出这四章，文档站上这四章的核心词和第一个练习也一打开就看得到。
+    分享网站时，新的预览图把三条路线和预计时间放在一起。朋友一眼就能比较 A 用 Personal Agent、B 用 Coding Agent 和 C 自己做 Agent。
   en: >-
-    Every track starts with Stages 0–3, and you can skip what you already know. The new Stage 3 uses cooking dinner to explain tools, connectors, MCP, memory and Skills. The README lists all four chapters up front, and on the docs site their core terms and first exercise are open from the start.
+    The new link preview shows all three tracks and their time estimates side by side. Compare using a personal agent (A), using a coding agent (B) and building your own agent (C).
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/512
-- id: use-a-personal-agent
-  category: track-a
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/515
+- id: local-models-and-tools
+  category: projects
   zh-TW: >-
-    路線 A 用一場聚餐走完 A1–A4：交代一則訊息，決定要不要讓助手看行事曆，把約飯步驟做成 Skill，再串成一套會停下來問你的流程。用手機就能做，不用學終端機。
+    想在 Apple Silicon Mac 跑本機模型，可以參考 Rapid-MLX。想把公開 API 做成命令列工具、Skill 或 MCP 伺服器，可以看 cli-printing-press。推薦第三方專案前，請先確認它在 GitHub 至少有 1,000 stars。達標後還會看它能教讀者什麼。
   zh-Hans: >-
-    路线 A 用一场聚餐走完 A1–A4：交代一条消息，决定要不要让助手看日历，把约饭步骤做成 Skill，再串成一套会停下来问你的流程。用手机就能做，不用学终端。
+    想在 Apple Silicon Mac 上运行本地模型，可以参考 Rapid-MLX。想把公开 API 做成命令行工具、Skill 或 MCP 服务器，可以看 cli-printing-press。推荐第三方项目前，请先确认它在 GitHub 至少有 1,000 stars。达标后还会看它能教读者什么。
   en: >-
-    Track A plans one group dinner across A1–A4. Hand over a message, decide whether the assistant may see your calendar, turn the steps into a Skill, then connect them into a workflow that stops to ask you. A phone is enough, and you never open a terminal.
+    Explore Rapid-MLX to run models locally on an Apple Silicon Mac. See how cli-printing-press turns a public API into a command-line tool, a Skill or an MCP server. Third-party projects need at least 1,000 GitHub stars at review time. We also consider what readers can learn from them.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/510
-- id: use-a-coding-agent
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/518
+- id: december-models
+  category: models
+  zh-TW: >-
+    Stage 1 更新了價格和授權資訊。想從固定選項中挑答案，可以看 Gemini Decision 2。想自己跑模型，可以比較 Hy4.1 Flash、GLM-5.4 和 MiniMax M3.1 Flash 的權重與使用條件。這次沒核對到騰訊 TokenHub 和小米 MiMo 的官網，沿用原查核日期。
+  zh-Hans: >-
+    Stage 1 更新了价格和许可信息。想从固定选项中挑答案，可以看 Gemini Decision 2。想自己运行模型，可以比较 Hy4.1 Flash、GLM-5.4 和 MiniMax M3.1 Flash 的权重与使用条件。这次没核对到腾讯 TokenHub 和小米 MiMo 的官网，沿用原核查日期。
+  en: >-
+    Stage 1 updates pricing and licensing. See Gemini Decision 2 for choosing from fixed answers. For self-hosting, compare the weights and terms for Hy4.1 Flash, GLM-5.4 and MiniMax M3.1 Flash. We kept the earlier check dates for Tencent TokenHub and Xiaomi MiMo because we couldn’t verify their sites this time.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/520
+- id: check-from-your-phone
   category: track-b
   zh-TW: >-
-    路線 B 用一個買菜清單小專案走完 B1–B5：改一行再還原，用測試和 Git 修好程式，存規則和 Skill，接上只能讀的食譜資料夾，最後放上 GitHub，由你決定要不要合併。用哪一家的助手都能做。
+    離開座位後，怎麼用手機看工作進度？B5 整理了 Claude Code、Codex 和 Antigravity 的官方步驟，還沒實機測試。遠端連回自己的電腦時，電腦要保持喚醒和連網。看不懂的指令先別核准。
   zh-Hans: >-
-    路线 B 用一个买菜清单小项目走完 B1–B5：改一行再还原，用测试和 Git 修好程序，存规则和 Skill，接上只能读的食谱文件夹，最后放上 GitHub，由你决定要不要合并。用哪一家的助手都能做。
+    离开座位后，怎么用手机看工作进度？B5 整理了 Claude Code、Codex 和 Antigravity 的官方步骤，还没实际测试。远程连回自己的电脑时，电脑要保持唤醒和联网。看不懂的命令先别批准。
   en: >-
-    Track B follows one small shopping list project through B1–B5. Change a line and undo it, fix a bug with tests and Git, save rules and a Skill, connect a read-only recipe folder, then put the change on GitHub and decide whether to merge it. It works with any vendor’s agent.
+    Away from your desk? B5 covers the official steps for checking Claude Code, Codex and Antigravity from a phone. We haven’t tested them on a device. Keep the computer you connect to awake and online. Wait to approve a command until you understand it.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
-- id: build-your-own-agent
-  category: track-c
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/520
+- id: review-agent-work
+  category: review
   zh-TW: >-
-    路線 C 依序學 C1 工具與 Agent Loop、C2 查資料與記偏好、C3 排流程、C4 上線。路線 B 和 C 還會共讀兩頁：先練習設邊界、讓 Git 在測試沒過時拒絕存檔、試三次就停，再學模型更新後怎麼檢查舊規則還適不適用。
+    助手替你做了哪些決定？B、C 的共用章節整理了一份研究和兩份指南，帶你練習怎麼檢查。Codex CLI 指南說明誰會收到核准請求。C4 介紹 OpenAI Agents API 的 Outcomes，讓你設定評審標準和檢查次數上限。
   zh-Hans: >-
-    路线 C 依次学 C1 工具与 Agent Loop、C2 查资料与记偏好、C3 排流程、C4 上线。路线 B 和 C 还会共读两页：先练习设边界、让 Git 在测试没过时拒绝存档、试三次就停，再学模型更新后怎么检查旧规则还适不适用。
+    助手替你做了哪些决定？B、C 的共用章节整理了一份研究和两份指南，带你练习怎么检查。Codex CLI 指南说明谁会收到批准请求。C4 介绍 OpenAI Agents API 的 Outcomes，让你设置评审标准和检查次数上限。
   en: >-
-    Track C covers tools and the agent loop in C1, looking things up and remembering preferences in C2, workflows in C3, and going live in C4. Tracks B and C also share two pages. The first practices setting limits, making Git refuse a commit when tests fail, and stopping after three tries. The second shows how to check whether old rules still help after a model update.
+    What did the agent decide for you? The chapter shared by B and C draws on one study and two guides to show how to check. The Codex CLI guide explains who gets approval requests. C4 covers setting criteria and a limit on checks with Outcomes in the OpenAI Agents API.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/510
-- id: clearer-pictures
-  category: images
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/520
+- id: pages-upload
+  category: docs
   zh-TW: >-
-    主圖、分享圖和教材裡的圖都重畫了，圖裡的例子和旁邊的練習一致。所有圖的總大小從 83 MB 降到 14 MB，手機開得比較快。
+    文件站改用 upload-pages-artifact 5.0.1 將網站檔案交給 GitHub Pages 發布。你原本的書籤仍然能用。
   zh-Hans: >-
-    主图、分享图和教材里的图都重画了，图里的例子和旁边的练习一致。所有图的总大小从 83 MB 降到 14 MB，手机打开得更快。
+    文档站改用 upload-pages-artifact 5.0.1 将网站文件交给 GitHub Pages 发布。你原来的书签仍然能用。
   en: >-
-    The main map, the share card and the lesson pictures are redrawn, and each picture uses the same example as the exercise beside it. All images together went from 83 MB to 14 MB, so pages load faster on a phone.
+    The docs site now uses upload-pages-artifact 5.0.1 to send the site files to GitHub Pages for publishing. Your bookmarks still work.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/510
-- id: open-what-you-need
-  category: reading
-  zh-TW: >-
-    文件站的長頁先列標題，覺得需要再點開。安全提醒一直看得到。點連結或搜尋結果，會自己打開對的段落。
-  zh-Hans: >-
-    文档站的长页面先列标题，觉得需要再点开。安全提醒一直看得到。点链接或搜索结果，会自动打开对的段落。
-  en: >-
-    Long pages on the docs site show their titles first, so you open only what you need. Safety notes always stay in view. A link or a search result opens the right section for you.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/512
-- id: fixed-commands
-  category: fixes
-  zh-TW: >-
-    改正照著做會卡住的指令。如果你做過繁中或英文版的七步教學，請再檢查一次 `.gitignore`：那兩版的舊指令在 bash 沒有讓 Git 略過存金鑰的 `.env`。`.env` 曾經提交或推送過的話，請換一把金鑰。
-  zh-Hans: >-
-    改正照着做会卡住的指令。如果你照繁体中文或英文版做过七步教程，请再检查一次 `.gitignore`：那两版的旧指令在 bash 没有让 Git 忽略存密钥的 `.env`。`.env` 曾经提交或推送过的话，请换一把密钥。
-  en: >-
-    Commands that broke when copied now work. If you followed the English or Traditional Chinese seven-step walkthrough, check your `.gitignore` again: in bash, the old command in those two versions did not make Git skip `.env`, the file that holds your key. If you ever committed or pushed `.env`, replace the key.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/506
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/507
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/491
