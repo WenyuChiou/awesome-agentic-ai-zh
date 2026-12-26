@@ -206,7 +206,7 @@ tomato-egg.txt。
 （diary.txt 的路径）
 ```
 
-看 **`recipes` 读取 `diary.txt` 的工具记录**。结果是 `Access denied` 才算拦住。只有助手回复？记“未确认”。其他工具的权限另查。
+**日记安全吗？** `recipes` 读 `diary.txt` 的记录显示 `Access denied`，只说明这次被拦。其他读文件工具要另查。只有回复就记“未确认”。
 
 <details markdown="1">
 <summary>为什么要特别说“不要用别的工具”？</summary>

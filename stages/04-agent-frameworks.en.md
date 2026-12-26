@@ -69,7 +69,7 @@ Start with one Agent. If you split the work across assistants (**Multi-Agent**),
 
 ![Four boxes. Code picks the next step on the left, the agent picks it on the right. One worker in the top row, shared work in the bottom row. Start at the top-left single workflow and move right or down only when it falls short.](../resources/diagrams/agent-framework-choice-map.en.png)
 
-For the Taipei guide, start at the top left if you always research first and then write. Move to the top right if one agent decides whether to look for more information. Use the bottom row when you need to split the work.
+**Do you need separate agents to research and write?** For a Taipei guide, try the top-left workflow if the steps are fixed. If one agent decides when to look again, see the top right. The bottom row shows how to split the work.
 
 <a id="-entry-conditions"></a>
 ## 🚪 Entry requirements

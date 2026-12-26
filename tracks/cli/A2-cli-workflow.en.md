@@ -228,7 +228,7 @@ It should say **not yet**, and point out two things.
 - Line 5 of `README.txt` mentions `menu.txt`, but there is no such file.
 - `README.txt` has a change that isn’t committed yet.
 
-**It didn’t use the Skill?** Say “Please check with share-check.” Still nothing? Check the folder name, `SKILL.md` and the two `---` lines at the top.
+**Did it use the Skill?** Look for a read of `SKILL.md`. Check the path and both `---` lines, then try “Please check with share-check.”
 
 **④ Fix it and ask again.** Run `git restore README.txt`, open a new chat and ask the same question. This time all three checks should pass.
 

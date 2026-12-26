@@ -213,7 +213,7 @@ git commit -m "Add share-check skill"
 - `README.txt` 第 5 行提到 `menu.txt`，但找不到这个文件。
 - `README.txt` 有还没存档的修改。
 
-**没用到 Skill？** 直接说“请用 share-check 检查”。还是找不到，就核对文件夹、文件名和开头两条 `---`。
+**用到 Skill 了吗？** 可以查 `SKILL.md` 读取记录，核对路径和两条 `---`，再试“请用 share-check 检查”。
 
 **④ 修好再问一次。** 执行 `git restore README.txt`，开新对话，问同一句话。这次三项都该通过。
 

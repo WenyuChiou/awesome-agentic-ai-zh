@@ -170,7 +170,7 @@ You’ll see the start of the top passage. Pick one question and check the origi
 <a id="exercise-4-connect-a-complete-rag-pipeline"></a>
 ### Exercise 4: Find facts first, then answer (RAG)
 
-**Is the answer right?** The program asks 3 questions about an employee handbook. It prints each answer and how many passages it found.
+**More passages, better answer?** For 3 questions about a staff handbook, the program shows the passage count and answer.
 
 ```bash
 cd examples/stage-6/04-full-rag-pipeline

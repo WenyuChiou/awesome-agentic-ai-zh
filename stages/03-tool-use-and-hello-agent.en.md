@@ -461,7 +461,7 @@ The local version has `$0` in API cost; reserve `$0.10` for multiple cloud reque
 <a id="exercise-5-error-handling"></a>
 ### Exercise 5: What if a tool times out?
 
-Back to the weather tool. This time a lookup times out. Watch how the program returns the error to the model and stops if the lookup keeps failing. Both tests use simulated replies.
+**Did the tests fetch today’s weather?** Both use simulated replies. Here the lookup times out. Watch how the program reports the error to the model and when it stops retrying.
 
 ```powershell
 python examples/stage-3/05-error-handling/test.py

@@ -150,6 +150,8 @@
 
 程式透過**應用程式介面（Application Programming Interface，API）** 向模型提問、接收回答。想試寫程式時，選一條路就好。
 
+**用聊天視窗也照這張價目表算嗎？** 下面列的是程式呼叫模型的 API 費用。只用聊天視窗的話，可以看自己的聊天方案。
+
 - 想在自己的電腦上跑，選**本機 Ollama**。免付模型 API 費用。
 - 已經有 Anthropic 的 API 金鑰，可以選**雲端 Anthropic**。先看費率再執行。
 
@@ -1071,7 +1073,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">價格或授權</th><td>TypeSafe direct 每百萬輸入 token US$0.042，輸出不計費。Cloudflare route 以該平台價格為準。</td></tr>
-    <tr><td>只有 Jev 1.16 享限時優惠。至 2026-12-31 UTC 為 US$0.021，2027-01-01 UTC 起為 US$0.042。</td></tr>
+    <tr><td>Jev 1.16 每百萬輸入 token 優惠價 US$0.021，至 2026-12-31 UTC 止。2027-01-01 UTC 起恢復 US$0.042，輸出仍免費。</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">適合做什麼</th><td>例如把來信分成退貨、換貨或其他，再分給對應的人（routing）。也能照評分表（rubric）打分，標出需要人工複查的信（guardrail）。</td></tr>
@@ -1353,30 +1355,28 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 <table data-model-family="Hunyuan" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">目前推薦型號</th><td>Hy4 · <code>hy4</code></td></tr>
-    <tr><td>Hy4 Flash · <code>hy4-flash</code></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">目前推薦型號</th><td>Hy4 · <code>hy4</code></td></tr>
+    <tr><td>Hy4.1 Flash · <code>hy4-flash</code></td></tr>
     <tr><td>Hy3 · <code>hy3</code></td></tr>
-    <tr><td>Hy4.1 Flash · 可下載權重</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">狀態</th><td>Hy4、Hy4 Flash 和 Hy3 可透過騰訊 TokenHub 使用。</td></tr>
-    <tr><td>Hy4.1 Flash 在 2026-12-22 釋出權重，可以讀文字和圖片。想用 API 呼叫，先查 TokenHub 模型列表有沒有它。</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">狀態</th><td>Hy4、Hy4.1 Flash 和 Hy3 可透過騰訊 TokenHub 使用。</td></tr>
+    <tr><td>Hy4.1 Flash 可以讀文字和圖片。想在自己的設備上跑，也可以下載 2026-12-22 釋出的權重。</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Context</th><td>Hy4 / Hy4 Flash · 1M（輸入 960K，輸出 64K）</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Context</th><td>Hy4 / Hy4.1 Flash · 1M（輸入 960K，輸出 64K）</td></tr>
     <tr><td>Hy3 · 256K</td></tr>
-    <tr><td>Hy4.1 Flash · 1M</td></tr>
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">價格或授權</th><td>廣州區牌價，每百萬 token 人民幣（CNY）。依序是輸入、快取命中和輸出。</td></tr>
     <tr><td>Hy4 · 6/0.30/18</td></tr>
     <tr><td>只有 Hy4 享 50% 折扣。至 2026-12-31 23:59:59（北京時間）止，之後恢復牌價。</td></tr>
-    <tr><td>Hy4 Flash · 0.50/0.02/2</td></tr>
+    <tr><td>Hy4.1 Flash · 0.50/0.02/2</td></tr>
     <tr><td>Hy3 · 1/0.25/4</td></tr>
     <tr><td>Hy4.1 Flash 權重 · Tencent Hy License 1.0</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">適合做什麼</th><td>從圖片擷取欄位時，用同一張圖比較 Hy4 和 Hy4 Flash 的結果。</td></tr>
+    <tr><th scope="row">適合做什麼</th><td>從圖片擷取欄位時，用同一張圖比較 Hy4 和 Hy4.1 Flash 的結果。</td></tr>
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">限制</th><td>舊版 <code>hy4-preview</code> 已於 2026-12-07 下線，<code>hy3-preview</code> 已於 2026-08-31 下線。</td></tr>

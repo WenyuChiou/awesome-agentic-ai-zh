@@ -146,7 +146,7 @@ README.txt 哪一行
 - **OpenCode** 預設可以讀寫工作資料夾以外的地方。
 - **ChatGPT 桌面版**和 **Antigravity** 的 `/plan` 是請它先提做法，再動手。[ChatGPT](https://learn.chatgpt.com/docs/reference/slash-commands) 和 [Antigravity](https://antigravity.google/docs/plan) 的說明都沒有說會鎖住檔案。
 
-所以練習資料夾只放範例，別放密碼和真實資料。
+**只開這個資料夾，就只能讀這裡嗎？** 還要看工具權限。練習資料夾只放範例，別放密碼和真實資料。
 
 </details>
 

@@ -84,7 +84,9 @@
 
 讀完摘要，再找方法和結果。只有摘要時，無法核對的細節先記「待查」。
 
-**Skill（技能）** 讓助手重複使用同一套步驟。裝了 [AI Research Skills 與 Zotero Skills](../resources/mcp-skills-catalog.md#13-研究工作流-skills學術--paper--文獻)，就能用 `paper-summarize` 寫筆記、用 `zotero-skills` 查 Zotero 裡的論文。也可以把提示詞貼進一般聊天工具。
+**Skill（技能）** 是一套步驟。助手支援的話，可以試試 [AI Research Skills 與 Zotero Skills](../resources/mcp-skills-catalog.md#13-研究工作流-skills學術--paper--文獻) 的 `paper-summarize`。一般聊天工具也能用下方提示詞。
+
+**裝好就能查嗎？** 用 `zotero-skills` 前，可以先打開 Zotero，啟用本機存取，再找一篇存過的論文。
 
 先看授權和工具條款，只貼能分享的段落。未公開的資料只留在獲准的環境。
 

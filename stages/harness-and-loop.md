@@ -15,7 +15,7 @@
 ## 📌 學習目標
 
 - 把助手會做的事分成三類：自己做、先問我、不能做。
-- 加一道檢查，讓壞掉的程式存不進去。
+- 讓 Git 擋下測試沒過的提交。
 - 讓助手自己試、自己看結果，到上限就停。
 
 ## 🚪 進入條件
@@ -41,7 +41,7 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰來檢查</th><td><strong>Harness（執行架構）</strong></td><td>模型是廚師，Harness 是整間廚房。</td><td>規則、工具、權限和檢查，都放在這裡。</td></tr>
-<tr><td><strong>Hook（自動檢查點）</strong></td><td>做到某一步，就自動執行你設好的程式。</td><td>每次存檔前，先跑一次測試。</td></tr>
+<tr><td><strong>Hook（自動檢查點）</strong></td><td>做到某一步，就自動執行你設好的程式。</td><td>每次提交前，先跑一次測試。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">何時該停</th><td><strong>Agent Loop（代理人迴圈）</strong></td><td>做一步、看結果，再決定下一步。</td><td>改完看測試，沒過就再改。</td></tr>
@@ -75,7 +75,7 @@
     if food in fridge and fridge[food]["expires"] >= today:
     ```
 
-4. 再執行一次 `python -m unittest`，看到 `OK` 就是綠燈，再存檔。
+4. 再執行一次 `python -m unittest`，看到 `OK` 就是綠燈，再提交。
 
 ```bash
 git init
@@ -87,7 +87,7 @@ git commit -m "Start"
 
 - 找不到 `python`：先回課程資料夾[啟用 C1 的 `.venv`](../resources/setup-guide.md#stage-3)，再用 `cd` 回到這裡。
 - 看到 `Ran 0 tests`：先執行 `cd shopping-list`，進到裡面那一層再跑。
-- 看到 `Author identity unknown`：先[設定作者名稱](../resources/first-python.md#first-commit-author)，再存一次。
+- 看到 `Author identity unknown`：先[設定作者名稱](../resources/first-python.md#first-commit-author)，再提交一次。
 
 **手邊沒有 Coding Agent？** 這一頁照樣能做完。練習 1 做第 ① 步的分類，練習 2 全部自己動手，練習 3 改做「換成程式怎麼寫」。
 
@@ -157,7 +157,7 @@ git rm README.txt
 
 </div>
 
-B3 的規則寫了「改完跑測試」，助手還是可能忘記。這次讓 Git 來把關，**測試沒過就不准存檔**。
+**測試沒過，檔案還在嗎？** B3 用規則提醒助手。這次讓 Git 擋下提交（commit），保留修改。
 
 **① 建一個檢查檔。** 在 `shopping-list` 裡新增 `hooks` 資料夾，裡面放一個叫 `pre-commit` 的檔案，沒有副檔名。內容只有兩行。
 
@@ -186,9 +186,9 @@ chmod +x hooks/pre-commit
 git commit -am "Break it"
 ```
 
-應該看到 `FAILED (errors=1)`，而且沒有存進去。**看到 `1 file changed`？** 先看下面的「沒有擋下來？」。
+應該看到 `FAILED (errors=1)`，而且提交被擋下。**看到 `1 file changed`？** 先看下面的「沒有擋下來？」。
 
-**④ 還原，再把檢查存起來。**
+**④ 還原，再提交檢查檔。**
 
 ```bash
 git restore shopping.py
@@ -196,12 +196,12 @@ git add hooks
 git commit -m "Check before commit"
 ```
 
-這次先看到 `OK`，才顯示存好了。**模型沒有變，變的是廚房。** 這就是調 Harness。
+這次先看到 `OK`，才會提交成功。**模型沒有變，變的是廚房。** 這就是調 Harness。
 
 <details markdown="1">
 <summary>沒有擋下來？這樣救回來</summary>
 
-- **壞掉的那次已經存進去了？** 先照下面幾點找出原因，修好檢查檔。再打開 `shopping.py`，刪掉最後一行的 `oops`，按儲存後執行 `git commit -am "Remove oops"`。看到 `OK` 才存得進去。接著重做第 ③ 步，這次會被擋下來。
+- **有錯的版本已經提交了？** 先照下面幾點找出原因，修好檢查檔。再打開 `shopping.py`，刪掉最後一行的 `oops`，按儲存後執行 `git commit -am "Remove oops"`。看到 `OK` 才會提交。接著重做第 ③ 步，這次會被擋下來。
 - `oops` 前面有空格？Python 會把它當成上一段的一部分，測試跑不到那裡。把空格刪掉，再做一次第 ③ 步。
 - 檔名要是 `pre-commit`，不能多出 `.txt`。
 - macOS 和 Linux 看到 `hook was ignored`，代表忘了執行 `chmod`。
@@ -216,7 +216,7 @@ git commit -m "Check before commit"
 <details markdown="1">
 <summary>選做｜用助手自己的 Hook，記下它想用哪些工具</summary>
 
-Git 的檢查只在存檔時發生。有些助手也有自己的 Hook，可以在每次動手前後執行程式。下面用 Claude Code 示範。其他助手的 Hook 說明，連結都在 [B4 的對照表](05-claude-code-ecosystem.md#ecosystems)。
+這道檢查只在提交時執行。有些助手也有自己的 Hook，可以在每次動手前後執行程式。下面用 Claude Code 示範。其他助手的 Hook 說明，連結都在 [B4 的對照表](05-claude-code-ecosystem.md#ecosystems)。
 
 另開一個空資料夾練習。把這段存成 `.claude/hooks/log-tool.py`。
 
@@ -304,7 +304,7 @@ with log_path.open("a", encoding="utf-8") as handle:
 第 1 次改　過 5 題，停
 ```
 
-自己再跑一次 `python -m unittest`，要看到 `Ran 5 tests` 和 `OK`。再用 `git diff` 確認前四題沒被動過。都對了就存檔。
+自己再跑一次 `python -m unittest`，要看到 `Ran 5 tests` 和 `OK`。再用 `git diff` 確認前四題沒被動過。都對了就提交。
 
 ```bash
 git add shopping.py test_shopping.py
@@ -404,7 +404,7 @@ else:
 <tr><th scope="col">分類</th><th scope="col">Project</th><th scope="col">推薦度</th><th scope="col">適合誰</th><th scope="col">先注意什麼</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">存檔前檢查</th><td><a href="https://github.com/pre-commit/pre-commit">pre-commit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想一次管理很多道檢查</td><td>MIT 授權。這一頁用不到</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">提交前檢查</th><td><a href="https://github.com/pre-commit/pre-commit">pre-commit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想一次管理很多道檢查</td><td>MIT 授權。這一頁用不到</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Harness</th><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想按主題找更多文章</td><td>CC0 授權。先挑一個主題看</td></tr>
@@ -418,7 +418,7 @@ else:
 ## ✅ 往下走之前的自我檢查
 
 - [ ] 我列出了三類事，也試過一次被擋下來的動作。
-- [ ] 我故意弄壞程式，Git 沒讓它存進去。
+- [ ] 我故意弄壞程式，Git 擋下了提交。
 - [ ] 助手自己試到綠燈，紀錄和我跑的結果一樣。
 - [ ] 遇到做不到的事，它停下來告訴我原因。
 

@@ -123,7 +123,7 @@ say so.
 
 If you use a chat assistant, or it says it can’t run commands, run `git diff` yourself and paste the output after the prompt.
 
-Why a new chat? The first assistant has just talked itself into the change. A new chat sees only the change, so it spots gaps more easily.
+**Will a fresh chat catch every mistake?** It can help to leave out the first explanation. Even if the assistant finds nothing, try the example yourself.
 
 **④ Try it yourself before you believe it.** It may say, “Food that isn’t in the fridge gets skipped.” Replace the `RECIPE` line with the one below, which adds an onion. Save it and run `shopping.py` again.
 
