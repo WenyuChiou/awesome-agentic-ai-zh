@@ -369,7 +369,7 @@ To change a rule yourself, explore [LangGraph](https://github.com/langchain-ai/l
 
 Who decides what happens next? If you’re unsure, revisit the diagram. You can skip rereading the 19-row table.
 
-Your workflow is in place. When the assistant runs on its own, who checks the work? How many tries before it stops? Go to [Shared by B and C](harness-and-loop.en.md) to set boundaries, checks, and stop conditions. Then move on to C4.
+Who checks the workflow? When should it stop retrying? Before C4, take both shared lessons. First [set limits](harness-and-loop.en.md), then [get a second assistant to check the work](review-and-trim.en.md).
 
 <details markdown="1">
 <summary>💡 Want to go another way?</summary>

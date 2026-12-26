@@ -368,7 +368,7 @@ cd ../../..
 
 如果还分不清哪一步该由谁决定，回看上面的选择图就好，不用重读 19 行对比表。
 
-流程排好了，助手自己跑的时候，谁来检查？试几次该停？到 [B、C 共用](harness-and-loop.zh-Hans.md)设好边界、检查和停止条件，再进 C4。
+流程排好了，谁来检查？试几次该停？先读两篇共用课，再进 C4。先[设好边界](harness-and-loop.zh-Hans.md)，再[请另一个助手挑错](review-and-trim.zh-Hans.md)。
 
 <details markdown="1">
 <summary>💡 想往别的方向走？</summary>

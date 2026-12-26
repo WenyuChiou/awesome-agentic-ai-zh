@@ -208,7 +208,7 @@ Use 3–5 short documents you may use. Include Starlight Museum’s opening hour
 **Start from Exercise 4.** Copy its `starter.py`. Put your notices in `KB_DOC`, each under a `## Title` line, and ask the questions below. Delete the self-check at the end. For other languages, set `EMBED_MODEL` to `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, one more download.
 
 1. This file searches by meaning. Ask “When does Starlight Museum open on Tuesday?” In the `generate()` prompt, also ask for the title and exact quote.
-2. Ask “How much is a ticket?” The assistant should say it can’t find a price.
+2. “How much is a ticket?” No price is listed. Save both answers and sources for C4.
 3. Search by keyword. In `rag()`, change the `contexts =` line to `contexts = keyword_retrieve(doc, query, top_k)` and ask both again. Which found the notice? Did either invent a price?
 
 **Optional memory project.** Have the assistant ask “Next time, should I give you the time before the source?” Save it only with permission. Let people view, edit and delete it. Restart: is it still there? Delete it and check again.

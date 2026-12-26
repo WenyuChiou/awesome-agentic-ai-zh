@@ -380,6 +380,6 @@ Building review agents? Read the <a href="https://platform.claude.com/cookbook/c
 - [ ] I can name three kinds of lines that don’t belong in a rules file.
 - [ ] I deleted one kind of rule and compared the same task before and after.
 
-**Track B** goes to [B5](../tracks/cli/A3-cli-production.en.md), where editing, checking and handing over become one flow.
+**Track B** · [B5](../tracks/cli/A3-cli-production.en.md). Check the changes with your family before merging.
 
-**Track C** goes to [C4](07-multi-agent-production.en.md), where you write an exam for your own assistant before other people use it.
+**Track C** · [C4](07-multi-agent-production.en.md). Test recovery after mistakes and interruptions.

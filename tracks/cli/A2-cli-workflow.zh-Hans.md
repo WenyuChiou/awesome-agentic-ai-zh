@@ -8,7 +8,7 @@
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
-在 B2，你跟助手说过“不要改测试文件”“改完跑一次测试”。明天开新对话，它就忘了。
+你在 B2 交代过“不要改测试文件”“改完跑一次测试”。下次新建对话，还要再说一遍吗？
 
 这一站把这些话**存进项目**。常用的规则存一份，偶尔才用的步骤另外存一份。
 

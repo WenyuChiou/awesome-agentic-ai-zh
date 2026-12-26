@@ -8,7 +8,7 @@
 
 1. 第一次接触 AI 智能体？从 [Stage 0](stages/00-foundations.zh-Hans.md) 开始。想直接试用 App？先[核对一条提醒](branches/for-everyday-users.zh-Hans.md#reminder-practice)。
 2. 看这一章的**学习目标**和前提条件，做第一个练习。
-3. 通过章末的**自我检查**，再回来打勾。可以复制这份清单，或在 GitHub 复制项目（Fork）。**进度留给自己看，不用交作业。**
+3. 把清单复制到自己的笔记，或在 GitHub 复制项目（Fork）。通过章末的**自我检查**，就在自己的副本打勾。**进度留给自己看，不用交作业。**
 
 > 还没决定？比较[三条学习路线](README.zh-Hans.md#-课程地图)，或挑一个[跟工作有关的练习](#按角色选练习)。有问题可以到 [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions) 提问。
 
@@ -52,7 +52,7 @@
 - [ ] **[B1](tracks/cli/A1-cli-intro.zh-Hans.md)** 我能让助手只改一行，再把文件还原。
 - [ ] **[B2](tracks/cli/code-and-test.zh-Hans.md)** 我能用测试确认程序修好了，也能回到存档点。
 - [ ] **[B3](tracks/cli/A2-cli-workflow.zh-Hans.md)** 我开新对话没重讲规则，助手还是会自己跑测试。我也做了一个分享前检查的 Skill。
-- [ ] **[B4](stages/05-claude-code-ecosystem.zh-Hans.md)** 我能让助手只读食谱文件夹，也试过它读不到旁边的日记。
+- [ ] **[B4](stages/05-claude-code-ecosystem.zh-Hans.md)** 我用 `recipes` 读到食谱，从工具记录确认读日记被拒绝，再移除连接。只有助手回复，先不勾。没安装？改为说明“只能读”“仅限指定文件夹”和移除方法。
 - [ ] **[B、C 共用](stages/harness-and-loop.zh-Hans.md)** 我说得出哪些动作要先问我，看过检查挡下错误，也设好试几次该停。
 - [ ] **[B、C 共用（第二页）](stages/review-and-trim.zh-Hans.md)** 我请另一个助手挑过错，也删掉了一种用不到的规则。
 - [ ] **[B5](tracks/cli/A3-cli-production.zh-Hans.md)** 我能先看计划、再验收，最后看过差异和绿灯才合并。

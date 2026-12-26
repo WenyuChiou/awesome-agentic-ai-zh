@@ -6,9 +6,11 @@
 
 <!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-23; scope=hooks,licenses,project-status; max_age_days=90 -->
 
+Both tracks use the shopping list from B. On C, follow the five-minute setup below.
+
 You ask the assistant to change the shopping list and go to wash the dishes. When you come back, it has deleted the tests and says, “All passed.”
 
-This page helps you settle three things first: **what it may do, who checks the work, and when it stops.** Track B adjusts the settings an assistant already has. Track C writes them in code. The ideas are the same, so you do the exercises together.
+**What can the assistant do? Who checks? When should it stop?** On B, adjust the settings. On C, write the code.
 
 ## 📌 Learning goals
 

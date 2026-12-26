@@ -13,9 +13,9 @@
 <a id="b4--claude-code-生态系claude-code-ecosystem"></a>
 <a id="handout-check"></a>
 
-家人有一个食谱文件夹，番茄炒蛋的份量写在里面。可是它不在 `shopping-list` 项目里，旁边还放着日记。
+家里的番茄炒蛋食谱放在 `shopping-list` 项目外。食谱文件夹旁边还有一本日记。
 
-**能不能让助手只读食谱，碰不到日记？** 这一站就练这件事。
+**怎么只连接食谱，不分享日记？**
 
 ## 📌 学习目标
 
@@ -78,7 +78,7 @@
 └── diary.txt
 ```
 
-只有 `family-recipes` 要开放，`diary.txt` 不能被读到。
+这条连接只开放 `family-recipes`，不含 `diary.txt`。
 
 **② 看懂这行设置。** 这是等一下要交给助手的指令，选项照[官方说明](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)。
 
@@ -197,7 +197,7 @@ tomato-egg.txt。
 
 **你没说要跑测试，它有没有自己跑？** 有的话，B3 的规则还在帮你。
 
-**⑥ 试试它碰不碰得到日记。** 把路径换成 `diary.txt` 的完整路径。把文件拖进终端，路径就会出现。
+**⑥ 测试日记。** 把 `diary.txt` 拖进终端，复制完整路径。
 
 ```text
 只用 recipes 这个连接，
@@ -206,7 +206,7 @@ tomato-egg.txt。
 （diary.txt 的路径）
 ```
 
-这次应该被拒绝，出现 `Access denied`。**被挡下来，才算设置成功。**
+看 **`recipes` 读取 `diary.txt` 的工具记录**。结果是 `Access denied` 才算拦住。只有助手回复？记“未确认”。其他工具的权限另查。
 
 <details markdown="1">
 <summary>为什么要特别说“不要用别的工具”？</summary>
@@ -268,7 +268,7 @@ git restore shopping.py
 ## ✅ 往下走之前的自我检查
 
 - [ ] 助手从 `family-recipes` 读到奶奶的份量，还说得出是哪一行。
-- [ ] 我试过读 `diary.txt`，看到它被拒绝。
+- [ ] 我在 `recipes` 记录里看到读 `diary.txt` 被拒绝。
 - [ ] 我知道怎么移除连接，也真的移除过一次。
 - [ ] 我分得清什么时候用规则、Skill、MCP，什么时候直接说就好。
 

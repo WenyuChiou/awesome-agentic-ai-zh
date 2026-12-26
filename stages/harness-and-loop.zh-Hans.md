@@ -6,9 +6,11 @@
 
 <!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-23; scope=hooks,licenses,project-status; max_age_days=90 -->
 
+一起用 B 的购物清单练习。走 C？下方有五分钟准备步骤。
+
 你请助手改买菜清单，自己去洗碗。回来一看，它把测试删了，还说“全部通过”。
 
-这一页教你先安排三件事：**哪些事它能做、谁来检查、什么时候停。** 路线 B 调整助手现成的设置，路线 C 用程序自己写。观念和练习都一样。
+**哪些事能做？谁来检查？何时该停？** B 用助手设置，C 自己写程序。
 
 ## 📌 学习目标
 

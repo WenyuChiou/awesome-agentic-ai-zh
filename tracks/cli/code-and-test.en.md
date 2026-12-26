@@ -25,7 +25,7 @@ You finished [B1](A1-cli-intro.en.md), and the `shopping-list` folder is on your
 <details markdown="1">
 <summary>What do I install? How long does it take? Does it cost anything?</summary>
 
-- You’ll use Python and Git. See [how to install them](../../resources/first-python.en.md#first-local-exercise).
+- Python runs the tests. Git shows what changed. See [how to install them](../../resources/first-python.en.md#first-local-exercise).
 - About 40 minutes, not counting the installation.
 - The tests and Git are free. When you ask an assistant to do the work, it counts toward your plan’s usage.
 

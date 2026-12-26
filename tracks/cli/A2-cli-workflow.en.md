@@ -9,7 +9,7 @@
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
-In B2, you told the assistant “run the tests when you finish.” Open a new chat tomorrow, and it has forgotten.
+In B2, you said “Don’t edit the tests. Run them after each change.” Will you have to repeat that in a new chat?
 
 Now you **save those words in the project**. Rules you always use go in one file. Steps you use now and then go in another.
 

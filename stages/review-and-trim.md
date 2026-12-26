@@ -365,6 +365,6 @@ Anthropic 的工程師發現，每多加一道步驟，都是在<a href="https:/
 - [ ] 我說得出三種不用寫進規則檔的話。
 - [ ] 我刪掉一種規則，用同一件事比過前後的差別。
 
-**路線 B** 到 [B5](../tracks/cli/A3-cli-production.md)，把改、查、交接成一條流程。
+**路線 B** 到 [B5](../tracks/cli/A3-cli-production.md)，和家人一起看修改，再決定要不要合併。
 
-**路線 C** 到 [C4](07-multi-agent-production.md)，替你寫的助手出一份考卷，再放心交給別人用。
+**路線 C** 到 [C4](07-multi-agent-production.md)，測試助手出錯或中斷後能否安全繼續。

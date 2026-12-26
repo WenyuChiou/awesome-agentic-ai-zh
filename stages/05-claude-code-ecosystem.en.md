@@ -9,9 +9,9 @@
 <a id="stage-5--claude-code-ecosystem-"></a>
 <a id="handout-check"></a>
 
-Your family keeps a recipe folder with the amounts for tomato and egg stir-fry. It isn’t in `shopping-list`, and a diary sits right next to it.
+Your family recipe folder sits outside `shopping-list`, next to a diary. You need the amounts for tomato and egg stir-fry.
 
-**Can the assistant read the recipes without getting to the diary?**
+**Can you connect only the recipes?**
 
 ## 📌 Learning goals
 
@@ -74,7 +74,7 @@ Desktop
 └── diary.txt
 ```
 
-Only `family-recipes` should be open. `diary.txt` must stay unreadable.
+Only share `family-recipes` here. Exclude `diary.txt`.
 
 **② Understand this command.** You’ll hand it to your assistant next ([official docs](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)).
 
@@ -196,7 +196,7 @@ Buy: egg x 4
 
 **You didn’t mention tests. Did it run them on its own?** If so, the rules from B3 still work.
 
-**⑥ See whether it can get to the diary.** Replace the last line with the full path to your `diary.txt`. Drag the file into the terminal to see its path.
+**⑥ Test the diary.** Drag `diary.txt` into the terminal to copy its full path.
 
 ```text
 Use only the recipes
@@ -206,7 +206,7 @@ Read this file:
 (path to diary.txt)
 ```
 
-This time it should be refused with `Access denied`. **The setup works only if this gets blocked.**
+Look for `Access denied` in the **`recipes` tool log for `diary.txt`**. A reply alone leaves it unverified. Check other tools separately.
 
 <details markdown="1">
 <summary>Why say “no other tools”?</summary>
@@ -273,7 +273,7 @@ Cover the answers and try first.
 ## ✅ Self-check before your next stop
 
 - [ ] The assistant read Grandma’s amounts from `family-recipes` and could say which lines they came from.
-- [ ] I tried to have it read `diary.txt` and saw it refused.
+- [ ] I saw `recipes` deny `diary.txt` in the tool log.
 - [ ] I know how to remove a connection, and I’ve actually removed one.
 - [ ] I can tell when to use a rule, a Skill or MCP, and when to just say it.
 

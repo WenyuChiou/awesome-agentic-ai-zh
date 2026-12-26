@@ -6,9 +6,11 @@
 
 <!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-23; scope=hooks,licenses,project-status; max_age_days=90 -->
 
+一起用 B 的買菜清單練習。走 C？下方有五分鐘準備步驟。
+
 你請助手改買菜清單，自己去洗碗。回來一看，它把測試刪了，還說「全部通過」。
 
-這一頁教你先安排三件事：**哪些事它能做、誰來檢查、什麼時候停。** 路線 B 調整助手現成的設定，路線 C 用程式自己寫。觀念和練習都一樣。
+**哪些事能做？誰來檢查？何時該停？** B 用助手設定，C 自己寫程式。
 
 ## 📌 學習目標
 

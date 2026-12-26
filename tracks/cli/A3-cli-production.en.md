@@ -9,9 +9,9 @@
 
 “The tomatoes expire tomorrow. Can the list remind us to use them first?”
 
-This stop joins the earlier steps into one flow.
+A GitHub **pull request (PR)** lets your family see the changes before you merge.
 
-**Request → plan first → change → test → check before sharing → open a pull request (PR) → GitHub checks again → you decide**
+**Request → plan → edit → test → check before sharing → open a PR → GitHub checks → you decide**
 
 ## 📌 Learning goals
 

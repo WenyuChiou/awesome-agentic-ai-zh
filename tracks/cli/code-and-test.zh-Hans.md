@@ -24,7 +24,7 @@
 <details markdown="1">
 <summary>要装什么？要花多久？会收费吗？</summary>
 
-- 会用到 Python 和 Git，做法看[怎么装](../../resources/first-python.zh-Hans.md#first-local-exercise)。
+- 用 Python 跑测试，用 Git 看助手改了哪里。[怎么装](../../resources/first-python.zh-Hans.md#first-local-exercise)
 - 大约 40 分钟，不含安装。
 - 测试和 Git 不收费。请助手做事的部分，照你的方案计算额度。
 
