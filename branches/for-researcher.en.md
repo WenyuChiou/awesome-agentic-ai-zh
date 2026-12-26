@@ -74,17 +74,21 @@ Both are free.
 
 ### 2. Check the record
 
-A **bibliographic record** lists a title, authors and year. A **Digital Object Identifier (DOI)** identifies a work. Look up `10.18653/v1/2023.findings-emnlp.467` in [Crossref](https://search.crossref.org/). Match the title, first author (Nelson Liu) and year (2023) to the publisher’s page. No DOI? Search by title and author.
+A **Digital Object Identifier (DOI)** identifies a paper. No DOI? Search by title and author.
+
+Check Liu’s paper against the [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467) **bibliographic record**. Match `title`, the first `author` (`given` Nelson, `family` Liu) and `published` → `date-parts` (2023).
 
 <a id="research-notes"></a>
 
 ### 3. Take notes
 
-Read beyond the abstract. Mark details you can't check as unverified.
+Check methods and results. With only an abstract, flag what you can’t verify.
 
-A **Skill** gives an assistant repeatable steps. Try the maintainer’s [AI Research Skills and Zotero Skills](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit). Once installed, your assistant knows names like `paper-summarize`. Or paste the prompts. Use `zotero-skills` to find saved papers.
+A **Skill** is a set of steps. If supported, try `paper-summarize` from [AI Research Skills and Zotero Skills](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit). You can also paste the prompt into a chat.
 
-Check licenses and tool terms first. Keep private data in approved systems. Use `paper-summarize` per paper, or paste this into a chat with text you may share.
+**Can’t find a paper?** Local searches with `zotero-skills` need Zotero open and local access enabled. Try finding a saved paper.
+
+Check licenses and tool terms. Share only permitted text. Keep private data in approved systems.
 
 ```text
 Use only my passages.

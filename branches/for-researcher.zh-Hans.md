@@ -74,19 +74,21 @@
 
 ### 2. 查书目，确认找对了论文
 
-**书目**就像书的版权页，记着标题、作者和年份。**DOI（数字对象标识符）** 是作品的固定编号。
+**DOI（数字对象标识符）** 是论文的固定编号。没有 DOI，可以用标题和作者查**书目**。
 
-把 `10.18653/v1/2023.findings-emnlp.467` 粘贴到 [Crossref](https://search.crossref.org/)，对照出版页面。第一作者是 Nelson Liu，年份是 2023。查不到 DOI 时，改用标题和作者再找一次。
+打开 [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467)，对照上表的 Liu 论文。找 `title` 核对标题。看 `author` 第一条，名（`given`）是 Nelson，姓（`family`）是 Liu。出版年份在 `published` 的 `date-parts` 里，是 2023。
 
 <a id="research-notes"></a>
 
 ### 3. 做两张能回查的笔记
 
-书目对了，还要看作者怎么做。先读摘要，再到原文找方法和结果。只有摘要时，把还不能确认的细节标为“待查”。
+读完摘要，再找方法和结果。只有摘要时，无法核对的细节先记“待查”。
 
-**Skill（技能）** 是助手能重复使用的一套步骤。试试维护者的 [AI Research Skills 与 Zotero Skills](../resources/mcp-skills-catalog.zh-Hans.md#13-研究工作流-skills学术--paper--文献)。装好后，助手才认得下面 `paper-summarize` 这类名称。没装也能做，照着贴提示词就好。文献已存进 Zotero，就用 `zotero-skills` 找出来。
+**Skill（技能）** 是一套步骤。助手支持时，可以试试 [AI Research Skills 与 Zotero Skills](../resources/mcp-skills-catalog.zh-Hans.md#13-研究工作流-skills学术--paper--文献) 的 `paper-summarize`。一般聊天工具也能用下方提示词。
 
-先确认授权和工具条款允许分享。未公开的资料只留在获准的环境。把允许分享的段落交给 `paper-summarize` 做单篇笔记，或在一般聊天工具中粘贴这段。
+**查不到？** 用 `zotero-skills` 查本地文献，得先打开 Zotero 并启用本地访问。试找一篇存过的论文。
+
+先看授权和工具条款，只粘贴能分享的段落。未公开的资料只留在获准的环境。
 
 ```text
 只读我提供的段落。

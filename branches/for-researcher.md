@@ -74,19 +74,21 @@
 
 ### 2. 查書目，確認找對了論文
 
-**書目**就像書的版權頁，記著篇名、作者和年份。**DOI（數位物件識別碼）** 是作品的固定編號。
+**DOI（數位物件識別碼）** 是論文的固定編號。沒有 DOI，可以用篇名和作者查**書目**。
 
-把 `10.18653/v1/2023.findings-emnlp.467` 貼到 [Crossref](https://search.crossref.org/)，對照出版頁。第一作者是 Nelson Liu，年份是 2023。查不到 DOI 時，改用篇名和作者再找一次。
+打開 [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467)，對照上表的 Liu 論文。找 `title` 核對篇名。看 `author` 第一筆，名（`given`）是 Nelson，姓（`family`）是 Liu。出版年在 `published` 的 `date-parts` 裡，是 2023。
 
 <a id="research-notes"></a>
 
 ### 3. 做兩張能回查的筆記
 
-書目對了，還要看作者怎麼做。先讀摘要，再到原文找方法和結果。只有摘要時，把還不能確認的細節標為「待查」。
+讀完摘要，再找方法和結果。只有摘要時，無法核對的細節先記「待查」。
 
-**Skill（技能）** 是助手能重複使用的一套步驟。試試維護者的 [AI Research Skills 與 Zotero Skills](../resources/mcp-skills-catalog.md#13-研究工作流-skills學術--paper--文獻)。裝好後，助手才認得下面 `paper-summarize` 這類名稱。沒裝也能做，照著貼提示詞就好。文獻已存進 Zotero，就用 `zotero-skills` 找出來。
+**Skill（技能）** 是一套步驟。助手支援的話，可以試試 [AI Research Skills 與 Zotero Skills](../resources/mcp-skills-catalog.md#13-研究工作流-skills學術--paper--文獻) 的 `paper-summarize`。一般聊天工具也能用下方提示詞。
 
-先確認授權和工具條款允許分享。未公開的資料只留在獲准的環境。把允許分享的段落交給 `paper-summarize` 做單篇筆記，或在一般聊天工具貼上這段。
+**查不到？** 用 `zotero-skills` 查本機文獻，得先打開 Zotero 並啟用本機存取。試找一篇存過的論文。
+
+先看授權和工具條款，只貼能分享的段落。未公開的資料只留在獲准的環境。
 
 ```text
 只讀我提供的段落。
