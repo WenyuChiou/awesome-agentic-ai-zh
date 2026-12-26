@@ -97,6 +97,13 @@ Scope and retention matter. Short-term state can persist on disk. Long-term memo
 - Every memory must say who wrote it, where it came from, when it changed and when it goes.
 - Deletion must cover primary storage, search indexes, caches, and policy-managed backups.
 
+A web page can hide a line that sounds like a preference. The assistant may store it as yours and carry it into every later conversation. This is **memory poisoning**. Check two things before storing:
+
+1. **Who said it?** You can store what the user said. Hold content from web pages, documents, and tools for review.
+2. **What will be stored?** Show the reviewer the full original text and its source, not just a summary.
+
+Review stored memories regularly and delete any whose source you don't recognize. If users paste a web page themselves, the program can't tell and still stores it. [C2 exercise 5](../examples/stage-6/05-long-term-memory/README.en.md#memory-source) shows how to hold it back.
+
 ## 🛠 A minimal Memory exercise
 
 Save one non-sensitive preference only, such as “give the short version first.”

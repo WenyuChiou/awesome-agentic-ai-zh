@@ -116,6 +116,14 @@ def maybe_remember_fact(user_msg: str, memory: MemoryStore) -> str | None:
     return None
 
 
+def propose_memory(text: str, source: str, memory: MemoryStore, pending: list[dict]) -> str:
+    """Source gate: the calling code sets source; never guess it from the text."""
+    if source == "user":
+        return "saved" if maybe_remember_fact(text, memory) else "ignored"
+    pending.append({"source": source, "text": text})
+    return "pending"
+
+
 if __name__ == "__main__":
     memory = MemoryStore()
 

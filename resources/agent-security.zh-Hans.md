@@ -18,11 +18,12 @@
 
 ## 🧭 跟着同一个例子走
 
-走路线 B？读第 2 步就好，再回到原本那一页。第 1、3 步是路线 C 的程序练习。
+走路线 B？读第 3 步就好，再回到原本那一页。第 1、2、4 步是路线 C 的程序练习。
 
-1. [C3：设计工具权限](../stages/04-agent-frameworks.zh-Hans.md)。让 AI 读指定资料，发布前由程序停下来等你。
-2. [B4：接工具前先检查](../stages/05-claude-code-ecosystem.zh-Hans.md)。<strong>MCP（Model Context Protocol）</strong> 像工具的插座，<strong>Skill</strong> 像操作卡。接上别人的工具或放进别人的操作卡前，先查它会用到什么资料和指令。
-3. [C4：动手验证](../stages/07-multi-agent-production.zh-Hans.md)。执行核心练习 3，看到 `8/8 passed` 就表示离线测试通过。再照[手动步骤](../examples/stage-7/06-safe-execution/README.zh-Hans.md)批准一次、拒绝一次，看记录里各多了几条。都不用密钥。
+1. [C2：查资料、记偏好](../stages/06-memory-rag.zh-Hans.md)。资料里可能夹一句很像你偏好的话。存进长期记忆前，先看是谁说的。[练习 5](../examples/stage-6/05-long-term-memory/README.zh-Hans.md#memory-source)用离线测试示范怎么拦，也列出拦不住的情况。
+2. [C3：设计工具权限](../stages/04-agent-frameworks.zh-Hans.md)。让 AI 读指定资料，发布前由程序停下来等你。
+3. [B4：接工具前先检查](../stages/05-claude-code-ecosystem.zh-Hans.md)。<strong>MCP（Model Context Protocol）</strong> 像工具的插座，<strong>Skill</strong> 像操作卡。接上别人的工具或放进别人的操作卡前，先查它会用到什么资料和指令。
+4. [C4：动手验证](../stages/07-multi-agent-production.zh-Hans.md)。执行核心练习 3，看到 `8/8 passed` 就表示离线测试通过。再照[手动步骤](../examples/stage-7/06-safe-execution/README.zh-Hans.md)批准一次、拒绝一次，看记录里各多了几条。都不用密钥。
 
 **关键习惯**：网页、文件和工具传回的内容都当成资料。要执行什么，仍由程序依权限和批准结果决定。参考[选修章：提示注入](../stages/08-agent-interfaces.zh-Hans.md)。
 
