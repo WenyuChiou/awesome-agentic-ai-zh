@@ -69,7 +69,7 @@ C1 的一次来回是 `model → tool call → execute → tool result → model
 
 ![四格选择图。左栏由程序决定下一步，右栏由 Agent 决定。上排一个做，下排分工做。从左上角的单一 Workflow 开始，不够用再往右或往下。](../resources/diagrams/agent-framework-choice-map.zh-Hans.png)
 
-写台北简介时，固定先查资料、再写稿，就选左上角的单一流程。让助手读完资料后自己决定要不要再查，就选右上角的单一 Agent。需要分工时，再看下排。
+**查资料、写稿各要一个助手吗？** 写台北简介时，如果顺序固定，可以看左上角的单一流程。想让同一个助手决定要不要再查，可以看右上角的单一 Agent。需要分工时，再看下排。
 
 ## 🚪 进入条件
 
@@ -368,7 +368,7 @@ cd ../../..
 
 如果还分不清哪一步该由谁决定，回看上面的选择图就好，不用重读 19 行对比表。
 
-流程排好了，助手自己跑的时候，谁来检查？试几次该停？到 [B、C 共用](harness-and-loop.zh-Hans.md)设好边界、检查和停止条件，再进 C4。
+流程排好了，谁来检查？试几次该停？先读两篇共用课，再进 C4。先[设好边界](harness-and-loop.zh-Hans.md)，再[请另一个助手挑错](review-and-trim.zh-Hans.md)。
 
 <details markdown="1">
 <summary>💡 想往别的方向走？</summary>

@@ -8,7 +8,7 @@
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
-在 B2，你跟助手說過「不要改測試檔」「改完跑一次測試」。明天開新對話，它就忘了。
+你在 B2 交代過「不要改測試檔」「改完跑一次測試」。下次開新對話，還要再說一次嗎？
 
 這一站把這些話**存進專案**。常用的規則存一份，偶爾才用的步驟另外存一份。
 
@@ -213,7 +213,7 @@ git commit -m "Add share-check skill"
 - `README.txt` 第 5 行提到 `menu.txt`，但找不到這個檔案。
 - `README.txt` 有還沒存檔的修改。
 
-**沒用到 Skill？** 直接說「請用 share-check 檢查」。還是找不到，就核對資料夾、檔名和開頭兩條 `---`。
+**有用到 Skill 嗎？** 可以查 `SKILL.md` 讀取紀錄，核對路徑和兩條 `---`，再試「請用 share-check 檢查」。
 
 **④ 修好再問一次。** 執行 `git restore README.txt`，開新對話，問同一句話。這次三項都該通過。
 

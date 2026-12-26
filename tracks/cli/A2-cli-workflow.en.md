@@ -9,7 +9,7 @@
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
-In B2, you told the assistant “run the tests when you finish.” Open a new chat tomorrow, and it has forgotten.
+In B2, you said “Don’t edit the tests. Run them after each change.” Will you have to repeat that in a new chat?
 
 Now you **save those words in the project**. Rules you always use go in one file. Steps you use now and then go in another.
 
@@ -228,7 +228,7 @@ It should say **not yet**, and point out two things.
 - Line 5 of `README.txt` mentions `menu.txt`, but there is no such file.
 - `README.txt` has a change that isn’t committed yet.
 
-**It didn’t use the Skill?** Say “Please check with share-check.” Still nothing? Check the folder name, `SKILL.md` and the two `---` lines at the top.
+**Did it use the Skill?** Look for a read of `SKILL.md`. Check the path and both `---` lines, then try “Please check with share-check.”
 
 **④ Fix it and ask again.** Run `git restore README.txt`, open a new chat and ask the same question. This time all three checks should pass.
 

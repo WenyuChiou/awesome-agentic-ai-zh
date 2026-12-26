@@ -6,14 +6,16 @@
 
 <!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-23; scope=hooks,licenses,project-status; max_age_days=90 -->
 
+Both tracks use the shopping list from B. On C, follow the five-minute setup below.
+
 You ask the assistant to change the shopping list and go to wash the dishes. When you come back, it has deleted the tests and says, “All passed.”
 
-This page helps you settle three things first: **what it may do, who checks the work, and when it stops.** Track B adjusts the settings an assistant already has. Track C writes them in code. The ideas are the same, so you do the exercises together.
+**What can the assistant do? Who checks? When should it stop?** On B, adjust the settings. On C, write the code.
 
 ## 📌 Learning goals
 
 - Sort the assistant’s work into three groups: do it, ask me first, and never do it.
-- Add a check that keeps broken code from being saved.
+- Add a check that blocks commits when tests fail.
 - Let the assistant try, read the result, and stop at a limit.
 
 ## 🚪 Entry requirements
@@ -73,7 +75,7 @@ Work in the `shopping-list` folder. Track B keeps the one from B4. Track C gets 
     if food in fridge and fridge[food]["expires"] >= today:
     ```
 
-4. Run `python -m unittest` again. `OK` is a green light. Then save it in Git.
+4. Run `python -m unittest` again. `OK` is a green light. Then commit.
 
 ```bash
 git init
@@ -155,7 +157,7 @@ Put the same cook in a different kitchen, and the food can turn out very differe
 
 </div>
 
-The rules in B3 say “run the tests after a change,” but the assistant may still forget. This time let Git guard the door: **no commit until the tests pass**.
+**Do failed tests erase my edits?** The B3 rule reminds the assistant to test. Here Git can block the commit if tests fail. You keep your edits.
 
 **① Create a check file.** In `shopping-list`, add a folder named `hooks`. Inside it, add a file named `pre-commit` with no file extension. It has only two lines.
 

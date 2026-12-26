@@ -123,7 +123,7 @@ say so.
 
 If you use a chat assistant, or it says it can’t run commands, run `git diff` yourself and paste the output after the prompt.
 
-Why a new chat? The first assistant has just talked itself into the change. A new chat sees only the change, so it spots gaps more easily.
+**Will a fresh chat catch every mistake?** It can help to leave out the first explanation. Even if the assistant finds nothing, try the example yourself.
 
 **④ Try it yourself before you believe it.** It may say, “Food that isn’t in the fridge gets skipped.” Replace the `RECIPE` line with the one below, which adds an onion. Save it and run `shopping.py` again.
 
@@ -380,6 +380,6 @@ Building review agents? Read the <a href="https://platform.claude.com/cookbook/c
 - [ ] I can name three kinds of lines that don’t belong in a rules file.
 - [ ] I deleted one kind of rule and compared the same task before and after.
 
-**Track B** goes to [B5](../tracks/cli/A3-cli-production.en.md), where editing, checking and handing over become one flow.
+**Track B** · [B5](../tracks/cli/A3-cli-production.en.md). Check the changes with your family before merging.
 
-**Track C** goes to [C4](07-multi-agent-production.en.md), where you write an exam for your own assistant before other people use it.
+**Track C** · [C4](07-multi-agent-production.en.md). Test recovery after mistakes and interruptions.

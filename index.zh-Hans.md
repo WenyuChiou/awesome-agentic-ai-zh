@@ -305,7 +305,7 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
     <span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span>
     <span class="aaz-route-label">B4</span>
     <span class="aaz-route-title">接工具</span>
-    <span class="aaz-route-result">接上家人的食谱，只开放读取，再确认它读不到旁边的日记。</span>
+    <span class="aaz-route-result">只让这条连接读食谱。试着用它读日记，确认请求会被拒绝。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/harness-and-loop.zh-Hans.md" class="aaz-route-link">
@@ -360,7 +360,14 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
     <span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span>
     <span class="aaz-route-label">B、C 共用</span>
     <span class="aaz-route-title">边界、Harness 与 Loop</span>
-    <span class="aaz-route-result">做完 C3，先设好边界、检查和停止条件，再请另一个助手挑错。</span>
+    <span class="aaz-route-result">流程跑起来以后，谁来检查？试几次就该停？</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="stages/review-and-trim.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span>
+    <span class="aaz-route-label">B、C 共用</span>
+    <span class="aaz-route-title">挑错与精简规则</span>
+    <span class="aaz-route-result">请另一个助手挑错，把找到的错写成考题，再删掉过时的规则。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07-multi-agent-production.zh-Hans.md" class="aaz-route-link">

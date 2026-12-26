@@ -8,7 +8,7 @@ Start with the shared foundation, then choose one track. Choose **Track A** to h
 
 1. New to AI agents? Start with [Stage 0](stages/00-foundations.en.md). To try an app right away, [check a reminder](branches/for-everyday-users.en.md#reminder-practice).
 2. Read the chapter’s **learning goals** and prerequisites, then try the first exercise.
-3. Once you pass the **self-check**, come back and tick the box. Copy this list or fork the project on GitHub. **This is your own record. You don’t need to submit it.**
+3. Copy this list into your notes or fork the project on GitHub. After each **self-check**, tick the box in your copy. **This is your own record. You don’t need to submit it.**
 
 > Not sure yet? Compare the [three tracks](README.en.md#-course-map), or pick an [exercise that fits your work](#choose-an-exercise-for-your-role). You can ask questions in [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions).
 
@@ -54,7 +54,7 @@ Want an assistant to read and edit files? Start at B1.
 - [ ] **[B1](tracks/cli/A1-cli-intro.en.md)** I can have the assistant change just one line, then restore the file.
 - [ ] **[B2](tracks/cli/code-and-test.en.md)** I can use tests to confirm the code is fixed, and I can go back to a save point.
 - [ ] **[B3](tracks/cli/A2-cli-workflow.en.md)** I opened a new chat without repeating the rules, and the assistant still ran the tests. I also made a Skill that checks work before I share it.
-- [ ] **[B4](stages/05-claude-code-ecosystem.en.md)** I can let the assistant read only the recipe folder. I also checked that it can’t read the diary next to it.
+- [ ] **[B4](stages/05-claude-code-ecosystem.en.md)** I read the recipe through `recipes`, verified the diary denial in the tool log and removed the connection. A chat reply alone doesn’t count. Skipped setup? Explain read-only access, the folder limit and how to disconnect instead.
 - [ ] **[Shared by B and C](stages/harness-and-loop.en.md)** I can say which actions need my approval first. I’ve seen a check block a mistake, and I’ve set how many tries to allow before it stops.
 - [ ] **[Shared by B and C, page two](stages/review-and-trim.en.md)** A second assistant looked for mistakes in a change, and I deleted one kind of rule I no longer need.
 - [ ] **[B5](tracks/cli/A3-cli-production.en.md)** I can review the plan first, then check the result. I merge only after I’ve seen the changes and the checks are green.

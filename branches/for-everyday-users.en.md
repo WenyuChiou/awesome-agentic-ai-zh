@@ -11,9 +11,9 @@
 <a id="use-cases-life-scenarios--how-ai-helps"></a>
 ## 📌 What this path helps you do
 
-May invites you to dinner and wants a reply by Friday. Your **personal agent**, a ready-made app like Meta Muse, Grok Bot or ChatGPT, notes “by 3 p.m. on Friday.” Where did 3 p.m. come from?
+May invites you to dinner. She asks for a reply by Friday. Why did your **personal agent** (Meta Muse or Grok Bot) add “3 p.m.”? Try it in ChatGPT too.
 
-Each stop adds one thing.
+Each step adds one skill.
 
 - [A1 Hand over a task](#reminder-practice) Will it guess the time?
 - [A2 Connections and permissions](#agent-permissions) It wants your calendar. Allow it?
@@ -82,7 +82,7 @@ Do not send it for me.
 
 **Did it add something?** That’s a [hallucination](../stages/01-llm-basics.en.md#can-i-rely-on-an-answer-that-sounds-right). Ask, “Where does the message say this?” If it can’t, cut it.
 
-**Done?** No guessed time, and nothing was sent. Read [Stages 0–3](../stages/00-foundations.en.md) before A2.
+**Check** Does it match the message? No time guessed, nothing sent? Read [Stages 0–3](../stages/00-foundations.en.md) before A2 asks for calendar access.
 
 <a id="agent-permissions"></a>
 <a id="-personal-agents-define-the-goal-and-boundaries-first"></a>
@@ -211,7 +211,7 @@ and when not to.
 
 Save it as a Skill. [Find out where](#product-settings), or see a [saved example](../stages/tools-and-skills.en.md#step-card).
 
-**No Skills in your plan? Don’t pay.** Paste the card first in each new chat.
+**No Skills?** Save the card in your notes. Paste it in each new chat for free.
 
 **③ Test it four times, each in a new chat.** Paste this first.
 
@@ -329,10 +329,10 @@ Don’t send it to May.
 
 Find it in your [list of schedules](#product-settings). After it goes off, delete it if it’s still there. Can’t set one that soon? Use one hour.
 
-- **Closing the app doesn’t stop it.** A weekly one runs until you delete it.
+- **Close the app?** Cloud tasks can still run. Local ones may need your computer awake.
 - **Pausing isn’t deleting.** It can come back.
 
-**No list, or not on it?** Nothing was set, even if it said yes. Use your phone’s alarm for step 5.
+**Missing from the list?** It’s unconfirmed. Use a phone alarm for step 5.
 
 <a id="your-own-workflow"></a>
 **⑤ Try something small of your own.** What does it read, and where does it wait?

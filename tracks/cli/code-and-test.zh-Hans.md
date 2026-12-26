@@ -24,7 +24,7 @@
 <details markdown="1">
 <summary>要装什么？要花多久？会收费吗？</summary>
 
-- 会用到 Python 和 Git，做法看[怎么装](../../resources/first-python.zh-Hans.md#first-local-exercise)。
+- 用 Python 跑测试，用 Git 看助手改了哪里。[怎么装](../../resources/first-python.zh-Hans.md#first-local-exercise)
 - 大约 40 分钟，不含安装。
 - 测试和 Git 不收费。请助手做事的部分，照你的方案计算额度。
 
@@ -167,7 +167,7 @@ git status --short
 git diff
 ```
 
-看不懂就请助手逐行用白话说明。再看新加的几行有没有直接写“蛋”。
+**换食材呢？** 可以逐行问助手，哪一行只适用于蛋？
 
 **④ 清单对了吗？** 执行 `python shopping.py`，应该看到“要买：蛋 3 颗”。
 

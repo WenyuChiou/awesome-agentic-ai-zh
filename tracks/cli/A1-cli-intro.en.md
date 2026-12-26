@@ -150,7 +150,7 @@ You only find it by comparing file names. A chat app can’t do that.
 - **OpenCode**: by default, it can read and write outside the workspace.
 - **Codex in the ChatGPT app** and **Antigravity**: `/plan` asks it to suggest an approach before it edits. The [ChatGPT](https://learn.chatgpt.com/docs/reference/slash-commands) and [Antigravity](https://antigravity.google/docs/plan) docs do not say that it locks your files.
 
-So keep only sample files in the practice folder, with no passwords or real data.
+**Does opening one folder limit what the tool can read?** Check its permissions. Keep only sample files here. Leave out passwords and real data.
 
 </details>
 

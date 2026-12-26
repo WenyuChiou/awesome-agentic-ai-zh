@@ -25,7 +25,7 @@ You finished [B1](A1-cli-intro.en.md), and the `shopping-list` folder is on your
 <details markdown="1">
 <summary>What do I install? How long does it take? Does it cost anything?</summary>
 
-- You’ll use Python and Git. See [how to install them](../../resources/first-python.en.md#first-local-exercise).
+- Python runs the tests. Git shows what changed. See [how to install them](../../resources/first-python.en.md#first-local-exercise).
 - About 40 minutes, not counting the installation.
 - The tests and Git are free. When you ask an assistant to do the work, it counts toward your plan’s usage.
 
@@ -170,7 +170,7 @@ It should list only `shopping.py`. If `test_shopping.py` is there too, the assis
 git diff
 ```
 
-Can’t read the code? Ask the assistant to explain it line by line in plain words. Then see whether any new line mentions “egg.”
+**What if you swap ingredients?** Ask about each line. Does any of the new code only work for eggs?
 
 **④ Is the list correct?** Run `python shopping.py`. You should see `Buy: egg x 3`.
 

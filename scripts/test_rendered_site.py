@@ -880,6 +880,15 @@ def test_shared_chapters_show_the_route_choice_before_the_footer(locale, heading
     assert _titles(hooks.fold_sections(page, locale=locale, foundation=True))[-1] == (2, "🧭 " + heading, True)
 
 
+@pytest.mark.parametrize("locale,heading", [
+    ("zh-TW", "往下走之前的自我檢查"), ("zh-Hans", "往下走之前的自我检查"),
+    ("en", "Self-check before you move on"),
+])
+def test_routes_after_the_self_check_are_visible_without_expanding(locale, heading):
+    page = _lesson("Start", "More", "Examples", "Extra", "✅ " + heading)
+    assert _titles(hooks.fold_sections(page, locale=locale))[-1] == (2, "✅ " + heading, True)
+
+
 def test_a_long_lesson_opens_with_its_first_section_and_one_line_for_the_others():
     page = _lesson("📌 目標", "🧪 練習", "🛡 安全提醒", "🛑 先停下來", "✅ 檢查")
     html = hooks.fold_sections(page, locale="zh-TW")
@@ -1296,7 +1305,9 @@ def test_core_footers_keep_optional_lessons_in_the_sidebar(prefix: str) -> None:
     assert home.next_page is zero
     assert zero.previous_page is None and zero.next_page is one
     assert one.next_page is two and two.previous_page is one
-    assert two.next_page is skills and skills.next_page is track_a
+    assert two.next_page is skills
+    assert track_a.previous_page is skills
+    assert skills.next_page is None  # The lesson offers three choices. The footer must not pick one.
     # Track A ends at the capstone, not at the first lesson of the coding track.
     assert track_a.next_page.url == project.url + "#track-a-project"
     assert b1.previous_page is skills and c1.previous_page is skills

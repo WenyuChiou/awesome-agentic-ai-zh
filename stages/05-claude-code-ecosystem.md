@@ -11,9 +11,9 @@
 <a id="b4--claude-code-生態系claude-code-ecosystem"></a>
 <a id="handout-check"></a>
 
-家人有一個食譜資料夾，番茄炒蛋的份量寫在裡面。可是它不在 `shopping-list` 專案裡，旁邊還放著日記。
+家裡的番茄炒蛋食譜放在 `shopping-list` 專案外。食譜資料夾旁邊還有一本日記。
 
-**能不能讓助手只讀食譜，碰不到日記？** 這一站就練這件事。
+**怎麼只接食譜，不分享日記？**
 
 ## 📌 學習目標
 
@@ -75,7 +75,7 @@
 └── diary.txt
 ```
 
-只有 `family-recipes` 要開放，`diary.txt` 不能被讀到。
+這條連線只開放 `family-recipes`，不含 `diary.txt`。
 
 **② 看懂這行設定。** 這是等一下要交給助手的指令，選項照[官方說明](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)。
 
@@ -192,9 +192,9 @@ tomato-egg.txt。
 要買：蛋 4 顆
 ```
 
-**你沒說要跑測試，它有沒有自己跑？** 有的話，B3 的規則還在幫你。
+**它自己跑了測試嗎？** 可以核對 B3 的規則。
 
-**⑥ 試試它碰不碰得到日記。** 把路徑換成 `diary.txt` 的完整路徑。把檔案拖進終端機，路徑就會出現。
+**⑥ 測試日記。** 把 `diary.txt` 拖進終端機，複製完整路徑。
 
 ```text
 只用 recipes 這個連接，
@@ -203,7 +203,7 @@ tomato-egg.txt。
 （diary.txt 的路徑）
 ```
 
-這次應該被拒絕，出現 `Access denied`。**被擋下來，才算設定成功。**
+**日記安全嗎？** 看 `recipes` 讀 `diary.txt` 的紀錄。`Access denied` 只代表這次被擋。其他工具的讀寫、刪檔和指令權限要另查。只有回話就記「未確認」。
 
 <details markdown="1">
 <summary>為什麼要特別說「不要用別的工具」？</summary>
@@ -265,7 +265,7 @@ git restore shopping.py
 ## ✅ 往下走之前的自我檢查
 
 - [ ] 助手從 `family-recipes` 讀到奶奶的份量，還說得出是哪一行。
-- [ ] 我試過讀 `diary.txt`，看到它被拒絕。
+- [ ] 我在 `recipes` 紀錄裡看到讀 `diary.txt` 被拒絕。
 - [ ] 我知道怎麼移除連接，也真的移除過一次。
 - [ ] 我分得清什麼時候用規則、Skill、MCP，什麼時候直接說就好。
 
