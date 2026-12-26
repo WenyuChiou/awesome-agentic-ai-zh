@@ -321,6 +321,19 @@ shared_review_fact_pack:
   notes:
     scope_limit: 'Review commands come from official docs and were not run. Run costs are the figures the authors published.'
 
+cli_agents_guide_updates:
+  canonical: 'resources/cli-agents-guide.md'
+  codex_approval_reviewer:
+    verified_on: '2026-12-26'
+    scope: ['permissions']
+    release_source: 'https://learn.chatgpt.com/docs/changelog'
+    official_source: 'https://learn.chatgpt.com/docs/agent-approvals-security#automatic-approval-reviews'
+    status: 'Since CLI 0.180.0 (2026-12-23), eligible workspace-write sessions default to automatic approval review'
+  antigravity_mobile:
+    verified_on: '2026-12-26'
+    scope: ['availability']
+    official_source: 'https://antigravity.google/docs/mobile/overview/'
+
 track_b2_fact_pack:
   canonical: 'tracks/cli/code-and-test.md'
   verified_on: '2026-12-22'

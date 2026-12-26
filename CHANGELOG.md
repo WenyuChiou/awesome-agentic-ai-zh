@@ -8,7 +8,7 @@ Format: `YYYY-MM-DD · category · 1-line summary (commit-sha)`.
 
 ## 2026-12-26
 
-- **模型資訊更新（三語）** · 重看各家官方文件。新增騰訊 Hy4.1 Flash 和 Google Gemini Decision 2。GLM-5.4 和 MiniMax M3.1 Flash 的權重可以下載了。拿掉 Gemini 4 Carbon 已結束的優惠價，更正 Mistral 5 的授權名稱，也補上 GPT-Ada 目前誰能用。
+- **模型資訊更新（三語）** · 重看官方文件。騰訊 TokenHub 和小米 MiMo 的頁面這次讀不到，日期沒動。新增騰訊 Hy4.1 Flash 和 Google Gemini Decision 2。GLM-5.4 和 MiniMax M3.1 Flash 的權重可以下載了。拿掉 Gemini 4 Carbon 已結束的優惠價，更正 Mistral 5 的授權名稱，也補上 GPT-Ada 目前誰能用。
 - **B5 新增「用手機接著看」（三語）** · 離開電腦時，怎麼用手機看 Claude Code、Codex 和 Antigravity 的進度，按同意前先看清楚什麼。
 - **B、C 共用的檢查章新增三份 12 月的公開報告（三語）** · 包括 OpenAI 考自家研究員，助手替他們做的重要決定只答對 51%。
 - **C4 新增 OpenAI Agents API（三語）** · 由 OpenAI 代管助手，也能請另一個評審檢查，沒過就退回去改。

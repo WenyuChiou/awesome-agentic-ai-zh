@@ -307,7 +307,7 @@ Anthropic’s engineers found that every extra step <a href="https://www.anthrop
 <a id="reports"></a>
 ## 📊 What do the public reports say?
 
-Most companies tested their own tools, so yours may vary. The methods are worth borrowing.
+Most companies tested their own tools, so your results may vary. Borrow the methods.
 
 **Do more rules help?**
 

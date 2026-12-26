@@ -330,11 +330,11 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 
 助手还在做，你可以先离开座位。用手机就能看进度、补一句话，或决定要不要让它执行。
 
-- **Claude Code**　在项目里输入 `/remote-control`，用手机的 Claude App 扫 QR code。要有付费方案，只有 API 密钥不能用。[官方说明](https://code.claude.com/docs/en/remote-control)
+- **Claude Code**　在 Claude Code 的对话里输入 `/remote-control`，用手机的 Claude App 扫 QR code。要有付费方案，只有 API 密钥不能用。[官方说明](https://code.claude.com/docs/en/remote-control)
 - **Codex**　打开 ChatGPT 桌面版的 **Settings → Connections → Control this Mac or PC**，用手机扫 QR code。官方步骤写的是 iOS 版 ChatGPT。[官方说明](https://learn.chatgpt.com/docs/mobile)
 - **Antigravity**　手机装 Antigravity App，选 **Remote Control** 连到自己的电脑。欧洲经济区、英国和瑞士还不能用。[官方说明](https://antigravity.google/docs/mobile/overview/)
 
-**电脑要开着，也要联网。** 上面三种都是在你的电脑上做事，电脑一睡着就停住。想关掉电脑，改用它们的云端版。
+**电脑要开着，也要联网。** 上面三种都是在你的电脑上做事，电脑一睡着就停住。想关掉电脑，就改用它们的云端版，工作会在厂商的机器上跑。用公司账号的话，可能要管理员先开启。
 
 **小屏幕上，看清楚再按同意。** 指令看不懂，或差异没看完，就先不要同意，回到电脑再决定。合并 PR 也一样。
 

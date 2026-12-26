@@ -357,11 +357,11 @@ Claude Code and Codex both have official GitHub Actions that can comment on a PR
 
 You can leave your desk while the assistant works. From your phone, check its progress, add a message, or decide whether it may run something.
 
-- **Claude Code** — Enter `/remote-control` in your project and scan the QR code with the Claude app. It needs a paid plan; an API key alone won’t work. [Official guide](https://code.claude.com/docs/en/remote-control)
+- **Claude Code** — Type `/remote-control` inside a Claude Code session and scan the QR code with the Claude app. It needs a paid plan; an API key alone won’t work. [Official guide](https://code.claude.com/docs/en/remote-control)
 - **Codex** — In the ChatGPT desktop app, open **Settings → Connections → Control this Mac or PC** and scan the QR code with your phone. The official steps cover ChatGPT for iOS. [Official guide](https://learn.chatgpt.com/docs/mobile)
 - **Antigravity** — Install the Antigravity app and use **Remote Control** to connect to your computer. It isn’t available in the European Economic Area, the UK or Switzerland. [Official guide](https://antigravity.google/docs/mobile/overview/)
 
-**Keep your computer on and online.** All three do the work on your computer, so it stops when the computer sleeps. To shut it down, use their cloud versions instead.
+**Keep your computer on and online.** All three do the work on your computer, so it stops when the computer sleeps. If you want to turn the computer off, use their cloud versions instead. The work then runs on the vendor’s machines. On a company account, an admin may need to turn this on first.
 
 **Read carefully before you approve on a small screen.** If a command isn’t clear, or you haven’t seen the whole diff, don’t approve it. Decide when you’re back at your computer. The same goes for merging a PR.
 

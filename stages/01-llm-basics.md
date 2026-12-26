@@ -972,7 +972,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
     <tr><td>Standard API，每百萬 token（US$）。依各列標示讀取價格。</td></tr>
     <tr><td>Hydrogen Standard：每百萬 tokens 輸入／輸出（含 thinking）$1.50/$7.50。隱式快取輸入 $0.075。工具費另計。</td></tr>
     <tr><td>Neon：輸入／快取／輸出 $3/$0.15/$15。</td></tr>
-    <tr><td>Carbon：輸入／快取／輸出 $4/$0.20/$20。開幕優惠已在 2026-11-30 結束。</td></tr>
+    <tr><td>Carbon：輸入／快取／輸出 $4/$0.20/$20。上市優惠已在 2026-11-30 結束。</td></tr>
     <tr><td>Gemini 3.8 Flash 每百萬 token 的輸入／輸出價。至 2026-12-31 為 $0.75/$3.75。自 2027-01-01 起為 $1.50/$7.50。</td></tr>
     <tr><td>Google 已公告，2027-01-12 起，Gemini 4 寫入快取的詞元按基本輸入價的 1.25 倍計費。每次請求都能選擇關閉寫入。</td></tr>
     <tr><td>3.5 Flash-Lite 每百萬詞元輸入 US$0.30，快取讀取 US$0.03，輸出 US$2.50。</td></tr>
@@ -1062,7 +1062,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
     <tr><td>Cloudflare route · <code>typesafe/jev</code> (Jev 1.13)</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">狀態</th><td>穩定版和 Preview 的代號會變。要重現同一個測試，請指定完整版本。<code>jev-1.16.0</code> 官方保證至少用到 2028-12-16。</td></tr>
+    <tr><th scope="row">狀態</th><td>穩定版和 Preview 的代號會變。要重現同一個測試，請指定完整版本。<code>jev-1.16.0</code> 官方保證至少可以用到 2028-12-16。</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="row">Context</th><td>TypeSafe direct 每次請求 64K，單題含共用內容 32K。Cloudflare route 為 32K。</td></tr>
@@ -1195,7 +1195,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">限制</th><td>固定開啟思考。<code>reasoning_effort</code> 可選 <code>low</code>／<code>high</code>／<code>max</code>，預設 <code>max</code>。工具對話須保留完整 assistant 訊息。</td></tr>
-    <tr><td>K2.5 已棄用。K2.6 和 K2.7 Code（含高速版）也快退役了，官方公告是 2026 年 12 月底。新專案別再選。K3.2 Flash 要先聯絡官方業務才能用。</td></tr>
+    <tr><td>K2.5 已棄用。K2.6 和 K2.7 Code（含高速版）也快退役了，官方預計在 2026 年 12 月底。新專案別再選。新的 K3.2 Flash 還沒開放，要先聯絡官方業務。</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">官方來源</th><td><a href="https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart">K3.1 Pro 指南</a> · <a href="https://platform.kimi.ai/docs/models">型號與遷移</a> · <a href="https://platform.kimi.ai/">國際 API 價格</a> · <a href="https://platform.kimi.ai/docs/pricing/chat">計費說明</a> · <a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart">K3.2 Flash</a> · <a href="https://platform.kimi.ai/docs/guide/context-caching">快取計費</a></td></tr>
@@ -1232,7 +1232,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
     <tr><td>M4 · US$0.80/$0.05/$3.10</td></tr>
     <tr><td>M4 Highspeed · US$1.60/$0.10/$6.20</td></tr>
     <tr><td>M3.1 Flash · US$0.15/$0.015/$0.60</td></tr>
-    <tr><td>M3.1 Flash 和 M3 權重 · MiniMax Community License。M3.1 Flash 非商用免費。</td></tr>
+    <tr><td>M3.1 Flash 和 M3 權重 · MiniMax Community License。M3.1 Flash 的權重非商用可免費使用。</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">適合做什麼</th><td>M4：跨多步的程式或視覺任務。M3.1 Flash：反覆處理簡單的文字、圖片或影片任務。想自架時，拿 M3.1 Flash 和 M3 比較</td></tr>
@@ -1378,7 +1378,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">限制</th><td>舊版 <code>hy4-preview</code> 已於 2026-12-07 下線，<code>hy3-preview</code> 已於 2026-08-31 下線。</td></tr>
-    <tr><td>Hy4.1 Flash 有 220B 參數，要伺服器等級的顯示卡，一般筆電跑不動。</td></tr>
+    <tr><td>Hy4.1 Flash 有 220B 參數，一般筆電跑不動。商用前先讀授權。</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">官方來源</th><td><a href="https://cloud.tencent.com/document/product/1823/130051">TokenHub 模型列表</a> · <a href="https://cloud.tencent.com/document/product/1823/130055">TokenHub 定價</a> · <a href="https://cloud.tencent.com/announce/detail/2391">Hy3 遷移公告</a> · <a href="https://huggingface.co/tencent/Hy4.1-flash">Hy4.1 Flash 官方模型卡</a></td></tr>

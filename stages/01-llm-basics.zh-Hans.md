@@ -972,7 +972,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
     <tr><td>Standard API，每百万 token（US$）。按各行标示读取价格。</td></tr>
     <tr><td>Hydrogen Standard：每百万 tokens 输入／输出（含 thinking）$1.50/$7.50。隐式缓存输入 $0.075。工具费另计。</td></tr>
     <tr><td>Neon：输入／缓存／输出 $3/$0.15/$15。</td></tr>
-    <tr><td>Carbon：输入／缓存／输出 $4/$0.20/$20。开幕优惠已在 2026-11-30 结束。</td></tr>
+    <tr><td>Carbon：输入／缓存／输出 $4/$0.20/$20。上市优惠已在 2026-11-30 结束。</td></tr>
     <tr><td>Gemini 3.8 Flash 每百万 token 的输入／输出价。至 2026-12-31 为 $0.75/$3.75。自 2027-01-01 起为 $1.50/$7.50。</td></tr>
     <tr><td>Google 已公告，2027-01-12 起，Gemini 4 写入缓存的词元按基本输入价的 1.25 倍计费。每次请求都能选择关闭写入。</td></tr>
     <tr><td>3.5 Flash-Lite 每百万词元输入 US$0.30，缓存读取 US$0.03，输出 US$2.50。</td></tr>
@@ -1062,7 +1062,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
     <tr><td>Cloudflare route · <code>typesafe/jev</code> (Jev 1.13)</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>稳定版和 Preview 的代号会变。要重现同一个测试，请指定完整版本。<code>jev-1.16.0</code> 官方保证至少用到 2028-12-16。</td></tr>
+    <tr><th scope="row">状态</th><td>稳定版和 Preview 的代号会变。要重现同一个测试，请指定完整版本。<code>jev-1.16.0</code> 官方保证至少可以用到 2028-12-16。</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="row">Context</th><td>TypeSafe direct 每次请求 64K，单题含共用内容 32K。Cloudflare route 为 32K。</td></tr>
@@ -1084,7 +1084,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 
 **类型化决策模型（Typed Decision Model）** 适合有固定选项的问题。例如，这封信该交给哪个组？Jev 可以选一个答案（Choice）、打分（Score），或估计一句话成立的概率（Noul）。没把握时交给人确认。
 
-<small>查核日期 · 2026-12-26 UTC</small>
+<small>核查日期 · 2026-12-26 UTC</small>
 
 </details>
 
@@ -1163,7 +1163,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
   </tbody>
 </table>
 
-<small>查核日期 · 2026-12-20 UTC</small>
+<small>核查日期 · 2026-12-20 UTC</small>
 
 </details>
 
@@ -1195,7 +1195,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">限制</th><td>固定开启思考。<code>reasoning_effort</code> 可选 <code>low</code>／<code>high</code>／<code>max</code>，默认 <code>max</code>。工具对话须保留完整 assistant 消息。</td></tr>
-    <tr><td>K2.5 已弃用。K2.6 和 K2.7 Code（含高速版）也快退役了，官方公告是 2026 年 12 月底。新项目别再选。K3.2 Flash 要先联系官方销售才能用。</td></tr>
+    <tr><td>K2.5 已弃用。K2.6 和 K2.7 Code（含高速版）也快退役了，官方预计在 2026 年 12 月底。新项目别再选。新的 K3.2 Flash 还没开放，要先联系官方销售。</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">官方来源</th><td><a href="https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart">K3.1 Pro 指南</a> · <a href="https://platform.kimi.ai/docs/models">型号与迁移</a> · <a href="https://platform.kimi.ai/">国际 API 价格</a> · <a href="https://platform.kimi.ai/docs/pricing/chat">计费说明</a> · <a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart">K3.2 Flash</a> · <a href="https://platform.kimi.ai/docs/guide/context-caching">缓存计费</a></td></tr>
@@ -1232,13 +1232,13 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
     <tr><td>M4 · US$0.80/$0.05/$3.10</td></tr>
     <tr><td>M4 Highspeed · US$1.60/$0.10/$6.20</td></tr>
     <tr><td>M3.1 Flash · US$0.15/$0.015/$0.60</td></tr>
-    <tr><td>M3.1 Flash 和 M3 权重 · MiniMax Community License。M3.1 Flash 非商用免费。</td></tr>
+    <tr><td>M3.1 Flash 和 M3 权重 · MiniMax Community License。M3.1 Flash 的权重非商用可免费使用。</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">适合做什么</th><td>M4：多步编程或视觉任务。M3.1 Flash：反复处理简单的文本、图片或视频任务。想自行部署时，拿 M3.1 Flash 和 M3 比较</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="row">限制</th><td>Highspeed 采按量计费。美国合作伙伴代管另有费率。自架前先读权重授权，商业使用另有条件。</td></tr>
+    <tr><th scope="row">限制</th><td>Highspeed 采按量计费。美国合作伙伴代管另有费率。自行部署前先读权重授权，商业使用另有条件。</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">官方来源</th><td><a href="https://platform.minimax.io/docs/pricing/overview">MiniMax API</a> · <a href="https://www.minimax.io/blog/m4">MiniMax M4</a> · <a href="https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash">M3.1 Flash</a> · <a href="https://huggingface.co/MiniMaxAI/MiniMax-M3">MiniMax M3</a></td></tr>
@@ -1246,7 +1246,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
   </tbody>
 </table>
 
-<small>查核日期 · 2026-12-26 UTC</small>
+<small>核查日期 · 2026-12-26 UTC</small>
 
 </details>
 
@@ -1378,14 +1378,14 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">限制</th><td>旧版 <code>hy4-preview</code> 已于 2026-12-07 下线，<code>hy3-preview</code> 已于 2026-08-31 下线。</td></tr>
-    <tr><td>Hy4.1 Flash 有 220B 参数，要服务器级别的显卡，一般笔记本跑不动。</td></tr>
+    <tr><td>Hy4.1 Flash 有 220B 参数，一般笔记本跑不动。商用前先读授权。</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">官方来源</th><td><a href="https://cloud.tencent.com/document/product/1823/130051">TokenHub 模型列表</a> · <a href="https://cloud.tencent.com/document/product/1823/130055">TokenHub 定价</a> · <a href="https://cloud.tencent.com/announce/detail/2391">Hy3 迁移公告</a> · <a href="https://huggingface.co/tencent/Hy4.1-flash">Hy4.1 Flash 官方模型卡</a></td></tr>
   </tbody>
 </table>
 
-<small>查核日期 · 2026-12-20 UTC · Hy4.1 Flash 2026-12-26 UTC</small>
+<small>核查日期 · 2026-12-20 UTC · Hy4.1 Flash 2026-12-26 UTC</small>
 
 </details>
 

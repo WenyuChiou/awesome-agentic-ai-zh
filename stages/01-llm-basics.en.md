@@ -934,7 +934,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 
 <small>Ultrafast / Persistent Reasoning · 2026-12-21 UTC</small>
 
-**Seen GPT-Ada in the news?** It is only for the companies and research organizations in [OpenAI Voyager](https://openai.com/index/voyager/). There is nothing to sign up for yet, so choose from the table above.
+**Seen GPT-Ada in the news?** It is only for the companies and research organizations in [OpenAI Voyager](https://openai.com/index/voyager/). You don’t need to look for it yet, so choose from the table above.
 
 <small>Models and prices checked · 2026-12-26 UTC</small>
 
@@ -1201,7 +1201,7 @@ A **Typed Decision Model** works with predefined answers. Which team should hand
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Limits</th><td>Thinking is always on. <code>reasoning_effort</code> supports <code>low</code>/<code>high</code>/<code>max</code>, default <code>max</code>. Preserve complete assistant messages in tool conversations.</td></tr>
-    <tr><td>K2.5 is deprecated. K2.6 and K2.7 Code, including the high-speed variants, retire at the end of 2026-12. Don’t choose them for new work. K3.2 Flash is available only through Kimi’s sales team.</td></tr>
+    <tr><td>K2.5 is deprecated. K2.6 and K2.7 Code, including the high-speed variants, are expected to retire in late 2026-12. Don’t choose them for new work. The new K3.2 Flash isn’t open yet; ask Kimi’s sales team for access.</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">Official source</th><td><a href="https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart">K3.1 Pro guide</a> · <a href="https://platform.kimi.ai/docs/models">Models and migration</a> · <a href="https://platform.kimi.ai/">International API pricing</a> · <a href="https://platform.kimi.ai/docs/pricing/chat">Billing guide</a> · <a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart">K3.2 Flash</a> · <a href="https://platform.kimi.ai/docs/guide/context-caching">Cache billing</a></td></tr>
@@ -1238,7 +1238,7 @@ A **Typed Decision Model** works with predefined answers. Which team should hand
     <tr><td>M4 · US$0.80/$0.05/$3.10</td></tr>
     <tr><td>M4 Highspeed · US$1.60/$0.10/$6.20</td></tr>
     <tr><td>M3.1 Flash · US$0.15/$0.015/$0.60</td></tr>
-    <tr><td>M3.1 Flash and M3 weights · MiniMax Community License. M3.1 Flash is free for non-commercial use.</td></tr>
+    <tr><td>M3.1 Flash and M3 weights · MiniMax Community License. The M3.1 Flash weights are free for non-commercial use.</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">Good for</th><td>M4: multi-step coding or visual tasks. M3.1 Flash: repeated simple tasks with text, images or video. For self-hosting, compare M3.1 Flash with M3</td></tr>
@@ -1384,7 +1384,7 @@ A **Typed Decision Model** works with predefined answers. Which team should hand
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Limits</th><td>Legacy versions <code>hy4-preview</code> and <code>hy3-preview</code> shut down on 2026-12-07 and 2026-08-31 respectively.</td></tr>
-    <tr><td>Hy4.1 Flash has 220B parameters. It needs server-class GPUs, so an ordinary laptop can’t run it.</td></tr>
+    <tr><td>Hy4.1 Flash has 220B parameters, so an ordinary laptop can’t run it. Read the license before commercial use.</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">Official source</th><td><a href="https://cloud.tencent.com/document/product/1823/130051">TokenHub model list</a> · <a href="https://cloud.tencent.com/document/product/1823/130055">TokenHub pricing</a> · <a href="https://cloud.tencent.com/announce/detail/2391">Hy3 migration notice</a> · <a href="https://huggingface.co/tencent/Hy4.1-flash">Hy4.1 Flash model card</a></td></tr>
