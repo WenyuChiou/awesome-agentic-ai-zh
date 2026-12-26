@@ -1733,9 +1733,9 @@ pages:
       en: stages/05-claude-code-ecosystem.en.md
       zh-Hans: stages/05-claude-code-ecosystem.zh-Hans.md
     max_visible_chars:
-      zh-TW: 10312
-      en: 17585
-      zh-Hans: 10383
+      zh-TW: 10420
+      en: 17720
+      zh-Hans: 10500
     max_open_details: 0
     required_details_count: 13
     visible_section_order:

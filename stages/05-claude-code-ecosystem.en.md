@@ -770,7 +770,7 @@ Try the [`tool-calling-tutor`](../examples/stage-5/tool-calling-tutor/README.en.
 <tr><td><a href="https://code.claude.com/docs/en/overview">Official Claude Code documentation</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Check here first for settings, permissions or commands.</td></tr>
 <tr><td><a href="https://github.com/hesreallyhim/awesome-claude-code">awesome-claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>What the community built. Do the official quickstart first.</td></tr>
 <tr><td><a href="https://github.com/KimYx0207/AI-Coding-Guide-Zh">AI-Coding-Guide-Zh</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>A step-by-step guide in Simplified Chinese.</td></tr>
-<tr><td><a href="https://github.com/alookai/alook">alookai/alook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>See how local Claude Code, Codex, and OpenCode sessions connect via a local daemon into shared team channels (Apache-2.0; overview at <a href="https://alook.ai/claude-group-chat">alook.ai</a>).</td></tr>
+<tr><td><a href="https://github.com/alookai/alook">alookai/alook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Connect local Claude Code, Codex, and OpenCode sessions into shared team channels.</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">MCP</th><td><a href="https://github.com/modelcontextprotocol/servers">servers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Official examples for learning MCP. Not guaranteed for production.</td></tr>

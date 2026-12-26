@@ -754,7 +754,7 @@ SDK 會執行指令，也會保存對話狀態，和只回文字的 API 不一�
 <tr><td><a href="https://code.claude.com/docs/en/overview">Claude Code 官方文件</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>設定、權限或指令有問題，先查這裡。</td></tr>
 <tr><td><a href="https://github.com/hesreallyhim/awesome-claude-code">awesome-claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>做完官方入門後，再看社群做了什麼。</td></tr>
 <tr><td><a href="https://github.com/KimYx0207/AI-Coding-Guide-Zh">AI-Coding-Guide-Zh</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看簡體中文、一步一步帶的教學，可以讀這份。</td></tr>
-<tr><td><a href="https://github.com/alookai/alook">alookai/alook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看本機 Claude Code、Codex、OpenCode 如何透過 daemon 接入共享頻道與團隊協作（Apache-2.0，詳見 <a href="https://alook.ai/claude-group-chat">alook.ai</a>），可看這個專案。</td></tr>
+<tr><td><a href="https://github.com/alookai/alook">alookai/alook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想把本機 Claude Code、Codex 與 OpenCode 接入共享團隊頻道一起協作，可看這個專案。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">MCP</th><td><a href="https://github.com/modelcontextprotocol/servers">servers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>官方的示範程式，用來看懂 MCP。不保證適合正式上線。</td></tr>
