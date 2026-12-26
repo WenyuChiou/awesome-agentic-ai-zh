@@ -560,9 +560,9 @@ Collaboration tools may create issues, update PRs, or send messages; keep human 
 
 </div>
 
-**What it does**: Gives coding agents persistent cross-session memory via MCP using 3-step progressive recall (`search` -> `timeline` -> `get_observations`) with per-project isolation. See the [upstream docs](https://docs.claude-mem.ai/) for local `stdio` and optional hosted OAuth setup.
-**Audience**: Developers using Claude Code or other MCP clients across long-running projects who want prior decisions recalled without bloating context.
-**Notes**: Captures coding-session observations (and explicit `save_memory` notes) into a local SQLite database under `~/.claude-mem/` (Cloud Sync to `cmem.ai` is opt-in). To remove it, run `npx claude-mem uninstall` to remove hooks and configs, then delete `~/.claude-mem/` to wipe local data (and clear synced data in `cmem.ai` if you enabled Cloud Sync).
+**What it does**: Gives coding agents cross-session memory via MCP with 3-step progressive recall (`search`, `timeline`, `get_observations`) and project isolation. See the [upstream docs](https://docs.claude-mem.ai/) for setup.
+**Audience**: Developers using Claude Code or other MCP clients across long-running projects who want prior decisions kept in reach.
+**Notes**: Saves session observations and explicit `save_memory` notes to local SQLite under `~/.claude-mem/` (`cmem.ai` sync is optional). To remove it, run `npx claude-mem uninstall` and delete `~/.claude-mem/`. If cloud sync was enabled, clear data on `cmem.ai` too.
 
 </details>
 

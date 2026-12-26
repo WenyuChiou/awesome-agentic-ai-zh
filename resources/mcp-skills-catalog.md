@@ -558,9 +558,9 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 </div>
 
-**教什麼**：透過 MCP 為 coding agent 提供跨工作階段的持續記憶，以三步驟漸進召回（`search` -> `timeline` -> `get_observations`）與專案隔離避免塞滿 context。本機 `stdio` 與選用遠端 OAuth 的安裝步驟見[官方文件](https://docs.claude-mem.ai/)。
-**適合誰**：在長週期專案使用 Claude Code 或其他 MCP host、想保留先前決策又不想每次重貼背景的開發者。
-**備註**：會將 coding 工作階段的觀察紀錄（與明確呼叫 `save_memory` 存入的筆記）存進本機 `~/.claude-mem/` 的 SQLite 資料庫（同步至 `cmem.ai` 雲端為選用功能）。要移除時，先跑 `npx claude-mem uninstall` 移除外掛與設定，再刪除 `~/.claude-mem/` 清除本機資料（若有開雲端同步，另於 `cmem.ai` 清除）。
+**教什麼**：透過 MCP 為 coding agent 提供跨工作階段記憶。採三步漸進召回（`search`、`timeline`、`get_observations`）與專案隔離。安裝見[官方文件](https://docs.claude-mem.ai/)。
+**適合誰**：在長週期專案使用 Claude Code 或其他 MCP host、想保留決策的開發者。
+**備註**：會把觀察與筆記存進 `~/.claude-mem/` SQLite（`cmem.ai` 同步選用）。移除先跑 `npx claude-mem uninstall` 再刪該目錄。有開同步請另於 `cmem.ai` 清除。
 
 </details>
 
