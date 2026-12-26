@@ -30,7 +30,13 @@
     }
 
     table.dataset.readingTable = String(labels.length);
-    if (labels.length === 2) return;
+    const model = labels.length === 2 && table.hasAttribute("data-model-family");
+    if (labels.length === 2 && !model) return;
+    // In a rated catalog the linked name already introduces the entry.
+    if (labels.length === 5 && fields.some(([cell, col]) =>
+        col === 2 && /^⭐+$/u.test(cell.textContent.trim()))) {
+      table.dataset.readingCatalog = "";
+    }
     // Explicit roles preserve the table relationships when CSS stacks the rows.
     table.setAttribute("role", "table");
     for (const group of [table.tHead, ...table.tBodies]) {
@@ -40,7 +46,7 @@
     for (const th of headings) th.setAttribute("role", "columnheader");
     for (const [cell, column] of fields) {
       cell.setAttribute("role", cell.tagName === "TH" ? "rowheader" : "cell");
-      if (column === 0) continue;
+      if (column === 0 || model) continue;
       const label = document.createElement("span");
       label.setAttribute("aria-hidden", "true");
       label.dataset.readingLabel = "";
@@ -56,7 +62,7 @@
     for (const table of document.querySelectorAll("article.md-typeset table:not([class]):not([data-reading-table])")) {
       // Other reader tables carry their own labels. Picker tables only have headings.
       const reader = table.closest('[class^="reader-"], [class*=" reader-"]');
-      if (!table.hasAttribute("data-model-family") && (!reader || reader.matches(".reader-table-picker"))) {
+      if (table.hasAttribute("data-model-family") || !reader || reader.matches(".reader-table-picker")) {
         labelRows(table);
       }
     }

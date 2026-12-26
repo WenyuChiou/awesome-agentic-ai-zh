@@ -13,9 +13,9 @@ Try the two C2 questions again. Starlight Museum opens at 9 a.m. on Tuesdays. Th
 <a id="-what-this-stage-does-start-here"></a>
 ## 🧭 What this stop does (start here)
 
-A notice can confirm the hours. How do you check an email was sent only once?
+Opening hours are easy to verify. How do you check an email went out just once?
 
-A **research assistant** checks three sources, drafts a summary and waits for approval to email it to colleagues. If it stops just after sending, will a restart send a duplicate?
+A **research assistant** checks three sources, drafts a summary and waits for approval to email colleagues. If it stops just after sending, will restarting send a duplicate?
 
 Check the sources, approval and delivery records. **Agent Production Engineering** lets you test, observe, stop and **resume** the work.
 
@@ -324,7 +324,7 @@ Use the four checks below for each change.
 
 </div>
 
-An **Outcome Eval** checks the outside-world result. For example, an Agent saying “the email was sent” is only text; the test environment having exactly one email sent to the right recipient is an Outcome pass. A **Trajectory Eval** checks which tools it used, how many attempts it made, whether it bypassed approval, and how many tokens it spent. Use both so a polished final sentence cannot pass by itself.
+**The assistant says “sent.” Did it work?** Check the test inbox. For an **Outcome Eval**, the right recipient should get exactly one email. A **Trajectory Eval** checks the steps. Which tools ran? How many tries did it take? Did anyone approve the send first? How many tokens did it use? In this exercise, sending without approval fails even if the email reaches the right person.
 
 Build cases from real failures first: for each error, keep a de-identified input, expected Outcome, forbidden actions, and reproduction steps. Do not copy production data into a public repo; use structurally equivalent fake data when needed.
 
@@ -500,9 +500,10 @@ Do not copy one SOTA score into the page as a permanent fact. Release decisions 
 <a id="-featured-projects"></a>
 ## 🎯 Curated projects
 
-The assistant sent the summary without asking. Use [Google’s Agent Development Kit (ADK) example](https://adk.dev/evaluate/) to compare the log with the expected steps. What’s missing?
+- **Sent without approval?** Trace the missed step in [Google’s Agent Development Kit (ADK) example](https://adk.dev/evaluate/).
+- **Retesting?** Rerun the same cases with [promptfoo](https://github.com/promptfoo/promptfoo).
 
-Choose by purpose. These ratings are separate from GitHub stars. Try OpenAI Responses Multi-agent and Google Antigravity after a single-Agent baseline. Their ratings reflect documented teaching value; they haven't been run against live APIs.
+Ratings differ from GitHub stars. Compare OpenAI Responses Multi-agent and Google Antigravity after a single-Agent baseline. Their ratings reflect documented teaching value and they haven't been run against live APIs.
 
 <table align="center">
   <thead>
