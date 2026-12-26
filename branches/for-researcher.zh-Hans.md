@@ -86,7 +86,7 @@
 
 **Skill（技能）** 是一套步骤。助手支持时，可以试试 [AI Research Skills 与 Zotero Skills](../resources/mcp-skills-catalog.zh-Hans.md#13-研究工作流-skills学术--paper--文献) 的 `paper-summarize`。一般聊天工具也能用下方提示词。
 
-**装好就能查吗？** 用 `zotero-skills` 前，可以先打开 Zotero，启用本地访问，再找一篇存过的论文。
+**查不到？** 用 `zotero-skills` 查本地文献，得先打开 Zotero 并启用本地访问。试找一篇存过的论文。
 
 先看授权和工具条款，只粘贴能分享的段落。未公开的资料只留在获准的环境。
 

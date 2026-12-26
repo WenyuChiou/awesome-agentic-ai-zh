@@ -195,7 +195,7 @@ tomato-egg.txt。
 要买：蛋 4 颗
 ```
 
-**你没说要跑测试，它有没有自己跑？** 有的话，B3 的规则还在帮你。
+**它自己跑测试了吗？** 可以核对 B3 的规则。
 
 **⑥ 测试日记。** 把 `diary.txt` 拖进终端，复制完整路径。
 
@@ -206,7 +206,7 @@ tomato-egg.txt。
 （diary.txt 的路径）
 ```
 
-**日记安全吗？** `recipes` 读 `diary.txt` 的记录显示 `Access denied`，只说明这次被拦。其他读文件工具要另查。只有回复就记“未确认”。
+**日记安全吗？** 看 `recipes` 读 `diary.txt` 的记录。`Access denied` 只说明这次被拦。其他工具的读写、删除和命令权限要另查。只有回复就记“未确认”。
 
 <details markdown="1">
 <summary>为什么要特别说“不要用别的工具”？</summary>

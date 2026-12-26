@@ -192,7 +192,7 @@ tomato-egg.txt。
 要買：蛋 4 顆
 ```
 
-**你沒說要跑測試，它有沒有自己跑？** 有的話，B3 的規則還在幫你。
+**它自己跑了測試嗎？** 可以核對 B3 的規則。
 
 **⑥ 測試日記。** 把 `diary.txt` 拖進終端機，複製完整路徑。
 
@@ -203,7 +203,7 @@ tomato-egg.txt。
 （diary.txt 的路徑）
 ```
 
-**日記安全嗎？** `recipes` 讀 `diary.txt` 的紀錄顯示 `Access denied`，只表示這次被擋。其他讀檔工具要另查。只有回話就記「未確認」。
+**日記安全嗎？** 看 `recipes` 讀 `diary.txt` 的紀錄。`Access denied` 只代表這次被擋。其他工具的讀寫、刪檔和指令權限要另查。只有回話就記「未確認」。
 
 <details markdown="1">
 <summary>為什麼要特別說「不要用別的工具」？</summary>
