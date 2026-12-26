@@ -754,10 +754,11 @@ SDK 会执行指令，也会保存对话状态，和只返回文字的 API 不�
 <table align="center">
 <thead><tr><th scope="col">主题</th><th scope="col">资源</th><th scope="col">评分</th><th scope="col">适合谁／读什么</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Claude Code 基础</th><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看官方的新版本、已知问题和现有功能。</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Claude Code 基础</th><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看官方的新版本、已知问题和现有功能。</td></tr>
 <tr><td><a href="https://code.claude.com/docs/en/overview">Claude Code 官方文档</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>设置、权限或命令有问题，先查这里。</td></tr>
 <tr><td><a href="https://github.com/hesreallyhim/awesome-claude-code">awesome-claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>做完官方入门后，再看社区做了什么。</td></tr>
 <tr><td><a href="https://github.com/KimYx0207/AI-Coding-Guide-Zh">AI-Coding-Guide-Zh</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看简体中文、一步一步带的教程，可以读这份。</td></tr>
+<tr><td><a href="https://github.com/alookai/alook">alookai/alook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看本地 Claude Code、Codex、OpenCode 如何通过 daemon 接入共享频道与团队协作（Apache-2.0，详见 <a href="https://alook.ai/claude-group-chat">alook.ai</a>），可以看这个项目。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="9" align="center" valign="middle">MCP</th><td><a href="https://github.com/modelcontextprotocol/servers">servers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>官方的示范程序，用来看懂 MCP。不保证适合正式上线。</td></tr>
