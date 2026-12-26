@@ -20,6 +20,8 @@ hide:
 
 不管想用现成的 **AI Agent**、用 **Coding Agent** 改项目，还是自己写一套流程，都能找到通俗讲解、第一个练习和下一步。
 
+第一次用？[从 Stage 0 试算三餐的报销金额](stages/00-foundations.zh-Hans.md){ target="_self" }，用手机就能练习。
+
 <div class="aaz-start-actions" markdown="1">
 
 [<span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用现成的助手写提醒，不用写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.zh-Hans.md#reminder-practice){ .aaz-primary }
@@ -396,6 +398,7 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
 <ul class="aaz-brand-links" role="list">
 <li><a href="https://code.claude.com/docs/en/overview"><img class="aaz-brand-icon" src="resources/ui/brands/claude.svg" alt="" width="24" height="24"> <strong>Anthropic · Claude Code</strong></a> · 在终端用的程序开发助手。</li>
 <li><a href="https://antigravity.google/"><img class="aaz-brand-icon" src="resources/ui/brands/antigravity.svg" alt="" width="24" height="24"> <strong>Google Antigravity</strong></a> · AI 编程工作环境。</li>
+<li><a href="https://gemini.google.com/"><img class="aaz-brand-icon" src="resources/ui/brands/gemini.svg" alt="" width="24" height="24"> <strong>Gemini</strong></a> · Google 的 AI 助手和模型系列。</li>
 <li><a href="https://openai.com/codex/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24"></picture> <strong>OpenAI</strong></a> · GPT 模型与 Codex。</li>
 <li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24"> <strong>DeepSeek</strong></a> · 可以写程序调用的语言模型。</li>
 <li><a href="https://hermesagent.com/docs/"><img class="aaz-brand-icon" src="resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24"> <strong>Hermes Agent</strong></a> · 可在本地运行的 AI 助手。</li>

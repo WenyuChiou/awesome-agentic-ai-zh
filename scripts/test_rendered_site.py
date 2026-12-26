@@ -872,6 +872,14 @@ def _titles(html):
     return [(int(level), re.sub("<[^>]+>", "", title), bool(state)) for level, state, title in titles]
 
 
+@pytest.mark.parametrize("locale,heading", [
+    ("zh-TW", "接下來走哪一條？"), ("zh-Hans", "接下来走哪一条？"), ("en", "Which track is next?"),
+])
+def test_shared_chapters_show_the_route_choice_before_the_footer(locale, heading):
+    page = _lesson("Start", "More", "Examples", "Extra", "🧭 " + heading)
+    assert _titles(hooks.fold_sections(page, locale=locale, foundation=True))[-1] == (2, "🧭 " + heading, True)
+
+
 def test_a_long_lesson_opens_with_its_first_section_and_one_line_for_the_others():
     page = _lesson("📌 目標", "🧪 練習", "🛡 安全提醒", "🛑 先停下來", "✅ 檢查")
     html = hooks.fold_sections(page, locale="zh-TW")
@@ -1276,12 +1284,16 @@ def test_core_footers_keep_optional_lessons_in_the_sidebar(prefix: str) -> None:
     for current, following in zip(pages, pages[1:]):
         current.next_page = following
         following.previous_page = current
-    nav = SimpleNamespace(pages=pages.copy())
+    home = SimpleNamespace(url=prefix, next_page=SimpleNamespace(url=prefix + "docs/HOW_TO_USE/"))
+    pages.insert(0, home)
+    # A translated index is present in nav.pages even when nav.homepage is unset.
+    nav = SimpleNamespace(pages=pages.copy(), homepage=None if prefix else home)
     hooks.on_nav(nav, config={}, files=[])
-    (_, zero, one, training, two, skills, track_a, b1, c1, c2, rag, memory, c3, c4,
+    (_, _, zero, one, training, two, skills, track_a, b1, c1, c2, rag, memory, c3, c4,
      web, advanced, researcher, project) = pages
     assert nav.pages == pages
     # The course opens at Stage 0, so the roadmap in front of it is not a previous step.
+    assert home.next_page is zero
     assert zero.previous_page is None and zero.next_page is one
     assert one.next_page is two and two.previous_page is one
     assert two.next_page is skills and skills.next_page is track_a

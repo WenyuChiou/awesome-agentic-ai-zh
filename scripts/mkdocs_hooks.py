@@ -711,7 +711,14 @@ def on_nav(nav, *, config, files):
     # Stage 0 opens the course, and advanced design is optional. The pages next to them
     # in the menu (the roadmap and a role guide) are not a step before or after.
     if "00-foundations" in pages:
-        pages["00-foundations"].previous_page = None
+        start = pages["00-foundations"]
+        start.previous_page = None
+        # Translated indexes may not be marked as the MkDocs homepage.
+        home_url = start.url.partition("stages/")[0]
+        for page in nav.pages:
+            if page.url == home_url:
+                page.next_page = start
+                break
     if "07.5-advanced-agentic-concepts" in pages:
         pages["07.5-advanced-agentic-concepts"].next_page = None
 
@@ -1212,7 +1219,7 @@ _TERMS_HEADING = re.compile(r"<h2\b[^>]*>\s*🧩")
 # All three tracks start with these four chapters, so everyone needs their terms and exercises.
 _FOUNDATION_PAGE = re.compile(r"stages/(?:00-foundations|01-llm-basics|02-prompt-engineering|tools-and-skills)\.")
 _FOUNDATION_HEADING = re.compile(
-    r"核心名?[詞词]|[動动]手[練练][習习]|\bcore terms\b|\bhands-on exercises\b|^practice:", re.I
+    r"接下[來来]走哪一[條条]|Which track is next|核心名?[詞词]|[動动]手[練练][習习]|\bcore terms\b|\bhands-on exercises\b|^practice:", re.I
 )
 # Policies and other one-minute pages stay whole.
 _FOLD_MIN_BLOCKS = 32
@@ -1344,7 +1351,7 @@ def _fold_steps(body: str) -> str:
 
 
 def _everyone_needs(title: str) -> bool:
-    """Tell whether a section of a shared chapter holds its core terms or its exercises."""
+    """Tell whether a section of a shared chapter holds core terms, exercises or the track choice."""
     text = html_lib.unescape(re.sub(r'<a class="headerlink".*?</a>|<[^>]+>', "", title))
     return bool(_FOUNDATION_HEADING.search(_PICTOGRAPH.sub("", text).strip()))
 

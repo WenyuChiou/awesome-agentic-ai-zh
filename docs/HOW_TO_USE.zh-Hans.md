@@ -2,9 +2,9 @@
 
 # 怎么用这份教材 — 每次只改一件事
 
-这一页给要跑程序示例的读者。只用 App 的话，直接从 [A1](../branches/for-everyday-users.zh-Hans.md#reminder-practice) 开始。
+**第一次来？** 从 [Stage 0](../stages/00-foundations.zh-Hans.md) 算餐费，再看看助手怎么理解你的话。只想用手机试一次？到 [A1](../branches/for-everyday-users.zh-Hans.md#reminder-practice) 写一条聚餐提醒。
 
-第一次做练习，可以直接用现成的示例。**先跑一次，改一个地方，再跑测试看看有什么不同。**
+**想运行程序示例？** 接下来用一个例子，先跑一次，改一个地方，再运行测试看看有什么不同。
 
 ## 先认识 `starter.py`
 

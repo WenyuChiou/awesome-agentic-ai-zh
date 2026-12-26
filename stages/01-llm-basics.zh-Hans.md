@@ -4,7 +4,9 @@
 
 <a id="stage-1--llm-基础llm-basics" name="user-content-stage-1--llm-基础llm-basics"></a>
 
-如果你问 <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> <strong>Meta Muse</strong></a>“东京今天会下雨，出门要带什么？”它可能会提醒你带伞。
+“午餐我记错了，是 130 元。”助手怎么知道要把午餐的 120 元换掉？它回答时，能参考你前面列的三笔餐费。
+
+换个例子。如果你问 <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> <strong>Meta Muse</strong></a>“东京今天会下雨，出门要带什么？”它可能会提醒你带伞。
 
 助手回答问题时，靠的是**大型语言模型（Large Language Model，LLM）**。你可以把它想成助手的“大脑”。可是，它怎么会从“下雨”想到“伞”？
 
@@ -28,7 +30,7 @@
 
 模型生成文字也有点像接话。文本会先分成一小段一小段，每一段叫作**词元（Token）**。模型根据前面的内容，估计下一个词元有哪些可能、各有多大概率。系统选出一个，接到原来的文本后面，再继续选下一个。
 
-**走路线 A，读到“必修阅读”前面就好。走路线 B，多看必修阅读的前两份。** 接着回答[自我检查](#自我检查)的前四题，再去 Stage 2。后面的程序练习给路线 C，建议先做完[第一个](#第一次练习怎样开始)。
+**用现成的助手（A）**，读到“必修阅读”前，试答[自我检查](#自我检查)前四题，就能接着读 Stage 2。**请助手改程序（B）**，再看必修阅读前两份。**自己写程序（C）**，从[第一个练习](#第一次练习怎样开始)动手。
 
 <a id="三个核心词" name="user-content-三个核心词"></a>
 <a id="1-token词元" name="user-content-1-token词元"></a>
@@ -38,7 +40,7 @@
 <a id="先认识六个核心词"></a>
 ## 🧩 先认识六个核心词
 
-整理餐费时，光看“改成 130 元”，很难知道要改哪一笔。如果前面还有“午餐记错了”，意思就清楚多了。
+试着新建一个对话，只说“改成 130 元”。少了前面的餐费明细，助手还知道你指的是午餐吗？
 
 建议先看懂前三个词。第四个知道意思就好，最后两个等写程序时再回来看。
 
@@ -147,6 +149,8 @@
 ## 💻 想用程序问模型吗？（路线 C 建议先做）
 
 程序通过**应用程序接口（Application Programming Interface，API）** 向模型提问、接收回答。想试着写程序时，选一条路就好。
+
+**用聊天窗口也按这张价目表收费吗？** 下面列的是程序调用模型的 API 费用。如果只用聊天窗口，可以查看自己的聊天套餐。
 
 - 想在自己的电脑上跑，选**本地 Ollama**。不用付模型 API 费用。
 - 已经有 Anthropic 的 API 密钥，可以选**云端 Anthropic**。先看费率再运行。
@@ -370,7 +374,7 @@ print(f"input_total={total_in} output_total={total_out}")
 print(f"Estimated USD: {(total_in + 5 * total_out) / 1_000_000:.6f}")
 ```
 
-按 [Haiku 4.5 标准费率](https://platform.claude.com/docs/en/about-claude/pricing)估算，每百万词元输入 US$1、输出 US$5。最后两行是两种语言合计的用量和费用。
+这一题用 Haiku 4.5，和练习 1 的 5.5 不同。换模型时，记得同时调整费用公式里的单价。按 [Haiku 4.5 标准费率](https://platform.claude.com/docs/en/about-claude/pricing)估算，每百万词元输入 US$1、输出 US$5。最后两行是两种语言合计的用量和费用。
 
 <small>费率核查 · 2026-12-18 UTC</small>
 
@@ -1069,7 +1073,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">价格或授权</th><td>TypeSafe direct 每百万输入 token US$0.042，输出不计费。Cloudflare route 以该平台价格为准。</td></tr>
-    <tr><td>只有 Jev 1.16 享限时优惠。至 2026-12-31 UTC 为 US$0.021，2027-01-01 UTC 起为 US$0.042。</td></tr>
+    <tr><td>Jev 1.16 每百万输入 token 优惠价 US$0.021，至 2026-12-31 UTC。2027-01-01 UTC 起恢复 US$0.042，输出仍免费。</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">适合做什么</th><td>例如把来信分成退货、换货或其他，再分给对应的人（routing）。也能照评分表（rubric）打分，标出需要人工复查的信（guardrail）。</td></tr>
@@ -1351,30 +1355,28 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <table data-model-family="Hunyuan" align="center">
   <thead><tr><th scope="col">项目</th><th scope="col">内容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">当前推荐型号</th><td>Hy4 · <code>hy4</code></td></tr>
-    <tr><td>Hy4 Flash · <code>hy4-flash</code></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">当前推荐型号</th><td>Hy4 · <code>hy4</code></td></tr>
+    <tr><td>Hy4.1 Flash · <code>hy4-flash</code></td></tr>
     <tr><td>Hy3 · <code>hy3</code></td></tr>
-    <tr><td>Hy4.1 Flash · 可下载权重</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">状态</th><td>Hy4、Hy4 Flash 和 Hy3 可通过腾讯 TokenHub 使用。</td></tr>
-    <tr><td>Hy4.1 Flash 在 2026-12-22 发布权重，可以读文字和图片。想用 API 调用，先查 TokenHub 模型列表有没有它。</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">状态</th><td>Hy4、Hy4.1 Flash 和 Hy3 可通过腾讯 TokenHub 使用。</td></tr>
+    <tr><td>Hy4.1 Flash 可以读文字和图片。想在自己的设备上运行，也可以下载 2026-12-22 发布的权重。</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Context</th><td>Hy4 / Hy4 Flash · 1M（输入 960K，输出 64K）</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Context</th><td>Hy4 / Hy4.1 Flash · 1M（输入 960K，输出 64K）</td></tr>
     <tr><td>Hy3 · 256K</td></tr>
-    <tr><td>Hy4.1 Flash · 1M</td></tr>
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">价格或授权</th><td>广州区目录价，每百万 token 人民币（CNY）。依序是输入、缓存命中和输出。</td></tr>
     <tr><td>Hy4 · 6/0.30/18</td></tr>
     <tr><td>只有 Hy4 享 50% 折扣。至 2026-12-31 23:59:59（北京时间）止，之后恢复目录价。</td></tr>
-    <tr><td>Hy4 Flash · 0.50/0.02/2</td></tr>
+    <tr><td>Hy4.1 Flash · 0.50/0.02/2</td></tr>
     <tr><td>Hy3 · 1/0.25/4</td></tr>
     <tr><td>Hy4.1 Flash 权重 · Tencent Hy License 1.0</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>从图片提取字段时，用同一张图比较 Hy4 和 Hy4 Flash 的结果。</td></tr>
+    <tr><th scope="row">适合做什么</th><td>从图片提取字段时，用同一张图比较 Hy4 和 Hy4.1 Flash 的结果。</td></tr>
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">限制</th><td>旧版 <code>hy4-preview</code> 已于 2026-12-07 下线，<code>hy3-preview</code> 已于 2026-08-31 下线。</td></tr>

@@ -2,9 +2,9 @@
 
 # 怎麼用這份教材 — 每次只改一件事
 
-這一頁給要跑程式範例的讀者。只用 App 的話，直接從 [A1](../branches/for-everyday-users.md#reminder-practice) 開始。
+**第一次來？** 從 [Stage 0](../stages/00-foundations.md) 算餐費，再看看助手怎麼理解你的話。只想用手機試一次？到 [A1](../branches/for-everyday-users.md#reminder-practice) 寫一則聚餐提醒。
 
-第一次做練習，可以直接用現成的範例。**先跑一次，改一個地方，再跑測試看看有什麼不同。**
+**想跑程式範例？** 接下來用一個例子，先跑一次，改一個地方，再跑測試看看有什麼不同。
 
 ## 先認識 `starter.py`
 

@@ -2,9 +2,9 @@
 
 # How to use this curriculum — Change one thing at a time
 
-This page is for readers who run the code examples. If you only use an app, start at [A1](../branches/for-everyday-users.en.md#reminder-practice).
+**New here?** Check a meal claim in [Stage 0](../stages/00-foundations.en.md), then see how the assistant follows your instructions. For a quick phone exercise, draft a dinner reminder in [A1](../branches/for-everyday-users.en.md#reminder-practice).
 
-For your first exercise, use the example as it is. **Run it once, change one thing, then run the tests and see what is different.**
+**Want to try the code?** Run the example below, change one thing, then run the tests to see what changed.
 
 ## Meet `starter.py`
 
