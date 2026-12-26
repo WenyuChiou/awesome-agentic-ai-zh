@@ -6,9 +6,11 @@
 
 <div class="aaz-stage-start" markdown="1">
 
-你和朋友要去东京玩五天四夜。假设第三天会下雨，原本安排好的公园行程怎么办？
+和朋友去东京玩五天四夜。第三天下雨，原定的公园行程怎么改？
 
 **AI 智能体（AI Agent）** 是能照着你的目标，一步步帮你做事的 AI 系统。每做完一步，它会看结果，再决定要继续、换个做法，还是停下来问你。
+
+记错一笔餐费，助手会怎么改？你也能算算看。
 
 <div class="aaz-start-actions">
 <a class="aaz-primary" href="#expense-practice" target="_self">试着报销餐费</a>
@@ -115,7 +117,7 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> 动手练习：餐费报销
 
-假设你出差回来，要分清楚花了多少、能报销多少。打开平常用的 AI 助手，把下面这段粘贴到新对话里。没用过？选一个打得开的，例如 DeepSeek、Kimi 或 ChatGPT，免费版就行。不必上传收据或连接银行账户。
+出差花了多少？能报销多少？把下面这段粘贴到常用助手的新对话里，用免费版就能试。不必上传收据或连接银行账户。
 
 ```text
 这是我出差一天的餐费。

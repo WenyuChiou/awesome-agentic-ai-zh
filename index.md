@@ -20,6 +20,8 @@ hide:
 
 不管想用現成的 **AI Agent**、用 **Coding Agent** 改專案，還是自己寫一套流程，都能找到白話解說、第一個練習和下一步。
 
+第一次用？[從 Stage 0 試算三餐的報帳金額](stages/00-foundations.md){ target="_self" }，用手機就能練習。
+
 <div class="aaz-start-actions" markdown="1">
 
 [<span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用現成的助手寫提醒，免寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.md#reminder-practice){ .aaz-primary }

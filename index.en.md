@@ -20,6 +20,8 @@ hide:
 
 Use a ready-made **AI Agent**, change a project with a **coding agent**, or write your own workflow. Find your first exercise and next step in plain language.
 
+New here? [Check a meal claim in Stage 0](stages/00-foundations.en.md){ target="_self" } using just your phone.
+
 <div class="aaz-start-actions" markdown="1">
 
 [<span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · Use a personal agent</strong> <span class="aaz-choice-task">Let a ready-made assistant write a reminder, no code.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.en.md#reminder-practice){ .aaz-primary }

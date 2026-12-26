@@ -38,7 +38,7 @@
 
 <a id="-現在就開始"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 我該從哪裡開始？
-**第一次接觸？** 先讀 [Stage 0](stages/00-foundations.md)，認識 AI 代理人和常見用途。用手機就能練習。
+**第一次接觸？** 從 [Stage 0](stages/00-foundations.md) 認識 AI 代理人。拿起手機，試試看助手能不能算對三餐的報帳金額。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你的選擇">
 <table align="center">

@@ -6,9 +6,11 @@
 
 <div class="aaz-stage-start" markdown="1">
 
-你和朋友要去東京玩五天四夜。假設第三天會下雨，原本排好的公園行程怎麼辦？
+和朋友去東京玩五天四夜。第三天下雨，原訂的公園行程怎麼改？
 
 **AI 代理人（AI Agent）** 是能照著你的目標，一步步幫你做事的 AI 系統。每做完一步，它會看結果，再決定要繼續、換個做法，還是停下來問你。
+
+記錯一筆餐費，助手會怎麼改？你也能算算看。
 
 <div class="aaz-start-actions">
 <a class="aaz-primary" href="#expense-practice" target="_self">試一次餐費報帳</a>
@@ -115,7 +117,7 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> 動手練習：餐費報帳
 
-假設你出差回來，要分清楚花了多少、能報多少。打開平常用的 AI 助手，把下面這段貼進新對話。沒用過？ChatGPT、Gemini、Claude 選一個，免費版就行。不必上傳收據或連銀行帳戶。
+出差花了多少？能報多少？把下面這段貼進常用助手的新對話，用免費版就能試。不必上傳收據或連銀行帳戶。
 
 ```text
 這是我出差一天的餐費。

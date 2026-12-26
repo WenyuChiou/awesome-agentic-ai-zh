@@ -6,9 +6,11 @@
 
 <div class="aaz-stage-start" markdown="1">
 
-You and a friend are planning five days and four nights in Tokyo. Suppose it rains on day three. What could you do instead of going to the park?
+You and a friend have five days and four nights in Tokyo. If it rains on day three, what could replace the park visit?
 
 An **AI agent** is a system that works toward a goal you give it. After each step, it looks at the result and decides whether to continue, try something else, or stop and ask you.
+
+What if you got one meal wrong? Check the math yourself.
 
 <div class="aaz-start-actions">
 <a class="aaz-primary" href="#expense-practice" target="_self">Try a meal expense report</a>
@@ -115,7 +117,7 @@ The venue and date are enough to look up hours. Before you hand over your itiner
 
 ## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Practice: Meal costs
 
-After a work trip, you need to know what you spent and what you can claim. Paste this into a new chat with your usual assistant. New to this? Use the free plan of ChatGPT, Gemini or Claude. No receipts or bank account needed.
+What did you spend on your trip? How much can you claim? Paste this into a new chat with your usual assistant. A free account is enough. No receipts or bank account needed.
 
 ```text
 Meals on my work trip

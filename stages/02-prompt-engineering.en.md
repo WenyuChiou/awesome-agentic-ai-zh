@@ -125,7 +125,7 @@ need to verify.
 
 Want the assistant to look things up online? [The next chapter](#next-steps) covers tools.
 
-**Extension · Which change helps?** A trip can be planned many ways. Support messages get fixed labels, so you can check the answers. Exercises 2 and 3 compare examples with a new rule on the same six messages. On Track B or C, try both. On Track A, go straight to [the next chapter](#next-steps).
+**Extension · Did it help?** Many itineraries work. To score your prompts, try six support messages with known labels. Exercises 2 and 3 compare adding examples with adding a rule. Try both on B or C. On A, skip to [the next chapter](#next-steps).
 
 **Optional code** Try the four-part request below. Does “I was charged twice” get the label `billing`?
 

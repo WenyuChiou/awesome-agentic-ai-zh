@@ -4,7 +4,9 @@
 
 <a id="stage-1--llm-basics" name="user-content-stage-1--llm-basics"></a>
 
-If you ask <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> <strong>Meta Muse</strong></a> “It’s going to rain in Tokyo. What should I pack?” it might suggest an umbrella.
+“I got lunch wrong. It was TWD 130.” How does the assistant know to replace the 120 you listed for lunch? It can refer back to the three meals in the conversation.
+
+The same idea helps with travel plans. If you ask <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> <strong>Meta Muse</strong></a> “It’s going to rain in Tokyo. What should I pack?” it might suggest an umbrella.
 
 A **Large Language Model (LLM)** helps the assistant answer. Think of it as the assistant’s brain. How does it get from “rain” to “umbrella”?
 
@@ -28,7 +30,7 @@ You might finish that sentence with “your keys,” “your phone” or “your
 
 A model generates text a bit like finishing that sentence. Each piece of text the model handles is called a **token**. Given the text so far, the model estimates the probability of each possible next token. The system picks one, adds it to the text and repeats the process.
 
-**On Track A, stop at “Required reading”. On Track B, read its first two items too.** Then try the first four questions in the [self-check](#self-check) and go to Stage 2. On Track C, go on to the coding exercises and start with [the first one](#how-do-i-start-the-first-exercise).
+**Using an assistant (A)?** Read up to “Required reading”, try the first four [self-check](#self-check) questions, then go to Stage 2. **Having an assistant edit code (B)?** Read the first two required items too. **Writing code yourself (C)?** Try [the first exercise](#how-do-i-start-the-first-exercise).
 
 <a id="three-core-terms" name="user-content-three-core-terms"></a>
 <a id="1-token" name="user-content-1-token"></a>
@@ -38,7 +40,7 @@ A model generates text a bit like finishing that sentence. Each piece of text th
 <a id="six-core-terms"></a>
 ## 🧩 Six core terms
 
-If someone says “Change it to 130,” which expense should you edit? It helps if the line above says “I got the lunch amount wrong.”
+Start a fresh chat and say only “Change it to 130.” Without the list of meals, can the assistant tell you mean lunch?
 
 Start with the first three terms. Get the idea of the fourth. Save the last two for when you write code.
 
@@ -371,7 +373,7 @@ print(f"input_total={total_in} output_total={total_out}")
 print(f"Estimated USD: {(total_in + 5 * total_out) / 1_000_000:.6f}")
 ```
 
-At [standard Haiku 4.5 rates](https://platform.claude.com/docs/en/about-claude/pricing), a million tokens cost US$1 for input or US$5 for output. The last two lines show usage and estimated cost for both languages combined.
+This exercise uses Haiku 4.5. Exercise 1 uses 5.5. If you switch models, update the rates in the calculation too. At [standard Haiku 4.5 rates](https://platform.claude.com/docs/en/about-claude/pricing), a million tokens cost US$1 for input or US$5 for output. The last two lines show usage and estimated cost for both languages combined.
 
 <small>Rates checked · 2026-12-18 UTC</small>
 

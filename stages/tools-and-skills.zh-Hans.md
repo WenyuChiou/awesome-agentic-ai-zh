@@ -4,9 +4,9 @@
 
 <!-- freshness: canonical=stages/tools-and-skills.md; verified_on=2026-12-22; scope=skills,connectors,mcp,memory,availability; max_age_days=90 -->
 
-今晚想煮番茄炒蛋。家里的蛋过期了吗？路口超市几点关门？助手再聪明，也不会自己知道。
+今晚要做番茄炒蛋。路口超市几点关门？冰箱里的蛋过期了吗？
 
-可以把助手想成来家里帮忙煮饭的人。他会做菜，但是要有锅子、柜子的钥匙和你家的食谱，还要记得你不吃辣。这一章就在讲这几样东西。
+助手能用**搜索工具**查商家公布的营业时间。可蛋盒上的日期，得请你念给它听，或拍张照给它看。
 
 **三条路线都会用到这些观念。**
 
@@ -241,7 +241,7 @@ description: >-
 <a id="next-steps"></a>
 ## 🧭 接下来走哪一条？
 
-观念都一样，只是动手的地方不同。
+想用手机办事、请助手改文件，还是自己写程序？选一件你想做的事就好。
 
 - **[路线 A · 用 Personal Agent](../branches/for-everyday-users.zh-Hans.md)**　现成的个人助手，用手机就能做，约 2 周。选连接器、管好权限，把常做的事存成 Skill。最后串出“约一次聚餐”。
 - **[路线 B · 用 Coding Agent](../tracks/cli/A1-cli-intro.zh-Hans.md)**　要用电脑，不用先会写程序，约 8–10 周。请助手改文件、跑测试、接工具。最后把一个需求做到可以合并。

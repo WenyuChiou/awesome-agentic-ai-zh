@@ -38,7 +38,7 @@
 
 <a id="-现在就开始"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 我该从哪里开始？
-**第一次接触？** 先读 [Stage 0](stages/00-foundations.zh-Hans.md)，认识 AI 智能体和常见用途。用手机就能练习。
+**第一次接触？** 从 [Stage 0](stages/00-foundations.zh-Hans.md) 认识 AI 智能体。拿起手机，试试助手能不能算对三餐的报销金额。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你的选择">
 <table align="center">

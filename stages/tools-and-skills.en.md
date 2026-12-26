@@ -4,9 +4,9 @@
 
 <!-- freshness: canonical=stages/tools-and-skills.md; verified_on=2026-12-22; scope=skills,connectors,mcp,memory,availability; max_age_days=90 -->
 
-You’d like to make tomato and egg stir-fry tonight. Have the eggs at home expired? When does the corner supermarket close? However smart your assistant is, it can’t know these things by itself.
+You’re making tomato and egg stir-fry tonight. When does the corner supermarket close? Have the eggs in your fridge expired?
 
-Think of the assistant as someone who comes to your home to help cook. They know how to cook. They still need pots, the key to the cupboard and your family recipes, and they need to remember that you don’t eat spicy food. This chapter is about those things.
+With a **search tool**, the assistant can look up the store’s posted hours. To check the date on your carton, it needs you to read the label or share a photo.
 
 **All three tracks use these ideas.**
 
@@ -269,7 +269,7 @@ All optional. Handy when you write a Skill or connect an account.
 <a id="next-steps"></a>
 ## 🧭 Which track is next?
 
-The ideas are the same. Only the place where you work is different.
+Would you like to get something done on your phone, have an assistant edit files, or write the code yourself? Pick one.
 
 - **[Track A · Use a personal agent](../branches/for-everyday-users.en.md)** A ready-made assistant. A phone is enough. About 2 weeks. Choose connectors, manage permissions and save what you often do as Skills. At the end, you’ll plan a dinner with friends from start to finish.
 - **[Track B · Use a coding agent](../tracks/cli/A1-cli-intro.en.md)** You need a computer, but you don’t have to know how to code. About 8–10 weeks. Have an assistant change files, run tests and connect tools. At the end, you’ll take one request all the way to a merge.

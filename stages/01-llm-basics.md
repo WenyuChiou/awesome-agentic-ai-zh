@@ -4,7 +4,9 @@
 
 <a id="stage-1--llm-基礎llm-basics" name="user-content-stage-1--llm-基礎llm-basics"></a>
 
-如果你問 <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> <strong>Meta Muse</strong></a>「東京今天會下雨，出門要帶什麼？」它可能會提醒你帶傘。
+「午餐我記錯了，是 130 元。」助手怎麼知道要把午餐的 120 元換掉？它回答時，能參考你前面列的三筆餐費。
+
+換個例子。如果你問 <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> <strong>Meta Muse</strong></a>「東京今天會下雨，出門要帶什麼？」它可能會提醒你帶傘。
 
 助手回答問題時，靠的是**大型語言模型（Large Language Model，LLM）**。你可以把它想成助手的「大腦」。可是，它怎麼會從「下雨」想到「傘」？
 
@@ -28,7 +30,7 @@
 
 模型產生文字也有點像接話。文字會先分成一小段一小段，每一段叫作**詞元（Token）**。模型根據前面的內容，估計下一個詞元有哪些可能、各有多大機率。系統選出一個，接到原來的文字後面，再繼續選下一個。
 
-**走路線 A，讀到「必修閱讀」前面就好。走路線 B，多看必修閱讀的前兩份。** 接著回答[自我檢查](#自我檢查)的前四題，再去 Stage 2。後面的程式練習給路線 C，建議先做完[第一個](#第一次練習怎麼開始)。
+**用現成的助手（A）**，讀到「必修閱讀」前，試答[自我檢查](#自我檢查)前四題，就能接著讀 Stage 2。**請助手改程式（B）**，再看必修閱讀前兩份。**自己寫程式（C）**，從[第一個練習](#第一次練習怎麼開始)動手。
 
 <a id="三個核心詞" name="user-content-三個核心詞"></a>
 <a id="1-token詞元" name="user-content-1-token詞元"></a>
@@ -38,7 +40,7 @@
 <a id="先認識六個核心詞"></a>
 ## 🧩 先認識六個核心詞
 
-整理餐費時，光看「改成 130 元」，很難知道要改哪一筆。如果前面還有「午餐記錯了」，意思就清楚多了。
+試著開一個新對話，只說「改成 130 元」。少了前面的餐費明細，助手還知道你指的是午餐嗎？
 
 建議先看懂前三個詞。第四個知道意思就好，最後兩個等寫程式時再回來看。
 
@@ -370,7 +372,7 @@ print(f"input_total={total_in} output_total={total_out}")
 print(f"Estimated USD: {(total_in + 5 * total_out) / 1_000_000:.6f}")
 ```
 
-按 [Haiku 4.5 標準費率](https://platform.claude.com/docs/en/about-claude/pricing)試算，每百萬詞元輸入 US$1、輸出 US$5。最後兩行是兩種語言合計的用量和費用。
+這一題用 Haiku 4.5，和練習 1 的 5.5 不同。換模型時，記得更新計費公式裡的單價。按 [Haiku 4.5 標準費率](https://platform.claude.com/docs/en/about-claude/pricing)試算，每百萬詞元輸入 US$1、輸出 US$5。最後兩行是兩種語言合計的用量和費用。
 
 <small>費率查核 · 2026-12-18 UTC</small>
 

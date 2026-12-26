@@ -36,7 +36,7 @@ Rain ruins your park plans. The agent can check museum hours and prices. Even wi
 
 <a id="-start-now"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> Where should I start?
-**New here?** [Stage 0](stages/00-foundations.en.md) introduces AI agents and their uses. A phone is enough.
+**New here?** Meet AI agents in [Stage 0](stages/00-foundations.en.md). Check a meal claim on your phone.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Your choice">
 <table align="center">
