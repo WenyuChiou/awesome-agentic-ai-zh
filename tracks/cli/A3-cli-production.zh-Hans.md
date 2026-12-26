@@ -332,7 +332,7 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 
 - **Claude Code**　在 Claude Code 的对话里输入 `/remote-control`，用手机的 Claude App 扫 QR code。要有付费方案，只有 API 密钥不能用。[官方说明](https://code.claude.com/docs/en/remote-control)
 - **Codex**　打开 ChatGPT 桌面版的 **Settings → Connections → Control this Mac or PC**，用手机扫 QR code。官方步骤写的是 iOS 版 ChatGPT。[官方说明](https://learn.chatgpt.com/docs/mobile)
-- **Antigravity**　手机装 Antigravity App，选 **Remote Control** 连到自己的电脑。欧洲经济区、英国和瑞士还不能用。[官方说明](https://antigravity.google/docs/mobile/overview/)
+- **Antigravity**　先在电脑开启：桌面版到 **Settings → Environments → Remote Control** 打开，或在 CLI 里输入 `/remote-control`。再用手机的 Antigravity App 扫 QR code，两边要登录同一个 Google 账号。欧洲经济区、英国和瑞士还不能用。[设置步骤](https://antigravity.google/docs/mobile/getting-started/) · [适用地区](https://antigravity.google/docs/mobile/overview/)
 
 **电脑要开着，也要联网。** 上面三种都是在你的电脑上做事，电脑一睡着就停住。想关掉电脑，就改用它们的云端版，工作会在厂商的机器上跑。用公司账号的话，可能要管理员先开启。
 

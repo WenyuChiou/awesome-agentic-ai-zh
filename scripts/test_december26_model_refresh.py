@@ -52,10 +52,12 @@ def test_phone_section_stays_closed_and_links_each_official_guide(locale: str) -
     for url in (
         "https://code.claude.com/docs/en/remote-control",
         "https://learn.chatgpt.com/docs/mobile",
+        "https://antigravity.google/docs/mobile/getting-started/",
         "https://antigravity.google/docs/mobile/overview/",
     ):
         assert url in section
-    assert "`/remote-control`" in section and "2026-12-26 UTC" in section
+    # Claude Code and Antigravity both have to be turned on at the computer first.
+    assert section.count("`/remote-control`") == 2 and "2026-12-26 UTC" in section
 
 
 def test_december_reports_and_dates_match_across_languages() -> None:
