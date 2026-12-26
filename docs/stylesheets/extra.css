@@ -1773,11 +1773,6 @@ body :is(.md-header, .md-tabs) {
 .md-typeset details.model-family table[data-model-family] thead th:first-child {
   width: 25%;
 }
-@media (min-width: 375px) and (max-width: 700px) {
-  /* Wide enough for 目前推薦型號 on one line. Narrower phones and English pages
-     keep 25%, or the content column gets too narrow for a whole English word. */
-  :lang(zh) .md-typeset details.model-family table[data-model-family] thead th:first-child { width: 7.6em; }
-}
 .md-typeset details.model-family table[data-model-family] th {
   min-width: 4rem;
 }
@@ -1918,6 +1913,20 @@ body :is(.md-header, .md-tabs) {
 @media screen and (max-width: 700px) {
   .md-typeset table[data-reading-table]:not([class]) :is(th, td, td a, th a) { overflow-wrap: anywhere; }
   .md-typeset table[data-reading-table]:not([class]) th[scope="rowgroup"] { min-inline-size: 0; }
+  /* A model has one field name per group, no empty gutter beside long IDs. */
+  .md-typeset details.model-family table[data-model-family][data-reading-table="2"],
+  .md-typeset details.model-family table[data-model-family][data-reading-table="2"] :is(tbody, tr, th, td) {
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    text-align: start;
+  }
+  .md-typeset details.model-family table[data-model-family][data-reading-table="2"] th[scope] {
+    background: var(--aaz-paper, var(--md-code-bg-color));
+  }
+  .md-typeset table[data-reading-catalog][data-reading-table="5"] td:first-of-type:has(a) > [data-reading-label] {
+    display: none;
+  }
   /* Every table is as wide as the text around it, even when its cells are short. */
   .md-typeset .md-typeset__table:has(> table[data-reading-table]) {
     box-sizing: border-box;
@@ -1945,6 +1954,7 @@ body :is(.md-header, .md-tabs) {
     inline-size: 100%;
     text-align: start;
   }
+  .md-typeset table[data-model-family][data-reading-table="2"] thead,
   .md-typeset table[data-reading-table]:not([data-reading-table="2"]) thead {
     position: absolute;
     width: 1px;

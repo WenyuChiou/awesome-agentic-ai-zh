@@ -17,11 +17,11 @@
 
 在 GitHub 的文件页按 **Download raw file** 就能下载单一文件。这里的邮件、报价单和商品页都是虚构的，两个专题都不用连公司账号。
 
-先看信，再查商品页。把两边的数字放在一起比，自己确认过才改表，最后写周报。
+助手读邮件、查商品页，把官网价和供应商报价分两栏。**你也算一次含运费的总价。** 如果和助手算的不同，先别改表。
 
-![助手先读邮件、查商品页，再比一比含运费的价格。你核对数字后，助手才改 Excel、写三行周报。数字对不上，就先不改表。](resources/diagrams/quote-to-report.zh-Hans.png)
+![读邮件、查价、比含运费的总价。你核对计算后，才能改 Excel、写三行周报。](resources/diagrams/quote-to-report.zh-Hans.png)
 
-助手不能改文件？图里“改表格”那一步就由你自己填。
+**路线 A、B** 两轮都更新同一份 Excel。助手不能改文件就自己填。每轮各存一份副本和一份三行周报。
 
 <a id="track-a-project"></a>
 <a id="track-a-capstone--cli-power-user"></a>

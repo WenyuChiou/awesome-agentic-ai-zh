@@ -8,13 +8,13 @@
 
 <!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-12-16; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
 
-再問一次 C2 星光館的開館時間和票價。答「週二上午 9 點開，公告沒寫票價」，才算兩題都對。
+重問 C2 的兩題。星光館週二上午 9 點開，公告沒寫票價。
 
 ## 🧭 這一關在做什麼（先定位）
 
-查開館時間，對照公告就知道答案對不對。要是還得替你寄信呢？
+開館時間能查公告。怎麼確認信只寄了一次？
 
-**研究助理**查三個來源，寫成摘要，等你核准才寄給同事。假如信剛寄出，程式就中斷了，重跑會不會多寄一封？
+**研究助理**查三個來源、寫摘要，等你核准才寄給同事。寄出後程式就中斷，重跑會多寄一封嗎？
 
 核對來源、核准和寄送紀錄，讓助手可測、可看、可停、可恢復。這稱為 **Agent Production Engineering（Agent 上線工程）**。
 
@@ -501,9 +501,10 @@ cd ../../..
 <a id="-精選-projects範本--sdk--工具-collection"></a>
 ## 🎯 精選 Projects
 
-助手沒等核准就寄出摘要。照 [Google Agent Development Kit（ADK）範例](https://adk.dev/evaluate/)比對紀錄，少了哪一步？
+- **沒等核准就寄了？** 看 [Google Agent Development Kit（ADK）範例](https://adk.dev/evaluate/)，找出漏掉的步驟。
+- **改完要重測？** 用 [promptfoo](https://github.com/promptfoo/promptfoo) 跑同一組題目。
 
-按用途選，星等不是 GitHub stars。先做好單 Agent 基準，再比較 OpenAI Responses Multi-agent 和 Google Antigravity。這兩項的三星依文件教學價值評分，未實跑 API。
+星等不是 GitHub stars。先做單 Agent 基準，再比 OpenAI Responses Multi-agent 和 Google Antigravity。兩者的三星依文件教學價值評定，未實跑 API。
 
 <table align="center">
   <thead>

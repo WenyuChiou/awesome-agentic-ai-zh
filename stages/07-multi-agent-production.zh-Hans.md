@@ -8,13 +8,13 @@
 
 <!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-12-16; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
 
-再问一次 C2 星光馆的开馆时间和票价。答“周二上午 9 点开，公告没写票价”，才算两题都对。
+重问 C2 的两题。星光馆周二上午 9 点开，公告没写票价。
 
 ## 🧭 这一关在做什么（先定位）
 
-查开馆时间，对照公告就知道答案对不对。要是还得替你发邮件呢？
+开馆时间能查公告。怎么确认邮件只发了一次？
 
-**研究助理**查三个来源，写成摘要，等你批准才发给同事。如果邮件刚发出，程序就中断了，重跑会不会多发一封？
+**研究助理**查三个来源、写摘要，等你批准才发给同事。发送后程序中断，重跑会多发一封吗？
 
 核对来源、批准和发送记录，让助手可测、可看、可停、可恢复。这称为 **Agent Production Engineering（Agent 上线工程）**。
 
@@ -37,8 +37,8 @@
 | 你现在卡在哪里 | 先做什么 | 你要拿出的证据 |
 |:---|:---|:---|
 | 不知道摘要算不算成功 | 先写固定案例与成功条件 | 可重跑的检查结果 |
-| 出错时不知道坏在哪一步 | 记录每一步、错误、时间与成本 | 一次完整做事记录 |
-| 会发邮件、付款、删除或写入数据 | 在动作前停下来问人，并先保存进度 | 谁同意了，以及要从哪里继续 |
+| 找不到出错的步骤 | 记录每一步、错误、时间与成本 | 完整操作记录 |
+| 会发邮件、付款、删除或写入数据 | 先保存进度，再请人批准 | 谁同意了，以及要从哪里继续 |
 | 前三项都能重跑并通过 | 才交给别人使用 | 系统是否正常、怎么停止、怎么回到旧版 |
 
 </div>
@@ -501,9 +501,10 @@ cd ../../..
 <a id="-精选-projects范本--sdk--工具-collection"></a>
 ## 🎯 精选 Projects
 
-助手没等批准就发了摘要。按 [Google Agent Development Kit（ADK）示例](https://adk.dev/evaluate/)核对记录，少了哪一步？
+- **没等批准就发了？** 看 [Google Agent Development Kit（ADK）示例](https://adk.dev/evaluate/)，核对步骤。
+- **要重测？** 用 [promptfoo](https://github.com/promptfoo/promptfoo) 重跑原题。
 
-按用途选，星级不是 GitHub stars。先做好单 Agent 基准，再比较 OpenAI Responses Multi-agent 和 Google Antigravity。这两项的三星依文档教学价值评分，未实跑 API。
+星级不是 GitHub stars。先做单 Agent 基准，再比 OpenAI Responses Multi-agent 和 Google Antigravity。两者的三星依文档教学价值评定，未实跑 API。
 
 <table align="center">
   <thead>

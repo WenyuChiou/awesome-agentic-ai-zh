@@ -13,9 +13,9 @@ Try the two C2 questions again. Starlight Museum opens at 9 a.m. on Tuesdays. Th
 <a id="-what-this-stage-does-start-here"></a>
 ## 🧭 What this stop does (start here)
 
-A notice can confirm the hours. How do you check an email was sent only once?
+Opening hours are easy to verify. How do you check an email went out just once?
 
-A **research assistant** checks three sources, drafts a summary and waits for approval to email it to colleagues. If it stops just after sending, will a restart send a duplicate?
+A **research assistant** checks three sources, drafts a summary and waits for approval to email colleagues. If it stops just after sending, will restarting send a duplicate?
 
 Check the sources, approval and delivery records. **Agent Production Engineering** lets you test, observe, stop and **resume** the work.
 
@@ -500,9 +500,10 @@ Do not copy one SOTA score into the page as a permanent fact. Release decisions 
 <a id="-featured-projects"></a>
 ## 🎯 Curated projects
 
-The assistant sent the summary without asking. Use [Google’s Agent Development Kit (ADK) example](https://adk.dev/evaluate/) to compare the log with the expected steps. What’s missing?
+- **Sent without approval?** Trace the missed step in [Google’s Agent Development Kit (ADK) example](https://adk.dev/evaluate/).
+- **Retesting?** Rerun the same cases with [promptfoo](https://github.com/promptfoo/promptfoo).
 
-Choose by purpose. These ratings are separate from GitHub stars. Try OpenAI Responses Multi-agent and Google Antigravity after a single-Agent baseline. Their ratings reflect documented teaching value; they haven't been run against live APIs.
+Ratings differ from GitHub stars. Compare OpenAI Responses Multi-agent and Google Antigravity after a single-Agent baseline. Their ratings reflect documented teaching value and they haven't been run against live APIs.
 
 <table align="center">
   <thead>
