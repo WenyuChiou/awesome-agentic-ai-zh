@@ -225,7 +225,7 @@
 <thead><tr><th scope="col">用途</th><th scope="col">入口</th><th scope="col">什麼時候用？</th></tr></thead>
 <tbody>
 <tr><th nowrap scope="rowgroup" rowspan="3" align="center" valign="middle">開始</th><td><a href="resources/setup-guide.md">零基礎設定指南</a><br>⭐⭐⭐⭐⭐</td><td>第一次安裝工具</td></tr>
-<tr><td><a href="docs/HOW_TO_USE.md">寫程式的練習怎麼做（路線 C）</a><br>⭐⭐⭐⭐⭐</td><td>準備做第一個練習</td></tr>
+<tr><td><a href="docs/HOW_TO_USE.md">怎麼用這份學習地圖？</a><br>⭐⭐⭐⭐⭐</td><td>準備做第一個練習</td></tr>
 <tr><td><a href="PROGRESS.md">學習進度表</a><br>⭐⭐⭐⭐</td><td>記下進度，找下一站</td></tr>
 </tbody>
 <tbody>
