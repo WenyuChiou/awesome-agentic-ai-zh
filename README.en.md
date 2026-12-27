@@ -224,7 +224,7 @@ New word? See the [glossary](resources/glossary.en.md). First install? Use the [
 <thead><tr><th scope="col">Purpose</th><th scope="col">Resource</th><th scope="col">When to use it</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Start</th><td><a href="resources/setup-guide.en.md">Setup guide</a><br>⭐⭐⭐⭐⭐</td><td>Install tools</td></tr>
-<tr><td><a href="docs/HOW_TO_USE.en.md">How to do Track C exercises</a><br>⭐⭐⭐⭐⭐</td><td>Your first exercise</td></tr>
+<tr><td><a href="docs/HOW_TO_USE.en.md">How to use this roadmap</a><br>⭐⭐⭐⭐⭐</td><td>Your first exercise</td></tr>
 <tr><td><a href="PROGRESS.en.md">Progress tracker</a><br>⭐⭐⭐⭐</td><td>Save your place</td></tr>
 </tbody>
 <tbody>

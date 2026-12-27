@@ -225,7 +225,7 @@
 <thead><tr><th scope="col">用途</th><th scope="col">入口</th><th scope="col">什么时候用？</th></tr></thead>
 <tbody>
 <tr><th nowrap scope="rowgroup" rowspan="3" align="center" valign="middle">开始</th><td><a href="resources/setup-guide.zh-Hans.md">零基础设置指南</a><br>⭐⭐⭐⭐⭐</td><td>第一次安装工具</td></tr>
-<tr><td><a href="docs/HOW_TO_USE.zh-Hans.md">写代码的练习怎么做（路线 C）</a><br>⭐⭐⭐⭐⭐</td><td>准备做第一个练习</td></tr>
+<tr><td><a href="docs/HOW_TO_USE.zh-Hans.md">怎么用这份学习地图？</a><br>⭐⭐⭐⭐⭐</td><td>准备做第一个练习</td></tr>
 <tr><td><a href="PROGRESS.zh-Hans.md">学习进度表</a><br>⭐⭐⭐⭐</td><td>记下进度，找下一站</td></tr>
 </tbody>
 <tbody>
