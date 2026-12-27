@@ -2,22 +2,22 @@
 
 # 怎么用这份学习地图？
 
-第一次接触 AI Agent，可以从一件你常做的事开始。像是每周整理信件、跟朋友约时间，或是出门买菜前，先看看家里还缺哪些食材。
+第一次接触 AI Agent？可以从一件常做的事开始，比如约朋友吃饭，或看看晚餐还缺哪些食材。
 
-## 从哪里开始？
+## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 从哪里开始？
 
 | 入口 | 想先试什么？ |
-| --- | --- |
-| [基础](../stages/00-foundations.zh-Hans.md) | **共同基础（Stage 0–3）**　从核对一笔餐费开始，了解 AI 代理人怎么做事。 |
-| [A1](../branches/for-everyday-users.zh-Hans.md#reminder-practice) | **路线 A**　用手机请个人助手写一条聚餐提醒。 |
-| [B1](../tracks/cli/A1-cli-intro.zh-Hans.md) | **路线 B**　请 Codex 或 Antigravity 改一行购物清单的说明，再还原。 |
-| [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) | **路线 C**　自己写助手，看看程序怎么把工具查到的结果交给模型。 |
+| :---: | --- |
+| [<img class="course-symbol" src="../resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""><br>Stage&nbsp;0](../stages/00-foundations.zh-Hans.md) | **共同基础（Stage 0–3）**　从核对一笔餐费开始，了解 AI 代理人怎么做事。 |
+| [<img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""><br>A1](../branches/for-everyday-users.zh-Hans.md#reminder-practice) | **路线 A**　用手机请个人助手写一条聚餐提醒。 |
+| [<img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""><br>B1](../tracks/cli/A1-cli-intro.zh-Hans.md) | **路线 B**　请 Codex 或 Antigravity 改一行购物清单的说明，再还原。 |
+| [<img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""><br>C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) | **路线 C**　自己写助手，看看程序怎么把工具查到的结果交给模型。 |
 
-如果你平常就用 ChatGPT 或 Meta Muse，也可以直接试试下面这个例子。用手机就能做。
+手边有 ChatGPT 或 Meta Muse？用手机就可以试试下面这道题。
 
-## 今晚吃什么？
+## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> 今晚吃什么？
 
-假设你想做番茄炒蛋，正要出门买菜。可以把这段话粘贴给助手。
+准备出门买菜时，你可以这样问助手。
 
 ```text
 今晚想做番茄炒蛋。
@@ -26,11 +26,11 @@
 调味料请另外列。
 ```
 
-看看清单上有没有番茄。家里已经有鸡蛋了，助手还叫你买吗？
+清单上有番茄吗？如果家里只有番茄，这次该买什么？
 
-如果家里只有番茄，答案就得跟着变。再换一道菜，你还是会先看食谱、对照家里的食材，再列出缺的东西。把这几步写成一份助手下次能照着做的说明，就是一个简单的 **技能（Skill）**。[Stage 3](../stages/tools-and-skills.zh-Hans.md#step-card) 会带你试一次。
+换道菜也一样。先看食谱，对照家里有的食材，再列出缺的。把这几步写下来，让助手下次也能照着做，就是一个简单的 **技能（Skill）**。[去 Stage 3 试试看](../stages/tools-and-skills.zh-Hans.md#step-card)。
 
-## 读到不懂的地方，怎么问？
+## <img class="course-symbol" src="../resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> 读到不懂的地方，怎么问？
 
 你可以把看不懂的那段教材和这段话一起粘贴给助手。只用公开或虚构的内容。
 
@@ -42,15 +42,15 @@
 等我答完，再给我提示。
 ```
 
-想多试几题，可以[请 AI 陪你练](../resources/study-plan.zh-Hans.md)。每一步大约要 10 分钟。有 20 分钟，就能练两步。下次想接着做，可以把答案和还想问的事存进备忘录。读到哪一章，可以记在[学习进度表](../PROGRESS.zh-Hans.md)。
+也可以[请 AI 陪你练](../resources/study-plan.zh-Hans.md)。10 分钟练一步，20 分钟练两步。读到哪里，可以记在[学习进度表](../PROGRESS.zh-Hans.md)。
 
-## 怎么知道自己学会了？
+## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> 怎么知道自己学会了？
 
 试着换个场景。假设你要去露营，朋友已经带了帐篷，助手却把帐篷列在购物清单里。你会请它再核对什么？
 
 如果你想到“先问大家带了什么，再跟露营用品清单比一比”，就已经把今晚买菜的方法用在另一件事上了。
 
-## 路线 C 选读
+## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> 路线 C 选读
 
 想自己写助手的话，可以从这个示例开始。在 C1，你会让程序查出台北和纽约的人口，再算出两地的人口比例。数字来自练习内置的数据，不能当成最新统计。
 
@@ -101,13 +101,13 @@ python starter.py
 如果查不到数据，该再试一次，还是停下来问你？[C3（Workflow Graph／Agent Framework）](../stages/04-agent-frameworks.zh-Hans.md) 会带你画出分岔，再用框架接起来。接着可以学[怎么限制助手的操作](../stages/harness-and-loop.zh-Hans.md)和[怎么找出多余的步骤](../stages/review-and-trim.zh-Hans.md)，最后到 [C4](../stages/07-multi-agent-production.zh-Hans.md) 检查结果，练习从中断的地方继续。
 
 <details markdown="1">
-<summary>⏱️ 查看练习时间安排</summary>
+<summary><img class="course-symbol" src="../resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> 查看练习时间安排</summary>
 
 练习时间可以自己安排。今天如果只够跑完原本的测试，可以记下打算改哪一行，下次就从那里开始。
 
 </details>
 
-## 如果卡住
+## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> 如果卡住
 
 看不懂助手的回答，可以请它指出根据哪一句话做判断，再回头对照原文。
 

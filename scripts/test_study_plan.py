@@ -44,6 +44,9 @@ def test_study_plan_is_readable_without_scripting(suffix, tmp_path):
     # Every step must be available on its own, including the last one.
     topics = re.findall(r"<h2\b[^>]*>.*?</h2>\s*<p>(.*?)</p>\s*<ol>(.*?)</ol>", guide, re.S)
     assert len(topics) == guide.count("<h2") == 4
+    assert re.findall(r'^## <img class="course-symbol" src="[^"]+/([a-z-]+)\.webp"', text, re.M) == [
+        "everyday-users", "reading", "check", "tools", "prompt",
+    ]
     for (example, tasks), slug in zip(topics, (
         "../stages/tools-and-skills",
         "../stages/01-llm-basics",
@@ -139,7 +142,18 @@ def test_planner_in_chromium(suffix, tmp_path):
         document.addEventListener("DOMContentLoaded", async () => {
           try {
             const card = document.querySelector(".study-card");
-            const [, start, time] = card.querySelectorAll("select");
+            const [topic, start, time] = card.querySelectorAll("select");
+            for (const [i, heading] of document.querySelectorAll(".study-guide > h2").entries()) {
+              topic.selectedIndex = i;
+              topic.dispatchEvent(new Event("change", {bubbles: true}));
+              const original = heading.querySelector("img");
+              const picture = card.querySelector(".study-result img");
+              if (!original || !picture || picture.src !== original.src || picture.alt !== "") {
+                throw Error("topic picture " + i);
+              }
+            }
+            topic.selectedIndex = 0;
+            topic.dispatchEvent(new Event("change", {bubbles: true}));
             const [today, next] = card.querySelectorAll("button");
             const third = document.querySelector(".study-guide > ol li:nth-child(3)").textContent.trim();
             let copied;
@@ -152,6 +166,7 @@ def test_planner_in_chromium(suffix, tmp_path):
             today.click();
             await Promise.resolve();
             const result = card.querySelector(".study-result");
+            if (copied.includes(".webp") || copied.includes("<img")) throw Error("image in prompt");
             if (result.querySelector("ol").start !== 3 || !copied.includes(third) ||
                 !result.querySelector("strong").textContent.includes("10 ")) throw Error("standalone step");
 

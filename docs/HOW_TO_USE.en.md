@@ -2,22 +2,22 @@
 
 # How to use this roadmap
 
-New to AI agents? Start with something you already do, like sorting your weekly email, finding a time to meet friends, or figuring out what to buy for dinner.
+New to AI agents? Start with something familiar, like planning dinner with friends or checking what you need to buy.
 
-## Where should I start?
+## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Where should I start?
 
 | Start | What would you like to try? |
-| --- | --- |
-| [Basics](../stages/00-foundations.en.md) | **Stages 0–3** See how an AI agent works by checking a meal expense. |
-| [A1](../branches/for-everyday-users.en.md#reminder-practice) | **Track A** Ask a personal assistant on your phone to write a dinner reminder. |
-| [B1](../tracks/cli/A1-cli-intro.en.md) | **Track B** Have Codex or Antigravity change one line in the shopping list instructions, then undo it. |
-| [C1](../stages/03-tool-use-and-hello-agent.en.md) | **Track C** Build your own agent and see how a program passes a tool result back to the model. |
+| :---: | --- |
+| [<img class="course-symbol" src="../resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""><br>Stage&nbsp;0](../stages/00-foundations.en.md) | **Stages 0–3** See how an AI agent works by checking a meal expense. |
+| [<img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""><br>A1](../branches/for-everyday-users.en.md#reminder-practice) | **Track A** Ask a personal assistant on your phone to write a dinner reminder. |
+| [<img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""><br>B1](../tracks/cli/A1-cli-intro.en.md) | **Track B** Have Codex or Antigravity change one line in the shopping list instructions, then undo it. |
+| [<img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""><br>C1](../stages/03-tool-use-and-hello-agent.en.md) | **Track C** Build your own agent and see how a program passes a tool result back to the model. |
 
-If you already use ChatGPT or Meta Muse, you can try the example below right on your phone.
+Already use ChatGPT or Meta Muse? Try this on your phone.
 
-## What's for dinner?
+## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> What's for dinner?
 
-Imagine you're about to head to the store. Try pasting this into your assistant.
+Before you go shopping, try asking your assistant this.
 
 ```text
 I’m making scrambled
@@ -28,11 +28,11 @@ List seasonings
 separately, please.
 ```
 
-Are tomatoes on the list? Did the assistant tell you to buy eggs even though you already have some?
+Are tomatoes on the list? What would you buy if you only had tomatoes instead?
 
-Now imagine you only have tomatoes. The list should change. Even if you pick a different dish, the steps stay the same. Check the recipe, compare it with what you have, and list what’s missing. Write those steps down for the assistant to reuse and you have a simple **Skill**. You can try it in [Stage 3](../stages/tools-and-skills.en.md#step-card).
+The same steps work for any dish. Check the recipe, see what you have and list what’s missing. Write those steps down for your assistant to reuse and you have a simple **Skill**. [Try it in Stage 3](../stages/tools-and-skills.en.md#step-card).
 
-## What if a passage is hard to follow?
+## <img class="course-symbol" src="../resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> What if a passage is hard to follow?
 
 Try pasting the passage into the chat with this request. Use only public or fictional material.
 
@@ -47,15 +47,15 @@ Wait for my answer
 before giving a hint.
 ```
 
-For a guided exercise, try [Practice with AI](../resources/study-plan.en.md). Allow 10 minutes for one step or 20 for two. To pick up later, save your answer and any questions in your notes. You can mark the chapters you’ve finished on the [progress checklist](../PROGRESS.en.md).
+Try [Practice with AI](../resources/study-plan.en.md) for 10 minutes, or take 20 to do two steps. Mark your place on the [progress checklist](../PROGRESS.en.md).
 
-## How can I tell if I’ve got it?
+## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> How can I tell if I’ve got it?
 
 Try a different situation. You’re going camping. A friend is bringing a tent, but the assistant has put a tent on your shopping list. What would you ask it to check?
 
 If you thought of finding out what everyone is bringing and comparing that with the camping checklist, you’ve just used the dinner idea in a new setting.
 
-## Optional practice for Track C
+## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> Optional practice for Track C
 
 Ready to write your own agent? The C1 example looks up the populations of Taipei and New York and calculates their ratio. The numbers are built into the exercise. They aren’t current statistics.
 
@@ -106,13 +106,13 @@ In [C1](../stages/03-tool-use-and-hello-agent.en.md), the assistant uses a tool 
 If a lookup fails, should the agent try again or ask you for help? [C3 (Workflow Graphs and Agent Frameworks)](../stages/04-agent-frameworks.en.md) shows how to draw the different paths and connect them with a framework. Next, [set limits on what the assistant can do](../stages/harness-and-loop.en.md) and [look for unnecessary steps](../stages/review-and-trim.en.md). In [C4](../stages/07-multi-agent-production.en.md), check the result and practice resuming an interrupted task.
 
 <details markdown="1">
-<summary>⏱️ Plan your practice time</summary>
+<summary><img class="course-symbol" src="../resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> Plan your practice time</summary>
 
 You can go at your own pace. If you only have time to run the original tests today, jot down which line you’d like to change next time.
 
 </details>
 
-## If you get stuck
+## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> If you get stuck
 
 If an answer is hard to follow, ask the assistant which sentence it relied on and compare it with the original.
 
