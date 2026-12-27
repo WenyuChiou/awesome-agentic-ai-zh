@@ -765,16 +765,15 @@ def on_page_markdown(markdown: str, *, page, config, files) -> str:
     return strip_github_language_switcher(markdown)
 
 
-_GUIDE_TITLES = {"zh-TW": "怎麼用這份教材", "zh-Hans": "怎么用这份教材", "en": "How to use this curriculum"}
 _GUIDE_LINKS = {
-    "zh-TW": ("快速掃讀", "先跑範例", "六步練習", "卡住時", "個人進度清單"),
-    "zh-Hans": ("快速浏览", "先跑示例", "六步练习", "卡住时", "个人进度清单"),
-    "en": ("Quick guide", "Run the starter", "Six steps", "Get unstuck", "Personal checklist"),
+    "zh-TW": ("快速導覽", "選起點", "試試晚餐的例子", "路線 C 選讀", "學習進度表"),
+    "zh-Hans": ("快速导航", "选起点", "试试晚餐的例子", "路线 C 选读", "学习进度表"),
+    "en": ("Quick guide", "Choose a track", "Try the dinner example", "Optional code", "Progress checklist"),
 }
 _GUIDE_FRAGMENTS = {
-    "zh-TW": ("先認識-starterpy", "六步學習循環", "如果卡住"),
-    "zh-Hans": ("先认识-starterpy", "六步学习循环", "如果卡住"),
-    "en": ("meet-starterpy", "six-steps-to-learn", "if-you-get-stuck"),
+    "zh-TW": ("從哪裡開始", "今晚吃什麼", "路線-c-選讀"),
+    "zh-Hans": ("从哪里开始", "今晚吃什么", "路线-c-选读"),
+    "en": ("where-should-i-start", "whats-for-dinner", "optional-practice-for-track-c"),
 }
 
 
@@ -792,12 +791,7 @@ def _quick_guide(content: str, *, locale: str, page_url: str) -> str:
     links = [*jump_links, (progress, checklist)]
     items = "".join(f'<li><a href="{href}">{label}</a></li>' for href, label in links)
     panel = f'<nav class="aaz-quick-guide" aria-label="{title}"><strong>{title}</strong><ul>{items}</ul></nav>'
-    intro = re.sub(
-        r"(<h1\b[^>]*>)[^<]+(?=<a\b|</h1>)",
-        lambda match: match[1] + _GUIDE_TITLES[locale],
-        opening[0],
-        count=1,
-    )
+    intro = opening[0]
     return f"{intro}\n{panel}\n{content[opening.end():]}"
 
 
@@ -1376,10 +1370,14 @@ def fold_sections(content: str, *, locale: str, foundation: bool = False) -> str
         f'<p class="aaz-fold-tools"><button type="button" data-show="{show}" data-hide="{hide}" hidden>'
         f"{show}</button></p>\n"
     )
+    # In the learning guide, leave the no-code examples visible up to Track C.
+    guide_intro = 'class="aaz-quick-guide"' in opening
     folds = []
     for index, (title, body) in enumerate(sections):
+        if guide_intro and f'id="{_GUIDE_FRAGMENTS[locale][-1]}"' in title:
+            guide_intro = False
         opened = (
-            index == 0 or bool(_SAFETY_HEADING.search(title)) or _holds_little(body)
+            guide_intro or index == 0 or bool(_SAFETY_HEADING.search(title)) or _holds_little(body)
             or bool(_EXIT_HEADING.search(title)) or (foundation and _everyone_needs(title))
         )
         folds.append(_folded(

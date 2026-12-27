@@ -147,15 +147,15 @@ def test_every_lesson_in_the_menu_has_three_languages() -> None:
 def test_quick_guide_keeps_locale_and_existing_fragments() -> None:
     html = (
         '<h1 id="guide">Guide</h1><p>Introduction.</p>'
-        '<h2 id="meet-starterpy">Starter</h2>'
-        '<h2 id="six-steps-to-learn">Steps</h2>'
-        '<h2 id="if-you-get-stuck">Troubleshooting</h2>'
+        '<h2 id="where-should-i-start">Choose a track</h2>'
+        '<h2 id="whats-for-dinner">Try it</h2>'
+        '<h2 id="optional-practice-for-track-c">Code</h2>'
     )
     english = _quick_guide(html, locale="en", page_url="en/docs/HOW_TO_USE/")
-    assert '<h1 id="guide">How to use this curriculum</h1>' in english
-    assert 'href="#six-steps-to-learn">Six steps</a>' in english
-    assert 'href="../../PROGRESS/">Personal checklist</a>' in english
-    missing_section = html.replace("if-you-get-stuck", "other")
+    assert '<h1 id="guide">Guide</h1>' in english
+    assert 'href="#whats-for-dinner">Try the dinner example</a>' in english
+    assert 'href="../../PROGRESS/">Progress checklist</a>' in english
+    missing_section = html.replace("optional-practice-for-track-c", "other")
     assert _quick_guide(missing_section, locale="en", page_url="en/docs/HOW_TO_USE/") == missing_section
 
 
