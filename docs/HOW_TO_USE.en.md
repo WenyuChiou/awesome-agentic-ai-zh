@@ -2,7 +2,7 @@
 
 # How to use this roadmap
 
-New to AI agents? Start with something familiar, like planning dinner with friends or checking what you need to buy.
+If you’re new to AI agents, you might start with something familiar, like planning dinner with friends or checking what you need to buy.
 
 ## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Where should I start?
 
@@ -17,7 +17,7 @@ If you already use ChatGPT or Meta Muse, you can try the next example on your ph
 
 ## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> What's for dinner?
 
-Before you go shopping, try asking your assistant this.
+Here’s a question you could ask your assistant before you go shopping.
 
 ```text
 I’m making scrambled
@@ -62,7 +62,7 @@ Ready to write your own agent? The C1 example looks up the populations of Taipei
 
 ### Meet `starter.py`
 
-You can run `starter.py` as it is. To get the files, visit [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh), choose **Code → Download ZIP**, and unzip the download.
+You can run `starter.py` as it is. If you need the files, you can download them from [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) under **Code → Download ZIP** and unzip them on your computer.
 
 You can open a terminal in the project’s root folder (the top folder). If you don’t have Python yet, you can [install uv and Python 3.12](../resources/setup-guide.en.md#install-python) and then [create and activate a virtual environment](../resources/setup-guide.en.md#stage-3).
 
@@ -72,7 +72,7 @@ pip install -r requirements.txt
 python test.py
 ```
 
-The offline tests work without a model. To see a model answer, open [Ollama](https://ollama.com/) and run these two commands. The first download is about 1.9 GB. There’s no API fee for a local run.
+The offline tests work without a model. If you’d like to see how the model responds, you can open [Ollama](https://ollama.com/) and run these two commands. The first download is about 1.9 GB. There’s no API fee for a local run.
 
 ```powershell
 ollama pull qwen2.5:3b
@@ -115,9 +115,9 @@ You can go at your own pace. If you only have time to run the original tests tod
 
 ## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> If you get stuck
 
-If an answer is hard to follow, ask the assistant which sentence it relied on and compare it with the original.
+If an answer is hard to follow, you could ask which sentence the assistant relied on. That gives you a place to check in the original text.
 
-If the program won’t run, look at the first error in the terminal. It may explain the messages that follow.
+If the program won’t run, the first error in the terminal is a good place to start. It may explain the messages that follow.
 
 1. You can see what changed with `git diff`. If you downloaded a ZIP, you can compare your file with the original. Does the test pass again if you undo your last edit?
 2. The exercise README lists the success criteria, common problems and test names. If the assistant chooses the wrong tool, `examples/stage-5/tool-calling-tutor/` can help.
