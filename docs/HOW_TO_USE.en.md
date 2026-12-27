@@ -8,12 +8,12 @@ New to AI agents? Start with something familiar, like planning dinner with frien
 
 | Start | What would you like to try? |
 | :---: | --- |
-| [<img class="course-symbol" src="../resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""><br>Stage&nbsp;0](../stages/00-foundations.en.md) | **Stages 0–3** See how an AI agent works by checking a meal expense. |
-| [<img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""><br>A1](../branches/for-everyday-users.en.md#reminder-practice) | **Track A** Ask a personal assistant on your phone to write a dinner reminder. |
-| [<img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""><br>B1](../tracks/cli/A1-cli-intro.en.md) | **Track B** Have Codex or Antigravity change one line in the shopping list instructions, then undo it. |
-| [<img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""><br>C1](../stages/03-tool-use-and-hello-agent.en.md) | **Track C** Build your own agent and see how a program passes a tool result back to the model. |
+| [<img class="course-symbol" src="../resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""><br>Stage&nbsp;0](../stages/00-foundations.en.md) | **Stages 0–3** How does an AI agent check a meal expense? |
+| [<img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""><br>A1](../branches/for-everyday-users.en.md#reminder-practice) | **Track A** A personal assistant on your phone can write a dinner reminder. |
+| [<img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""><br>B1](../tracks/cli/A1-cli-intro.en.md) | **Track B** Codex or Antigravity can change one line in the shopping list instructions and undo the edit. |
+| [<img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""><br>C1](../stages/03-tool-use-and-hello-agent.en.md) | **Track C** When you build an agent, how does your program pass a tool’s result back to the model? |
 
-Already use ChatGPT or Meta Muse? Try this on your phone.
+If you already use ChatGPT or Meta Muse, you can try the next example on your phone.
 
 ## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> What's for dinner?
 
@@ -30,28 +30,29 @@ separately, please.
 
 Are tomatoes on the list? What would you buy if you only had tomatoes instead?
 
-The same steps work for any dish. Check the recipe, see what you have and list what’s missing. Write those steps down for your assistant to reuse and you have a simple **Skill**. [Try it in Stage 3](../stages/tools-and-skills.en.md#step-card).
+With a different dish, you’d still compare the recipe with what you have at home to see what’s missing. Once you write that method down for your assistant to reuse, you have a simple **Skill**. You can see this in [Stage 3](../stages/tools-and-skills.en.md#step-card).
 
 ## <img class="course-symbol" src="../resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> What if a passage is hard to follow?
 
-Try pasting the passage into the chat with this request. Use only public or fictional material.
+You can paste a passage you’re struggling with into the chat along with this question. Only public or fictional material belongs in this exercise.
 
 ```text
 I’m new to AI agents.
-Can you explain this
-with an everyday
-example and tell me
-when I’d use it?
-Give me one question.
-Wait for my answer
-before giving a hint.
+When would I use this
+in everyday life?
+Could you show me an
+example and give me
+one question to try?
+I’d like to answer
+first and ask for a
+hint if I get stuck.
 ```
 
-Try [Practice with AI](../resources/study-plan.en.md) for 10 minutes, or take 20 to do two steps. Mark your place on the [progress checklist](../PROGRESS.en.md).
+Want more practice? [Practice with AI](../resources/study-plan.en.md) takes 10 minutes for one step or 20 for two. You can save your place on the [progress checklist](../PROGRESS.en.md).
 
 ## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> How can I tell if I’ve got it?
 
-Try a different situation. You’re going camping. A friend is bringing a tent, but the assistant has put a tent on your shopping list. What would you ask it to check?
+Imagine you’re going camping this weekend. A friend is bringing a tent, but your assistant has put one on your shopping list. What would you ask it to check?
 
 If you thought of finding out what everyone is bringing and comparing that with the camping checklist, you’ve just used the dinner idea in a new setting.
 
@@ -63,7 +64,7 @@ Ready to write your own agent? The C1 example looks up the populations of Taipei
 
 You can run `starter.py` as it is. To get the files, visit [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh), choose **Code → Download ZIP**, and unzip the download.
 
-Open a terminal in the top folder of the project. If you need Python, [install uv and Python 3.12](../resources/setup-guide.en.md#install-python), then [create and activate a virtual environment](../resources/setup-guide.en.md#stage-3).
+You can open a terminal in the project’s root folder (the top folder). If you don’t have Python yet, you can [install uv and Python 3.12](../resources/setup-guide.en.md#install-python) and then [create and activate a virtual environment](../resources/setup-guide.en.md#stage-3).
 
 ```powershell
 cd examples/stage-3/03-react-from-scratch
@@ -83,12 +84,12 @@ The [exercise README](../examples/stage-3/03-react-from-scratch/README.en.md) al
 <a id="six-steps-to-learn"></a>
 ### Change one line and see what happens
 
-1. Find `test_calculator_basic` in `test.py`. It checks the calculator’s answers.
-2. Run `python test.py` to check that the original tests pass.
-3. Change just one number. Replace `2 + 3` with `2 + 4` but leave the expected answer at `5`.
+1. In `test.py`, `test_calculator_basic` checks the calculator’s answers.
+2. Before you make any changes, you can run `python test.py` to see whether the original tests pass.
+3. This time you could change just one number, replacing `2 + 3` with `2 + 4` while leaving the expected answer at `5`.
 4. Which line do you think will fail?
-5. Save the file and run the tests again. Which line does the error point to?
-6. Restore `2 + 3` and rerun the tests. Can you explain why the test failed before?
+5. Once you save the file and rerun the tests, does the error point to the line you expected?
+6. What happens if you restore `2 + 3` and rerun the tests? Can you explain why the test failed before?
 
 ### What can you change?
 
@@ -103,7 +104,7 @@ The program puts the population figures in the conversation history (`messages`)
 
 In [C1](../stages/03-tool-use-and-hello-agent.en.md), the assistant uses a tool and decides what to do next based on the result. That’s the **agent loop**. In [C2](../stages/06-memory-rag.en.md), you’ll help it look through documents before answering and remember preferences you agree to save.
 
-If a lookup fails, should the agent try again or ask you for help? [C3 (Workflow Graphs and Agent Frameworks)](../stages/04-agent-frameworks.en.md) shows how to draw the different paths and connect them with a framework. Next, [set limits on what the assistant can do](../stages/harness-and-loop.en.md) and [look for unnecessary steps](../stages/review-and-trim.en.md). In [C4](../stages/07-multi-agent-production.en.md), check the result and practice resuming an interrupted task.
+If a lookup fails, should the agent try again or ask you for help? [C3 (Workflow Graphs and Agent Frameworks)](../stages/04-agent-frameworks.en.md) shows how to draw the different paths and connect them with a framework. Next, you can learn how to [set limits on what the assistant can do](../stages/harness-and-loop.en.md) and [look for unnecessary steps](../stages/review-and-trim.en.md). In [C4](../stages/07-multi-agent-production.en.md), you’ll check the result and practice resuming an interrupted task.
 
 <details markdown="1">
 <summary><img class="course-symbol" src="../resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> Plan your practice time</summary>
@@ -118,9 +119,9 @@ If an answer is hard to follow, ask the assistant which sentence it relied on an
 
 If the program won’t run, look at the first error in the terminal. It may explain the messages that follow.
 
-1. Use `git diff` to see what changed. If you downloaded the ZIP, compare your file with the original. Undo the last change and rerun the tests.
-2. Check the success criteria, common problems and test names in the exercise README. If the assistant picks the wrong tool, try `examples/stage-5/tool-calling-tutor/`.
-3. Still stuck? You can open an issue on GitHub. Include the command, error, software versions and the lines you changed. Never post API keys or private data.
+1. You can see what changed with `git diff`. If you downloaded a ZIP, you can compare your file with the original. Does the test pass again if you undo your last edit?
+2. The exercise README lists the success criteria, common problems and test names. If the assistant chooses the wrong tool, `examples/stage-5/tool-calling-tutor/` can help.
+3. If you’re still stuck, you can open an issue on GitHub. The command, error message, software versions and the lines you changed help others figure out what happened. Never post API keys or private data.
 
 <a id="for-maintainers"></a>
 
