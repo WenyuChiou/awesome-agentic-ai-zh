@@ -327,12 +327,12 @@ Only notify me.
 Don’t send it to May.
 ```
 
-Find it in your [list of schedules](#product-settings). After it goes off, delete it if it’s still there. Can’t set one that soon? Use one hour.
+Check your [schedules](#product-settings). If it’s still listed after it rings, you can delete it. Too soon? Try one hour.
 
 - **Close the app?** Cloud tasks can still run. Local ones may need your computer awake.
 - **Pausing isn’t deleting.** It can come back.
 
-**Missing from the list?** It’s unconfirmed. Use a phone alarm for step 5.
+**No list or no reminder?** It’s unconfirmed. You can use a phone alarm for step 5.
 
 <a id="your-own-workflow"></a>
 **⑤ Try something small of your own.** What does it read, and where does it wait?
