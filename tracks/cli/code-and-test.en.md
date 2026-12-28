@@ -200,7 +200,7 @@ When you’re done, undo the change with `git restore shopping.py`. Run the prog
 <details markdown="1">
 <summary>Optional | Add a question first, then change the program</summary>
 
-The recipe doesn’t say how many green onions you need. What should the shopping list do? The [step card in Stage 3](../../stages/tools-and-skills.en.md#step-card) marks it “Needs confirmation.” This program can’t do that yet.
+The recipe doesn’t say how many green onions you need. What should the shopping list do? The [checklist in Stage 3](../../stages/tools-and-skills.en.md#step-card) marks it “Needs confirmation.” This program can’t do that yet.
 
 Ask the assistant to **add a fifth question first**, saying that green onions should be marked “Needs confirmation.” Run the tests once and see the red light. Then ask it to change the program until all five questions are green.
 

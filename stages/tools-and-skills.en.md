@@ -17,7 +17,7 @@ With a **search tool**, the assistant can look up the store’s posted hours. To
 - Tell which tasks the assistant can do on its own, and which need a **tool**, a connected account or a question to you first.
 - Explain how a **connector** differs from **MCP** (Model Context Protocol).
 - Ask the assistant to remember one small habit, and to forget it again.
-- Use a step card once, and see what it looks like saved as a **Skill**.
+- Use a checklist once, and see what it looks like saved as a **Skill**.
 
 ## 🚪 Entry requirements
 
@@ -181,12 +181,13 @@ It should pick the tomato and egg stir-fry and the stir-fried cabbage, with a on
 - **Deleting a chat leaves the memory.** Delete memories separately.
 
 <a id="step-card"></a>
-### Exercise 3: Use a step card, then see what a Skill looks like
+<a id="exercise-3-use-a-step-card-then-see-what-a-skill-looks-like"></a>
+### Exercise 3: Try a grocery checklist, then save it as a Skill
 
-**① Paste the step card and tonight’s dish.**
+**① Paste the checklist and tonight’s dish.**
 
 ```text
-Step card:
+Checklist:
 Grocery check
 1. Enough at home?
    Don’t buy it.
@@ -235,9 +236,9 @@ description: >-
 List only. Don’t order.
 ```
 
-`>-` just lets the description run over several lines. Some assistants can save a Skill for you in chat, and some need you to upload a file. If yours can’t yet, keep the card in your phone’s notes and paste it in when you need it.
+`>-` just lets the description run over several lines. Some assistants can save a Skill for you in chat, and some need you to upload a file. If yours can’t yet, keep it in your phone’s notes and paste it in when you need it.
 
-Want another try? Use a different dish and check the list. In [A3](../branches/for-everyday-users.en.md#make-a-skill) on Track A, you’ll make a card of your own.
+Want another try? Use a different dish and check the list. In [A3](../branches/for-everyday-users.en.md#make-a-skill) on Track A, you’ll write your own checklist.
 
 **Before you use a Skill someone shared, open it and read it.** It’s like a recipe from a stranger. Whatever it says, the assistant may do.
 
@@ -265,7 +266,7 @@ All optional. Handy when you write a Skill or connect an account.
 - [ ] I can say what each task needs: checking the supermarket, reading the shopping list and buying eggs.
 - [ ] I can explain in one sentence how a connector differs from MCP.
 - [ ] I asked the assistant to remember one small habit, then to forget it.
-- [ ] The assistant followed the step card, listed the eggs to buy and marked the green onions “Needs confirmation.”
+- [ ] The assistant followed the checklist, listed the eggs to buy and marked the green onions “Needs confirmation.”
 - [ ] I can give one example each of what to put in memory, rules and a Skill.
 
 <a id="next-steps"></a>

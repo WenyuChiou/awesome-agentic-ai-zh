@@ -119,7 +119,7 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
 
 下雨了，你想把逛公园改成参观博物馆。助手可以查哪几家开放、票价多少。即使有购票权限，也得先问你要不要买票。
 
-**第一次接触？** [从 Stage 0 认识 AI 智能体](stages/00-foundations.zh-Hans.md){ target="_self" }。想用 [Meta Muse](https://muse.ai/) 这类个人助手（**Personal Agent**），选 A。想请 **Coding Agent** 改文件、写程序，选 B。想自己做 Agent，把步骤接成 **Agentic Workflow**（工作流程），选 C。
+**第一次接触？** [从 Stage 0 认识 AI 智能体](stages/00-foundations.zh-Hans.md){ target="_self" }。想用 <a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="20" height="20" align="absmiddle"> Meta Muse</a> 这类个人助手（**Personal Agent**），选 A。想请 **Coding Agent** 改文件、写程序，选 B。想自己做 Agent，把步骤接成 **Agentic Workflow**（工作流程），选 C。
 
 [试试报销餐费](stages/00-foundations.zh-Hans.md#expense-practice){ target="_self" }　用三笔餐费，请助手分别算出花了多少、能报销多少。
 
@@ -237,7 +237,7 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
     <span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 3</span>
     <span class="aaz-route-title">工具、连接、技能与记忆</span>
-    <span class="aaz-route-result">用煮晚餐认识工具、连接、Skill 和记忆，再用一次步骤卡。</span>
+    <span class="aaz-route-result">用煮晚餐认识工具、连接、Skill 和记忆，再用一次步骤清单。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>

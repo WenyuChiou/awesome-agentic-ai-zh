@@ -18,7 +18,7 @@ hide:
 
 # The AI Agent learning map
 
-Use a ready-made **AI Agent**, change a project with a **coding agent**, or write your own workflow. Find your first exercise and next step in plain language.
+Use an **AI Agent**, edit with a **coding agent**, or build your own. Each track starts with a plain language exercise.
 
 New here? [Check a meal claim in Stage 0](stages/00-foundations.en.md){ target="_self" } using just your phone.
 
@@ -113,11 +113,11 @@ Stages 0–3 are the shared foundation. Choose A to hand over small tasks on you
 
 ## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> First: what is an AI agent?
 
-An **AI Agent** works toward your goal in steps. It picks the next step and uses tools as needed. Each result tells it to keep going, try another approach or stop and ask you.
+An **AI Agent** uses tools to work toward a goal. From each result, it picks the next step. It can keep going, try another approach or stop and ask you.
 
-Rain ruins your park plans. The agent can check museum hours and prices. Even with permission to buy tickets, it should ask you first.
+Rain changed your plans? It can check museum hours and prices. With permission to buy tickets, it should still ask first.
 
-**New here?** [Meet AI agents in Stage 0](stages/00-foundations.en.md){ target="_self" }. Choose A to use a **personal agent**, such as the [Meta Muse](https://muse.ai/) app. Choose B to have a **coding agent** edit files or write code. Choose C to build your own agent and join its steps into an **agentic workflow**.
+**New here?** [Meet AI agents in Stage 0](stages/00-foundations.en.md){ target="_self" }. Choose A to use a **personal agent**, such as the <a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="20" height="20" align="absmiddle"> Meta Muse</a> app. Choose B to have a **coding agent** edit files or write code. Choose C to build your own agent and join its steps into an **agentic workflow**.
 
 [Try a meal expense report](stages/00-foundations.en.md#expense-practice){ target="_self" }　Give the agent three meal costs. Check what you spent and what you can claim.
 
@@ -161,7 +161,7 @@ Next, [review calendar permissions](branches/for-everyday-users.en.md#agent-perm
 
 Look up a new word, or see how other people did it.
 
-Also here: [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and [**free courses**](resources/courses.en.md).
+Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and [**free courses**](resources/courses.en.md).
 
 Read the learning goal. Try the example. Change one thing and try again. Look up unfamiliar terms in the [glossary](resources/glossary.en.md).
 
@@ -235,7 +235,7 @@ Try the shared Stages 0–3 first, then pick a track to follow.
     <span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 3</span>
     <span class="aaz-route-title">Tools, connections, skills, and memory</span>
-    <span class="aaz-route-result">Cook dinner to learn about tools, connections, Skills and memory, then use a step card once.</span>
+    <span class="aaz-route-result">Cook dinner to learn about tools, connections, Skills and memory, then use a checklist once.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>

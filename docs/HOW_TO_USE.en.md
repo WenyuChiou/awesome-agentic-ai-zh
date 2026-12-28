@@ -70,7 +70,7 @@ If you thought of finding out what everyone is bringing and comparing that with 
 
 ## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> Optional practice for Track C
 
-Ready to write your own agent? The C1 example looks up the populations of Taipei and New York and calculates their ratio. The numbers are built into the exercise. They aren’t current statistics.
+In C1, you’ll build a tool that returns a fixed temperature. This page uses a different exercise from C1. The assistant looks up sample populations for Taipei and New York, then divides one by the other.
 
 ### Meet `starter.py`
 

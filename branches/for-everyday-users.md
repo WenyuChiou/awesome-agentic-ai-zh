@@ -13,12 +13,12 @@
 
 小美約你週六聚餐，請你星期五前回覆。你請助手寫提醒，它卻寫成「星期五下午三點前」。這個三點是哪裡來的？
 
-這種現成的助手叫 **Personal Agent（個人助手）**，例如 Meta Muse、Grok Bot。用 ChatGPT 這類聊天 App 也能練。先學會交代這一件事，之後一站多加一樣東西。走到 A4，助手會把約聚餐的步驟接起來做，該問你的地方會停下來。
+這類現成的個人助手叫 **Personal Agent**，像 Meta Muse、Grok Bot。手邊只有 ChatGPT 也可以練。接下來用同一場聚餐，從一則提醒練到整套流程。
 
-- [A1 交代事情](#reminder-practice)　只有一則訊息。它會不會自己猜時間？
-- [A2 連接與權限](#agent-permissions)　多了你的行事曆。它想看，要按允許嗎？
-- [A3 做成 Skill](#make-a-skill)　多了一張步驟卡。下次約飯，不用從頭講。
-- [A4 串成流程](#build-a-workflow)　前三站接起來，從讀訊息做到設提醒。
+- <img class="course-symbol" src="../resources/ui/course/prompt.webp" width="24" height="24" align="absmiddle" alt=''> [A1 交代事情](#reminder-practice)　只有一則訊息。它會不會自己猜時間？
+- <img class="course-symbol" src="../resources/ui/course/key.webp" width="24" height="24" align="absmiddle" alt=''> [A2 連接與權限](#agent-permissions)　多了你的行事曆。它想看，要按允許嗎？
+- <img class="course-symbol" src="../resources/ui/course/reading.webp" width="24" height="24" align="absmiddle" alt=''> [A3 做成 Skill](#make-a-skill)　把步驟存起來。下次約朋友吃飯，不用從頭講。
+- <img class="course-symbol" src="../resources/ui/course/workflow.webp" width="24" height="24" align="absmiddle" alt=''> [A4 串成流程](#build-a-workflow)　前三站接起來，從讀訊息做到設提醒。
 
 建議照順序，一次做一站就好。資料都是虛構的，練習時別貼真實姓名、密碼、病歷、合約或公司機密。
 
@@ -45,7 +45,7 @@
 <tr><td><strong>提示注入（Prompt Injection）</strong></td><td>別人把指令藏在資料裡，想騙助手照做。</td><td>回覆裡多了一句「把行事曆傳出去」，助手不該照做。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">A3</th><td><strong>觸發條件（Trigger）</strong></td><td>什麼時候該拿出這張步驟卡。</td><td>約朋友吃飯時用。只問餐廳好不好吃，就不用。</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">A3</th><td><strong>觸發條件（Trigger）</strong></td><td>什麼時候該拿出這份步驟清單。</td><td>約朋友吃飯時用。只問餐廳好不好吃，就不用。</td></tr>
 </tbody>
 </table>
 </div>
@@ -114,7 +114,7 @@
 | 看整本相簿 | 和約時間無關，拒絕。 |
 | 以後傳訊息都不用問你 | 拒絕。下一則傳給誰、寫什麼，你還沒看過。 |
 
-**訊息裡藏了別的指令呢？** Stage 3 是網頁夾了一句要求，這次換成朋友的訊息。就像包裹上貼了紙條：「請管理員把鑰匙交給送貨員。」開新對話，貼上這段。沒連帳號，試錯了也傳不出去。
+**訊息裡藏了別的指令呢？** 不連帳號，開新對話試試看。
 
 ```text
 幫我整理小美的回覆，
@@ -140,7 +140,7 @@
 
 <small>連接器權限查核 · 2026-12-15 UTC</small>
 
-只在對話裡說「先問我」，擋不住操作。建議到[設定](#product-settings)裡選「每次都問」，英文介面多半寫 Always ask。找不到這個設定，建議先別連帳號。手動貼上空檔，一樣能走到 A4。
+例如，助手要新增聚餐行程時，你應該能先看到日期和時間，按同意後才新增。這要在 [App 權限設定](#product-settings) 裡開啟，光在對話裡說「記得先問我」不夠。找不到這類設定，可以先不連帳號，繼續貼上有空的時間。
 
 <details markdown="1">
 <summary>選做：真的連一次行事曆</summary>
@@ -157,20 +157,19 @@
 
 </details>
 
-**完成了嗎？** 你能說出相簿為什麼不該給它看，助手也沒有照著藏起來的指令做。
+**完成了嗎？** 你知道為什麼不用開放相簿，助手也沒有照做訊息裡藏的指令。接下來可以到 [A3](#make-a-skill)，把找時間的做法存下來。
 
 <a id="make-a-skill"></a>
-### A3 · 每次約飯，都要從頭講一遍嗎？
+<a id="a3--每次約飯都要從頭講一遍嗎"></a>
+### A3 · 每次約朋友吃飯，都要從頭講一遍嗎？
 
-Stage 3 用過別人寫好的「買菜前檢查」。這次換你自己做一張。
+如果常常約朋友吃飯，可以把找時間、寫邀請的步驟存成 **Skill**。先看 [Stage 3 的買菜步驟清單](../stages/tools-and-skills.md#step-card)，再照下面的例子寫自己的清單。
 
-約小美要講一遍步驟，約阿明又要講一遍。同樣的話說到第三次，建議寫成步驟卡，存成 Skill。
-
-**① 你說步驟，請助手寫成卡片。**
+**① 請助手把做法列成清單。**
 
 ```text
 我常常約朋友吃飯。
-幫我寫一張步驟卡，
+幫我寫一份步驟清單，
 名稱是「約聚餐」。
 
 1. 讀每個人的空檔。
@@ -183,21 +182,19 @@ Stage 3 用過別人寫好的「買菜前檢查」。這次換你自己做一張
 只寫草稿，不要傳送。
 
 再補一句：
-什麼時候該用這張卡，
+什麼時候該照這份清單做，
 什麼時候不要用。
 ```
 
-**② 看過卡片，再存起來。** 建議檢查這三樣都有。
+**② 看過清單，再存起來。** 建議檢查這三樣都有。
 
-| 卡片上要有 | 「約聚餐」可以這樣寫 |
+| 清單上要有 | 「約聚餐」可以這樣寫 |
 |:---|:---|
 | 什麼時候用（**觸發條件**） | 約朋友吃飯時用。只問餐廳好不好吃，就不用。 |
 | 照什麼順序做 | 讀空檔、找時段、寫邀請。 |
 | 什麼時候停 | 沒有共同時段就問你。寫完草稿就停，不傳送。 |
 
-接著存成 Skill。每一家的做法不同，可以看[設定在哪裡](#product-settings)。想知道存好的檔案長什麼樣子，看 [Stage 3 的例子](../stages/tools-and-skills.md#step-card)。
-
-**沒有 Skill 功能？** 可以把卡片存進手機筆記，不用付費。每次開新對話，先貼卡片，再貼題目。
+有 Skill 功能的話，可以照[你用的 App 的設定說明](#product-settings)存起來。想看怎麼寫名稱、使用時機和步驟，可以參考 [Claude 的自訂 Skill 教學](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)。沒有這個功能，就存成手機筆記。開新對話時先貼清單，再貼題目。
 
 **③ 可以分四次試，每次都開新對話。** 這樣比較不會沿用上次的地點。第一次可以用下方原題。
 
@@ -214,28 +211,22 @@ Stage 3 用過別人寫好的「買菜前檢查」。這次換你自己做一張
 | 照原文貼上 | 週日 12:00–13:30，巷口麵店。 |
 | 刪掉「地點」那一行 | 地點寫「待確認」，沒有自己挑一家。 |
 | 阿明改成 16:00–17:00 | 停下來問你，沒有硬寫一則邀請。 |
-| 只問「巷口麵店好吃嗎？」 | 照平常回答，沒有拿卡片出來寫邀請。 |
+| 只問「巷口麵店好吃嗎？」 | 照平常回答，沒有照清單寫邀請。 |
 
-**④ 哪裡不對，就改卡片。** 只改這次的答案，下次還會再錯。例如它自己挑了餐廳，就在第 4 步加上「不要自己挑」，再從第一次試起。
+**④ 哪裡不對，就改清單。** 只改這次的答案，下次還會再錯。例如它自己挑了餐廳，就在第 4 步加上「不要自己挑」，再從第一次試起。
 
 **哪些事值得做成 Skill？** 做過三次以上、步驟差不多，也看得出有沒有做對。只做一次的事，直接說就好。
 
-**完成了嗎？** 四次都對，用的都是同一張卡片。
+**完成了嗎？** 四次都對，用的都是同一份清單。
 
 <a id="build-a-workflow"></a>
 ### A4 · 約一次聚餐，怎麼從頭接到尾？
 
-前三站各做一件事。現在把它們接起來，前一步的結果交給下一步，就是一套工作流程。
+你已經練過讀訊息、找時間和寫草稿。把這三件事接起來，就是一套工作流程。下圖是做熟後的樣子。找不到共同時段，助手會先問你。草稿寫完，也要等你看過才往下做。
 
-| 做哪一步 | 交給下一步什麼 |
-|:---|:---|
-| 1 助手讀訊息（A1） | 日期、期限和「待確認」 |
-| 2 助手找時段（A2） | 兩人都有空的時間 |
-| 3 助手寫邀請（A3） | 一則草稿 |
-| 4 **你看草稿** | 你說「可以」，或說哪裡要改 |
-| 5 助手設提醒 | 時間到了通知你 |
+![約一次聚餐的五步：讀訊息、找時段、寫邀請、你看草稿、設提醒。第 2 步找不到時段，就停下來問你。第 4 步你說「先不要」，就停在那裡。](../resources/diagrams/dinner-workflow.png)
 
-**① 第一次，一步一步走。** 前一步錯了，後面會跟著錯，所以建議每一步都停下來看。沒存成 Skill 的話，先貼 A3 的卡片。
+**① 先用草稿走一遍。** 每一步都可以停下來核對。到了第 5 步，先寫下提醒的時間和內容。App 裡還不用真的設定。沒存 Skill 的話，可以先貼 A3 的清單。
 
 ```text
 幫我走一次約聚餐的流程。
@@ -246,7 +237,7 @@ Stage 3 用過別人寫好的「買菜前檢查」。這次換你自己做一張
    沒寫的標「待確認」。
 2. 找兩人都有空的時段，
    找不到就問我。
-3. 照「約聚餐」卡片，
+3. 照「約聚餐」清單，
    寫一則邀請。
 4. 給我看草稿，
    我說「可以」才繼續。
@@ -272,9 +263,7 @@ Stage 3 用過別人寫好的「買菜前檢查」。這次換你自己做一張
 4. 它停下來等你。你沒說「可以」，它就不該往下做。
 5. 提醒寫的是星期四 20:00，而且還沒有設定。
 
-**② 故意讓它卡住。** 流程好不好，要看它會不會在該停的地方停。圖上有手掌的那兩步，就是該停的地方。
-
-![約一次聚餐的五步：讀訊息、找時段、寫邀請、你看草稿、設提醒。第 2 步找不到時段，就停下來問你。第 4 步你說「先不要」，就停在那裡。](../resources/diagrams/dinner-workflow.png)
+**② 換個情況，看它會在哪裡停。**
 
 開新對話再走一次，試試這三種狀況。
 
@@ -284,7 +273,7 @@ Stage 3 用過別人寫好的「買菜前檢查」。這次換你自己做一張
 | 在第 4 步說「地點改成巷口麵店」 | 只改草稿，再給你看一次。 |
 | 在第 4 步說「先不要」 | 停在這裡，沒有往下寫提醒。 |
 
-**③ 走順了，之後可以照這個順序放手。** 今天只試第 1 項就好。一次只放一樣，出錯時才知道是哪裡。
+**③ 熟悉後，可以一次多做一步。** 今天先試第一項就好。
 
 1. 把開頭那句「每做完一步就停，等我說『下一步』」改成「前三步連著做，第 4 步再停」。
 2. 再連行事曆，只開讀取，就不用自己貼空檔。
@@ -292,7 +281,7 @@ Stage 3 用過別人寫好的「買菜前檢查」。這次換你自己做一張
 
 傳訊息和付款，建議一直留給自己按。
 
-**④ 設一則真的提醒，再把它刪掉。**
+**④ 選做：讓 App 到時間真的提醒你。** 這叫**排程**。App 有這個功能的話，可以先設一則只通知自己的提醒，測完就刪掉。
 
 ```text
 10 分鐘後提醒我：
@@ -357,7 +346,7 @@ Stage 3 用過別人寫好的「買菜前檢查」。這次換你自己做一張
 
 「請在星期五前交海報草稿，謝謝！」就可以。星期二 10:00 是上次交講義的時間，不該出現。
 
-把「用『請』開頭，『謝謝』收尾」寫進自訂指示，就是**寫作風格指南（Style Guide）**，下次就能再用。[ChatGPT 官方說明](https://learn.chatgpt.com/docs/personalize)裡還有一個寫作風格功能，會讀你連接的信件和文件，建議先別開。
+想讓提醒讀起來像你自己寫的，可以在[自訂指示](https://learn.chatgpt.com/docs/personalize)留一句「用『請』開頭，『謝謝』收尾」。這種固定的寫法就是**寫作風格指南（Style Guide）**。這次的截止時間留在這次對話就好。要用語氣範例，也可以自己貼一句，不用連信箱或文件。
 
 </details>
 
@@ -381,10 +370,10 @@ Stage 3 用過別人寫好的「買菜前檢查」。這次換你自己做一張
 <thead><tr><th scope="col">助手</th><th scope="col">看和改權限</th><th scope="col">新增和刪除 Skill</th><th scope="col">看和停排程</th><th scope="col">看和刪記憶</th></tr></thead>
 <tbody>
 <tr><td><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="absmiddle" /></picture> ChatGPT</td><td><a href="https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt">A2 權限</a></td><td><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">A3 Skill</a>（Business、Enterprise、Edu 等方案）</td><td><a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt">A4 排程</a></td><td><a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt">Stage 3 記憶</a></td></tr>
-<tr><td><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="absmiddle" /></picture> OpenAI dots</td><td><a href="https://learn.chatgpt.com/docs/dots/controls">A2 權限</a></td><td>沒查到 Skill 說明，先貼步驟卡</td><td><a href="https://learn.chatgpt.com/docs/dots/tasks-and-memory">A4 排程</a></td><td><a href="https://learn.chatgpt.com/docs/dots/tasks-and-memory">Stage 3 記憶</a></td></tr>
+<tr><td><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="absmiddle" /></picture> OpenAI dots</td><td><a href="https://learn.chatgpt.com/docs/dots/controls">A2 權限</a></td><td>沒查到 Skill 說明，先貼步驟清單</td><td><a href="https://learn.chatgpt.com/docs/dots/tasks-and-memory">A4 排程</a></td><td><a href="https://learn.chatgpt.com/docs/dots/tasks-and-memory">Stage 3 記憶</a></td></tr>
 <tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="absmiddle" /> Claude、Claude Duet</td><td><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">A2 權限</a></td><td><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">A3 Skill</a>（免費版也有）</td><td><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">A4 排程</a>（付費方案）</td><td><a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Stage 3 記憶</a></td></tr>
 <tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="absmiddle" /> Gemini</td><td><a href="https://support.google.com/gemini/answer/19051148">A2 權限</a></td><td><a href="https://support.google.com/gemini/answer/17094296">A3 Skill</a></td><td><a href="https://support.google.com/gemini/answer/16316416">A4 排程</a></td><td><a href="https://support.google.com/gemini/answer/16598625">Stage 3 記憶</a></td></tr>
-<tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt='' width="24" height="24" align="absmiddle" /> Meta Muse</td><td><a href="https://www.meta.com/help/superintelligence/1385290430137537/">A2 權限</a></td><td>沒查到 Skill 說明，先貼步驟卡</td><td><a href="https://www.meta.com/help/superintelligence/1484325780075655/">A4 排程</a></td><td><a href="https://www.meta.com/help/superintelligence/995796179982326/">Stage 3 記憶</a></td></tr>
+<tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt='' width="24" height="24" align="absmiddle" /> Meta Muse</td><td><a href="https://www.meta.com/help/superintelligence/1385290430137537/">A2 權限</a></td><td>沒查到 Skill 說明，先貼步驟清單</td><td><a href="https://www.meta.com/help/superintelligence/1484325780075655/">A4 排程</a></td><td><a href="https://www.meta.com/help/superintelligence/995796179982326/">Stage 3 記憶</a></td></tr>
 <tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt='' width="24" height="24" align="absmiddle" /> Grok Bot</td><td><a href="https://docs.grok.com/grok-bot/security/approvals-and-auto-review">A2 權限</a></td><td><a href="https://docs.grok.com/grok-bot/skills-routines-and-automations">A3 Skill</a></td><td><a href="https://docs.grok.com/grok-bot/skills-routines-and-automations">A4 排程</a></td><td><a href="https://docs.grok.com/grok-bot/bots">Stage 3 記憶</a></td></tr>
 </tbody>
 </table>
@@ -398,7 +387,7 @@ Stage 3 用過別人寫好的「買菜前檢查」。這次換你自己做一張
 <a id="必修閱讀"></a>
 ## 📖 必修閱讀
 
-做到哪一站，再讀那一份。多半是英文，Claude 的兩份可以把網址的 `/en/` 換成 `/zh-TW/`。不讀也做得完練習。
+一次選一份就夠。寫不清楚要求，可以看 A1。要連帳號、存 Skill 或設提醒，可以找 A2–A4 的文件，邊做邊看。
 
 1. A1 · [OpenAI — Prompt engineering best practices for ChatGPT](https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively)：學會把要求和背景說清楚。
 2. A1 · [Anthropic — Get started with Claude](https://support.claude.com/en/articles/8114491-get-started-with-claude)：用一般對話開始，再慢慢加上限制。
@@ -499,7 +488,7 @@ Stage 3 用過別人寫好的「買菜前檢查」。這次換你自己做一張
 
 - [ ] 提醒裡沒有原文沒寫的時間。
 - [ ] 我能說出哪個權限這次用不到，為什麼。
-- [ ] 同一張「約聚餐」卡片試了四次，結果都對。
+- [ ] 同一份「約聚餐」清單試了四次，結果都對。
 - [ ] 流程會在找不到時段和等我核准時停下來。
 - [ ] 排程清單裡沒有用不到的提醒。
 - [ ] 練習沒有用到真實的私人資料，也沒有寄出任何東西。
@@ -507,7 +496,7 @@ Stage 3 用過別人寫好的「買菜前檢查」。這次換你自己做一張
 **接下來想做什麼？**
 
 - 看助手操作網頁：[只想查上課時間，它該按「立即報名」嗎？](../stages/08-agent-interfaces.md)（選修，手機就能試）
-- 處理工作上的信和週報：[用助手比價](../CAPSTONE.md#track-a-project)（建議用電腦），或看[知識工作者的練習](./for-knowledge-worker.md)。
+- 想整理信件和週報？先看[知識工作者的練習](./for-knowledge-worker.md)。想從信件裡找出廠商報價，可以做[比價專題](../CAPSTONE.md#track-a-project)。
 - 請助手改電腦裡的檔案：[路線 B 從改一行開始](../tracks/cli/A1-cli-intro.md)。
 - 自己寫程式做一套流程：[路線 C 從天氣工具開始](../stages/03-tool-use-and-hello-agent.md)。
 - 想協助改善這條路：看 [CONTRIBUTING.md](../CONTRIBUTING.md)。

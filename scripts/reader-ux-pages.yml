@@ -914,9 +914,9 @@ pages:
         en: {heading: "Exercise 2: Ask it to remember one small thing, then to forget it", anchor: exercise-2-ask-it-to-remember-one-small-thing-then-to-forget-it}
         zh-Hans: {heading: "练习 2：请它记住一件小事，再请它忘掉", anchor: 练习-2请它记住一件小事再请它忘掉}
       exercise-3:
-        zh-TW: {heading: "練習 3：用一張步驟卡，再看 Skill 長什麼樣子", anchor: 練習-3用一張步驟卡再看-skill-長什麼樣子}
-        en: {heading: "Exercise 3: Use a step card, then see what a Skill looks like", anchor: exercise-3-use-a-step-card-then-see-what-a-skill-looks-like}
-        zh-Hans: {heading: "练习 3：用一张步骤卡，再看 Skill 长什么样子", anchor: 练习-3用一张步骤卡再看-skill-长什么样子}
+        zh-TW: {heading: "練習 3：照清單買菜，再看怎麼存成 Skill", anchor: 練習-3照清單買菜再看怎麼存成-skill}
+        en: {heading: "Exercise 3: Try a grocery checklist, then save it as a Skill", anchor: exercise-3-try-a-grocery-checklist-then-save-it-as-a-skill}
+        zh-Hans: {heading: "练习 3：照清单买菜，再看怎么存成 Skill", anchor: 练习-3照清单买菜再看怎么存成-skill}
       resources:
         zh-TW: {heading: "🎯 精選資源", anchor: -精選資源}
         en: {heading: "🎯 Curated resources", anchor: -curated-resources}
@@ -3722,7 +3722,7 @@ pages:
         en: {heading: "A2 · The assistant wants to see my calendar. Should I tap “Allow”?", anchor: a2--the-assistant-wants-to-see-my-calendar-should-i-tap-allow}
         zh-Hans: {heading: "A2 · 它想看我的日历，要按“允许”吗？", anchor: a2--它想看我的日历要按允许吗}
       make-a-skill:
-        zh-TW: {heading: "A3 · 每次約飯，都要從頭講一遍嗎？", anchor: a3--每次約飯都要從頭講一遍嗎}
+        zh-TW: {heading: "A3 · 每次約朋友吃飯，都要從頭講一遍嗎？", anchor: a3--每次約朋友吃飯都要從頭講一遍嗎}
         en: {heading: "A3 · Do I have to explain it all again every time we plan a meal?", anchor: a3--do-i-have-to-explain-it-all-again-every-time-we-plan-a-meal}
         zh-Hans: {heading: "A3 · 每次约饭，都要从头讲一遍吗？", anchor: a3--每次约饭都要从头讲一遍吗}
       build-a-workflow:

@@ -66,7 +66,7 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> 路線 C 選讀
 
-想自己寫助手的話，可以從這個範例開始。在 C1，你會讓程式查出台北和紐約的人口，再算出兩地的人口比例。數字來自練習內建的資料，不能當成最新統計。
+在 C1，你會先做一個回傳固定氣溫的工具。這裡用同章的另一個範例。助手會從練習資料找台北和紐約的人口，再把兩個數字相除。
 
 ### 先認識 `starter.py`
 

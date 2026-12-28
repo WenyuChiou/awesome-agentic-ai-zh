@@ -1244,7 +1244,7 @@ def test_everyday_user_finds_settings_and_chooses_the_next_stop_by_task(locale: 
     assert "](#product-settings)" in _between(page, "make-a-skill", "build-a-workflow")
     rows = re.findall(r"<tr><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td></tr>", settings)
     assert len(rows) == 6 and settings.count('<th scope="col">') == 5
-    no_skill_page = {"zh-TW": "先貼步驟卡", "en": "Paste the step card instead", "zh-Hans": "先贴步骤卡"}[locale]
+    no_skill_page = {"zh-TW": "先貼步驟清單", "en": "Paste the checklist instead", "zh-Hans": "先贴步骤清单"}[locale]
     for _name, permissions, skills, schedules, memory in rows:
         for cell in (permissions, schedules, memory):
             assert re.match(r'<a href="https://[^"]+">', cell), cell

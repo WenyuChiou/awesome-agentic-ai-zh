@@ -292,7 +292,8 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     assert "tracks/cli/" not in app_track
     assert f"]({tracks[1]})" in coding_track
     assert re.findall(r"^<img[^>]+> <strong>([ABC])<br>", "\n".join(rows), re.M) == ["A", "B", "C"]
-    assert "app" in rows[0].lower() and '<a href="https://muse.ai/">Meta Muse</a>' in rows[0]
+    assert "app" in rows[0].lower()
+    assert re.search(r'<a href="https://muse\.ai/"><img [^>]*src="resources/ui/brands/muse\.webp"[^>]*> Meta Muse</a>', rows[0])
     assert "coding agent" in rows[1].lower()
     workflow = {"zh-TW": "工作流程", "zh-Hans": "工作流程", "en": "in code"}[locale]
     assert workflow in rows[2] and "agentic workflow" in rows[2].lower() and "C1" in rows[2]

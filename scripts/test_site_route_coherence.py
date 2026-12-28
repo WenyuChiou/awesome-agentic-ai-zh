@@ -641,9 +641,18 @@ def test_readme_explains_learning_order_separately_from_control_scope(
     )
     route = block.split("</summary>", 1)[1]
     shared = str(config["shared_bc"]).removeprefix("### ")
-    assert_in_order(
-        route, ("- Stage 2 · ", "- C1 · ", "- C2 · ", "- C3 · ", f"- {shared} · ", "- C4 · ")
+    suffix = str(config["suffix"])
+    advanced = {"zh-TW": "進階設計", "zh-Hans": "进阶设计", "en": "Advanced design"}[locale]
+    expected = (
+        ("Stage 2", f"stages/02-prompt-engineering{suffix}.md"),
+        ("C1", f"stages/03-tool-use-and-hello-agent{suffix}.md"),
+        ("C2", f"stages/06-memory-rag{suffix}.md"),
+        ("C3", f"stages/04-agent-frameworks{suffix}.md"),
+        (shared, f"stages/harness-and-loop{suffix}.md#harness"),
+        ("C4", f"stages/07-multi-agent-production{suffix}.md"),
+        (advanced, f"stages/07.5-advanced-agentic-concepts{suffix}.md"),
     )
+    assert tuple(re.findall(r"^- \[([^\]]+)\]\(([^)]+)\) · ", route, re.MULTILINE)) == expected
     assert "**Agent Loop**" in route
     assert "**Workflow Graph**" in route
     assert "**Context Engineering**" in route
