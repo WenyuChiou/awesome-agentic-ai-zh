@@ -711,7 +711,14 @@ def on_nav(nav, *, config, files):
     # Stage 0 opens the course, and advanced design is optional. The pages next to them
     # in the menu (the roadmap and a role guide) are not a step before or after.
     if "00-foundations" in pages:
-        pages["00-foundations"].previous_page = None
+        start = pages["00-foundations"]
+        start.previous_page = None
+        # Translated indexes may not be marked as the MkDocs homepage.
+        home_url = start.url.partition("stages/")[0]
+        for page in nav.pages:
+            if page.url == home_url:
+                page.next_page = start
+                break
     if "07.5-advanced-agentic-concepts" in pages:
         pages["07.5-advanced-agentic-concepts"].next_page = None
 
@@ -755,16 +762,15 @@ def on_page_markdown(markdown: str, *, page, config, files) -> str:
     return strip_github_language_switcher(markdown)
 
 
-_GUIDE_TITLES = {"zh-TW": "怎麼用這份教材", "zh-Hans": "怎么用这份教材", "en": "How to use this curriculum"}
 _GUIDE_LINKS = {
-    "zh-TW": ("快速掃讀", "先跑範例", "六步練習", "卡住時", "個人進度清單"),
-    "zh-Hans": ("快速浏览", "先跑示例", "六步练习", "卡住时", "个人进度清单"),
-    "en": ("Quick guide", "Run the starter", "Six steps", "Get unstuck", "Personal checklist"),
+    "zh-TW": ("快速導覽", "選起點", "試試晚餐的例子", "路線 C 選讀", "學習進度表"),
+    "zh-Hans": ("快速导航", "选起点", "试试晚餐的例子", "路线 C 选读", "学习进度表"),
+    "en": ("Quick guide", "Choose a track", "Try the dinner example", "Optional code", "Progress checklist"),
 }
 _GUIDE_FRAGMENTS = {
-    "zh-TW": ("先認識-starterpy", "六步學習循環", "如果卡住"),
-    "zh-Hans": ("先认识-starterpy", "六步学习循环", "如果卡住"),
-    "en": ("meet-starterpy", "six-steps-to-learn", "if-you-get-stuck"),
+    "zh-TW": ("從哪裡開始", "今晚吃什麼", "路線-c-選讀"),
+    "zh-Hans": ("从哪里开始", "今晚吃什么", "路线-c-选读"),
+    "en": ("where-should-i-start", "whats-for-dinner", "optional-practice-for-track-c"),
 }
 
 
@@ -772,7 +778,10 @@ def _quick_guide(content: str, *, locale: str, page_url: str) -> str:
     """Place jump links after the introduction without changing heading IDs."""
     from mkdocs.utils import get_relative_url
 
-    opening = re.match(r"\s*<h1\b[^>]*>.*?</h1>\s*<p>.*?</p>", content, re.DOTALL)
+    # A previous page title may still have an explicit bookmark above the H1.
+    opening = re.match(
+        rf"\s*(?:<p>{_ANCHOR}</p>\s*)?<h1\b[^>]*>.*?</h1>\s*<p>.*?</p>", content, re.DOTALL
+    )
     fragments = _GUIDE_FRAGMENTS[locale]
     if not opening or not all(f'id="{key}"' in content for key in fragments):
         return content
@@ -782,12 +791,7 @@ def _quick_guide(content: str, *, locale: str, page_url: str) -> str:
     links = [*jump_links, (progress, checklist)]
     items = "".join(f'<li><a href="{href}">{label}</a></li>' for href, label in links)
     panel = f'<nav class="aaz-quick-guide" aria-label="{title}"><strong>{title}</strong><ul>{items}</ul></nav>'
-    intro = re.sub(
-        r"(<h1\b[^>]*>)[^<]+(?=<a\b|</h1>)",
-        lambda match: match[1] + _GUIDE_TITLES[locale],
-        opening[0],
-        count=1,
-    )
+    intro = opening[0]
     return f"{intro}\n{panel}\n{content[opening.end():]}"
 
 
@@ -1212,7 +1216,7 @@ _TERMS_HEADING = re.compile(r"<h2\b[^>]*>\s*🧩")
 # All three tracks start with these four chapters, so everyone needs their terms and exercises.
 _FOUNDATION_PAGE = re.compile(r"stages/(?:00-foundations|01-llm-basics|02-prompt-engineering|tools-and-skills)\.")
 _FOUNDATION_HEADING = re.compile(
-    r"核心名?[詞词]|[動动]手[練练][習习]|\bcore terms\b|\bhands-on exercises\b|^practice:", re.I
+    r"接下[來来]走哪一[條条]|Which track is next|核心名?[詞词]|[動动]手[練练][習习]|\bcore terms\b|\bhands-on exercises\b|^practice:", re.I
 )
 # Policies and other one-minute pages stay whole.
 _FOLD_MIN_BLOCKS = 32
@@ -1344,7 +1348,7 @@ def _fold_steps(body: str) -> str:
 
 
 def _everyone_needs(title: str) -> bool:
-    """Tell whether a section of a shared chapter holds its core terms or its exercises."""
+    """Tell whether a section of a shared chapter holds core terms, exercises or the track choice."""
     text = html_lib.unescape(re.sub(r'<a class="headerlink".*?</a>|<[^>]+>', "", title))
     return bool(_FOUNDATION_HEADING.search(_PICTOGRAPH.sub("", text).strip()))
 
@@ -1365,10 +1369,14 @@ def fold_sections(content: str, *, locale: str, foundation: bool = False) -> str
         f'<p class="aaz-fold-tools"><button type="button" data-show="{show}" data-hide="{hide}" hidden>'
         f"{show}</button></p>\n"
     )
+    # In the learning guide, leave the no-code examples visible up to Track C.
+    guide_intro = 'class="aaz-quick-guide"' in opening
     folds = []
     for index, (title, body) in enumerate(sections):
+        if guide_intro and f'id="{_GUIDE_FRAGMENTS[locale][-1]}"' in title:
+            guide_intro = False
         opened = (
-            index == 0 or bool(_SAFETY_HEADING.search(title)) or _holds_little(body)
+            guide_intro or index == 0 or bool(_SAFETY_HEADING.search(title)) or _holds_little(body)
             or (foundation and _everyone_needs(title))
         )
         folds.append(_folded(

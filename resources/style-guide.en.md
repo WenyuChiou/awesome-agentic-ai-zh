@@ -221,6 +221,10 @@ Technical writing has terms that **read more naturally in English** than transla
 
 ## 6. Stage page template
 
+**What might readers not know to ask? (Unknown Unknowns)**
+
+In each chapter, pick one assumption a beginner could miss. Use the example at hand. “Does deleting the chat erase a saved memory?” Try looking in memory settings. If the entry is still there, you can remove it there. Keep the question, check and next step visible beside the relevant action in all three languages. Offer options with “you can” or “try”. State costs, required permissions and safety limits directly.
+
 > The same template applies to two locations:
 >
 > - `stages/0X-*.md` — shared foundation (`00`–`02`, `tools-and-skills`), B4 (`05`), Track C (`03`, `04`, `06`, `07`), the two pages shared by B and C (`harness-and-loop`, `review-and-trim`) and the optional chapters (`07.5`, `08`)

@@ -62,11 +62,16 @@ def test_study_plan_is_readable_without_scripting(suffix, tmp_path):
         assert sum(2 if east_asian_width(c) in "FW" else 1 for c in line) <= 22, line
     prompt = (" " if suffix == ".en" else "").join(lines)
     # The selected plan may begin at step 2 or 3. Ask for source text only if missing.
-    supplied, absent, missing = {
-        "": ("有計畫就從列出的第一步開始", "沒有計畫才問我", "需要原文卻沒看到時，才請我貼"),
-        ".zh-Hans": ("有计划就从列出的第一步开始", "没有计划才问我", "需要原文却没看到时，才请我贴"),
-        ".en": ("start with the first step listed", "If there's no plan", "only if you need it and I haven't sent it"),
+    supplied, absent, missing, scope = {
+        "": ("從我列的第一步開始", "如果我沒列步驟", "需要原文卻沒收到時，再請我貼上來", "不要替我執行任何操作"),
+        ".zh-Hans": ("从我列的第一步开始", "如果我没列步骤", "需要原文却没收到时，再请我贴上原文", "不要替我执行任何操作"),
+        ".en": ("start with the first one on my list", "Otherwise ask", "only if you need it and I haven’t shared it", "Don’t take any action on my behalf"),
     }[suffix]
+    assert scope in prompt
+    context = {"": "主題、原來的情境", ".zh-Hans": "主题、原来的情境",
+               ".en": "topic, original scenario"}[suffix]
+    assert context in text.split("```")[-1]
+    assert f"../PROGRESS{suffix}.md" in text
     assert prompt.index(supplied) < prompt.index(absent) < prompt.index(missing)
 
 

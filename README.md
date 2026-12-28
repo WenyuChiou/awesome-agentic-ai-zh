@@ -38,7 +38,7 @@
 
 <a id="-現在就開始"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 我該從哪裡開始？
-**第一次接觸？** 先讀 [Stage 0](stages/00-foundations.md)，認識 AI 代理人和常見用途。用手機就能練習。
+**第一次接觸？** 從 [Stage 0](stages/00-foundations.md) 認識 AI 代理人。拿起手機，試試看助手能不能算對三餐的報帳金額。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你的選擇">
 <table align="center">
@@ -225,7 +225,7 @@
 <thead><tr><th scope="col">用途</th><th scope="col">入口</th><th scope="col">什麼時候用？</th></tr></thead>
 <tbody>
 <tr><th nowrap scope="rowgroup" rowspan="3" align="center" valign="middle">開始</th><td><a href="resources/setup-guide.md">零基礎設定指南</a><br>⭐⭐⭐⭐⭐</td><td>第一次安裝工具</td></tr>
-<tr><td><a href="docs/HOW_TO_USE.md">寫程式的練習怎麼做（路線 C）</a><br>⭐⭐⭐⭐⭐</td><td>準備做第一個練習</td></tr>
+<tr><td><a href="docs/HOW_TO_USE.md">怎麼用這份學習地圖？</a><br>⭐⭐⭐⭐⭐</td><td>準備做第一個練習</td></tr>
 <tr><td><a href="PROGRESS.md">學習進度表</a><br>⭐⭐⭐⭐</td><td>記下進度，找下一站</td></tr>
 </tbody>
 <tbody>
@@ -244,14 +244,14 @@
 </details>
 
 ### 認識這些 AI 工具與模型
-看到不認識的名字，可以從這裡連到官方網站。
 
 <details class="readme-fold" markdown="1">
-<summary>看 7 個常見的工具與模型</summary>
+<summary>看 8 個工具與模型的官網</summary>
 
 <ul class="aaz-brand-links" role="list">
 <li><a href="https://code.claude.com/docs/en/overview"><img class="aaz-brand-icon" src="resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle"> <strong>Anthropic · Claude Code</strong></a> · 在終端機用的程式開發助手。</li>
 <li><a href="https://antigravity.google/"><img class="aaz-brand-icon" src="resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle"> <strong>Google Antigravity</strong></a> · AI 程式工作環境。</li>
+<li><a href="https://gemini.google.com/"><img class="aaz-brand-icon" src="resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle"> <strong>Gemini</strong></a> · Google 的 AI 助手和模型系列。</li>
 <li><a href="https://openai.com/codex/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle"></picture> <strong>OpenAI</strong></a> · GPT 模型與 Codex。</li>
 <li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24" align="absmiddle"> <strong>DeepSeek</strong></a> · 可以寫程式呼叫的語言模型。</li>
 <li><a href="https://hermesagent.com/docs/"><img class="aaz-brand-icon" src="resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24" align="absmiddle"> <strong>Hermes Agent</strong></a> · 可在本機執行的 AI 助手。</li>

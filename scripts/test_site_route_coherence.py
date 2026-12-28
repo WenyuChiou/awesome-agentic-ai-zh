@@ -957,19 +957,41 @@ def test_banner_regeneration_contract_avoids_mutable_metrics() -> None:
 
 
 @pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
-def test_every_how_to_use_jump_link_has_a_heading(suffix: str) -> None:
+def test_every_how_to_use_jump_link_has_a_heading(suffix: str, tmp_path: Path) -> None:
     import importlib.util
 
     spec = importlib.util.spec_from_file_location("hooks", ROOT / "scripts/mkdocs_hooks.py")
     hooks = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(hooks)
     text = read(ROOT / f"docs/HOW_TO_USE{suffix}.md")
+    old_title = {
+        "": "怎麼用這份教材--每次只改一件事",
+        ".zh-Hans": "怎么用这份教材--每次只改一件事",
+        ".en": "how-to-use-this-curriculum--change-one-thing-at-a-time",
+    }[suffix]
+    assert text.count(f'<a id="{old_title}"></a>') == 1
     slugs = [
         re.sub(r"[^\w -]", "", heading.lower()).strip().replace(" ", "-")
         for heading in re.findall(r"^## (.+)$", text, re.M)
     ]
     assert len(slugs) == 6
     assert set(hooks._GUIDE_FRAGMENTS[suffix.lstrip(".") or "zh-TW"]) <= set(slugs)
+    # A new reader can use both prompts before opening any code instructions.
+    import markdown
+    from mkdocs.config import load_config
+
+    config = load_config(str(ROOT / "mkdocs.yml"), docs_dir=str(tmp_path))
+    html = markdown.markdown(
+        hooks.strip_github_language_switcher(text),
+        extensions=config["markdown_extensions"],
+        extension_configs=config["mdx_configs"],
+    )
+    locale = suffix.lstrip(".") or "zh-TW"
+    guide = hooks._quick_guide(html, locale=locale, page_url="docs/HOW_TO_USE/")
+    assert 'class="aaz-quick-guide"' in guide
+    folded = hooks.fold_sections(guide, locale=locale)
+    states = re.findall(r'<details class="aaz-fold aaz-fold--2"( open)?>', folded)
+    assert states[:5] == [" open", " open", " open", " open", ""]
 
 
 def test_how_to_use_teaches_run_change_one_thing_and_retest() -> None:
@@ -977,11 +999,16 @@ def test_how_to_use_teaches_run_change_one_thing_and_retest() -> None:
     assert_in_order(
         text,
         (
-            "## 先認識 `starter.py`",
-            "## 六步學習循環",
-            "## 可以改什麼？",
-            "## 每題做完問自己三句話",
-            "## 章節怎麼接",
+            "## 從哪裡開始？",
+            "## 今晚吃什麼？",
+            "## 讀到不懂的地方，怎麼問？",
+            "## 怎麼知道自己學會了？",
+            "## 路線 C 選讀",
+            "### 先認識 `starter.py`",
+            "### 改一行，看看結果有什麼不同",
+            "### 可以改什麼？",
+            "### 回頭看看助手做了什麼",
+            "### 章節怎麼接",
             "## 如果卡住",
         ),
     )
@@ -990,7 +1017,32 @@ def test_how_to_use_teaches_run_change_one_thing_and_retest() -> None:
     # A new computer has no model yet, so the download comes before the live run.
     for suffix in ("", ".en", ".zh-Hans"):
         guide = read(ROOT / f"docs/HOW_TO_USE{suffix}.md")
-        assert "\npython test.py\nollama pull qwen2.5:3b\npython starter.py\n" in guide
+        intro, code = guide.split("`starter.py`", 1)
+        assert "Python" not in intro and "Ollama" not in intro
+        assert intro.count("```text") == 2
+        assert_in_order(
+            intro,
+            (
+                f"00-foundations{suffix}.md",
+                f"for-everyday-users{suffix}.md#reminder-practice",
+                f"A1-cli-intro{suffix}.md",
+                f"03-tool-use-and-hello-agent{suffix}.md",
+                f"tools-and-skills{suffix}.md#step-card",
+                f"study-plan{suffix}.md",
+                f"PROGRESS{suffix}.md",
+            ),
+        )
+        assert_in_order(
+            code,
+            (
+                "\ncd examples/stage-3/03-react-from-scratch\npip install -r requirements.txt\npython test.py\n```",
+                "\nollama pull qwen2.5:3b\npython starter.py\n",
+                "`test_calculator_basic`", "`2 + 3`", "`2 + 4`", "`5`",
+            ),
+        )
+        assert code.count("`2 + 3`") == 2
+        old_steps = {"": "六步學習循環", ".zh-Hans": "六步学习循环", ".en": "six-steps-to-learn"}
+        assert f'<a id="{old_steps[suffix]}"></a>' in code
     for stale in (
         "mv starter.py",
         "starter_" + "reference.py",
@@ -1002,7 +1054,7 @@ def test_how_to_use_teaches_run_change_one_thing_and_retest() -> None:
     ):
         assert stale not in text
     time = text[text.index('<summary>⏱️ 查看練習時間安排</summary>') :]
-    assert "固定小時" in time
+    assert "練習時間可以自己安排" in time
     assert not re.search(r"<details[^>]*\sopen(?:\s|>)", text)
 
 
