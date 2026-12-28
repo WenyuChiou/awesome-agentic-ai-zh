@@ -211,9 +211,9 @@ and when not to.
 
 Save it as a Skill. [Find out where](#product-settings), or see a [saved example](../stages/tools-and-skills.en.md#step-card).
 
-**No Skills?** You can save the card in your notes for free and paste it first.
+**No Skills?** You can paste the card from your notes first in each chat for free.
 
-**③ Try each of the four tests in a new chat.**
+**③ Try four separate chats** so places don’t carry over.
 
 ```text
 Plan Sunday lunch with
@@ -327,12 +327,12 @@ Only notify me.
 Don’t send it to May.
 ```
 
-Find it in your [list of schedules](#product-settings). After it goes off, delete it if it’s still there. Can’t set one that soon? Use one hour.
+Check your [schedules](#product-settings). If it’s still listed after it rings, you can delete it. Too soon? Try one hour.
 
 - **Close the app?** Cloud tasks can still run. Local ones may need your computer awake.
 - **Pausing isn’t deleting.** It can come back.
 
-**Missing from the list?** It’s unconfirmed. Use a phone alarm for step 5.
+**No list or no reminder?** It’s unconfirmed. You can use a phone alarm for step 5.
 
 <a id="your-own-workflow"></a>
 **⑤ Try something small of your own.** What does it read, and where does it wait?
