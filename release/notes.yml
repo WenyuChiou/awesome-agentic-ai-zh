@@ -74,14 +74,15 @@ changes:
 - id: december-models
   category: models
   zh-TW: >-
-    Stage 1 更新了價格和授權資訊。想從固定選項中挑答案，可以看 Gemini Decision 2。想自己跑模型，可以比較 Hy4.1 Flash、GLM-5.4 和 MiniMax M3.1 Flash 的權重與使用條件。騰訊 TokenHub 列出的 Hy4.1 Flash API 型號是 hy4-flash。小米 MiMo 官網仍沒核對到，保留原查核日期。
+    Stage 1 更新了價格和授權資訊。想從固定選項中挑答案，可以看 Gemini Decision 2。想自己跑模型，可以比較 Hy4.1 Flash、GLM-5.4 和 MiniMax M3.1 Flash 的權重與使用條件。騰訊 TokenHub 列出的 Hy4.1 Flash API 型號是 hy4-flash（2026-12-28 UTC 核對）。小米 MiMo 官網仍沒核對到，保留原查核日期。
   zh-Hans: >-
-    Stage 1 更新了价格和许可信息。想从固定选项中挑答案，可以看 Gemini Decision 2。想自己运行模型，可以比较 Hy4.1 Flash、GLM-5.4 和 MiniMax M3.1 Flash 的权重与使用条件。腾讯 TokenHub 列出的 Hy4.1 Flash API 型号是 hy4-flash。小米 MiMo 官网仍没核对到，保留原核查日期。
+    Stage 1 更新了价格和许可信息。想从固定选项中挑答案，可以看 Gemini Decision 2。想自己运行模型，可以比较 Hy4.1 Flash、GLM-5.4 和 MiniMax M3.1 Flash 的权重与使用条件。腾讯 TokenHub 列出的 Hy4.1 Flash API 型号是 hy4-flash（2026-12-28 UTC 核对）。小米 MiMo 官网仍没核对到，保留原核查日期。
   en: >-
-    Stage 1 updates pricing and licensing. See Gemini Decision 2 for choosing from fixed answers. For self-hosting, compare the weights and terms for Hy4.1 Flash, GLM-5.4 and MiniMax M3.1 Flash. Tencent TokenHub lists hy4-flash as the API ID for Hy4.1 Flash. We kept the earlier check date for Xiaomi MiMo because we couldn’t verify its site.
+    Stage 1 updates pricing and licensing. See Gemini Decision 2 for choosing from fixed answers. For self-hosting, compare the weights and terms for Hy4.1 Flash, GLM-5.4 and MiniMax M3.1 Flash. Tencent TokenHub lists hy4-flash as the API ID for Hy4.1 Flash (checked 2026-12-28 UTC). We kept the earlier check date for Xiaomi MiMo because we couldn’t verify its site.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/520
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/525
+  - https://cloud.tencent.com/document/product/1823/130051
 - id: check-from-your-phone
   category: track-b
   zh-TW: >-

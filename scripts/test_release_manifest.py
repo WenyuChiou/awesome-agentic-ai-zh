@@ -87,7 +87,7 @@ def test_current_notes_cover_the_release_window(locale: str) -> None:
         ("search-by-language", (513,), ("Claude",)),
         ("share-the-map", (515,), ("Personal Agent", "Coding Agent")),
         ("local-models-and-tools", (518,), ("Rapid-MLX", "Apple Silicon", "cli-printing-press", "Skill", "MCP", "1,000")),
-        ("december-models", (520, 525), ("hy4-flash", "Gemini Decision 2", "Hy4.1 Flash", "GLM-5.4", "MiniMax M3.1 Flash", "TokenHub", "MiMo")),
+        ("december-models", (520, 525), ("hy4-flash", "2026-12-28 UTC", "Gemini Decision 2", "Hy4.1 Flash", "GLM-5.4", "MiniMax M3.1 Flash", "TokenHub", "MiMo")),
         ("check-from-your-phone", (520,), ("B5", "Claude Code", "Codex", "Antigravity")),
         ("review-agent-work", (520, 521), ("Codex CLI", "C4", "OpenAI Agents API", "Outcomes")),
         ("pages-upload", (491,), ("upload-pages-artifact", "5.0.1", "GitHub Pages")),
@@ -98,7 +98,7 @@ def test_current_notes_cover_the_release_window(locale: str) -> None:
             assert term.lower() in change[locale].lower(), (locale, change["id"], term)
         assert change["links"] == [
             f"https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/{pr}" for pr in prs
-        ]
+        ] + (["https://cloud.tencent.com/document/product/1823/130051"] if change["id"] == "december-models" else [])
 
 
 def test_validate_version_uses_utc_date(monkeypatch: pytest.MonkeyPatch) -> None:
