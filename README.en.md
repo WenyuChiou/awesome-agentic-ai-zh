@@ -54,11 +54,11 @@ Rain changed your plans? It can check museum hours and prices. With permission t
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Course map
 All tracks start with Stages 0–3. Skip what you know, [pick a task by role](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
 
-**How long?** At 5–8 hours a week, **Track A takes about 2 weeks, B 8–10 and C 16–22** with foundations, reading and retries. Chapter times cover one pass.
+**How long?** At 5–8 hours/week, **Track A takes about 2 weeks, B 8–10 and C 16–22** with foundations, reading and retries. Chapter times cover one pass.
 
 <a id="shared-foundations-stages-02"></a>
 ### Shared foundation: Stages 0–3
-[Try a meal expense report](stages/00-foundations.en.md#expense-practice)　See what you can claim.
+[Try a meal expense report](stages/00-foundations.en.md#expense-practice)　List three meals. Check what you spent and can claim.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Shared foundation chapters">
 <table align="center">
@@ -74,7 +74,7 @@ All tracks start with Stages 0–3. Skip what you know, [pick a task by role](#c
 
 <a id="track-a-use-an-existing-agent"></a><a id="-track-a-use-an-ai-agent-directly"></a>
 ### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Track A: Use a personal agent
-A **personal agent** is a ready-made helper like Meta Muse or <a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a>. ChatGPT works too, on a phone or in a browser. No terminal needed.
+A **personal agent** is a ready-made helper like Meta Muse or <a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a>. ChatGPT works too. Use a phone or browser.
 
 <details class="readme-fold" markdown="1">
 <summary>See stops A1–A4</summary>
@@ -94,7 +94,7 @@ A **personal agent** is a ready-made helper like Meta Muse or <a href="https://g
 
 <a id="track-a-get-work-done-with-a-cli-agent"></a><a id="-track-b-develop-with-a-coding-agent"></a>
 ### <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> Track B: Use a coding agent
-A **coding agent** can edit files and run commands. On a computer, try [B1](tracks/cli/A1-cli-intro.en.md) in a desktop app, editor or terminal (command-line interface, CLI).
+A **coding agent** can read and edit files and run commands. Try [B1](tracks/cli/A1-cli-intro.en.md) on a computer in an app, editor or terminal (command-line interface, CLI).
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters B1–B5</summary>
@@ -116,7 +116,7 @@ A **coding agent** can edit files and run commands. On a computer, try [B1](trac
 
 <a id="track-b-build-an-agent-from-scratch"></a><a id="-track-c-build-your-own-agentic-workflow"></a>
 ### <img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Track C: Build your own agent
-In C, code a **workflow** to check the temperature and draft an alert. It only sends the alert after you approve.
+In C, code a **workflow** to check the temperature and draft an alert. It sends only after you approve.
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters C1–C4</summary>
@@ -139,7 +139,7 @@ In C, code a **workflow** to check the temperature and draft an alert. It only s
 
 <a id="bc-shared"></a>
 ### Shared by B and C: boundaries, harness, and loop
-Both meet here after B4 or C3. **B adjusts settings. C writes its own.**
+After B4 or C3, **B adjusts settings. C writes its own.**
 
 <details class="readme-fold" markdown="1">
 <summary>See the four steps</summary>
@@ -157,10 +157,10 @@ Both meet here after B4 or C3. **B adjusts settings. C writes its own.**
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> Learn the terms by checking the weather</summary>
 
-- [Stage 2](stages/02-prompt-engineering.en.md) · A **Prompt** can give zero examples (Zero-Shot), one (One-Shot) or a few (Few-Shot).
+- [Stage 2](stages/02-prompt-engineering.en.md) · A **Prompt** gives zero examples (Zero-Shot), one (One-Shot) or a few (Few-Shot).
 - [C1](stages/03-tool-use-and-hello-agent.en.md) · Act, check the result, then decide. That’s an **Agent Loop**.
-- [C2](stages/06-memory-rag.en.md) · **Context Engineering** picks what the model reads. Long-term memory keeps your unit. Contextual retrieval can add place names before indexing.
-- [C3](stages/04-agent-frameworks.en.md) · Draw the **Workflow Graph**, then use a framework.
+- [C2](stages/06-memory-rag.en.md) · **Context Engineering** picks what the model reads. Long-term memory saves units. Add place names before indexing for contextual retrieval.
+- [C3](stages/04-agent-frameworks.en.md) · Draw the **Workflow Graph**, then use a framework. If you know the city, check the weather. Otherwise, ask.
 - [Shared by B and C](stages/harness-and-loop.en.md#harness) · The **Harness** sets up tools and rules.
 - [C4](stages/07-multi-agent-production.en.md) · Ask a person before sending (Human-in-the-loop).
 - [Advanced design](stages/07.5-advanced-agentic-concepts.en.md) · Plan, act, reflect (PAR loop), or use an agent-as-judge.
@@ -183,7 +183,7 @@ They work together, not as layers.
 ![What would you like to try first? Five roles, one exercise each. Pick one.](resources/diagrams/branch-decision-tree.en.svg)
 
 <details class="readme-fold" markdown="1">
-<summary>See the five exercises</summary>
+<summary>Five exercises</summary>
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Exercises by role">
 <table align="center">
@@ -217,7 +217,7 @@ Use the text to explain any mistakes.
 [Glossary](resources/glossary.en.md) · First install? [Setup](resources/setup-guide.en.md)
 
 <details class="readme-fold" markdown="1">
-<summary>See ten links rated by priority</summary>
+<summary>Ten rated resources</summary>
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="Learning resources">
 <table align="center">
@@ -288,7 +288,7 @@ Use the text to explain any mistakes.
 
 <a id="-support-and-contact"></a>
 ## <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Support and contact
-Free and public. Stars and issues welcome.
+Stars and issues welcome.
 
 [Buy Me a Coffee](https://buymeacoffee.com/wenyuchiou) (voluntary, no perks) · [Corporate or conditional offers](mailto:wenyuchiou1234@gmail.com?subject=Sponsorship%20and%20collaboration) · [Terms](resources/sponsorship.en.md)
 

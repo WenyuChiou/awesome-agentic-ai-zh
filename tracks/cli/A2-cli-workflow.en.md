@@ -35,8 +35,8 @@ About 45 minutes. Saving files is free. When you ask the assistant to do the wor
 ## 🧩 Three core terms first
 
 - **One-off prompt** applies to this task, like “make it dinner for three tonight.”
-- **Project instructions** tell the assistant what to do each time, like running the tests after a recipe edit.
-- **Skill** saves a set of steps for when you need it, like checking portions before sharing a recipe.
+- **Project instructions** are like house rules. The assistant reads this file at the start, for example “run tests after editing a recipe.”
+- **Skill** is like a recipe you follow when you need it, such as checking portions before sharing.
 
 ## 📚 Required reading
 
