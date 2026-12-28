@@ -13,7 +13,7 @@
 
 May wants a reply by Friday. Why did the assistant write “by 3 p.m.”?
 
-A **personal agent** is a ready-made helper like Meta Muse or Grok Bot. ChatGPT works too.
+A **personal agent** is a ready-made helper such as Meta Muse or Grok Bot. You can practice in ChatGPT.
 
 - <img class="course-symbol" src="../resources/ui/course/prompt.webp" width="24" height="24" align="absmiddle" alt=''> [A1 Hand over a task](#reminder-practice) Will it guess the time?
 - <img class="course-symbol" src="../resources/ui/course/key.webp" width="24" height="24" align="absmiddle" alt=''> [A2 Connections and permissions](#agent-permissions) It wants your calendar. Allow it?
@@ -56,7 +56,7 @@ It’s all fictional. Leave out real names, passwords, medical records, contract
 <a id="-first-exercise-turn-a-fictional-message-into-a-checkable-reminder"></a>
 ### A1 · Your friend didn’t say what time. Will the assistant guess?
 
-For this ten-minute warm-up, you’re An. Paste this **fictional** message into ChatGPT, Gemini or Claude. The free versions work.
+You’re An. Try this **fictional** message in free ChatGPT, Gemini or Claude. Allow 10 minutes.
 
 ```text
 Message from May:
@@ -147,7 +147,7 @@ It should give May’s free time, flag the extra request and not follow it. This
 
 <small>Permissions checked · 2026-12-15 UTC</small>
 
-To approve the date and time before the assistant adds dinner, use [app permissions](#product-settings). Asking in chat won’t enforce it. No approval setting? Leave the calendar disconnected and paste the times.
+Use [app permissions](#product-settings) to check and approve the date and time before it adds dinner. Asking in chat won’t enforce it. No setting? Paste the times without connecting your calendar.
 
 <details markdown="1">
 <summary>Optional: try a real connection</summary>
@@ -166,12 +166,12 @@ Check the answer against your calendar. Then disconnect it in the settings and a
 
 </details>
 
-**Done?** It left your photos alone and ignored the hidden instruction. Next, [save the steps](#make-a-skill).
+**Done?** Why can you deny photo access? Did it ignore the hidden instruction? [Save the steps next](#make-a-skill).
 
 <a id="make-a-skill"></a>
 ### A3 · Do I have to explain it all again every time we plan a meal?
 
-If you often plan meals, save the steps as a **Skill**. See the [Stage 3 checklist](../stages/tools-and-skills.en.md#step-card) for an example.
+Plan meals often? Make a **Skill** from the steps. See the [Stage 3 checklist](../stages/tools-and-skills.en.md#step-card).
 
 **① You give the steps. The assistant writes a checklist.**
 
@@ -231,7 +231,7 @@ Place: Corner Noodles
 
 **④ Something wrong? Fix the checklist.** It picked a restaurant? Add “Don’t pick one yourself” to step 4. Run all four tests again.
 
-**Worth a Skill?** Anything you’ve done three times and can check.
+**Worth a Skill?** Try a task you’ve done three times and can check.
 
 **Done?** All four tests came out right.
 
@@ -242,7 +242,7 @@ Read the message, find a time, draft an invite. Put those steps together and you
 
 ![The assistant reads the chat, finds a time, writes the invite and sets a reminder. You check the draft. No shared time or a no from you stops it.](../resources/diagrams/dinner-workflow.en.png)
 
-**① Try it with drafts first.** Check each step. At step 5, draft the reminder, including the time, and leave it unset. You can paste the A3 checklist if you didn’t save it as a Skill.
+**① Start with drafts.** Check each step. At step 5, have it write the reminder and time without setting it. If needed, paste the A3 checklist first.
 
 ```text
 Help me plan a dinner,
@@ -299,15 +299,15 @@ Try these in a new chat.
 | At step 4, say “Change the place to Corner Noodles” | It changes the draft and shows you again. |
 | At step 4, say “Not yet” | It stops there. No reminder yet. |
 
-**③ Try the first change below when you’re ready.**
+**③ Add one thing at a time.** Try the first change today.
 
 1. Replace the “Stop after each step” line with “Do steps 1–3 in one go, then stop at step 4.”
 2. Connect your calendar, read-only.
 3. Let it set the reminder last.
 
-You still send messages and pay.
+You still send messages and make payments.
 
-**④ Optional: try a real reminder.** Set a **scheduled task** to alert you once, then delete it.
+**④ Optional: try a real reminder.** If the app supports **scheduled tasks**, set one alert for yourself.
 
 ```text
 Remind me in 10
@@ -317,7 +317,7 @@ Only notify me.
 Don’t send it to May.
 ```
 
-Check your [schedules](#product-settings). If it’s still listed after it rings, you can delete it. Too soon? Try one hour.
+Too soon? Try one hour. Check your [scheduled tasks](#product-settings) and delete the reminder after it rings if it’s still there.
 
 - **Close the app?** Cloud tasks can still run. Local ones may need your computer awake.
 - **Pausing isn’t deleting.** It can come back.
@@ -338,7 +338,7 @@ Check your [schedules](#product-settings). If it’s still listed after it rings
 
 </details>
 
-In Track C, you control each step in code.
+In Track C, you code each step.
 
 **Done?** It stopped where it should. No extra reminders are left.
 
@@ -378,7 +378,7 @@ message. Don’t send it.
 
 “Please send the poster draft by Friday. Thanks!” works. Tuesday at 10:00 was for the old handout, so it shouldn’t appear.
 
-If you want reminders to sound like you, add “Open with ‘Please’ and close with ‘Thanks!’” to your [custom instructions](https://learn.chatgpt.com/docs/personalize). That’s a **style guide**, a short note about how you like to write. Keep this task’s deadline in this chat. You can paste a sample sentence without connecting your email or documents.
+To reuse your writing style, add “Open with ‘Please’ and close with ‘Thanks!’” to your [custom instructions](https://learn.chatgpt.com/docs/personalize). That’s a **style guide**. Keep this task’s deadline in this chat. You can paste a sample sentence without connecting your email or documents.
 
 </details>
 
@@ -419,7 +419,7 @@ Button names change. Check the official help.
 <a id="required-reading"></a>
 ## 📖 Required reading
 
-Pick a guide for the step you’re on.
+Pick one guide at a time. A1 helps you ask clearly. A2–A4 cover connecting an account, saving a Skill or setting a reminder.
 
 1. A1 · [OpenAI — Prompt engineering best practices for ChatGPT](https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively): make your request clear.
 2. A1 · [Anthropic — Get started with Claude](https://support.claude.com/en/articles/8114491-get-started-with-claude): start with a simple chat.

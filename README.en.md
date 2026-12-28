@@ -36,7 +36,7 @@ Rain changed your plans? It can check museum hours and prices. With permission t
 
 <a id="-start-now"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> Where should I start?
-**New here?** Meet AI agents in [Stage 0](stages/00-foundations.en.md). Check a meal claim on your phone.
+**New here?** Try a meal claim on your phone in [Stage 0](stages/00-foundations.en.md).
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Your choice">
 <table align="center">
@@ -52,9 +52,9 @@ Rain changed your plans? It can check museum hours and prices. With permission t
 <a id="stage-0-through-stage-8-plus-the-stage-75-reading-stop"></a>
 <a id="-course-map"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Course map
-All three tracks use the first four chapters. [Pick a task by role](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
+The first four chapters are for everyone. Skip what you know, [pick a task by role](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
 
-**How long?** At 5–8 hours a week, **Track A takes about 2 weeks, B 8–10 and C 16–22**. Chapter times cover one pass.
+**How long?** At 5–8 hours a week, **Track A takes about 2 weeks, B 8–10 and C 16–22** with foundations, reading and retries. Chapter times cover one pass.
 
 <a id="shared-foundations-stages-02"></a>
 ### Shared foundation: Stages 0–3
@@ -74,7 +74,7 @@ All three tracks use the first four chapters. [Pick a task by role](#choose-an-e
 
 <a id="track-a-use-an-existing-agent"></a><a id="-track-a-use-an-ai-agent-directly"></a>
 ### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Track A: Use a personal agent
-A **personal agent** is a ready-made assistant like Meta Muse, <a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a> or ChatGPT. Use a phone or browser, no terminal.
+Try Meta Muse, <a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a> or ChatGPT on a phone or in a browser.
 
 <details class="readme-fold" markdown="1">
 <summary>See stops A1–A4</summary>
@@ -94,7 +94,7 @@ A **personal agent** is a ready-made assistant like Meta Muse, <a href="https://
 
 <a id="track-a-get-work-done-with-a-cli-agent"></a><a id="-track-b-develop-with-a-coding-agent"></a>
 ### <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> Track B: Use a coding agent
-A **coding agent** can edit files and run commands. Try [B1](tracks/cli/A1-cli-intro.en.md) in a desktop app, editor or terminal (command-line interface, CLI).
+A **coding agent** can edit files and run commands. On a computer, try [B1](tracks/cli/A1-cli-intro.en.md) in an app, editor or terminal (CLI).
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters B1–B5</summary>
@@ -116,7 +116,7 @@ A **coding agent** can edit files and run commands. Try [B1](tracks/cli/A1-cli-i
 
 <a id="track-b-build-an-agent-from-scratch"></a><a id="-track-c-build-your-own-agentic-workflow"></a>
 ### <img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Track C: Build your own agent
-A **workflow** can check the temperature, draft an alert and send it after approval.
+In C, code your own **workflow** to check the temperature, draft an alert and wait for approval.
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters C1–C4</summary>

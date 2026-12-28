@@ -71,7 +71,10 @@ def test_landing_entry_destinations(tmp_path, suffix, exercise, reminder, permis
     assert 'class="aaz-build" href="stages/03-tool-use-and-hello-agent/"' in intro
     # The route choice leads. Its explanation and Stage 0 link follow the map.
     explanation = route.split('class="aaz-map-tracks"', 1)[1]
-    assert '<a href="https://muse.ai/">Meta Muse</a>' in explanation
+    assert re.search(
+        r'<a href="https://muse\.ai/"><img\b[^>]*src="resources/ui/brands/muse\.webp"[^>]*> Meta Muse</a>',
+        explanation,
+    )
     assert 'href="stages/00-foundations/"' in explanation
     # Instant navigation can change a Stage 0 hash without scrolling to it
     # after entry from the homepage. Load the lesson in the same tab natively.
