@@ -247,7 +247,7 @@ A citation is only a start. Open it and check.
 ## 📖 Required reading
 Read the first two before you upload files.
 
-1. [Gemini Notebook citations](https://support.google.com/gemininotebook/answer/16179559): read the cited passage in context.
+1. [Gemini Notebook citation help](https://support.google.com/gemininotebook/answer/16179559): read the cited passage in context.
 2. [Gemini Notebook privacy and terms](https://support.google.com/gemininotebook/answer/17004255): check data use before uploading.
 3. [Zotero quick start](https://www.zotero.org/support/quick_start_guide): organize authors, years, PDFs, and notes.
 4. [PaperQA2 README](https://github.com/Future-House/paper-qa): trace answers to papers.

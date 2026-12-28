@@ -235,7 +235,7 @@ AI 的说法有没有
 
 上传文件前，建议先读前两份。
 
-1. [Gemini Notebook 引用说明](https://support.google.com/gemininotebook/answer/16179559)：点引用回原文读上下文。
+1. [Gemini Notebook citation 说明](https://support.google.com/gemininotebook/answer/16179559)：点引用回原文读上下文。
 2. [Gemini Notebook 隐私与使用条款](https://support.google.com/gemininotebook/answer/17004255)：上传前了解数据用途。
 3. [Zotero 快速入门](https://www.zotero.org/support/quick_start_guide)：整理作者、年份、PDF 和笔记。
 4. [PaperQA2 README](https://github.com/Future-House/paper-qa)：看文献 RAG 如何连回原文。
