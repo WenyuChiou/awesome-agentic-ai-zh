@@ -83,4 +83,4 @@ up next time.
 
 **How can I check my answer?** Think back to dinner. May is free at 20:30, but An has to leave at 20:00. If you can explain why their times don’t overlap, you can spot a mistake even if the assistant says they can meet.
 
-**Want to pick up later?** Save the next step, your answer, any questions and the passage in your notes before you leave. Paste those notes into a new chat next time. Use the [progress checklist](../PROGRESS.en.md) to track chapters.
+**Want to pick up later?** You can save the topic, original scenario and next step along with your answer, questions and any passage you used. Pasting these notes into a new chat lets the assistant see where you left off. The [progress checklist](../PROGRESS.en.md) tracks chapters.

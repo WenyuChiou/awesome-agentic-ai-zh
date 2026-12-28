@@ -1393,7 +1393,7 @@ A **Typed Decision Model** works with predefined answers. Which team should hand
   </tbody>
 </table>
 
-<small>Checked · 2026-12-20 UTC · Hy4.1 Flash 2026-12-26 UTC</small>
+<small>Checked · 2026-12-20 UTC · Hy4.1 Flash model card 2026-12-26 UTC · TokenHub API 2026-12-28 UTC</small>
 
 </details>
 
