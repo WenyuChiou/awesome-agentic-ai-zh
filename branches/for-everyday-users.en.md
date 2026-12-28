@@ -11,9 +11,9 @@
 <a id="use-cases-life-scenarios--how-ai-helps"></a>
 ## 📌 What this path helps you do
 
-May invites you to dinner. She asks for a reply by Friday. Why did your **personal agent** (Meta Muse or Grok Bot) add “3 p.m.”? Try it in ChatGPT too.
+May wants a dinner reply by Friday. Why add “3 p.m.”? A **personal agent** is a ready-made assistant like Meta Muse or Grok Bot. ChatGPT works too.
 
-Each step adds one new thing.
+Each step adds one thing.
 
 - [A1 Hand over a task](#reminder-practice) Will it guess the time?
 - [A2 Connections and permissions](#agent-permissions) It wants your calendar. Allow it?
@@ -211,9 +211,9 @@ and when not to.
 
 Save it as a Skill. [Find out where](#product-settings), or see a [saved example](../stages/tools-and-skills.en.md#step-card).
 
-**No Skills?** Save the card in your notes. Paste it in each new chat for free.
+**No Skills?** You can save the card in your notes for free and paste it first.
 
-**③ Test it four times, each in a new chat.** Paste this first.
+**③ Try each of the four tests in a new chat.**
 
 ```text
 Plan Sunday lunch with

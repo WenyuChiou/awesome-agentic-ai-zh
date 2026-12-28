@@ -1,5 +1,7 @@
 > [繁體中文](./HOW_TO_USE.md) | [简体中文](./HOW_TO_USE.zh-Hans.md) | **English**
 
+<a id="how-to-use-this-curriculum--change-one-thing-at-a-time"></a>
+
 # How to use this roadmap
 
 If you’re new to AI agents, you might start with something familiar, like planning dinner with friends or checking what you need to buy.

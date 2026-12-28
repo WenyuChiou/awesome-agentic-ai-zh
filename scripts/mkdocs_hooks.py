@@ -781,7 +781,10 @@ def _quick_guide(content: str, *, locale: str, page_url: str) -> str:
     """Place jump links after the introduction without changing heading IDs."""
     from mkdocs.utils import get_relative_url
 
-    opening = re.match(r"\s*<h1\b[^>]*>.*?</h1>\s*<p>.*?</p>", content, re.DOTALL)
+    # A previous page title may still have an explicit bookmark above the H1.
+    opening = re.match(
+        rf"\s*(?:<p>{_ANCHOR}</p>\s*)?<h1\b[^>]*>.*?</h1>\s*<p>.*?</p>", content, re.DOTALL
+    )
     fragments = _GUIDE_FRAGMENTS[locale]
     if not opening or not all(f'id="{key}"' in content for key in fragments):
         return content
