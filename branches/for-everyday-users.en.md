@@ -317,7 +317,7 @@ Only notify me.
 Don’t send it to May.
 ```
 
-Too soon? Try one hour. Check your [scheduled tasks](#product-settings) and delete the reminder after it rings if it’s still there.
+Check [scheduled tasks](#product-settings) first. If none is set and 10 minutes is too soon, try an hour. After it rings, delete it if still listed.
 
 - **Close the app?** Cloud tasks can still run. Local ones may need your computer awake.
 - **Pausing isn’t deleting.** It can come back.
