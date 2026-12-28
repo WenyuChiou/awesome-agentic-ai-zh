@@ -4,6 +4,8 @@
 
 If you’re new to AI agents, you might start with something familiar, like planning dinner with friends or checking what you need to buy.
 
+<a id="where-should-i-start"></a>
+
 ## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Where should I start?
 
 | Start | What would you like to try? |
@@ -14,6 +16,8 @@ If you’re new to AI agents, you might start with something familiar, like plan
 | [<img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""><br>C1](../stages/03-tool-use-and-hello-agent.en.md) | **Track C** When you build an agent, how does your program pass a tool’s result back to the model? |
 
 If you already use ChatGPT or Meta Muse, you can try the next example on your phone.
+
+<a id="whats-for-dinner"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> What's for dinner?
 
@@ -31,6 +35,8 @@ separately, please.
 Are tomatoes on the list? What would you buy if you only had tomatoes instead?
 
 With a different dish, you’d still compare the recipe with what you have at home to see what’s missing. Once you write that method down for your assistant to reuse, you have a simple **Skill**. You can see this in [Stage 3](../stages/tools-and-skills.en.md#step-card).
+
+<a id="what-if-a-passage-is-hard-to-follow"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> What if a passage is hard to follow?
 
@@ -50,11 +56,15 @@ hint if I get stuck.
 
 Want more practice? [Practice with AI](../resources/study-plan.en.md) takes 10 minutes for one step or 20 for two. You can save your place on the [progress checklist](../PROGRESS.en.md).
 
+<a id="how-can-i-tell-if-ive-got-it"></a>
+
 ## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> How can I tell if I’ve got it?
 
 Imagine you’re going camping this weekend. A friend is bringing a tent, but your assistant has put one on your shopping list. What would you ask it to check?
 
 If you thought of finding out what everyone is bringing and comparing that with the camping checklist, you’ve just used the dinner idea in a new setting.
+
+<a id="optional-practice-for-track-c"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> Optional practice for Track C
 
@@ -112,6 +122,8 @@ If a lookup fails, should the agent try again or ask you for help? [C3 (Workflow
 You can go at your own pace. If you only have time to run the original tests today, jot down which line you’d like to change next time.
 
 </details>
+
+<a id="if-you-get-stuck"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> If you get stuck
 

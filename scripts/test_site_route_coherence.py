@@ -970,6 +970,14 @@ def test_every_how_to_use_jump_link_has_a_heading(suffix: str, tmp_path: Path) -
         for heading in re.findall(r"^## (.+)$", plain_titles(text), re.M)
     ]
     assert len(slugs) == 6
+    # GitHub keeps the space after a leading image as a hyphen.
+    # Keep the original text-only fragments on both illustrated pages.
+    for page, count in ((text, 6), (read(ROOT / f"resources/study-plan{suffix}.md"), 5)):
+        headings = re.findall(r'^## <img class="course-symbol" [^>]+> (.+)$', page, re.M)
+        assert len(headings) == count
+        for title in headings:
+            fragment = re.sub(r"[^\w -]", "", title.lower()).strip().replace(" ", "-")
+            assert page.count(f'<a id="{fragment}"></a>') == 1
     assert set(hooks._GUIDE_FRAGMENTS[suffix.lstrip(".") or "zh-TW"]) <= set(slugs)
     # A new reader can use both prompts before opening any code instructions.
     import markdown

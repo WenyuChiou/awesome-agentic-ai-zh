@@ -71,6 +71,9 @@ def test_study_plan_is_readable_without_scripting(suffix, tmp_path):
         ".en": ("start with the first one on my list", "Otherwise ask", "only if you need it and I haven’t shared it", "Don’t take any action on my behalf"),
     }[suffix]
     assert scope in prompt
+    context = {"": "主題、原來的情境", ".zh-Hans": "主题、原来的情境",
+               ".en": "topic, original scenario"}[suffix]
+    assert context in text.split("```")[-1]
     assert f"../PROGRESS{suffix}.md" in text
     assert prompt.index(supplied) < prompt.index(absent) < prompt.index(missing)
 

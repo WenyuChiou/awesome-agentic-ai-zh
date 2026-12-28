@@ -8,6 +8,8 @@
 
 每題有三步。你可以用 10 分鐘練一步，或用 20 分鐘練兩步。如果上次做完第 2 步，今天就能從第 3 步接著練。
 
+<a id="用食譜看懂-skill"></a>
+
 ## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> 用食譜看懂 Skill
 
 做番茄炒蛋要用到番茄和蛋。你平常可能會先看看家裡有什麼，再列出還缺的食材。把這兩步寫給助手，讓它下次也能照著做，就是一個簡單的 **技能（Skill）**。
@@ -15,6 +17,8 @@
 1. 如果家裡只有蛋，你會買什麼？等你答完，助手可以幫你對照食譜，看看有沒有漏掉什麼。
 2. 如果家裡只有番茄呢？要買的東西變了，哪兩個步驟還是一樣？[Stage 3](../stages/tools-and-skills.md#step-card) 提供了一個例子。
 3. 如果換成你喜歡的另一道菜，助手能根據食譜和家裡有的食材，列出你還需要買什麼嗎？
+
+<a id="讀我選的段落"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> 讀我選的段落
 
@@ -24,6 +28,8 @@
 2. 原文哪一句支持你的說法？你可以和助手一起核對，看看哪些是作者寫的，哪些是自己的推測。
 3. 如果助手換個例子考你，你還能解釋清楚嗎？答完後可以一起挑下一段。還沒想好讀什麼的話，可以從 [Stage 1 的語言模型](../stages/01-llm-basics.md) 開始。
 
+<a id="用助手約時間"></a>
+
 ## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> 用助手約時間
 
 小安和小美想約週六吃飯。小安有空的時間是 17:00–20:00，小美是 18:00–21:00。
@@ -31,6 +37,8 @@
 1. 兩人從幾點到幾點都有空？你可以先算算看，再請助手[比對空檔](../branches/for-everyday-users.md#agent-permissions)，試寫一份聚餐邀請。這次只寫草稿，不寄出邀請。
 2. 如果小美有空的時間改成 20:30–22:00，兩人還約得成嗎？助手該先問你什麼？
 3. 你可以再試兩組時間，一組約得成，一組約不成。助手兩次都判斷對了嗎？這兩次也都只練習，不寄出邀請。
+
+<a id="看懂助手怎麼查天氣"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> 看懂助手怎麼查天氣
 
@@ -43,6 +51,8 @@
 </div>
 
 <a id="請助手陪你練"></a>
+<a id="怎麼把題目交給助手"></a>
+
 ## <img class="course-symbol" src="../resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> 怎麼把題目交給助手？
 
 在學習地圖的網站上，你可以按「複製今天的練習」，再貼給助手。如果你在看 GitHub，可以一起複製題目、想練的步驟和下面這段話。練習只用公開或虛構的資料。
@@ -74,4 +84,4 @@
 
 **怎麼知道自己答對了？** 小安 20:00 就得走，小美 20:30 才有空。就算助手說他們約得成，你也能指出兩人剛好錯開了半小時。
 
-**下次想接著練嗎？** 你可以把下一步、答案、疑問和用到的原文存到備忘錄。下次開新對話時，貼上筆記就能繼續。讀到哪一章，也可以記在[學習進度表](../PROGRESS.md)。
+**下次想接著練？** 你可以在備忘錄記下主題、原來的情境和下一步，再附上你的答案、疑問和用到的原文。下次把筆記貼進新對話，助手就知道你練到哪裡了。章節進度可以記在[學習進度表](../PROGRESS.md)。

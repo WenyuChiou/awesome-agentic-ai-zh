@@ -8,6 +8,8 @@
 
 每道题有三步。你可以用 10 分钟练一步，或用 20 分钟练两步。如果上次做完了第 2 步，今天就能从第 3 步接着练。
 
+<a id="用食谱看懂-skill"></a>
+
 ## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> 用食谱看懂 Skill
 
 做番茄炒蛋要用到番茄和鸡蛋。你平时可能会先看看家里有什么，再列出还缺的食材。把这两步写给助手，让它下次也能照着做，就是一个简单的 **技能（Skill）**。
@@ -15,6 +17,8 @@
 1. 如果家里只有鸡蛋，你会买什么？等你答完，助手可以帮你对照食谱，看看有没有漏掉什么。
 2. 如果家里只有番茄呢？要买的东西变了，哪两个步骤还是一样？[Stage 3](../stages/tools-and-skills.zh-Hans.md#step-card) 里有个例子。
 3. 如果换成你喜欢的另一道菜，助手能根据食谱和家里有的食材，列出你还需要买什么吗？
+
+<a id="读我选的段落"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> 读我选的段落
 
@@ -24,6 +28,8 @@
 2. 原文里哪句话支持你的说法？你可以和助手一起核对，看看哪些是作者写的，哪些是自己的推测。
 3. 如果助手换个例子考你，你还能解释清楚吗？答完后可以一起挑下一段。还没想好读什么的话，可以从 [Stage 1 的语言模型](../stages/01-llm-basics.zh-Hans.md) 开始。
 
+<a id="用助手约时间"></a>
+
 ## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> 用助手约时间
 
 小安和小美想约周六吃饭。小安有空的时间是 17:00–20:00，小美是 18:00–21:00。
@@ -31,6 +37,8 @@
 1. 两个人从几点到几点都有空？你可以先算一算，再请助手[对照两人的空闲时间](../branches/for-everyday-users.zh-Hans.md#agent-permissions)，试写一份聚餐邀请。这次只写草稿，不发送邀请。
 2. 如果小美有空的时间改成 20:30–22:00，两人还能约上吗？助手该先问你什么？
 3. 你可以再试两组时间，一组能约上，一组约不上。助手两次都判断对了吗？这两次也都只练习，不发送邀请。
+
+<a id="看懂助手怎么查天气"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> 看懂助手怎么查天气
 
@@ -43,6 +51,8 @@
 </div>
 
 <a id="请助手陪你练"></a>
+<a id="怎么把题目交给助手"></a>
+
 ## <img class="course-symbol" src="../resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> 怎么把题目交给助手？
 
 在学习地图的网站上，你可以点击“复制今天的练习”，再粘贴给助手。如果你在看 GitHub，可以一起复制题目、想练的步骤和下面这段话。练习只用公开或虚构的内容。
@@ -74,4 +84,4 @@
 
 **怎么知道自己答对了？** 小安 20:00 就得走，小美 20:30 才有空。就算助手说他们能约上，你也能指出两人刚好错开了半个小时。
 
-**下次想接着练吗？** 你可以把下一步、答案、疑问和用到的原文存到备忘录。下次打开新对话时，粘贴笔记就能继续。读到哪一章，也可以记在[学习进度表](../PROGRESS.zh-Hans.md)。
+**下次想接着练？** 你可以在备忘录里记下主题、原来的情境和下一步，再附上你的答案、疑问和用到的原文。下次把笔记粘贴到新对话里，助手就知道你练到哪里了。章节进度可以记在[学习进度表](../PROGRESS.zh-Hans.md)。

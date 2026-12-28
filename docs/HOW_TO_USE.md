@@ -4,6 +4,8 @@
 
 第一次接觸 AI Agent？可以從一件常做的事開始，像是約朋友吃飯，或看看晚餐還缺哪些食材。
 
+<a id="從哪裡開始"></a>
+
 ## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 從哪裡開始？
 
 | 入口 | 想先試什麼？ |
@@ -14,6 +16,8 @@
 | [<img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""><br>C1](../stages/03-tool-use-and-hello-agent.md) | **路線 C**　自己寫助手時，程式怎麼把工具查到的結果交給模型？ |
 
 如果你平常用 ChatGPT 或 Meta Muse，現在就可以用手機試試下面這題。
+
+<a id="今晚吃什麼"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> 今晚吃什麼？
 
@@ -29,6 +33,8 @@
 清單上有番茄嗎？如果家裡只有番茄，這次該買什麼？
 
 下次換一道菜，你還是會對照食譜和家裡的食材，看看少了什麼。把這個方法寫下來，讓助手下次也能照著做，就是一個簡單的 **技能（Skill）**。你可以[到 Stage 3 試試看](../stages/tools-and-skills.md#step-card)。
+
+<a id="讀到不懂的地方怎麼問"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> 讀到不懂的地方，怎麼問？
 
@@ -46,11 +52,15 @@
 
 如果想多練一題，可以[請 AI 陪你練](../resources/study-plan.md)。有 10 分鐘就能練一步，有 20 分鐘可以練兩步。讀到哪裡，也可以記在[學習進度表](../PROGRESS.md)。
 
+<a id="怎麼知道自己學會了"></a>
+
 ## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> 怎麼知道自己學會了？
 
 假設你週末要去露營，朋友說他會帶帳篷，助手卻把帳篷列在購物清單裡。你會請它再核對什麼？
 
 如果你想到「先問大家帶了什麼，再跟露營用品清單比一比」，就已經把今晚買菜的方法用在另一件事上了。
+
+<a id="路線-c-選讀"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> 路線 C 選讀
 
@@ -108,6 +118,8 @@ python starter.py
 練習時間可以自己安排。今天如果只夠跑完原本的測試，可以記下打算改哪一行，下次就從那裡開始。
 
 </details>
+
+<a id="如果卡住"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> 如果卡住
 

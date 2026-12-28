@@ -8,6 +8,8 @@ Which exercise would you like to try? You can start with your own answer and ask
 
 Each exercise has three steps. You can do one in 10 minutes or two in 20. If you finished step 2 last time, you can pick up at step 3.
 
+<a id="learn-skills-with-a-recipe"></a>
+
 ## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Learn Skills with a recipe
 
 The recipe calls for tomatoes and eggs. You might check what you have at home, then list what’s missing. Those two steps make a simple **Skill** when you write them down for your assistant to reuse.
@@ -15,6 +17,8 @@ The recipe calls for tomatoes and eggs. You might check what you have at home, t
 1. If you only have eggs, what would you buy? Once you’ve answered, your assistant can check the recipe for anything you missed.
 2. What if you only have tomatoes? Your shopping list changes, but which two steps stay the same? You’ll find an example in [Stage 3](../stages/tools-and-skills.en.md#step-card).
 3. What about another dish you like? Could your assistant use the recipe and a list of what you have at home to work out what you still need to buy?
+
+<a id="read-my-own-passage"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> Read my own passage
 
@@ -24,6 +28,8 @@ You can paste a passage into the chat and ask your assistant to read it without 
 2. Which sentence supports your explanation? You and your assistant can check what the author actually wrote and what you inferred.
 3. Could you explain the idea if your assistant gave you a different example? After you answer, you can pick another passage together. If you’re looking for a place to start, you might like [language models in Stage 1](../stages/01-llm-basics.en.md).
 
+<a id="find-a-time-to-meet"></a>
+
 ## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> Find a time to meet
 
 An and May want to have dinner together on Saturday. An is free 17:00–20:00 and May is free 18:00–21:00.
@@ -31,6 +37,8 @@ An and May want to have dinner together on Saturday. An is free 17:00–20:00 an
 1. When are they both free? Once you have an answer, you can ask your assistant to [compare their schedules](../branches/for-everyday-users.en.md#agent-permissions) and draft a dinner invitation. The invitation stays in the chat and must not be sent.
 2. What if May is only free 20:30–22:00? Can they still meet? What should the assistant ask you first?
 3. You could try two more pairs of schedules, one with an overlap and one without. Does your assistant get both right? Neither invitation should be sent.
+
+<a id="how-a-weather-tool-works"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> How a weather tool works
 
@@ -43,6 +51,8 @@ You ask the model how warm it is in Taipei right now. It asks a program to look 
 </div>
 
 <a id="ask-the-assistant-to-coach-you"></a>
+<a id="how-do-i-share-the-exercise"></a>
+
 ## <img class="course-symbol" src="../resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> How do I share the exercise?
 
 On the website, you can choose “Copy today’s exercise” and paste it into your chat. On GitHub, you can copy the example, the steps you want to try and the prompt below together. Only public or fictional material belongs in this exercise.
@@ -84,4 +94,4 @@ up next time.
 
 **How can I check my answer?** An has to leave at 20:00 and May isn’t free until 20:30. Even if the assistant says they can meet, you can point out the half-hour gap.
 
-**Want to pick up later?** You can save your next step, answer, questions and source passage in your notes. Pasting them into a new chat lets you continue where you left off. The [progress checklist](../PROGRESS.en.md) helps you track chapters.
+**Want to pick up later?** You can save the topic, original scenario and next step along with your answer, questions and any passage you used. Pasting these notes into a new chat lets the assistant see where you left off. The [progress checklist](../PROGRESS.en.md) tracks chapters.
