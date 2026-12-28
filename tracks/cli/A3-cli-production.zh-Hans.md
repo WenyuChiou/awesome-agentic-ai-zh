@@ -8,7 +8,7 @@
 
 家人说：“番茄明天就到期了，清单能不能提醒先用掉？”
 
-这一站把前面学的接成一条流程，从一句话的需求，走到大家都能用的新版本。
+改好了，怎么让家人先看看？在 GitHub 发起**合并请求（Pull Request，PR）**，大家就能一起看改了哪里，再决定要不要合并。
 
 **需求 → 先列计划 → 改 → 测试 → 分享前检查 → 开 PR → GitHub 再检查 → 你决定**
 
@@ -22,7 +22,7 @@
 <a id="开始前助手可以读哪些文件"></a>
 ## 🚪 进入条件
 
-- 做完 [B、C 共用](../../stages/harness-and-loop.zh-Hans.md)，`shopping-list` 里有规则文件、Skill 和存档前检查。
+- 做完 [B、C 共用](../../stages/harness-and-loop.zh-Hans.md)，`shopping-list` 里有规则文件、Skill 和提交前检查。
 - 有 GitHub 账号。第一次用？先看[开源项目入门](../../resources/github-guide.zh-Hans.md)。
 
 <details markdown="1">
@@ -166,7 +166,7 @@ python shopping.py
 
 用词和数量可能不太一样，有提醒番茄就好。看完把日期改回 `2026-10-12`，再用 `git diff` 确认差异里只剩新功能。
 
-**都对了，再存档上传。** 先执行 `git branch --show-current`，要看到 `use-soon`。看到 `main` 的话，先执行 `git switch -c use-soon`。
+**都对了，再提交、上传。** 先执行 `git branch --show-current`，要看到 `use-soon`。看到 `main` 的话，先执行 `git switch -c use-soon`。
 
 ```bash
 git add shopping.py test_shopping.py
@@ -202,7 +202,7 @@ git push -u origin use-soon
 <summary>看不到 Tests，或它是红色的？</summary>
 
 - **看不到**　检查文件要在 `main` 里，路径是 `.github/workflows/tests.yml`。先存好检查文件，再开 PR。
-- **自己电脑上绿灯，GitHub 红灯**　点进去看是哪一题。常见原因是忘了把某个文件存进去。
+- **自己电脑上绿灯，GitHub 红灯**　点进去看是哪一题。常见原因是提交时漏了文件。
 
 </details>
 
@@ -217,7 +217,7 @@ git push -u origin use-soon
 <a id="you-decide"></a>
 ### 练习 6：由你决定要不要合并
 
-打开 PR 的 **Files changed**，逐项看过再决定。
+**绿灯就能合并吗？** 可以先在 PR 打开 **Files changed**，看看有没有改错地方。
 
 - [ ] 只改了 `shopping.py` 和 `test_shopping.py`。
 - [ ] 原本的考题都还在，也没有被改答案。

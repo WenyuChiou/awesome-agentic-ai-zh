@@ -911,6 +911,7 @@ def test_landing_page_shows_every_stop_in_track_order(
             ("stages/06-memory-rag", "C2"),
             ("stages/04-agent-frameworks", "C3"),
             ("stages/harness-and-loop", config["shared"]),
+            ("stages/review-and-trim", config["shared"]),
             ("stages/07-multi-agent-production", "C4"),
             ("stages/07.5-advanced-agentic-concepts", config["optional"]),
             ("stages/08-agent-interfaces", config["optional"]),

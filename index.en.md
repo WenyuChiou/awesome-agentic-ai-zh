@@ -303,7 +303,7 @@ Try the shared Stages 0–3 first, then pick a track to follow.
     <span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span>
     <span class="aaz-route-label">B4</span>
     <span class="aaz-route-title">Connect a tool</span>
-    <span class="aaz-route-result">Connect your family’s recipes and allow reading only. Then confirm it can’t read the diary next to them.</span>
+    <span class="aaz-route-result">Give this connection read-only access to the recipes. Check that it refuses to read the diary.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/harness-and-loop.en.md" class="aaz-route-link">
@@ -358,7 +358,14 @@ Try the shared Stages 0–3 first, then pick a track to follow.
     <span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span>
     <span class="aaz-route-label">Shared by B and C</span>
     <span class="aaz-route-title">Boundaries, harness, and loop</span>
-    <span class="aaz-route-result">After C3, set boundaries, checks and a stop, then ask a second assistant to find mistakes.</span>
+    <span class="aaz-route-result">Once the workflow starts, who checks the result? When should it stop retrying?</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="stages/review-and-trim.en.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span>
+    <span class="aaz-route-label">Shared by B and C</span>
+    <span class="aaz-route-title">Reviews and shorter rules</span>
+    <span class="aaz-route-result">Ask a second assistant to find mistakes, turn them into tests, and delete old rules.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07-multi-agent-production.en.md" class="aaz-route-link">

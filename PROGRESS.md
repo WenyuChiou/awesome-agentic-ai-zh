@@ -8,7 +8,7 @@
 
 1. 第一次接觸 AI 代理人？從 [Stage 0](stages/00-foundations.md) 開始。想直接試用 App？先[核對一則提醒](branches/for-everyday-users.md#reminder-practice)。
 2. 看這一章的**學習目標**和進入條件，做第一個練習。
-3. 通過章末的**自我檢查**，再回來打勾。可以複製這份清單，或在 GitHub 複製專案（Fork）。**進度留給自己看，不用交作業。**
+3. 把清單複製到自己的筆記，或在 GitHub 複製專案（Fork）。通過章末的**自我檢查**，就在自己的副本打勾。**進度留給自己看，不用交作業。**
 
 > 還沒決定？比較[三條學習路線](README.md#-課程地圖)，或挑一個[跟工作有關的練習](#依角色挑練習)。有問題可以到 [Discussion](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions) 提問。
 
@@ -52,7 +52,7 @@
 - [ ] **[B1](tracks/cli/A1-cli-intro.md)** 我能讓助手只改一行，再把檔案還原。
 - [ ] **[B2](tracks/cli/code-and-test.md)** 我能用測試確認程式修好了，也能回到存檔點。
 - [ ] **[B3](tracks/cli/A2-cli-workflow.md)** 我開新對話沒重講規則，助手還是會自己跑測試。我也做了一個分享前檢查的 Skill。
-- [ ] **[B4](stages/05-claude-code-ecosystem.md)** 我能讓助手只讀食譜資料夾，也試過它讀不到旁邊的日記。
+- [ ] **[B4](stages/05-claude-code-ecosystem.md)** 我用 `recipes` 讀到食譜，從工具紀錄確認讀日記被拒絕，再移除連線。只有助手回話，先不勾。沒安裝？改為說明「只能讀」「只限指定資料夾」和移除方法。
 - [ ] **[B、C 共用](stages/harness-and-loop.md)** 我說得出哪些動作要先問我，看過檢查擋下錯誤，也設好試幾次該停。
 - [ ] **[B、C 共用（第二頁）](stages/review-and-trim.md)** 我請另一個助手挑過錯，也刪掉了一種用不到的規則。
 - [ ] **[B5](tracks/cli/A3-cli-production.md)** 我能先看計畫、再驗收，最後看過差異和綠燈才合併。

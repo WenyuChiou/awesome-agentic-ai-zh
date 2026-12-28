@@ -8,12 +8,14 @@
 
 <!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-12-16; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
 
-Remember Starlight Museum from C2? Ask about its opening hours and ticket price again. To pass, the assistant must say it opens at 9 a.m. on Tuesdays and the notice gives no price.
+Try the two C2 questions again. Starlight Museum opens at 9 a.m. on Tuesdays. The notice gives no ticket price.
 
 <a id="-what-this-stage-does-start-here"></a>
 ## 🧭 What this stop does (start here)
 
-Now a new example: a **research assistant**. It checks three sources, writes a summary and waits for your approval before emailing a colleague. If it stops and restarts, could it send the email twice?
+A notice can confirm the hours. How do you check an email was sent only once?
+
+A **research assistant** checks three sources, drafts a summary and waits for approval to email it to colleagues. If it stops just after sending, will a restart send a duplicate?
 
 Check the sources, approval and delivery records. **Agent Production Engineering** lets you test, observe, stop and **resume** the work.
 

@@ -8,7 +8,7 @@
 
 家人說：「番茄明天就到期了，清單能不能提醒先用掉？」
 
-這一站把前面學的接成一條流程，從一句話的需求，走到大家都能用的新版本。
+改好了，怎麼讓家人先看看？在 GitHub 開一份**合併請求（Pull Request，PR）**，大家就能一起看改了哪裡，再決定要不要合併。
 
 **需求 → 先列計畫 → 改 → 測試 → 分享前檢查 → 開 PR → GitHub 再檢查 → 你決定**
 
@@ -22,7 +22,7 @@
 <a id="開始前助手可以讀哪些檔案"></a>
 ## 🚪 進入條件
 
-- 做完 [B、C 共用](../../stages/harness-and-loop.md)，`shopping-list` 裡有規則檔、Skill 和存檔前檢查。
+- 做完 [B、C 共用](../../stages/harness-and-loop.md)，`shopping-list` 裡有規則檔、Skill 和提交前檢查。
 - 有 GitHub 帳號。第一次用？先看[開源專案入門](../../resources/github-guide.md)。
 
 <details markdown="1">
@@ -166,7 +166,7 @@ python shopping.py
 
 用詞和數量可能不太一樣，有提醒番茄就好。看完把日期改回 `2026-10-12`，再用 `git diff` 確認差異裡只剩新功能。
 
-**都對了，再存檔上傳。** 先執行 `git branch --show-current`，要看到 `use-soon`。看到 `main` 的話，先執行 `git switch -c use-soon`。
+**都對了，再提交、上傳。** 先執行 `git branch --show-current`，要看到 `use-soon`。看到 `main` 的話，先執行 `git switch -c use-soon`。
 
 ```bash
 git add shopping.py test_shopping.py
@@ -202,7 +202,7 @@ git push -u origin use-soon
 <summary>看不到 Tests，或它是紅色的？</summary>
 
 - **看不到**　檢查檔要在 `main` 裡，路徑是 `.github/workflows/tests.yml`。先存好檢查檔，再開 PR。
-- **自己電腦上綠燈，GitHub 紅燈**　點進去看是哪一題。常見原因是忘了把某個檔案存進去。
+- **自己電腦上綠燈，GitHub 紅燈**　點進去看是哪一題。常見原因是提交時漏了檔案。
 
 </details>
 
@@ -217,7 +217,7 @@ git push -u origin use-soon
 <a id="you-decide"></a>
 ### 練習 6：由你決定要不要合併
 
-打開 PR 的 **Files changed**，逐項看過再決定。
+**綠燈就能合併嗎？** 可以先在 PR 打開 **Files changed**，看看有沒有改錯地方。
 
 - [ ] 只改了 `shopping.py` 和 `test_shopping.py`。
 - [ ] 原本的考題都還在，也沒有被改答案。

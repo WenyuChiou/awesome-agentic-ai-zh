@@ -9,7 +9,7 @@
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
-In B2, you told the assistant “run the tests when you finish.” Open a new chat tomorrow, and it has forgotten.
+In B2, you said “Don’t edit the tests. Run them after each change.” Will you have to repeat that in a new chat?
 
 Now you **save those words in the project**. Rules you always use go in one file. Steps you use now and then go in another.
 
@@ -166,7 +166,7 @@ You need these only now and then. **Make them a Skill.**
 mkdir -p .agents/skills/share-check
 ```
 
-Your file manager may hide this folder, so open it in an editor. Add `SKILL.md` inside, with the same capital and small letters.
+The folder may be hidden. You can open it in an editor and add `SKILL.md` inside. Match the case.
 
 ```markdown
 ---
@@ -228,9 +228,9 @@ It should say **not yet**, and point out two things.
 - Line 5 of `README.txt` mentions `menu.txt`, but there is no such file.
 - `README.txt` has a change that isn’t committed yet.
 
-**It didn’t use the Skill?** Say “Please check with share-check.” Still nothing? Check the folder name, `SKILL.md` and the two `---` lines at the top.
+**Did it load?** You may see `share-check` load or `SKILL.md` read in the log. No record? It’s unconfirmed. You can check the path and both `---` lines, then ask by name.
 
-**④ Fix it and ask again.** Run `git restore README.txt`, open a new chat and ask the same question. This time all three checks should pass.
+**④ Try again.** After `git restore README.txt`, ask the same question in a new chat. All three checks should pass.
 
 **⑤ Try a time when it shouldn’t be used.** Ask “Why do I need to buy three eggs?” It should just answer, without running the check. **A well-written Skill is used when needed and left alone when not.**
 

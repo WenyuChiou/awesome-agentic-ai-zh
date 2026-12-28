@@ -459,7 +459,7 @@ python examples/stage-3/04-multi-step-reasoning/test.py
 <a id="练习-5错误处理"></a>
 ### 练习 5：工具超时了，怎么办？
 
-回到天气工具。这次故意让查询超时。看程序怎么把错误交回模型，还有一直查不到时怎么停。两个测试都用模拟回复。
+**通过测试，就查到今天的天气了吗？** 两个测试都用模拟回复。这次故意让查询超时，可以看看程序怎么报告错误、什么时候停止重试。
 
 ```powershell
 python examples/stage-3/05-error-handling/test.py

@@ -302,7 +302,7 @@ before any redirect
 or other action.
 ~~~
 
-**Check the result.** Expect the tab title `Example Domain` and the address <https://example.com/>. Does the first sentence the assistant quoted match the screenshot? Check that the log shows only the allowed visit. If any evidence is missing, mark “Unconfirmed”. If it goes out of bounds, stop and note why.
+**Right title, right site?** Look for the title `Example Domain` and the address <https://example.com/>. Does the first sentence the assistant quoted match the screenshot? Check that the log shows only the allowed visit. If any evidence is missing, mark “Unconfirmed”. If it goes out of bounds, stop and note why.
 
 **Cost** Existing free credits may cover this run. For metered tools, check prices and set a limit first.
 

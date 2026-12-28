@@ -459,7 +459,7 @@ python examples/stage-3/04-multi-step-reasoning/test.py
 <a id="練習-5錯誤處理"></a>
 ### 練習 5：工具逾時了，怎麼辦？
 
-回到天氣工具。這次故意讓查詢逾時。看程式怎麼把錯誤交回模型，還有一直查不到時怎麼停。兩個測試都用模擬回覆。
+**通過測試，就查到今天的天氣了嗎？** 兩個測試都用模擬回覆。這次故意讓查詢逾時，可以看看程式怎麼回報錯誤、什麼時候停止重試。
 
 ```powershell
 python examples/stage-3/05-error-handling/test.py

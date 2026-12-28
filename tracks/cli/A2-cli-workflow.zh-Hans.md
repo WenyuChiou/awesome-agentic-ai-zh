@@ -8,7 +8,7 @@
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
-在 B2，你跟助手说过“不要改测试文件”“改完跑一次测试”。明天开新对话，它就忘了。
+你在 B2 交代过“不要改测试文件”“改完跑一次测试”。下次新建对话，还要再说一遍吗？
 
 这一站把这些话**存进项目**。常用的规则存一份，偶尔才用的步骤另外存一份。
 
@@ -158,7 +158,7 @@ git commit -m "Add project rules"
 mkdir -p .agents/skills/share-check
 ```
 
-文件管理器可能看不到它，请从编辑器打开，在里面新增 `SKILL.md`。大小写要一样。
+文件夹可能隐藏了。可以用编辑器打开，在里面新建 `SKILL.md`，注意大小写。
 
 ```markdown
 ---
@@ -211,11 +211,11 @@ git commit -m "Add share-check skill"
 它应该说**还不行**，而且指出两件事。
 
 - `README.txt` 第 5 行提到 `menu.txt`，但找不到这个文件。
-- `README.txt` 有还没存档的修改。
+- `README.txt` 有还没提交的修改。
 
-**没用到 Skill？** 直接说“请用 share-check 检查”。还是找不到，就核对文件夹、文件名和开头两条 `---`。
+**Skill 加载了吗？** 可查 `share-check` 加载或 `SKILL.md` 读取记录。没有记录就待确认。核对路径和两行 `---` 后可指定技能重试。
 
-**④ 修好再问一次。** 执行 `git restore README.txt`，开新对话，问同一句话。这次三项都该通过。
+**④ 再试一次。** 运行 `git restore README.txt` 后，开新对话再问，三项都该通过。
 
 **⑤ 试一次不该用的时候。** 问“蛋为什么要买三颗？”。它应该直接回答，不跑检查。**该用时会用，不该用时不用，这个 Skill 才算写好。**
 
