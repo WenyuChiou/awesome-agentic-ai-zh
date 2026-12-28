@@ -27,7 +27,7 @@
 <a id="choose-your-route"></a>
 ### 接下來走哪一條？
 
-先做[第一個練習](#first-exercise)，查出 51.5% 在算什麼。想再往下學，照你要做的事挑一條。
+可以先做[第一個練習](#first-exercise)，查清楚 51.5% 在算什麼，再按需求選路線。
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -50,14 +50,14 @@
 
 ## 🧩 八個核心詞
 
-- **Source（來源）**：查證用的原始材料，如論文、資料集或研究紀錄。
-- **Claim（主張）**：可以查證的說法，例如「方法 A 在資料集 B 表現較好」。
-- **Citation（引用）**：引用指向原始出處，不保證內容能支持主張。
-- **Source Verification（來源核對）**：比對原文和答案的內容、範圍與限制是否一致。
-- **Literature RAG（文獻 RAG）**：先查獲准使用的文獻，再讓模型依片段作答。
-- **Reproducibility（可重現性）**：別人照同樣的步驟、資料和設定，能得到相近的結果。
-- **Private Data（私人資料）**：不能任意公開或上傳的資料，如病歷、受試者資料、未公開手稿和公司機密。
-- **Human Review（人工審查）**：人要核對文字、引用、程式和表格，並為結果負責。
+- **Source（來源）**：你拿來查證的原始材料，例如 paper、資料集或研究紀錄。像答案後面的課本。
+- **Claim（主張）**：一句可以被檢查的說法，例如「方法 A 在資料集 B 上比較好」。
+- **Citation（引用）**：帶你回到來源位置的路標。它只說「去這裡看」，不保證那裡真的支持主張。
+- **Source Verification（來源核對）**：打開原文，檢查作者寫的內容、範圍與限制是否和答案一致。
+- **Literature RAG（文獻 RAG）**：先從你允許使用的文獻找片段，再把片段交給模型回答。像先翻書再作答。
+- **Reproducibility（可重現性）**：別人拿到同樣的資料、步驟和設定，能重新跑出差不多的結果。
+- **Private Data（私人資料）**：不能任意公開或上傳的內容，例如受試者資料、病歷、未公開手稿與公司機密。
+- **Human Review（人工審查）**：由人檢查文字、引用、程式和表格，也由人負責。AI 不能替你簽名。
 
 <a id="research-question"></a>
 
@@ -76,7 +76,7 @@
 
 **書目**會列出論文的篇名、作者和出版年。**DOI（數位物件識別碼）** 是論文的固定編號。沒有 DOI？用篇名和作者查 [Google Scholar](https://scholar.google.com/)。
 
-可在 [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467) 核對篇名（`title`）、第一位作者（`author` 中的 `given` Nelson、`family` Liu）和出版年（`published` → `date-parts`，2023）。
+可以對照上表 Liu 的論文和 [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467) 的紀錄。請核對篇名（`title`）、第一位作者（`author` 中的 `given` Nelson、`family` Liu）和出版年（`published` → `date-parts`，2023）。
 
 <a id="research-notes"></a>
 
@@ -236,12 +236,12 @@ AI 的說法有沒有
 
 上傳檔案前，建議先讀前兩份。
 
-1. [Gemini Notebook citation 說明](https://support.google.com/gemininotebook/answer/16179559)：點 citation 回到原文，讀完整上下文。
-2. [Gemini Notebook 隱私與使用條款](https://support.google.com/gemininotebook/answer/17004255)：上傳前先知道資料會怎麼被處理。
+1. [Gemini Notebook 引用說明](https://support.google.com/gemininotebook/answer/16179559)：點引用回原文讀上下文。
+2. [Gemini Notebook 隱私與使用條款](https://support.google.com/gemininotebook/answer/17004255)：上傳前了解資料用途。
 3. [Zotero 快速入門](https://www.zotero.org/support/quick_start_guide)：先把作者、年份、PDF 與筆記整理好。
-4. [PaperQA2 README](https://github.com/Future-House/paper-qa)：看程式化 literature RAG 怎麼把回答連回文件。
-5. [DVC 常用流程](https://doc.dvc.org/command-reference)：用 Git 搭配資料版本與可重跑 pipeline。
-6. [Zenodo 快速入門](https://help.zenodo.org/docs/get-started/quickstart/)：把可公開的資料、程式或材料保存成可引用的版本。
+4. [PaperQA2 README](https://github.com/Future-House/paper-qa)：看文獻 RAG 如何連回原文。
+5. [DVC 常用流程](https://doc.dvc.org/command-reference)：搭配 Git 追蹤資料版本、重跑流程。
+6. [Zenodo 快速入門](https://help.zenodo.org/docs/get-started/quickstart/)：讓公開資料與程式有可引用的版本。
 
 <a id="精選-projects"></a>
 <a id="大綱與寫作"></a>
