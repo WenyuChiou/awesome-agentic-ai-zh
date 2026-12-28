@@ -882,11 +882,19 @@ def test_shared_chapters_show_the_route_choice_before_the_footer(locale, heading
 
 @pytest.mark.parametrize("locale,heading", [
     ("zh-TW", "往下走之前的自我檢查"), ("zh-Hans", "往下走之前的自我检查"),
-    ("en", "Self-check before you move on"),
+    ("en", "Self-check before you move on"), ("en", "Self-check before your next stop"),
 ])
 def test_routes_after_the_self_check_are_visible_without_expanding(locale, heading):
     page = _lesson("Start", "More", "Examples", "Extra", "✅ " + heading)
     assert _titles(hooks.fold_sections(page, locale=locale))[-1] == (2, "✅ " + heading, True)
+
+    # On the site long Chinese headings acquire word breaks before the folds are built.
+    suffix = "" if locale == "zh-TW" else "." + locale
+    src = f"stages/05-claude-code-ecosystem{suffix}.md"
+    lesson = SimpleNamespace(url="stages/05-claude-code-ecosystem/", file=SimpleNamespace(src_path=src))
+    lesson.content = hooks.on_page_content(page, page=lesson, config=None, files=None)
+    hooks.on_page_context({}, page=lesson, config=None, nav=None)
+    assert _titles(lesson.content)[-1] == (2, "✅ " + heading, True)
 
 
 def test_a_long_lesson_opens_with_its_first_section_and_one_line_for_the_others():
