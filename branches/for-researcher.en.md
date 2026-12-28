@@ -27,7 +27,7 @@ The number is real. What did the authors count?
 <a id="choose-your-route"></a>
 ### Which track next?
 
-Try the [first exercise](#first-exercise): find out what 51.5% counts. To learn more, pick a track.
+Try the [first exercise](#first-exercise) to see what 51.5% counts, then choose a track.
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -39,7 +39,7 @@ Try the [first exercise](#first-exercise): find out what 51.5% counts. To learn 
 
 </div>
 
-New to AI assistants? Start with the [shared foundation, Stages 0–3](../README.en.md#shared-foundation-stages-03). It takes about a week.
+New to AI assistants? Try [Stages 0–3](../README.en.md#shared-foundation-stages-03) (about a week).
 
 ## 🎯 Learning goals
 
@@ -74,17 +74,23 @@ Both are free.
 
 ### 2. Check the record
 
-A **bibliographic record** lists a title, authors and year. A **Digital Object Identifier (DOI)** identifies a work. Look up `10.18653/v1/2023.findings-emnlp.467` in [Crossref](https://search.crossref.org/). Match the title, first author (Nelson Liu) and year (2023) to the publisher’s page. No DOI? Search by title and author.
+A **bibliographic record** lists a paper’s title, authors and year. A **Digital Object Identifier (DOI)** identifies a paper. No DOI? Try [Google Scholar](https://scholar.google.com/) with the title and author.
+
+Compare Liu’s paper above with [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467). Do the `title`, first `author` (`given` Nelson, `family` Liu) and year (`published` → `date-parts`, 2023) match?
 
 <a id="research-notes"></a>
 
 ### 3. Take notes
 
-Read beyond the abstract. Mark details you can't check as unverified.
+Check methods and results. With only an abstract, flag what you can’t verify.
 
-A **Skill** gives an assistant repeatable steps. Try the maintainer’s [AI Research Skills and Zotero Skills](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit). Once installed, your assistant knows names like `paper-summarize`. Or paste the prompts. Use `zotero-skills` to find saved papers.
+You can paste the prompt into a chat.
 
-Check licenses and tool terms first. Keep private data in approved systems. Use `paper-summarize` per paper, or paste this into a chat with text you may share.
+A **Skill** lets you reuse steps. If supported, install or load `paper-summarize` for summaries (see [Skills catalog](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit)).
+
+Local searches need `zotero-skills` loaded, Zotero open and local access enabled.
+
+Check licenses and tool terms. Share only permitted text. Keep private data in approved systems.
 
 ```text
 Use only my passages.
@@ -241,12 +247,12 @@ A citation is only a start. Open it and check.
 ## 📖 Required reading
 Read the first two before you upload files.
 
-1. [Gemini Notebook citation help](https://support.google.com/gemininotebook/answer/16179559): open citations and read context.
-2. [Gemini Notebook privacy and terms](https://support.google.com/gemininotebook/answer/17004255): see how your data is used.
+1. [Gemini Notebook citation help](https://support.google.com/gemininotebook/answer/16179559): read the cited passage in context.
+2. [Gemini Notebook privacy and terms](https://support.google.com/gemininotebook/answer/17004255): check data use before uploading.
 3. [Zotero quick start](https://www.zotero.org/support/quick_start_guide): organize authors, years, PDFs, and notes.
-4. [PaperQA2 README](https://github.com/Future-House/paper-qa): connect literature RAG answers to documents.
-5. [DVC command reference](https://doc.dvc.org/command-reference): version data and rerunnable pipelines with Git.
-6. [Zenodo quickstart](https://help.zenodo.org/docs/get-started/quickstart/): save data and code in a citable version.
+4. [PaperQA2 README](https://github.com/Future-House/paper-qa): trace answers to papers.
+5. [DVC command reference](https://doc.dvc.org/command-reference): track data and rerun steps with Git.
+6. [Zenodo quickstart](https://help.zenodo.org/docs/get-started/quickstart/): cite a version of your public data or code.
 
 <a id="curated-projects"></a><a id="outline--writing"></a><a id="citation-manager-integrations"></a>
 ## ⭐ Curated research tools and projects
