@@ -50,14 +50,14 @@ New to AI assistants? Start with the [shared foundation, Stages 0–3](../README
 
 ## 🧩 Eight core terms
 
-- **Source**: original material such as a paper, dataset or lab record.
-- **Claim**: a statement you can check against evidence.
-- **Citation**: a pointer to evidence you still need to check.
-- **Source Verification**: compare your words with the original and its limits.
-- **Literature RAG**: retrieve permitted passages for a model to answer from.
-- **Reproducibility**: others can repeat your steps with the same data and settings.
-- **Private Data**: material you cannot freely share, such as unpublished drafts.
-- **Human Review**: a person checks the work and takes responsibility.
+- **Source**: original material, such as a paper, dataset or lab record.
+- **Claim**: a testable statement.
+- **Citation**: a pointer to a source, not proof of a claim.
+- **Source Verification**: compare the answer with the original and its limits.
+- **Literature RAG**: retrieve approved excerpts for a model to answer from.
+- **Reproducibility**: similar results from the same data, steps and settings.
+- **Private Data**: restricted material, such as unpublished drafts.
+- **Human Review**: people check the work and take responsibility.
 
 <a id="research-question"></a>
 
@@ -74,9 +74,9 @@ Both are free.
 
 ### 2. Check the record
 
-A **Digital Object Identifier (DOI)** identifies a paper. No DOI? Search by title and author.
+A **bibliographic record** lists a paper’s title, authors and year. A **Digital Object Identifier (DOI)** identifies a paper. No DOI? Try [Google Scholar](https://scholar.google.com/) with the title and author.
 
-Check Liu’s paper against the [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467) **bibliographic record**. Match `title`, the first `author` (`given` Nelson, `family` Liu) and `published` → `date-parts` (2023).
+For Liu’s paper, check [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467) for `title`, first `author` (`given` Nelson, `family` Liu) and `published` → `date-parts` (2023).
 
 <a id="research-notes"></a>
 
@@ -84,9 +84,11 @@ Check Liu’s paper against the [Crossref](https://api.crossref.org/works/10.186
 
 Check methods and results. With only an abstract, flag what you can’t verify.
 
-A **Skill** is a set of steps. If supported, try `paper-summarize` from [AI Research Skills and Zotero Skills](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit). You can also paste the prompt into a chat.
+You can paste the prompt into a chat.
 
-**Can’t find a paper?** Local searches with `zotero-skills` need Zotero open and local access enabled. Try finding a saved paper.
+A **Skill** lets you reuse steps. If supported, install or load `paper-summarize` for summaries (see [Skills catalog](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit)).
+
+Local searches need `zotero-skills` loaded, Zotero open and local access enabled.
 
 Check licenses and tool terms. Share only permitted text. Keep private data in approved systems.
 

@@ -50,14 +50,14 @@
 
 ## 🧩 八個核心詞
 
-- **Source（來源）**：你拿來查證的原始材料，例如 paper、資料集或研究紀錄。像答案後面的課本。
-- **Claim（主張）**：一句可以被檢查的說法，例如「方法 A 在資料集 B 上比較好」。
-- **Citation（引用）**：帶你回到來源位置的路標。它只說「去這裡看」，不保證那裡真的支持主張。
-- **Source Verification（來源核對）**：打開原文，檢查作者寫的內容、範圍與限制是否和答案一致。
-- **Literature RAG（文獻 RAG）**：先從你允許使用的文獻找片段，再把片段交給模型回答。像先翻書再作答。
-- **Reproducibility（可重現性）**：別人拿到同樣的資料、步驟和設定，能重新跑出差不多的結果。
-- **Private Data（私人資料）**：不能任意公開或上傳的內容，例如受試者資料、病歷、未公開手稿與公司機密。
-- **Human Review（人工審查）**：由人檢查文字、引用、程式和表格，也由人負責。AI 不能替你簽名。
+- **Source（來源）**：查證用的原始材料，如論文、資料集或研究紀錄。
+- **Claim（主張）**：可以查證的說法，例如「方法 A 在資料集 B 表現較好」。
+- **Citation（引用）**：引用指向原始出處，不保證內容能支持主張。
+- **Source Verification（來源核對）**：比對原文和答案的內容、範圍與限制是否一致。
+- **Literature RAG（文獻 RAG）**：先查獲准使用的文獻，再讓模型依片段作答。
+- **Reproducibility（可重現性）**：別人照同樣的步驟、資料和設定，能得到相近的結果。
+- **Private Data（私人資料）**：不能任意公開或上傳的資料，如病歷、受試者資料、未公開手稿和公司機密。
+- **Human Review（人工審查）**：人要核對文字、引用、程式和表格，並為結果負責。
 
 <a id="research-question"></a>
 
@@ -74,9 +74,9 @@
 
 ### 2. 查書目，確認找對了論文
 
-**DOI（數位物件識別碼）** 是論文的固定編號。沒有 DOI，可以用篇名和作者查**書目**。
+**書目**會列出論文的篇名、作者和出版年。**DOI（數位物件識別碼）** 是論文的固定編號。沒有 DOI？用篇名和作者查 [Google Scholar](https://scholar.google.com/)。
 
-打開 [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467)，對照上表的 Liu 論文。找 `title` 核對篇名。看 `author` 第一筆，名（`given`）是 Nelson，姓（`family`）是 Liu。出版年在 `published` 的 `date-parts` 裡，是 2023。
+可在 [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467) 核對篇名（`title`）、第一位作者（`author` 中的 `given` Nelson、`family` Liu）和出版年（`published` → `date-parts`，2023）。
 
 <a id="research-notes"></a>
 
@@ -84,9 +84,11 @@
 
 讀完摘要，再找方法和結果。只有摘要時，無法核對的細節先記「待查」。
 
-**Skill（技能）** 是一套步驟。助手支援的話，可以試試 [AI Research Skills 與 Zotero Skills](../resources/mcp-skills-catalog.md#13-研究工作流-skills學術--paper--文獻) 的 `paper-summarize`。一般聊天工具也能用下方提示詞。
+下方提示詞適用於一般聊天工具。
 
-**查不到？** 用 `zotero-skills` 查本機文獻，得先打開 Zotero 並啟用本機存取。試找一篇存過的論文。
+**Skill（技能）** 讓助手重用步驟。支援時可依 [技能目錄](../resources/mcp-skills-catalog.md#13-研究工作流-skills學術--paper--文獻) 的說明安裝或載入 `paper-summarize` 整理摘要。
+
+查本機文獻需載入 `zotero-skills`，開啟 Zotero 並允許本機存取。
 
 先看授權和工具條款，只貼能分享的段落。未公開的資料只留在獲准的環境。
 

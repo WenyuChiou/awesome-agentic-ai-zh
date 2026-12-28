@@ -50,14 +50,14 @@
 
 ## 🧩 八个核心词
 
-- **Source（来源）**：用来查证的原始材料，如 paper、数据集或研究记录。
-- **Claim（主张）**：可检查的说法，例如“方法 A 在数据集 B 上更好”。
-- **Citation（引用）**：带你回到来源位置的路标，不保证来源真的支持主张。
-- **Source Verification（来源核对）**：打开原文，检查内容、范围与限制是否和答案一致。
-- **Literature RAG（文献 RAG）**：先从获准使用的文献找片段，再交给模型回答。
-- **Reproducibility（可重复性）**：别人拿到同样的数据、步骤和设置，能重新跑出差不多的结果。
-- **Private Data（私人资料）**：不能任意公开或上传的内容，如受试者数据、病历、未公开手稿和公司机密。
-- **Human Review（人工审查）**：由人检查文字、引用、代码和表格，也由人负责。AI 不能替你签名。
+- **Source（来源）**：查证用的原始材料，如论文、数据集或研究记录。
+- **Claim（主张）**：可以查证的说法，比如“方法 A 在数据集 B 表现更好”。
+- **Citation（引用）**：引用指向原始出处，不保证内容能支持主张。
+- **Source Verification（来源核对）**：比对原文和答案的内容、范围与限制是否一致。
+- **Literature RAG（文献 RAG）**：先查获准使用的文献，再让模型根据片段作答。
+- **Reproducibility（可重复性）**：别人按同样的步骤、数据和设置，能得到相近的结果。
+- **Private Data（私人资料）**：不能随意公开或上传的资料，如病历、受试者数据、未公开手稿和公司机密。
+- **Human Review（人工审查）**：人要核对文字、引用、代码和表格，并对结果负责。
 
 <a id="research-question"></a>
 
@@ -74,9 +74,9 @@
 
 ### 2. 查书目，确认找对了论文
 
-**DOI（数字对象标识符）** 是论文的固定编号。没有 DOI，可以用标题和作者查**书目**。
+**书目**会列出论文的标题、作者和出版年份。**DOI（数字对象标识符）** 是论文的固定编号。没有 DOI？用标题和作者查 [Google Scholar](https://scholar.google.com/)。
 
-打开 [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467)，对照上表的 Liu 论文。找 `title` 核对标题。看 `author` 第一条，名（`given`）是 Nelson，姓（`family`）是 Liu。出版年份在 `published` 的 `date-parts` 里，是 2023。
+可在 [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467) 核对标题（`title`）、第一位作者（`author` 中的 `given` Nelson、`family` Liu）和出版年份（`published` → `date-parts`，2023）。
 
 <a id="research-notes"></a>
 
@@ -84,9 +84,11 @@
 
 读完摘要，再找方法和结果。只有摘要时，无法核对的细节先记“待查”。
 
-**Skill（技能）** 是一套步骤。助手支持时，可以试试 [AI Research Skills 与 Zotero Skills](../resources/mcp-skills-catalog.zh-Hans.md#13-研究工作流-skills学术--paper--文献) 的 `paper-summarize`。一般聊天工具也能用下方提示词。
+下方提示词适用于一般聊天工具。
 
-**查不到？** 用 `zotero-skills` 查本地文献，得先打开 Zotero 并启用本地访问。试找一篇存过的论文。
+**Skill（技能）** 让助手复用步骤。支持时可按 [技能目录](../resources/mcp-skills-catalog.zh-Hans.md#13-研究工作流-skills学术--paper--文献) 的说明安装或加载 `paper-summarize` 整理摘要。
+
+查本地文献需加载 `zotero-skills`，打开 Zotero 并允许本地访问。
 
 先看授权和工具条款，只粘贴能分享的段落。未公开的资料只留在获准的环境。
 
