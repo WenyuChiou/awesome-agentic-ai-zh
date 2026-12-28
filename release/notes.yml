@@ -1,6 +1,46 @@
 schema_version: 1
-release_version: v2026.12.26
+release_version: v2026.12.28
 changes:
+- id: practice-with-ai
+  category: learning
+  zh-TW: >-
+    你可以從番茄炒蛋開始。家裡有蛋，還要買什麼？換成家裡只有番茄，看看助手會不會跟著改清單。下回開新對話，可以帶著題目、原來的情境和筆記接著練。
+  zh-Hans: >-
+    你可以从番茄炒蛋开始。家里有鸡蛋，还要买什么？换成家里只有番茄，看看助手会不会跟着改清单。下次打开新对话，可以带着题目、原来的情境和笔记接着练。
+  en: >-
+    Try making scrambled eggs with tomatoes. If you already have eggs, what do you need to buy? See how the assistant changes the list when you only have tomatoes. You can bring the question, original scenario and notes into a new chat to continue.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/525
+- id: verify-a-paper
+  category: research
+  zh-TW: >-
+    論文裡的 51.5% 是在算什麼？你可以先用 Crossref 核對篇名、作者和年份，再回到原文看作者怎麼算。手邊沒有 DOI，也可以用 Google Scholar 搜尋篇名和作者。
+  zh-Hans: >-
+    论文里的 51.5% 是在算什么？你可以先用 Crossref 核对标题、作者和年份，再回到原文看作者怎么算。手头没有 DOI，也可以用 Google Scholar 搜索标题和作者。
+  en: >-
+    What does 51.5% measure in the paper? You can check its title, authors and year against Crossref, then see how the authors calculated the figure. Without a DOI, you can search Google Scholar by title and author.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/524
+- id: check-the-tool
+  category: practice
+  zh-TW: >-
+    在 B4，你可以從紀錄看出食譜工具有沒有拒絕讀取日記。這次被擋下來，還不能確定其他工具也會拒絕。讀完共用章節的自我檢查，可以接著讀 B5 或 C4。
+  zh-Hans: >-
+    在 B4，你可以从记录看出食谱工具有没有拒绝读取日记。这次被拦下来，还不能确定其他工具也会拒绝。读完共用章节的自我检查，可以接着读 B5 或 C4。
+  en: >-
+    In B4, the log shows whether the recipe tool refused to read a diary. A blocked request tells you nothing about other tools’ permissions. After the self-check in the shared chapter, you can continue to B5 or C4.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/526
+- id: mobile-reading
+  category: reading
+  zh-TW: >-
+    手機上的模型詳表改成上下排列，學習指南也有圖示方便找練習。在結業專題裡，你會比較兩份報價。其中一家便宜 900 元，但只說今天出貨，還不能確定會準時送達。
+  zh-Hans: >-
+    手机上的模型详情表改成上下排列，学习指南也有图标方便找练习。在结业项目里，你会比较两份报价。其中一家便宜 900 元，但只说今天发货，还不能确定会准时送达。
+  en: >-
+    Model details stack vertically on phones, and icons help you find exercises in the study guide. In the capstone, one quote is 900 less than the other, but the supplier only promises to ship today. Will it arrive in time? You still need to check.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/527
 - id: search-by-language
   category: search
   zh-TW: >-
@@ -34,13 +74,14 @@ changes:
 - id: december-models
   category: models
   zh-TW: >-
-    Stage 1 更新了價格和授權資訊。想從固定選項中挑答案，可以看 Gemini Decision 2。想自己跑模型，可以比較 Hy4.1 Flash、GLM-5.4 和 MiniMax M3.1 Flash 的權重與使用條件。這次沒核對到騰訊 TokenHub 和小米 MiMo 的官網，沿用原查核日期。
+    Stage 1 更新了價格和授權資訊。想從固定選項中挑答案，可以看 Gemini Decision 2。想自己跑模型，可以比較 Hy4.1 Flash、GLM-5.4 和 MiniMax M3.1 Flash 的權重與使用條件。騰訊 TokenHub 列出的 Hy4.1 Flash API 型號是 hy4-flash。小米 MiMo 官網仍沒核對到，保留原查核日期。
   zh-Hans: >-
-    Stage 1 更新了价格和许可信息。想从固定选项中挑答案，可以看 Gemini Decision 2。想自己运行模型，可以比较 Hy4.1 Flash、GLM-5.4 和 MiniMax M3.1 Flash 的权重与使用条件。这次没核对到腾讯 TokenHub 和小米 MiMo 的官网，沿用原核查日期。
+    Stage 1 更新了价格和许可信息。想从固定选项中挑答案，可以看 Gemini Decision 2。想自己运行模型，可以比较 Hy4.1 Flash、GLM-5.4 和 MiniMax M3.1 Flash 的权重与使用条件。腾讯 TokenHub 列出的 Hy4.1 Flash API 型号是 hy4-flash。小米 MiMo 官网仍没核对到，保留原核查日期。
   en: >-
-    Stage 1 updates pricing and licensing. See Gemini Decision 2 for choosing from fixed answers. For self-hosting, compare the weights and terms for Hy4.1 Flash, GLM-5.4 and MiniMax M3.1 Flash. We kept the earlier check dates for Tencent TokenHub and Xiaomi MiMo because we couldn’t verify their sites this time.
+    Stage 1 updates pricing and licensing. See Gemini Decision 2 for choosing from fixed answers. For self-hosting, compare the weights and terms for Hy4.1 Flash, GLM-5.4 and MiniMax M3.1 Flash. Tencent TokenHub lists hy4-flash as the API ID for Hy4.1 Flash. We kept the earlier check date for Xiaomi MiMo because we couldn’t verify its site.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/520
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/525
 - id: check-from-your-phone
   category: track-b
   zh-TW: >-
@@ -61,6 +102,7 @@ changes:
     What did the agent decide for you? The chapter shared by B and C draws on one study and two guides to show how to check. The Codex CLI guide explains who gets approval requests. C4 covers setting criteria and a limit on checks with Outcomes in the OpenAI Agents API.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/520
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/521
 - id: pages-upload
   category: docs
   zh-TW: >-

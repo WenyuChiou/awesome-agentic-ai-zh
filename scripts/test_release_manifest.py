@@ -78,14 +78,18 @@ def test_current_model_reference_keeps_public_api_ids(locale: str) -> None:
 @pytest.mark.parametrize("locale", rm.LOCALES)
 def test_current_notes_cover_the_release_window(locale: str) -> None:
     notes = rm.validate_notes_manifest()
-    assert notes["release_version"] == "v2026.12.26"
+    assert notes["release_version"] == "v2026.12.28"
     expected_changes = [
+        ("practice-with-ai", (525,), ("番茄",) if locale != "en" else ("tomatoes",)),
+        ("verify-a-paper", (524,), ("51.5%", "Crossref", "DOI", "Google Scholar")),
+        ("check-the-tool", (526,), ("B4", "B5", "C4")),
+        ("mobile-reading", (527,), ("900",)),
         ("search-by-language", (513,), ("Claude",)),
         ("share-the-map", (515,), ("Personal Agent", "Coding Agent")),
         ("local-models-and-tools", (518,), ("Rapid-MLX", "Apple Silicon", "cli-printing-press", "Skill", "MCP", "1,000")),
-        ("december-models", (520,), ("Gemini Decision 2", "Hy4.1 Flash", "GLM-5.4", "MiniMax M3.1 Flash", "TokenHub", "MiMo")),
+        ("december-models", (520, 525), ("hy4-flash", "Gemini Decision 2", "Hy4.1 Flash", "GLM-5.4", "MiniMax M3.1 Flash", "TokenHub", "MiMo")),
         ("check-from-your-phone", (520,), ("B5", "Claude Code", "Codex", "Antigravity")),
-        ("review-agent-work", (520,), ("Codex CLI", "C4", "OpenAI Agents API", "Outcomes")),
+        ("review-agent-work", (520, 521), ("Codex CLI", "C4", "OpenAI Agents API", "Outcomes")),
         ("pages-upload", (491,), ("upload-pages-artifact", "5.0.1", "GitHub Pages")),
     ]
     assert [change["id"] for change in notes["changes"]] == [row[0] for row in expected_changes]
