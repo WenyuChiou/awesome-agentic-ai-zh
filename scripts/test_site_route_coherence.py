@@ -965,6 +965,12 @@ def test_every_how_to_use_jump_link_has_a_heading(suffix: str, tmp_path: Path) -
     hooks = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(hooks)
     text = read(ROOT / f"docs/HOW_TO_USE{suffix}.md")
+    old_title = {
+        "": "怎麼用這份教材--每次只改一件事",
+        ".zh-Hans": "怎么用这份教材--每次只改一件事",
+        ".en": "how-to-use-this-curriculum--change-one-thing-at-a-time",
+    }[suffix]
+    assert text.count(f'<a id="{old_title}"></a>') == 1
     slugs = [
         re.sub(r"[^\w -]", "", heading.lower()).strip().replace(" ", "-")
         for heading in re.findall(r"^## (.+)$", text, re.M)
