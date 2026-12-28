@@ -22,8 +22,10 @@ def test_reading_table_dom(tmp_path):
 
     script = Path(__file__).resolve().parents[1] / "docs/javascripts/reading-tables.js"
     shutil.copyfile(script, tmp_path / script.name)
+    shutil.copyfile(script.parents[1] / "stylesheets/extra.css", tmp_path / "extra.css")
     page = tmp_path / "tables.html"
     page.write_text("""<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="extra.css">
 <style>
 html { overflow-anchor: none; }
 #later:not([data-reading-table]) { height: 480px; }
@@ -36,6 +38,13 @@ html { overflow-anchor: none; }
 <tr><td>B</td><td>Y</td></tr></tbody></table>
 <table id="pair"><thead><tr><th>A</th><th>B</th></tr></thead>
 <tbody><tr><td>1</td><td>2</td></tr></tbody></table>
+<details class="model-family" open><summary>Models</summary>
+<table id="models" data-model-family="Example"><thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody><tr><th scope="rowgroup" rowspan="2">Models</th><td>First</td></tr><tr><td>Second</td></tr></tbody>
+</table></details>
+<table id="rated"><thead><tr><th>Group</th><th>Project</th><th>Fit</th><th>Use</th><th>Limit</th></tr></thead>
+<tbody><tr><th scope="rowgroup">Tools</th><td><a href="#example">Tool</a></td><td>⭐⭐⭐⭐</td>
+<td>Compare</td><td>Check cost</td></tr></tbody></table>
 <table id="complex"><thead><tr><th>A</th><th>B</th><th>C</th></tr></thead>
 <tbody><tr><td colspan="2">AB</td><td>C</td></tr></tbody></table>
 <h2 id="track-b-project">Build your own</h2>
@@ -68,10 +77,17 @@ if (get('plain').outerHTML === first && labels(get('plain')) === '用途,限制'
     labels(get('group')) === 'Tool,Use,Tool,Use' &&
     labels(get('later').tBodies[0].rows[1]) === 'Tool,Use' &&
     get('pair').dataset.readingTable === '2' && labels(get('pair')) === '' &&
+    get('models').getAttribute('role') === 'table' && labels(get('models')) === '' &&
+    get('models').querySelector('tbody th').getAttribute('role') === 'rowheader' &&
+    get('models').querySelector('td').getBoundingClientRect().top >=
+        get('models').querySelector('tbody th').getBoundingClientRect().bottom &&
+    get('rated').querySelector('td a').textContent === 'Tool' &&
+    getComputedStyle(get('rated').querySelector('td [data-reading-label]')).display === 'none' &&
+    getComputedStyle(get('rated').querySelector('td:last-child [data-reading-label]')).display !== 'none' &&
     get('complex').outerHTML === complex) document.title = 'passed';
 </script>""", encoding="utf8")
     result = subprocess.run(
-        [chrome, "--headless", "--disable-background-networking", "--no-first-run",
+        [chrome, "--headless", "--window-size=375,812", "--disable-background-networking", "--no-first-run",
          f"--user-data-dir={tmp_path / 'profile'}", "--dump-dom", page.as_uri()],
         capture_output=True, text=True, encoding="utf8", errors="replace", timeout=40,
     )

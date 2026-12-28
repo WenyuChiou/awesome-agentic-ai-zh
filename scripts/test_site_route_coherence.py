@@ -973,9 +973,17 @@ def test_every_how_to_use_jump_link_has_a_heading(suffix: str, tmp_path: Path) -
     assert text.count(f'<a id="{old_title}"></a>') == 1
     slugs = [
         re.sub(r"[^\w -]", "", heading.lower()).strip().replace(" ", "-")
-        for heading in re.findall(r"^## (.+)$", text, re.M)
+        for heading in re.findall(r"^## (.+)$", plain_titles(text), re.M)
     ]
     assert len(slugs) == 6
+    # GitHub keeps the space after a leading image as a hyphen.
+    # Keep the original text-only fragments on both illustrated pages.
+    for page, count in ((text, 6), (read(ROOT / f"resources/study-plan{suffix}.md"), 5)):
+        headings = re.findall(r'^## <img class="course-symbol" [^>]+> (.+)$', page, re.M)
+        assert len(headings) == count
+        for title in headings:
+            fragment = re.sub(r"[^\w -]", "", title.lower()).strip().replace(" ", "-")
+            assert page.count(f'<a id="{fragment}"></a>') == 1
     assert set(hooks._GUIDE_FRAGMENTS[suffix.lstrip(".") or "zh-TW"]) <= set(slugs)
     # A new reader can use both prompts before opening any code instructions.
     import markdown
@@ -996,7 +1004,7 @@ def test_every_how_to_use_jump_link_has_a_heading(suffix: str, tmp_path: Path) -
 
 
 def test_how_to_use_teaches_run_change_one_thing_and_retest() -> None:
-    text = read(ROOT / "docs" / "HOW_TO_USE.md")
+    text = plain_titles(read(ROOT / "docs" / "HOW_TO_USE.md"))
     assert_in_order(
         text,
         (
@@ -1021,6 +1029,19 @@ def test_how_to_use_teaches_run_change_one_thing_and_retest() -> None:
         intro, code = guide.split("`starter.py`", 1)
         assert "Python" not in intro and "Ollama" not in intro
         assert intro.count("```text") == 2
+        # GitHub shrinks the first column on phones. Put only the link in it.
+        # A single unbreakable label leaves room for the two-character header.
+        starts = re.findall(
+            r'^\| \[<img class="course-symbol" src="../resources/ui/course/([a-z-]+)\.webp" '
+            r'width="28" height="28" align="absmiddle" alt=""><br>([^\]]+)\]\([^)]+\) \| ',
+            intro, re.M,
+        )
+        assert starts == [
+            ("setup", "Stage&nbsp;0"), ("everyday-users", "A1"), ("terminal", "B1"), ("tools", "C1"),
+        ]
+        assert re.findall(r'^## <img class="course-symbol" src="[^"]+/([a-z-]+)\.webp"', guide, re.M) == [
+            "branches", "everyday-users", "prompt", "check", "terminal", "key",
+        ]
         assert_in_order(
             intro,
             (
@@ -1054,7 +1075,7 @@ def test_how_to_use_teaches_run_change_one_thing_and_retest() -> None:
         "v2 規劃",
     ):
         assert stale not in text
-    time = text[text.index('<summary>⏱️ 查看練習時間安排</summary>') :]
+    time = text[text.index('查看練習時間安排</summary>') :]
     assert "練習時間可以自己安排" in time
     assert not re.search(r"<details[^>]*\sopen(?:\s|>)", text)
 

@@ -17,11 +17,11 @@ You need **120 USB drives, 32 GB each**, by 5 pm Friday for a workshop next Wedn
 
 On a GitHub file page, select **Download raw file** for a single file. All emails, quotes and product pages are fictional. Neither project needs a company account.
 
-Read the emails and check the product pages. Compare the numbers. Review the proposed changes before you update Excel and write the report.
+Have the assistant read the emails and product pages. Keep public prices and supplier quotes in separate columns. **Calculate the total with shipping yourself.** If your total differs from the assistant’s, leave the sheet unchanged.
 
-![The assistant reads the emails, checks the product pages and compares totals with shipping. You check the numbers. Only then does it update the Excel file and write a three-line report. If the numbers do not match, the sheet stays as it is.](resources/diagrams/quote-to-report.en.png)
+![Read the emails, check prices and compare totals with shipping. Verify the calculation before updating Excel and writing a three-line report.](resources/diagrams/quote-to-report.en.png)
 
-Can’t your assistant edit files? Then do the “Edit sheet” step yourself.
+**Tracks A and B** use the same Excel workbook for both rounds. If the assistant can’t edit files, fill it in yourself. Save a copy and a three-line report after each round.
 
 <a id="track-a-project"></a>
 <a id="track-a-capstone--cli-power-user"></a>
@@ -105,7 +105,7 @@ All amounts are in New Taiwan dollars, including tax. Check the unit on each quo
 | B | Q28 lists 10 drives per box. 12 boxes × 800 = **9,600**, shipping included | E10 says it ships today. Ask when it will arrive |
 | C | The 75 on the site buys a 16 GB drive | Ask for a 32 GB quote, shipping and delivery date |
 
-B costs **900 less**. If you have to decide now, only A has confirmed delivery in time. Check that a forwarded attachment hasn’t undone A’s discount.
+**B costs 900 less. Why pick A for now?** B said it would ship today, but only A confirmed on-time delivery. You can check the email dates to make sure a forwarded older attachment hasn’t replaced A’s discount.
 
 ### 4. Enter only the values you checked
 
