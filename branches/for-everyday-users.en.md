@@ -211,9 +211,9 @@ and when not to.
 
 Save it as a Skill. [Find out where](#product-settings), or see a [saved example](../stages/tools-and-skills.en.md#step-card).
 
-**No Skills?** You can save the card in your notes for free and paste it first.
+**No Skills?** You can paste the card from your notes first in each chat for free.
 
-**③ Try each of the four tests in a new chat.**
+**③ Try four separate chats** so places don’t carry over.
 
 ```text
 Plan Sunday lunch with

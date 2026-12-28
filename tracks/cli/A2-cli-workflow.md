@@ -158,7 +158,7 @@ git commit -m "Add project rules"
 mkdir -p .agents/skills/share-check
 ```
 
-檔案總管可能看不到它，請從編輯器打開，在裡面新增 `SKILL.md`。大小寫要一樣。
+資料夾可能隱藏了。可以用編輯器開啟，在裡面新增 `SKILL.md`，注意大小寫。
 
 ```markdown
 ---
@@ -211,11 +211,11 @@ git commit -m "Add share-check skill"
 它應該說**還不行**，而且指出兩件事。
 
 - `README.txt` 第 5 行提到 `menu.txt`，但找不到這個檔案。
-- `README.txt` 有還沒存檔的修改。
+- `README.txt` 有還沒提交的修改。
 
-**有用到 Skill 嗎？** 可以查 `SKILL.md` 讀取紀錄，核對路徑和兩條 `---`，再試「請用 share-check 檢查」。
+**Skill 有載入嗎？** 可查 `share-check` 載入或 `SKILL.md` 讀取紀錄。無紀錄就待確認。核對路徑與兩行 `---` 後可指定技能重試。
 
-**④ 修好再問一次。** 執行 `git restore README.txt`，開新對話，問同一句話。這次三項都該通過。
+**④ 再試一次。** 執行 `git restore README.txt` 後，開新對話重問，三項都該通過。
 
 **⑤ 試一次不該用的時候。** 問「蛋為什麼要買三顆？」。它應該直接回答，不跑檢查。**該用時會用，不該用時不用，這個 Skill 才算寫好。**
 
