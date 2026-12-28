@@ -1765,6 +1765,14 @@ def test_research_question_has_sources_a_comparison_and_a_copyable_prompt(locale
     assert "](https://aclanthology.org/2023.findings-emnlp.467/)" in warmup
     assert f"](https://api.crossref.org/works/{doi})" in warmup
     assert "https://search.crossref.org/" not in warmup
+    assert "](https://scholar.google.com/)" in warmup
+    definition, setup = {
+        "zh-TW": ("**書目**會列出論文的篇名、作者和出版年", "安裝或載入"),
+        "zh-Hans": ("**书目**会列出论文的标题、作者和出版年份", "安装或加载"),
+        "en": ("**bibliographic record** lists a paper’s title, authors and year", "install or load"),
+    }[locale]
+    assert definition in warmup
+    assert setup in warmup.split("`paper-summarize`", 1)[0]
     for field in ("title", "author", "given", "family", "published", "date-parts"):
         assert f"`{field}`" in warmup
     assert "2023.findings-emnlp.467.pdf#page=7" in warmup

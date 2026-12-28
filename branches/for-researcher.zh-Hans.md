@@ -27,7 +27,7 @@
 <a id="choose-your-route"></a>
 ### 接下来走哪一条？
 
-先做[第一个练习](#first-exercise)，查出 51.5% 在算什么。想再往下学，照你要做的事挑一条。
+可以先做[第一个练习](#first-exercise)，查清楚 51.5% 在算什么，再按需要选路线。
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -74,9 +74,9 @@
 
 ### 2. 查书目，确认找对了论文
 
-**DOI（数字对象标识符）** 是论文的固定编号。没有 DOI，可以用标题和作者查**书目**。
+**书目**会列出论文的标题、作者和出版年份。**DOI（数字对象标识符）** 是论文的固定编号。没有 DOI？用标题和作者查 [Google Scholar](https://scholar.google.com/)。
 
-打开 [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467)，对照上表的 Liu 论文。找 `title` 核对标题。看 `author` 第一条，名（`given`）是 Nelson，姓（`family`）是 Liu。出版年份在 `published` 的 `date-parts` 里，是 2023。
+可以对照上表 Liu 的论文和 [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467) 的记录。请核对标题（`title`）、第一位作者（`author` 中的 `given` Nelson、`family` Liu）和出版年份（`published` → `date-parts`，2023）。
 
 <a id="research-notes"></a>
 
@@ -84,9 +84,11 @@
 
 读完摘要，再找方法和结果。只有摘要时，无法核对的细节先记“待查”。
 
-**Skill（技能）** 是一套步骤。助手支持时，可以试试 [AI Research Skills 与 Zotero Skills](../resources/mcp-skills-catalog.zh-Hans.md#13-研究工作流-skills学术--paper--文献) 的 `paper-summarize`。一般聊天工具也能用下方提示词。
+下方提示词适用于一般聊天工具。
 
-**查不到？** 用 `zotero-skills` 查本地文献，得先打开 Zotero 并启用本地访问。试找一篇存过的论文。
+**Skill（技能）** 让助手复用步骤。支持时可按 [技能目录](../resources/mcp-skills-catalog.zh-Hans.md#13-研究工作流-skills学术--paper--文献) 的说明安装或加载 `paper-summarize` 整理摘要。
+
+查本地文献需加载 `zotero-skills`，打开 Zotero 并允许本地访问。
 
 先看授权和工具条款，只粘贴能分享的段落。未公开的资料只留在获准的环境。
 
@@ -233,12 +235,12 @@ AI 的说法有没有
 
 上传文件前，建议先读前两份。
 
-1. [Gemini Notebook citation 说明](https://support.google.com/gemininotebook/answer/16179559)：点 citation 回到原文并读完整上下文。
-2. [Gemini Notebook 隐私与使用条款](https://support.google.com/gemininotebook/answer/17004255)：上传前了解数据怎样被处理。
+1. [Gemini Notebook citation 说明](https://support.google.com/gemininotebook/answer/16179559)：点引用回原文读上下文。
+2. [Gemini Notebook 隐私与使用条款](https://support.google.com/gemininotebook/answer/17004255)：上传前了解数据用途。
 3. [Zotero 快速入门](https://www.zotero.org/support/quick_start_guide)：整理作者、年份、PDF 和笔记。
-4. [PaperQA2 README](https://github.com/Future-House/paper-qa)：了解文献 RAG 如何把回答连回文献。
-5. [DVC 常用流程](https://doc.dvc.org/command-reference)：用 Git 管理数据版本和可重跑 pipeline。
-6. [Zenodo 快速入门](https://help.zenodo.org/docs/get-started/quickstart/)：将可公开的数据、代码或材料保存成可引用版本。
+4. [PaperQA2 README](https://github.com/Future-House/paper-qa)：看文献 RAG 如何连回原文。
+5. [DVC 常用流程](https://doc.dvc.org/command-reference)：配合 Git 跟踪数据版本、重跑流程。
+6. [Zenodo 快速入门](https://help.zenodo.org/docs/get-started/quickstart/)：让公开数据和代码有可引用的版本。
 
 <a id="精选-projects"></a><a id="大纲与写作"></a><a id="文献管理集成"></a>
 ## ⭐ 精选研究工具与项目
