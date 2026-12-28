@@ -1387,7 +1387,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
   </tbody>
 </table>
 
-<small>核查日期 · 2026-12-20 UTC · Hy4.1 Flash 2026-12-26 UTC</small>
+<small>核查日期 · 2026-12-20 UTC · Hy4.1 Flash 模型卡 2026-12-26 UTC · TokenHub API 2026-12-28 UTC</small>
 
 </details>
 
