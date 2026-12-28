@@ -1211,7 +1211,7 @@ _ANCHORS_ABOVE = re.compile(rf"(?:\s*(?:<p>(?:\s*{_ANCHOR})+\s*</p>|{_ANCHOR}))+
 _ANCHOR_OF_THE_TITLE = re.compile(
     rf'<a id="([^"]+)"></a>(?=(?:\s|</?p>|{_ANCHOR})*<h[1-6]\b[^>]*\bid="\1")'
 )
-_EXIT_HEADING = re.compile(r"往下走之前的自我[檢检]查|Self-check before you move on", re.I)
+_EXIT_HEADING = re.compile(r"往下走之前的自我[檢检]查|Self-check before (?:you move on|your next stop)", re.I)
 _SAFETY_HEADING = re.compile(r"<h2\b[^>]*>\s*[🛡⚠🛑]")
 _TERMS_HEADING = re.compile(r"<h2\b[^>]*>\s*🧩")
 # All three tracks start with these four chapters, so everyone needs their terms and exercises.
@@ -1348,10 +1348,11 @@ def _fold_steps(body: str) -> str:
     )
 
 
-def _everyone_needs(title: str) -> bool:
-    """Tell whether a section of a shared chapter holds core terms, exercises or the track choice."""
+def _everyone_needs(title: str, *, foundation: bool) -> bool:
+    """Match visible heading text even when a word break splits a phrase."""
     text = html_lib.unescape(re.sub(r'<a class="headerlink".*?</a>|<[^>]+>', "", title))
-    return bool(_FOUNDATION_HEADING.search(_PICTOGRAPH.sub("", text).strip()))
+    text = _PICTOGRAPH.sub("", text).strip()
+    return bool(_EXIT_HEADING.search(text) or (foundation and _FOUNDATION_HEADING.search(text)))
 
 
 def fold_sections(content: str, *, locale: str, foundation: bool = False) -> str:
@@ -1378,7 +1379,7 @@ def fold_sections(content: str, *, locale: str, foundation: bool = False) -> str
             guide_intro = False
         opened = (
             guide_intro or index == 0 or bool(_SAFETY_HEADING.search(title)) or _holds_little(body)
-            or bool(_EXIT_HEADING.search(title)) or (foundation and _everyone_needs(title))
+            or _everyone_needs(title, foundation=foundation)
         )
         folds.append(_folded(
             title, _fold_steps(body), level=2, opened=opened, hinted=bool(landing),

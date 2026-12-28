@@ -13,7 +13,7 @@
 
 May invites you to dinner. She asks for a reply by Friday. Why did your **personal agent** (Meta Muse or Grok Bot) add “3 p.m.”? Try it in ChatGPT too.
 
-Each step adds one skill.
+Each step adds one new thing.
 
 - [A1 Hand over a task](#reminder-practice) Will it guess the time?
 - [A2 Connections and permissions](#agent-permissions) It wants your calendar. Allow it?

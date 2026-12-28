@@ -778,6 +778,8 @@ def test_december_prices_and_limited_offers_stay_with_their_models(page: Path) -
     jev_price = family_cells(page.read_text(encoding="utf-8"), "Jev")[4]
     assert "2027-01-01" in jev_price and "$0.021" in jev_price
     assert any("Hy4.1 Flash" in row and "hy4-flash" in row for row in parser.records["Hunyuan"]["models"])
+    assert "TokenHub API 2026-12-28 UTC" in page.read_text(encoding="utf-8")
+    assert "tokenhub_api: '2026-12-28'" in (ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8")
     jev = next(fields for name, fields in parser.records.items() if name.startswith("Jev"))
     promo = next(row for row in jev["pricing"] if "$0.021" in row)
     assert any(unit in promo for unit in ("每百萬輸入 token", "每百万输入 token", "per million input tokens"))
