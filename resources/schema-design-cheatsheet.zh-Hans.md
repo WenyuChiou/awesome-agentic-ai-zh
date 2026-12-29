@@ -47,10 +47,14 @@ LLM 对 `type: string` 自由度高、容易乱传。能用窄型别就用：
 
 - 在一般 JSON Schema 里，`required` 列出必须出现的字段。字段能不能填 `null`，要看这个字段的规范。
 - 有默认值不代表供应商一定会替你填值；程序要明确套用 default。
-- 这里用的是 **OpenAI strict mode**。`properties` 中的每个字段都要列入 `required`。还要设置 `additionalProperties: false`。如果允许用户不指定某个值，就让该字段的 `type` 包含 `null`。
+- 这里用 **OpenAI strict mode**。`properties` 里的每个字段都要列入 `required`，并设置 `additionalProperties: false`。如果某个字段可以填 `null`，`type` 要允许 `null`。这个字段用 `enum` 列出选项时，选项里也要有 `null`。
 - Anthropic、Ollama 和其他兼容服务对严格模式的支持各有不同，使用前请查各自的规范。
 
-沿用查天气的工具。假设这次的严格设置要求 `city` 和 `unit` 都要出现，也允许 `unit` 的值是 `null`。下面两组数据，哪一组符合规范？
+回到查天气的例子。就算用户没指定温度单位，这个工具仍要求 `city` 和 `unit` 两个字段都出现。沿用规则 2 的两个选项，再加上 `null`，`unit` 就可以这样写。
+
+`{"type":["string","null"],"enum":["celsius","fahrenheit",null]}`
+
+下面两组数据，哪一组符合规范？
 
 - `{"city":"Taipei","unit":null}` 符合规范。`unit` 出现了，用户没指定单位。
 - `{"city":"Taipei"}` 不符合规范。整个 `unit` 字段都不见了。

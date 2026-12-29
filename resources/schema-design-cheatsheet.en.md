@@ -47,10 +47,14 @@ LLMs are loose with `type: string` and pass arbitrary text. Tighten where possib
 
 - In JSON Schema, `required` lists fields that must be present. The rules for each field determine whether its value can be `null`.
 - A default does not mean the provider will fill it for you; the program must apply defaults explicitly.
-- In the **OpenAI strict mode** setup here, list every field in `properties` under `required` and set `additionalProperties: false`. To let the user leave a value unspecified, include `null` in its `type`.
+- In **OpenAI strict mode**, list every field in `properties` under `required` and set `additionalProperties: false`. For a field that accepts `null`, include `null` in its `type` and in its `enum` if you use one.
 - Strict mode support varies across Anthropic, Ollama and other compatible services. Check the rules for the service you use.
 
-Suppose this strict weather tool requires both `city` and `unit`, and allows `null` for `unit`. Which input is valid?
+The weather tool requires both `city` and `unit`, even when the user hasn’t picked a temperature unit. Here’s the schema for `unit` with `null` added to the two options from Rule 2.
+
+`{"type":["string","null"],"enum":["celsius","fahrenheit",null]}`
+
+Which input is valid?
 
 - `{"city":"Taipei","unit":null}` works. The field is present, but the user didn’t specify a unit.
 - `{"city":"Taipei"}` fails. The `unit` field is missing.
