@@ -13,7 +13,7 @@ How can an assistant remember you prefer Celsius? With **Agent Memory**, store o
 By the end of this page, you can:
 
 1. Distinguish chat history, context, RAG, and Memory.
-2. Distinguish short-term from long-term memory, and semantic, episodic, and procedural memory.
+2. Compare short- and long-term memory and distinguish facts, past events and procedures.
 3. Draw a memory’s lifecycle from writing and search through update and deletion.
 4. Set an owner, source, retention period, and deletion method for every memory.
 5. Use fixed tests to check that needed memories are found and unneeded ones are gone.
@@ -22,11 +22,11 @@ By the end of this page, you can:
 
 <div align="center" markdown="1">
 
-| Core term | Plain-language picture | Precise meaning |
+| Term | Picture it as | What it does |
 |:---|:---|:---|
-| **Chat History** | A transcript of this conversation | A message record. Not every message needs saving forever or a place in the model context. |
-| **Context** | The material on the desk right now | The instructions, messages, tool results and retrieved content the model sees in this call. |
-| **RAG** | Go to the bookshelf when there is a question | Find evidence in an outside knowledge source, then give it to the model. |
+| **Chat History** | A transcript | Decide separately which messages to keep and which to show the model. |
+| **Context** | What’s on the desk now | The instructions, messages, tool results and retrieved material the model sees this time. |
+| **RAG (Retrieval-Augmented Generation)** | Looking something up | Find evidence in external sources for the model to use in its answer. |
 | **Memory** | A short note the assistant leaves for next time | Details the next conversation must read back, with rules for writing and managing them. |
 
 </div>
@@ -38,7 +38,7 @@ Keep manuals in a knowledge base, progress in short-term state and user preferen
 1. [LangChain: Memory overview](https://docs.langchain.com/oss/python/concepts/memory) — tell short-term from long-term memory, then see the semantic, episodic and procedural types.
 2. [LangGraph: Add and manage memory](https://docs.langchain.com/oss/python/langgraph/add-memory) — see how LangGraph saves progress and separates each person’s data. You can come back after C3.
 3. [CoALA paper](https://arxiv.org/abs/2309.02427) — see one shared framework for how language agents store and use memory.
-4. [Generative Agents paper](https://arxiv.org/abs/2304.03442) — study the classic design for recency, importance, relevance, and reflection.
+4. [Generative Agents](https://arxiv.org/abs/2304.03442) covers recency, importance and relevance in memory retrieval and how reflection draws insights from past events.
 5. [Mem0](https://github.com/mem0ai/mem0) or [Letta Code](https://github.com/letta-ai/letta-code) — pick one and see how it saves and finds state. The [Letta project entry](https://github.com/letta-ai/letta) is now a landing page. The current source and App Server are in Letta Code.
 
 ## ⏱ Two time ranges
@@ -67,7 +67,7 @@ Scope and retention matter. Short-term state can persist on disk. Long-term memo
 1. **Propose a write:** ask if the next conversation will need it.
 2. **Get consent:** for sensitive data or preferences, tell the user why you save it.
 3. **Normalize:** save a short fact, not the whole conversation.
-4. **Add metadata:** at minimum, owner, source, created_at, updated_at, expires_at, and sensitivity.
+4. **Add metadata.** Include `owner`, `source`, `created_at`, `updated_at`, `expires_at` and `sensitivity`.
 5. **Store in isolation:** give each user and workspace its own namespace, and check permissions before search.
 6. **Search and use:** fetch only the few memories this task needs, and keep the source.
 7. **Update or resolve conflicts:** do not leave old and new facts side by side. Mark which one replaces the other.
@@ -91,7 +91,7 @@ Scope and retention matter. Short-term state can persist on disk. Long-term memo
 ## 🛡️ Memory safety floor
 
 - Do not save passwords, API keys, payment details, medical secrets, or unconsented personal data by default.
-- Do not let users, tenants, workspaces, or agents share an unisolated namespace.
+- Isolate memory by user, tenant, workspace and agent to prevent cross-access.
 - Check permissions before retrieval. Do not fetch a secret and then ask the model not to reveal it.
 - Treat memory content as untrusted. Check schema, source and prompt-injection risks before writing.
 - Every memory must say who wrote it, where it came from, when it changed and when it goes.
@@ -99,17 +99,17 @@ Scope and retention matter. Short-term state can persist on disk. Long-term memo
 
 ## 🛠 A minimal Memory exercise
 
-Save one non-sensitive preference only, such as “give the short version first.”
+Try a non-sensitive preference. “Please remember to show morning trains first.”
 
-You can start from `MemoryStore` in [C2 Exercise 5](../examples/stage-6/05-long-term-memory/README.en.md). It already saves and searches. Add `user_id`, update and delete, and give each user a separate `path`.
+[C2 Exercise 5](../examples/stage-6/05-long-term-memory/README.en.md) uses `MemoryStore.remember` and `recall`. Add update, delete, `user_id` and a `path` per user.
 
-1. Write the preference with `user_id`, source, time, and retention period. ChromaDB can keep these fields in `metadatas`.
-2. Close the program, open it again and search with the same `user_id`. The preference should still be there.
-3. **Test isolation before deletion.** The same search should hide the record for another `user_id` and show it again for the original user.
-4. Switch to “show a table first” and verify it replaces the old preference.
-5. Delete it. The original `user_id` should now find no record.
+1. Save the preference, `user_id`, source, time and retention period. ChromaDB’s `metadatas` can hold these.
+2. Restart. Check that the same `user_id` can still find it.
+3. **Test isolation now.** Repeat the search. Another `user_id` should see nothing. Switch back and find it again.
+4. Switch to “show midday trains first.” Restart and check that only the new preference remains.
+5. Delete it. Check that the original `user_id` finds nothing. If using an assistant, see if a new chat asks which train you prefer.
 
-**Done when:** tests for add, search, update, delete, and user isolation all pass. `add` alone is not enough.
+**Done when** add, search, user isolation, update and delete pass in order. Only the owner sees the preference.
 
 <details markdown="1">
 <summary>Hot path, background writes, and conflicts</summary>
@@ -130,19 +130,17 @@ You can start from `MemoryStore` in [C2 Exercise 5](../examples/stage-6/05-long-
 4. Wrong memory: retain source and confidence, let users correct it, and never treat model inference as fact.
 5. Incomplete deletion: trace deletion through the primary store, index, cache, event stream, and backups.
 
-**TencentDB reading note (this entry checked: 2026-10-16 UTC):** Chat Memory extracts facts and experience; Skill stores reusable procedures; LLM-Wiki organizes documents; CodeGraph indexes code relationships. Wiki and CodeGraph are knowledge-retrieval assets, not necessarily personal memory. Complete the minimal exercise first. <a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/README.md">Reviewed README</a> / <a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/LICENSE">MIT license</a>.
-
 </details>
 
 ## 🎯 Curated projects and learning resources
 
-Ratings represent educational value for this learning map, not a project-quality leaderboard. Choose a memory shape first, then a tool.
+Stars rate teaching value. Decide what to keep and for how long before choosing a tool.
 
-<small>Memory and project details checked on 2026-12-16 UTC. See the pinned TencentDB example below.</small>
+<small>Checked 2026-12-16 UTC. See the pinned TencentDB version below.</small>
 
-Local or self-hosted does not mean zero model or storage cost.
-When evaluating a memory tool, test update and deletion, not only write and search.
-Also test user/workspace isolation and whether malicious content can poison future behavior.
+Self-hosting can still incur model and storage costs.
+Test writes, searches, updates and deletion.
+Check user and workspace isolation. Can malicious content affect later replies?
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Selected projects and learning resources">
 <table align="center">
@@ -155,7 +153,7 @@ Also test user/workspace isolation and whether malicious content can poison futu
     <tr><td><div data-field="entry"><strong><a href="https://github.com/vshulcz/deja-vu">deja-vu</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Using the memory that already exists on disk</div><div data-field="learn"><strong>What you can learn:</strong> episodic memory built from coding-agent session files; lexical (BM25) retrieval with no embeddings by default, plus optional semantic recall through <code>deja embed</code></div></td><td><div data-field="status"><strong>Status/limits:</strong> MIT. Indexing and search run locally by default. The program checks for updates. A remote embedding endpoint receives indexed text after credential redaction. Choose a local Ollama or LM Studio endpoint to keep that text on the machine.</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/hindsightai/hindsight">Hindsight</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Readers comparing explicit memory operations</div><div data-field="learn"><strong>What you can learn:</strong> <code>retain</code> / <code>recall</code> / <code>reflect</code>: store, retrieve, and reason over memories to answer</div></td><td><div data-field="status"><strong>Status/limits:</strong> MIT; do not treat vendor benchmarks as your own quality evidence</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/volcengine/OpenViking">OpenViking</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐ (advanced)</span></td><td><div data-field="audience"><strong>Best for:</strong> Teams organizing large agent contexts</div><div data-field="learn"><strong>What you can learn:</strong> Filesystem-like organization for resources, memories, and skills</div></td><td><div data-field="status"><strong>Status/limits:</strong> Main project: AGPL-3.0. CLI/examples are separately licensed. The README adds rewriting language.</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/TencentCloud/TencentDB-Agent-Memory">TencentDB Agent Memory</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Memory-governance readers</div><div data-field="learn"><strong>What you can learn:</strong> Chat Memory, Skill, LLM-Wiki, CodeGraph; owners, versions, visibility, agent bindings</div></td><td><div data-field="status"><strong>Status/limits:</strong> MIT. The version linked below defaults to SQLite. Extraction requires a model endpoint. Review network access, permissions and data flows before self-hosting.</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/TencentCloud/TencentDB-Agent-Memory">TencentDB Agent Memory</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Teams sharing agent memory</div><div data-field="learn"><strong>What you can learn:</strong> Chat Memory saves facts and experience from chats. Skill saves steps. LLM-Wiki organizes documents and CodeGraph maps symbols and calls for retrieval. Compare owners, versions, visibility and agent access.</div></td><td><div data-field="status"><strong>Status/limits:</strong> MIT. This version defaults to SQLite. Extraction needs a model service. Check network access, permissions and data flows before hosting it.</div></td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">Time and relationships</th><td><div data-field="entry"><strong><a href="https://github.com/getzep/graphiti">Graphiti</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Applications whose relationships change over time</div><div data-field="learn"><strong>What you can learn:</strong> bi-temporal facts, temporal graphs</div></td><td><div data-field="status"><strong>Status/limits:</strong> Apache-2.0; requires a graph database and governance</div></td></tr>
@@ -171,6 +169,8 @@ Also test user/workspace isolation and whether malicious content can poison futu
 </table>
 </div>
 
+**TencentDB Agent Memory** (checked 2026-10-16 UTC) · <a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/README.md">Reviewed README</a> / <a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/LICENSE">MIT license</a>.
+
 These settings refer to the version reviewed on 2026-10-16. Self-hosting does not guarantee offline use: extraction/Proxy use configured models; Tencent Cloud is optional. The Docker example disables Gateway Bearer auth; some read-only Knowledge routes need no service key. Avoid untrusted networks; check consent, providers, and retention/deletion before imports. <a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/deploy/global-images/.env.example">deployment configuration</a> / <a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/MemoryKnowledge/src/middleware/auth.ts">service authentication boundaries</a>. Docs/config reviewed; performance and isolation untested.
 
 Read OpenViking's <a href="https://github.com/volcengine/OpenViking/blob/main/LICENSE">LICENSE</a> before integration.
@@ -179,7 +179,7 @@ Read OpenViking's <a href="https://github.com/volcengine/OpenViking/blob/main/LI
 
 - [ ] I do not treat Chat History, Context, RAG, and Memory as the same thing.
 - [ ] Every long-term memory has an owner, source, time, and deletion method.
-- [ ] I can explain the difference between semantic memory and semantic search.
+- [ ] I can distinguish a saved train preference (semantic memory) from one way to find it (semantic search).
 - [ ] I have tested updates, deletion, and cross-user isolation, not only writing and search.
 - [ ] Sensitive data is not written by default, and users can see and control what is saved.
 

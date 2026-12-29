@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 from html import unescape
 import struct
@@ -568,6 +569,18 @@ def test_all_stage3_companion_pages_use_the_current_localized_title(
     cheatsheet = locale_path("resources/schema-design-cheatsheet", suffix)
     assert label in read(tutor)
     assert read(cheatsheet).count(label) == 2
+
+
+@pytest.mark.parametrize("suffix", ["", ".zh-Hans", ".en"])
+def test_strict_weather_example_allows_a_null_unit(suffix: str) -> None:
+    page = read(ROOT / f"resources/schema-design-cheatsheet{suffix}.md")
+    # A required weather unit can be null only if both constraints allow it.
+    units = [json.loads(part) for part in re.findall(r"`(\{[^\n`]+\})`", page)
+             if '"enum"' in part and '"celsius"' in part]
+    assert len(units) == 1
+    unit = units[0]
+    assert set(unit["type"]) == {"string", "null"}
+    assert set(unit["enum"]) == {"celsius", "fahrenheit", None}
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())

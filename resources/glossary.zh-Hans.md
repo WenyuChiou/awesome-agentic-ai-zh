@@ -56,7 +56,7 @@
 <tr><td>Graph Engineering</td><td>Workflow Graph 工程</td><td>C3／C4</td></tr>
 <tr><td>Tool Use</td><td>工具使用</td><td>C1</td></tr>
 <tr><td>Function Calling</td><td>函数／工具调用</td><td>C1</td></tr>
-<tr><td>Tool Schema</td><td>工具纲要／工具说明卡</td><td>C1</td></tr>
+<tr><td>Tool Schema</td><td>工具规范</td><td>C1</td></tr>
 <tr><td>Tool Call</td><td>工具请求</td><td>C1</td></tr>
 <tr><td>Tool Result</td><td>工具结果</td><td>C1</td></tr>
 <tr><td>Structured Output</td><td>结构化输出</td><td>C1</td></tr>
@@ -248,7 +248,7 @@
 
 ### Tool Schema（工具纲要）
 
-**Tool Schema** 是工具说明卡，列出名称、用途、输入字段、类型和必填条件。Schema 可以限制格式，但不能保证模型给出的内容安全或真实。
+查天气时，城市必填，温度单位可以选填。**Tool Schema**（工具规范）列出工具名称、用途、输入字段、数据类型和哪些字段必填。它能限制格式，无法保证模型填的内容安全或正确。
 
 ### Tool Call（工具请求）
 
@@ -364,7 +364,7 @@
 
 ### Rules（规则）
 
-**Rules** 是每次都要遵守的事，例如份量一律用克。写进设置一次，不用每次提醒。
+**Rules（规则）** 是你希望助手每次都遵守的做法。比如，你可以在自定义指令里写上“食材重量都用克表示”。
 
 ### Schedule（定时任务）
 
@@ -374,7 +374,7 @@
 
 ### MCP（Model Context Protocol）
 
-**MCP** 是很多连接器背后共用的接头规格，让 AI 应用接上外部数据和工具。Server 可以提供 **Prompts**、**Resources** 和 **Tools**；Host／Client 决定怎样呈现、授权和传递。完整字段、transport 和安全规则以<a href="https://modelcontextprotocol.io/specification">现行规范</a>为准。
+许多连接器都用 **MCP** 这套规范，让 AI 助手连接外部数据和工具。服务器（Server）可以提供提示模板（**Prompts**）、数据（**Resources**）和工具（**Tools**）。用户能看到什么、如何授权和传输数据，还要看主程序（Host）和客户端（Client）的设计。字段、传输方式和安全规则可查<a href="https://modelcontextprotocol.io/specification">现行规范</a>。
 
 📍 先看 [Stage 3](../stages/tools-and-skills.zh-Hans.md)，要自己设置再看 [B4 的 5.2](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础)
 
@@ -386,17 +386,17 @@
 
 ### Skills / SKILL.md
 
-**Skill** 是需要时才读取的操作指南。按 [Agent Skills 规范](https://agentskills.io/specification)，技能文件夹的 `SKILL.md` 开头须有 `name` 和 `description`。安装前先查权限、脚本和附件。
+**Skill**（技能）把一件事的做法写成步骤，助手需要时才读取。按 [Agent Skills 规范](https://agentskills.io/specification)，技能文件夹的 `SKILL.md` 开头须有 `name` 和 `description`。安装前先查权限、脚本和附件。
 
-📍 先看 [Stage 3 的例子](../stages/tools-and-skills.zh-Hans.md#step-card)，再到 [B3](../tracks/cli/A2-cli-workflow.zh-Hans.md) 自己做一个
+📍 看 [A3 怎么回复改期邮件](../branches/for-everyday-users.zh-Hans.md#make-a-skill)，或看 [Stage 3 的例子](../stages/tools-and-skills.zh-Hans.md#step-card)。想自己写 `SKILL.md`，请看 [B3](../tracks/cli/A2-cli-workflow.zh-Hans.md)。
 
 ### One-off Prompt（单次提示）
 
-**One-off Prompt** 是只服务当前任务的一次性交代。每次都要遵守的规则放 Project Instructions；重复使用的流程才整理成 Skill。
+“今晚改成三人份”只适用今天这顿饭，这就是 **One-off Prompt（单次提示）**。在 B3 的购物清单程序里，“每次改食谱都要重新运行测试”就适合写进项目规则（Project Instructions）。想反复用一整套步骤，可以整理成 Skill。
 
 ### Plugin / Marketplace
 
-**Plugin** 是把 Skills、commands、hooks 或 MCP 设置等组件打包在一起的发布单位；**Marketplace** 是查找和安装这些软件包的目录。
+**Plugin**（插件）可一次安装技能、命令、事件发生时自动执行的操作（hook）或 MCP 设置。你可以到 **Marketplace**（插件市场）查找并安装插件。
 
 ### Slash Command
 

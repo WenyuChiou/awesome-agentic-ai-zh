@@ -41,7 +41,9 @@ Have the assistant read the emails and product pages. Keep public prices and sup
 
 ### 1. Start with the 9 am emails
 
-It’s Thursday, December 17, in Taipei. Open `work.xlsx`. Find last week’s price from A and the delivery note your colleague left.
+It’s Thursday, December 17, in Taipei. Open `batch-1/E10.txt` first. B says “We can ship today.” **Based on that email alone, can you promise your colleague the drives will arrive by 5 pm Friday?**
+
+Now open `work.xlsx`. Find last week’s price from A and the delivery note your colleague left.
 
 Open your usual assistant, such as [Meta Muse](https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/). Start with the Comparison tab and the first batch.
 
@@ -128,7 +130,7 @@ Keep the formulas in columns I through K and the delivery note in O. Save, reope
 
 ### 5. Six more emails arrive at 11 am. What changes?
 
-Give your assistant the six messages in `batch-2` and the 9 am version of `work.xlsx`. For text only, paste the four sheets separately with their names and column headers. Then add this request.
+Read the six messages in `batch-2`. **Which email answers this morning’s delivery question?** Find the sentence, then give your assistant all six messages and the 9 am version of `work.xlsx`. If you can’t upload files, paste the four sheets separately with their names and column headers. Then add this request.
 
 ~~~text
 Use the 9 am workbook.
@@ -220,6 +222,8 @@ The write demo changes only four cells for A in `.cache/practice.xlsx`. The star
 4. **Keep 3 cases for the end.** These unseen cases form the **frozen holdout**. Ask a colleague to replace any you’ve seen. Run `python starter.py score --split final`. This compares your results with reusing last week’s sheet. You can’t use `--compare` here. Record the data version, attempts, passes and errors for each case. After fixing an error, retest earlier cases and check fresh ones.
 
 **The eight cases test only the comparison rules.** Add writes for B, quote history and report updates. Ask a colleague to reject a change, approve one, then try recovering from an interruption. Repeat a batch and check for duplicates.
+
+**Working alone?** Follow your own instructions on a clean copy. Record what you verified yourself. Can someone else repeat the process? Mark that check as pending until someone else tries it.
 
 **Done with Track C?** Share code, sample data, instructions, test results and a record of one recovery. Sketch or describe where data comes from, who can edit the sheet and when the tool waits for a person. A colleague should be able to repeat your results.
 

@@ -139,8 +139,6 @@
 5. [Model Context Protocol — 官方 MCP Registry](https://modelcontextprotocol.io/registry/about)：官方的 MCP Server 目錄，還在預覽（Preview）。上架只核對名稱和基本資料，不代表程式碼通過安全審查。
 6. [Zapier — Classic Zaps quick start guide](https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide)：用 trigger、action、測試與發布理解自動化的基本形狀。
 
-**選讀 · Gemini agent for business** 可從 Google Workspace 啟動多步任務。例如，先把 Gmail 裡的待辦整理進 Sheets，再由你核對。2026-12-09 起分批擴大到全球，開放時間依帳號與組織而異。可設定來處理重複任務的 **minis** 仍是預覽（[Google Cloud 說明](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)）。<small>可用性查核 · 2026-12-11 UTC</small>
-
 <a id="精選-projects"></a>
 ## ⭐ 精選工具、專案與官方入口
 
@@ -194,6 +192,10 @@
 <a id="可以建的流程按使用頻率"></a>
 ## 🧪 更多辦公用法
 
+**選讀 · Gemini agent for business** 可從 Google Workspace 啟動多步任務。例如，先把 Gmail 裡的待辦整理進 Sheets，再由你核對。2026-12-09 起分批擴大到全球，開放時間依帳號與組織而異。可設定來處理重複任務的 **minis** 仍是預覽（[Google Cloud 說明](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)）。
+
+<small>可用性查核 · 2026-12-11 UTC</small>
+
 <details markdown="1">
 <summary>進階辦公流程與產品經理用法</summary>
 
@@ -229,7 +231,7 @@
 <summary>🧯 替代方案與排錯</summary>
 
 - 找不到資料：先確認自己能否直接打開 Source，再查帳號、日期範圍、同步與管理員設定。
-- 重複建立任務：檢查 trigger 是否會被自己的 action 再次觸發，加入唯一 ID 或去重條件。
+- 同一份會議紀錄整理兩次，小林的「整理常見問題」出現了兩次嗎？先比對負責人和工作內容。有會議日期或唯一編號（ID），也一起比對。不確定就先請人確認。用自動化流程時，再查「新增待辦」這個動作（action）會不會又符合觸發條件（trigger），讓流程重跑。
 - AI 補猜 Owner／Due date：要求每列附 Source sentence；缺資料就填 Needs confirmation。
 - 不確定要不要 MCP：先用服務內 App／Connector；只有現成橋接做不到時再評估 MCP Server。
 - 自架太重：先使用組織已核准的雲端服務；自架不是隱私與安全的捷徑。

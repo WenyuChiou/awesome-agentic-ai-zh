@@ -4,20 +4,20 @@
 
 <!-- freshness: canonical=resources/cookbook.md; verified_on=2026-12-16; scope=skills,mcp,documents,gemini-notebook,zotero,local-runtime,cli-tools; max_age_days=90 -->
 
-Pick an example you want to try and follow the first step. Expand the instructions when you need more detail.
+Want to try the steps in your notes? Paste them into a chat. [A3](../branches/for-everyday-users.en.md#make-a-skill) shows how to reply when a customer asks to reschedule. To save instructions in a project for later use, start with the first example below.
 
-If these terms are new to you, first return to [B4: Connect a tool](../stages/05-claude-code-ecosystem.en.md). To compare OpenRouter, Pi, OpenCode, and Ollama, open the [CLI agents guide](cli-agents-guide.en.md).
+See [B4](../stages/05-claude-code-ecosystem.en.md) for an example of connecting a tool. The [CLI agents guide](cli-agents-guide.en.md) compares OpenRouter, Pi, OpenCode and Ollama.
 
 ## 📌 What this Cookbook helps you do
 
-A **Recipe** is a short route from "What do I want to do?" to "How do I know it is done?" Complete any recipe and you will have something you can check—not just another page you have read:
+Each **Recipe** explains what to make, how to start and how to check your work. Pick one of these projects.
 
-- A reusable action card.
+- A set of instructions you can reuse.
 - A small tool an Agent can call.
 - A document, research note, or literature workflow.
 - A CLI Agent that runs on your own computer.
 
-You will also see **Skill**, **MCP Server**, and **Coding Agent**. They mean a reusable instruction card, a tool connector for an Agent, and an assistant that reads files, edits them, and checks the result.
+A **Skill** gives the assistant steps to follow. An **MCP Server** connects it to tools. A **Coding Agent** reads files, edits them and checks the results.
 
 ## 🧭 Choose one recipe first
 
@@ -25,7 +25,7 @@ You will also see **Skill**, **MCP Server**, and **Coding Agent**. They mean a r
 
 | What you want to accomplish | Where to start | Key risks |
 |:---|:---|:---|
-| Let Claude remember a repeatable method | [1. First Skill](#1-write-your-first-skill) | Rules that are too vague |
+| Ask Claude to summarize changes in a project | [1. First Skill](#1-write-your-first-skill) | Rules that are too vague |
 | Let an Agent call your Python tool | [2. First MCP server](#2-write-your-first-mcp-server) | Giving the tool too much access |
 | Generate Word, Excel, PowerPoint, or PDF files | [3. Office files](#3-make-word-excel-powerpoint-and-pdf-files) | Failing to open and inspect the result |
 | Get cited answers from your own sources | [4. Gemini Notebook](#4-ask-your-own-sources-and-get-citations-gemini-notebook) | A **Community Integration**—a bridge maintained by users—may stop working |
@@ -36,8 +36,8 @@ You will also see **Skill**, **MCP Server**, and **Coding Agent**. They mean a r
 
 ## 🧩 Six core terms
 
-- **Recipe**: A short route from "What do I want to do" to "How do I know it's done?"
-- **Skill**: Repeatable instructions placed in `SKILL.md`. The agent reads it only when needed.
+- A **Recipe** walks you through a task and shows you how to check the result.
+- A **Skill** stores reusable steps in `SKILL.md`. The assistant reads them when needed.
 - **MCP Server**: A program that presents code, data, or services as tools, resources, or prompts an Agent can use.
 - **Community Integration**: A bridge made by the community rather than the product team. It may work well, but an upstream change can break it.
 - **Model Runtime**: The program that actually loads and executes the model, such as Ollama; it is not a Coding Agent.
@@ -57,9 +57,9 @@ You will also see **Skill**, **MCP Server**, and **Coding Agent**. They mean a r
 
 ## 1. Write your first Skill
 
-**Result:** Create one reusable instruction card for your project and run it once.
+**Result:** Write a shared `SKILL.md` for a project. Ask Claude Code to follow it once and list uncommitted changes and possible risks.
 
-First create a folder:
+This example uses Git to see what changed in your files. Set up Git and Claude Code, then open a practice Git repository in your terminal. Run this command at the project root to create the folder.
 
 ```bash
 mkdir -p .claude/skills/summarize-changes
@@ -106,7 +106,7 @@ FAQ:
 
 </div>
 
-Start with a project Skill because it travels only with this repository. Move it to the personal path `~/.claude/skills/<name>/SKILL.md` only after you know several projects need the same procedure.
+Try the Skill in this project first. If you need it in other projects, consider moving it to your personal directory at `~/.claude/skills/<name>/SKILL.md`. Replace `<name>` with the Skill name. Review its contents and permissions either way.
 
 <div align="center" markdown="1">
 
@@ -157,7 +157,7 @@ if __name__ == "__main__":
     mcp.run()
 ```
 
-This program is short because MCP v2 creates an input schema from **type hints**, uses the **docstring** as the tool description, and wraps return values as MCP content. Incorrect parameter names, types, or docstrings can make an Agent choose the wrong tool or pass the wrong data.
+How can the code be this short? The MCP v2 package in this example builds the input schema from **type hints**, uses the **docstring** as the tool description and packages the result as MCP content. A misleading name, type or description could lead the assistant to pick the wrong tool or send the wrong data.
 
 Add this local stdio server to Claude Code:
 

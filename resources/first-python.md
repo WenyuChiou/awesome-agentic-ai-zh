@@ -174,7 +174,9 @@ git --version
 <details markdown="1">
 <summary>展開選修：安全地體驗 GitHub API 驗證</summary>
 
-程式練習不需要 token。Token 是一串讓 GitHub 認出你的秘密文字。只有想理解「登入後的 API」時才做這一題。
+前面的練習查的是公開資料，不用登入，也不需要 token。只有想試試 GitHub 怎麼認出你的帳號，才要做這一題。Token 是一串用來證明身分的秘密文字。
+
+先選下面一組指令。用 Bash 就看第一組。用 Windows 的 PowerShell，先輸入 `$PSVersionTable.PSVersion` 查看版本。看 `Major`（主版本）和 `Minor`（次版本）兩欄。PowerShell 7.1 以上才能用第二組。版本較舊可以先跳過這題。
 
 1. 依 [GitHub 官方說明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)建立 fine-grained personal access token。Fine-grained 表示你可以只開需要的權限。
 2. 使用最短的有效期限，不加入額外權限。`GET /user` 對 fine-grained token 不要求任何權限。
@@ -182,7 +184,7 @@ git --version
 4. 呼叫 `https://api.github.com/user` 兩次。第一次不帶 token，應看到 `401`，意思是尚未登入。第二次帶 token，應看到 `200`，意思是 GitHub 接受了請求。
 5. 練習結束後，回到 GitHub 設定頁撤銷 token，並清除環境變數。
 
-Bash 可以這樣避免把輸入顯示在畫面上：
+**Bash**　輸入 token 時，畫面不會顯示你打的字。
 
 ```bash
 read -s GITHUB_TOKEN && export GITHUB_TOKEN
@@ -196,7 +198,7 @@ curl -sS -o /dev/null -w "With token: %{http_code}\n" \
 unset GITHUB_TOKEN
 ```
 
-PowerShell 7.1 以上可以這樣做：
+**PowerShell 7.1 以上**　確認版本後再用這組指令。
 
 ```powershell
 $env:GITHUB_TOKEN = Read-Host -MaskInput "Paste token"

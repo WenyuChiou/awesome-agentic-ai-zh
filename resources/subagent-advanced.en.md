@@ -168,7 +168,7 @@ When you want to use two or more subagents, start with these three setups:
 
 **Cost**: Besides the quota for each step, you need to save the results in between so the next step can use them.
 
-**Where it goes wrong**: the more steps there are, the more likely one goes wrong. One bad step holds up the rest. For every step, write down what “done” means.
+**Where it goes wrong** Each extra step is a chance to miss something. If the first assistant leaves a book off the list, the next one won’t summarize it. Agree on what to check at each step. For example, verify the titles and count the books before writing summaries.
 
 ---
 
@@ -178,13 +178,15 @@ When you want to use two or more subagents, start with these three setups:
 
 **When to use it**: The job you handed off can be split again. For example, a code-review subagent finds two suspicious spots, then sends one subagent to check each of them.
 
+Your main assistant → a subagent it starts (first level) → another helper that subagent starts (second level).
+
 **How to do it**: In Claude Code, a subagent can start its own subagents by default, [up to three layers below the main conversation](https://code.claude.com/docs/en/sub-agents#let-subagents-spawn-their-own-subagents) (checked 2026-12-22). If a subagent has a `tools` list, `Agent` must be on it, or it can’t send out others.
 
 **Watch out for**:
 
 - More layers use more quota and make it harder to find which one went wrong. If Pattern A can do the job, use A first.
 - To stop one subagent from sending out others, leave `Agent` out of its `tools` list.
-- To turn this off everywhere, set the environment variable `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` to `1`.
+- In Claude Code, you can set `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` to `1`. The main assistant can still start subagents, but they can’t start more of their own. Check the instructions above for your version first.
 - For subagents you use often, write the settings file yourself and check which tools it can use. Don’t let an agent add new ones as it works.
 
 ---

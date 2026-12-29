@@ -2,6 +2,8 @@
 
 > [繁體中文](./subagent-cookbook.md) | **简体中文** | [English](./subagent-cookbook.en.md)
 
+> **这件事值得多找一个助手吗？** 两件事能分开做吗？做完后，你能看出结果对不对吗？如果还不确定，先看[适合留在原对话的四种情况](#什么时候不该派子助手)。
+>
 > 📋 [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 介绍子助手（subagent）。这里整理了 **15 个情境**。每个情境都会说明适合用哪个子助手、什么时候用不到，并附上可以直接复制的提示词（Prompt）。
 >
 > ⚠️ **第一次用子助手？** 先看 B4 5.5 的[派 Subagent 前的三个检查](../stages/05-claude-code-ecosystem.zh-Hans.md#subagent-preflight-checks)，把工具和回合数限制好再开始。

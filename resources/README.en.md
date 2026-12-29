@@ -6,7 +6,9 @@
 
 Want to try an assistant in your usual chat window? Start with the client email in A1. If you want to write code, try the Python example.
 
-## 🧭 What are you stuck on?
+<a id="-what-are-you-stuck-on"></a>
+
+## 🧭 What would you like to try first?
 
 <div class="reader-route-table" data-guide-index="true" role="region" tabindex="0" aria-label="I want to">
 <table align="center">
@@ -14,7 +16,7 @@ Want to try an assistant in your usual chat window? Start with the client email 
 <tbody>
 <tr><td align="left">Try an assistant</td><td align="left"><a href="../branches/for-everyday-users.en.md#reminder-practice">A1 · Read a client email</a></td></tr>
 <tr><td align="left">Learn the basics</td><td align="left"><a href="../stages/00-foundations.en.md">Stage 0 · AI agents</a></td></tr>
-<tr><td align="left">Learn with AI</td><td align="left"><a href="study-plan.en.md">Try a recipe</a></td></tr>
+<tr><td align="left">Learn with AI</td><td align="left"><a href="study-plan.en.md">Make a shopping list for stir-fried tomatoes and eggs</a></td></tr>
 <tr><td align="left">Find a course</td><td align="left"><a href="courses.en.md">Compare courses</a></td></tr>
 <tr><td align="left">Write code</td><td align="left"><a href="../resources/first-python.en.md">Try Python</a></td></tr>
 </tbody>
@@ -25,9 +27,9 @@ You’ll find many of the examples on GitHub. [Getting started with GitHub](../r
 
 ## 🧩 Five words to know first
 
-- **Reference** Look up a concept or a technique when you get stuck.
+- **Reference** Look up an unfamiliar term or check how to do a step.
 - **Guide** Follow the steps to set up your tools and finish a first task.
-- **Cookbook** Choose a worked example, try it and check your result.
+- **Cookbook** Choose a project, follow the steps and check what you made against the example.
 - **Catalog** Compare tools that can help you do the same job.
 - **Glossary** Look up a word, then return to the lesson where you saw it.
 
@@ -41,7 +43,7 @@ You’ll find many of the examples on GitHub. [Getting started with GitHub](../r
 <table align="center">
 <thead><tr><th scope="col">Topic</th><th scope="col">Guide</th><th scope="col">What you can learn</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Basics</th><td align="left"><a href="study-plan.en.md">Practice with AI</a></td><td align="left">Ask an assistant to teach you one step at a time with a tomato and egg recipe.</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Basics</th><td align="left"><a href="study-plan.en.md">Practice with AI</a></td><td align="left">Check what you have at home and ask the assistant to spot missing ingredients.</td></tr>
 <tr><td align="left"><a href="glossary.en.md">Glossary</a></td><td align="left">Look up a term and follow the link back to an example.</td></tr>
 <tr><td align="left"><a href="courses.en.md">Courses</a></td><td align="left">Compare prerequisites, fees and certificates.</td></tr>
 <tr><td align="left"><a href="setup-guide.en.md">Setup</a></td><td align="left">Choose a browser or desktop app, or set up your development tools.</td></tr>

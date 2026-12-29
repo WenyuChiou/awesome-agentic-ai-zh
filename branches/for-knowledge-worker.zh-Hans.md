@@ -131,8 +131,6 @@
 5. [Model Context Protocol — Registry](https://modelcontextprotocol.io/registry/about)：官方的 MCP Server 目录，还在预览（Preview）。上架只核对名称和基本资料，不代表代码通过安全审查。
 6. [Zapier — Classic Zaps quick start guide](https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide)：用 trigger、action、测试与发布理解自动化的基本形状。
 
-**选读 · Gemini agent for business** 可从 Google Workspace 启动多步任务。例如，先把 Gmail 里的待办整理进 Sheets，再由你核对。2026-12-09 起分批扩大到全球，开放时间因账号和组织而异。可设置来处理重复任务的 **minis** 仍是预览（[Google Cloud 说明](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)）。<small>可用性核查 · 2026-12-11 UTC</small>
-
 <a id="精选-projects"></a>
 ## ⭐ 精选工具、项目与官方入口
 星星是这份教材的推荐度，不是 GitHub 上的星数。云服务先问管理员；自托管工具仍要处理更新、备份、权限与数据流。
@@ -155,6 +153,10 @@
 
 <a id="可以建的流程按使用频率"></a>
 ## 🧪 更多办公用法
+
+**选读 · Gemini agent for business** 可从 Google Workspace 启动多步任务。例如，先把 Gmail 里的待办整理进 Sheets，再由你核对。2026-12-09 起分批扩大到全球，开放时间因账号和组织而异。可设置来处理重复任务的 **minis** 仍是预览（[Google Cloud 说明](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)）。
+
+<small>可用性核查 · 2026-12-11 UTC</small>
 
 <details markdown="1"><summary>进阶办公流程与产品经理用法</summary>
 
@@ -181,7 +183,7 @@
 <details markdown="1"><summary>🧯 替代方案与排错</summary>
 
 - 找不到资料：先确认自己能否直接打开 Source，再查账号、日期范围、同步与管理员设置。
-- 重复创建任务：检查 trigger 是否会被自己的 action 再次触发，加入唯一 ID 或去重条件。
+- 同一份会议记录整理两次，小林的“整理常见问题”出现了两次吗？先比对负责人和工作内容。有会议日期或唯一编号（ID），也一起比对。不确定就先请人确认。使用自动化流程时，再查“新增待办”这个操作（action）会不会又满足触发条件（trigger），让流程重复运行。
 - AI 补猜 Owner／Due date：要求每行附 Source sentence，缺资料就填 Needs confirmation。
 - 不确定要不要 MCP：先用服务内 App／Connector；只有现成桥接做不到时，再评估 MCP Server。
 - 自托管太重：先用组织已批准的云服务；自托管不是隐私与安全的捷径。

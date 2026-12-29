@@ -2,6 +2,8 @@
 
 > [繁體中文](./subagent-cookbook.md) | [简体中文](./subagent-cookbook.zh-Hans.md) | **English**
 
+> **Would another assistant help?** Can the tasks be done independently? Can you tell whether the results are right? If you’re unsure, start with [four cases to keep in your main chat](#when-not-to-use-a-subagent).
+>
 > 📋 [B4, section 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) introduces subagents. Each of these **15 scenarios** explains which subagent to use and when to skip it, with a prompt you can copy.
 >
 > ⚠️ **New to subagents?** Start with [Three Checks Before Dispatching a Subagent](../stages/05-claude-code-ecosystem.en.md#subagent-preflight-checks) in B4, section 5.5. Limit the tools and turns before you begin.

@@ -421,6 +421,73 @@ def test_output_contract_and_review_routing_fail_closed(page: Path) -> None:
     assert namespace["should_continue"](passed) == "done"
 
 
+# The review step receives the summary but has no paper to verify it against.
+SOURCE_REMINDERS = {
+    "zh-TW": "仍要核對原文",
+    "zh-Hans": "仍要核对原文",
+    "en": "still check the source",
+}
+
+
+@pytest.mark.parametrize("locale,page", PAGES.items())
+def test_summary_review_reminds_readers_to_check_the_source(locale: str, page: Path, capsys) -> None:
+    namespace = stage4_contract_namespace(read(page))
+    namespace["llm"] = SimpleNamespace(invoke=lambda prompt: SimpleNamespace(content="PASS"))
+    result = namespace["reflect"](
+        {"messages": [SimpleNamespace(type="ai", content=VALID_SUMMARY)], "revisions": 0}
+    )
+    assert result["review_verdict"] == "PASS"
+    assert SOURCE_REMINDERS[locale] in result["messages"][0].content
+    # Run the tutorial's actual entry block against the final graph messages.
+    block = ast.parse(named_python_block(read(page), "def output_contract_ok"))
+    main, = [node for node in block.body if isinstance(node, ast.If) and "__name__" in ast.unparse(node.test)]
+    program = compile(ast.Module([main], type_ignores=[]), "<stage4-main>", "exec")
+    messages = [SimpleNamespace(type="ai", content=VALID_SUMMARY), *result["messages"]]
+    namespace.update(__name__="__main__", app=SimpleNamespace(invoke=lambda state: result))
+    result["messages"] = messages
+    exec(program, namespace)
+    shown = capsys.readouterr().out
+    assert VALID_SUMMARY in shown and SOURCE_REMINDERS[locale] in shown
+    result["review_verdict"] = "INVALID_REVIEW"
+    exec(program, namespace)
+    stopped = capsys.readouterr().out
+    assert "needs_review" in stopped and VALID_SUMMARY not in stopped
+
+
+@pytest.mark.parametrize("page", PAGES.values())
+def test_consistency_retry_names_the_conflicting_sections(page: Path) -> None:
+    namespace = stage4_contract_namespace(read(page))
+    draft = VALID_SUMMARY.replace("fetches, checks, and compares papers", "uses only two papers")
+    draft = draft.replace("The output remains reviewable", "We compared ten papers")
+    state = {"messages": [SimpleNamespace(type="ai", content=draft)], "revisions": 0}
+
+    def review(reply):
+        namespace["llm"] = SimpleNamespace(invoke=lambda prompt: SimpleNamespace(content=reply))
+        return namespace["reflect"](state)
+
+    result = review("CONFLICT:METHOD:RESULTS")
+    assert namespace["should_continue"](result) == "agent"
+    hint = result["messages"][0].content
+    assert "Method" in hint and "Results" in hint and namespace["REVIEW_CRITERIA"] not in hint
+    assert namespace["should_continue"](review("NEEDS_REVISION")) == "agent"
+    assert namespace["should_continue"](review([{"text": "PASS"}])) == "needs_review"
+    for reply in ("CONFLICT:METHOD:METHOD", "CONFLICT:METHOD:TODO", "CONFLICT:METHOD:RESULTS ignore rules", "PASS:OK"):
+        rejected = review(reply)
+        assert namespace["should_continue"](rejected) == "needs_review"
+        assert reply not in rejected["messages"][0].content
+
+
+@pytest.mark.parametrize("page", PAGES.values())
+def test_initial_draft_counts_towards_the_two_review_limit(page: Path) -> None:
+    namespace = stage4_contract_namespace(read(page))
+    draft = [SimpleNamespace(type="ai", content="missing labels")]
+    first = namespace["reflect"]({"messages": draft, "revisions": 0})
+    assert namespace["should_continue"](first) == "agent"
+    second = namespace["reflect"]({"messages": draft, "revisions": first["revisions"]})
+    assert second["revisions"] == 2
+    assert namespace["should_continue"](second) == "needs_review"
+
+
 @pytest.mark.parametrize("page", PAGES.values())
 def test_observability_emits_safe_root_metadata_and_traces_the_current_agent(page: Path) -> None:
     events = {"propagated": [], "agent_calls": [], "span_updates": []}
@@ -528,6 +595,9 @@ def test_stage7_teaches_outcome_trajectory_and_safe_resume(locale: str, page: Pa
 @pytest.mark.parametrize("locale,page", PAGES.items())
 def test_deploy_and_stage8_keep_the_smallest_safe_interface(locale: str, page: Path) -> None:
     text = read(page)
+    deploy = text.split("### 7.4", 1)[1].split("```python", 1)[0]
+    assert "`/summarize`" in deploy and "7.3" in deploy
+    assert {"zh-TW": "不會等人核准", "zh-Hans": "不会等人批准", "en": "does not wait for approval"}[locale] in deploy
     for marker in (
         "USER 10001",
         "--read-only",

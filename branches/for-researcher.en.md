@@ -177,34 +177,28 @@ Check for prior work. `gap-to-topic` finds open questions. `research-design-help
 <a id="literature-rag--qa"></a><a id="-first-exercise-verify-three-answers-about-one-paper"></a>
 ## 🛠 Practice again: verify three answers about one paper
 
-[Revisit both studies](#research-question) or try a new paper.
+[Revisit what 51.5% measures](#research-question). Then open [Attention Is All You Need](https://arxiv.org/abs/1706.03762) in your browser. Find the results in the PDF.
 
-Before uploading, confirm that the **license or copyright** and the **tool's terms** allow it. Public access is not permission to upload it.
-
-Try [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Add the paper to the tool and paste this prompt.
+Want help? Pick a Q&A tool below. Public access is not permission to upload. Check the **license or copyright** and **tool's terms** first. Add the paper only if both allow it, then ask.
 
 ```text
 Use only this paper.
 Give a citation and
-the original sentence
-for each answer.
-Without evidence,
-write “unsupported.”
-Separate the authors'
-claims from your own
-inferences.
+original sentence for
+each answer. Label
+inferences. Without
+evidence, write
+“unsupported.”
 
 1. What problem do
    the authors tackle?
 2. What are the main
    parts of the method?
-3. Which experiments
-   support the results?
-   What limits do the
-   authors mention?
+3. What did each
+   experiment show?
 ```
 
-Check numbers, datasets and scope. For question 3, find the results. Did the authors also state those limits? Mark anything you can’t find **unsupported**.
+Open the citations. Check numbers, datasets and scope. Then ask “What limits do the authors mention? Quote them.” Check each claim against the paper. Mark any you can’t verify **unsupported**.
 
 <a id="tier-recommendations"></a>
 ## 📚 Choose an entry point

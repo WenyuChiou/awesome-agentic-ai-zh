@@ -56,7 +56,7 @@ The lessons are free to read. Check whether each exercise needs an account, a ke
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">What did I learn?</th><td><strong>Course</strong></td><td>Videos, readings and exercises.</td><td>Check what you will build. Some courses offer no certificate.</td></tr>
 <tr><td><strong>Certificate of Completion</strong></td><td>You finished the assigned work.</td><td>It is not a degree or proof you can deploy a working system.</td></tr>
-<tr><td><strong>Skill Badge</strong></td><td>A platform records a skill you practiced.</td><td>Look at the task you must complete to earn the badge.</td></tr>
+<tr><td><strong>Skill Badge</strong></td><td>A badge records what you practiced.</td><td>Check how to earn it. An assistant’s Skill is a set of instructions.</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Coursework or exam?</th><td><strong>Professional Certificate</strong></td><td>A school or platform awards it for a series of courses.</td><td>It rarely counts as a degree or a license.</td></tr>
@@ -91,7 +91,7 @@ The lessons are free to read. Check whether each exercise needs an account, a ke
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="144">Chinese vendor tracks</th><td><div data-field="entry"><strong><a href="https://www.nvidia.cn/training/certification/generative-ai-llm-learning-path/">NVIDIA — Chinese Agentic AI learning path</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>Language and cost:</strong> Simplified Chinese; free self-study resources are available alongside paid self-study and instructor-led courses</div><div data-field="outcome"><strong>Learn or build:</strong> Learn RAG Agent, Agentic AI applications, evaluation, and production deployment in sequence.</div></td><td><div data-field="limits"><strong>Certificate / limitations:</strong> Some courses award DLI training certificates; prices and scheduling follow the official pages, and the content leans toward the NVIDIA stack.</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://edu.aliyun.com/certification/cldm02">Alibaba Cloud — Build intelligent-agent applications on the Bailian platform</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="cost"><strong>Language and cost:</strong> Simplified Chinese; currently available to activate for free</div><div data-field="outcome"><strong>Learn or build:</strong> Configure intelligent agents and workflows on the Bailian platform, practice agent orchestration, and connect them to websites or DingTalk.</div></td><td><div data-field="limits"><strong>Certificate / limitations:</strong> Receive a Clouder certificate after completing the learning and exam; you must meet the identity-document conditions listed by the official site, and it is tied to the Bailian platform.</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://edu.aliyun.com/certification/cldm02">Alibaba Cloud — Build intelligent-agent applications on the Bailian platform</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="cost"><strong>Language and cost:</strong> Simplified Chinese; currently available to activate for free</div><div data-field="outcome"><strong>Learn or build:</strong> Set up an assistant in Bailian, choose the order of its tasks and connect the workflow to a website or DingTalk.</div></td><td><div data-field="limits"><strong>Certificate / limitations:</strong> Receive a Clouder certificate after completing the learning and exam; you must meet the identity-document conditions listed by the official site, and it is tied to the Bailian platform.</div></td></tr>
   </tbody>
 </table>
 </div>
@@ -118,7 +118,7 @@ Lin will book a room.
 
 Check Lin’s row. **The room booking should say “TBD”.** If the assistant wrote Friday, ask which sentence gave that deadline.
 
-**Using an assistant**　Keep the notes, the list and your corrections. In [A3](../branches/for-everyday-users.en.md#make-a-skill), turn the steps into a Skill and try it on another message.
+**Using an assistant**　Keep the notes, list and corrections. Follow [A3’s rescheduling email example](../branches/for-everyday-users.en.md#make-a-skill) to turn your steps into a Skill. Try it on new meeting notes.
 
 **Building an agent**　Save your code or a demo. Connect a tool in [C1](../stages/03-tool-use-and-hello-agent.en.md), plan the steps in [C3](../stages/04-agent-frameworks.en.md) and use an evaluation (Eval) in [C4](../stages/07-multi-agent-production.en.md) to check for invented deadlines.
 

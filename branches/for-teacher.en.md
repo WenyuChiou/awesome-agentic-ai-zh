@@ -87,7 +87,8 @@ a flashlight.
 2. Describe two trials.
    What stays still?
    Move just one thing.
-3. Give a small hint,
+3. If they need help,
+   give a small hint,
    then a clearer one.
    Let students answer.
 4. Ask one question
@@ -105,9 +106,9 @@ or guess their skills
 or needs.
 ```
 
-Pick up a flashlight and try the activity yourself. Before class, do a **Human Review**.
+Before class, try the activity yourself with a flashlight. Here’s what to look for during your **Human Review**.
 
-- [ ] Students can say what they moved and how the shadow changed.
+- [ ] Students can say what they moved and how the shadow changed. If a student just says “It got longer,” ask “What did you move? What stayed in place?”
 - [ ] I can verify all three facts in a textbook or another reliable source.
 - [ ] Both hints leave room for students to think.
 - [ ] The materials, steps and wording suit my class.

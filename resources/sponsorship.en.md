@@ -22,7 +22,8 @@ Hello, we'd like to ask about sponsorship.
 Support [funding, API/cloud credits, or both]
 Budget range [amount and currency, or credits]
 Dates [support period or credit expiry]
-Publicity or deliverables [details or none]
+Other conditions [include any request for public acknowledgment, or write “none”]
+We understand that the maintainer independently decides what to include and how to rate it.
 ```
 
 The maintainer is currently studying in the U.S. and will check the applicable student and work rules before deciding whether to accept the proposal.

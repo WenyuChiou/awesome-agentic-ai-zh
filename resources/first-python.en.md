@@ -174,7 +174,9 @@ When an error appears, read the last line first. Then check the current folder, 
 <details markdown="1">
 <summary>Optional: try GitHub API authentication safely</summary>
 
-The coding exercise needs no token. A token is secret text that lets GitHub recognize you. Do this only if you want to understand a signed-in API.
+The first exercise uses public data. You don’t need to sign in or use a token. Try this optional exercise to see how GitHub identifies your account. A token is a secret string that proves your identity.
+
+Choose one set of commands below. For Bash, use the first set. If you use PowerShell on Windows, enter `$PSVersionTable.PSVersion` and read the `Major` and `Minor` columns. The second set requires PowerShell 7.1 or later. You can skip this exercise if your version is older.
 
 1. Follow [GitHub's official guide](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) to create a fine-grained personal access token. “Fine-grained” means you can grant only the permissions you need.
 2. Use the shortest useful expiration. Add no extra permissions. `GET /user` does not require a permission for a fine-grained token.
@@ -182,7 +184,7 @@ The coding exercise needs no token. A token is secret text that lets GitHub reco
 4. Call `https://api.github.com/user` twice. The first call has no token and should return `401`, meaning you are not signed in. The second call has the token and should return `200`, meaning GitHub accepted the request.
 5. When finished, revoke the token in GitHub settings and clear the environment variable.
 
-Bash can avoid showing the input on screen:
+In **Bash**, these commands hide the token as you type it.
 
 ```bash
 read -s GITHUB_TOKEN && export GITHUB_TOKEN
@@ -196,7 +198,7 @@ curl -sS -o /dev/null -w "With token: %{http_code}\n" \
 unset GITHUB_TOKEN
 ```
 
-PowerShell 7.1 and later can do this:
+Check that you have **PowerShell 7.1 or later** before using these commands.
 
 ```powershell
 $env:GITHUB_TOKEN = Read-Host -MaskInput "Paste token"

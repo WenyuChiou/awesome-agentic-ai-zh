@@ -373,7 +373,7 @@ Claude Code 要付費方案、Console 帳號，或官方支援的雲端服務才
 
 **Skill（技能包）** 是一個資料夾，寫好名稱、什麼時候用、怎麼做，下次就能重複用。它不會幫你擋下危險動作。
 
-第一個動作：建立 `.claude/skills/hello-skill/SKILL.md`。
+先建立 `.claude/skills/hello-skill/SKILL.md`。測試時，分開看兩件事。回覆有兩種語言嗎？工具有記錄這次用到 `hello-skill` 嗎？
 
 <details markdown="1">
 <summary>查看可直接複製的 SKILL.md</summary>
@@ -386,12 +386,16 @@ description: 當使用者明確請你打招呼時，用兩種語言回覆。
 
 當使用者請你打招呼時：
 
-1. 用繁體中文說一次 hello。
-2. 用英文說一次 hello。
+1. 先用繁體中文打個招呼。
+2. 再用英文打個招呼。
 3. 不讀檔、不連網、不執行其他工具。
 ```
 
-在這個專案開啟 `claude`，輸入「請打招呼」。看到兩種語言，而且沒有多做其他動作，就完成了。
+在這個專案開啟 `claude`，輸入「請跟我打個招呼」。先看回覆是否先用繁體中文、再用英文，並確認沒有其他動作。
+
+再查這次的使用紀錄，看看有沒有列出 `hello-skill`。如果工具沒有顯示紀錄，就只記下回覆是否符合預期。光看回答，無法確定助手用了哪個 Skill。
+
+換個說法再試一次，例如「請向新同事打招呼」。
 
 想多了解，看 [B4 5.3 — Skills](../stages/05-claude-code-ecosystem.md#53--skillsclaude-code-的行為層-claude-code-生態最關鍵的一層)，更多範例看 [Cookbook](cookbook.md)。
 

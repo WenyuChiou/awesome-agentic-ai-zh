@@ -22,6 +22,8 @@ If you open an assistant on your computer, do your files stay there? Check what 
 
 Moving from a terminal to an editor changes the **Surface**. Switching from a cloud model to a local one changes the **Deployment**. The **Identity** stays the same: it still helps you write code.
 
+Can an assistant on your own computer still send data elsewhere? Yes. The table below shows where each tool runs. Also check which model it uses and what data it sends to external services.
+
 ## 🎯 What you will learn
 
 - Separate OpenCode, Pi, OpenRouter, and Ollama instead of treating them as the same kind of tool.
@@ -90,7 +92,7 @@ The Coding Agent still controls files and commands. OpenRouter only forwards mod
 
 <a id="receive-a-routine-summary-on-your-phone"></a>**Receive a routine summary on your phone**
 
-Tools such as Hermes Agent can attach a Messaging Gateway. You still manage host updates, secrets, allowed tools, retry behavior, and messaging-platform permissions.
+Tools such as Hermes Agent can connect to chat platforms through a Messaging Gateway. You still update the host, protect keys, choose allowed tools, configure retries and manage permissions on the chat platform.
 
 <a id="process-sensitive-data-on-an-edge-device"></a>**Process sensitive data on an edge device**
 

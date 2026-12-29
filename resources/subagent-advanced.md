@@ -168,7 +168,7 @@ description: Use proactively before commits touching auth or payment code. Check
 
 **花費**：除了每一步的額度，還要把中間的結果存下來，下一步才拿得到。
 
-**容易出錯的地方**：步驟越多，越容易有一步做錯。前面一步錯了，後面會跟著卡住。所以每一步都要寫清楚，做到什麼才算完成。
+**容易出錯的地方**　步驟越多，越容易漏掉細節。比方說，第一個助手漏列一本書，下一個助手寫摘要時就會少讀一本。可以先約好每一步要檢查什麼，例如對過書名和本數，再開始寫摘要。
 
 ---
 
@@ -178,13 +178,15 @@ description: Use proactively before commits touching auth or payment code. Check
 
 **什麼時候用**：交出去的那件事，還可以再拆。例如檢查程式的子助手找到兩個可疑的地方，再各派一個去確認是不是真的有錯。
 
+你正在用的助手 → 它找來的子助手（第一層）→ 子助手再找來的幫手（第二層）。
+
 **怎麼做**：Claude Code 的子助手預設就能再派子助手，從主對話往下[最多三層](https://code.claude.com/docs/en/sub-agents#let-subagents-spawn-their-own-subagents)（2026-12-22 查核）。有寫 `tools` 清單的子助手，清單裡要有 `Agent` 才派得出去。
 
 **要注意**：
 
 - 層數越多，用掉的額度越多，出錯時也越難找是哪一個。能用 Pattern A 直接分開做，就先用 A。
 - 不想讓某個子助手再往下派，它的 `tools` 清單就不要放 `Agent`。
-- 想全部關掉，把環境變數 `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` 設成 `1`。
+- 在 Claude Code 裡，你可以限制誰能分派工作。把環境變數 `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` 設為 `1`。主助手可以找子助手幫忙，子助手就不能再找下一個。設定前可以先核對上方文件和你使用的版本。
 - 常用的子助手，先自己寫好設定檔、看過它能用哪些工具。別讓助手邊做邊幫你加新的。
 
 ---

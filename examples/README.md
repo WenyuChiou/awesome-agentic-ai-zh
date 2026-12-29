@@ -104,13 +104,13 @@ python starter_anthropic.py
 
 macOS／Linux 把第一行換成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`，貼上金鑰再按 Enter。畫面不會顯示你貼的字。
 
-雲端呼叫可能使用額度或產生費用。執行前看當日官方 pricing／usage 頁，設定自己能接受的上限；不要把 key 寫進程式或 commit。
+雲端練習可能會用掉額度或產生費用。可以先查官方的價格和用量頁面，訂好預算。請別把金鑰寫進程式或提交到 Git。
 
 </details>
 
 ## 🧭 依 Stage 找範例
 
-這裡只列實際存在的資料夾；短練習仍會直接放在 Stage 章節中。
+先在表格左欄找你正在讀的章節，再看右欄的資料夾。資料夾沿用早期編號，所以 C2 的程式在 `stage-6/`，C3 的程式在 `stage-4/`。**做 C3 時，每一題都要另建一個 Python 3.11 環境。** 有些短練習直接放在章節裡。
 
 <div align="center" markdown="1">
 
@@ -162,7 +162,7 @@ macOS／Linux 把第一行換成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_
 
 </div>
 
-設計底線：每個 Python 練習都要能用離線測試檢查固定邏輯；Skill 套件由 repository 結構測試檢查。starter 保持小；環境變數只放假 key 範例；真實模型行為用固定 eval 核對；不要關掉必要 hook 或 approval。
+**想補充範例嗎？** 建議起始程式只放練習需要的部分。Python 的固定邏輯要能離線測試，Skill 套件則要通過專案的檔案結構檢查。環境變數範例只放假金鑰。測試真實模型時，可以用固定題目比較結果。有些步驟會在指定時機自動執行（Hook）。請保留必要的 Hook 和核准步驟。
 
 <details markdown="1">
 <summary>展開 Windows 編碼、貢獻規則與排錯</summary>
