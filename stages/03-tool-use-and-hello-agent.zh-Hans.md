@@ -496,7 +496,7 @@ Anthropic 的失败 `tool_result` 使用 `"is_error": true`。OpenAI-compatible 
 <a id="练习-6function-schema-设计坏-schema-修到好"></a>
 ### 练习 6：工具说明写清楚，差多少？
 
-“把摄氏 32 度换成华氏。”如果工具只叫“处理数据”，助手怎么知道该选哪一个？可以打开 `starter_bad.py` 和 `starter_good.py`，看看哪份说明列出了数值、单位和可选值（`enum`）。
+“把摄氏 32 度换成华氏。”如果工具只叫“处理数据”，助手怎么知道该选哪一个？可以比较 `starter_bad.py` 和 `starter_good.py`。哪份说明列出了数值、单位和可选值（`enum`）？
 
 ```powershell
 python examples/stage-3/06-schema-design/test.py
