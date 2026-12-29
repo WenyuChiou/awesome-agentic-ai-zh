@@ -54,6 +54,12 @@ python starter.py
 <a id="path-banthropic雲端比較"></a>
 ### 雲端版（Anthropic、拿來比較）
 
+**預算提醒**　跑一次程式，可以先預留 US$0.05。[Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) 的[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)是每百萬個輸入 token 1 美元、每百萬個輸出 token 5 美元。
+
+估算一次請求的費用（美元），可以用 `(輸入 token 數 × 1 + 輸出 token 數 × 5) ÷ 1,000,000`。工具說明和系統提示也算輸入。程式可能送出好幾次請求，總費用是這幾次的加總。換模型時，單價也要跟著換。
+
+<small>模型 ID 與標準費率核對 · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
 $env:ANTHROPIC_API_KEY = "your-key"
@@ -61,8 +67,6 @@ python starter_anthropic.py
 ```
 
 macOS／Linux 把第二行換成 `export ANTHROPIC_API_KEY="your-key"`。
-
-預算：每次先保留 **$0.05**。實際費用依 `輸入 tokens × $1 / 1,000,000 + 輸出 tokens × $5 / 1,000,000` 計算，Tool Use 還會加入 prompt tokens；價格查核日：`2026-08-27`。
 
 預期看到（本機版）。模型每次用的句子可能不同：
 

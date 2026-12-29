@@ -11,7 +11,7 @@ Stage 1 練習 5：錯誤處理與自動重試 — 雲端版（Anthropic Claude�
     export ANTHROPIC_API_KEY=sk-ant-...
     python starter_anthropic.py
 
-預算：每次不到 $0.0005（只有情境 2 會產生回答，用 claude-haiku-4-5）。
+費用請依實際用量和計費請求次數估算。這個資料夾的 README 有情境 2 的試算方式和官方價目。
 本機免費的版本在 starter.py。
 """
 

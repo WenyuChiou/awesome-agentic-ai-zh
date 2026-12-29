@@ -35,7 +35,7 @@ ollama pull gemma4:e4b
 python starter.py
 ```
 
-**Budget** Local runs cost $0, each time and for the whole chapter. The final request shows how Ollama handles a very long input.
+**Budget** Running Ollama locally costs US$0 in model API fees. It still uses your computer and electricity. The last request shows how Ollama handles a very long input.
 
 If you installed Python with `uv`, skip the `pip` line and replace each `python` with `uv run --python 3.12 --with-requirements requirements.txt python`.
 
@@ -44,6 +44,12 @@ If you installed Python with `uv`, skip the `pip` line and replace each `python`
 
 The cloud version deliberately uses a bad key first. After the expected `AuthenticationError`, it uses your key to ask for one emoji, then tests an oversized input.
 
+**Budget** Scenario 2 asks `claude-haiku-4-5` for one emoji. [Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) costs US$1 per million input tokens and US$5 per million output tokens at [standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
+
+For example, 100 input and 30 output tokens cost about `(100 × 1 + 30 × 5) ÷ 1,000,000 = US$0.00025`. Two runs at that usage cost about US$0.0005 for scenario 2 alone. The total for the exercise includes every billed request, including any retries you’re charged for.
+
+<small>Model ID and standard rates checked · 2026-12-29 UTC</small>
+
 ```bash
 pip install -r requirements.txt
 export ANTHROPIC_API_KEY=sk-ant-...
@@ -51,8 +57,6 @@ python starter_anthropic.py
 ```
 
 In PowerShell, set the key like this instead: `$env:ANTHROPIC_API_KEY = "sk-ant-..."`.
-
-**Budget** The request for one emoji from `claude-haiku-4-5` (scenario 2) should cost less than $0.0005. With one or two runs, the estimated chapter total is under $0.001.
 
 The local version prints something like this (translated from Chinese):
 

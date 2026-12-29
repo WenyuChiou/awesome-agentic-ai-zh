@@ -55,6 +55,12 @@ python starter.py --live
 <details markdown="1">
 <summary>可选：云端版，用 Anthropic 运行真实模型</summary>
 
+直接运行 `starter_anthropic.py` 会使用内置的示例答案，不会收费。加上 `--live` 才会把六道题各问两次，共发出 12 次请求，默认使用 `claude-haiku-4-5`。[Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) 的[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)是每百万个输入 token 1 美元、每百万个输出 token 5 美元。
+
+假设每次输入 500 个 token、输出 10 个，单次约 `(500 × 1 + 10 × 5) ÷ 1,000,000 = US$0.00055`，12 次约 US$0.0066。两种问法长度不同，实际用掉的 token 数也会跟着变。第一次可以先预留 US$0.05。换模型时，记得重新查单价。
+
+<small>模型 ID 与标准费率核对 · 2026-12-29 UTC</small>
+
 ```bash
 pip install -r requirements.txt
 export ANTHROPIC_API_KEY=sk-ant-...
@@ -69,8 +75,6 @@ python starter_anthropic.py --live
 ```
 
 用 `uv` 装 Python 的话，跳过 `pip` 那行，把 `python` 都换成 `uv run --python 3.12 --with-requirements requirements.txt python`。
-
-默认模型是 `claude-haiku-4-5`。这个短 prompt 的单次调用预计低于 `$0.001`，12 次预计低于 `$0.01`；实际费用取决于 token 数量和当时的官方价格。第一次请先设置 `$0.05` 总上限；价格以 [Anthropic 官方定价](https://platform.claude.com/docs/en/about-claude/pricing)为准。
 
 </details>
 

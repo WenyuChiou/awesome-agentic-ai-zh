@@ -45,18 +45,18 @@ The local version uses the OpenAI Python SDK connected to `http://localhost:1143
 
 Use the terminal where you ran the test. If you jumped straight here, complete “First action” above.
 
+The program uses a specific model version, `claude-haiku-4-5-20251001`, by default. The cloud version uses the same simulated weather tool. It always returns 26°C.
+
+**Budget** You can set aside US$0.05 per run. [Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) costs US$1 per million input tokens and US$5 per million output tokens at [standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
+
+To estimate one request in US dollars, use `(input tokens × 1 + output tokens × 5) ÷ 1,000,000`. Tool descriptions and system instructions count as input. One run may make several requests, so add up their costs. If you switch models, use the new rates.
+
+<small>Model ID and standard rates checked · 2026-12-29 UTC</small>
+
 ```powershell
 $env:ANTHROPIC_API_KEY = "your-key"
 python starter_anthropic.py
 ```
-
-The program uses a specific model version, `claude-haiku-4-5-20251001`, by default. The cloud version uses the same simulated weather tool. It always returns 26°C.
-
-**Budget reminder**: reserve a `$0.05` cap for each real run. Actual cost depends on token count:
-
-`input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`
-
-Use this formula for an estimate. Tool descriptions and the system prompt also count as input tokens, so the cost can vary even for the same question. Rates checked on `2026-08-27`.
 
 <details markdown="1">
 <summary>macOS/Linux commands</summary>

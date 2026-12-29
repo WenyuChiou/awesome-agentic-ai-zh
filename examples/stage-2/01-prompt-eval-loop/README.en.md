@@ -55,6 +55,12 @@ The program calls the local model 12 times: six questions with the original prom
 <details markdown="1">
 <summary>Optional: the cloud version, a real model with Anthropic</summary>
 
+Running `starter_anthropic.py` on its own uses the free sample answers. Adding `--live` sends each of six questions twice, for 12 paid requests. The default model for those requests is `claude-haiku-4-5`. [Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) costs US$1 per million input tokens and US$5 per million output tokens at [standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
+
+For example, 500 input and 10 output tokens cost about `(500 × 1 + 10 × 5) ÷ 1,000,000 = US$0.00055` per call, or US$0.0066 for 12 calls. The two prompts differ in length, so actual usage varies. You can budget US$0.05 for a first run. If you switch models, check the rates again.
+
+<small>Model ID and standard rates checked · 2026-12-29 UTC</small>
+
 ```bash
 pip install -r requirements.txt
 export ANTHROPIC_API_KEY=sk-ant-...
@@ -69,8 +75,6 @@ python starter_anthropic.py --live
 ```
 
 If you installed Python with `uv`, skip the `pip` line and replace each `python` with `uv run --python 3.12 --with-requirements requirements.txt python`.
-
-The default model is `claude-haiku-4-5`. One short prompt call is estimated below `$0.001`; 12 calls are estimated below `$0.01`. Actual cost depends on token count and current official pricing. Set a `$0.05` total cap for your first run; see [Anthropic's official pricing](https://platform.claude.com/docs/en/about-claude/pricing).
 
 </details>
 

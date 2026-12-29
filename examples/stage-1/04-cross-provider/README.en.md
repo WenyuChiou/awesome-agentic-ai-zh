@@ -19,7 +19,7 @@ Read the three numbers above each answer. `latency` is the wait in milliseconds.
 
 ## How to run
 
-**Budget** Local runs cost $0, each time and for the whole chapter. In the cloud, start with one short question per provider and pay for what you use. Check the official pricing pages first and set a limit you’re comfortable with.
+**Budget** Running Ollama locally costs US$0 in model API fees. It still uses your computer and electricity. The script calls every provider with a configured key. To compare two providers, you can set just those two keys and ask each one question. Each provider bills for usage, so it helps to check the rates and set a budget first.
 
 The steps below use cloud models. If you don’t have a cloud key, start with the [local version](#path-a) further down, which uses Ollama on your computer.
 

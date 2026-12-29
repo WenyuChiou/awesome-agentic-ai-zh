@@ -45,18 +45,18 @@ python starter.py
 
 在剛才跑測試的視窗貼上指令。如果你直接跳到這裡，先完成上面的「第一個動作」。
 
+程式預設使用 `claude-haiku-4-5-20251001`，這個名稱指定了模型版本。雲端版也用模擬的天氣資料，固定回傳 26°C。
+
+**預算提醒**　跑一次程式，可以先預留 US$0.05。[Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) 的[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)是每百萬個輸入 token 1 美元、每百萬個輸出 token 5 美元。
+
+估算一次請求的費用（美元），可以用 `(輸入 token 數 × 1 + 輸出 token 數 × 5) ÷ 1,000,000`。工具說明和系統提示也算輸入。程式可能送出好幾次請求，總費用是這幾次的加總。換模型時，單價也要跟著換。
+
+<small>模型 ID 與標準費率核對 · 2026-12-29 UTC</small>
+
 ```powershell
 $env:ANTHROPIC_API_KEY = "你的-key"
 python starter_anthropic.py
 ```
-
-程式預設使用 `claude-haiku-4-5-20251001`，這個名稱指定了模型版本。雲端版也用模擬的天氣資料，固定回傳 26°C。
-
-**預算提醒**：每次正式執行先保留 `$0.05` 上限。實際費用依 token 數計算：
-
-`輸入 token × $1 / 1,000,000 + 輸出 token × $5 / 1,000,000`
-
-這是估算。工具說明和系統提示也會算進輸入用量，所以問同一題，費用仍可能不同。以上單價查核於 `2026-08-27`。
 
 <details markdown="1">
 <summary>macOS／Linux 指令</summary>

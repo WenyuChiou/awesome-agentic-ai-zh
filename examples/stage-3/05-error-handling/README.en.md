@@ -40,6 +40,12 @@ Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 <a id="path-b-anthropic-cloud-comparison"></a>
 ### Cloud version (Anthropic, for comparison)
 
+**Budget** You can set aside US$0.10 per run. [Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) costs US$1 per million input tokens and US$5 per million output tokens at [standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
+
+To estimate one request in US dollars, use `(input tokens × 1 + output tokens × 5) ÷ 1,000,000`. Tool descriptions and system instructions count as input. One run may make several requests, so add up their costs. If you switch models, use the new rates.
+
+<small>Model ID and standard rates checked · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
 $env:ANTHROPIC_API_KEY = "your-key"
@@ -47,8 +53,6 @@ python starter_anthropic.py
 ```
 
 On macOS or Linux, replace the second line with `export ANTHROPIC_API_KEY="your-key"`.
-
-Budget: reserve **$0.10** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
 
 Expected output (local version, when the model follows the hint and retries). The program prints in Chinese, so this is a translation:
 

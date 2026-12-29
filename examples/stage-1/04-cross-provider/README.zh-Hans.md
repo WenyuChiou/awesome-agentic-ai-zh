@@ -19,7 +19,7 @@
 
 ## 怎么跑
 
-**单次与整章预算**　本地每次和整章都是 $0。云端每家先跑 1 次短问答，按各家用量计费。先看官方价格页，设一个自己能接受的上限。
+**预算**　只在本地运行 Ollama，模型 API 费用是 US$0，但会占用电脑资源、消耗电力。程序会调用所有已设置密钥的服务。想先比较两家，可以只设置这两家的密钥，各问一题。费用按各家的用量计算，建议先查单价、定好预算。
 
 下面用云端模型。没有云端密钥的话，可以先做后面的[本地版](#path-a)，用自己电脑上的 Ollama。
 
@@ -58,7 +58,7 @@ Narrow AI 专精于特定任务（如下棋、辨识）、AGI 则具备...
 
 这道题用 [Gemini 3.6 Flash](https://aistudio.google.com/docs/models/gemini-3.6-flash) 时，[回答和思考的用量](https://aistudio.google.com/docs/thinking)都算输出。假设回答用了 50 个 token，思考用了 30 个，程序会显示 `out=80`。用[输出单价](https://aistudio.google.com/docs/pricing#gemini-3.6-flash)估算时，这 30 个已经算进去了。如果看到 `out=?`，说明用量不完整，这次就先不估算。
 
-<small>Gemini 3.6 Flash 型号与输出计费方式核对 · 2026-12-29 UTC</small>
+<small>Gemini 3.6 Flash 型号与输出计费核对 · 2026-12-29 UTC</small>
 
 ## 不花钱验证程序逻辑
 

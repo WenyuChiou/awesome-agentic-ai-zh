@@ -115,3 +115,14 @@ def test_offline_demo_starts_at_repo_root(suffix):
     assert (directory / "starter.py").samefile(
         STAGES.parent / "examples/stage-2/01-prompt-eval-loop/starter.py"
     )
+
+
+@pytest.mark.parametrize("suffix", ["", ".zh-Hans", ".en"])
+def test_cloud_cost_explains_when_the_model_is_called(suffix):
+    folder = STAGES.parent / "examples/stage-2/01-prompt-eval-loop"
+    page = (folder / f"README{suffix}.md").read_text(encoding="utf-8")
+    before, command, _ = page.partition("python starter_anthropic.py --live")
+    assert command
+    cloud = before.rsplit("</summary>", 1)[1]
+    assert all(term in cloud for term in ("`--live`", "12", "claude-haiku-4-5", "US$0.0066"))
+    assert "https://platform.claude.com/docs/en/about-claude/pricing" in cloud

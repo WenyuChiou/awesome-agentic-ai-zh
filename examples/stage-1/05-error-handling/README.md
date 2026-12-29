@@ -36,7 +36,7 @@ ollama pull gemma4:e4b
 python starter.py
 ```
 
-**單次與整章預算**　每次和整章都是 $0。最後程式會送出一段很長的文字，看看 Ollama 怎麼處理。
+**預算**　用自己電腦上的 Ollama 跑，模型 API 費用是 US$0，但會占用電腦資源、消耗電力。最後程式會送出一段很長的文字，看看 Ollama 怎麼處理。
 
 用 `uv` 裝 Python 的話，跳過 `pip` 那行，把 `python` 都換成 `uv run --python 3.12 --with-requirements requirements.txt python`。
 
@@ -45,6 +45,12 @@ python starter.py
 
 雲端版先故意用錯誤的金鑰。看到 `AuthenticationError` 後，程式才會用你設定的金鑰請模型回一個表情符號。最後再測試過長的輸入。
 
+**預算**　情境 2 會請 `claude-haiku-4-5` 回一個表情符號。[Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) 的[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)是每百萬個輸入 token 1 美元、每百萬個輸出 token 5 美元。
+
+假設這次輸入 100 個 token、輸出 30 個，費用約為 `(100 × 1 + 30 × 5) ÷ 1,000,000 = US$0.00025`。同樣用量跑兩次約 US$0.0005。這只算情境 2。整次練習的費用，要把每一筆收費加起來，重試時產生的費用也算。
+
+<small>模型 ID 與標準費率核對 · 2026-12-29 UTC</small>
+
 ```bash
 pip install -r requirements.txt
 export ANTHROPIC_API_KEY=sk-ant-...
@@ -52,8 +58,6 @@ python starter_anthropic.py
 ```
 
 用 PowerShell 的話，金鑰改成這樣設：`$env:ANTHROPIC_API_KEY = "sk-ant-..."`。
-
-**單次與整章預算**　請 `claude-haiku-4-5` 回一個 emoji（情境 2），每次估計不到 $0.0005。先跑 1–2 次，整章預估不到 $0.001。
 
 本機版會印出類似這樣的結果：
 

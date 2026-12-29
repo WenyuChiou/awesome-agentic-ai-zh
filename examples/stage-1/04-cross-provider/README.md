@@ -20,7 +20,7 @@
 
 ## 怎麼跑
 
-**單次與整章預算**　本機每次和整章都是 $0。雲端每家先跑 1 次短問答，按各家用量計費。先看官方價格頁，設一個自己能接受的上限。
+**預算**　用自己電腦上的 Ollama 跑，模型 API 費用是 US$0，但會占用電腦資源、消耗電力。程式會呼叫所有已設定金鑰的服務。想先比較兩家，可以只設定這兩家的金鑰，各問一題。各家按實際用量計費，建議先查單價、訂好預算。
 
 下面用雲端模型。沒有雲端金鑰的話，可以先做後面的[本機版](#path-a)，用自己電腦上的 Ollama。
 
@@ -59,7 +59,7 @@ Narrow AI 專精於特定任務（如下棋、辨識）、AGI 則具備...
 
 這一題用 [Gemini 3.6 Flash](https://aistudio.google.com/docs/models/gemini-3.6-flash) 時，[回答和思考的用量](https://aistudio.google.com/docs/thinking)都算輸出。假設回答用了 50 個 token，思考用了 30 個，程式會顯示 `out=80`。用[輸出單價](https://aistudio.google.com/docs/pricing#gemini-3.6-flash)估算時，這 30 個已經算進去了。如果看到 `out=?`，代表用量不完整，這次就先不估算。
 
-<small>Gemini 3.6 Flash 型號與輸出計費方式查核 · 2026-12-29 UTC</small>
+<small>Gemini 3.6 Flash 型號與輸出計費核對 · 2026-12-29 UTC</small>
 
 ## 不花錢驗證程式邏輯
 
