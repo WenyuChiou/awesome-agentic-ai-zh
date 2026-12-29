@@ -39,7 +39,7 @@
 - [設定指南](resources/setup-guide.md)會幫你選擇網頁版、桌面 App、編輯器、命令列或 API，再說明怎麼設定。
 - 想動手試試，可以到 [Cookbook](resources/cookbook.md) 找一個實作範例。
 - 遇到不熟的詞，可以先查[名詞表](resources/glossary.md)。
-- 想找能查資料或整理檔案的工具？可以按用途查[工具與技能清單](resources/mcp-skills-catalog.md)，再看看這個工具還有沒有人維護。
+- 想找能查資料或整理檔案的工具？可以到 [MCP／Skills 目錄](resources/mcp-skills-catalog.md) 按用途找，再看看專案還有沒有人維護。
 
 <a id="4-持續檢查-repository-與易變資訊"></a>
 ### 4. 每週檢查收錄的專案

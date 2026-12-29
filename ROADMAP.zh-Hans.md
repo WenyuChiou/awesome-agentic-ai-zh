@@ -39,7 +39,7 @@
 - [设置指南](resources/setup-guide.zh-Hans.md)会帮你选择网页版、桌面 App、编辑器、命令行或 API，再说明怎么设置。
 - 想动手试试，可以到 [Cookbook](resources/cookbook.zh-Hans.md) 找一个实战示例。
 - 遇到不熟悉的词，可以先查[术语表](resources/glossary.zh-Hans.md)。
-- 想找能查资料或整理文件的工具？可以按用途查[工具和技能清单](resources/mcp-skills-catalog.zh-Hans.md)，再看看这个工具是否还有人维护。
+- 想找能查资料或整理文件的工具？可以到 [MCP／Skills 目录](resources/mcp-skills-catalog.zh-Hans.md) 按用途查找，再看看项目是否还有人维护。
 
 <a id="4-持续检查-repository-和易变信息"></a>
 ### 4. 每周检查收录的项目

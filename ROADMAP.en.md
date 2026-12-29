@@ -39,7 +39,7 @@ Researchers, developers, teachers, knowledge workers and everyday users each get
 - The [setup guide](resources/setup-guide.en.md) walks you through choosing and setting up a web app, desktop app, editor, command line or API.
 - If you’d like to try an example, pick one from the [Cookbook](resources/cookbook.en.md).
 - Look up unfamiliar terms in the [glossary](resources/glossary.en.md).
-- Need to look something up or organize files? Browse the [tools and skills catalog](resources/mcp-skills-catalog.en.md) by task and check whether a project is still maintained.
+- Need to look something up or organize files? Browse the [MCP / Skills catalog](resources/mcp-skills-catalog.en.md) by task and check whether a project is still maintained.
 
 <a id="4-keep-repositories-and-volatile-facts-current"></a>
 ### 4. Check the listed projects every week
