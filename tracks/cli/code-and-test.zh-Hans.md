@@ -8,14 +8,14 @@
 
 家里有 6 颗蛋，10 月 5 日就到期了。今天是 10 月 8 日，买菜清单却说“都够了，不用买”。
 
-这一站请助手修好它。**你不用会写程序**，要学的是怎么确认它真的修对了。
+可以请助手改程序。**不会编程**也能检查它有没有改对。
 
 ## 📌 学习目标
 
-- 跑一次测试，看懂它在抱怨什么。
+- 跑测试，看哪一题没通过。
 - 先问原因，再让助手动手改。
-- 用测试和差异，确认它没有偷改考题。
-- 用 **Git** 存档，改坏了能回到上一个存档点。
+- 对比修改，确认测试没变。
+- 用 **Git** 保留原来的版本。
 
 ## 🚪 进入条件
 
@@ -42,28 +42,31 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">留一条后路</th><td><strong>Git（版本管理）</strong></td><td>像游戏的存档功能。</td><td>比对改了哪里，也能回到之前的样子。</td></tr>
-<tr><td><strong>Commit（提交）</strong></td><td>一个存档点。</td><td>修之前存一次，修好后再存一次。</td></tr>
+<tr><td><strong>Commit（提交）</strong></td><td>把选好的修改记成一个版本。</td><td>修改前、测试通过后各提交一次。</td></tr>
 </tbody>
 </table>
 </div>
 
 ## 📚 必读
 
-1. [Git 怎么保存版本](../../resources/github-guide.zh-Hans.md#share-changes)　先看懂存档点和差异。
+1. [用 Git 提交和比较版本](../../resources/github-guide.zh-Hans.md#share-changes)
 2. [Claude Code：让助手能自己检查](https://code.claude.com/docs/en/best-practices)　看为什么要给助手测试。
 3. [Python：unittest](https://docs.python.org/3/library/unittest.html)　只看开头的示例。
 
 ## 🛠 动手练习
 
-指令都在 `shopping-list` 文件夹里执行。用编辑器的话，打开它的“终端”标签页。没有的话，Windows 开 PowerShell，macOS 开“终端”。输入 `cd` 和一个空格，把文件夹拖进去，按 Enter。
+在终端或 PowerShell 输入 `cd` 和空格，拖入 `shopping-list`，按回车。
 
-还没装 Python 或 Git？先看[怎么装](../../resources/first-python.zh-Hans.md#first-local-exercise)。电脑只有 `python3`，就用它代替 `python`。用 `uv` 装的，改打 `uv run python`。
+还没装 Python 或 Git？看[安装说明](../../resources/first-python.zh-Hans.md#first-local-exercise)。必要时把 `python` 换成 `python3` 或 `uv run python`。
 
 先执行 `ls`，看到 `shopping.py` 再往下。
 
 <a id="save-point"></a>
 <a id="练习-1先保存再动手"></a>
-### 练习 1：先存档，再动手
+<a id="练习-1先存档再动手"></a>
+### 练习 1：用 Git 记下第一版
+
+点“保存”会更新文件。**提交**才会把版本记到 Git。
 
 ```bash
 git init
@@ -71,7 +74,7 @@ git add .
 git commit -m "Start"
 ```
 
-看到 `4 files changed`，就存好了。
+看到 `4 files changed`，第一版就提交好了。
 
 出现 `Author identity unknown`？照[这里的说明](../../resources/first-python.zh-Hans.md#first-commit-author)填名字，再执行最后一行。
 
@@ -117,14 +120,14 @@ python -m unittest
 先不要改文件。
 ```
 
-它应该说：**程序只看数量，没看到期日。** 它想改测试的话，先别同意。考题没有错，错的是程序。
+**程序只看数量，没看日期。** 测试没错，改程序就好。
 
 **它说只读时不能执行指令？** 把练习 2 的红灯消息贴给它，一样问原因。
 
 <a id="fix-it"></a>
 ### 练习 4：让它修
 
-[切回可以改文件的模式](A1-cli-intro.zh-Hans.md#switch-mode)，在**同一个对话**里粘贴这段。对话会重开的话，先复制它刚才的回答，一起粘贴。
+[切回可修改文件的模式](A1-cli-intro.zh-Hans.md#switch-mode)，接着问。如果换了对话，请附上刚才的回答。
 
 ```text
 照你刚才说的修。
@@ -138,18 +141,14 @@ python -m unittest
 
 它要执行指令时，看清楚是 `python -m unittest` 再同意。
 
-**还是红灯？** 把错误信息贴回去，请它再修。**建议最多试三次。** 都不行就停，用这行回到存档点，换个说法重来。
+**没通过？** 贴回错误，最多试三次。`HEAD` 是上次提交。先看 `git diff HEAD -- shopping.py`，确定要放弃这个文件的所有修改再还原。
 
 ```bash
-git restore shopping.py
+git restore --staged --worktree -- shopping.py
 ```
-
-这会丢掉 `shopping.py` 还没存档的修改，先看清楚文件名。
 
 <a id="check-it"></a>
 ### 练习 5：自己验收四件事
-
-助手说“测试通过”还不够，建议自己看一次。
 
 **① 真的绿灯吗？** 自己跑 `python -m unittest`，最后一行要是 `OK`。
 
@@ -159,19 +158,25 @@ git restore shopping.py
 git status --short
 ```
 
-应该只列出 `shopping.py`。多了 `test_shopping.py`，代表它动了考题。执行 `git restore test_shopping.py`，再跑一次测试。
+应该只有 `shopping.py`。如果测试也变了，先看 `git diff HEAD -- test_shopping.py`。确定要放弃测试文件的修改，再执行下一行。
+
+```bash
+git restore --staged --worktree -- test_shopping.py
+```
+
+再看一次 `git status --short`，只剩 `shopping.py` 就重新跑测试。
 
 **③ 改了什么？**
 
 ```bash
-git diff
+git diff HEAD -- shopping.py
 ```
 
-**换食材呢？** 可以逐行问助手，哪一行只适用于蛋？
+行首 `-` 是旧写法，`+` 是新写法。番茄过期也会重新买吗？
 
 **④ 清单对了吗？** 执行 `python shopping.py`，应该看到“要买：蛋 3 颗”。
 
-四件事都对，就存档。
+四项都对就能提交。
 
 ```bash
 git add shopping.py
@@ -190,9 +195,9 @@ git commit -m "Rebuy expired food"
 要买：蛋 3 颗
 ```
 
-**只有蛋？** 它可能把“蛋”写死了。先用 `git restore shopping.py` 还原，再跟助手说“别的食材过期也要重买，不要写死蛋”。改好后重做练习 5。
+**只买蛋？** 可能只改了鸡蛋的判断。用 `git restore shopping.py` 还原，请助手也处理其他过期食材，再做练习 5。
 
-试完用 `git restore shopping.py` 还原。再跑一次，只剩蛋 3 颗，修好的成果还在。
+试完用 `git restore shopping.py` 还原。再跑一次，应该只买 3 颗蛋。
 
 <details markdown="1">
 <summary>选做｜先加一题考题，再改程序</summary>
@@ -203,7 +208,7 @@ git commit -m "Rebuy expired food"
 
 先写考题再改程序，叫**测试驱动开发（Test-Driven Development，TDD）**。
 
-试完执行 `git restore shopping.py test_shopping.py`。后面几站都从四题开始。
+试完执行 `git restore --staged --worktree -- shopping.py test_shopping.py`。后面几站都从四题开始。
 
 </details>
 

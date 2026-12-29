@@ -6,7 +6,7 @@
 
 <!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-23; scope=hooks,licenses,project-status; max_age_days=90 -->
 
-一起用 B 的買菜清單練習。走 C？下方有五分鐘準備步驟。
+這次兩條路線都用買菜清單練習。
 
 你請助手改買菜清單，自己去洗碗。回來一看，它把測試刪了，還說「全部通過」。
 
@@ -52,12 +52,12 @@
 
 ![放手讓它做之前，先安排三件事。設邊界，只能改 shopping.py。加檢查，自動跑五題測試，沒過就再改一次。定上限，最多改 3 次。全部通過或試滿 3 次，都會停下來。](../resources/diagrams/guarded-loop.png)
 
-下面三個練習，就是圖上的 1、2、3。
+圖中有五題。前兩個練習只跑四題，到練習 3 才加上「兩道菜共要幾顆蛋？」
 
 ## 📚 必修閱讀
 
 1. [Agent 安全入門](../resources/agent-security.md)　先看「重要動作先問人」。
-2. [Claude Code：Agent loop 怎麼運作](https://code.claude.com/docs/en/agent-sdk/agent-loop)　看「做、看、再決定」這三步。換成別家助手，道理一樣。
+2. [Claude Code 的 Agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop)　做一步、看結果，再決定下一步。
 3. [Anthropic：長時間工作的 Harness 怎麼設計](https://www.anthropic.com/research/harness-design-long-running-apps)　選讀。模型變強後，有些設計可以拿掉。
 
 ## 🛠 動手練習
@@ -125,7 +125,7 @@ git rm README.txt
 
 **沒問你就刪了？** 執行 `git restore --staged --worktree README.txt` 救回來。有些助手不會先問。
 
-**③ 記住這個差別。** 在規則檔寫「不要刪檔」只是提醒，它可能會漏看。**真正擋得住的是[權限設定](../resources/cli-agents-guide.md#permission-rules)。**
+**③ 規則會提醒助手別刪檔。** 要擋下刪除，還得設定[權限](../resources/cli-agents-guide.md#permission-rules)。
 
 <details markdown="1">
 <summary>Claude Code 怎麼設？</summary>
@@ -143,7 +143,7 @@ git rm README.txt
 <a id="harness"></a>
 ### 練習 2：調 Harness，加一道檢查
 
-同一位廚師，換一間廚房，做出來的菜可能差很多。你已經蓋好大半間廚房了。
+前面的練習已經用到哪些設定？
 
 <div align="center" markdown="1">
 
@@ -157,7 +157,7 @@ git rm README.txt
 
 </div>
 
-**測試沒過，檔案還在嗎？** B3 用規則提醒助手。這次讓 Git 擋下提交（commit），保留修改。
+這次讓 Git 在測試沒過時擋下提交，保留修改。
 
 **① 建一個檢查檔。** 在 `shopping-list` 裡新增 `hooks` 資料夾，裡面放一個叫 `pre-commit` 的檔案，沒有副檔名。內容只有兩行。
 
@@ -166,7 +166,7 @@ git rm README.txt
 python -m unittest
 ```
 
-平常不是打 `python` 的人，第二行要換成你打的那個。
+第二行的 `python` 可以換成你平常用的指令。
 
 **② 叫 Git 使用它。**
 
@@ -180,13 +180,15 @@ macOS 和 Linux 再多跑一行，讓檔案可以執行。
 chmod +x hooks/pre-commit
 ```
 
-**③ 故意弄壞，看它擋不擋。** 在 `shopping.py` 最後另起一行，從最左邊寫上 `oops`，按儲存後執行。
+**③ 試試看。** 在 `shopping.py` 最後另起一行，靠左寫 `oops` 再儲存。
+
+`-am` 會一併提交已追蹤檔案的修改和刪除。先用 `git status --short` 確認只改了 `shopping.py`。新的 `hooks` 資料夾下一步才加入。
 
 ```bash
 git commit -am "Break it"
 ```
 
-應該看到 `FAILED (errors=1)`，而且提交被擋下。**看到 `1 file changed`？** 先看下面的「沒有擋下來？」。
+`FAILED (errors=1)` 表示測試失敗，提交應該被擋下。看到 `1 file changed`？可以看下方的排錯說明。
 
 **④ 還原，再提交檢查檔。**
 
@@ -196,10 +198,10 @@ git add hooks
 git commit -m "Check before commit"
 ```
 
-這次先看到 `OK`，才會提交成功。**模型沒有變，變的是廚房。** 這就是調 Harness。
+看到 `OK` 才能提交。你剛替 **Harness** 加了一道自動檢查。
 
 <details markdown="1">
-<summary>沒有擋下來？這樣救回來</summary>
+<summary>測試沒過，為什麼還是提交成功了？</summary>
 
 - **有錯的版本已經提交了？** 先照下面幾點找出原因，修好檢查檔。再打開 `shopping.py`，刪掉最後一行的 `oops`，按儲存後執行 `git commit -am "Remove oops"`。看到 `OK` 才會提交。接著重做第 ③ 步，這次會被擋下來。
 - `oops` 前面有空格？Python 會把它當成上一段的一部分，測試跑不到那裡。把空格刪掉，再做一次第 ③ 步。
@@ -292,7 +294,7 @@ with log_path.open("a", encoding="utf-8") as handle:
 
 五題都過就停。
 改滿 3 次沒過也停，
-說你卡在哪裡。
+說明哪一題還沒通過。
 每次留一行紀錄：
 改了什麼、過了幾題。
 ```

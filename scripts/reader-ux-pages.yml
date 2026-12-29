@@ -1837,9 +1837,9 @@ pages:
         en: {heading: "5.2 — MCP (Model Context Protocol) fundamentals", anchor: 52--mcp-model-context-protocol-fundamentals}
         zh-Hans: {heading: "5.2 — MCP（Model Context Protocol）基础", anchor: 52--mcpmodel-context-protocol基础}
       section-5-3:
-        zh-TW: {heading: "5.3 — Skills：按需操作卡", anchor: 53--skills按需操作卡}
-        en: {heading: "5.3 — Skills: on-demand procedure cards", anchor: 53--skills-on-demand-procedure-cards}
-        zh-Hans: {heading: "5.3 — Skills：按需操作卡", anchor: 53--skills按需操作卡}
+        zh-TW: {heading: "5.3 — 什麼時候會用到 Skill？", anchor: 53--什麼時候會用到-skill}
+        en: {heading: "5.3 — When would you use a Skill?", anchor: 53--when-would-you-use-a-skill}
+        zh-Hans: {heading: "5.3 — 什么时候会用到 Skill？", anchor: 53--什么时候会用到-skill}
       section-5-4:
         zh-TW: {heading: "5.4 — Plugins 與 Marketplaces", anchor: 54--plugins-與-marketplaces}
         en: {heading: "5.4 — Plugins and marketplaces", anchor: 54--plugins-and-marketplaces}
@@ -2803,9 +2803,9 @@ pages:
         en: {heading: "🛠 Hands-on exercises", anchor: -hands-on-exercises}
         zh-Hans: {heading: "🛠 动手练习", anchor: -动手练习}
       exercise-1:
-        zh-TW: {heading: "練習 1：先存檔，再動手", anchor: 練習-1先存檔再動手}
-        en: {heading: "Exercise 1: Save first, then edit", anchor: exercise-1-save-first-then-edit}
-        zh-Hans: {heading: "练习 1：先存档，再动手", anchor: 练习-1先存档再动手}
+        zh-TW: {heading: "練習 1：用 Git 記下第一版", anchor: 練習-1用-git-記下第一版}
+        en: {heading: "Exercise 1: Record the first version in Git", anchor: exercise-1-record-the-first-version-in-git}
+        zh-Hans: {heading: "练习 1：用 Git 记下第一版", anchor: 练习-1用-git-记下第一版}
       exercise-2:
         zh-TW: {heading: "練習 2：跑測試，看見紅燈", anchor: 練習-2跑測試看見紅燈}
         en: {heading: "Exercise 2: Run the tests and see a red light", anchor: exercise-2-run-the-tests-and-see-a-red-light}
@@ -3014,9 +3014,9 @@ pages:
         en: {heading: "Exercise 6: You decide whether to merge", anchor: exercise-6-you-decide-whether-to-merge}
         zh-Hans: {heading: "练习 6：由你决定要不要合并", anchor: 练习-6由你决定要不要合并}
       exercise-7:
-        zh-TW: {heading: "練習 7：留一張收據", anchor: 練習-7留一張收據}
-        en: {heading: "Exercise 7: Keep a receipt", anchor: exercise-7-keep-a-receipt}
-        zh-Hans: {heading: "练习 7：留一张收据", anchor: 练习-7留一张收据}
+        zh-TW: {heading: "練習 7：這次請助手幫忙，花了多少時間？", anchor: 練習-7這次請助手幫忙花了多少時間}
+        en: {heading: "Exercise 7: How long did it take with the assistant?", anchor: exercise-7-how-long-did-it-take-with-the-assistant}
+        zh-Hans: {heading: "练习 7：这次请助手帮忙，花了多少时间？", anchor: 练习-7这次请助手帮忙花了多少时间}
       exercise-8:
         zh-TW: {heading: "練習 8：交給另一個人試試", anchor: 練習-8交給另一個人試試}
         en: {heading: "Exercise 8: Hand it to someone else", anchor: exercise-8-hand-it-to-someone-else}
@@ -3090,14 +3090,14 @@ pages:
           anchor: 11-个-cli-工具
       portable-prompt:
         zh-TW:
-          heading: "Prompt 跨 CLI 搬移時保留四件事"
-          anchor: prompt-跨-cli-搬移時保留四件事
+          heading: "換一個 CLI，怎麼試同一道題？"
+          anchor: 換一個-cli怎麼試同一道題
         en:
-          heading: "Keep four things when moving a prompt between CLIs"
-          anchor: keep-four-things-when-moving-a-prompt-between-clis
+          heading: "How can I try the same task in two CLIs?"
+          anchor: how-can-i-try-the-same-task-in-two-clis
         zh-Hans:
-          heading: "Prompt 在 CLI 之间搬移时保留四件事"
-          anchor: prompt-在-cli-之间搬移时保留四件事
+          heading: "换一个 CLI，怎么试同一道题？"
+          anchor: 换一个-cli怎么试同一道题
       return:
         zh-TW: {heading: "回到路線 B", anchor: 回到路線-b}
         en: {heading: "Return to Track B", anchor: return-to-track-b}

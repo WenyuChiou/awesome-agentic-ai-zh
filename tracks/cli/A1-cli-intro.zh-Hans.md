@@ -45,7 +45,7 @@
 
 ## 🧩 先认识五个核心词
 
-请人来家里修水龙头，会先说好能进哪个房间，修完再检查。请助手改文件也一样。
+改文件前，可以先看助手能读哪些文件、改哪些内容。
 
 <div class="reader-core-terms">
 <table align="center">
@@ -64,7 +64,7 @@
 
 ## 📚 必读
 
-只看你用的那一项。先找两件事：它能读哪些文件，改文件前会不会问你。
+找到你的助手，看看它改文件前会不会先问你。
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　[入门](https://code.claude.com/docs/en/quickstart)、[权限模式](https://code.claude.com/docs/en/permission-modes)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex**　[CLI 入门与设置](https://learn.chatgpt.com/docs/codex/cli)
@@ -106,9 +106,11 @@
 打开要看得到说明文件 `README.txt`、程序 `shopping.py` 和测试 `test_shopping.py`。Windows 常多包一层文件夹，用里面那层。
 
 <a id="permission-modes"></a>
-**② 只开这个文件夹，设成只读。** 光说“先别改”挡不住它，要在设置里选。用终端的话，先输入 `cd` 和一个空格，把文件夹拖进窗口，按 Enter。
+**② 只打开 `shopping-list`。** 桌面版选“打开文件夹”。用终端的话，输入 `cd` 和一个空格，把文件夹拖进去，按回车。
 
-| 助手 | 怎么选“只看，不改” |
+**规划模式**让助手先说说打算怎么做，有些工具仍能改文件。这次只找错，有**只读**选项就先选它。
+
+| 助手 | 这次练习可以怎么设置？ |
 |:---|:---|
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Code | `claude --permission-mode plan` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> Codex CLI | `codex --sandbox read-only --ask-for-approval never` |
@@ -136,7 +138,7 @@ README.txt 哪一行
 
 它应该说**第 4 行**。说明文件写 `shoping.py`，文件夹里的文件名是 `shopping.py`，少了一个 p。
 
-只看文字找不出这个错，要打开文件夹对照文件名。这就是 Coding Agent 比聊天 App 多做的事。
+助手能核对文件名，因为你让它读取了文件夹。
 
 <details markdown="1">
 <summary>只读也有漏洞吗？</summary>

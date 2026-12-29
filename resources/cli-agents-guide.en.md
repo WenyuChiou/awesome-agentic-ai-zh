@@ -4,7 +4,7 @@
 
 > [← Back to the main route](../README.en.md) · [B1: Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md)
 
-Want help writing code in a terminal? This guide uses official docs to compare 11 command-line tools (CLIs) by task. Check which model providers each supports, how you sign in and which actions you can restrict. The tools are grouped by use, not by popularity.
+Compare 11 command-line tools (CLIs) by task. Check the official docs for supported providers, sign-in options and permissions.
 
 ## First separate the roles: an agent is not a model or API
 
@@ -92,12 +92,13 @@ A line in a rules file is only a reminder, and the assistant may miss it. To rea
 <li><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> <strong>Gemini CLI</strong>　<a href="https://geminicli.com/docs/reference/policy-engine/">Command rules</a></li>
 </ul>
 
-## Keep four things when moving a prompt between CLIs
+<a id="keep-four-things-when-moving-a-prompt-between-clis"></a>
+## How can I try the same task in two CLIs?
 
-1. Write down the file paths, allowed scope, and the order “list a plan first, then change after confirmation.”
-2. Record the model, provider, API key and approval / sandbox settings separately; they may change with the CLI.
-3. Describe the goal in ordinary language; use slash commands such as `/login` and `/permissions` only in the relevant tool’s section.
-4. Ask for `git diff`, test results, and unfinished items, and restore the worktree before using another CLI.
+1. Start with two copies of the same clean Git project, including `.git`. Note the starting commit ID from `git log -1 --oneline`.
+2. Note the model, provider, sign-in method, approvals and file permissions. **Never copy keys into notes or chat.**
+3. Give both the same goal and files to edit. Ask for a plan before approving edits. Use `/login` and `/permissions` only where supported.
+4. Compare edits with `git diff START` (replace `START` with that ID). Check `git status --short` for new files. Compare tests and unfinished work.
 
 <details markdown="1">
 <summary>Expand rules files, sandbox, and common questions</summary>

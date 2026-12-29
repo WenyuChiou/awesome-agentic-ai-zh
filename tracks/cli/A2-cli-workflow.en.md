@@ -156,7 +156,7 @@ When the assistant makes the same mistake again, add a rule. When a rule hasn’
 <a id="hands-on-exercise-cli-6-check-a-handout-link-with-a-skill"></a>
 ### Exercise 2: Turn “check before sharing” into a Skill
 
-You want to send `shopping-list` to your family. Check three things first. Are all the files the README mentions there? Is there private information? Did you forget to commit a change?
+Before sharing `shopping-list`, check for missing files, private information and uncommitted changes.
 
 You need these only now and then. **Make them a Skill.**
 
@@ -184,8 +184,8 @@ or upload anything.
    addresses.
 3. Run
    git status --short
-   Are there changes
-   not yet committed?
+   Which edits are
+   still uncommitted?
 
 Write a result for each
 check, with file names
@@ -197,7 +197,7 @@ say it's OK to share.
 
 `name` must match the folder name. `description` tells the assistant **when to use it**. The clearer it is, the better the assistant picks the right time.
 
-**② Save first, then break something on purpose.** Replace `YOUR_SKILL_FOLDER` with the one in the table.
+**② Commit the Skill, then add a reference to a missing file.** Replace `YOUR_SKILL_FOLDER` with the path in the table.
 
 ```bash
 git add YOUR_SKILL_FOLDER
@@ -222,21 +222,21 @@ It should say **not yet**, and point out two things.
 - Line 5 of `README.txt` mentions `menu.txt`, but there is no such file.
 - `README.txt` has a change that isn’t committed yet.
 
-**Did it load?** You may see `share-check` load or `SKILL.md` read in the log. No record? It’s unconfirmed. You can check the path and both `---` lines, then ask by name.
+**Did it use the Skill?** Look for `share-check` or a read of `SKILL.md` in the log. No record? It’s unverified. Check the path and both `---` lines, then try naming the Skill.
 
 **④ Try again.** After `git restore README.txt`, ask the same question in a new chat. All three checks should pass.
 
-**⑤ Try a time when it shouldn’t be used.** Ask “Why do I need to buy three eggs?” It should just answer, without running the check. **A well-written Skill is used when needed and left alone when not.**
+**⑤ Ask “Why do I need three eggs?”** Expect a direct answer. You’re not sharing files, so the assistant can skip this Skill.
 
 <a id="cli-8"></a>
 <a id="hands-on-exercise-cli-8-make-a-portable-prompt-comparison-card"></a>
 ### Exercise 3: Switch assistants, keep your way of working
 
-When you switch tools, **the content can stay, but the file names and locations change**. Wording you can take with you is called a **portable prompt**.
+A **portable prompt** works across assistants. File names and locations may differ.
 
-Optional. Put the same rules and Skill where another assistant can read them, then repeat steps ③ and ④ of Exercise 2.
+Optional. If the second assistant uses different paths, copy the rules and Skill there. Review and commit any new rule or Skill files. Once `git status --short` shows nothing, add the `menu.txt` line back to `README.txt`, save it and repeat steps ③ and ④ of Exercise 2.
 
-- Do both find the missing `menu.txt`?
+- Did both notice `menu.txt` was missing?
 - Do both leave the files alone?
 - Which one needs more reminders from you?
 

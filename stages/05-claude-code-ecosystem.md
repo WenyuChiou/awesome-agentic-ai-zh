@@ -203,7 +203,7 @@ tomato-egg.txt。
 （diary.txt 的路徑）
 ```
 
-**日記安全嗎？** 看 `recipes` 讀 `diary.txt` 的紀錄。`Access denied` 只代表這次被擋。其他工具的讀寫、刪檔和指令權限要另查。只有回話就記「未確認」。
+**日記讀得到嗎？** 如果 `recipes` 的紀錄顯示讀取 `diary.txt` 時出現 `Access denied`，表示這次被擋下了。只有助手說「讀不到」，就先記「未確認」。其他工具的讀寫、刪檔和指令權限要另查。
 
 <details markdown="1">
 <summary>為什麼要特別說「不要用別的工具」？</summary>
@@ -249,7 +249,7 @@ git restore shopping.py
 
 | 你遇到的事 | 用什麼 | 為什麼 |
 |:---|:---|:---|
-| 每次都忘記跑測試 | 規則 | 每次都要守，一句話就夠 |
+| 助手常忘了跑測試 | 規則 | 可以寫「每次改完程式，請跑一次測試」 |
 | 分享前要檢查三件事 | Skill | 有固定步驟，偶爾才用 |
 | 食譜放在別的資料夾 | MCP | 要讀專案外的資料 |
 | 上傳到 GitHub | 終端機指令 | `git` 就能做，不必另外接 |
@@ -313,7 +313,7 @@ git restore shopping.py
 <thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">先處理什麼</th><th scope="col" width="232" nowrap="nowrap">核心詞</th><th scope="col" nowrap="nowrap">用白話怎麼說</th><th scope="col" nowrap="nowrap">本章用法與注意事項</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">先做什麼</th><td><a id="claude-code"></a><strong>Claude Code</strong></td><td>能在終端機裡讀檔、改檔和執行指令的助手。</td><td>B1 的對照表裡，它是第一個。</td></tr>
-<tr><td><a id="claudemd"></a><strong>CLAUDE.md</strong></td><td>專案的規則卡，每次開始工作時提醒助手。</td><td>B3 存的規則檔。要禁止寫檔，還得限制工具權限。</td></tr>
+<tr><td><a id="claudemd"></a><strong>CLAUDE.md</strong></td><td>B3 介紹的專案規則檔。</td><td>要禁止改檔，還得設定工具權限。</td></tr>
 <tr><td><a id="skillskillmd"></a><strong>Skill（SKILL.md）</strong></td><td>需要時才拿出來照做的步驟，寫在 <code>SKILL.md</code>。</td><td>B3 做的 <code>share-check</code> 就是一個。</td></tr>
 </tbody>
 <tbody>
@@ -416,14 +416,15 @@ git restore shopping.py
 </details>
 
 <a id="練習-2把重複流程做成-skill"></a>
-### 5.3 — Skills：按需操作卡
+<a id="53--skills按需操作卡"></a>
+### 5.3 — 什麼時候會用到 Skill？
 
 <a id="53--skillsclaude-code-的行為層-claude-code-生態最關鍵的一層"></a>
 <a id="-skillmd-設計-prompts含-skill-creator-替代"></a>
 
-在 B3，你做過 `share-check`。想看更完整的例子，可以打開[工具呼叫助教](../examples/stage-5/tool-calling-tutor/README.md)的 `SKILL.md`。模型沒查就報出台北氣溫時，用它找原因。只改錯字時就用不到。
+分享前可用 B3 的 `share-check`。只改錯字就用不到它。助手沒查就報出台北氣溫呢？可以參考[工具呼叫助教的 `SKILL.md`](../examples/stage-5/tool-calling-tutor/SKILL.md)。
 
-**加入別人的 Skill 前**：先打開 `SKILL.md` 和附帶的腳本。看它會請 AI 做什麼、需要哪些權限，以及有沒有把資料送出去的步驟。先在沒有私人檔案和正式帳號的測試環境，用範例資料試。
+**想試別人寫的 Skill？** 可以先讀 `SKILL.md` 和腳本。它要做什麼？需要哪些權限？資料會送到哪裡？建議用範例資料測試，避開私人檔案和正式帳號。
 
 <details markdown="1">
 <summary>展開 5.3：frontmatter、載入方式、設計 prompt 與 eval</summary>
@@ -541,7 +542,7 @@ No edits or commands.
 
 Claude Code 透過 `Agent` 工具把工作交給 Subagent。它有自己的對話內容和權限設定，所以要一次交代清楚任務和必要的背景。做完後，它會把摘要傳回主對話。簡單的問題、需要反覆討論的事，或必須參考大段對話的工作，留在主對話處理比較方便。
 
-**試完把 `docs-finder.md` 刪掉。** 不然之後的檢查會多出一個沒存檔的檔案。
+**試完可刪掉練習用的 `docs-finder.md`。** 否則檢查時會多列一個未加入 Git 的檔案。
 
 </details>
 
@@ -627,7 +628,7 @@ maxTurns: 10
 
 </div>
 
-自訂 Subagent 的 `description` 是分派工作的提示，無法強制分派。假設接手的人沒看過這段對話，光看這張任務卡，他知道要做什麼、能碰哪些檔案、能用哪些工具、要交什麼、何時該停嗎？
+子助手的 `description` 說明何時可以找它幫忙，不能強制指派。沒看過對話的人讀完，知道能用哪些檔案和工具、要交什麼、何時該停嗎？
 
 依上方三項檢查，在設定裡限制工具和回合數。需要時再加 `skills`、`mcpServers`、權限、Hook 或 `isolation: worktree`。
 

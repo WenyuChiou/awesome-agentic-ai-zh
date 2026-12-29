@@ -8,14 +8,14 @@
 
 家裡有 6 顆蛋，10 月 5 日就到期了。今天是 10 月 8 日，買菜清單卻說「都夠了，不用買」。
 
-這一站請助手修好它。**你不用會寫程式**，要學怎麼確認它真的修對了。
+可以請助手修程式。**不用會寫程式**，也能檢查它有沒有修對。
 
 ## 📌 學習目標
 
-- 跑一次測試，看懂它在抱怨什麼。
+- 跑測試，看哪一題沒過。
 - 先問原因，再讓助手動手改。
-- 用測試和差異，確認它沒有偷改考題。
-- 用 **Git** 存檔，改壞了能回到存檔點。
+- 比對修改，確認測試沒變。
+- 用 **Git** 保留原本的版本。
 
 ## 🚪 進入條件
 
@@ -42,27 +42,30 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">留一條後路</th><td><strong>Git（版本管理）</strong></td><td>像遊戲的存檔功能。</td><td>比對改了哪裡，也能回到之前的樣子。</td></tr>
-<tr><td><strong>Commit（提交）</strong></td><td>一個存檔點。</td><td>修之前存一次，修好後再存一次。</td></tr>
+<tr><td><strong>Commit（提交）</strong></td><td>把選好的修改記成一個版本。</td><td>修改前、測試通過後各提交一次。</td></tr>
 </tbody>
 </table>
 </div>
 
 ## 📚 必修閱讀
 
-1. [Git 怎麼保存版本](../../resources/github-guide.md#share-changes)　先看懂存檔點和差異。
+1. [用 Git 提交和比較版本](../../resources/github-guide.md#share-changes)
 2. [Claude Code：讓助手能自己檢查](https://code.claude.com/docs/en/best-practices)　看為什麼要給助手測試。
 3. [Python：unittest](https://docs.python.org/3/library/unittest.html)　只看開頭的範例。
 
 ## 🛠 動手練習
 
-指令都在 `shopping-list` 資料夾裡執行。用編輯器的話，打開它的「終端機」分頁。沒有的話，Windows 開 PowerShell，macOS 開「終端機」。輸入 `cd` 和一個空格，把資料夾拖進去，按 Enter。
+在終端機或 PowerShell 輸入 `cd` 和空格，拖入 `shopping-list`，按 Enter。
 
-還沒裝 Python 或 Git？先看[怎麼裝](../../resources/first-python.md#first-local-exercise)。電腦只有 `python3`，就用它代替 `python`。用 `uv` 裝的，改打 `uv run python`。
+還沒裝 Python 或 Git？看[安裝說明](../../resources/first-python.md#first-local-exercise)。必要時把 `python` 換成 `python3` 或 `uv run python`。
 
 先執行 `ls`，看到 `shopping.py` 再往下。
 
 <a id="save-point"></a>
-### 練習 1：先存檔，再動手
+<a id="練習-1先存檔再動手"></a>
+### 練習 1：用 Git 記下第一版
+
+按「儲存」會更新檔案。**提交**才會把版本記到 Git。
 
 ```bash
 git init
@@ -70,7 +73,7 @@ git add .
 git commit -m "Start"
 ```
 
-看到 `4 files changed`，就存好了。
+看到 `4 files changed`，第一版就提交好了。
 
 出現 `Author identity unknown`？照[這裡的說明](../../resources/first-python.md#first-commit-author)填名字，再執行最後一行。
 
@@ -116,14 +119,14 @@ python -m unittest
 先不要改檔。
 ```
 
-它應該說：**程式只看數量，沒看到期日。** 它想改測試的話，先別同意。考題沒錯，錯的是程式。
+**程式只看數量，沒看日期。** 測試沒錯，改程式就好。
 
 **它說唯讀時不能執行指令？** 把練習 2 的紅燈訊息貼給它，一樣問原因。
 
 <a id="fix-it"></a>
 ### 練習 4：讓它修
 
-[切回可以改檔的模式](A1-cli-intro.md#switch-mode)，在**同一個對話**裡貼上這段。對話會重開的話，先複製它剛才的回答，一起貼上。
+[切回可改檔的模式](A1-cli-intro.md#switch-mode)，接著問。若換了對話，請附上剛才的回答。
 
 ```text
 照你剛才說的修。
@@ -137,18 +140,14 @@ python -m unittest
 
 它要執行指令時，看清楚是 `python -m unittest` 再同意。
 
-**還是紅燈？** 把錯誤訊息貼回去，請它再修。**建議最多試三次。** 都不行就停，用這行回到存檔點，換個說法重來。
+**沒過？** 貼回錯誤，最多試三次。`HEAD` 是上次提交。先看 `git diff HEAD -- shopping.py`，確定要放棄這個檔案的所有修改才還原。
 
 ```bash
-git restore shopping.py
+git restore --staged --worktree -- shopping.py
 ```
-
-這會丟掉 `shopping.py` 還沒存檔的修改，先看清楚檔名。
 
 <a id="check-it"></a>
 ### 練習 5：自己驗收四件事
-
-助手說「測試通過」還不夠，自己看一次。
 
 **① 真的綠燈嗎？** 自己跑 `python -m unittest`，最後一行要是 `OK`。
 
@@ -158,19 +157,25 @@ git restore shopping.py
 git status --short
 ```
 
-只會列出 `shopping.py`。多了 `test_shopping.py`，代表它動了考題。執行 `git restore test_shopping.py`，再跑一次測試。
+應該只有 `shopping.py`。如果測試也變了，先看 `git diff HEAD -- test_shopping.py`。確定要放棄測試檔的修改，才執行下一行。
+
+```bash
+git restore --staged --worktree -- test_shopping.py
+```
+
+再看一次 `git status --short`，只剩 `shopping.py` 就重跑測試。
 
 **③ 改了什麼？**
 
 ```bash
-git diff
+git diff HEAD -- shopping.py
 ```
 
-**換食材呢？** 可以逐行問助手，哪一行只適用於蛋？
+行首 `-` 是舊寫法，`+` 是新寫法。番茄過期也會重買嗎？
 
 **④ 清單對了嗎？** 執行 `python shopping.py`，應該看到「要買：蛋 3 顆」。
 
-四件事都對，就存檔。
+四項都對就能提交。
 
 ```bash
 git add shopping.py
@@ -189,9 +194,9 @@ git commit -m "Rebuy expired food"
 要買：蛋 3 顆
 ```
 
-**只有蛋？** 它可能把「蛋」寫死了。先用 `git restore shopping.py` 還原，再跟助手說「別的食材過期也要重買，不要寫死蛋」。改好後重做練習 5。
+**只買蛋？** 可能只修了蛋的判斷。用 `git restore shopping.py` 還原，請助手也處理其他過期食材，再做練習 5。
 
-試完用 `git restore shopping.py` 還原。再跑一次，只剩蛋 3 顆，修好的成果還在。
+試完用 `git restore shopping.py` 還原。再跑一次，應該只買 3 顆蛋。
 
 <details markdown="1">
 <summary>選做｜先加一題考題，再改程式</summary>
@@ -202,7 +207,7 @@ git commit -m "Rebuy expired food"
 
 先寫考題再改程式，叫**測試驅動開發（Test-Driven Development，TDD）**。
 
-試完執行 `git restore shopping.py test_shopping.py`。後面幾站都從四題開始。
+試完執行 `git restore --staged --worktree -- shopping.py test_shopping.py`。後面幾站都從四題開始。
 
 </details>
 
