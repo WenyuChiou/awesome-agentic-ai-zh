@@ -10,18 +10,18 @@
 
 你在 B2 交代過「不要改測試檔」「改完跑一次測試」。下次開新對話，還要再說一次嗎？
 
-這一站會把這句話存到專案裡。
+你可以把這兩個要求寫進專案的規則檔。
 
 ## 📌 學習目標
 
 - 分清楚哪些話只講一次，哪些值得存下來。
-- 存一份規則檔，確認開新對話後助手還記得。
+- 開新對話，確認助手有沒有照規則跑測試。
 - 把「分享前檢查」做成 **Skill**，需要時才拿出來用。
 - 換另一家助手，也能沿用同一套做法。
 
 ## 🚪 進入條件
 
-做完 [B2](code-and-test.md)，`shopping-list` 的四題考題都是綠燈，也用 Git 存過檔。
+[B2](code-and-test.md) 的 `shopping-list` 有 4 項測試。建議等它們都通過，並用 Git 提交改動後再開始。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
@@ -33,12 +33,12 @@
 ## 🧩 先認識三個核心詞
 
 - **單次提示（One-off Prompt）** 只交代這次的事，例如「今晚改三人份」。
-- **專案規則（Project Instructions）** 像寫給全家看的廚房守則。助手開始工作會讀這份檔案，例如「改完食譜就跑測試」。
-- **技能（Skill）** 像食譜，需要時照著做。像是分享食譜前，先檢查份量和食材。
+- **專案規則（Project Instructions）** 像廚房守則。可以在規則檔寫「改完程式就跑測試」。
+- **技能（Skill）** 像食譜，需要時才用。例如分享前可以照著步驟檢查有沒有漏檔案。
 
 ## 📚 必修閱讀
 
-做練習 1 時，看你的助手會讀哪個規則檔、從哪個資料夾讀。練習 2 再看怎麼存 Skill。
+練習 1 可以先查助手要讀哪個規則檔。練習 2 再查 Skill 的位置。
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　[規則](https://code.claude.com/docs/en/memory)、[Skill](https://code.claude.com/docs/en/skills)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex**　[規則](https://learn.chatgpt.com/docs/agent-configuration/agents-md)、[Skill](https://learn.chatgpt.com/docs/build-skills)
@@ -56,7 +56,7 @@
 <a id="cli-5整理兩則通知"></a><a id="cli-5用同一條規則整理兩則通知"></a>
 ### 練習 1：存一份規則，開新對話試試
 
-**① 看你的助手讀哪個檔名。**
+**① 在表裡找出你用的助手。**
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -75,7 +75,7 @@
 
 <small>檔名和位置查核 · 2026-12-22 UTC · Grok Build 和 Antigravity 讀過官方文件，沒有實測</small>
 
-**② 新增規則檔。** 在 `shopping-list` 裡新增那個檔案，貼上這段。
+**② 在 `shopping-list` 建立對應的規則檔。** 已有檔案的話，可以加在最後。
 
 ```markdown
 # 專案規則
@@ -91,7 +91,7 @@
    留給我看。
 ```
 
-平常不是打 `python` 的人，第 3 條也換成你打的那個。規則檔和 Skill 會跟著專案一起分享，別把密碼或個人資料寫進去。
+第 3 條的 `python` 可換成你慣用的指令。分享專案時，別人也看得到規則和 Skill，別寫入密碼或個資。
 
 **③ 關掉對話，再開一個新的。** [切到可以改檔的模式](A1-cli-intro.md#switch-mode)，只說今天的事，不要重講規則。
 
@@ -107,15 +107,15 @@
 要買：蛋 5 顆
 ```
 
-家裡的番茄夠兩顆，再買兩顆。蛋過期了，五顆都要買。
+家裡已有兩顆番茄，還缺兩顆。蛋都過期了，得買五顆。
 
 **⑤ 數字對，還不夠。** 先在對話裡找它跑過哪些指令，再執行 `git status --short`。
 
 - [ ] 它自己跑過測試，你沒有提醒。
-- [ ] 改到的只有 `shopping.py`。新的規則檔會顯示 `??`，那是你加的。
+- [ ] 助手只改了 `shopping.py`。你新增的規則檔顯示 `??`，修改 Git 已追蹤的檔案則顯示 ` M`。
 - [ ] 它沒有自己提交。
 
-少了哪一項，問它「你讀到哪些專案規則？」。**它說沒讀到，多半是檔名或資料夾放錯了。**
+少了哪一項？可以問「你讀到哪些專案規則？」再核對檔名和路徑。
 
 <details markdown="1">
 <summary>還是沒照做？</summary>
@@ -125,11 +125,11 @@
 
 </details>
 
-**⑥ 還原菜單，把規則存起來。** 把 `規則檔` 換成你的檔名。
+**⑥ 還原這次的食譜改動，只提交規則。** 以下用 `AGENTS.md` 示範，檔名請對照表格。
 
 ```bash
 git restore shopping.py
-git add 規則檔
+git add AGENTS.md
 git commit -m "Add project rules"
 ```
 
@@ -150,9 +150,9 @@ git commit -m "Add project rules"
 
 分享 `shopping-list` 前，先看檔案齊不齊、有沒有私人資料、修改是否都已提交。
 
-這些步驟偶爾才用，**可以做成 Skill**。
+這些步驟可以存成 **Skill**。
 
-**① 新增 Skill 檔。** 在編輯器打開 `shopping-list`，照練習 1 的表找 Skill 資料夾。缺的資料夾可以先建立，再在裡面新增 `share-check` 和其中的 `SKILL.md`。
+**① 建立技能檔。** 先照表中的 Skill 路徑建好缺少的資料夾。再建 `share-check`，打開後把下文存成 `SKILL.md`。
 
 ```markdown
 ---
@@ -180,16 +180,16 @@ description: >-
 就不能說可以分享。
 ```
 
-`name` 要和資料夾同名。`description` 告訴助手**什麼時候該用**。寫清楚，它才不會漏用或亂用。
+`name` 要和資料夾同名。`description` 說明**什麼時候要用**。
 
-**② 先提交 Skill，再在說明檔提到一個不存在的檔名。** 把 `你的Skill資料夾` 換成表上的位置。
+**② 只提交這份 Skill。** 範例用 `.agents/skills/`，請依表格換成你的路徑。
 
 ```bash
-git add 你的Skill資料夾
+git add .agents/skills/share-check/SKILL.md
 git commit -m "Add share-check skill"
 ```
 
-打開 `README.txt`，在最後加一行，按儲存。資料夾裡並沒有這個檔案。
+接著試試助手能不能找出漏掉的檔案。在 `README.txt` 最後加這一行，存檔就好，先別提交。
 
 ```text
 想換菜單，看 menu.txt。
@@ -293,7 +293,7 @@ git commit -m "Add share-check skill"
 <a id="-進-stage-5-前的自我檢查"></a>
 ## ✅ 進 B4 前的自我檢查
 
-- [ ] 我分得清只講一次的話、每次要守的規則、需要時才用的 Skill。
+- [ ] 我能從對話找出今晚的人數，從規則檔找出測試指令，從 Skill 找出分享前要檢查的項目。
 - [ ] 開新對話後，我沒重講規則，助手還是自己跑了測試。
 - [ ] `share-check` 找出了不存在的 `menu.txt`，也沒有改到檔案。
 - [ ] 規則檔和 Skill 都用 Git 存好了。

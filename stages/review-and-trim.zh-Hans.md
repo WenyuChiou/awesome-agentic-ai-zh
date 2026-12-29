@@ -56,7 +56,7 @@
 
 1. [Claude Code：哪些事可以不用做了](https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing)　看那张表，对照自己的规则文件有没有同样的句子。
 2. [OpenAI：让 AGENTS.md 精简](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)　看“Keep your AGENTS.md lean”那一段。
-3. [Anthropic：Claude Code 团队怎么审查](https://claude.dev/blog/solving-code-review-at-anthropic/)　选读。文章比较长，先看“Layer by layer”，知道每一层各抓什么错。
+3. [Claude Code 团队的审查流程](https://claude.dev/blog/solving-code-review-at-anthropic/)　读“Layer by layer”。测试通过后，哪些事还需要人判断？其余选读。
 
 ## 🛠 动手练习
 
@@ -315,7 +315,7 @@ Anthropic 的工程师发现，每多加一道步骤，都是在<a href="https:/
 | 谁公开的 | 他们看到什么 | 你可以先学这招 |
 |:---|:---|:---|
 | Anthropic<br />[审查记录](https://claude.com/resources/articles/code-review) | 超过 1,000 行的修改，84% 挑得出问题。50 行以下是 31%。 | 一次只改一小块，比较好查。 |
-| Anthropic<br />[审三轮就停](https://claude.dev/blog/solving-code-review-at-anthropic/) | 有一次修改，一个晚上来回审了五十多轮。现在三轮还没好，就停下来重想做法。 | 先讲好最多几轮。 |
+| Anthropic<br />[Claude Code 的审查流程](https://claude.dev/blog/solving-code-review-at-anthropic/) | 有一次，两个助手一晚来回审了五十多轮。后来团队规定，三轮后就请作者重新考虑做法。 | 可以先约好最多审几轮，超过就请人判断。 |
 | Anthropic<br />[每一步都查](https://claude.dev/blog/unhobbling-agent-harnesses/) | 小型客服测试里，每一步都请另一个模型检查，花费多约 89%，答案没有更准。 | 做完再检查一次，不用每一步都查。 |
 | OpenAI<br />[写给审查的规则](https://developers.openai.com/blog/custom-code-review-rules-for-codex) | 写了专属规则，指定的问题找到 98%。没写是 58.3%。 | 把最怕的两三件事写给挑错的助手。 |
 

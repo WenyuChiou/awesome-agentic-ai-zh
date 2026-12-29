@@ -56,7 +56,7 @@ Exercise 1 follows this picture.
 
 1. [Claude Code: What you can stop doing](https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing). Compare the table with your own rules file. Do you have the same lines?
 2. [OpenAI: Keep your AGENTS.md lean](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra). Read the section with that title.
-3. [Anthropic: How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/). Optional and longer. Start with “Layer by layer” to see which mistakes each check catches.
+3. [How the Claude Code team reviews changes](https://claude.dev/blog/solving-code-review-at-anthropic/) Read “Layer by layer” to see what still needs human judgment after tests pass. The rest is optional.
 
 ## 🛠 Hands-on exercises
 
@@ -330,7 +330,7 @@ Most companies tested their own tools, so your results may vary. Borrow the meth
 | Published by | What they saw | What you can borrow |
 |:---|:---|:---|
 | Anthropic<br />[Its own reviews](https://claude.com/resources/articles/code-review) | In changes over 1,000 lines, 84% had findings. Under 50 lines, it was 31%. | Change a small piece at a time. It’s easier to check. |
-| Anthropic<br />[Stop after three rounds](https://claude.dev/blog/solving-code-review-at-anthropic/) | One change went through more than fifty rounds of review overnight. Now, after three rounds, they step back and rethink the approach. | Agree on a limit first. |
+| Anthropic<br />[How the Claude Code team reviews changes](https://claude.dev/blog/solving-code-review-at-anthropic/) | Two agents spent more than fifty rounds on one change overnight. The reviewer now asks the author to reconsider the approach after three rounds. | Consider agreeing on a limit before you start. If you reach it, ask someone to review the approach. |
 | Anthropic<br />[Checking every step](https://claude.dev/blog/unhobbling-agent-harnesses/) | In a small support-desk test, a second model checked every step. Cost went up by about 89%, and accuracy didn’t improve. | Check once when the work is done, not at every step. |
 | OpenAI<br />[Rules for the reviewer](https://developers.openai.com/blog/custom-code-review-rules-for-codex) | With written rules, reviews found 98% of the target problems. Without them, 58.3%. | Tell the checker the two or three things you worry about most. |
 
