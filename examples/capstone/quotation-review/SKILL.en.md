@@ -25,9 +25,10 @@ connect to accounts, open arbitrary links, modify a file, send mail or order.
 4. List only the cells you propose to change. Give the sheet, field, old value,
    proposed value, source ID, exact supporting words and check time for each.
    Leave formulas and colleagues’ notes alone. When reviewing the same email
-   or batch again, never suggest adding a duplicate row. If the only new detail is
-   a delivery promise, ask the user to check the affected cells in the existing row.
-   Do not propose a new quote revision.
+   or batch again, never suggest adding a duplicate row. If only the delivery
+   promise changed, ask the user to review updates to the existing row without
+   adding a revision. If the supplier explicitly changed the price, keep the
+   old revision and propose the new one for review.
 5. List unanswered questions. Draft three lines for the manager with arrival
    conditions, total cost, savings and what still needs a decision. State
    unknowns. Stop here. A person checks the original sources and applies any

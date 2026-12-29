@@ -62,7 +62,7 @@ Checking `/health` makes no model call. Each valid request to `/chat` asks the m
 
 The default model is `claude-haiku-4-5-20251001`. At [standard rates](https://platform.claude.com/docs/en/about-claude/pricing), a million input tokens cost US$1 and a million output tokens cost US$5.
 
-You can check the [monthly spending limit](https://platform.claude.com/docs/en/api/rate-limits) before you start. If you share the account, it’s worth checking the budget with your administrator.
+For a dedicated practice account, consider setting a low [monthly spending limit](https://platform.claude.com/docs/en/api/rate-limits), such as US$1 if your account allows it. On a shared account, check the budget with the administrator first. Changing the limit can affect everyone.
 
 <small>Model and rates checked · 2026-12-29 UTC</small>
 

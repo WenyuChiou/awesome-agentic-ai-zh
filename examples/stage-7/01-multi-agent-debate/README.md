@@ -53,7 +53,7 @@ Ollama 不收模型 API 費，但下載時間、電力與電腦硬體仍有成�
 
 這題預設用 `claude-haiku-4-5-20251001`。按[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)，每百萬個輸入 token 收 1 美元，每百萬個輸出 token 收 5 美元。
 
-開始前，可以先看帳戶的[每月支出上限](https://platform.claude.com/docs/en/api/rate-limits)。共用帳戶的話，建議先跟管理員確認可用預算。
+如果這個帳戶只用來練習，建議先設較低的[每月支出上限](https://platform.claude.com/docs/en/api/rate-limits)。例如帳戶允許的話，可以先設 1 美元。共用帳戶請先和管理員確認預算，以免調整上限影響其他人。
 
 <small>模型與費率查核 · 2026-12-29 UTC</small>
 
@@ -121,7 +121,23 @@ PRO 與 CON 都只看原題。Judge 才會看到原題和兩份論點：
 
 ## 只改一件事
 
-如果先讓評審看到反方，它還會選同一邊嗎？保留本機版的原題和正反兩方的論點，把 `CON` 和它的內容整段移到 `PRO` 前面，再請評審判一次。只交換順序，才能看出同一組論點換個位置，評審的理由有沒有變。
+如果先讓評審看到反方，它還會選同一邊嗎？想試試看，可以先開啟 Ollama，在練習資料夾用下面的指令。依你用的系統選一行就好。
+
+**Windows PowerShell**
+
+```powershell
+.\.venv\Scripts\python.exe starter.py --compare-order
+```
+
+**macOS / Linux**
+
+```bash
+./.venv/bin/python starter.py --compare-order
+```
+
+程式先請正反兩方各寫一次，再讓同一個模型評兩次。第一次先看正方（`PRO → CON`），第二次先看反方（`CON → PRO`）。兩次的題目、論點和評審指示都相同。
+
+評審兩次都選同一方嗎？理由有沒有變？即使順序不變，模型也可能給出不同答案。只比一次，還看不出是不是順序造成的。
 
 ## 成功檢查
 
@@ -141,7 +157,7 @@ PRO 與 CON 都只看原題。Judge 才會看到原題和兩份論點：
 
 - 兩邊說得太像：把角色、要保護的目標與限制寫得更明確。
 - Judge 格式錯誤：保留錯誤並重試一次，不要默默選一邊。
-- 想知道誰先發言會不會影響評分，可以保留兩份論點，只對調順序。重跑 `starter.py` 會讓雙方各寫一次。即使論點完全相同，模型的評分也可能變，所以只試一次還看不出原因。
+- 想用同一組論點比較兩種順序，可以加上 `--compare-order`。每次重新執行程式，正反兩方都會重新寫論點，所以要看同一次執行裡的兩個結果。
 
 延伸方向：把兩邊改成「工程師／使用者」、加入人工核准，或把多個題目交給 [promptfoo](https://github.com/promptfoo/promptfoo) 批次評測。
 

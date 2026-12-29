@@ -53,7 +53,7 @@ One debate makes three paid calls. The model argues for the proposal, argues aga
 
 The default model is `claude-haiku-4-5-20251001`. At [standard rates](https://platform.claude.com/docs/en/about-claude/pricing), a million input tokens cost US$1 and a million output tokens cost US$5.
 
-You can check the [monthly spending limit](https://platform.claude.com/docs/en/api/rate-limits) before you start. If you share the account, it’s worth checking the budget with your administrator.
+For a dedicated practice account, consider setting a low [monthly spending limit](https://platform.claude.com/docs/en/api/rate-limits), such as US$1 if your account allows it. On a shared account, check the budget with the administrator first. Changing the limit can affect everyone.
 
 <small>Model and rates checked · 2026-12-29 UTC</small>
 
@@ -121,7 +121,23 @@ This provides a second viewpoint; it does not guarantee truth. Qualified humans 
 
 ## Change one thing
 
-Would the Judge still pick the same winner if it read the opposing argument first? Keep the original question and both arguments from the local run. Move `CON` and its text together ahead of `PRO` and ask the Judge to decide again. Compare its reasons for the two verdicts.
+Would the judge pick the same winner if it saw the opposing argument first? With Ollama running, try the command for your system in the exercise folder.
+
+**Windows PowerShell**
+
+```powershell
+.\.venv\Scripts\python.exe starter.py --compare-order
+```
+
+**macOS / Linux**
+
+```bash
+./.venv/bin/python starter.py --compare-order
+```
+
+The program generates each argument once. The same model judges the arguments in both orders, `PRO → CON` and `CON → PRO`. Both calls use the same question, arguments and judging instructions.
+
+Did the winner or the reasoning change? A model can give a different answer even when the order stays the same, so one comparison cannot establish the cause.
 
 ## Success check
 
@@ -141,7 +157,7 @@ Common problems:
 
 - Both sides sound alike: state each role's goal and constraints more clearly.
 - The Judge breaks the format: preserve the error and retry once; do not silently choose a side.
-- To test whether order affects the verdict, keep both arguments and swap their order. Rerunning `starter.py` generates new arguments. Even with identical arguments, the judge’s verdict can vary, so one comparison won’t tell you why it changed.
+- Compare the two verdicts from the same `--compare-order` run. Starting the program again generates fresh arguments.
 
 Next, replace the roles with “engineer/user,” add human approval, or evaluate many questions with [promptfoo](https://github.com/promptfoo/promptfoo).
 

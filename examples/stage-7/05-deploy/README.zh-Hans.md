@@ -62,7 +62,7 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/chat `
 
 这道题默认用 `claude-haiku-4-5-20251001`。按[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，每百万个输入 token 收 1 美元，每百万个输出 token 收 5 美元。
 
-开始前，可以先看账号的[每月支出上限](https://platform.claude.com/docs/en/api/rate-limits)。如果用的是共享账号，建议先跟管理员确认可用预算。
+如果这个账号只用来练习，建议先设置较低的[每月支出上限](https://platform.claude.com/docs/en/api/rate-limits)。例如账号允许的话，可以先设为 1 美元。如果用的是共享账号，建议先和管理员确认预算，以免调整上限影响其他人。
 
 <small>模型与费率核查 · 2026-12-29 UTC</small>
 

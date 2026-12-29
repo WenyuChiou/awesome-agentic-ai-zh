@@ -54,7 +54,7 @@ Ollama 不收模型 API 費，硬體、電力和時間仍有成本。
 
 這題預設用 `claude-haiku-4-5-20251001`。按[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)，每百萬個輸入 token 收 1 美元，每百萬個輸出 token 收 5 美元。
 
-開始前，可以先看帳戶的[每月支出上限](https://platform.claude.com/docs/en/api/rate-limits)。共用帳戶的話，建議先跟管理員確認可用預算。
+如果這個帳戶只用來練習，建議先設較低的[每月支出上限](https://platform.claude.com/docs/en/api/rate-limits)。例如帳戶允許的話，可以先設 1 美元。共用帳戶請先和管理員確認預算，以免調整上限影響其他人。
 
 <small>模型與費率查核 · 2026-12-29 UTC</small>
 
