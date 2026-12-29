@@ -25,7 +25,7 @@ You can work through all four chapters on a phone. Try the code examples if you 
 - [ ] [**Stage 0 — What is an AI agent?**](stages/00-foundations.en.md) I can give an example of a personal agent. I used three meal costs to work out what I spent and what I can claim.
 - [ ] [**Stage 1 — Language Models**](stages/01-llm-basics.en.md) I can explain why rain makes the model think of an umbrella, and where to check when a museum is closed.
 - [ ] [**Stage 2 — Prompt Design**](stages/02-prompt-engineering.en.md) I planned a trip to Tokyo with a prompt, changed one condition and checked the result.
-- [ ] [**Stage 3 — Tools, connections, skills, and memory**](stages/tools-and-skills.en.md) I can tell which tasks need a tool, which need a connected account and which the assistant should ask me about first. I’ve used a step card once.
+- [ ] [**Stage 3 — Tools, connections, skills, and memory**](stages/tools-and-skills.en.md) I can tell when the assistant needs a tool or a connected account and when it should ask me first. I can follow the same steps to list missing ingredients for a different dish.
 
 ---
 
@@ -75,7 +75,7 @@ Want an assistant to read and edit files? Start at B1.
 - [ ] **[Shared by B and C](stages/harness-and-loop.en.md)** I can write the boundaries, checks and stop conditions for my own workflow.
 - [ ] **[Shared by B and C, page two](stages/review-and-trim.en.md)** A second assistant looked for mistakes in a change, and I tried my system prompt with one sentence less.
 - [ ] [**C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable**](stages/07-multi-agent-production.en.md) I can look up the record of any run. Nothing is published without approval, and a rerun doesn’t publish twice.
-- [ ] [**B4 — Split up the research (optional, shared with Track B)**](stages/05-claude-code-ecosystem.en.md#track-b-start) I read 5.5 and can name the three checks to make before handing work to another assistant.
+- [ ] [**B4 — Split up the research (from Track B, optional here)**](stages/05-claude-code-ecosystem.en.md#track-b-start) I can name three things to check before asking another assistant to do research.
 - [ ] [**Advanced design (optional, shared by B and C)**](stages/07.5-advanced-agentic-concepts.en.md) I can say whether one more check is worth adding.
 - [ ] [**Operate web pages and computers (optional)**](stages/08-agent-interfaces.en.md) I know which web actions need my permission, and I can read the run log.
 

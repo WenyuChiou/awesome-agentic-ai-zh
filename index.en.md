@@ -12,7 +12,7 @@ hide:
 
 <div class="aaz-project-id" markdown="1">
 
-[awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh){ .aaz-project }
+<a class="aaz-project" href="https://github.com/WenyuChiou/awesome-agentic-ai-zh">awesome-agentic-ai-zh</a>
 
 </div>
 
@@ -20,13 +20,13 @@ hide:
 
 Use an **AI Agent**, edit with a **coding agent**, or build your own. Each track starts with a plain language exercise.
 
-New here? [Check a meal claim in Stage 0](stages/00-foundations.en.md){ target="_self" } using just your phone.
+New here? <a href="stages/00-foundations.en.md" target="_self">Check a meal claim in Stage 0</a> using just your phone.
 
 <div class="aaz-start-actions" markdown="1">
 
-[<span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · Use a personal agent</strong> <span class="aaz-choice-task">Reply to a client, no code needed.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.en.md#reminder-practice){ .aaz-primary }
-[<span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · Use a coding agent</strong> <span class="aaz-choice-task">Ask an assistant that edits files to change one line.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](tracks/cli/A1-cli-intro.en.md){ .aaz-coding }
-[<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · Build your own agent</strong> <span class="aaz-choice-task">Start at C1: write code that lets it check the temperature.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.en.md){ .aaz-build }
+<a class="aaz-primary" href="branches/for-everyday-users.en.md#reminder-practice"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · Use a personal agent</strong> <span class="aaz-choice-task">Reply to a rescheduling email, no code needed.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
+<a class="aaz-coding" href="tracks/cli/A1-cli-intro.en.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · Use a coding agent</strong> <span class="aaz-choice-task">Ask an assistant to edit one line in a file.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
+<a class="aaz-build" href="stages/03-tool-use-and-hello-agent.en.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · Build your own agent</strong> <span class="aaz-choice-task">In C1, write code to check the temperature.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
 At 5–8 hours a week: A takes about 2 weeks, B 8–10 and C 16–22.
 
@@ -117,9 +117,9 @@ An **AI Agent** uses tools to reach a goal. Each result guides its next step. It
 
 Rain changed your plans? It can check museum hours and prices. With permission to buy tickets, it should still ask first.
 
-**New here?** [Meet AI agents in Stage 0](stages/00-foundations.en.md){ target="_self" }. Choose A to use a **personal agent**, such as the <a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="20" height="20" align="absmiddle"> Meta Muse</a> app. Choose B to have a **coding agent** edit files or write code. Choose C to build your own agent and join its steps into an **agentic workflow**.
+**New here?** <a href="stages/00-foundations.en.md" target="_self">Meet AI agents in Stage 0</a>. Choose A to use a **personal agent**, such as the <a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="20" height="20" align="absmiddle"> Meta Muse</a> app. Choose B to have a **coding agent** edit files or write code. Choose C to build your own agent and join its steps into an **agentic workflow**.
 
-[Try a meal expense report](stages/00-foundations.en.md#expense-practice){ target="_self" }　Give the agent three meal costs. Check what you spent and what you can claim.
+<a href="stages/00-foundations.en.md#expense-practice" target="_self">Try a meal expense report</a>　Give your assistant three meal costs. Ask for the total spent and the total you can claim.
 
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> What comes first on each track?
 
@@ -133,7 +133,7 @@ See the first exercise on each track, and when you can start a capstone project.
 
 Next, [check the instructor’s schedule and contract](branches/for-everyday-users.en.md#agent-permissions), then [save your reply instructions as a Skill](branches/for-everyday-users.en.md#make-a-skill). The instructor gets a new meeting while you wait. [What happens next?](branches/for-everyday-users.en.md#build-a-workflow)
 
-[Track A · Use an assistant to compare quotes](CAPSTONE.en.md#track-a-project)　You can start after A1. A computer helps.
+[Track A · Compare quotes with an assistant](CAPSTONE.en.md#track-a-project)　Try it after A1. A computer makes it easier to check email attachments against Excel.
 
 </div>
 
@@ -141,15 +141,15 @@ Next, [check the instructor’s schedule and contract](branches/for-everyday-use
 
 **Want an assistant to edit files?** [Fix the shopping list’s instructions in B1](tracks/cli/A1-cli-intro.en.md). Try changing one line, then undo it. A desktop app, an editor or a terminal all work.
 
-[Track B · Use an assistant to compare quotes](CAPSTONE.en.md#track-a-project)　Pass the self-checks for the shared foundation, B1–B5 and the part shared by B and C first. Operate web pages is optional.
+[Track B · Use an assistant to compare quotes](CAPSTONE.en.md#track-a-project)　You can start after you pass the self-checks for Stages 0–3, B1–B5 and the two chapters shared by B and C. “Operate web pages and computers” is optional.
 
 </div>
 
 <div class="aaz-next-c" markdown="1">
 
-**New to coding?** [Meet the tools](resources/first-python.en.md#developer-tools){ target="_self" }, then [run the Python example](resources/first-python.en.md#first-local-exercise){ target="_self" }.
+**New to coding?** <a href="resources/first-python.en.md#developer-tools" target="_self">See what you’ll need</a>, then <a href="resources/first-python.en.md#first-local-exercise" target="_self">run the Python example</a>.
 
-[Track C · Build a price comparison tool](CAPSTONE.en.md#track-b-project)　You can start once you finish Stages 0–3, C1–C4 and the part shared by B and C. Advanced design and Operate web pages are optional.
+[Track C · Build a price comparison tool](CAPSTONE.en.md#track-b-project)　You can start after you pass the self-checks for Stages 0–3, C1–C4 and the two chapters shared by B and C. “Advanced design” and “Operate web pages and computers” are optional.
 
 </div>
 

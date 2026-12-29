@@ -58,7 +58,6 @@ The picture shows five tests. Start with four. Exercise 3 adds the fifth. How ma
 
 1. [Agent Safety Basics](../resources/agent-security.en.md) — start with the idea of asking a person before important actions.
 2. [Claude Code’s agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop). Act, check the result and decide what to do next.
-3. [Anthropic: Harness design for long-running work](https://www.anthropic.com/research/harness-design-long-running-apps) — optional. As models improve, some parts of a harness can go.
 
 ## 🛠 Hands-on exercises
 
@@ -83,7 +82,7 @@ git add .
 git commit -m "Start"
 ```
 
-**Stuck?**
+**Did you see an error while running tests or committing?**
 
 - `python` is not found: go back to the course folder, [activate the `.venv` from C1](../resources/setup-guide.en.md#stage-3), then `cd` back here.
 - You see `Ran 0 tests`: run `cd shopping-list` to go one level deeper, then try again.
@@ -411,6 +410,7 @@ Every extra check costs time and usage. Try the same task three times before you
 - To have a second assistant look for mistakes, see [the next page](review-and-trim.en.md#review).
 - To compare more approaches, see [Advanced design](07.5-advanced-agentic-concepts.en.md).
 - To split up research, see [Subagents in B4](05-claude-code-ecosystem.en.md#track-b-start).
+- Which steps can you skip with a stronger model? [Anthropic’s example of a long-running task](https://www.anthropic.com/research/harness-design-long-running-apps) shows how the team decided.
 
 ## 🎯 Curated projects
 

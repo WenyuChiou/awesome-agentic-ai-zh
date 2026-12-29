@@ -353,7 +353,7 @@ git restore shopping.py
 <a id="先看-5157-怎麼接在一起"></a>
 ### 先看 5.1–5.8 怎麼接在一起
 
-先想你卡在哪裡，再看那一排。圖說的是**什麼時候用到**，跟安裝順序無關。
+你想先做什麼？可以在圖裡找出對應的那一排。這張圖說明各項工具**什麼時候用得上**，跟安裝順序無關。
 
 ![什麼時候用到哪一個。開工前有規則檔和 Skill，動手時有 MCP 和 Hook，要分工有 Subagent 和 Worktree，想分享有 Plugin 和 Agent SDK。](../resources/diagrams/coding-agent-parts.png)
 

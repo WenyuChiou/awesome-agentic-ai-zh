@@ -51,9 +51,9 @@ in everyday life?
 Could you show me an
 example and give me
 one question to try?
-I’d like to answer
-first and ask for a
-hint if I get stuck.
+Can I try first?
+If I need a hint,
+I’ll ask for one.
 ```
 
 Want more practice? [Practice with AI](../resources/study-plan.en.md) takes 10 minutes for one step or 20 for two. You can save your place on the [progress checklist](../PROGRESS.en.md).
@@ -96,8 +96,8 @@ The [exercise README](../examples/stage-3/03-react-from-scratch/README.en.md) al
 <a id="six-steps-to-learn"></a>
 ### Change one line and see what happens
 
-1. In `test.py`, `test_calculator_basic` checks the calculator’s answers.
-2. Before you make any changes, you can run `python test.py` to see whether the original tests pass.
+1. Once the assistant has both population figures, it divides Taipei’s by New York’s. How do you know its calculator works? Take a look at `test_calculator_basic` in `test.py`.
+2. You can run `python test.py` before changing the code. If all the tests pass, the last line will say `all pass`.
 3. This time you could change just one number, replacing `2 + 3` with `2 + 4` while leaving the expected answer at `5`.
 4. Which line do you think will fail?
 5. Once you save the file and rerun the tests, does the error point to the line you expected?
@@ -126,16 +126,18 @@ You can go at your own pace. If you only have time to run the original tests tod
 </details>
 
 <a id="if-you-get-stuck"></a>
+<a id="-if-you-get-stuck"></a>
+<a id="unclear-answer-or-a-program-that-wont-run"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> If you get stuck
+## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> Unclear answer or a program that won’t run?
 
 If an answer is hard to follow, you could ask which sentence the assistant relied on. That gives you a place to check in the original text.
 
 If the program won’t run, the first error in the terminal is a good place to start. It may explain the messages that follow.
 
 1. You can see what changed with `git diff`. If you downloaded a ZIP, you can compare your file with the original. Does the test pass again if you undo your last edit?
-2. The exercise README lists the success criteria, common problems and test names. If the assistant chooses the wrong tool, `examples/stage-5/tool-calling-tutor/` can help.
-3. If you’re still stuck, you can open an issue on GitHub. The command, error message, software versions and the lines you changed help others figure out what happened. Never post API keys or private data.
+2. The exercise README lists the success criteria, common problems and test names. Did your assistant give a temperature for Taipei without checking the weather? The [tool calling tutor for Claude Code](../examples/stage-5/tool-calling-tutor/README.en.md) can help you find out why.
+3. If that doesn’t help, you can open an issue on GitHub. The command, error message, software versions and the lines you changed help others figure out what happened. Never post API keys or private data.
 
 <a id="for-maintainers"></a>
 

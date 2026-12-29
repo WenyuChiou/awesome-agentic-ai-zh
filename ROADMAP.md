@@ -26,7 +26,7 @@
 - **路線 B · 用 Coding Agent**　`B1 → B2 → B3 → B4 → B、C 共用 → B5`。通過 B5，也能做「用助手比價」。
 - **路線 C · 自己做 Agent**　`C1 → C2 → C3 → B、C 共用 → C4`。進階設計選修。通過 C4，就能[做一個比價工具](CAPSTONE.md#track-b-project)。
 
-在哪一站卡住了？歡迎[告訴作者](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)，最好附上你卡在哪一步。
+哪一步看不懂？歡迎[告訴我們](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)你讀到哪裡、原本想做什麼。
 
 <a id="2-整理五條角色路徑"></a>
 ### 2. 替角色頁補更多真實例子
@@ -36,10 +36,10 @@
 <a id="3-整理-setupcoursescookbookglossary-與-catalog"></a>
 ### 3. 讓查資料的頁面更好找
 
-- 設定指南先幫你選網頁、桌面 App、編輯器、命令列或 API，再教安裝。
-- Cookbook 先給你看成果，再給第一個能複製的動作。
-- 名詞表每個詞先用一句話解釋，長例子收起來。
-- MCP／Skills 清單照用途分類，標出還有沒有人維護。
+- [設定指南](resources/setup-guide.md)會幫你選擇網頁版、桌面 App、編輯器、命令列或 API，再說明怎麼設定。
+- 想動手試試，可以到 [Cookbook](resources/cookbook.md) 找一個實作範例。
+- 遇到不熟的詞，可以先查[名詞表](resources/glossary.md)。
+- 想找能查資料或整理檔案的工具？可以到 [MCP／Skills 目錄](resources/mcp-skills-catalog.md) 按用途找，再看看專案還有沒有人維護。
 
 <a id="4-持續檢查-repository-與易變資訊"></a>
 ### 4. 每週檢查收錄的專案

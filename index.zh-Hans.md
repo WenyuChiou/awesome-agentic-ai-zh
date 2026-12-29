@@ -12,7 +12,7 @@ hide:
 
 <div class="aaz-project-id" markdown="1">
 
-[awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh){ .aaz-project }
+<a class="aaz-project" href="https://github.com/WenyuChiou/awesome-agentic-ai-zh">awesome-agentic-ai-zh</a>
 
 </div>
 
@@ -20,13 +20,13 @@ hide:
 
 不管想用现成的 **AI Agent**、用 **Coding Agent** 改项目，还是自己写一套流程，都能找到通俗讲解、第一个练习和下一步。
 
-第一次用？[从 Stage 0 试算三餐的报销金额](stages/00-foundations.zh-Hans.md){ target="_self" }，用手机就能练习。
+第一次用？<a href="stages/00-foundations.zh-Hans.md" target="_self">从 Stage 0 试算三餐的报销金额</a>，用手机就能练习。
 
 <div class="aaz-start-actions" markdown="1">
 
-[<span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用助手回复改期信，不用写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.zh-Hans.md#reminder-practice){ .aaz-primary }
-[<span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">请会改文件的助手改一行。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](tracks/cli/A1-cli-intro.zh-Hans.md){ .aaz-coding }
-[<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己做 Agent</strong> <span class="aaz-choice-task">从&nbsp;C1&nbsp;开始，写程序教它查气温。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.zh-Hans.md){ .aaz-build }
+<a class="aaz-primary" href="branches/for-everyday-users.zh-Hans.md#reminder-practice"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用助手回复改期信，不用写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
+<a class="aaz-coding" href="tracks/cli/A1-cli-intro.zh-Hans.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">请助手改文件里的一行文字。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
+<a class="aaz-build" href="stages/03-tool-use-and-hello-agent.zh-Hans.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己做 Agent</strong> <span class="aaz-choice-task">从&nbsp;C1&nbsp;开始，写程序让它查气温。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
 每周学 5–8 小时：A 约 2 周、B 约 8–10 周、C 约 16–22 周。
 
@@ -119,9 +119,9 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
 
 下雨了，你想把逛公园改成参观博物馆。助手可以查哪几家开放、票价多少。即使有购票权限，也得先问你要不要买票。
 
-**第一次接触？** [从 Stage 0 认识 AI 智能体](stages/00-foundations.zh-Hans.md){ target="_self" }。想用 <a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="20" height="20" align="absmiddle"> Meta Muse</a> 这类个人助手（**Personal Agent**），选 A。想请 **Coding Agent** 改文件、写程序，选 B。想自己做 Agent，把步骤接成 **Agentic Workflow**（工作流程），选 C。
+**第一次接触？** <a href="stages/00-foundations.zh-Hans.md" target="_self">从 Stage 0 认识 AI 智能体</a>。想用 <a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="20" height="20" align="absmiddle"> Meta Muse</a> 这类个人助手（**Personal Agent**），可以选 A。想请编程助手（**Coding Agent**）改文件或写代码，可以选 B。想自己做 Agent，把步骤串成工作流程（**Agentic Workflow**），可以选 C。
 
-[试试报销餐费](stages/00-foundations.zh-Hans.md#expense-practice){ target="_self" }　用三笔餐费，请助手分别算出花了多少、能报销多少。
+<a href="stages/00-foundations.zh-Hans.md#expense-practice" target="_self">试试报销餐费</a>　用三笔餐费，请助手分别算出花了多少、能报销多少。
 
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 三条路线，第一步做什么？
 
@@ -135,7 +135,7 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
 
 接着[查讲师的空闲时间和合同](branches/for-everyday-users.zh-Hans.md#agent-permissions)，再[把回信的做法写成 Skill](branches/for-everyday-users.zh-Hans.md#make-a-skill)。等客户回复时，讲师刚好多了一场会。[这时候该怎么办？](branches/for-everyday-users.zh-Hans.md#build-a-workflow)
 
-[路线 A · 用助手比价](CAPSTONE.zh-Hans.md#track-a-project)　做完 A1 就能开始，建议用电脑做。
+[路线 A · 用助手比价](CAPSTONE.zh-Hans.md#track-a-project)　做完 A1 就能试。核对邮件附件和 Excel 时，用电脑更方便。
 
 </div>
 
@@ -143,15 +143,15 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
 
 **想让助手改文件？** [到 B1 修好买菜清单的说明文件](tracks/cli/A1-cli-intro.zh-Hans.md)，试着改一行再还原。桌面程序、编辑器或终端都可以。
 
-[路线 B · 用助手比价](CAPSTONE.zh-Hans.md#track-a-project)　先通过共用基础、B1–B5 和 B、C 共用的自评。操作网页是选修。
+[路线 B · 用助手比价](CAPSTONE.zh-Hans.md#track-a-project)　通过 Stage 0–3、B1–B5 和路线 B、C 共用章节的自我检查，就可以开始比价。“操作网页与电脑”是选修。
 
 </div>
 
 <div class="aaz-next-c" markdown="1">
 
-**第一次写代码？** 先看[开发前准备](resources/first-python.zh-Hans.md#developer-tools){ target="_self" }，再[用 Python 运行示例](resources/first-python.zh-Hans.md#first-local-exercise){ target="_self" }。
+**第一次写代码？** 先看<a href="resources/first-python.zh-Hans.md#developer-tools" target="_self">开发前准备</a>，再<a href="resources/first-python.zh-Hans.md#first-local-exercise" target="_self">用 Python 运行示例</a>。
 
-[路线 C · 做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)　完成 Stage 0–3、C1–C4 和 B、C 共用就可以开始。进阶设计和操作网页是选修。
+[路线 C · 做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)　通过 Stage 0–3、C1–C4 和路线 B、C 共用章节的自我检查，就可以动手做。“进阶设计”和“操作网页与电脑”是选修。
 
 </div>
 

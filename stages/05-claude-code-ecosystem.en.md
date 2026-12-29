@@ -360,7 +360,7 @@ Using another one? Start with [its docs](../tracks/cli/A1-cli-intro.en.md).
 <a id="see-how-5157-fit-together"></a>
 ### See how 5.1–5.8 fit together
 
-Find where you are stuck, then look along that row. It shows **when you need each part**, not the installation order.
+You can follow the row for your task to see **when each tool helps**. The diagram doesn’t specify an installation order.
 
 ![When each part helps. A rules file and Skills before work, MCP and Hooks while working, Subagents and Worktrees to split work, a Plugin and the Agent SDK to share it.](../resources/diagrams/coding-agent-parts.en.png)
 

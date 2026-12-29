@@ -24,7 +24,7 @@
 - [ ] [**Stage 0 — 認識 AI 代理人**](stages/00-foundations.md)　我能舉例說明什麼是個人助手，也用三筆餐費算出花了多少、能報多少。
 - [ ] [**Stage 1 — 認識語言模型**](stages/01-llm-basics.md)　我能說明為什麼提到下雨，模型更容易想到雨傘，也知道休館日要去哪裡查。
 - [ ] [**Stage 2 — 提示詞設計**](stages/02-prompt-engineering.md)　我用提示詞排過東京行程，改了一個條件，再核對結果。
-- [ ] [**Stage 3 — 工具、連接、技能與記憶**](stages/tools-and-skills.md)　我能分清哪些事要用工具、連帳號或先問我，也用過一次步驟卡。
+- [ ] [**Stage 3 — 工具、連接、技能與記憶**](stages/tools-and-skills.md)　我知道助手什麼時候要用工具、連帳號，什麼時候該先問我。換一道菜，也能照著同一份步驟清單找出缺的食材。
 
 ---
 
@@ -72,7 +72,7 @@
 - [ ] **[B、C 共用](stages/harness-and-loop.md)** 我能替自己的流程寫好邊界、檢查和停下來的條件。
 - [ ] **[B、C 共用（第二頁）](stages/review-and-trim.md)** 我請另一個助手挑過錯，也試過少寫一句系統提示。
 - [ ] [**C4 — Agent 上線工程：可測、可看、可停、可恢復**](stages/07-multi-agent-production.md)　我查得到每次執行的紀錄。沒核准就不發布，重跑也不會多發一次。
-- [ ] [**B4 — 分工查資料（選修，和路線 B 共用）**](stages/05-claude-code-ecosystem.md#track-b-start)　我讀了 5.5，說得出派另一個助手前要先看哪三件事。
+- [ ] [**B4 — 分工查資料（取自路線 B，在這裡可選做）**](stages/05-claude-code-ecosystem.md#track-b-start)　請另一個助手查資料前，我知道要先確認哪三件事。
 - [ ] [**進階設計（選修，B、C 共用）**](stages/07.5-advanced-agentic-concepts.md)　我能說出多加一道檢查值不值得。
 - [ ] [**操作網頁與電腦（選修）**](stages/08-agent-interfaces.md)　我知道哪些網頁操作要先問我，也看得懂執行紀錄。
 

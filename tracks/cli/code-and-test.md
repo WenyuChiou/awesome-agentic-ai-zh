@@ -211,7 +211,9 @@ git commit -m "Rebuy expired food"
 
 </details>
 
-## 🙋 卡住了？先看是哪一種
+<a id="-卡住了先看是哪一種"></a>
+
+## 🙋 測試結果不對，怎麼查？
 
 - **`Ran 0 tests`**　你可能不在 `shopping-list` 裡。
 - **找不到 `python`**　改用 `python3`、`py` 或 `uv run python`。

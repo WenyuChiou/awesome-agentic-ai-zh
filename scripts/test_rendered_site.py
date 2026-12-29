@@ -875,14 +875,29 @@ def _titles(html):
 def test_track_a_short_links_clear_the_fixed_header():
     # Material can ignore scroll-margin on zero-height legacy targets.
     css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
-    # A3 also links to the Skill exercise inside a nested Stage 3 section.
+    # A1 and the nested Skill exercise in Stage 3 use the same empty targets
+    # as other lessons. A selector limited to a single ID misses old bookmarks.
     rule = re.search(
-        r"\.md-typeset \.aaz-fold > summary > a#step-card:empty,\s*"
-        r"\.md-typeset:has\(#reminder-practice\) \.aaz-fold > summary > a\[id\]:empty \{([^}]+)",
+        r"^\.md-typeset \.aaz-fold > summary > a\[id\]:empty \{([^}]+)",
         css,
+        re.MULTILINE,
     )
     assert rule and "position: relative" in rule[1] and "inset-block-start: -4.6rem" in rule[1]
-    assert "scroll-margin-block-start: 0" in rule[1]
+    assert "display: block" in rule[1] and "scroll-margin-block-start: 0" in rule[1]
+
+
+@pytest.mark.parametrize(
+    ("locale", "fragment"),
+    [("zh-TW", "如果卡住"), ("zh-Hans", "-卡住了先看是哪一种"), ("en", "if-you-get-stuck")],
+)
+def test_old_help_links_move_with_their_fold_titles(locale, fragment):
+    alias = f'<a id="{fragment}"></a>'
+    page = _lesson("Intro", "Practice", "Help").replace(
+        '<h2 id="s2">', f'<p>{alias}</p>\n<h2 id="s2">'
+    )
+    html = hooks.fold_sections(page, locale=locale)
+    assert f'<summary>{alias}<h2 id="s2">Help</h2></summary>' in html
+    assert html.count(alias) == 1
 
 
 @pytest.mark.parametrize("suffix", ["", ".zh-Hans", ".en"])

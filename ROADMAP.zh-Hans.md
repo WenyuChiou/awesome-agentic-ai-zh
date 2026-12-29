@@ -26,7 +26,7 @@
 - **路线 B · 用 Coding Agent**　`B1 → B2 → B3 → B4 → B、C 共用 → B5`。通过 B5，也能做“用助手比价”。
 - **路线 C · 自己做 Agent**　`C1 → C2 → C3 → B、C 共用 → C4`。进阶设计选修。通过 C4，就能[做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)。
 
-在哪一站卡住了？欢迎[告诉作者](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)，最好附上你卡在哪一步。
+哪一步没看懂？欢迎[告诉我们](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)你读到哪里、原本想做什么。
 
 <a id="2-整理五条角色路径"></a>
 ### 2. 给角色页补更多真实例子
@@ -36,10 +36,10 @@
 <a id="3-整理-setupcoursescookbookglossary-和-catalog"></a>
 ### 3. 让查资料的页面更好找
 
-- 设置指南先帮你选网页、桌面 App、编辑器、命令行或 API，再教安装。
-- Cookbook 先给你看成果，再给第一个能复制的动作。
-- 术语表每个词先用一句话解释，长例子收起来。
-- MCP／Skills 清单按用途分类，标出还有没有人维护。
+- [设置指南](resources/setup-guide.zh-Hans.md)会帮你选择网页版、桌面 App、编辑器、命令行或 API，再说明怎么设置。
+- 想动手试试，可以到 [Cookbook](resources/cookbook.zh-Hans.md) 找一个实战示例。
+- 遇到不熟悉的词，可以先查[术语表](resources/glossary.zh-Hans.md)。
+- 想找能查资料或整理文件的工具？可以到 [MCP／Skills 目录](resources/mcp-skills-catalog.zh-Hans.md) 按用途查找，再看看项目是否还有人维护。
 
 <a id="4-持续检查-repository-和易变信息"></a>
 ### 4. 每周检查收录的项目

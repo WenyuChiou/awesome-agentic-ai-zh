@@ -117,7 +117,7 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> 動手練習：餐費報帳
 
-出差花了多少？能報多少？把下面這段貼進常用助手的新對話，用免費版就能試。不必上傳收據或連銀行帳戶。
+出差回來要報帳。午餐金額改了，助手會算對總額嗎？用免費版開新對話，貼上這段就能試。不必上傳收據或連銀行帳戶。
 
 ```text
 這是我出差一天的餐費。

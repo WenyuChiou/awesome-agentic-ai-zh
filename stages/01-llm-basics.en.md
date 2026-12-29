@@ -150,7 +150,7 @@ See <a href="00-foundations.en.md#agent-types" target="_self">what other assista
 
 Your program sends a question and receives the answer through an **Application Programming Interface (API)**. Pick one path.
 
-**Do these rates apply when I chat?** The API prices below apply to requests from a program. If you only use the chat window, you can check your chat plan instead.
+**Do I pay API fees to chat in the app?** Your plan usually covers the app’s built-in chat. The API prices below apply when a program calls the model.
 
 - **Local Ollama** runs on your computer with no model API fees.
 - **Anthropic cloud** needs an API key. Check prices first.
@@ -203,7 +203,7 @@ uv run --python 3.12 --with openai python practice_1.py
 - Already have your own Python environment? Run `python -m pip install openai` once. After that, `python practice_1.py` is enough.
 - Using the cloud version? Change `openai` to `anthropic` and the file name to `practice_1_anthropic.py`.
 - Exercises 2, 3 and 6 run the same way. Just change the file name.
-- If you see an error, open [“Stuck? See which kind of problem it is”](#-stuck-see-which-kind-of-problem-it-is), just below Exercise 3.
+- If you see an error, look it up in the [list of common errors](#-stuck-see-which-kind-of-problem-it-is) after Exercise 3.
 
 **Check the usage.** Local input and output counts are in `prompt_tokens` and `completion_tokens`. Cloud counts are in `input_tokens` and `output_tokens`.
 
@@ -483,7 +483,9 @@ print(f"\n✅ Exercise 3 passed (Anthropic) — this call is costed; cross-model
 
 </details>
 
-## 🙋 Stuck? See which kind of problem it is
+<a id="-stuck-see-which-kind-of-problem-it-is"></a>
+
+## 🙋 Trouble connecting, getting an answer or checking costs?
 
 - **It cannot connect (`Connection error`, `Connection refused`).** Make sure Ollama is running, then check that `base_url` uses port `11434`. If it is not running, execute `ollama serve`.
 - **It cannot find the model.** Run `ollama list` to see what is installed. If this chapter’s default model is missing, run `ollama pull gemma4:e4b`.
@@ -583,7 +585,7 @@ For code, try the official examples. For training, pick a Chinese tutorial or En
 
 ## 🧪 Optional exercises 4–6
 
-Want a little more practice? Pick any of the next three. If you see an error, the same list helps: [“Stuck? See which kind of problem it is”](#-stuck-see-which-kind-of-problem-it-is).
+For more practice, pick any of the next three exercises. If the program won’t run, check the [list of common errors](#-stuck-see-which-kind-of-problem-it-is).
 
 Exercises 4 and 5 use files from this project. Need them? On [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh), choose **Code → Download ZIP** and unzip the file.
 

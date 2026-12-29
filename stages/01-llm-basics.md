@@ -150,7 +150,7 @@
 
 程式透過**應用程式介面（Application Programming Interface，API）** 向模型提問、接收回答。想試寫程式時，選一條路就好。
 
-**用聊天視窗也照這張價目表算嗎？** 下面列的是程式呼叫模型的 API 費用。只用聊天視窗的話，可以看自己的聊天方案。
+**只用 App 聊天，也要付 API 費用嗎？** App 內建的聊天功能通常已經包含在你的方案裡。用程式呼叫模型時，才需要看下面的 API 價格。
 
 - 想在自己的電腦上跑，選**本機 Ollama**。免付模型 API 費用。
 - 已經有 Anthropic 的 API 金鑰，可以選**雲端 Anthropic**。先看費率再執行。
@@ -202,7 +202,7 @@ uv run --python 3.12 --with openai python practice_1.py
 - 已經有自己的 Python 環境？先執行一次 `python -m pip install openai`，之後執行 `python practice_1.py` 就好。
 - 選雲端版的話，把 `openai` 換成 `anthropic`，檔名換成 `practice_1_anthropic.py`。
 - 練習 2、3、6 的執行方式一樣，換掉檔名就好。
-- 出現錯誤的話，看練習 3 後面的[「卡住了？先看是哪一種」](#-卡住了先看是哪一種)。
+- 出現錯誤時，可以先對照練習 3 後面的[常見錯誤訊息](#-卡住了先看是哪一種)。
 
 **看用量。** 本機的輸入和輸出詞元數寫在 `prompt_tokens`、`completion_tokens`。雲端寫在 `input_tokens`、`output_tokens`。
 
@@ -482,7 +482,9 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 
 </details>
 
-## 🙋 卡住了？先看是哪一種
+<a id="-卡住了先看是哪一種"></a>
+
+## 🙋 連線、回答或費用有問題？
 
 - **連不上（`Connection error`、`Connection refused`）**　先確認 Ollama 已啟動，再看 `base_url` 的連接埠是不是 `11434`。還沒啟動可以執行 `ollama serve`。
 - **找不到模型**　執行 `ollama list`，看看電腦裡有哪些型號。少了這章的預設模型，就執行 `ollama pull gemma4:e4b`。
@@ -577,7 +579,7 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 
 ## 🧪 選做練習 4–6
 
-還想多練一點嗎？下面三題選你用得到的就好。出現錯誤的話，一樣看[「卡住了？先看是哪一種」](#-卡住了先看是哪一種)。
+想多練一點？可以從下面三題挑一題。如果程式跑不起來，也可以查[常見錯誤訊息](#-卡住了先看是哪一種)。
 
 練習 4、5 會用到專案裡的檔案。還沒有的話，到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 選 **Code → Download ZIP** 並解壓縮。
 
