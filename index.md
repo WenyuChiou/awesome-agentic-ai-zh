@@ -12,7 +12,7 @@ hide:
 
 <div class="aaz-project-id" markdown="1">
 
-[awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh){ .aaz-project }
+<a class="aaz-project" href="https://github.com/WenyuChiou/awesome-agentic-ai-zh">awesome-agentic-ai-zh</a>
 
 </div>
 
@@ -20,13 +20,13 @@ hide:
 
 不管想用現成的 **AI Agent**、用 **Coding Agent** 改專案，還是自己寫一套流程，都能找到白話解說、第一個練習和下一步。
 
-第一次用？[從 Stage 0 試算三餐的報帳金額](stages/00-foundations.md){ target="_self" }，用手機就能練習。
+第一次用？<a href="stages/00-foundations.md" target="_self">從 Stage 0 試算三餐的報帳金額</a>，用手機就能練習。
 
 <div class="aaz-start-actions" markdown="1">
 
-[<span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用助手回覆改期信，免寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.md#reminder-practice){ .aaz-primary }
-[<span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">請會改檔案的助手改一行。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](tracks/cli/A1-cli-intro.md){ .aaz-coding }
-[<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己做 Agent</strong> <span class="aaz-choice-task">從&nbsp;C1&nbsp;開始，寫程式教它查氣溫。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.md){ .aaz-build }
+<a class="aaz-primary" href="branches/for-everyday-users.md#reminder-practice"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用助手回覆改期信，免寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
+<a class="aaz-coding" href="tracks/cli/A1-cli-intro.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">請助手改檔案裡的一行文字。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
+<a class="aaz-build" href="stages/03-tool-use-and-hello-agent.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己做 Agent</strong> <span class="aaz-choice-task">從&nbsp;C1&nbsp;開始，寫程式讓它查氣溫。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
 每週學 5–8 小時：A 約 2 週、B 約 8–10 週、C 約 16–22 週。
 
@@ -119,9 +119,9 @@ Stage 0–3 是共用基礎。想用手機交代小事，選 A。想請助手改
 
 下雨了，你想把逛公園改成逛博物館。助手可以查哪幾間有開、票價多少。就算有購票權限，也得先問你要不要買票。
 
-**第一次接觸？** [從 Stage 0 認識 AI 代理人](stages/00-foundations.md){ target="_self" }。想用 <a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="20" height="20" align="absmiddle"> Meta Muse</a> 這類個人助手（**Personal Agent**），選 A。想請 **Coding Agent** 改檔案、寫程式，選 B。想自己做 Agent，把步驟接成 **Agentic Workflow**（工作流程），選 C。
+**第一次接觸？** <a href="stages/00-foundations.md" target="_self">從 Stage 0 認識 AI 代理人</a>。想用 <a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="20" height="20" align="absmiddle"> Meta Muse</a> 這類個人助手（**Personal Agent**），可以走 A。想請程式助手（**Coding Agent**）改檔案或寫程式，可以走 B。想自己做 Agent，把步驟串成工作流程（**Agentic Workflow**），可以走 C。
 
-[試一次餐費報帳](stages/00-foundations.md#expense-practice){ target="_self" }　用三筆餐費，請助手分開算出花了多少、能報多少。
+<a href="stages/00-foundations.md#expense-practice" target="_self">試一次餐費報帳</a>　用三筆餐費，請助手分開算出花了多少、能報多少。
 
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 三條路線，第一步做什麼？
 
@@ -143,15 +143,15 @@ Stage 0–3 是共用基礎。想用手機交代小事，選 A。想請助手改
 
 **想讓助手改檔案？** [到 B1 修好買菜清單的說明檔](tracks/cli/A1-cli-intro.md)，試著改一行再還原。桌面程式、編輯器或終端機都可以。
 
-[路線 B · 用助手比價](CAPSTONE.md#track-a-project)　先通過共用基礎、B1–B5 和 B、C 共用的自評。操作網頁是選修。
+[路線 B · 用助手比價](CAPSTONE.md#track-a-project)　通過 Stage 0–3、B1–B5 和路線 B、C 共用章節的自我檢查，就可以開始比價。「操作網頁與電腦」是選修。
 
 </div>
 
 <div class="aaz-next-c" markdown="1">
 
-**第一次寫程式？** 先看[開發前準備](resources/first-python.md#developer-tools){ target="_self" }，再[用 Python 跑一次範例](resources/first-python.md#first-local-exercise){ target="_self" }。
+**第一次寫程式？** 先看<a href="resources/first-python.md#developer-tools" target="_self">開發前準備</a>，再<a href="resources/first-python.md#first-local-exercise" target="_self">用 Python 跑一次範例</a>。
 
-[路線 C · 做一個比價工具](CAPSTONE.md#track-b-project)　完成 Stage 0–3、C1–C4 和 B、C 共用就可以開始。進階設計和操作網頁是選修。
+[路線 C · 做一個比價工具](CAPSTONE.md#track-b-project)　通過 Stage 0–3、C1–C4 和路線 B、C 共用章節的自我檢查，就可以動手做。「進階設計」和「操作網頁與電腦」是選修。
 
 </div>
 

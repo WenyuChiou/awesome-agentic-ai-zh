@@ -983,6 +983,8 @@ def test_every_how_to_use_jump_link_has_a_heading(suffix: str, tmp_path: Path) -
     # Existing bookmarks must still reach the troubleshooting section.
     former_help = "if-you-get-stuck" if suffix == ".en" else "如果卡住"
     assert text.count(f'<a id="{former_help}"></a>') == 1
+    # GitHub also generated a leading hyphen after the old course icon.
+    assert text.count(f'<a id="-{former_help}"></a>') == 1
     slugs = [
         re.sub(r"[^\w -]", "", heading.lower()).strip().replace(" ", "-")
         for heading in re.findall(r"^## (.+)$", plain_titles(text), re.M)

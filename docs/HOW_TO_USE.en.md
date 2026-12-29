@@ -126,6 +126,7 @@ You can go at your own pace. If you only have time to run the original tests tod
 </details>
 
 <a id="if-you-get-stuck"></a>
+<a id="-if-you-get-stuck"></a>
 <a id="unclear-answer-or-a-program-that-wont-run"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> Unclear answer or a program that won’t run?
@@ -135,7 +136,7 @@ If an answer is hard to follow, you could ask which sentence the assistant relie
 If the program won’t run, the first error in the terminal is a good place to start. It may explain the messages that follow.
 
 1. You can see what changed with `git diff`. If you downloaded a ZIP, you can compare your file with the original. Does the test pass again if you undo your last edit?
-2. The exercise README lists the success criteria, common problems and test names. If the assistant chooses the wrong tool, `examples/stage-5/tool-calling-tutor/` can help.
+2. The exercise README lists the success criteria, common problems and test names. Did your assistant give a temperature for Taipei without checking the weather? The [tool calling tutor for Claude Code](../examples/stage-5/tool-calling-tutor/README.en.md) can help you find out why.
 3. If that doesn’t help, you can open an issue on GitHub. The command, error message, software versions and the lines you changed help others figure out what happened. Never post API keys or private data.
 
 <a id="for-maintainers"></a>

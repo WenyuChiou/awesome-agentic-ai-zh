@@ -122,6 +122,7 @@ python starter.py
 </details>
 
 <a id="如果卡住"></a>
+<a id="-如果卡住"></a>
 <a id="看不懂回答或是程式跑不起來"></a>
 
 ## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> 看不懂回答，或是程式跑不起來？
@@ -131,7 +132,7 @@ python starter.py
 如果是程式跑不起來，建議先看終端機裡的第一個錯誤。後面的訊息可能都跟它有關。
 
 1. 你可以用 `git diff` 看剛才改了什麼。如果下載的是 ZIP，也可以跟原檔比對。還原最後一處改動後，測試能通過嗎？
-2. 這題的 README 列出了成功條件、常見問題和測試名稱。如果助手選錯工具，可以參考 `examples/stage-5/tool-calling-tutor/`。
+2. 這題的 README 列出了成功條件、常見問題和測試名稱。你問台北幾度，助手卻沒查天氣就回答了？[Claude Code 的工具呼叫助教](../examples/stage-5/tool-calling-tutor/README.md)可以帶你找原因。
 3. 如果還找不到原因，可以到 GitHub 開 Issue 提問。附上指令、錯誤訊息、版本和改過的幾行，別人比較容易幫忙。不要貼 API key 或私人資料。
 
 <a id="給維護者"></a>

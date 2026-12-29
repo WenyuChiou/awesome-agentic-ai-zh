@@ -326,7 +326,8 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
         for target in ("expense-practice", "first-local-exercise", "developer-tools"):
             lesson = foundation if target == "expense-practice" else f"resources/first-python{suffix}.md"
             assert f"{lesson}#{target}" in copy
-    assert all(f"]({track})" in opening for track in tracks)
+    for cls, track in zip(("primary", "coding", "build"), tracks, strict=True):
+        assert opening.count(f'<a class="aaz-{cls}" href="{track}">') == 1
     import markdown
     rendered = markdown.markdown(visible, extensions=["extra"])
     no_code, contract, conflict = {
@@ -382,7 +383,7 @@ def test_readme_and_site_explain_the_roadmap_and_link_to_learning_material(
     positions = [site.index(part) for part in order]
     assert positions == sorted(positions)
     explanation = _section(site, heading, "\n## ")
-    assert f"](stages/00-foundations{suffix}.md)" in explanation
+    assert f'href="stages/00-foundations{suffix}.md" target="_self"' in explanation
     body = definition.split("\n", 1)[1].split("<a id=", 1)[0].strip().split("\n\n")
     assert len(body) == 2 and "**AI Agent**" in body[0]
     assert all(paragraph in explanation for paragraph in body)
@@ -568,7 +569,9 @@ def test_readme_and_site_home_each_serve_their_own_readers(locale: str, page: Pa
     ):
         assert project_matter in readme, project_matter
         assert project_matter not in home, f"{project_matter} belongs in the README"
-    assert home.index(".aaz-primary") < home.index('class="aaz-map-foundation"')
+    # GitHub displays Markdown attribute lists literally in the source page.
+    assert not re.search(r"\)\s*\{\s*(?:\.aaz-|target=)", home)
+    assert home.index('class="aaz-primary"') < home.index('class="aaz-map-foundation"')
     assert f"(README{suffix}.md)" in home, "curious readers can still reach the project notes"
 
 
@@ -715,9 +718,9 @@ def test_workflow_branch_and_capstone_requirements_are_visible(locale: str, page
 
     # Optional chapters must never look like a graduation requirement.
     optional, coding_note, building_note = {
-        "zh-TW": ("選修", "操作網頁是選修", "進階設計和操作網頁是選修"),
-        "zh-Hans": ("选修", "操作网页是选修", "进阶设计和操作网页是选修"),
-        "en": ("optional", "Browser automation is optional", "Advanced design and browser automation are optional"),
+        "zh-TW": ("選修", "「操作網頁與電腦」是選修", "「進階設計」和「操作網頁與電腦」是選修"),
+        "zh-Hans": ("选修", "“操作网页与电脑”是选修", "“进阶设计”和“操作网页与电脑”是选修"),
+        "en": ("optional", "“Operate web pages and computers” is optional", "“Advanced design” and “Operate web pages and computers” are optional"),
     }[locale]
     picks = _section(text, f"\n### {optional.capitalize()}", "CAPSTONE.")
     for link in OPTIONAL_LINKS:
