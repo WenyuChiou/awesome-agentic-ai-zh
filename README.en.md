@@ -157,11 +157,11 @@ After B4 or C3, **B adjusts settings. C writes its own.**
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> Learn the terms by checking the weather</summary>
 
-- [Stage 2](stages/02-prompt-engineering.en.md) · A **Prompt** gives zero examples (Zero-Shot), one (One-Shot) or a few (Few-Shot).
-- [C1](stages/03-tool-use-and-hello-agent.en.md) · Act, check the result, then decide. That’s an **Agent Loop**.
-- [C2](stages/06-memory-rag.en.md) · **Context Engineering** picks what the model reads. Long-term memory saves units. Add place names before indexing for contextual retrieval.
-- [C3](stages/04-agent-frameworks.en.md) · Draw the **Workflow Graph**, then use a framework. If you know the city, check the weather. Otherwise, ask.
-- [Shared by B and C](stages/harness-and-loop.en.md#harness) · The **Harness** sets up tools and rules.
+- [Stage 2](stages/02-prompt-engineering.en.md) · “Taipei’s temperature in °C?” is a request (a **Prompt**) with no examples (Zero-Shot). Add one (One-Shot) or a few (Few-Shot).
+- [C1](stages/03-tool-use-and-hello-agent.en.md) · In an **Agent Loop**, act, check, then decide.
+- [C2](stages/06-memory-rag.en.md) · **Context Engineering** picks what the model sees. Long-term memory can keep your choice of °C. For contextual retrieval, you might add place names to passages before indexing.
+- [C3](stages/04-agent-frameworks.en.md) · Draw a **Workflow Graph**, then use a framework. Know the city? Check the weather. If not, ask.
+- [B and C](stages/harness-and-loop.en.md#harness) · The **Harness** sets up tools and rules.
 - [C4](stages/07-multi-agent-production.en.md) · Ask a person before sending (Human-in-the-loop).
 - [Advanced design](stages/07.5-advanced-agentic-concepts.en.md) · Plan, act, reflect (PAR loop), or use an agent-as-judge.
 
