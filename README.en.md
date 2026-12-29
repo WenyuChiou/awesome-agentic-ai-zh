@@ -148,6 +148,7 @@ Both meet here after B4 or C3. **B adjusts settings. C writes its own.**
 - <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> [Tune the harness](stages/harness-and-loop.en.md#harness): how do checks run every time?
 - <img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> [Run the loop](stages/harness-and-loop.en.md#loop): how many more tries?
 - <img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> [Get a second check](stages/review-and-trim.en.md#review), then [trim your rules](stages/review-and-trim.en.md#trim) for a new model.
+- [**Norynta Runtime**](https://runtime.norynta.com/): divide all spend, failed tasks included, by successful tasks to see the average cost per successful task. Its MIT-licensed proxy blocks tool calls you do not allow. The hosted service has a free tier and paid plans.
 </details>
 
 ### Optional: pick one after your track

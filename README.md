@@ -151,7 +151,7 @@
 - <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> [調 Harness](stages/harness-and-loop.md#harness)　怎麼讓檢查每次都跑，不靠它記得？
 - <img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> [跑 Loop](stages/harness-and-loop.md#loop)　沒做好，要讓它再試幾次？
 - <img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> [請另一個助手挑錯](stages/review-and-trim.md#review)，再[精簡規則](stages/review-and-trim.md#trim)　換了新模型，哪些規則可以刪？
-- [**Norynta Runtime**](https://runtime.norynta.com/) — 檢視 AI Agent 每次任務的成本、封鎖不允許的工具呼叫，並追蹤失敗呼叫與每次解決工單的成本。
+- [**Norynta Runtime**](https://runtime.norynta.com/) — 把含失敗任務在內的總花費除以成功任務數，看平均每個成功任務的成本；MIT 授權的開源代理可擋下不允許的工具呼叫。託管服務有免費額度與付費方案。
 </details>
 
 ### 選修：學完再挑

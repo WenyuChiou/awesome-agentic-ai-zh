@@ -151,6 +151,7 @@
 - <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> [调 Harness](stages/harness-and-loop.zh-Hans.md#harness)　怎么让检查每次都跑，不靠它记得？
 - <img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> [跑 Loop](stages/harness-and-loop.zh-Hans.md#loop)　没做好，要让它再试几次？
 - <img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> [请另一个助手挑错](stages/review-and-trim.zh-Hans.md#review)，再[精简规则](stages/review-and-trim.zh-Hans.md#trim)　换了新模型，哪些规则可以删？
+- [**Norynta Runtime**](https://runtime.norynta.com/) — 把含失败任务在内的总花费除以成功任务数，看平均每个成功任务的成本；MIT 许可的开源代理可拦下不允许的工具调用。托管服务有免费额度与付费方案。
 </details>
 
 ### 选修：学完再挑
