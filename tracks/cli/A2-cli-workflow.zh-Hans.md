@@ -10,18 +10,18 @@
 
 你在 B2 交代过“不要改测试文件”“改完跑一次测试”。下次新建对话，还要再说一遍吗？
 
-这一站会把这句话存到项目里。
+你可以把这两个要求写进项目的规则文件。
 
 ## 📌 学习目标
 
 - 分清楚哪些话只讲一次，哪些值得存下来。
-- 存一份规则文件，确认开新对话后助手还记得。
+- 新建对话，确认助手有没有按规则运行测试。
 - 把“分享前检查”做成 **Skill**，需要时才拿出来用。
 - 换另一家助手，也能沿用同一套做法。
 
 ## 🚪 进入条件
 
-做完 [B2](code-and-test.zh-Hans.md)，`shopping-list` 的四题考题都是绿灯，也用 Git 存过档。
+[B2](code-and-test.zh-Hans.md) 的 `shopping-list` 有 4 项测试。建议等它们都通过，并用 Git 提交改动后再开始。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
@@ -33,12 +33,12 @@
 ## 🧩 先认识三个核心词
 
 - **单次提示（One-off Prompt）** 只交代这次的事，比如“今晚改成三人份”。
-- **项目规则（Project Instructions）** 像写给全家看的厨房守则。助手开始工作会读这个文件，比如“改完食谱就跑测试”。
-- **技能（Skill）** 像食谱，需要时照着做。比如分享食谱前，先检查份量和食材。
+- **项目规则（Project Instructions）** 是写在文件里的要求，比如改完食谱就运行测试。
+- **技能（Skill）** 像食谱，需要时才用。比如，分享前可以按步骤检查有没有漏掉文件。
 
 ## 📚 必读
 
-做练习 1 时，看你的助手会读哪个规则文件、从哪个文件夹读。练习 2 再看怎么存 Skill。
+练习 1 可以先查助手读取哪个规则文件，练习 2 再查 Skill 的位置。
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　[规则](https://code.claude.com/docs/en/memory)、[Skill](https://code.claude.com/docs/en/skills)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex**　[规则](https://learn.chatgpt.com/docs/agent-configuration/agents-md)、[Skill](https://learn.chatgpt.com/docs/build-skills)
@@ -56,7 +56,7 @@
 <a id="cli-5整理两则通知"></a><a id="cli-5用同一条规则整理两则通知"></a>
 ### 练习 1：存一份规则，开新对话试试
 
-**① 看你的助手读哪个文件名。**
+**① 在表里找到你用的助手。**
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -75,7 +75,7 @@
 
 <small>文件名和位置核对 · 2026-12-22 UTC · Grok Build 和 Antigravity 读过官方文档，没有实测</small>
 
-**② 新增规则文件。** 在 `shopping-list` 里新增那个文件，粘贴这段。
+**② 在 `shopping-list` 里创建对应的规则文件。** 已有文件的话，可以加在末尾。
 
 ```markdown
 # 项目规则
@@ -91,7 +91,7 @@
    留给我看。
 ```
 
-平常不是打 `python` 的人，第 3 条也换成你打的那个。规则文件和 Skill 会跟着项目一起分享，别把密码或个人资料写进去。
+第 3 条里的 `python` 可换成你常用的命令。分享项目时，别人也能看到规则和 Skill，别写入密码或个人信息。
 
 **③ 关掉对话，再开一个新的。** [切到可以改文件的模式](A1-cli-intro.zh-Hans.md#switch-mode)，只说今天的事，不要重讲规则。
 
@@ -107,15 +107,15 @@
 要买：蛋 5 颗
 ```
 
-家里的番茄够两颗，再买两颗。蛋过期了，五颗都要买。
+家里已有两颗番茄，还差两颗。鸡蛋都过期了，得买五颗。
 
 **⑤ 数字对，还不够。** 先在对话里找它跑过哪些指令，再执行 `git status --short`。
 
 - [ ] 它自己跑过测试，你没有提醒。
-- [ ] 改到的只有 `shopping.py`。新的规则文件会显示 `??`，那是你加的。
+- [ ] 助手只改了 `shopping.py`。你新建的规则文件显示 `??`，改过的已跟踪文件显示 ` M`。
 - [ ] 它没有自己提交。
 
-少了哪一项，问它“你读到哪些项目规则？”。**它说没读到，多半是文件名或文件夹放错了。**
+少了哪一项？可以问“你读到了哪些项目规则？”再核对文件名和路径。
 
 <details markdown="1">
 <summary>还是没照做？</summary>
@@ -125,11 +125,11 @@
 
 </details>
 
-**⑥ 还原菜单，把规则存起来。** 把 `规则文件` 换成你的文件名。
+**⑥ 撤销这次的食谱改动，只提交规则。** 以下用 `AGENTS.md` 举例，文件名请对照表格。
 
 ```bash
 git restore shopping.py
-git add 规则文件
+git add AGENTS.md
 git commit -m "Add project rules"
 ```
 
@@ -150,9 +150,9 @@ git commit -m "Add project rules"
 
 分享 `shopping-list` 前，可以先看文件是否齐全、有没有个人信息、修改是否都已提交。
 
-这些步骤偶尔才用，**可以做成 Skill**。
+这些步骤可以保存为 **Skill**。
 
-**① 新增 Skill 文件。** 在编辑器打开 `shopping-list`，照练习 1 的表找 Skill 文件夹。缺少的文件夹可以先建好，再在里面新建 `share-check` 和其中的 `SKILL.md`。
+**① 创建技能文件。** 在表中的 Skill 路径下新建 `share-check` 文件夹。打开它，把下面这段存为 `SKILL.md`。
 
 ```markdown
 ---
@@ -180,16 +180,16 @@ description: >-
 就不能说可以分享。
 ```
 
-`name` 要和文件夹同名。`description` 告诉助手**什么时候该用**。写清楚，它才不会漏用或乱用。
+`name` 要和文件夹同名。`description` 说明**什么时候用**。
 
-**② 提交 Skill，再写上一个不存在的文件名。** 把 `你的Skill文件夹` 换成表中的位置。
+**② 只提交这份 Skill。** 示例用 `.agents/skills/`，请根据表格换成你的路径。
 
 ```bash
-git add 你的Skill文件夹
+git add .agents/skills/share-check/SKILL.md
 git commit -m "Add share-check skill"
 ```
 
-打开 `README.txt`，在最后加一行，保存。文件夹里并没有这个文件。
+接着试试助手能不能发现缺少的文件。在 `README.txt` 末尾加上这行，保存即可，先别提交。
 
 ```text
 想换菜单，看 menu.txt。
@@ -293,7 +293,7 @@ git commit -m "Add share-check skill"
 <a id="-进入-stage-5-前的自我检查"></a><a id="-进-stage-5-前的自我检查"></a>
 ## ✅ 进 B4 前的自我检查
 
-- [ ] 我分得清只讲一次的话、每次要守的规则、需要时才用的 Skill。
+- [ ] 我知道今晚做几人份可以直接说，改完要跑测试可以写进规则，分享前的检查可以保存为 Skill。
 - [ ] 开新对话后，我没重讲规则，助手还是自己跑了测试。
 - [ ] `share-check` 找出了不存在的 `menu.txt`，也没有改动文件。
 - [ ] 规则文件和 Skill 都用 Git 存好了。

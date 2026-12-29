@@ -11,19 +11,19 @@
 
 In B2, you said “Don’t edit the tests. Run them after each change.” Will you have to repeat that in a new chat?
 
-Now you **save those words in the project**. Rules you always use go in one file. Steps you use now and then go in another.
+You can keep both instructions in a file in your project.
 
 ## 📌 Learning goals
 
 - Tell which instructions to say once and which to save.
-- Save a rules file, and check that the assistant still knows the rules in a new chat.
+- Start a new chat and check whether the assistant runs the tests as instructed.
 - Turn “check before sharing” into a **Skill** that comes out only when you need it.
 - Keep the same way of working when you switch to another assistant.
 
 <a id="-entry-conditions"></a>
 ## 🚪 Entry requirements
 
-You finished [B2](code-and-test.en.md). All four test questions in `shopping-list` are green, and you have saved your work with Git.
+You’re ready when all 4 tests in `shopping-list` from [B2](code-and-test.en.md) pass and you’ve committed your changes with Git.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
@@ -35,12 +35,12 @@ About 45 minutes. Saving files is free. When you ask the assistant to do the wor
 ## 🧩 Three core terms first
 
 - **One-off prompt** applies to this task, like “make it dinner for three tonight.”
-- **Project instructions** are like house rules. The assistant reads this file at the start, for example “run tests after editing a recipe.”
-- **Skill** is like a recipe you follow when you need it, such as checking portions before sharing.
+- **Project instructions** go in a file. One rule might ask the assistant to run tests after every recipe edit.
+- **Skill** is another word for a reusable routine. Like a recipe, it’s there when you need it. One Skill could check for missing files before sharing.
 
 ## 📚 Required reading
 
-For Exercise 1, check which instructions file your tool reads and where it looks. For Exercise 2, check how to save a Skill.
+For Exercise 1, look up the rules file for your assistant. For Exercise 2, find its Skills folder.
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code:** [Rules](https://code.claude.com/docs/en/memory), [Skills](https://code.claude.com/docs/en/skills)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex:** [Rules](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Skills](https://learn.chatgpt.com/docs/build-skills)
@@ -59,7 +59,7 @@ See an example Skill folder in the [Agent Skills overview](https://agentskills.i
 <a id="cli-5-two-notices"></a>
 ### Exercise 1: Save the rules, then try a new chat
 
-**① See which file name your assistant reads.**
+**① Find your assistant in the table.**
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -78,7 +78,7 @@ See an example Skill folder in the [Agent Skills overview](https://agentskills.i
 
 <small>File names and locations checked · 2026-12-22 UTC · Grok Build and Antigravity: official docs read, not tested</small>
 
-**② Add the rules file.** Create that file inside `shopping-list` and paste this.
+**② Create the rules file in `shopping-list`.** If it exists, you can append the rules.
 
 ```markdown
 # Project rules
@@ -97,7 +97,7 @@ See an example Skill folder in the [Agent Skills overview](https://agentskills.i
    it for me to review.
 ```
 
-If you type something other than `python`, use it in rule 3. Rules files and Skills are shared with the project, so don’t put passwords or personal information in them.
+In rule 3, use your usual command for `python`. Anyone who gets the project may see its rules and Skills. Leave out passwords and private information.
 
 **③ Close the chat and open a new one.** [Switch to a mode that can edit files](A1-cli-intro.en.md#switch-mode). Say only what you want today, and don’t repeat the rules.
 
@@ -114,15 +114,15 @@ Buy: tomato x 2
 Buy: egg x 5
 ```
 
-You have two good tomatoes at home, so buy two more. The eggs have expired, so buy all five.
+You have two tomatoes, so you need two more. The eggs have expired, so you need five new ones.
 
 **⑤ The right numbers aren’t enough.** Find the commands it ran in the chat, then run `git status --short`.
 
 - [ ] It ran the tests on its own, without a reminder from you.
-- [ ] The only file it changed is `shopping.py`. The new rules file shows `??` because you added it.
+- [ ] The assistant only changed `shopping.py`. Your rules file shows `??` if it’s untracked or ` M` if Git already tracks it.
 - [ ] It didn’t commit anything.
 
-If one is missing, ask it “Which project rules did you read?” **If it says none, the file name or the folder is probably wrong.**
+Missed a step? Ask “Which project instructions did you read?” Then check the file name and path.
 
 <details markdown="1">
 <summary>Still not following them?</summary>
@@ -132,11 +132,11 @@ If one is missing, ask it “Which project rules did you read?” **If it says n
 
 </details>
 
-**⑥ Put the menu back and save the rules.** Replace `RULES_FILE` with your file name.
+**⑥ Undo the recipe edit and commit only the rules.** Replace `AGENTS.md` with the file name from the table if it differs.
 
 ```bash
 git restore shopping.py
-git add RULES_FILE
+git add AGENTS.md
 git commit -m "Add project rules"
 ```
 
@@ -158,9 +158,9 @@ When the assistant makes the same mistake again, add a rule. When a rule hasn’
 
 Before sharing `shopping-list`, check for missing files, private information and uncommitted changes.
 
-You need these only now and then. **Make them a Skill.**
+You can save these checks as a **Skill**.
 
-**① Add the Skill file.** In your editor, open `shopping-list` and check Exercise 1 for the Skills folder. Create any missing folders, then add a `share-check` folder and put `SKILL.md` inside.
+**① Create `share-check/SKILL.md`.** Inside the Skills folder from the table, create a `share-check` folder. Save the following text there as `SKILL.md`.
 
 ```markdown
 ---
@@ -195,16 +195,16 @@ couldn't be done, don't
 say it's OK to share.
 ```
 
-`name` must match the folder name. `description` tells the assistant **when to use it**. The clearer it is, the better the assistant picks the right time.
+`name` must match the folder name. `description` tells the assistant **when to use the Skill**.
 
-**② Commit the Skill, then add a reference to a missing file.** Replace `YOUR_SKILL_FOLDER` with the path in the table.
+**② Commit just this Skill.** Replace `.agents/skills/` with your assistant’s path if it differs.
 
 ```bash
-git add YOUR_SKILL_FOLDER
+git add .agents/skills/share-check/SKILL.md
 git commit -m "Add share-check skill"
 ```
 
-Open `README.txt`, add this line at the end and save. The folder has no such file.
+Can the assistant spot a missing file? Save this line at the end of `README.txt` without committing it.
 
 ```text
 New menu? See menu.txt.
@@ -310,7 +310,7 @@ Optional · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-mo
 <a id="-self-check-before-stage-5"></a>
 ## ✅ Self-check before B4
 
-- [ ] I can tell apart things I say once, rules for every time, and a Skill I use only when needed.
+- [ ] I know I can specify tonight’s servings in chat, save the testing requirement as a project rule and keep the pre-sharing checks in a Skill.
 - [ ] In a new chat, the assistant ran the tests on its own without me repeating the rules.
 - [ ] `share-check` found that `menu.txt` doesn’t exist, and it didn’t change any files.
 - [ ] The rules file and the Skill are both saved in Git.
