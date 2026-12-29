@@ -27,7 +27,9 @@ In [C1 Exercise 3](../../stage-3/03-react-from-scratch/README.en.md), the model 
 <a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
-> ⚠️ **Give each exercise its own Python 3.11 `.venv`.** The offline checks `test.py` and `test_anthropic.py` run without Docker. Before running either the local or cloud starter, start Docker, check that `docker version` succeeds and run `test_docker_smoke.py` to check the container.
+> ⚠️ **Each exercise needs its own Python 3.11 virtual environment (`.venv`).** Frameworks may need different package versions. Install only this exercise’s `requirements.txt`. Do not combine it with the files from other exercises.
+
+The offline checks `test.py` and `test_anthropic.py` run without Docker. Before running either the local or cloud starter, start Docker, check that `docker version` succeeds and run `test_docker_smoke.py` to check the container.
 >
 > Run model-generated code only inside the container. Never run it directly on the host. The demo container may still have network access, so keep secrets and private data out of it.
 

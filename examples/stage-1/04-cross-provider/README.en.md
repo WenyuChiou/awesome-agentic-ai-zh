@@ -56,13 +56,15 @@ Narrow AI specializes in a specific task (chess, recognition); AGI by contrast h
 
 To estimate what you spent, [compare costs](#extensions) using the `in` and `out` token counts.
 
+Gemini 3.6 Flash counts [both the answer and thinking](https://aistudio.google.com/docs/thinking) as output. An answer of 50 tokens plus 30 thinking tokens gives `out=80`. Those 30 are already included when you apply the [output price](https://aistudio.google.com/docs/pricing#gemini-3.6-flash). If you see `out=?`, the usage data is incomplete. Skip the estimate for that run.
+
 ## Validate the logic without spending money
 
 ```bash
 python test.py
 ```
 
-All 5 tests replace the SDKs with `unittest.mock.patch`. The `⚠ skip` lines in between appear because the tests leave out keys on purpose. You can ignore them.
+All 6 tests run offline. Tests that need a model response use simulated data. Some keys are left out on purpose, so `⚠ skip` is expected. Look for the six checks below and `🎉 all pass` on the last line.
 
 ```
 ✅ test_skip_when_no_key
@@ -70,8 +72,7 @@ All 5 tests replace the SDKs with `unittest.mock.patch`. The `⚠ skip` lines in
 ✅ test_reply_dataclass_shape
 ✅ test_compare_one_provider_set
 ✅ test_openai_request_uses_reasoning_model_limit
-
-🎉 all pass — Cross-provider ...
+✅ test_gemini_output_includes_thinking_once
 ```
 
 <a id="program-structure-walkthrough"></a>
@@ -87,7 +88,7 @@ All 5 tests replace the SDKs with `unittest.mock.patch`. The `⚠ skip` lines in
 ## Common pitfalls
 
 1. **Each company has its own call.** Anthropic uses `messages.create`, OpenAI uses `chat.completions.create` and Google uses `models.generate_content`. Put the results into the same fields before you compare them.
-2. **The token fields have different names.** Anthropic has `input_tokens / output_tokens`, OpenAI has `prompt_tokens / completion_tokens`, and Google has `prompt_token_count / candidates_token_count`.
+2. **The token fields have different names.** Anthropic has `input_tokens / output_tokens`, OpenAI has `prompt_tokens / completion_tokens`, and Google has `prompt_token_count / (candidates_token_count + thoughts_token_count)`.
 3. **One missing key stops everything.** Skip that company and carry on. The same goes for a live product: when one company is down, the others should still answer.
 4. **No waiting time recorded.** You can’t compare speed after the run is over. In a live product, this number helps you decide which company to ask first.
 

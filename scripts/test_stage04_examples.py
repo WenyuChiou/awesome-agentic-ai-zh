@@ -113,6 +113,16 @@ def test_readme_mirrors_and_reader_contract() -> None:
         canonical_urls = urls_in(texts[0])
         parity_values = ("Python 3.11", "$0", "$0.007", spec["budget_cap"], "2026-08-28 UTC", spec["model_id"])
         for readme, text in zip(README_NAMES, texts):
+            setup = text.split("uv venv", 1)[0]
+            isolate, separate = {
+                "README.md": ("每個練習都需要", "不要合併"),
+                "README.zh-Hans.md": ("每个练习都需要", "不要合并"),
+                "README.en.md": ("Each exercise needs", "Do not combine"),
+            }[readme]
+            require(
+                all(term in setup for term in (isolate, "Python 3.11", ".venv", separate, "requirements.txt")),
+                f"{name}/{readme}: explain environment isolation before installation",
+            )
             require("uv venv --python 3.11 --seed .venv" in text, f"{name}/{readme}: Python 3.11 venv creation missing")
             require(r".\.venv\Scripts\python.exe -m pip install -r requirements.txt" in text, f"{name}/{readme}: PowerShell-first isolated install missing")
             require(text.index(r".\.venv\Scripts\python.exe -m pip install -r requirements.txt") < text.index(r".\.venv\Scripts\python.exe test.py"), f"{name}/{readme}: install must precede offline test")

@@ -31,7 +31,7 @@ This exercise uses **graph state**, a **checkpoint**, `interrupt()`, and `Comman
 <a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
-> ⚠️ **We recommend a separate Python 3.11 virtual environment (`.venv`) for each exercise.** Frameworks may need different versions of the same package. Installing only the packages from that exercise’s `requirements.txt` inside its environment helps prevent conflicts.
+> ⚠️ **Each exercise needs its own Python 3.11 virtual environment (`.venv`).** Frameworks may need different package versions. Install only this exercise’s `requirements.txt`. Do not combine it with the files from other exercises.
 
 <a id="path-a-ollama-local"></a>
 ### Local version (Ollama)

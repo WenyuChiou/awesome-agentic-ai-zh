@@ -57,13 +57,15 @@ Narrow AI 專精於特定任務（如下棋、辨識）、AGI 則具備...
 
 想估算這次花了多少錢？可以照[比較費用](#延伸)的做法，把 `in` 和 `out` 的用量換算成美元。
 
+這一題用 Gemini 3.6 Flash 時，[回答和思考的用量](https://aistudio.google.com/docs/thinking)都算輸出。假設回答用了 50 個 token，思考用了 30 個，程式會顯示 `out=80`。用[輸出單價](https://aistudio.google.com/docs/pricing#gemini-3.6-flash)估算時，這 30 個已經算進去了。如果看到 `out=?`，代表用量不完整，這次就先不估算。
+
 ## 不花錢驗證程式邏輯
 
 ```bash
 python test.py
 ```
 
-5 個 test 都用 `unittest.mock.patch` 取代 SDK。中間幾行 `⚠ skip` 是測試故意不給金鑰，不用處理。
+這 6 項測試都能離線執行。需要模型回答的地方會用模擬資料。有幾項測試會刻意不設定金鑰，所以看到 `⚠ skip` 很正常。下面列出通過的項目，最後一行會顯示 `🎉 all pass`。
 
 ```
 ✅ test_skip_when_no_key
@@ -71,8 +73,7 @@ python test.py
 ✅ test_reply_dataclass_shape
 ✅ test_compare_one_provider_set
 ✅ test_openai_request_uses_reasoning_model_limit
-
-🎉 all pass — 沒設金鑰的那家會跳過，其他家照樣比較
+✅ test_gemini_output_includes_thinking_once
 ```
 
 <a id="程式結構走查"></a>
@@ -88,7 +89,7 @@ python test.py
 ## 常見坑
 
 1. **三家的寫法不一樣**：Anthropic 用 `messages.create`、OpenAI 用 `chat.completions.create`、Google 用 `models.generate_content`。先整理成同樣的欄位，才能放在一起比。
-2. **詞元（token）的欄位名稱不同**：Anthropic 是 `input_tokens / output_tokens`，OpenAI 是 `prompt_tokens / completion_tokens`，Google 是 `prompt_token_count / candidates_token_count`。
+2. **詞元（token）的欄位名稱不同**：Anthropic 是 `input_tokens / output_tokens`，OpenAI 是 `prompt_tokens / completion_tokens`，Google 是 `prompt_token_count / (candidates_token_count + thoughts_token_count)`。
 3. **少一把金鑰就整個停掉**：沒設金鑰的那家跳過就好。正式上線時也一樣，一家連不上，其他家還要能回答。
 4. **沒記下等待時間**：跑完才想比誰快，已經來不及。正式上線後，可以靠這個數字決定先問哪一家。
 

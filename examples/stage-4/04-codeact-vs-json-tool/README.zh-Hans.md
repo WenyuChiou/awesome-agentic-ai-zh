@@ -27,7 +27,9 @@
 <a id="怎么跑--两条路径"></a>
 ## 怎么跑 — 两种版本
 
-> ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 离线测试 `test.py` 和 `test_anthropic.py` 都不用启动 Docker。要运行本地版或云端版，先启动 Docker，确认 `docker version` 成功。接着运行 `test_docker_smoke.py` 检查容器。
+> ⚠️ **每个练习都需要单独的 Python 3.11 虚拟环境（`.venv`）。** 不同框架可能需要不同版本的依赖包。请只安装这道题的 `requirements.txt`，不要合并其他练习的依赖清单。
+
+离线测试 `test.py` 和 `test_anthropic.py` 都不用启动 Docker。要运行本地版或云端版，先启动 Docker，确认 `docker version` 成功。接着运行 `test_docker_smoke.py` 检查容器。
 >
 > 模型写的程序只能在容器里运行，别直接在主机上运行。这个示例容器仍可能联网，请把密码和私密数据留在容器外。
 
