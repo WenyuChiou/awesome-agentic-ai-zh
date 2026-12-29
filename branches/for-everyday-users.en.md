@@ -12,7 +12,7 @@
 <a id="use-cases-life-scenarios--how-ai-helps"></a>
 ## 📌 What this path helps you do
 
-“Does 2 p.m. work?” You’re free. Then you remember to check with the instructor.
+“<mark class="aaz-mail-client">Does 2 p.m. work?</mark>” You’re free. Then you remember to check with the instructor.
 
 A **personal agent** like Meta Muse or Grok Bot can help you reply. Any chat app works for this fictional exchange.
 
@@ -123,7 +123,7 @@ What time can we offer?
 Is there a fee? Why?
 ```
 
-**You can offer 13:00–14:00.** At 2 p.m. the instructor would miss the first part of the class. Clause 4 says this change is free. Keep the original booking until you’ve agreed on a new time.
+**You can offer 13:00–14:00.** At 2 p.m. the instructor would miss the first part of the class. Clause 4 says <mark class="aaz-mail-keep">this change is free</mark>. Keep the original booking until you’ve agreed on a new time.
 
 ### Do I have to check my calendar by hand every time?
 
@@ -186,7 +186,7 @@ Compare the answer with your calendar. Disconnect it in settings and ask again i
 
 Ask for a polite reply and you might get this in seconds.
 
-> Regarding your request to reschedule, kindly confirm your availability between 1 and 2 p.m.
+> Regarding your request to reschedule, <mark class="aaz-mail-check">kindly confirm your availability</mark> between 1 and 2 p.m.
 
 It’s polite, but it reads like a formal notice. How do you usually ask Yi-an about a time?
 
@@ -194,11 +194,11 @@ It’s polite, but it reads like a formal notice. How do you usually ask Yi-an a
 
 **Arranging the last class**
 
-> Hi Yi-an, would Thursday at 10 a.m. work for you and the team?
+> Hi Yi-an, would Thursday at 10 a.m. <mark class="aaz-mail-keep">work for you and the team?</mark>
 
 **Adding a class**
 
-> Hi Yi-an, there’s a fee for the extra class. I’ve attached the quote.
+> Hi Yi-an, there’s a fee for the extra class. <mark class="aaz-mail-check">I’ve attached the quote</mark>.
 
 “Would that work for you and the team?” fits here. The old quote was for an extra class. For rescheduling, check the contract in A2.
 
@@ -248,7 +248,7 @@ the quote.”
 
 > Hi Yi-an,
 >
-> We can’t do 2 p.m. on January 8. Would 1 to 2 p.m. work for you and the team? There’s no fee for the change.
+> We can’t do 2 p.m. on January 8. Would 1 to 2 p.m. <mark class="aaz-mail-keep">work for you and the team?</mark> There’s no fee for the change.
 >
 > Thanks!<br>
 > Jiating Chen | Muchuan Education
@@ -280,7 +280,7 @@ If your app supports Skills, see [where to save one](#product-settings). [The Cl
 <a id="a4--how-do-you-plan-one-dinner-from-start-to-finish"></a>
 ## A4 · Can we move the class?
 
-Imagine you reviewed and sent the draft from A3. Yi-an writes back, “One works. Please go ahead.” While you were waiting, another meeting landed on the instructor’s calendar.
+Imagine you reviewed and sent the draft from A3. Yi-an writes back, “<mark class="aaz-mail-client">One works. Please go ahead.</mark>” While you were waiting, another meeting landed on the instructor’s calendar.
 
 ```text
 Yi-an agreed to 1 p.m.

@@ -147,6 +147,22 @@ def test_developer_identity_and_surface_are_visibly_distinct(
 
 
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+def test_reply_examples_highlight_prose_without_changing_copyable_prompts(suffix):
+    text = (ROOT / f"branches/for-everyday-users{suffix}.md").read_text(encoding="utf-8")
+    flags = code_line_flags(text)
+    for line, in_code in zip(text.split("\n"), flags, strict=True):
+        if in_code:
+            assert "<mark" not in line and "</mark>" not in line
+
+    # A3 contrasts the old fee and the wording reused in the new reply.
+    a3 = text.split('id="make-a-skill"', 1)[1].split('id="build-a-workflow"', 1)[0]
+    phrases = re.findall(r'^> [^\n]*?<mark class="aaz-mail-(\w+)">([^<>]+)</mark>', a3, re.M)
+    assert [kind for kind, _ in phrases] == ["check", "keep", "check", "keep"]
+    assert all(0 < len(phrase) <= 40 for _, phrase in phrases)
+    assert text.count('<mark class="aaz-mail-client">') == 2
+
+
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
 def test_everyday_catalog_is_compact_complete_and_visible(suffix: str) -> None:
     text = (ROOT / f"branches/for-everyday-users{suffix}.md").read_text(encoding="utf-8")
     table = compact_catalog(text)
