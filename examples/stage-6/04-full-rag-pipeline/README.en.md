@@ -29,7 +29,7 @@
 - ★★★★★ [OpenAI Retrieval official guide](https://developers.openai.com/api/docs/guides/retrieval): first-party approach to managed vector stores and search.
 - ★★★★★ [LlamaIndex RAG official tutorial](https://docs.llamaindex.ai/en/stable/understanding/rag/): breaks down ingestion, indexing, and querying.
 - ★★★★★ [LangChain RAG official tutorial](https://docs.langchain.com/oss/python/langchain/rag): compares two-step RAG against agentic RAG.
-- ★★★★☆ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): a fuller course on RAG pipelines.
+- ★★★★☆ [hello-agents](https://github.com/datawhalechina/hello-agents) walks through building a document Q&A assistant in **Section 8.4**. You can trace the answer back to the cited passage to see if it mentions that policy.
 
 <sub>Data verified: 2026-08-30 UTC.</sub>
 
@@ -48,31 +48,56 @@ python starter.py
 
 The model runs locally, so the API cost is **$0**.
 
+Look at the vacation question first. `contexts retrieved` gives you a count. To see what the model read, add `print(result['contexts'])` just above the line that prints the answer in `starter.py`, with the same indentation. Does the answer include the detail in `Vacation Policy` that the 15 days of paid vacation per year apply to full-time employees?
+
 <details markdown="1">
 <summary>Cloud version (Anthropic)</summary>
 
+The example asks two questions. The cost includes both input and output tokens from both calls.
+
+The default model is `claude-haiku-4-5`. At [standard rates](https://platform.claude.com/docs/en/about-claude/pricing), a million input tokens cost US$1 and a million output tokens cost US$5.
+
+For a dedicated practice account, consider setting a low [monthly spending limit](https://platform.claude.com/docs/en/api/rate-limits), such as US$1 if your account allows it. On a shared account, check the budget with the administrator first. Changing the limit can affect everyone.
+
+<small>Model and rates checked · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
-$env:ANTHROPIC_API_KEY = Read-Host "Anthropic API key"
-python starter_anthropic.py
 ```
 
-Run the lines one at a time. On macOS or Linux, replace the second line with `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`, paste the key, and press Enter. Nothing shows on screen; that is normal.
+Choose the command for your shell. At the prompt, paste your key and press Enter. Your input stays hidden.
 
-The default model is `claude-haiku-4-5`. Current standard pricing is **$1** per million input tokens and **$5** per million output tokens; actual cost is computed from token usage:
+**PowerShell**
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>How do I set a key in Bash on macOS or Linux?</summary>
+
+On a Mac, type `bash` and press Enter to start Bash.
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+</details>
+
+Run the exercise in the same terminal.
+
+```powershell
+python starter_anthropic.py
+```
 
 ```text
 cost = input tokens ÷ 1,000,000 × 1
      + output tokens ÷ 1,000,000 × 5
 ```
 
-Check the [official Anthropic pricing page](https://platform.claude.com/docs/en/about-claude/pricing) again before running it, and set a small usage cap.
-
-<small>Price checked · 2026-12-23 UTC</small>
-
 </details>
 
-**Total C2 budget**: Running the local version of all five exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud versions are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
+**What do the five C2 exercises cost?** Running all five locally costs **$0** in model API fees. You still need time for downloads, disk space and electricity. If you want to try a cloud version, start with one exercise and check what you spent on embeddings or model replies before deciding whether to continue.
 
 ## ✅ Full check without hitting the API
 
@@ -81,7 +106,7 @@ python test.py
 python test_anthropic.py
 ```
 
-The tests swap out the LLM and the embedding model — no downloads, no charges — but still confirm the context actually made it into the prompt.
+The tests use simulated replies and embeddings to check that the passages reach the prompt. They require no model download or API fees. Check a real model’s answer against the source separately.
 
 ## The four steps of RAG
 
@@ -109,7 +134,7 @@ Answer only from the provided context.
 If the context doesn't have the answer, say clearly that you don't know.
 ```
 
-This cuts down on made-up answers, but doesn't guarantee zero hallucination. A production system also needs no-answer tests, citations, output validation, and manual spot checks.
+Try a question the document leaves unanswered, such as “What time does the workday start?” The model should say the document doesn’t specify. It can still invent details, so check citations, validate outputs and arrange human spot checks before relying on it.
 
 <details markdown="1">
 <summary>Common pitfalls and next steps</summary>

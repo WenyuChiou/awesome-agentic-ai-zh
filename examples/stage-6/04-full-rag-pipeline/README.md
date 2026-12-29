@@ -29,7 +29,7 @@
 - ★★★★★ [OpenAI Retrieval 官方指南](https://developers.openai.com/api/docs/guides/retrieval)：受管 vector store 與搜尋的第一手做法。
 - ★★★★★ [LlamaIndex RAG 官方教學](https://docs.llamaindex.ai/en/stable/understanding/rag/)：拆解 ingestion、index、query。
 - ★★★★★ [LangChain RAG 官方教學](https://docs.langchain.com/oss/python/langchain/rag)：比較 two-step 與 agentic RAG。
-- ★★★★☆ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：較完整的 RAG 流水線教材。
+- ★★★★☆ [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **8.4 節** 帶你做一個文件問答助手。你可以從答案往回找，看看引用的段落有沒有提到那條規定。
 
 <sub>資料查核：2026-08-30 UTC。</sub>
 
@@ -48,31 +48,56 @@ python starter.py
 
 模型在本機執行，API 費用是 **$0**。
 
+先看休假那一題。`contexts retrieved` 只列出找回幾段。想知道模型看到了什麼？可以在 `starter.py` 找到印出答案的那一行。在它前面加上 `print(result['contexts'])`，兩行的縮排要一樣。對照 `Vacation Policy` 的原文，看看回答有沒有說清楚每年 15 天帶薪假適用於全職員工。
+
 <details markdown="1">
 <summary>雲端版（Anthropic）</summary>
 
+這題會問模型兩個問題。估算費用時，兩次的輸入和輸出都要算進去。
+
+這題預設用 `claude-haiku-4-5`。按[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)，每百萬個輸入 token 收 1 美元，每百萬個輸出 token 收 5 美元。
+
+如果這個帳戶只用來練習，建議先設較低的[每月支出上限](https://platform.claude.com/docs/en/api/rate-limits)。例如帳戶允許的話，可以先設 1 美元。共用帳戶請先和管理員確認預算，以免調整上限影響其他人。
+
+<small>模型與費率查核 · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
-$env:ANTHROPIC_API_KEY = Read-Host "Anthropic API key"
-python starter_anthropic.py
 ```
 
-一行一行執行。macOS／Linux 把第二行換成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`，貼上金鑰再按 Enter。畫面不會顯示你貼的字，這是正常的。
+依你用的終端機選一組。看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
 
-預設模型是 `claude-haiku-4-5`。現行標準價格為每百萬輸入 token **$1**、輸出 token **$5**；實際費用依 token 用量計算：
+**PowerShell**
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>macOS／Linux 怎麼用 Bash 設定金鑰？</summary>
+
+用 Mac 的話，可以先輸入 `bash` 再按 Enter，切換到 Bash。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+</details>
+
+在同一個終端機視窗執行練習。
+
+```powershell
+python starter_anthropic.py
+```
 
 ```text
 費用 = 輸入 token ÷ 1,000,000 × 1
      + 輸出 token ÷ 1,000,000 × 5
 ```
 
-執行前請再看 [Anthropic 官方價格頁](https://platform.claude.com/docs/en/about-claude/pricing)，並設定小額使用上限。
-
-<small>價格查核 · 2026-12-23 UTC</small>
-
 </details>
 
-**C2 總預算**：五題的本機版全部跑完，API 費用仍是 **$0**（不含下載、磁碟與電費）。選跑雲端版時，費用依 embedding／輸入／輸出 token 實際用量計算；先設小額帳戶上限，成功跑一次就停。
+**C2 的五個練習要花多少錢？** 在自己的電腦上做完五題，模型 API 費用都是 **$0**，但要預留下載時間、硬碟空間和電費。想試雲端版，可以先選一題，看看把文字轉成向量或請模型回答花了多少錢，再決定要不要繼續。
 
 ## ✅ 不連 API 的完整檢查
 
@@ -81,7 +106,7 @@ python test.py
 python test_anthropic.py
 ```
 
-測試會替換 LLM 與 embedding，不下載模型、不扣款，但仍會確認 context 真的進入 prompt。
+測試用模擬的模型和向量確認程式有把段落放進提示詞。測試不下載模型、不扣款。真實模型的回答是否符合原文，還要另外核對。
 
 ## RAG 四步
 
@@ -109,7 +134,7 @@ answer = generate(query, contexts)
 如果 context 沒有答案，就清楚說不知道。
 ```
 
-這能降低亂答，但不能保證零 hallucination。正式系統還需要無答案測試、引用、輸出驗證與人工抽查。
+再試一題文件裡查不到的問題，例如「公司每天幾點上班？」理想的回答會說明文件沒寫。但模型有時會編出文件裡沒有的細節。正式使用時，還要核對引用、檢查回答並安排人工抽查。
 
 <details markdown="1">
 <summary>常見問題與下一步</summary>

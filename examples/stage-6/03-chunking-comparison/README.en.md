@@ -10,17 +10,17 @@
 
 ## 📌 Learning goals
 
-- Name the three cutting methods: **fixed-length**, **paragraph-based**, and **heading-aware**.
-- Know that **chunk size** and **overlap** change search results.
-- Fairly compare all three strategies on the same document and the same set of questions.
-- Block a bad `overlap` value that would hang the program.
+- Compare three ways to split text. You can use a fixed character count (**fixed-length**), paragraph breaks (**paragraph-based**) or headings (**heading-aware**).
+- See how passage length (**chunk size**) and the characters shared by adjacent passages (**overlap**) affect search results.
+- Try the same questions on the same document. Which method makes it easier to find the whole answer?
+- If each passage holds up to 200 characters, can two passages overlap by 200? See why the program rejects that setting.
 
 ## 🔑 Core terms
 
 | Core term | Plain meaning |
 |---|---|
 | **Chunk** | A small piece cut out of a long document |
-| **Chunk size** | The maximum size of each piece |
+| **Chunk size** | The maximum number of characters in a passage |
 | **Overlap** | Text repeated between two adjacent chunks, so a sentence doesn't get cut right in half |
 | **Retrieval** | Using a question to pull back the most useful passages |
 
@@ -29,7 +29,7 @@
 - ★★★★★ [LangChain text splitters official concepts page](https://docs.langchain.com/oss/python/integrations/splitters): start with the simple cutting methods.
 - ★★★★★ [LlamaIndex Semantic Splitter official API](https://docs.llamaindex.ai/en/stable/api_reference/node_parsers/semantic_splitter/): go deeper once you need semantic breakpoints.
 - ★★★★☆ [Unstructured official docs](https://docs.unstructured.io/): an entry point for parsing complex formats like PDF, DOCX, and HTML.
-- ★★★★☆ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): a fuller course on RAG chunking.
+- ★★★★☆ [hello-agents](https://github.com/datawhalechina/hello-agents) covers document splitting in **Section 8.3**. If an answer spans two passages, would a little overlap help?
 
 <sub>Data verified: 2026-08-30 UTC.</sub>
 
@@ -48,7 +48,7 @@ The first run may download a local embedding model; the API cost is **$0**.
 <details markdown="1">
 <summary>Optional version (preview: how this step feeds into Claude later)</summary>
 
-The chunking step only decides how to split a document — it doesn't care which model generates the final answer later. Running `starter_anthropic.py` here just shows you the same chunking code that will plug in, unchanged, right before the Claude generation step in [Exercise 4](../04-full-rag-pipeline/README.en.md). This step makes no API call, so the cost is **$0**.
+`starter_anthropic.py` also runs locally. It tries all three methods with a question about night market food and prints only the chunk counts. The API cost is **$0**. [Exercise 4](../04-full-rag-pipeline/README.en.md) splits a document by heading and gives the model the passages it retrieves.
 
 ```powershell
 python starter_anthropic.py
@@ -56,14 +56,14 @@ python starter_anthropic.py
 
 </details>
 
-**Total C2 budget**: Running the local version of all five exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud versions are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
+**What do the five C2 exercises cost?** Running all five locally costs **$0** in model API fees. You still need time for downloads, disk space and electricity. If you want to try a cloud version, start with one exercise and check what you spent on embeddings or model replies before deciding whether to continue.
 
 ```powershell
 python test.py
 python test_anthropic.py
 ```
 
-The tests only check the chunking logic — no model download.
+In `test.py`, `all pass` means the three splitting rules and the overlap checks passed. In `test_anthropic.py`, it means the optional example loaded. Neither test downloads a model. You still need the source text to see which method kept the answer together.
 
 ## Three cutting methods
 
@@ -71,7 +71,7 @@ The tests only check the chunking logic — no model download.
 |---|---|---|
 | **Fixed-length** | Cuts every N characters | Logs or chat transcripts with no clear format |
 | **Paragraph-based** | Cuts on blank lines | Articles with tidy paragraphs |
-| **Heading-aware** | Cuts on `#`, `##` headings | READMEs, wikis, specs |
+| **Heading-aware** | Splits at `#`, `##` or `###` headings | READMEs, wikis and specifications |
 
 ```python
 fixed = chunk_fixed(text, chunk_size=200, overlap=40)
@@ -85,11 +85,13 @@ headings = chunk_headings(text)
 0 <= overlap < chunk_size
 ```
 
-If `overlap` is equal to or greater than `chunk_size`, the next chunk never moves forward. The program now raises `ValueError` right away instead of letting it become an infinite loop.
+With 200 characters per passage and an overlap of 40, each new passage starts 160 characters later (200 − 40). An overlap of 200 would repeat the same passage forever. The program raises `ValueError`. For this example, you can choose any whole number from 0 to 199.
 
 ## How to judge which is better
 
-Don't just count chunks, and don't judge from one pretty example. Prepare real questions and check whether the passage holding the correct answer actually made it into the top-k.
+Find `How much does the MRT cost?` in the output of `starter.py`. The `Transit` section in `SAMPLE_DOC` quotes a fare of `NT$20-65`. Which method kept the MRT and its fare in the same chunk?
+
+You only see the first 80 characters of the highest-ranked chunk. If the fare is missing, change `best['chunk'][:80]` to `best['chunk']` and run the example again. The fare might be beyond the preview. To compare the three methods, ask the same questions and look at the highest-ranked `k` chunks (`top-k`) for each. This example keeps two (`k=2`). You can find both in `entry['top']`.
 
 | What to check | Ask yourself |
 |---|---|

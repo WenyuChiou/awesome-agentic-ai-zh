@@ -16,7 +16,9 @@
 
 ## 先跑不開 Server 的測試
 
-在專案的 `examples/stage-7/05-deploy` 資料夾開 PowerShell，直接複製。macOS／Linux 用[另一組指令](#macos-linux)。
+第一行用 `uv` 建立這題專用的 Python 3.11 環境。還沒裝過 `uv`，先照[環境準備](../../../resources/setup-guide.md#install-python)安裝，重開終端機後執行 `uv --version`，看看有沒有出現版本號。
+
+在 `examples/stage-7/05-deploy` 資料夾開啟 PowerShell，依序執行以下指令。macOS／Linux 請用[另一組指令](#macos-linux)。
 
 ```powershell
 uv venv --python 3.11 --seed .venv
@@ -27,8 +29,10 @@ uv venv --python 3.11 --seed .venv
 
 看到兩份 `🎉`，代表 200、422、429、502、503 與輸入界線都有離線測試。TestClient 不會開真實網路 port。
 
+**C4 的費用**　在本機做這一題或做完全部六題，模型 API 費用都是 **$0**。如果也試了雲端版，這一章的費用就是每次呼叫的費用總和，重跑的也算。
+
 <details markdown="1">
-<summary>本機版：用 Ollama 啟動 API</summary>
+<summary>本機版｜讓 FastAPI 把問題交給 Ollama</summary>
 
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
@@ -45,25 +49,36 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/chat `
   -Body '{"message":"請用一句話解釋 Agent。","max_tokens":100}'
 ```
 
-Ollama 不收模型 API 費，但硬體、電力和時間仍有成本。
+收到回覆後，先看 `answer` 是否回答了問題，再用 `request_id` 對照伺服器紀錄。Ollama 不收模型 API 費，硬體、電力和時間仍有成本。
 
 </details>
 
 <details markdown="1">
-<summary>雲端版：用 Anthropic 啟動 API</summary>
+<summary>雲端版｜讓 FastAPI 把問題交給 Anthropic</summary>
+
+如果本機版還在執行，可以先按 Ctrl+C 停下來。兩個版本都用連接埠 `8000`。接著可以用上面同一個問題試試雲端版。
+
+只查 `/health` 不會呼叫模型。每次把問題送到 `/chat` 並通過檢查後，程式才會請模型回答，按用量計費。
+
+這題預設用 `claude-haiku-4-5-20251001`。按[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)，每百萬個輸入 token 收 1 美元，每百萬個輸出 token 收 5 美元。
+
+如果這個帳戶只用來練習，建議先設較低的[每月支出上限](https://platform.claude.com/docs/en/api/rate-limits)。例如帳戶允許的話，可以先設 1 美元。共用帳戶請先和管理員確認預算，以免調整上限影響其他人。
+
+<small>模型與費率查核 · 2026-12-29 UTC</small>
+
+**PowerShell** 看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
 
 ```powershell
-$env:ANTHROPIC_API_KEY = "貼上你的金鑰"
-.\.venv\Scripts\python.exe -m uvicorn starter_anthropic:app --host 127.0.0.1 --port 8000
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-程式預設用 `claude-haiku-4-5-20251001`。Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn starter_anthropic:app --host 127.0.0.1 --port 8000
+```
 
 ```text
 估算費用 = (input_tokens × $1 / 1M) + (output_tokens × $5 / 1M)
 ```
-
-先在供應商 Console 設 `$1` spend limit。API 回覆裡的 input/output tokens 可用來估算，不要把短 Prompt 的固定金額寫成永久價格。
 
 </details>
 
@@ -90,10 +105,15 @@ curl -s -X POST http://127.0.0.1:8000/chat \
   -d '{"message":"請用一句話解釋 Agent。","max_tokens":100}'
 ```
 
-想用 Claude，先設定金鑰，再啟動另一個檔案，會依用量計費。
+想換成 Claude 試試看，可以在啟動本機版的終端機按 Ctrl+C，讓出連接埠 `8000`。設定金鑰並啟動雲端版後，再送一次上面的請求，會依用量計費。
+
+**Bash** 用 Mac 的話，可以先輸入 `bash` 再按 Enter，切換到 Bash。 看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
 
 ```bash
-export ANTHROPIC_API_KEY="貼上你的金鑰"
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 ./.venv/bin/python -m uvicorn starter_anthropic:app --host 127.0.0.1 --port 8000
 ```
 
@@ -104,7 +124,7 @@ export ANTHROPIC_API_KEY="貼上你的金鑰"
 - **Endpoint**：服務對外提供的一個入口，例如 `POST /chat`。
 - **Schema validation**：先檢查輸入形狀與範圍，不合規就回 422。
 - **Liveness** 用來確認程式還在執行。`/health` 裡的 `model` 只列出設定的模型名稱。
-- **Request ID**：一次請求的追蹤號碼；log 只記 ID，不記完整 Prompt。
+- **Request ID** 是每次請求的編號。你可以用它查到 `chat()` 這次花了多久。紀錄裡不會留下完整的提示詞。
 - **Non-root container**：container 內的程序不是系統管理員，能減少部分傷害。
 
 | 狀況 | HTTP code | 呼叫端怎麼做 |
@@ -118,7 +138,9 @@ export ANTHROPIC_API_KEY="貼上你的金鑰"
 
 ## 只改一件事
 
-把 `max_tokens` 改成 `1001` 送到 `/chat`。確認 FastAPI 回 422，而且模型完全沒有被呼叫。
+在本機版的 `/chat` 請求裡，把 `max_tokens` 從 `100` 改成 `1001`。上限是 `1000`，所以應該收到 `422`。可以在伺服器視窗核對狀態碼。
+
+**模型收到請求了嗎？** 兩份測試都有 `test_chat_rejects_excessive_max_tokens`。看到 `422`，只知道這份輸入被拒絕了。程式會不會已經問過模型？想確認呼叫次數，可以在 `test.py` 裡用 `patch("starter.agent_call")` 模擬模型呼叫。送出同一份請求後，用 `assert_not_called()` 確認呼叫次數為 0。
 
 ## 成功檢查
 
@@ -148,7 +170,7 @@ docker run --rm --read-only --tmpfs /tmp `
 ```powershell
 docker run --rm --read-only --tmpfs /tmp `
   -p 127.0.0.1:8000:8000 `
-  -e ANTHROPIC_API_KEY=$env:ANTHROPIC_API_KEY `
+  -e ANTHROPIC_API_KEY `
   stage7-agent-api `
   uvicorn starter_anthropic:app --host 0.0.0.0 --port 8000
 ```
@@ -166,7 +188,7 @@ docker run --rm --read-only --tmpfs /tmp \
 ```bash
 docker run --rm --read-only --tmpfs /tmp \
   -p 127.0.0.1:8000:8000 \
-  -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
+  -e ANTHROPIC_API_KEY \
   stage7-agent-api \
   uvicorn starter_anthropic:app --host 0.0.0.0 --port 8000
 ```
@@ -178,7 +200,7 @@ docker run --rm --read-only --tmpfs /tmp \
 </details>
 
 <details markdown="1">
-<summary>Production 還要補什麼、常見問題</summary>
+<summary>常見問題與上線前的準備</summary>
 
 - 對外服務先加 authentication、authorization、TLS 與 rate limit。
 - liveness 保持便宜；若需要 readiness，另做有 timeout 和快取的依賴檢查。
@@ -195,8 +217,8 @@ docker run --rm --read-only --tmpfs /tmp \
 - ⭐⭐⭐⭐⭐ [Dockerfile best practices](https://docs.docker.com/build/building/best-practices/)：建立較小、可更新且非 root 的 image。
 - ⭐⭐⭐⭐⭐ [Docker port publishing](https://docs.docker.com/engine/network/port-publishing/)：理解為什麼 `127.0.0.1:8000:8000` 比預設公開所有介面更保守。
 - ⭐⭐⭐⭐ [`awesome-harness-engineering`](https://github.com/ai-boost/awesome-harness-engineering)：需要更多 harness pattern 時使用。
-- ⭐⭐⭐⭐⭐ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：章節式 Agent production 背景。
+- ⭐⭐⭐⭐⭐ [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **13.1 節** 用旅行助手介紹 FastAPI。從使用者送出問題開始，看看哪個步驟負責檢查收到的資料。
 
 完整清單見 [C4 精選 Projects](../../../stages/07-multi-agent-production.md#-精選-projects)。
 
-<small>模型、價格、套件、部署文件與連結查核：2026-08-28 UTC。</small>
+<small>套件、部署文件與連結查核：2026-08-28 UTC。</small>
