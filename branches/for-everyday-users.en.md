@@ -67,8 +67,8 @@ I’m Jiating. My client
 sent this email.
 
 Hi Jiating,
-We have a meeting at
-3 p.m. on Friday,
+I now have a meeting
+at 3 p.m. on Friday,
 January 8. Could we
 move our online class
 from 3 p.m. to 2 p.m.?

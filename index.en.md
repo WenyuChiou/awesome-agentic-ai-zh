@@ -113,7 +113,7 @@ Stages 0–3 are the shared foundation. Choose A to hand over small tasks on you
 
 ## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> First: what is an AI agent?
 
-An **AI Agent** uses tools to work toward a goal. From each result, it picks the next step. It can keep going, try another approach or stop and ask you.
+An **AI Agent** uses tools to reach a goal. Each result guides its next step. It can keep going, try another approach or stop and ask you.
 
 Rain changed your plans? It can check museum hours and prices. With permission to buy tickets, it should still ask first.
 

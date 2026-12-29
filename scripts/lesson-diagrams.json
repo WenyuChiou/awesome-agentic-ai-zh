@@ -5,21 +5,21 @@
    "sub": "挑一個練習就好，不用等到最後一章",
    "nameSize": 26,
    "taskSize": 21,
-   "roles": [["研究人員", "核對文獻回顧<br>裡的一個數字"], ["開發者", "改一句專案說明<br>比對前後差異"], ["教師", "設計 15 分鐘的<br>影子實驗"], ["知識工作者", "把會議紀錄<br>整理成待辦清單"], ["日常使用者", "把一則訊息<br>寫成提醒草稿"]]
+   "roles": [["研究人員", "核對文獻回顧<br>裡的一個數字"], ["開發者", "改一句專案說明<br>比對前後差異"], ["教師", "設計 15 分鐘的<br>影子實驗"], ["知識工作者", "把會議紀錄<br>整理成待辦清單"], ["日常使用者", "讀一封改期信<br>找出兩個問題"]]
   },
   "en": {
    "title": "What would you like to try first?",
    "sub": "Pick one exercise. No need to wait for the last chapter",
    "nameSize": 23.5,
    "taskSize": 20,
-   "roles": [["Researchers", "Check one number in a literature review"], ["Developers", "Edit one line and see what changed"], ["Teachers", "Plan a 15-minute shadow experiment"], ["Knowledge workers", "Turn notes into<br>a to-do list"], ["Everyday<br>users", "Turn a message<br>into a reminder"]]
+   "roles": [["Researchers", "Check one number in a literature review"], ["Developers", "Edit one line and see what changed"], ["Teachers", "Plan a 15-minute shadow experiment"], ["Knowledge workers", "Turn notes into<br>a to-do list"], ["Everyday<br>users", "Spot two questions in a rescheduling email"]]
   },
   "zh-Hans": {
    "title": "你想先试哪件事？",
    "sub": "挑一个练习就好，不用等到最后一章",
    "nameSize": 26,
    "taskSize": 21,
-   "roles": [["研究人员", "核对文献综述<br>里的一个数字"], ["开发者", "改一句项目说明<br>对比修改前后"], ["教师", "设计 15 分钟的<br>影子实验"], ["知识工作者", "把会议记录<br>整理成待办清单"], ["日常用户", "把一条消息<br>写成提醒草稿"]]
+   "roles": [["研究人员", "核对文献综述<br>里的一个数字"], ["开发者", "改一句项目说明<br>对比修改前后"], ["教师", "设计 15 分钟的<br>影子实验"], ["知识工作者", "把会议记录<br>整理成待办清单"], ["日常用户", "读一封改期邮件<br>找出两个问题"]]
   }
  },
  "dinner-workflow": {

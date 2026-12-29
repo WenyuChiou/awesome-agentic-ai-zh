@@ -210,7 +210,7 @@ description: >-
 
 `>-` 只是讓說明可以換行寫。有些助手能在對話裡幫你存，有些要上傳檔案。還沒有這個功能的話，可以把步驟清單存在手機筆記，要用時再貼。
 
-想再試？換一道菜，看清單還對不對。路線 A 的 [A3](../branches/for-everyday-users.md#make-a-skill) 會自己做一張。
+換道菜試試，清單還對嗎？到了 [A3](../branches/for-everyday-users.md#make-a-skill)，你也可以把回信的步驟寫成技能。
 
 **用別人分享的 Skill 前，建議先打開看過。** 就像陌生人給的食譜，裡面寫什麼，助手都可能照做。
 
@@ -246,7 +246,7 @@ description: >-
 
 想用手機辦事、請助手改檔案，還是自己寫程式？選一件你想做的事就好。
 
-- **[路線 A · 用 Personal Agent](../branches/for-everyday-users.md)**　現成的個人助手，用手機就能做，約 2 週。選連接器、管好權限，把常做的事存成 Skill。最後串出「約一次聚餐」。
+- **[路線 A · 用 Personal Agent](../branches/for-everyday-users.md)**　用手機就能練，約 2 週。客戶想改期，你可以查空檔、核對費用，再把回信的步驟存成 Skill。
 - **[路線 B · 用 Coding Agent](../tracks/cli/A1-cli-intro.md)**　要用電腦，不用先會寫程式，約 8–10 週。請助手改檔、跑測試、接工具。最後把一個需求做到可以合併。
 - **[路線 C · 自己做 Agent](03-tool-use-and-hello-agent.md)**　要用電腦，也要寫 Python，約 16–22 週。自己決定每一步何時跑、何時停。第一次寫程式，建議先看[開發前準備](../resources/first-python.md#developer-tools)。
 

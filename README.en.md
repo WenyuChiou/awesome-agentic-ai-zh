@@ -30,7 +30,7 @@ Use an **AI Agent**, edit with a **coding agent**, or build your own. Each track
 Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and [**free courses**](resources/courses.en.md).
 
 ## <img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> What is an AI agent?
-An **AI Agent** uses tools to work toward a goal. From each result, it picks the next step. It can keep going, try another approach or stop and ask you.
+An **AI Agent** uses tools to reach a goal. Each result guides its next step. It can keep going, try another approach or stop and ask you.
 
 Rain changed your plans? It can check museum hours and prices. With permission to buy tickets, it should still ask first.
 
@@ -180,7 +180,7 @@ They work together, not as layers.
 
 <a id="keep-going-by-who-you-are"></a>
 ### Choose an exercise for work or home
-![What would you like to try first? Five roles, one exercise each. Pick one.](resources/diagrams/branch-decision-tree.en.svg)
+![Five roles, one exercise each. You can start with any of them.](resources/diagrams/branch-decision-tree.en.svg)
 
 <details class="readme-fold" markdown="1">
 <summary>Five exercises</summary>
@@ -288,7 +288,7 @@ Use the text to explain any mistakes.
 
 <a id="-support-and-contact"></a>
 ## <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Support and contact
-Stars and issues welcome.
+Always free under MIT. Stars and issues welcome.
 
 [Buy Me a Coffee](https://buymeacoffee.com/wenyuchiou) (voluntary, no perks) · [Corporate or conditional offers](mailto:wenyuchiou1234@gmail.com?subject=Sponsorship%20and%20collaboration) · [Terms](resources/sponsorship.en.md)
 

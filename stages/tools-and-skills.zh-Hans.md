@@ -210,7 +210,7 @@ description: >-
 
 `>-` 只是让说明可以换行写。有些助手能在对话里帮你存，有些要上传文件。还没有这个功能，可以把步骤清单存在手机笔记，要用时再贴。
 
-想再试？换一道菜，看清单还对不对。路线 A 的 [A3](../branches/for-everyday-users.zh-Hans.md#make-a-skill) 会自己做一张。
+换道菜试试，清单还对吗？到了 [A3](../branches/for-everyday-users.zh-Hans.md#make-a-skill)，你也可以把回邮件的步骤写成技能。
 
 **用别人分享的 Skill 前，建议先打开看过。** 就像陌生人给的食谱，里面写什么，助手都可能照做。
 
@@ -246,7 +246,7 @@ description: >-
 
 想用手机办事、请助手改文件，还是自己写程序？选一件你想做的事就好。
 
-- **[路线 A · 用 Personal Agent](../branches/for-everyday-users.zh-Hans.md)**　现成的个人助手，用手机就能做，约 2 周。选连接器、管好权限，把常做的事存成 Skill。最后串出“约一次聚餐”。
+- **[路线 A · 用 Personal Agent](../branches/for-everyday-users.zh-Hans.md)**　用手机就能练，约 2 周。客户想改期，你可以查空闲时间、核对费用，再把回邮件的步骤存成 Skill。
 - **[路线 B · 用 Coding Agent](../tracks/cli/A1-cli-intro.zh-Hans.md)**　要用电脑，不用先会写程序，约 8–10 周。请助手改文件、跑测试、接工具。最后把一个需求做到可以合并。
 - **[路线 C · 自己做 Agent](03-tool-use-and-hello-agent.zh-Hans.md)**　要用电脑，也要写 Python，约 16–22 周。自己决定每一步何时跑、何时停。第一次写程序，建议先看[开发前准备](../resources/first-python.zh-Hans.md#developer-tools)。
 
