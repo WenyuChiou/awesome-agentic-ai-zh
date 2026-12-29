@@ -59,6 +59,14 @@ def test_release_notes_are_trilingual_mirrors() -> None:
     for change in manifest["changes"]:
         for locale in rm.LOCALES:
             assert change[locale] in rendered
+    sections = rendered.partition("\n---\n")[0].split("\n## ")[1:]
+    for section, label in zip(sections, ("來源", "来源", "source"), strict=True):
+        expected = [
+            (f"{label} {index}", url)
+            for change in manifest["changes"]
+            for index, url in enumerate(change["links"], start=1)
+        ]
+        assert re.findall(r"\[([^\]]+)\]\((https://[^)]+)\)", section) == expected
     link_counts = Counter(link for change in manifest["changes"] for link in change["links"])
     for link, count in link_counts.items():
         assert rendered.count(f"]({link})") == count * len(rm.LOCALES)
@@ -78,19 +86,17 @@ def test_current_model_reference_keeps_public_api_ids(locale: str) -> None:
 @pytest.mark.parametrize("locale", rm.LOCALES)
 def test_current_notes_cover_the_release_window(locale: str) -> None:
     notes = rm.validate_notes_manifest()
-    assert notes["release_version"] == "v2026.12.28"
+    assert notes["release_version"] == "v2026.12.29"
     expected_changes = [
-        ("practice-with-ai", (525,), ("番茄",) if locale != "en" else ("tomatoes",)),
-        ("verify-a-paper", (524,), ("51.5%", "Crossref", "DOI", "Google Scholar")),
-        ("check-the-tool", (526,), ("B4", "B5", "C4")),
-        ("mobile-reading", (527,), ("900",)),
-        ("search-by-language", (513,), ("Claude",)),
-        ("share-the-map", (515,), ("Personal Agent", "Coding Agent")),
-        ("local-models-and-tools", (518,), ("Rapid-MLX", "Apple Silicon", "cli-printing-press", "Skill", "MCP", "1,000")),
-        ("december-models", (520, 525), ("hy4-flash", "2026-12-28 UTC", "Gemini Decision 2", "Hy4.1 Flash", "GLM-5.4", "MiniMax M3.1 Flash", "TokenHub", "MiMo")),
-        ("check-from-your-phone", (520,), ("B5", "Claude Code", "Codex", "Antigravity")),
-        ("review-agent-work", (520, 521), ("Codex CLI", "C4", "OpenAI Agents API", "Outcomes")),
-        ("pages-upload", (491,), ("upload-pages-artifact", "5.0.1", "GitHub Pages")),
+        ("reply-to-a-client", (532,), ("A1", "A4")),
+        ("review-a-code-change", (534,), ("B1", "shopping.py", "shoping.py")),
+        ("check-the-tool-result", (535,), ("C1", "32", "89.6")),
+        ("find-the-next-exercise", (536,), ("A1",)),
+        ("remember-a-preference", (537,), ("Stage 3", "Skill")),
+        ("check-the-original", (538,), ("51.5%",)),
+        ("compare-model-usage", (539,), ("Stage 1", "token")),
+        ("check-a-delivery-date", (540,), ("Q28",)),
+        ("estimate-cloud-costs", (541,), ("C1", "API")),
     ]
     assert [change["id"] for change in notes["changes"]] == [row[0] for row in expected_changes]
     for change, (_, prs, terms) in zip(notes["changes"], expected_changes, strict=True):
@@ -98,7 +104,7 @@ def test_current_notes_cover_the_release_window(locale: str) -> None:
             assert term.lower() in change[locale].lower(), (locale, change["id"], term)
         assert change["links"] == [
             f"https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/{pr}" for pr in prs
-        ] + (["https://cloud.tencent.com/document/product/1823/130051"] if change["id"] == "december-models" else [])
+        ]
 
 
 def test_validate_version_uses_utc_date(monkeypatch: pytest.MonkeyPatch) -> None:

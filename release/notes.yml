@@ -1,116 +1,93 @@
 schema_version: 1
-release_version: v2026.12.28
+release_version: v2026.12.29
 changes:
-- id: practice-with-ai
-  category: learning
+- id: reply-to-a-client
+  category: track-a
   zh-TW: >-
-    你可以從番茄炒蛋開始。家裡有蛋，還要買什麼？換成家裡只有番茄，看看助手會不會跟著改清單。下回開新對話，可以帶著題目、原來的情境和筆記接著練。
+    客戶想把課改到下午兩點。你有空，講師呢？A1 到 A4 用同一封信，帶你查時間和合約、參考舊信寫回覆。用手機就能練，不必連上信箱。
   zh-Hans: >-
-    你可以从番茄炒蛋开始。家里有鸡蛋，还要买什么？换成家里只有番茄，看看助手会不会跟着改清单。下次打开新对话，可以带着题目、原来的情境和笔记接着练。
+    客户想把课改到下午两点。你有空，讲师呢？A1 到 A4 用同一封邮件，带你查时间和合同、参考以前的邮件写回复。用手机就能练，不用连接邮箱。
   en: >-
-    Try making scrambled eggs with tomatoes. If you already have eggs, what do you need to buy? See how the assistant changes the list when you only have tomatoes. You can bring the question, original scenario and notes into a new chat to continue.
+    A client wants to move a class to 2 p.m. You’re free, but is the instructor? In A1 through A4, you’ll follow one email, check schedules and the contract, and use past messages to draft a reply. You can practice on your phone without connecting your inbox.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/525
-- id: verify-a-paper
-  category: research
-  zh-TW: >-
-    論文裡的 51.5% 是在算什麼？你可以先用 Crossref 核對篇名、作者和年份，再回到原文看作者怎麼算。手邊沒有 DOI，也可以用 Google Scholar 搜尋篇名和作者。
-  zh-Hans: >-
-    论文里的 51.5% 是在算什么？你可以先用 Crossref 核对标题、作者和年份，再回到原文看作者怎么算。手头没有 DOI，也可以用 Google Scholar 搜索标题和作者。
-  en: >-
-    What does 51.5% measure in the paper? You can check its title, authors and year against Crossref, then see how the authors calculated the figure. Without a DOI, you can search Google Scholar by title and author.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/524
-- id: check-the-tool
-  category: practice
-  zh-TW: >-
-    在 B4，你可以從紀錄看出食譜工具有沒有拒絕讀取日記。這次被擋下來，還不能確定其他工具也會拒絕。讀完共用章節的自我檢查，可以接著讀 B5 或 C4。
-  zh-Hans: >-
-    在 B4，你可以从记录看出食谱工具有没有拒绝读取日记。这次被拦下来，还不能确定其他工具也会拒绝。读完共用章节的自我检查，可以接着读 B5 或 C4。
-  en: >-
-    In B4, the log shows whether the recipe tool refused to read a diary. A blocked request tells you nothing about other tools’ permissions. After the self-check in the shared chapter, you can continue to B5 or C4.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/526
-- id: mobile-reading
-  category: reading
-  zh-TW: >-
-    手機上的模型詳表改成上下排列，學習指南也有圖示方便找練習。在結業專題裡，你會比較兩份報價。其中一家便宜 900 元，但只說今天出貨，還不能確定會準時送達。
-  zh-Hans: >-
-    手机上的模型详情表改成上下排列，学习指南也有图标方便找练习。在结业项目里，你会比较两份报价。其中一家便宜 900 元，但只说今天发货，还不能确定会准时送达。
-  en: >-
-    Model details stack vertically on phones, and icons help you find exercises in the study guide. In the capstone, one quote is 900 less than the other, but the supplier only promises to ship today. Will it arrive in time? You still need to check.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/527
-- id: search-by-language
-  category: search
-  zh-TW: >-
-    在文件站搜尋 Claude，會優先顯示你正在讀的語言。只有找不到結果時，才會列出其他語言的頁面。切換語言也能留在同一章。
-  zh-Hans: >-
-    在文档站搜索 Claude，会优先显示你正在读的语言。只有找不到结果时，才会列出其他语言的页面。切换语言也能留在同一章。
-  en: >-
-    Search the docs for Claude and you’ll see results in the language you’re reading. Other languages appear only if there are no matches in yours. Switching languages keeps you in the same chapter.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/513
-- id: share-the-map
-  category: roadmap
-  zh-TW: >-
-    分享網站時，新的預覽圖把三條路線和預估時間放在一起。朋友一眼就能比較 A 用 Personal Agent、B 用 Coding Agent 和 C 自己做 Agent。
-  zh-Hans: >-
-    分享网站时，新的预览图把三条路线和预计时间放在一起。朋友一眼就能比较 A 用 Personal Agent、B 用 Coding Agent 和 C 自己做 Agent。
-  en: >-
-    The new link preview shows all three tracks and their time estimates side by side. Compare using a personal agent (A), using a coding agent (B) and building your own agent (C).
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/515
-- id: local-models-and-tools
-  category: projects
-  zh-TW: >-
-    想在 Apple Silicon Mac 跑本機模型，可以參考 Rapid-MLX。想把公開 API 做成命令列工具、Skill 或 MCP 伺服器，可以看 cli-printing-press。新推薦的第三方 GitHub 專案在審查時須有至少 1,000 stars，也要有教學價值。官方文件、標準規格、模型卡和無可替代的原始來源不受星數限制。
-  zh-Hans: >-
-    想在 Apple Silicon Mac 上运行本地模型，可以参考 Rapid-MLX。想把公开 API 做成命令行工具、Skill 或 MCP 服务器，可以看 cli-printing-press。新推荐的第三方 GitHub 项目在审核时须有至少 1,000 stars，也要有教学价值。官方文档、标准规范、模型卡和不可替代的原始来源不受星数限制。
-  en: >-
-    Explore Rapid-MLX to run models locally on an Apple Silicon Mac. See how cli-printing-press turns a public API into a command-line tool, a Skill or an MCP server. New third-party GitHub repositories need at least 1,000 stars at review time and a clear teaching purpose. The star threshold exempts official documentation, standards, model cards and irreplaceable primary sources.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/518
-- id: december-models
-  category: models
-  zh-TW: >-
-    Stage 1 更新了價格和授權資訊。想從固定選項中挑答案，可以看 Gemini Decision 2。想自己跑模型，可以比較 Hy4.1 Flash、GLM-5.4 和 MiniMax M3.1 Flash 的權重與使用條件。騰訊 TokenHub 列出的 Hy4.1 Flash API 型號是 hy4-flash（2026-12-28 UTC 核對）。小米 MiMo 官網仍沒核對到，保留原查核日期。
-  zh-Hans: >-
-    Stage 1 更新了价格和许可信息。想从固定选项中挑答案，可以看 Gemini Decision 2。想自己运行模型，可以比较 Hy4.1 Flash、GLM-5.4 和 MiniMax M3.1 Flash 的权重与使用条件。腾讯 TokenHub 列出的 Hy4.1 Flash API 型号是 hy4-flash（2026-12-28 UTC 核对）。小米 MiMo 官网仍没核对到，保留原核查日期。
-  en: >-
-    Stage 1 updates pricing and licensing. See Gemini Decision 2 for choosing from fixed answers. For self-hosting, compare the weights and terms for Hy4.1 Flash, GLM-5.4 and MiniMax M3.1 Flash. Tencent TokenHub lists hy4-flash as the API ID for Hy4.1 Flash (checked 2026-12-28 UTC). We kept the earlier check date for Xiaomi MiMo because we couldn’t verify its site.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/520
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/525
-  - https://cloud.tencent.com/document/product/1823/130051
-- id: check-from-your-phone
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/532
+- id: review-a-code-change
   category: track-b
   zh-TW: >-
-    離開座位後，怎麼用手機看工作進度？B5 整理了 Claude Code、Codex 和 Antigravity 的官方步驟，還沒實機測試。遠端連回自己的電腦時，電腦要保持喚醒和連網。看不懂的指令先別核准。
+    照著說明操作，為什麼找不到檔案？原來 B1 買菜清單的說明檔把 `shopping.py` 寫成了 `shoping.py`。你可以請助手只改那一行，自己檢查後再試著還原。
   zh-Hans: >-
-    离开座位后，怎么用手机看工作进度？B5 整理了 Claude Code、Codex 和 Antigravity 的官方步骤，还没实际测试。远程连回自己的电脑时，电脑要保持唤醒和联网。看不懂的命令先别批准。
+    照着说明操作，为什么找不到文件？原来 B1 购物清单的说明文件把 `shopping.py` 写成了 `shoping.py`。你可以请助手只改那一行，自己检查后再试着还原。
   en: >-
-    Away from your desk? B5 covers the official steps for checking Claude Code, Codex and Antigravity from a phone. We haven’t tested them on a device. Keep the computer you connect to awake and online. Wait to approve a command until you understand it.
+    Why can’t you find the file when you follow the instructions? In B1’s shopping list exercise, the instructions misspell `shopping.py` as `shoping.py`. You can ask the assistant to fix just that line, check the change and try undoing it.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/520
-- id: review-agent-work
-  category: review
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/534
+- id: check-the-tool-result
+  category: track-c
   zh-TW: >-
-    助手替你做了哪些決定？B、C 的共用章節整理了一份研究和兩份指南，帶你練習怎麼檢查。Codex CLI 指南說明誰會收到核准請求。C4 介紹 OpenAI Agents API 的 Outcomes，讓你設定評審標準和檢查次數上限。
+    攝氏 32 度是華氏幾度？C1 讓你比較兩種工具說明。助手可能選對了工具，卻沒做換算。你可以從執行結果確認有沒有算出華氏 89.6 度。
   zh-Hans: >-
-    助手替你做了哪些决定？B、C 的共用章节整理了一份研究和两份指南，带你练习怎么检查。Codex CLI 指南说明谁会收到批准请求。C4 介绍 OpenAI Agents API 的 Outcomes，让你设置评审标准和检查次数上限。
+    摄氏 32 度是华氏几度？C1 让你比较两种工具说明。助手可能选对了工具，却没做换算。你可以从运行结果确认有没有算出华氏 89.6 度。
   en: >-
-    What did the agent decide for you? The chapter shared by B and C draws on one study and two guides to show how to check. The Codex CLI guide explains who gets approval requests. C4 covers setting criteria and a limit on checks with Outcomes in the OpenAI Agents API.
+    What’s 32 °C in Fahrenheit? C1 compares two tool descriptions. An assistant can pick the right tool without actually converting the temperature. Look for 89.6 °F in the result.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/520
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/521
-- id: pages-upload
-  category: docs
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/535
+- id: find-the-next-exercise
+  category: roadmap
   zh-TW: >-
-    文件站改用 upload-pages-artifact 5.0.1 將網站檔案交給 GitHub Pages 發布。你原本的書籤仍然能用。
+    做完 A1 的改期信練習，就能試著用助手比價。首頁有連結可以直接跳到結業專題。從舊書籤回到文件站時，也能看清楚章節標題。
   zh-Hans: >-
-    文档站改用 upload-pages-artifact 5.0.1 将网站文件交给 GitHub Pages 发布。你原来的书签仍然能用。
+    做完 A1 的改期邮件练习，就能试着用助手比价。首页有链接可以直接跳到结业项目。用旧书签回到文档站时，也能看清章节标题。
   en: >-
-    The docs site now uses upload-pages-artifact 5.0.1 to send the site files to GitHub Pages for publishing. Your bookmarks still work.
+    After the rescheduling email in A1, you can try comparing quotes with an assistant. The home page links straight to the capstone. When you open an old bookmark, the section heading stays visible below the site header.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/491
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/536
+- id: remember-a-preference
+  category: skills
+  zh-TW: >-
+    「我不吃辣」和「食材重量都用公克」有什麼不同？Stage 3 用晚餐說明什麼適合記成偏好、什麼適合寫成規則。買菜前先盤點食材、再列出缺的東西，這套步驟可以存成 Skill。
+  zh-Hans: >-
+    “我不吃辣”和“食材重量都用克”有什么不同？Stage 3 用晚餐说明什么适合记成偏好、什么适合写成规则。买菜前先看看家里有什么，再列出缺的食材，这套步骤可以存成 Skill。
+  en: >-
+    How does “I don’t eat spicy food” differ from “Use grams for ingredient weights”? Stage 3 uses dinner to explain preferences and rules. You can save the steps for checking what you have and listing what you need to buy as a Skill.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/537
+- id: check-the-original
+  category: practice
+  zh-TW: >-
+    論文裡的 51.5% 算的是題目還是句子？研究人員可以跟著範例回到原文找答案。整理會議紀錄時，也可以對照原話，看看助手有沒有把還沒決定的事列為待辦。
+  zh-Hans: >-
+    论文里的 51.5% 算的是问题还是句子？研究人员可以跟着示例回到原文找答案。整理会议记录时，也可以对照原话，看看助手有没有把还没决定的事列为待办。
+  en: >-
+    Does the paper’s 51.5% refer to questions or sentences? The research example shows where to check the original text. In the meeting notes exercise, you can check whether the assistant turned an open question into an action item.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/538
+- id: compare-model-usage
+  category: models
+  zh-TW: >-
+    問幾個模型同一個問題，哪個回得快？哪個比較省錢？Stage 1 的範例帶你看等待時間和輸入、輸出的 token 數，再用各家的單價估算費用。
+  zh-Hans: >-
+    问几个模型同一个问题，哪个回答得快？哪个更省钱？Stage 1 的示例带你看等待时间和输入、输出的 token 数，再用各家的单价估算费用。
+  en: >-
+    Which model answers the same question faster? Which costs less? The Stage 1 example shows you how to read response times and input and output token counts, then use each provider’s rates to estimate the cost.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/539
+- id: check-a-delivery-date
+  category: capstone
+  zh-TW: >-
+    廠商說「今天出貨」，你能答應同事明天一定收到嗎？結業專題用兩封信帶你核對報價 Q28。第二封信只補了到貨時間，價格沒變，更新原本的紀錄就好。
+  zh-Hans: >-
+    供应商说“今天发货”，你能答应同事明天一定收到吗？结业项目用两封邮件带你核对报价 Q28。第二封邮件只补充了到货时间，价格没变，更新原来的记录就好。
+  en: >-
+    If a supplier says “we’ll ship today,” can you promise a colleague delivery tomorrow? The capstone walks you through two emails about quote Q28. The second adds a delivery time without changing the price, so you can update the existing entry.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/540
+- id: estimate-cloud-costs
+  category: examples
+  zh-TW: >-
+    做雲端練習時，等終端機出現提示再貼上 API 金鑰，畫面上不會顯示金鑰。C1 用查天氣示範怎麼估算一次練習和整章的費用，重試也要算進去。
+  zh-Hans: >-
+    做云端练习时，等终端出现提示再粘贴 API 密钥，屏幕上不会显示密钥。C1 用查天气演示怎么估算一次练习和整章的费用，重试也要算进去。
+  en: >-
+    For cloud exercises, you can paste your API key when the terminal prompts you. The key stays hidden. The C1 weather example shows how to estimate costs for one run and the whole chapter, including retries.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/541
