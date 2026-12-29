@@ -717,7 +717,7 @@ def test_workflow_branch_and_capstone_requirements_are_visible(locale: str, page
     optional, coding_note, building_note = {
         "zh-TW": ("選修", "操作網頁是選修", "進階設計和操作網頁是選修"),
         "zh-Hans": ("选修", "操作网页是选修", "进阶设计和操作网页是选修"),
-        "en": ("optional", "Operate web pages is optional", "Advanced design and Operate web pages are optional"),
+        "en": ("optional", "Browser automation is optional", "Advanced design and browser automation are optional"),
     }[locale]
     picks = _section(text, f"\n### {optional.capitalize()}", "CAPSTONE.")
     for link in OPTIONAL_LINKS:

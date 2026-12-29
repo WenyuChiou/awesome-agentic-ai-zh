@@ -135,7 +135,7 @@ Stage 0–3 是共用基礎。想用手機交代小事，選 A。想請助手改
 
 接著[查講師的空檔和合約](branches/for-everyday-users.md#agent-permissions)，再[把回信的做法寫成 Skill](branches/for-everyday-users.md#make-a-skill)。等客戶回覆時，講師剛好多了一場會。[這時候該怎麼辦？](branches/for-everyday-users.md#build-a-workflow)
 
-[路線 A · 用助手比價](CAPSTONE.md#track-a-project)　做完 A1 就能開始，建議用電腦做。
+[路線 A · 用助手比價](CAPSTONE.md#track-a-project)　做完 A1 就能試。對照信件附件和 Excel 時，用電腦比較方便。
 
 </div>
 

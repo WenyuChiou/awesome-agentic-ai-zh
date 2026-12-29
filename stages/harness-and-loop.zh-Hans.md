@@ -58,7 +58,6 @@
 
 1. [Agent 安全入门](../resources/agent-security.zh-Hans.md)　先看“重要动作先问人”。
 2. [Claude Code 的 Agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop)　做一步、看结果，再决定下一步。
-3. [Anthropic：长时间工作的 Harness 怎么设计](https://www.anthropic.com/research/harness-design-long-running-apps)　选读。模型变强后，有些设计可以拿掉。
 
 ## 🛠 动手练习
 
@@ -83,7 +82,7 @@ git add .
 git commit -m "Start"
 ```
 
-**卡住了？**
+**运行测试或提交（commit）时报错了？**
 
 - 找不到 `python`：先回课程文件夹[激活 C1 的 `.venv`](../resources/setup-guide.zh-Hans.md#stage-3)，再用 `cd` 回到这里。
 - 看到 `Ran 0 tests`：先执行 `cd shopping-list`，进到里面那一层再跑。
@@ -397,6 +396,7 @@ else:
 - 想请另一个助手挑错，看[下一页](review-and-trim.zh-Hans.md#review)。
 - 想比较更多做法，到[进阶设计](07.5-advanced-agentic-concepts.zh-Hans.md)。
 - 想分工查资料，看 [B4 的 Subagent](05-claude-code-ecosystem.zh-Hans.md#track-b-start)。
+- 换了更强的模型，哪些步骤可以省？[Anthropic 的长时间任务示例](https://www.anthropic.com/research/harness-design-long-running-apps)介绍了他们怎么取舍。
 
 ## 🎯 精选 Projects
 

@@ -1426,8 +1426,7 @@ body :is(.md-header, .md-tabs) {
 /* A link opens the section first, so the title has to clear the top bar on its own. */
 .md-typeset .aaz-fold [id] { scroll-margin-block-start: 3.6rem; }
 /* Material jumps to the position of these empty links, ignoring scroll-margin. */
-.md-typeset .aaz-fold > summary > a#step-card:empty,
-.md-typeset:has(#reminder-practice) .aaz-fold > summary > a[id]:empty {
+.md-typeset .aaz-fold > summary > a[id]:empty {
   display: block;
   position: relative;
   inset-block-start: -4.6rem;

@@ -26,7 +26,7 @@ All three tracks start with the shared foundation, `Stage 0 → 1 → 2 → 3`, 
 - **Track B · Use a coding agent** · `B1 → B2 → B3 → B4 → Shared by B and C → B5`. After B5, you can do the same quote project.
 - **Track C · Build your own agent** · `C1 → C2 → C3 → Shared by B and C → C4`. Advanced design is optional. After C4, you can [build a quote comparison tool](CAPSTONE.en.md#track-b-project).
 
-Stuck at one of the stops? [Tell the author](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues), and say which step stopped you.
+If a step is confusing, [tell us](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues) where you were and what you were trying to do.
 
 <a id="2-improve-the-five-role-paths"></a>
 ### 2. Add more real examples to the role pages
@@ -36,10 +36,10 @@ Researchers, developers, teachers, knowledge workers and everyday users each get
 <a id="3-improve-setup-courses-cookbook-glossary-and-catalog"></a>
 ### 3. Make the reference pages easier to search
 
-- The setup guide helps you choose the web, a desktop app, an editor, the command line or the API. Installation comes after that.
-- The Cookbook shows the result first, then the first step you can copy.
-- The glossary explains each term in one sentence. Long examples are folded away.
-- The MCP and Skills list is grouped by use, and shows whether each project is still maintained.
+- The [setup guide](resources/setup-guide.en.md) walks you through choosing and setting up a web app, desktop app, editor, command line or API.
+- If you’d like to try an example, pick one from the [Cookbook](resources/cookbook.en.md).
+- Look up unfamiliar terms in the [glossary](resources/glossary.en.md).
+- Need to look something up or organize files? Browse the [tools and skills catalog](resources/mcp-skills-catalog.en.md) by task and check whether a project is still maintained.
 
 <a id="4-keep-repositories-and-volatile-facts-current"></a>
 ### 4. Check the listed projects every week

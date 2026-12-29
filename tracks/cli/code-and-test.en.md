@@ -215,7 +215,9 @@ When you’re done, run `git restore --staged --worktree -- shopping.py test_sho
 
 </details>
 
-## 🙋 Stuck? See which kind of problem it is
+<a id="-stuck-see-which-kind-of-problem-it-is"></a>
+
+## 🙋 Unexpected test results?
 
 - **It says `Ran 0 tests`.** You may not be in the `shopping-list` folder.
 - **`python` isn’t found.** Try `python3`, `py` or `uv run python`.

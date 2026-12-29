@@ -117,7 +117,7 @@ The venue and date are enough to look up hours. Before you hand over your itiner
 
 ## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Practice: Meal costs
 
-What did you spend on your trip? How much can you claim? Paste this into a new chat with your usual assistant. A free account is enough. No receipts or bank account needed.
+Filing expenses after a trip? If you correct lunch, will the total be right? Try this in a new chat. A free account works. No receipts or bank account needed.
 
 ```text
 Meals on my work trip

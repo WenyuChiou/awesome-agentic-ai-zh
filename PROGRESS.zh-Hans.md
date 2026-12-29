@@ -24,7 +24,7 @@
 - [ ] [**Stage 0 — 认识 AI 智能体**](stages/00-foundations.zh-Hans.md)　我能举例说明什么是个人助手，也用三笔餐费算出花了多少、能报销多少。
 - [ ] [**Stage 1 — 认识语言模型**](stages/01-llm-basics.zh-Hans.md)　我能解释为什么提到下雨，模型更容易想到雨伞，也知道去哪里查闭馆日期。
 - [ ] [**Stage 2 — 提示词设计**](stages/02-prompt-engineering.zh-Hans.md)　我用提示词安排过东京行程，改了一个条件，再核对结果。
-- [ ] [**Stage 3 — 工具、连接、技能与记忆**](stages/tools-and-skills.zh-Hans.md)　我能分清哪些事要用工具、连账号或先问我，也用过一次步骤卡。
+- [ ] [**Stage 3 — 工具、连接、技能与记忆**](stages/tools-and-skills.zh-Hans.md)　我知道助手什么时候要用工具、连接账号，什么时候该先问我。换一道菜，也能照着同一份步骤清单找出缺的食材。
 
 ---
 
@@ -72,7 +72,7 @@
 - [ ] **[B、C 共用](stages/harness-and-loop.zh-Hans.md)** 我能替自己的流程写好边界、检查和停下来的条件。
 - [ ] **[B、C 共用（第二页）](stages/review-and-trim.zh-Hans.md)** 我请另一个助手挑过错，也试过少写一句系统提示。
 - [ ] [**C4 — Agent 上线工程：可测、可看、可停、可恢复**](stages/07-multi-agent-production.zh-Hans.md)　我查得到每次执行的记录。没批准就不发布，重跑也不会多发一次。
-- [ ] [**B4 — 分工查资料（选修，和路线 B 共用）**](stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start)　我读了 5.5，说得出派另一个助手前要先看哪三件事。
+- [ ] [**B4 — 分工查资料（选自路线 B，在这里可选做）**](stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start)　请另一个助手查资料前，我知道要先确认哪三件事。
 - [ ] [**进阶设计（选修，B、C 共用）**](stages/07.5-advanced-agentic-concepts.zh-Hans.md)　我能说出多加一道检查值不值得。
 - [ ] [**操作网页与电脑（选修）**](stages/08-agent-interfaces.zh-Hans.md)　我知道哪些网页操作要先问我，也看得懂执行记录。
 

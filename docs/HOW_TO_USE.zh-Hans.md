@@ -49,7 +49,7 @@
 能举个例子，
 再出一道题让我试试吗？
 我想先自己回答，
-卡住时再请你提示我。
+需要提示时我会问你。
 ```
 
 如果想多练一道题，可以[请 AI 陪你练](../resources/study-plan.zh-Hans.md)。有 10 分钟就能练一步，有 20 分钟可以练两步。读到哪里，也可以记在[学习进度表](../PROGRESS.zh-Hans.md)。
@@ -92,8 +92,8 @@ python starter.py
 <a id="六步学习循环"></a>
 ### 改一行，看看结果有什么不同
 
-1. 在 `test.py` 里，`test_calculator_basic` 会检查计算器算得对不对。
-2. 还没改程序前，你可以运行一次 `python test.py`，看看原来的测试能不能通过。
+1. 助手查到两座城市的人口，还要算出台北人口占纽约人口的比例。可以先看 `test.py` 里的 `test_calculator_basic`，确认它用的计算器算得对不对。
+2. 改代码前，可以先运行一次 `python test.py`。如果测试都通过，最后一行会显示 `all pass`。
 3. 这次可以只改一个数字，把 `2 + 3` 改成 `2 + 4`，旁边的答案 `5` 先留着。
 4. 你觉得哪一行会出错？
 5. 保存后再运行测试，错误消息指向的那一行和你想的一样吗？
@@ -122,8 +122,9 @@ python starter.py
 </details>
 
 <a id="如果卡住"></a>
+<a id="看不懂回答或是程序运行不了"></a>
 
-## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> 如果卡住
+## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> 看不懂回答，或是程序运行不了？
 
 看不懂助手的回答，可以请它指出根据哪一句话做判断，再回头对照原文。
 

@@ -90,14 +90,18 @@ Read the first two to understand the main path. Use the others when you truly ne
 
 **GPU** (Graphics Processing Unit): a processor suited to parallel computation.
 
-Choose a first path for each case and give one reason:
+Your company’s expense policy changes next week. Would you give the assistant the new policy to read or retrain the model?
 
-1. Company rules change every day: try **RAG** first.
-2. Every answer must use a fixed brand voice: start with Prompt and Eval; consider **Fine-tuning** only if evidence shows it is needed.
-3. The model is too large for the device: assess **Quantization** or a smaller model first.
-4. You want to train fewer parameters for a special format: assess **LoRA/PEFT** first.
+What if replies sound unlike your team, the model won’t fit on your device, or you want it to learn a fixed format while adjusting few parameters? Think of one thing to try in each case.
 
-These are not permanent answers. Test with your own data, Eval, hardware, and cost limits.
+**Where you could start**
+
+1. **Changing policy.** Update the document and let the assistant retrieve the new version before it answers (**RAG**).
+2. **Tone.** Include a sample reply in your prompt and evaluate the results on other emails. Consider **Fine-tuning** only if the tone is still inconsistent.
+3. **Limited space.** Try a smaller model or **Quantization**.
+4. **Few trainable parameters.** Look into **LoRA/PEFT**.
+
+Then evaluate the approach on your own data. Does it work on your hardware and fit your budget?
 
 <details markdown="1">
 <summary>Advanced: what to check before doing real training</summary>

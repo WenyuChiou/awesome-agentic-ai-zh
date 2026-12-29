@@ -176,7 +176,7 @@
 <details class="readme-fold" markdown="1">
 <summary>看三條路線各要先完成什麼</summary>
 
-- **路線 A** 做完 A1 的改期信練習，就能[用助手比價](CAPSTONE.md#track-a-project)，建議用電腦做。A1–A4 都做過會更順。
+- **路線 A** 用手機就能做 A1–A4。做完 A1 的改期信練習，就能試著[用助手比價](CAPSTONE.md#track-a-project)。核對附件、更新 Excel 時，用電腦比較方便。
 - **路線 B** 完成 Stage 0–3、B1–B5 和 B、C 共用，就能做同一個專題。
 - **路線 C** 通過 Stage 0–3、C1–C4 和 B、C 共用的自我檢查，就能[做一個比價工具](CAPSTONE.md#track-b-project)。
 </details>

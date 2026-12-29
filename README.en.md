@@ -19,7 +19,7 @@
 
 </div>
 
-> <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" align="absmiddle" alt=""> **Learn on the [docs site](https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/)** on a phone or computer.<br>
+> <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" align="absmiddle" alt=""> **[Docs site](https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/)** on mobile or desktop.<br>
 > <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> **Run an [example](examples/README.en.md#first-run)** with free offline tests.
 
 <a id="-what-does-this-map-help-you-do"></a><a id="what-does-this-map-help-you-do"></a>
@@ -52,7 +52,7 @@ Rain changed your plans? It can check museum hours and prices. With permission t
 <a id="stage-0-through-stage-8-plus-the-stage-75-reading-stop"></a>
 <a id="-course-map"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Course map
-All tracks start with Stages 0–3. Skip what you know, [pick a task by role](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
+Start with Stages 0–3, skip what you know, [pick a task by role](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
 
 **How long?** At 5–8 hours/week, **Track A takes about 2 weeks, B 8–10 and C 16–22** with foundations, reading and retries. Chapter times cover one pass.
 
@@ -83,10 +83,10 @@ A **personal agent** is a ready-made helper like Meta Muse or <a href="https://g
 <table align="center">
 <thead><tr><th scope="col" width="31%">Exercise</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><a href="branches/for-everyday-users.en.md#reminder-practice"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A1</strong><br>Hand over a task</a></td><td><strong>What did the client ask?</strong><br>Find the two questions about time and cost in a client email.</td></tr>
+<tr><td><a href="branches/for-everyday-users.en.md#reminder-practice"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A1</strong><br>Hand over a task</a></td><td><strong>What did the client ask?</strong><br>Find the questions about time and cost in the email.</td></tr>
 <tr><td><a href="branches/for-everyday-users.en.md#agent-permissions"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A2</strong><br>Connections and permissions</a></td><td><strong>I’m free. Can I say yes?</strong><br>Check the instructor’s schedule and contract. Limit calendar access.</td></tr>
 <tr><td><a href="branches/for-everyday-users.en.md#make-a-skill"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A3</strong><br>Make a Skill</a></td><td><strong>How can I sound like myself?</strong><br>Save a Skill. Reuse your tone and check today’s fee.</td></tr>
-<tr><td><a href="branches/for-everyday-users.en.md#build-a-workflow"><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A4</strong><br>Build a workflow</a></td><td><strong>The client agreed. Can I book it?</strong><br>Check again after the reply. A new meeting means keeping the original booking.</td></tr>
+<tr><td><a href="branches/for-everyday-users.en.md#build-a-workflow"><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A4</strong><br>Build a workflow</a></td><td><strong>The client agreed. Can I book it?</strong><br>Check again. If a meeting conflicts, keep the original booking.</td></tr>
 </tbody>
 </table>
 </div>
@@ -94,7 +94,7 @@ A **personal agent** is a ready-made helper like Meta Muse or <a href="https://g
 
 <a id="track-a-get-work-done-with-a-cli-agent"></a><a id="-track-b-develop-with-a-coding-agent"></a>
 ### <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> Track B: Use a coding agent
-A **coding agent** can read and edit files and run commands. Try [B1](tracks/cli/A1-cli-intro.en.md) on a computer in an app, editor or terminal (command-line interface, CLI).
+A **coding agent** reads and edits files and runs commands. Try [B1](tracks/cli/A1-cli-intro.en.md) on a computer in an app, editor or terminal (command-line interface, CLI).
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters B1–B5</summary>
@@ -116,7 +116,7 @@ A **coding agent** can read and edit files and run commands. Try [B1](tracks/cli
 
 <a id="track-b-build-an-agent-from-scratch"></a><a id="-track-c-build-your-own-agentic-workflow"></a>
 ### <img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Track C: Build your own agent
-In C, code a **workflow** to check the temperature and draft an alert. It sends only after you approve.
+Your **workflow** checks the temperature and drafts an alert. It sends only after you approve.
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters C1–C4</summary>
@@ -173,7 +173,7 @@ They work together, not as layers.
 <details class="readme-fold" markdown="1">
 <summary>What to finish first</summary>
 
-- **Track A** Read a rescheduling email (A1), then [compare quotes](CAPSTONE.en.md#track-a-project) on a computer. A2–A4 help.
+- **Track A** You can do A1–A4 on a phone. After the A1 rescheduling email, try [comparing quotes](CAPSTONE.en.md#track-a-project). A computer helps you check attachments and update Excel.
 - **Track B** Finish Stages 0–3, B1–B5 and the shared part, then do the same project.
 - **Track C** Finish Stages 0–3, C1–C4 and the shared part, then [build a price comparison tool](CAPSTONE.en.md#track-b-project).
 </details>
@@ -201,7 +201,7 @@ They work together, not as layers.
 
 <a id="-how-do-you-learn-without-getting-stuck"></a>
 ## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> Learn with an AI assistant
-Read the learning goal. Try the example. Change one thing and try again.<br>
+Read the learning goal. Try the example. Change one thing and retry.<br>
 Stuck? Paste the text and ask:
 
 ```text

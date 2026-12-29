@@ -133,7 +133,7 @@ See the first exercise on each track, and when you can start a capstone project.
 
 Next, [check the instructor’s schedule and contract](branches/for-everyday-users.en.md#agent-permissions), then [save your reply instructions as a Skill](branches/for-everyday-users.en.md#make-a-skill). The instructor gets a new meeting while you wait. [What happens next?](branches/for-everyday-users.en.md#build-a-workflow)
 
-[Track A · Use an assistant to compare quotes](CAPSTONE.en.md#track-a-project)　You can start after A1. A computer helps.
+[Track A · Compare quotes with an assistant](CAPSTONE.en.md#track-a-project)　Try it after A1. A computer makes it easier to check email attachments against Excel.
 
 </div>
 
@@ -141,7 +141,7 @@ Next, [check the instructor’s schedule and contract](branches/for-everyday-use
 
 **Want an assistant to edit files?** [Fix the shopping list’s instructions in B1](tracks/cli/A1-cli-intro.en.md). Try changing one line, then undo it. A desktop app, an editor or a terminal all work.
 
-[Track B · Use an assistant to compare quotes](CAPSTONE.en.md#track-a-project)　Pass the self-checks for the shared foundation, B1–B5 and the part shared by B and C first. Operate web pages is optional.
+[Track B · Use an assistant to compare quotes](CAPSTONE.en.md#track-a-project)　Pass the self-checks for the shared foundation, B1–B5 and the part shared by B and C first. Browser automation is optional.
 
 </div>
 
@@ -149,7 +149,7 @@ Next, [check the instructor’s schedule and contract](branches/for-everyday-use
 
 **New to coding?** [Meet the tools](resources/first-python.en.md#developer-tools){ target="_self" }, then [run the Python example](resources/first-python.en.md#first-local-exercise){ target="_self" }.
 
-[Track C · Build a price comparison tool](CAPSTONE.en.md#track-b-project)　You can start once you finish Stages 0–3, C1–C4 and the part shared by B and C. Advanced design and Operate web pages are optional.
+[Track C · Build a price comparison tool](CAPSTONE.en.md#track-b-project)　You can start once you finish Stages 0–3, C1–C4 and the part shared by B and C. Advanced design and browser automation are optional.
 
 </div>
 

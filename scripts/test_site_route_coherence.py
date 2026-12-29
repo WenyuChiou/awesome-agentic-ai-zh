@@ -980,6 +980,9 @@ def test_every_how_to_use_jump_link_has_a_heading(suffix: str, tmp_path: Path) -
         ".en": "how-to-use-this-curriculum--change-one-thing-at-a-time",
     }[suffix]
     assert text.count(f'<a id="{old_title}"></a>') == 1
+    # Existing bookmarks must still reach the troubleshooting section.
+    former_help = "if-you-get-stuck" if suffix == ".en" else "如果卡住"
+    assert text.count(f'<a id="{former_help}"></a>') == 1
     slugs = [
         re.sub(r"[^\w -]", "", heading.lower()).strip().replace(" ", "-")
         for heading in re.findall(r"^## (.+)$", plain_titles(text), re.M)
@@ -1027,7 +1030,7 @@ def test_how_to_use_teaches_run_change_one_thing_and_retest() -> None:
             "### 可以改什麼？",
             "### 回頭看看助手做了什麼",
             "### 章節怎麼接",
-            "## 如果卡住",
+            "## 看不懂回答，或是程式跑不起來？",
         ),
     )
     for required in ("直接執行", "只改一個", "再跑測試", "git diff", "不要貼 API key"):

@@ -2827,9 +2827,9 @@ pages:
         en: {heading: "Exercise 6: Try another food, then undo it", anchor: exercise-6-try-another-food-then-undo-it}
         zh-Hans: {heading: "练习 6：换一种食材，再还原", anchor: 练习-6换一种食材再还原}
       stuck:
-        zh-TW: {heading: "🙋 卡住了？先看是哪一種", anchor: -卡住了先看是哪一種}
-        en: {heading: "🙋 Stuck? See which kind of problem it is", anchor: -stuck-see-which-kind-of-problem-it-is}
-        zh-Hans: {heading: "🙋 卡住了？先看是哪一种", anchor: -卡住了先看是哪一种}
+        zh-TW: {heading: "🙋 測試結果不對，怎麼查？", anchor: -測試結果不對怎麼查}
+        en: {heading: "🙋 Unexpected test results?", anchor: -unexpected-test-results}
+        zh-Hans: {heading: "🙋 测试结果不对，怎么查？", anchor: -测试结果不对怎么查}
       projects:
         zh-TW: {heading: "🎯 精選 Projects", anchor: -精選-projects}
         en: {heading: "🎯 Curated projects", anchor: -curated-projects}

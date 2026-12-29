@@ -117,7 +117,7 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> 动手练习：餐费报销
 
-出差花了多少？能报销多少？把下面这段粘贴到常用助手的新对话里，用免费版就能试。不必上传收据或连接银行账户。
+出差回来要报销。午餐金额改了，助手能算对总额吗？用免费版开新对话，粘贴这段就能试。不必上传收据或连接银行账户。
 
 ```text
 这是我出差一天的餐费。

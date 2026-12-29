@@ -176,7 +176,7 @@
 <details class="readme-fold" markdown="1">
 <summary>看三条路线各要先完成什么</summary>
 
-- **路线 A** 做完 A1 的改期信练习，就能[用助手比价](CAPSTONE.zh-Hans.md#track-a-project)，建议用电脑做。A1–A4 都做过会更顺。
+- **路线 A** 用手机就能做 A1–A4。做完 A1 的改期信练习，就能试着[用助手比价](CAPSTONE.zh-Hans.md#track-a-project)。核对附件、更新 Excel 时，用电脑更方便。
 - **路线 B** 完成 Stage 0–3、B1–B5 和 B、C 共用，就能做同一个专题。
 - **路线 C** 通过 Stage 0–3、C1–C4 和 B、C 共用的自我检查，就能[做一个比价工具](CAPSTONE.zh-Hans.md#track-b-project)。
 </details>
