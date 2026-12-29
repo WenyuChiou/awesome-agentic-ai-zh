@@ -45,17 +45,26 @@ ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter.py
 ```
 
-預算：模型 API 是 **$0**；本機硬體、電力與重試時間仍有成本。
+**C3 的費用**　在本機做這一題或做完全部五題，模型 API 費用都是 **$0**。如果程式需要重試，你要多等一下，電腦也會多耗點電。
 
 <a id="path-banthropic比較雲端結果"></a>
 ### 雲端版（Anthropic、拿來比較）
 
+如果改用雲端版，這題預設用的是 `claude-haiku-4-5-20251001`。按[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)，每百萬個輸入 token 收 1 美元，每百萬個輸出 token 收 5 美元。假設一次輸入 2,000 個 token、輸出 1,000 個，這次約花 `(2,000 × 1 + 1,000 × 5) ÷ 1,000,000 = US$0.007`。
+
+回答的格式不符合要求時，程式可能會再問一次。第一次試這題，可以先預留 **US$0.05**，實際費用依用量而定。想算整章花了多少錢，可以把五題的雲端費用加起來，重試也要算進去。
+
+<small>模型與費率查核 · 2026-12-29 UTC</small>
+
+**PowerShell** 看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
+
 ```powershell
-$env:ANTHROPIC_API_KEY="sk-ant-..."
-.\.venv\Scripts\python.exe starter_anthropic.py
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-預設固定型號：`claude-haiku-4-5-20251001`。一次請求用 2,000 個輸入、1,000 個輸出 tokens，費用是 `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。格式不對可能重試，所以先把供應商的花費上限設為 **$0.05**。
+```powershell
+.\.venv\Scripts\python.exe starter_anthropic.py
+```
 
 <details markdown="1">
 <summary>macOS／Linux 指令與查核資訊</summary>
@@ -66,15 +75,21 @@ uv venv --python 3.11 --seed .venv
 ./.venv/bin/python test.py
 ollama pull qwen2.5:3b
 ./.venv/bin/python starter.py
+```
 
-# 只有想比較 Claude 時才需要下面兩行
-export ANTHROPIC_API_KEY="sk-ant-..."
+用 Mac 的話，可以先輸入 `bash` 再按 Enter，切換到 Bash。 想換成 Claude 試試看，可以在 Bash 依序執行下面兩行。看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 ./.venv/bin/python starter_anthropic.py
 ```
 
 官方來源：[Pydantic AI output](https://ai.pydantic.dev/output/)｜[Pydantic AI testing](https://ai.pydantic.dev/testing/)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>套件、模型型號、價格與官方連結查核：2026-08-28 UTC。</small>
+<small>套件與官方連結查核：2026-08-28 UTC。</small>
 </details>
 
 ## 不花錢驗證程式邏輯

@@ -172,7 +172,7 @@ New to Python? [Try the first Python example](../resources/first-python.en.md#fi
 The programming exercises take about 5–8 hours and can be spread across a week. Prepare only the version you choose.
 
 - **Local version** Install Ollama and open it. Then run `ollama pull gemma4:e4b` in a terminal to download the model. It takes several GB of disk space. If your computer lacks memory, try `gemma4:e2b` and change the model name in the code too.
-- **Cloud version** Set the key in the terminal window where you will run the code. In PowerShell, use `$env:ANTHROPIC_API_KEY = "your key"`. On macOS or Linux, use `export ANTHROPIC_API_KEY="your key"`. Set it again after you close the window.
+- **Cloud version** Follow the [key setup example](../examples/README.en.md#cloud-key) to set `ANTHROPIC_API_KEY`. Run the code in that terminal. Set the key again if you close the window.
 - **Made a `.env` file with the setup guide?** Save the exercise in the same folder and start the command with `uv run --env-file .env`.
 
 Never paste the key into a conversation or code. You don’t need to install Python or packages yourself. `uv` gets them ready when it runs.

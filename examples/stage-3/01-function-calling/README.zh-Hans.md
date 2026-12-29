@@ -49,20 +49,30 @@ python starter.py
 
 **预算提醒**　运行一次程序，可以先预留 US$0.05。[Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) 的[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)是每百万个输入 token 1 美元、每百万个输出 token 5 美元。
 
-估算一次请求的费用（美元），可以用 `(输入 token 数 × 1 + 输出 token 数 × 5) ÷ 1,000,000`。工具说明和系统提示也算输入。程序可能发送多次请求，总费用是这几次的总和。换模型时，单价也要跟着换。
+按照上面的单价，一次请求的费用（美元）约为 `(输入 token 数 × 1 + 输出 token 数 × 5) ÷ 1,000,000`。工具说明和系统提示也算输入。C1 第 1–6 题如果只用本地模型，API 费用是 US$0。第 7 题练习连接 MCP 工具，不会调用模型。要算整章的云端费用，可以把每次请求的费用加起来，重试也算。换模型时，记得换成对应的单价。
 
 <small>模型 ID 与标准费率核对 · 2026-12-29 UTC</small>
 
+**PowerShell** 看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
+
 ```powershell
-$env:ANTHROPIC_API_KEY = "你的-key"
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+```powershell
 python starter_anthropic.py
 ```
 
 <details markdown="1">
 <summary>macOS/Linux 命令</summary>
 
+**Bash** 如果用 Mac，可以先输入 `bash` 再按 Enter，切换到 Bash。 看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
+
 ```bash
-export ANTHROPIC_API_KEY="你的-key"
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 python starter_anthropic.py
 ```
 

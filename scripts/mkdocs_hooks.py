@@ -50,9 +50,8 @@ _LANGUAGE_SWITCHER_LINE = re.compile(
     r"[^\n]*\n?"
 )
 
-# Rewrite in-content links to the root README (now `about.md`) -> about, so
-# they resolve on the site. A leading `examples/` breaks the `(?:\.\./)*`
-# prefix match, so examples/.../README.md links are left untouched.
+# Only the root README moves to about.md. A relative link can also point to
+# a parent directory's README, so check the source depth before rewriting.
 _README_LINK = re.compile(r'(\]\((?:\.\./)*)README((?:\.en|\.zh-Hans)?\.md)')
 # "← Back to the main route" means the front page: the README on GitHub, the home page here.
 _BACK_LINK = re.compile(r"(\[← [^\]]+\]\((?:\.\./)*)README((?:\.en|\.zh-Hans)?\.md\))")
@@ -754,8 +753,16 @@ def on_nav(nav, *, config, files):
 def on_page_markdown(markdown: str, *, page, config, files) -> str:
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     basename = src.rsplit("/", 1)[-1]
-    markdown = _BACK_LINK.sub(r"\1index\2", markdown)
-    markdown = _README_LINK.sub(r"\1about\2", markdown)
+    root_link = "](" + "../" * src.count("/")
+
+    def root_readme(match: re.Match[str], stem: str) -> str:
+        prefix, suffix = match.groups()
+        if not prefix.endswith(root_link):
+            return match.group(0)
+        return f"{prefix}{stem}{suffix}"
+
+    markdown = _BACK_LINK.sub(lambda match: root_readme(match, "index"), markdown)
+    markdown = _README_LINK.sub(lambda match: root_readme(match, "about"), markdown)
     if src in {"about.md", "about.en.md", "about.zh-Hans.md"}:
         markdown = drop_docs_site_pointer(markdown)
     if basename == "CHANGELOG.md":

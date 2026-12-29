@@ -119,13 +119,13 @@ python3 starter.py suggest
 <details markdown="1">
 <summary>云端版｜选用 Anthropic 比较</summary>
 
-先安装 `requirements.txt`，在环境变量设置 `ANTHROPIC_API_KEY`。只在同意将这段虚构文字传到云端后，才运行 `python starter_anthropic.py`。每次调用 `claude-haiku-5-5` 一次，最多 512 个输出 token，无自动重试。完整比较运行一次云端，按账号的实际输入与输出计费，重跑另计。
+这项比较只会发送示例中的一段虚构文字。每运行一次，程序会向 `claude-haiku-5-5` 发送一次请求，最多输出 512 个 token。失败时不会自动重试。实际费用按账号的输入和输出用量计算，重新运行会另外计费。
 
 **费用估算**　一轮只调用一次。假设输入 500、输出 512 个 token，单次约 US$0.000306，整轮也是 US$0.000306。按 [Anthropic 标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，输入不超过 100,000 个 token 时，每百万输入 US$0.10、输出 US$0.50。
 
 <small>Anthropic 模型代号与费率核查 · 2026-12-19 UTC</small>
 
-第一次设置密钥？[Stage 1 的云端版说明](../../../../stages/01-llm-basics.zh-Hans.md#想用程序问模型吗选读)里有 PowerShell 和 macOS／Linux 的命令。在同一个终端设置好密钥，确认愿意发送练习文本后，再运行下面两行。
+如果你愿意把这段练习文本发送给 Anthropic，可以先按[密钥设置示例](../../../README.zh-Hans.md#cloud-key)设置 `ANTHROPIC_API_KEY`。然后在同一个终端窗口运行下面两行，第一行安装依赖包，第二行运行比较。
 
 ```powershell
 python -m pip install -r requirements.txt

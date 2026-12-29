@@ -119,13 +119,13 @@ Start Ollama first. Model API fees are $0 per run and for the full offline or lo
 <details markdown="1">
 <summary>Cloud version | Optional Anthropic comparison</summary>
 
-Install `requirements.txt` and set the `ANTHROPIC_API_KEY` environment variable. Run `python starter_anthropic.py` only if you agree to send this fictional excerpt to the cloud. Each run makes one `claude-haiku-5-5` request with a 512-token output limit and no automatic retries. The full comparison uses one cloud call, billed for actual input and output at your account rates. Extra runs cost extra.
+This comparison sends only a short fictional example. Each run makes one `claude-haiku-5-5` request with a 512-token output limit and no automatic retries. You pay for actual input and output at your account rates. Each new run is billed separately.
 
 **Example cost**　At 500 input and 512 output tokens, one call costs about US$0.000306. One comparison uses one call, so the total is US$0.000306. [Anthropic’s standard rates](https://platform.claude.com/docs/en/about-claude/pricing) for prompts up to 100,000 tokens are US$0.10 per million input tokens and US$0.50 per million output tokens.
 
 <small>Anthropic model ID and rates checked · 2026-12-19 UTC</small>
 
-If you’re setting a key for the first time, [Stage 1](../../../../stages/01-llm-basics.en.md#want-to-ask-a-model-from-your-code-optional) has the PowerShell and macOS/Linux commands. Run the following commands in the same terminal only after setting the key and deciding to share the practice text.
+If you agree to send the practice text to Anthropic, follow the [key setup example](../../../README.en.md#cloud-key) to set `ANTHROPIC_API_KEY`. In the same terminal, run the first command to install the packages, then the second to run the comparison.
 
 ```powershell
 python -m pip install -r requirements.txt

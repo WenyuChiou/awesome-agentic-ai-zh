@@ -29,14 +29,14 @@
 
 `starter.py` 會先試著連到一個沒人回應的連接埠。看到 `APIConnectionError` 是預期結果。接著，程式會連到 Ollama，請模型回一個表情符號。這次有收到回覆嗎？
 
-```bash
+```powershell
 pip install -r requirements.txt
 python test.py
 ollama pull gemma4:e4b
 python starter.py
 ```
 
-**預算**　用自己電腦上的 Ollama 跑，模型 API 費用是 US$0，但會占用電腦資源、消耗電力。最後程式會送出一段很長的文字，看看 Ollama 怎麼處理。
+**預算**　程式最後會把一段很長的文字交給 Ollama，看看它怎麼處理。這一章如果只用本機的 Ollama，模型 API 費用是 US$0，仍會用到電腦資源和電力。如果也試了雲端版，整章的費用要把各家的請求和重試都算進去。
 
 用 `uv` 裝 Python 的話，跳過 `pip` 那行，把 `python` 都換成 `uv run --python 3.12 --with-requirements requirements.txt python`。
 
@@ -51,13 +51,34 @@ python starter.py
 
 <small>模型 ID 與標準費率核對 · 2026-12-29 UTC</small>
 
-```bash
+```powershell
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=sk-ant-...
-python starter_anthropic.py
 ```
 
-用 PowerShell 的話，金鑰改成這樣設：`$env:ANTHROPIC_API_KEY = "sk-ant-..."`。
+依你用的終端機選一組。看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
+
+**PowerShell**
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>macOS／Linux 怎麼用 Bash 設定金鑰？</summary>
+
+用 Mac 的話，可以先輸入 `bash` 再按 Enter，切換到 Bash。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+</details>
+
+在同一個終端機視窗執行練習。
+
+```powershell
+python starter_anthropic.py
+```
 
 本機版會印出類似這樣的結果：
 
@@ -78,7 +99,7 @@ python starter_anthropic.py
 <a id="不花錢驗證程式邏輯不需真的斷網"></a>
 ## 不花錢測試（不用真的斷網）
 
-```bash
+```powershell
 python test.py            # 測本機版
 python test_anthropic.py  # 測雲端版
 ```

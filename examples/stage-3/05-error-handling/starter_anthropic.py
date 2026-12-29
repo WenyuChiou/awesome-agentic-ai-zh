@@ -6,7 +6,7 @@ observation 交回 LLM、讓模型決定要 retry / 改 query / 放棄。錯誤�
 
 跑法：
     pip install -r requirements.txt
-    $env:ANTHROPIC_API_KEY = "your-key"
+    # 依同一個資料夾的 README 設定 ANTHROPIC_API_KEY。
     python starter_anthropic.py
 
 預算：每次先保留 $0.10；實際費用依 token 數與累積 messages 計算。

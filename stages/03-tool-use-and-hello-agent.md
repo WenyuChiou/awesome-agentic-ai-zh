@@ -48,11 +48,10 @@ python -m pip install "openai>=3.5,<4"
 **雲端比較**用 Anthropic。以下安裝範圍保留 SDK 1.x，方便照著本章的 Haiku 4.5 範例練習。
 
 ```powershell
-$env:ANTHROPIC_API_KEY="貼上你的金鑰"
 python -m pip install "anthropic>=1.1,<2"
 ```
 
-macOS／Linux 設定方式是 `export ANTHROPIC_API_KEY="貼上你的金鑰"`。金鑰不要寫進程式或 commit。
+套件裝好後，可以照[金鑰設定範例](../examples/README.md#cloud-key)在同一個視窗設定 `ANTHROPIC_API_KEY`。金鑰只要在終端機輸入就好，請別寫進程式或提交到 Git。
 
 **時間**：先跑練習 1–3，約 2–3 小時。練習 4–7 選做，全做約再 3–5 小時。
 
@@ -671,7 +670,7 @@ Windows 的路徑要寫成 `C:\\Users\\...`，反斜線打兩次。
 
 助手說「我來查台北的氣溫」，哪一行程式才真的去查？先看下表的 **Hugging Face** 天氣範例，再回到練習 1 找出呼叫工具的那一步。
 
-> 推薦度說的是 C1 先學哪個，不是人氣排名：`⭐⭐⭐⭐⭐`＝沒讀會卡在這一章；`⭐⭐⭐⭐`＝建議優先；`⭐⭐⭐`＝有需要再看；`⭐⭐`＝歷史或少數情境。
+> 星等是這一章的閱讀建議，和 GitHub 的星數無關。`⭐⭐⭐⭐⭐` 是本章重點，`⭐⭐⭐⭐` 建議優先看，`⭐⭐⭐` 有需要時再查，`⭐⭐` 適合了解早期做法或特殊情況。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精選專案與學習資源" data-stage-projects="true">
 <table align="center">

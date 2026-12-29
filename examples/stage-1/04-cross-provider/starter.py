@@ -6,9 +6,7 @@ Stage 1 練習 4：同一題，問不同的模型 — starter.py
 
 跑法：
     pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=...   # 至少設一個
-    export OPENAI_API_KEY=...      # （可選）
-    export GOOGLE_API_KEY=...      # （可選）
+    # 依同一個資料夾的 README 設定 ANTHROPIC_API_KEY、OPENAI_API_KEY、GOOGLE_API_KEY。
     python starter.py
 
 驗證：

@@ -28,14 +28,14 @@
 
 `starter.py` 会先尝试连接一个没有响应的端口。看到 `APIConnectionError` 是预期结果。接着，程序会连接 Ollama，请模型回复一个表情符号。这次收到回复了吗？
 
-```bash
+```powershell
 pip install -r requirements.txt
 python test.py
 ollama pull gemma4:e4b
 python starter.py
 ```
 
-**预算**　只在本地运行 Ollama，模型 API 费用是 US$0，但会占用电脑资源、消耗电力。最后程序会发出一段很长的文字，看看 Ollama 怎么处理。
+**预算**　程序最后会把一段很长的文字交给 Ollama，看看它怎么处理。这一章如果只用本地的 Ollama，模型 API 费用是 US$0，仍会占用电脑资源、消耗电力。如果也试了云端版，整章的费用要把各家的请求和重试都算进去。
 
 用 `uv` 装 Python 的话，跳过 `pip` 那行，把 `python` 都换成 `uv run --python 3.12 --with-requirements requirements.txt python`。
 
@@ -50,13 +50,34 @@ python starter.py
 
 <small>模型 ID 与标准费率核对 · 2026-12-29 UTC</small>
 
-```bash
+```powershell
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=sk-ant-...
-python starter_anthropic.py
 ```
 
-用 PowerShell 的话，密钥改成这样设：`$env:ANTHROPIC_API_KEY = "sk-ant-..."`。
+根据你使用的终端选择一组。看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
+
+**PowerShell**
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>macOS／Linux 怎么用 Bash 设置密钥？</summary>
+
+如果用 Mac，可以先输入 `bash` 再按 Enter，切换到 Bash。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+</details>
+
+在同一个窗口运行练习。
+
+```powershell
+python starter_anthropic.py
+```
 
 本地版会打印类似这样的结果：
 
@@ -77,7 +98,7 @@ python starter_anthropic.py
 <a id="不花钱验证程序逻辑不需真的断网"></a>
 ## 不花钱测试（不用真的断网）
 
-```bash
+```powershell
 python test.py            # 测本地版
 python test_anthropic.py  # 测云端版
 ```

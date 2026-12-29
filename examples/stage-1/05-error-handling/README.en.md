@@ -28,14 +28,14 @@ Open Ollama first. To start it yourself, **open a second terminal**, run `ollama
 
 `starter.py` first tries a port where nothing is listening. Expect an `APIConnectionError` here. Next it connects to Ollama and asks for one emoji. Did you get a reply?
 
-```bash
+```powershell
 pip install -r requirements.txt
 python test.py
 ollama pull gemma4:e4b
 python starter.py
 ```
 
-**Budget** Running Ollama locally costs US$0 in model API fees. It still uses your computer and electricity. The last request shows how Ollama handles a very long input.
+**Budget** At the end, the program sends a long passage to Ollama to see how it handles it. Using only local Ollama models for this chapter costs US$0 in model API fees, though it still takes computing resources and electricity. If you also try cloud models, you can estimate the chapter total by adding the charges for all calls and retries across providers.
 
 If you installed Python with `uv`, skip the `pip` line and replace each `python` with `uv run --python 3.12 --with-requirements requirements.txt python`.
 
@@ -50,13 +50,34 @@ For example, 100 input and 30 output tokens cost about `(100 × 1 + 30 × 5) ÷ 
 
 <small>Model ID and standard rates checked · 2026-12-29 UTC</small>
 
-```bash
+```powershell
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=sk-ant-...
-python starter_anthropic.py
 ```
 
-In PowerShell, set the key like this instead: `$env:ANTHROPIC_API_KEY = "sk-ant-..."`.
+Choose the command for your shell. At the prompt, paste your key and press Enter. Your input stays hidden.
+
+**PowerShell**
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>How do I set a key in Bash on macOS or Linux?</summary>
+
+On a Mac, type `bash` and press Enter to start Bash.
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+</details>
+
+Run the exercise in the same terminal.
+
+```powershell
+python starter_anthropic.py
+```
 
 The local version prints something like this (translated from Chinese):
 
@@ -77,7 +98,7 @@ The local version prints something like this (translated from Chinese):
 <a id="validate-the-logic-without-network-failures-mock-based"></a>
 ## Test it for free, without disconnecting
 
-```bash
+```powershell
 python test.py            # the local version
 python test_anthropic.py  # the cloud version
 ```

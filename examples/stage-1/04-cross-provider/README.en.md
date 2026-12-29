@@ -19,23 +19,56 @@ Read the three numbers above each answer. `latency` is the wait in milliseconds.
 
 ## How to run
 
-**Budget** Running Ollama locally costs US$0 in model API fees. It still uses your computer and electricity. The script calls every provider with a configured key. To compare two providers, you can set just those two keys and ask each one question. Each provider bills for usage, so it helps to check the rates and set a budget first.
+**Budget** This script asks each configured provider once. If you want to compare only two, check that only their keys are set in this terminal. Using only local Ollama models for this chapter costs US$0 in model API fees, though it still takes computing resources and electricity. If you also try cloud models, you can estimate the chapter total by adding the charges for all calls and retries across providers.
 
 The steps below use cloud models. If you don’t have a cloud key, start with the [local version](#path-a) further down, which uses Ollama on your computer.
 
-```bash
+```powershell
 pip install -r requirements.txt
 python test.py
+```
 
-# Set at least one. Any provider without a key is skipped
-export ANTHROPIC_API_KEY=sk-ant-...
-export OPENAI_API_KEY=sk-...
-export GOOGLE_API_KEY=...
+One provider’s key is enough to try the example. To compare answers, you can choose two providers and run one command for each. Providers without keys are skipped. At the prompt, paste your key and press Enter. Your input stays hidden.
 
+**PowerShell**
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+```powershell
+$env:OPENAI_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'OpenAI API key' -AsSecureString)).Password
+```
+
+```powershell
+$env:GOOGLE_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Google API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>How do I set a key in Bash on macOS or Linux?</summary>
+
+On a Mac, type `bash` and press Enter to start Bash.
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
+read -r -s -p 'OpenAI API key: ' OPENAI_API_KEY && export OPENAI_API_KEY
+```
+
+```bash
+read -r -s -p 'Google API key: ' GOOGLE_API_KEY && export GOOGLE_API_KEY
+```
+
+</details>
+
+Run the exercise in the same terminal.
+
+```powershell
 python starter.py
 ```
 
-- **PowerShell** Set a key like this instead: `$env:ANTHROPIC_API_KEY = "sk-ant-..."`. Change the name for the other two.
 - **Python from `uv`** Skip the `pip` line and replace each `python` with `uv run --python 3.12 --with-requirements requirements.txt python`.
 
 Expected output (sample):
@@ -62,7 +95,7 @@ To estimate what you spent, [compare costs](#extensions) using the `in` and `out
 
 ## Validate the logic without spending money
 
-```bash
+```powershell
 python test.py
 ```
 

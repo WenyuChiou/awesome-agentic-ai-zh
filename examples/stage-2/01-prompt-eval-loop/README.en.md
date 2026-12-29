@@ -14,7 +14,7 @@ same six questions → run the original → add three examples → run again →
 
 Run this in the project folder `examples/stage-2/01-prompt-eval-loop`:
 
-```bash
+```powershell
 python starter.py
 ```
 
@@ -26,7 +26,7 @@ The program uses two fixed sets of answers. The original scores `3/6` and the ve
 
 ## Step 2: Confirm that the program calculates correctly
 
-```bash
+```powershell
 python test.py
 python test_anthropic.py
 ```
@@ -36,11 +36,11 @@ Neither test needs an API key or connects to a model. Seeing `4/4 passed` and `2
 > 🎓 **Learning mode**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing tests again: `python test.py` and `python test_anthropic.py`. If a test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [How to use this curriculum](../../../docs/HOW_TO_USE.en.md) for the full method.
 
 <details markdown="1">
-<summary>Optional: the local version, a real model with Ollama</summary>
+<summary>Optional · Compare the two prompts locally with Ollama</summary>
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
-```bash
+```powershell
 pip install -r requirements.txt
 ollama pull gemma4:e4b
 python starter.py --live
@@ -53,7 +53,7 @@ The program calls the local model 12 times: six questions with the original prom
 </details>
 
 <details markdown="1">
-<summary>Optional: the cloud version, a real model with Anthropic</summary>
+<summary>Optional · Compare the two prompts in the cloud with Anthropic</summary>
 
 Running `starter_anthropic.py` on its own uses the free sample answers. Adding `--live` sends each of six questions twice, for 12 paid requests. The default model for those requests is `claude-haiku-4-5`. [Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) costs US$1 per million input tokens and US$5 per million output tokens at [standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
 
@@ -61,16 +61,27 @@ For example, 500 input and 10 output tokens cost about `(500 × 1 + 10 × 5) ÷ 
 
 <small>Model ID and standard rates checked · 2026-12-29 UTC</small>
 
-```bash
+```powershell
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=sk-ant-...
-python starter_anthropic.py --live
 ```
 
-On Windows PowerShell, use:
+Choose the command for your shell. At the prompt, paste your key and press Enter. Your input stays hidden.
+
+**PowerShell**
 
 ```powershell
-$env:ANTHROPIC_API_KEY = "sk-ant-..."
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+**Bash** On a Mac, type `bash` and press Enter to start Bash.
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+Run the exercise in the same terminal.
+
+```powershell
 python starter_anthropic.py --live
 ```
 

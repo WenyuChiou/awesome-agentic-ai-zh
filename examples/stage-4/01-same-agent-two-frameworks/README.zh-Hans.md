@@ -52,17 +52,26 @@ ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter_crewai.py # CrewAI + Ollama（对照）
 ```
 
-预算：模型 API 是 **$0**；电脑内存、电力与下载时间仍有成本。
+**C3 的费用**　在本地做这一道题或做完全部五道题，模型 API 费用都是 **$0**。下载模型需要时间，还会占用电脑内存、消耗电力。
 
 <a id="path-banthropic比较云端结果"></a>
 ### 云端版（Anthropic、拿来比较）
 
+如果改用云端版，这道题默认用的是 `claude-haiku-4-5-20251001`。按[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，每百万个输入 token 收 1 美元，每百万个输出 token 收 5 美元。假设一次输入 2,000 个 token、输出 1,000 个，这次约花 `(2,000 × 1 + 1,000 × 5) ÷ 1,000,000 = US$0.007`。
+
+程序只运行一次，框架就可能多次调用模型。第一次试这道题，可以先预留 **US$0.05**，实际费用取决于用量。想算这一章花了多少钱，可以把五道题的云端费用加起来，重试也要算进去。
+
+<small>模型与费率核查 · 2026-12-29 UTC</small>
+
+**PowerShell** 看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
+
 ```powershell
-$env:ANTHROPIC_API_KEY="sk-ant-..."
-.\.venv\Scripts\python.exe starter_anthropic.py # LangGraph + Claude
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-默认固定型号：`claude-haiku-4-5-20251001`。Haiku 4.5 每百万个输入 tokens 收 **$1**，输出 tokens 收 **$5**。一次请求用 2,000 个输入、1,000 个输出 tokens，费用是 `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。框架可能调用好几次，所以先把供应商的花费上限设为 **$0.05**。这是估算，不是账单。
+```powershell
+.\.venv\Scripts\python.exe starter_anthropic.py # LangGraph + Claude
+```
 
 <details markdown="1">
 <summary>macOS／Linux 命令与核查信息</summary>
@@ -75,15 +84,21 @@ uv venv --python 3.11 --seed .venv
 ollama pull qwen2.5:3b
 ./.venv/bin/python starter.py
 ./.venv/bin/python starter_crewai.py
+```
 
-# 只有想比较 Claude 时才需要下面两行
-export ANTHROPIC_API_KEY="sk-ant-..."
+如果用 Mac，可以先输入 `bash` 再按 Enter，切换到 Bash。 想换成 Claude 试试，可以在 Bash 依次运行下面两行。看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 ./.venv/bin/python starter_anthropic.py
 ```
 
 官方来源：[LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview)｜[CrewAI docs](https://docs.crewai.com/)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>依赖包、模型型号、价格与官方链接查核：2026-08-28 UTC。</small>
+<small>依赖包与官方链接查核：2026-08-28 UTC。</small>
 </details>
 
 <a id="不花钱验证程序逻辑mock-based"></a>

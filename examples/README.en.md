@@ -79,7 +79,7 @@ Most exercises run in two ways. The **local version** uses Ollama on your comput
 </div>
 
 <details markdown="1">
-<summary>Expand the full local and cloud commands, environment, and cost notes</summary>
+<summary>Run the local example with Ollama</summary>
 
 <a id="path-a-ollama"></a><a id="local-version-ollama"></a>**Local version: Ollama**
 
@@ -92,20 +92,41 @@ python starter.py
 
 Local execution does not create a provider model API bill, but it still uses storage, memory, electricity, and time. Protect files, logs, and tool permissions.
 
-<a id="path-b-anthropic-api"></a><a id="cloud-version-anthropic-api"></a>**Cloud version: Anthropic API**
+</details>
 
-Check the budget first. Paste your practice key at the PowerShell prompt to keep it out of command history.
+<a id="cloud-key"></a>
+
+<a id="path-b-anthropic-api"></a><a id="cloud-version-anthropic-api"></a>
+
+**Cloud version · How do I set up an Anthropic API key?**
+
+A program uses your **API key** to call Claude. Any charges go to your account. If you need a key, the [Claude quickstart](https://platform.claude.com/docs/en/get-started) shows how to create one in the Claude Console.
+
+Before your first run, you can check your remaining credits and estimate the cost. Enter the key only at the terminal prompt. Keep it out of your code and Git commits.
+
+Choose the command for your shell. At the prompt, paste your key and press Enter. Your input stays hidden.
+
+**PowerShell**
 
 ```powershell
-$env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "ANTHROPIC_API_KEY" -AsSecureString)).Password
-python starter_anthropic.py
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-On macOS or Linux, replace the first line with `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`, paste the key, and press Enter. Nothing shows on screen.
+**Bash** On a Mac, type `bash` and press Enter to start Bash.
 
-Cloud exercises may use credits or cost money. Check current prices and usage on the provider’s site and set a budget first. Keep keys out of code and commits.
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
 
-</details>
+You can now go back to your exercise and run it in this terminal.
+
+The key is stored in this terminal’s environment, so programs you start here can read it. We recommend closing the window when you finish.
+
+**Optional.** If you’re still in the folder where you tested the tool (`01-function-calling`), you can run the command below to see how Claude responds. This uses your API credits.
+
+```powershell
+python starter_anthropic.py
+```
 
 ## 🧭 Find examples by Stage
 
@@ -161,7 +182,7 @@ Open that exercise's `README` first. File names change with the lesson, so a fol
 
 </div>
 
-**Adding an example?** Keep the starter small. Test deterministic Python logic offline and check Skill packages with the repository’s structure tests. Use dummy keys in environment variable examples. Compare live model responses on a fixed set of cases. Hooks run automatically at specific points in a workflow. Keep required hooks and approvals in place.
+**Adding an example?** Keep the starter small. Test deterministic Python logic offline and check Skill packages with the repository’s structure tests. If your example needs a key, use the prompts above so readers can paste the key separately. Compare live model responses on a fixed set of cases. Hooks run automatically at specific points in a workflow. Keep required hooks and approvals in place.
 
 <details markdown="1">
 <summary>Expand Windows encoding, contribution rules, and troubleshooting</summary>

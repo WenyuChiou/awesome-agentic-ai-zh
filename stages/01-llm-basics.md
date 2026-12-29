@@ -171,7 +171,7 @@
 程式練習約需 5–8 小時，可以分一週做完。只要準備你選的那一種。
 
 - **本機版** 裝好 Ollama 並打開它，再到終端機執行 `ollama pull gemma4:e4b` 下載模型。檔案有好幾 GB，先看看硬碟空間夠不夠。如果電腦記憶體不夠，可以試 `gemma4:e2b`，程式裡的型號也要一起換。
-- **雲端版** 在要跑程式的終端機視窗，先設定金鑰。PowerShell 用 `$env:ANTHROPIC_API_KEY = "你的金鑰"`，macOS／Linux 用 `export ANTHROPIC_API_KEY="你的金鑰"`。關掉視窗後要重設。
+- **雲端版** 可以先照[金鑰設定範例](../examples/README.md#cloud-key)設定 `ANTHROPIC_API_KEY`。在同一個終端機視窗執行程式。關掉視窗後要重設。
 - **照設定指南建過 `.env`？** 把練習的程式存在同一個資料夾，指令開頭改成 `uv run --env-file .env` 就好。
 
 別把金鑰貼進對話或寫進程式碼。Python 和套件不用另外裝，`uv` 執行時會準備好。
