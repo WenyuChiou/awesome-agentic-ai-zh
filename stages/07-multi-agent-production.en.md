@@ -8,14 +8,14 @@
 
 <!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-12-16; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
 
-Try the two C2 questions again. Starlight Museum opens at 9 a.m. on Tuesdays. The notice gives no ticket price.
+In C2, Starlight Museum’s notice gave Tuesday’s opening time, 9 a.m., but no ticket price.
 
 <a id="-what-this-stage-does-start-here"></a>
 ## 🧭 What this stop does (start here)
 
-Opening hours are easy to verify. How do you check an email went out just once?
+You email the opening time to a friend. The app stops just after sending. Will restarting it send a second email?
 
-A **research assistant** checks three sources, drafts a summary and waits for approval to email colleagues. If it stops just after sending, will restarting send a duplicate?
+A **research assistant** has the same problem. It checks three sources, drafts a summary and waits for your approval to send it. How can you tell if it sent just one copy?
 
 Check the sources, approval and delivery records. **Agent Production Engineering** lets you test, observe, stop and **resume** the work.
 
@@ -35,7 +35,7 @@ Start with one Agent. Add another to split the work or check it independently.
 
 <div align="center" markdown="1">
 
-| Where you are stuck | Do this first | Evidence to produce |
+| Your question | First step | What to check |
 |:---|:---|:---|
 | You do not know whether the summary is good | Write fixed examples and success rules | A check you can run again |
 | You do not know which step failed | Record every step, error, time, and cost | One complete work record |
@@ -430,7 +430,8 @@ cd ../../..
 
 </details>
 
-## 🎒 Recommended mini-project: a research assistant with a receipt
+<a id="-recommended-mini-project-a-research-assistant-with-a-receipt"></a>
+## 🎒 Mini-project: Did the research assistant send it twice?
 
 Use one Agent.
 
@@ -440,7 +441,9 @@ Use one Agent.
 4. Save a checkpoint, interrupt the simulation and resume.
 5. Once approved, simulate posting twice with the same key, `post-001`. Expect one log entry. Use a new key for a new post.
 
-Produce an **execution receipt**: task ID, Outcome, Trajectory, tools, sources, elapsed time, tokens, errors, checkpoint version, and human approval. Start with five development cases for the baseline, then add real failures to a versioned suite. If results worsen, rerun enough trials, check predefined thresholds, and inspect failures; one random failure alone does not establish a regression.
+Did the summary go out twice? Check each run’s **execution receipt**. Record the task ID, outcome, steps, tools, sources, elapsed time, tokens, errors, checkpoint version and who approved it.
+
+Start with five cases. Add real failures and track test versions. If summary quality varies, repeat the tests and compare with your thresholds. One unapproved send or duplicate post fails the safety check.
 
 Only after the single Agent is stable, consider separating “find sources” and “review” roles. Compare quality, cost, and latency.
 
@@ -553,7 +556,7 @@ Ratings differ from GitHub stars. Compare OpenAI Responses Multi-agent and Googl
 - [ ] I can find the trace, error, latency, and token count for one run.
 - [ ] Risky tools have only the permissions they need. In Exercise 3, I simulate two attempts without human approval. Both stop (fail closed) and neither logs a publication.
 - [ ] After approval, I can resume from a checkpoint twice with the same idempotency key and see just one publication in the log.
-- [ ] I can show an execution receipt and explain when to stop, recover or roll back.
+- [ ] I can use the record to explain when to stop, resume or roll back.
 - [ ] I start with one Agent and add a second only when the work truly needs splitting.
 
 Go to the [Capstone](../CAPSTONE.en.md#track-b-project) and build a price comparison tool. Optional: [Advanced design](07.5-advanced-agentic-concepts.en.md) and [Operate web pages](08-agent-interfaces.en.md).

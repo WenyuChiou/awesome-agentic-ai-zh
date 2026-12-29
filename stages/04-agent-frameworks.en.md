@@ -270,9 +270,9 @@ Budget: the local version has a `$0` API charge per run; the cloud version is ca
 <a id="exercise-5-schema-validated-agent-output"></a>
 ### Exercise 5: Reject an answer in the wrong format
 
-**Type-safe** output requires each field to contain the expected kind of data. In this exercise, `confidence` must be a number. Pydantic also checks that it falls between 0 and 1. Even if the Structured Output passes those checks, you still need to verify the facts.
+The assistant returns an answer (`answer`), a confidence score (`confidence`) and sources (`sources`). A **type-safe** response uses the right kind of data for each field. The score must be a number. Pydantic also checks that it falls between 0 and 1.
 
-**Outcome**: have Pydantic AI return `answer`, `confidence`, and `sources`, and watch invalid data be rejected. `all pass` means you’re done.
+**How can you tell the check works?** In [`test.py`](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/examples/stage-4/05-typed-agent/test.py), look for the case where `confidence` is `1.1`. If the test run ends with `all pass`, the program rejected that value as expected. You still need to check the answer against the sources.
 
 ```bash
 cd examples/stage-4/05-typed-agent

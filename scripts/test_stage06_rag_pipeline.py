@@ -25,9 +25,9 @@ DIAGRAMS = {
     "zh-Hans": ROOT / "resources/diagrams/rag-pipeline-overview.zh-Hans.png",
 }
 PIPELINE_HEADINGS = {
-    "zh-TW": "## 🌐 RAG 基礎流水線",
-    "en": "## 🌐 Basic RAG pipeline",
-    "zh-Hans": "## 🌐 RAG 基础流水线",
+    "zh-TW": "## 🌐 RAG 怎麼從文件找到答案？",
+    "en": "## 🌐 How RAG finds answers",
+    "zh-Hans": "## 🌐 RAG 怎么从文档找到答案？",
 }
 
 

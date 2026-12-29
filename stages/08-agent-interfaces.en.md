@@ -385,7 +385,7 @@ Check versions and permissions. Set timeouts, step limits and approval rules. Re
 
 <a id="exercise-3-both-tracks-run-agent-code-with-e2b"></a>
 
-**Optional.** Give the sandbox only a read-only timetable in **comma-separated values (CSV)** format, a plotting script and an output folder. Omit credentials and turn off networking. Check the log to confirm the run. Keep only the plot and log.
+**Optional.** Does a timetable plot need internet access? Try your script in an offline sandbox with a read-only **comma-separated values (CSV)** timetable and an output folder. No credentials. Verify the run in the log. Keep just the plot and log.
 
 <a id="exercise-4-complete-action-loop"></a>
 

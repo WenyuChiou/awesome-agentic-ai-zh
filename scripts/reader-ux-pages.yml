@@ -2330,9 +2330,9 @@ pages:
         en: {heading: "Option B: Show the answer while checking the cache", anchor: option-b-show-the-answer-while-checking-the-cache}
         zh-Hans: {heading: "选修 B：一边显示答案，一边确认 Cache", anchor: 选修-b一边显示答案一边确认-cache}
       mini-project:
-        zh-TW: {heading: "🎒 推薦小專案：有收據的研究助理", anchor: -推薦小專案有收據的研究助理}
-        en: {heading: "🎒 Recommended mini-project: a research assistant with a receipt", anchor: -recommended-mini-project-a-research-assistant-with-a-receipt}
-        zh-Hans: {heading: "🎒 推荐小项目：有收据的研究助理", anchor: -推荐小项目有收据的研究助理}
+        zh-TW: {heading: "🎒 推薦小專案：研究助理寄了幾次？", anchor: -推薦小專案研究助理寄了幾次}
+        en: {heading: "🎒 Mini-project: Did the research assistant send it twice?", anchor: -mini-project-did-the-research-assistant-send-it-twice}
+        zh-Hans: {heading: "🎒 推荐小项目：研究助理发了几次？", anchor: -推荐小项目研究助理发了几次}
       benchmark:
         zh-TW: {heading: "📊 排行榜（Agent Benchmark）怎麼看？", anchor: -排行榜agent-benchmark怎麼看}
         en: {heading: "📊 How to read an agent benchmark", anchor: -how-to-read-an-agent-benchmark}

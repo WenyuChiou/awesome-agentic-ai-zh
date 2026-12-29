@@ -269,9 +269,9 @@ cd ../../..
 <a id="練習-5型別安全-agent"></a>
 ### 練習 5：答案格式不對，就擋下來
 
-**Type-safe（型別安全）** 要求每個欄位的資料都符合指定的型別。例如，這一題的 `confidence` 要填數字。Pydantic 還會檢查這個數字是否介於 0 和 1 之間。即使 Structured Output 通過檢查，你還是得核對答案是否正確。
+這一題請助手回傳答案（`answer`）、信心分數（`confidence`）和來源（`sources`）。**型別安全（Type-safe）** 表示每個欄位都要填對資料型別。信心分數必須是數字，Pydantic 還會檢查它有沒有落在 0 到 1 之間。
 
-**成果**：讓 Pydantic AI 回傳 `answer`、`confidence` 與 `sources`，並親眼看到不合規資料被拒絕。看到 `all pass` 就過關。
+**怎麼知道檢查有用？** 可以先打開 [`test.py`](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/examples/stage-4/05-typed-agent/test.py)，找出把 `confidence` 填成 `1.1` 的那筆。執行後看到 `all pass`，代表程式確實擋下了這筆資料。即使格式通過，答案對不對還得對照來源。
 
 ```bash
 cd examples/stage-4/05-typed-agent
