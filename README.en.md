@@ -42,7 +42,7 @@ Rain changed your plans? It can check museum hours and prices. With permission t
 <table align="center">
 <thead><tr><th scope="col" width="31%">I want to…</th><th scope="col">Start here</th></tr></thead>
 <tbody>
-<tr><td><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>Use a personal agent</strong></td><td>Try an app like <a href="https://muse.ai/"><img src="resources/ui/brands/muse.webp" alt="" width="20" align="absmiddle"> Meta Muse</a>. <a href="branches/for-everyday-users.en.md#reminder-practice">Draft a reminder</a> (no code).</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>Use a personal agent</strong></td><td>Try an app like <a href="https://muse.ai/"><img src="resources/ui/brands/muse.webp" alt="" width="20" align="absmiddle"> Meta Muse</a>. <a href="branches/for-everyday-users.en.md#reminder-practice">Read a rescheduling email</a> (no code).</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>Use a coding agent</strong></td><td>Claude Code or Codex can edit your files. <a href="tracks/cli/A1-cli-intro.en.md">Change one line, then undo it</a> (no coding skills needed).</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>Build your own agent</strong></td><td>Design an <strong>agentic workflow</strong> in code. In C1, <a href="stages/03-tool-use-and-hello-agent.en.md">build a weather tool</a>. New to code? See <a href="resources/first-python.en.md#developer-tools">coding basics</a>.</td></tr>
 </tbody>
@@ -83,10 +83,10 @@ A **personal agent** is a ready-made helper like Meta Muse or <a href="https://g
 <table align="center">
 <thead><tr><th scope="col" width="31%">Exercise</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><a href="branches/for-everyday-users.en.md#reminder-practice"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A1</strong><br>Hand over a task</a></td><td><strong>Your friend didn’t say what time. Will the assistant guess?</strong><br>Check the draft: missing time marked, message unsent.</td></tr>
-<tr><td><a href="branches/for-everyday-users.en.md#agent-permissions"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A2</strong><br>Connections and permissions</a></td><td><strong>It wants to see your calendar. What should you allow?</strong><br>Find a dinner time for two. Skip permissions you don’t need.</td></tr>
-<tr><td><a href="branches/for-everyday-users.en.md#make-a-skill"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A3</strong><br>Make a Skill</a></td><td><strong>Do you explain every dinner plan from scratch?</strong><br>Save the steps as a Skill, then change the people and times.</td></tr>
-<tr><td><a href="branches/for-everyday-users.en.md#build-a-workflow"><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A4</strong><br>Build a workflow</a></td><td><strong>Can it plan a dinner from start to finish?</strong><br>Link four small steps. It stops when it should ask.</td></tr>
+<tr><td><a href="branches/for-everyday-users.en.md#reminder-practice"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A1</strong><br>Hand over a task</a></td><td><strong>What did the client ask?</strong><br>Find the two questions about time and cost in a client email.</td></tr>
+<tr><td><a href="branches/for-everyday-users.en.md#agent-permissions"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A2</strong><br>Connections and permissions</a></td><td><strong>I’m free. Can I say yes?</strong><br>Check the instructor’s schedule and contract. Limit calendar access.</td></tr>
+<tr><td><a href="branches/for-everyday-users.en.md#make-a-skill"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A3</strong><br>Make a Skill</a></td><td><strong>How can I sound like myself?</strong><br>Save a Skill. Reuse your tone and check today’s fee.</td></tr>
+<tr><td><a href="branches/for-everyday-users.en.md#build-a-workflow"><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A4</strong><br>Build a workflow</a></td><td><strong>The client agreed. Can I book it?</strong><br>Check again after the reply. A new meeting means keeping the original booking.</td></tr>
 </tbody>
 </table>
 </div>
@@ -173,7 +173,7 @@ They work together, not as layers.
 <details class="readme-fold" markdown="1">
 <summary>What to finish first</summary>
 
-- **Track A** Check a draft reminder (A1), then [compare quotes](CAPSTONE.en.md#track-a-project) on a computer. A2–A4 help.
+- **Track A** Read a rescheduling email (A1), then [compare quotes](CAPSTONE.en.md#track-a-project) on a computer. A2–A4 help.
 - **Track B** Finish Stages 0–3, B1–B5 and the shared part, then do the same project.
 - **Track C** Finish Stages 0–3, C1–C4 and the shared part, then [build a price comparison tool](CAPSTONE.en.md#track-b-project).
 </details>
@@ -193,7 +193,7 @@ They work together, not as layers.
 <tr><td>Developers</td><td><a href="branches/for-developer.en.md#first-exercise">Edit a sentence in the README</a><br>Did anything else change?</td></tr>
 <tr><td>Teachers</td><td><a href="branches/for-teacher.en.md#first-exercise">Plan a 15-minute shadow experiment</a><br>Is the science correct?</td></tr>
 <tr><td>Knowledge workers</td><td><a href="branches/for-knowledge-worker.en.md#first-exercise">Turn meeting notes into tasks</a><br>Who does each task, by when?</td></tr>
-<tr><td>Everyday users</td><td><a href="branches/for-everyday-users.en.md#reminder-practice">Draft a reminder</a><br>Did it invent a time?</td></tr>
+<tr><td>Everyday users</td><td><a href="branches/for-everyday-users.en.md#reminder-practice">Read a rescheduling email</a><br>Try a reminder in A4.</td></tr>
 </tbody>
 </table>
 </div>

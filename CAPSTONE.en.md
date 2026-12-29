@@ -33,9 +33,9 @@ Have the assistant read the emails and product pages. Keep public prices and sup
 
 [Download the kit](examples/capstone/quotation-review/materials/en.zip) and unzip it. Copy `quotes.xlsx` to `work.xlsx`. Update that same copy in both rounds. Any spreadsheet app that opens Excel files will do. A computer is easier than a phone here. Start with `batch-1`.
 
-**Just using an app?** Try the [reminder exercise](branches/for-everyday-users.en.md#reminder-practice). Can you point to the source, mark the missing time “Needs confirmation” and verify that nothing was sent? You’re ready to compare quotes. Leave your inbox disconnected.
+**Using a chat app?** You can [read a rescheduling email](branches/for-everyday-users.en.md#reminder-practice). Once you can tell what’s in the email and what’s missing, try comparing quotes. No inbox access is needed.
 
-**On Track A?** You can start after A1. If you’ve done all of A1–A4, reuse the group dinner workflow to compare quotes.
+**On Track A?** You can start after A1. After A1–A4, try checking each quote the same way you checked the rescheduling fee.
 
 **On Track B?** Start once you pass the self-checks for Stages 0–3, B1–B5, and Shared by B and C ([page one](stages/harness-and-loop.en.md), [page two](stages/review-and-trim.en.md)). In [B5](tracks/cli/A3-cli-production.en.md), you read the plan first, checked the result next, and decided whether to merge last. Today, swap the shopping list for a quote sheet. The order stays the same. The chapter on operating web pages is optional.
 

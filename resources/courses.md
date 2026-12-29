@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=resources/courses.md; verified_on=2026-12-16; scope=course-availability,cost,certificate,assessment,repository-status; max_age_days=90 -->
 
-**第一次用助手？** 先到 [A1 寫一則提醒](../branches/for-everyday-users.md#reminder-practice)，用平常的聊天視窗就能試。想繼續學，再從下面挑一門課。
+**第一次用助手？** 先到 [A1 讀一封改期信](../branches/for-everyday-users.md#reminder-practice)，用平常的聊天視窗就能試。想繼續學，再從下面挑一門課。
 
 <a href="../index.md#course-map">回學習地圖</a> · [查名詞](glossary.md)
 

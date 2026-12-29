@@ -3714,21 +3714,21 @@ pages:
         en: {heading: "🛠 Hands-on exercises", anchor: -hands-on-exercises}
         zh-Hans: {heading: "🛠 动手练习", anchor: -动手练习}
       hand-over:
-        zh-TW: {heading: "A1 · 朋友沒說幾點，助手會自己猜嗎？", anchor: a1--朋友沒說幾點助手會自己猜嗎}
-        en: {heading: "A1 · Your friend didn’t say what time. Will the assistant guess?", anchor: a1--your-friend-didnt-say-what-time-will-the-assistant-guess}
-        zh-Hans: {heading: "A1 · 朋友没说几点，助手会自己猜吗？", anchor: a1--朋友没说几点助手会自己猜吗}
+        zh-TW: {heading: "A1 · 客戶問了哪兩件事？", anchor: a1--客戶問了哪兩件事}
+        en: {heading: "A1 · What did Yi-an ask?", anchor: a1--what-did-yi-an-ask}
+        zh-Hans: {heading: "A1 · 客户问了哪两件事？", anchor: a1--客户问了哪两件事}
       permissions:
-        zh-TW: {heading: "A2 · 它想看我的行事曆，要按「允許」嗎？", anchor: a2--它想看我的行事曆要按允許嗎}
-        en: {heading: "A2 · The assistant wants to see my calendar. Should I tap “Allow”?", anchor: a2--the-assistant-wants-to-see-my-calendar-should-i-tap-allow}
-        zh-Hans: {heading: "A2 · 它想看我的日历，要按“允许”吗？", anchor: a2--它想看我的日历要按允许吗}
+        zh-TW: {heading: "A2 · 我有空，就能答應嗎？", anchor: a2--我有空就能答應嗎}
+        en: {heading: "A2 · Can I say yes?", anchor: a2--can-i-say-yes}
+        zh-Hans: {heading: "A2 · 我有空，就能答应吗？", anchor: a2--我有空就能答应吗}
       make-a-skill:
-        zh-TW: {heading: "A3 · 每次約朋友吃飯，都要從頭講一遍嗎？", anchor: a3--每次約朋友吃飯都要從頭講一遍嗎}
-        en: {heading: "A3 · Do I have to explain it all again every time we plan a meal?", anchor: a3--do-i-have-to-explain-it-all-again-every-time-we-plan-a-meal}
-        zh-Hans: {heading: "A3 · 每次约饭，都要从头讲一遍吗？", anchor: a3--每次约饭都要从头讲一遍吗}
+        zh-TW: {heading: "A3 · 怎麼回才像我？", anchor: a3--怎麼回才像我}
+        en: {heading: "A3 · Does it sound like me?", anchor: a3--does-it-sound-like-me}
+        zh-Hans: {heading: "A3 · 怎么回才像我？", anchor: a3--怎么回才像我}
       build-a-workflow:
-        zh-TW: {heading: "A4 · 約一次聚餐，怎麼從頭接到尾？", anchor: a4--約一次聚餐怎麼從頭接到尾}
-        en: {heading: "A4 · How do you plan one dinner from start to finish?", anchor: a4--how-do-you-plan-one-dinner-from-start-to-finish}
-        zh-Hans: {heading: "A4 · 约一次聚餐，怎么从头接到尾？", anchor: a4--约一次聚餐怎么从头接到尾}
+        zh-TW: {heading: "A4 · 客戶答應了，就能改嗎？", anchor: a4--客戶答應了就能改嗎}
+        en: {heading: "A4 · Can we move the class?", anchor: a4--can-we-move-the-class}
+        zh-Hans: {heading: "A4 · 客户答应了，就能改吗？", anchor: a4--客户答应了就能改吗}
       settings:
         zh-TW: {heading: "🗺 你的助手，設定在哪裡？", anchor: -你的助手設定在哪裡}
         en: {heading: "🗺 Where are the settings in your assistant?", anchor: -where-are-the-settings-in-your-assistant}

@@ -193,7 +193,7 @@
 - [ ] 我查过数据能不能用，也知道怎么让助手在改动数据前先等人批准。
 - [ ] 我知道这次要用哪个工具，也知道哪些可以先不装。
 
-**想用手机接着练吗？** 挑小林的待办，[请助手写成提醒草稿](./for-everyday-users.zh-Hans.md#reminder-practice)。期限还没定，请助手先问你。想一次核对多封邮件，就试试结业专题[用助手比价](../CAPSTONE.zh-Hans.md#track-a-project)。
+**想用手机接着练吗？** 会议没提到期限，改期信也没写费用。你可以到 [A1](./for-everyday-users.zh-Hans.md#reminder-practice) 练习找出还要确认的事。想一次核对多封信，可以试试[用助手比价](../CAPSTONE.zh-Hans.md#track-a-project)。
 
 **下一站，挑一个。**
 

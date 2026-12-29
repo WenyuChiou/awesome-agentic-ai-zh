@@ -15,14 +15,14 @@ ROLES = ("researcher", "developer", "teacher", "knowledge-worker", "everyday-use
 
 
 @pytest.mark.parametrize(
-    "suffix, exercise, reminder, permissions",
+    "suffix, exercise, email, permissions",
     [
-        ("", "第一個練習", "朋友沒說幾點", "行事曆"),
-        (".zh-Hans", "第一个练习", "朋友没说几点", "日历"),
-        (".en", "First exercise", "didn’t say what time", "calendar"),
+        ("", "第一個練習", "客戶問了哪", "我有空"),
+        (".zh-Hans", "第一个练习", "客户问了哪", "我有空"),
+        (".en", "First exercise", "What did Yi-an", "Can I say yes"),
     ],
 )
-def test_landing_entry_destinations(tmp_path, suffix, exercise, reminder, permissions):
+def test_landing_entry_destinations(tmp_path, suffix, exercise, email, permissions):
     config = load_config(str(ROOT / "mkdocs.yml"), docs_dir=str(tmp_path))
 
     def render(stem):
@@ -65,8 +65,8 @@ def test_landing_entry_destinations(tmp_path, suffix, exercise, reminder, permis
     assert route.split('id="role-exercises"', 1)[1].count("<h2 ") == 1
     intro = html.split('class="aaz-map-foundation"', 1)[0]
     primary = re.findall(r'<a class="aaz-primary" href="([^"]+)">', intro)
-    first_reminder = destination("everyday-users", reminder, "reminder-practice")
-    assert primary == [first_reminder]
+    first_email = destination("everyday-users", email, "reminder-practice")
+    assert primary == [first_email]
     assert 'class="aaz-coding" href="tracks/cli/A1-cli-intro/"' in intro
     assert 'class="aaz-build" href="stages/03-tool-use-and-hello-agent/"' in intro
     # The route choice leads. Its explanation and Stage 0 link follow the map.
@@ -108,7 +108,7 @@ def test_landing_entry_destinations(tmp_path, suffix, exercise, reminder, permis
     assert [link.get("href") for link in links] == [
         destination("researcher", "📌"),
         *(destination(role, exercise, "first-exercise") for role in ROLES[1:-1]),
-        first_reminder,
+        first_email,
     ]
     for link in links:
         assert link.findtext(".//strong")

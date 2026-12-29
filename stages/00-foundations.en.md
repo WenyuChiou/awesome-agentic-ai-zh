@@ -22,7 +22,7 @@ What if you got one meal wrong? Check the math yourself.
 
 ## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Where should I start?
 
-New here? Read on. Used AI before? <a href="../branches/for-everyday-users.en.md#reminder-practice">Draft a reminder</a> or <a href="01-llm-basics.en.md"><strong>explore language models</strong></a>.
+New here? Read on. Used AI before? <a href="../branches/for-everyday-users.en.md#reminder-practice">Read a client email</a> or <a href="01-llm-basics.en.md"><strong>explore language models</strong></a>.
 
 <a id="-learning-goals"></a>
 

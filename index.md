@@ -24,7 +24,7 @@ hide:
 
 <div class="aaz-start-actions" markdown="1">
 
-[<span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用現成的助手寫提醒，免寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.md#reminder-practice){ .aaz-primary }
+[<span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用助手回覆改期信，免寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.md#reminder-practice){ .aaz-primary }
 [<span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">請會改檔案的助手改一行。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](tracks/cli/A1-cli-intro.md){ .aaz-coding }
 [<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己做 Agent</strong> <span class="aaz-choice-task">從&nbsp;C1&nbsp;開始，寫程式教它查氣溫。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.md){ .aaz-build }
 
@@ -131,11 +131,11 @@ Stage 0–3 是共用基礎。想用手機交代小事，選 A。想請助手改
 
 <div class="aaz-next-a" markdown="1">
 
-**只用 App，就能走完路線 A。** 朋友約聚餐，請你星期五前回覆，沒說幾點。先[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，看時間有沒有標成「待確認」，再確認訊息還沒送出。
+**只用 App，就能走完路線 A。** 客戶想提前一小時上課，改期要加錢嗎？你可以先[讀讀這封信](branches/for-everyday-users.md#reminder-practice)。
 
-接著[看懂行事曆權限](branches/for-everyday-users.md#agent-permissions)，再[把約飯的步驟做成 Skill](branches/for-everyday-users.md#make-a-skill)。最後[串成一套流程](branches/for-everyday-users.md#build-a-workflow)，從讀訊息做到設提醒。
+接著[查講師的空檔和合約](branches/for-everyday-users.md#agent-permissions)，再[把回信的做法寫成 Skill](branches/for-everyday-users.md#make-a-skill)。等客戶回覆時，講師剛好多了一場會。[這時候該怎麼辦？](branches/for-everyday-users.md#build-a-workflow)
 
-[路線 A · 用助手比價](CAPSTONE.md#track-a-project)　做完提醒練習，就能開始。建議用電腦做。
+[路線 A · 用助手比價](CAPSTONE.md#track-a-project)　做完 A1 就能開始，建議用電腦做。
 
 </div>
 
@@ -195,7 +195,7 @@ Stage 0–3 是共用基礎。想用手機交代小事，選 A。想請助手改
   </a></li>
 <li><a href="branches/for-everyday-users.md#reminder-practice">
     <span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span>
-    <span><strong>日常使用者</strong> <span class="aaz-role-task">把一則訊息寫成提醒草稿</span></span>
+    <span><strong>日常使用者</strong> <span class="aaz-role-task">找出改期信裡的兩個問題</span></span>
   </a></li>
 </ul>
 </div>
@@ -250,28 +250,28 @@ Stage 0–3 是共用基礎。想用手機交代小事，選 A。想請助手改
     <span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span>
     <span class="aaz-route-label">A1</span>
     <span class="aaz-route-title">交代事情</span>
-    <span class="aaz-route-result">朋友沒說幾點，助手會自己猜嗎？核對提醒草稿，確認訊息還沒送出。</span>
+    <span class="aaz-route-result">讀一封改期信，找出時間和費用兩個問題。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="branches/for-everyday-users.md#agent-permissions" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span>
     <span class="aaz-route-label">A2</span>
     <span class="aaz-route-title">連接與權限</span>
-    <span class="aaz-route-result">替兩個人找聚餐時間，看懂哪些權限用不到。</span>
+    <span class="aaz-route-result">查講師的空檔和合約，只開放需要的權限。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="branches/for-everyday-users.md#make-a-skill" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span>
     <span class="aaz-route-label">A3</span>
     <span class="aaz-route-title">做成 Skill</span>
-    <span class="aaz-route-result">把約飯的步驟存成 Skill，換人、換時間都試試看。</span>
+    <span class="aaz-route-result">把改期步驟寫成 Skill。參考舊信的語氣，費用看這次的合約。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="branches/for-everyday-users.md#build-a-workflow" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span>
     <span class="aaz-route-label">A4</span>
     <span class="aaz-route-title">串成流程</span>
-    <span class="aaz-route-result">把讀訊息、找時段、寫邀請和設提醒接起來，該問你時會停。</span>
+    <span class="aaz-route-result">收到回信後再查行事曆。講師臨時有會，先保留原預約。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>

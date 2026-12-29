@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=resources/courses.md; verified_on=2026-12-16; scope=course-availability,cost,certificate,assessment,repository-status; max_age_days=90 -->
 
-**New to AI assistants?** Try [writing a reminder in A1](../branches/for-everyday-users.en.md#reminder-practice) in your usual chat window. Then choose a **course** below.
+**New to AI assistants?** Try [reading the email in A1](../branches/for-everyday-users.en.md#reminder-practice) in your usual chat window. Then choose a **course** below.
 
 <a href="../index.en.md#course-map">Back to the learning map</a> · [Look up a term](glossary.en.md)
 

@@ -4,7 +4,7 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-Want to try an assistant in your usual chat window? Start with the reminder in A1. If you want to write code, try the Python example.
+Want to try an assistant in your usual chat window? Start with the client email in A1. If you want to write code, try the Python example.
 
 ## 🧭 What are you stuck on?
 
@@ -12,7 +12,7 @@ Want to try an assistant in your usual chat window? Start with the reminder in A
 <table align="center">
 <thead><tr><th scope="col">I want to</th><th scope="col">Start here</th></tr></thead>
 <tbody>
-<tr><td align="left">Try an assistant</td><td align="left"><a href="../branches/for-everyday-users.en.md#reminder-practice">A1 · Write a reminder</a></td></tr>
+<tr><td align="left">Try an assistant</td><td align="left"><a href="../branches/for-everyday-users.en.md#reminder-practice">A1 · Read a client email</a></td></tr>
 <tr><td align="left">Learn the basics</td><td align="left"><a href="../stages/00-foundations.en.md">Stage 0 · AI agents</a></td></tr>
 <tr><td align="left">Learn with AI</td><td align="left"><a href="study-plan.en.md">Try a recipe</a></td></tr>
 <tr><td align="left">Find a course</td><td align="left"><a href="courses.en.md">Compare courses</a></td></tr>
@@ -72,7 +72,7 @@ You’ll find many of the examples on GitHub. [Getting started with GitHub](../r
 ## 🔁 Where do you return next?
 
 - Learn the basics in [Stage 0](../stages/00-foundations.en.md).
-- Ask an assistant to write a reminder in [A1](../branches/for-everyday-users.en.md#reminder-practice).
+- Ask an assistant to find the client’s questions in [A1](../branches/for-everyday-users.en.md#reminder-practice).
 - Ask a coding agent to change one line, then undo it, in [B1](../tracks/cli/A1-cli-intro.en.md).
 - Connect a tool to your own agent in [C1](../stages/03-tool-use-and-hello-agent.en.md).
 - Read a longer course in Chinese or English: [Hello-Agents](https://github.com/datawhalechina/hello-agents) goes from the fundamentals to hands-on projects.

@@ -872,6 +872,32 @@ def _titles(html):
     return [(int(level), re.sub("<[^>]+>", "", title), bool(state)) for level, state, title in titles]
 
 
+def test_track_a_short_links_clear_the_fixed_header():
+    # Material can ignore scroll-margin on zero-height legacy targets.
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
+    # A3 also links to the Skill exercise inside a nested Stage 3 section.
+    rule = re.search(
+        r"\.md-typeset \.aaz-fold > summary > a#step-card:empty,\s*"
+        r"\.md-typeset:has\(#reminder-practice\) \.aaz-fold > summary > a\[id\]:empty \{([^}]+)",
+        css,
+    )
+    assert rule and "position: relative" in rule[1] and "inset-block-start: -4.6rem" in rule[1]
+    assert "scroll-margin-block-start: 0" in rule[1]
+
+
+@pytest.mark.parametrize("suffix", ["", ".zh-Hans", ".en"])
+def test_track_a_keeps_the_entire_email_visible_without_opening_optional_examples(suffix):
+    parts = "".join(f"<h3>Step {n}</h3>" + "<p>Practice</p>" * 5 for n in range(3))
+    optional = "<details><summary>Optional</summary><p>Try this later</p></details>"
+    html = _lesson("Start", "A1", "A2", "A3", "A4", "Reading", step=parts) + optional
+    page = SimpleNamespace(file=SimpleNamespace(src_path=f"branches/for-everyday-users{suffix}.md"),
+                           url="branches/for-everyday-users/", content=html)
+    hooks.on_page_context({}, page=page, config=None, nav=None)
+    assert _titles(page.content) == [(2, title, True) for title in ("Start", "A1", "A2", "A3", "A4", "Reading")]
+    assert page.content.count(parts) == 6 and optional in page.content
+    assert "aaz-fold--3" in hooks.fold_sections(html, locale="en")
+
+
 @pytest.mark.parametrize("locale,heading", [
     ("zh-TW", "接下來走哪一條？"), ("zh-Hans", "接下来走哪一条？"), ("en", "Which track is next?"),
 ])

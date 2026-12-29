@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=resources/courses.md; verified_on=2026-12-16; scope=course-availability,cost,certificate,assessment,repository-status; max_age_days=90 -->
 
-**第一次用助手？** 先到 [A1 写一则提醒](../branches/for-everyday-users.zh-Hans.md#reminder-practice)，用平常的聊天窗口就能试。想继续学，再从下面挑一门课。
+**第一次用助手？** 先到 [A1 读一封改期邮件](../branches/for-everyday-users.zh-Hans.md#reminder-practice)，用平常的聊天窗口就能试。想继续学，再从下面挑一门课。
 
 <a href="../index.zh-Hans.md#course-map">回学习地图</a> · [查名词](glossary.zh-Hans.md)
 

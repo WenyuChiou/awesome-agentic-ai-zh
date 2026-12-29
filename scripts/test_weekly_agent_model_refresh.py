@@ -50,7 +50,7 @@ def test_connector_questions_precede_first_connector_action(locale: str) -> None
     assert visible.index("Approval Gate") < block.start()
     # The four questions come before any link that opens a connector, and before the optional try-out.
     assert "https://" not in visible[: block.start()]
-    try_out = {"": "選做：真的連一次行事曆", ".en": "Optional: try a real connection", ".zh-Hans": "选做：真的连一次日历"}[locale]
+    try_out = {"": "選做 · 怎麼試一次，再收回權限？", ".en": "Optional · Try a connection and revoke it", ".zh-Hans": "选做 · 怎么试一次，再收回权限？"}[locale]
     assert text.index("<!-- connector-safety:end -->") < text.index(f"<summary>{try_out}</summary>")
     # The practice prompt above them runs without any connected account.
     practice = visible[visible.index('<a id="agent-permissions"></a>') : block.start()]

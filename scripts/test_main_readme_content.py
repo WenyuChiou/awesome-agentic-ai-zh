@@ -329,14 +329,14 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     assert all(f"]({track})" in opening for track in tracks)
     import markdown
     rendered = markdown.markdown(visible, extensions=["extra"])
-    no_code, missing_time, unsent = {
-        "zh-TW": ("免寫程式", "待確認", "沒送出"),
-        "zh-Hans": ("不用写代码", "待确认", "没发送"),
-        "en": ("no code", "missing time", "unsent"),
+    no_code, contract, conflict = {
+        "zh-TW": ("免寫程式", "合約", "講師"),
+        "zh-Hans": ("不用写代码", "合同", "讲师"),
+        "en": ("no code", "contract", "meeting"),
     }[locale]
     assert no_code in rows[0]
     assert no_code in opening
-    assert all(term in app_track and term in site_map for term in (missing_time, unsent))
+    assert all(term in app_track and term in site_map for term in (contract, conflict))
     assert "<strong>AI Agent</strong>" in rendered
     assert all("<strong>" in row for row in rows)
     for term in ("CAPSTONE", "PROGRESS"):
@@ -691,13 +691,13 @@ def test_workflow_branch_and_capstone_requirements_are_visible(locale: str, page
         "en": ("look up", "draft directly", "both for human review"),
     }[locale]
     assert all(term in graph for term in (lookup, direct, review))
-    draft, shared, same_project = {
-        "zh-TW": ("提醒草稿", "B、C 共用", "同一個專題"),
-        "zh-Hans": ("提醒草稿", "B、C 共用", "同一个专题"),
-        "en": ("draft reminder", "the shared part", "the same project"),
+    email, shared, same_project = {
+        "zh-TW": ("改期信練習", "B、C 共用", "同一個專題"),
+        "zh-Hans": ("改期信练习", "B、C 共用", "同一个专题"),
+        "en": ("rescheduling email", "the shared part", "the same project"),
     }[locale]
     rules = dict(re.findall(rf"^- \*\*{name} ([ABC])\*\* (.+)$", text.split("CAPSTONE.", 1)[1], re.M))
-    assert draft in rules["A"] and not re.search(r"\b[BC]\d", rules["A"])
+    assert email in rules["A"] and not re.search(r"\b[BC]\d", rules["A"])
     assert all(term in rules["B"] for term in ("0–3", "B1–B5", shared, same_project))
     assert all(term in rules["C"] for term in ("0–3", "C1–C4", shared))
     suffix = page.name.removeprefix("README")

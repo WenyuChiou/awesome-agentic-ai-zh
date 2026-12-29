@@ -32,9 +32,9 @@
 
 [下载练习包](examples/capstone/quotation-review/materials/zh-Hans.zip)，解压后把 `quotes.xlsx` 复制成 `work.xlsx`。两轮都改这份副本。用能打开 Excel 文件的电子表格软件就行，建议在电脑上做。先看 `batch-1`。
 
-**只用 App？** 先试着[写一条提醒](branches/for-everyday-users.zh-Hans.md#reminder-practice)。能指出原句、把没写的时间标成“待确认”，也确认提醒还没发出，就能来比价。这次不用连接邮箱。
+**只用 App？** 可以先[读一封改期信](branches/for-everyday-users.zh-Hans.md#reminder-practice)。分得清信里写了什么、还缺什么资料，就可以试着比价。这里也不用连邮箱。
 
-**走路线 A？** 做完 A1 就能开始。A1–A4 都做过再来，可以把约聚餐的流程换成比价。
+**走路线 A？** 做完 A1 就能开始。做过 A1–A4 的话，也可以用查改期费用的方法，一家一家核对报价。
 
 **走路线 B？** 通过 Stage 0–3、B1–B5 和 B、C 共用（[第一页](stages/harness-and-loop.zh-Hans.md)、[第二页](stages/review-and-trim.zh-Hans.md)）的自我检查，就能开始。在 [B5](tracks/cli/A3-cli-production.zh-Hans.md)，你先看计划、再验收、最后才决定合并。今天把买菜清单换成报价表，顺序一样。操作网页那章是选修。
 

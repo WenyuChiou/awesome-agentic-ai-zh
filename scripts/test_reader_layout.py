@@ -446,12 +446,13 @@ def test_track_b_outcomes_and_copyable_rules(suffix: str) -> None:
         prose = re.sub(r"```.*?```", "", exercise, flags=re.S)
         assert all(result in prose for result in results)
 
-    # The notice rule became the A3 step card. The B3 rules file keeps the project safe.
+    # The email Skill borrows tone, never past fees or permission to send. The B3 rules file keeps the project safe.
     cards = {
         ("branches/for-everyday-users", "make-a-skill", "text"): {
-            "": ("空檔", "日期、時間、地點", "待確認", "停下來問我", "只寫草稿，不要傳送"),
-            ".zh-Hans": ("空档", "日期、时间、地点", "待确认", "停下来问我", "只写草稿，不要发送"),
-            ".en": ("free", "date, time\n   and place", "Needs confirmation", "stop and ask me", "Draft only. Don’t send."),
+            "": ("空檔", "合約", "請先問我", "只參考稱呼和語氣", "費用和附件", "署名", "不要寄出或改預約"),
+            ".zh-Hans": ("空闲时间", "合同", "请先问我", "只参考称呼和语气", "费用和附件", "署名", "不要发出或改预约"),
+            ".en": ("both calendars", "contract", "Ask me", "greeting and tone", "fees and attachments",
+                    "Sign as", "Draft only. Don’t send", "or move the booking"),
         },
         ("tracks/cli/A2-cli-workflow", "cli-5", "markdown"): {
             "": ("只改我說到的地方", "不要動測試檔", "python -m unittest", "沒有全部通過就停", "不要自己提交"),

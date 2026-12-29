@@ -1406,6 +1406,14 @@ body :is(.md-header, .md-tabs) {
 .md-typeset details.aaz-fold[open] > summary { background: none; margin: 0; }
 /* A link opens the section first, so the title has to clear the top bar on its own. */
 .md-typeset .aaz-fold [id] { scroll-margin-block-start: 3.6rem; }
+/* Material jumps to the position of these empty links, ignoring scroll-margin. */
+.md-typeset .aaz-fold > summary > a#step-card:empty,
+.md-typeset:has(#reminder-practice) .aaz-fold > summary > a[id]:empty {
+  display: block;
+  position: relative;
+  inset-block-start: -4.6rem;
+  scroll-margin-block-start: 0;
+}
 .md-typeset details.aaz-fold > summary:hover { background: var(--aaz-nav-active); }
 .md-typeset .aaz-fold__body { padding-block: .1rem 1.6rem; }
 .md-typeset .aaz-fold__body > :first-child { margin-block-start: 0; }

@@ -13,7 +13,7 @@
 | 入口 | 想先试什么？ |
 | :---: | --- |
 | [<img class="course-symbol" src="../resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""><br>Stage&nbsp;0](../stages/00-foundations.zh-Hans.md) | **共同基础（Stage 0–3）**　核对一笔餐费时，AI 智能体会做哪些事？ |
-| [<img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""><br>A1](../branches/for-everyday-users.zh-Hans.md#reminder-practice) | **路线 A**　手机里的个人助手能帮你写聚餐提醒。 |
+| [<img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""><br>A1](../branches/for-everyday-users.zh-Hans.md#reminder-practice) | **路线 A**　用手机读一封改期信，找出客户想问的两件事。 |
 | [<img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""><br>B1](../tracks/cli/A1-cli-intro.zh-Hans.md) | **路线 B**　你可以请 Codex 或 Antigravity 改一行购物清单的说明，再还原。 |
 | [<img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""><br>C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) | **路线 C**　自己写助手时，程序怎么把工具查到的结果交给模型？ |
 
