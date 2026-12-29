@@ -1137,6 +1137,18 @@ def test_a_back_link_opens_the_home_page_of_the_site(suffix):
     )
 
 
+@pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
+def test_nested_examples_keep_their_own_readme_and_link_to_the_root(suffix):
+    source = f"examples/capstone/quotation-review/builder/README{suffix}.md"
+    page = SimpleNamespace(file=SimpleNamespace(src_path=source))
+    guide = f"README{suffix}.md"
+    local = f"[Key](../../../{guide}#cloud-key) [← Examples](../../../{guide}) [Here]({guide})"
+    main = f"[← Home](../../../../{guide}) [License](../../../../{guide}#license)"
+    assert hooks.on_page_markdown(f"{local} {main}", page=page, config=None, files=None) == (
+        f"{local} [← Home](../../../../index{suffix}.md) [License](../../../../about{suffix}.md#license)"
+    )
+
+
 @pytest.mark.parametrize("src,url", [
     ("examples/README.md", "examples/"),
     ("examples/README.en.md", "en/examples/"),

@@ -50,11 +50,10 @@ python -m pip install "openai>=3.5,<4"
 **Cloud comparison** uses Anthropic. The install command keeps the SDK on 1.x for compatibility with this chapter’s Haiku 4.5 examples.
 
 ```powershell
-$env:ANTHROPIC_API_KEY="paste-your-key-here"
 python -m pip install "anthropic>=1.1,<2"
 ```
 
-On macOS/Linux, set it with `export ANTHROPIC_API_KEY="paste-your-key-here"`. Do not put the key in code or commit it.
+Once the package is installed, [set `ANTHROPIC_API_KEY`](../examples/README.en.md#cloud-key) in the same window. Enter the key only in your terminal. Please keep it out of your code and Git commits.
 
 **Time**: Plan about 2–3 hours for Exercises 1–3. Exercises 4–7 are optional. Doing them all takes about 3–5 more hours.
 
@@ -673,7 +672,7 @@ This chapter covers a single-session loop only. For carrying failed experiences 
 
 The helper says, “I’ll check the temperature in Taipei.” Which line of code actually looks it up? Read the **Hugging Face** weather example below, then find the tool call in Exercise 1.
 
-> Ratings show what to learn first in C1, not popularity: `⭐⭐⭐⭐⭐` = you will get stuck in this chapter without it; `⭐⭐⭐⭐` = recommended early; `⭐⭐⭐` = read if needed; `⭐⭐` = historical or niche context.
+> These ratings are reading suggestions for this chapter, independent of GitHub stars. `⭐⭐⭐⭐⭐` marks the core material, `⭐⭐⭐⭐` is worth reading early, `⭐⭐⭐` is useful for reference and `⭐⭐` covers older approaches or special cases.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Selected projects and learning resources" data-stage-projects="true">
 <table align="center">

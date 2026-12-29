@@ -19,23 +19,56 @@
 
 ## 怎么跑
 
-**预算**　只在本地运行 Ollama，模型 API 费用是 US$0，但会占用电脑资源、消耗电力。程序会调用所有已设置密钥的服务。想先比较两家，可以只设置这两家的密钥，各问一题。费用按各家的用量计算，建议先查单价、定好预算。
+**预算**　这个程序会向所有已设置密钥的服务各提问一次。只想比较两家，可以先确认当前终端窗口只设置了这两个服务的密钥。这一章如果只用本地的 Ollama，模型 API 费用是 US$0，仍会占用电脑资源、消耗电力。如果也试了云端版，整章的费用要把各家的请求和重试都算进去。
 
 下面用云端模型。没有云端密钥的话，可以先做后面的[本地版](#path-a)，用自己电脑上的 Ollama。
 
-```bash
+```powershell
 pip install -r requirements.txt
 python test.py
+```
 
-# 至少设一个。没设密钥的那一家会跳过
-export ANTHROPIC_API_KEY=sk-ant-...
-export OPENAI_API_KEY=sk-...
-export GOOGLE_API_KEY=...
+有一家的密钥就能试跑。想比较两家的回答，可以分别运行这两家的命令。程序会跳过没设置密钥的服务。看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
 
+**PowerShell**
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+```powershell
+$env:OPENAI_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'OpenAI API key' -AsSecureString)).Password
+```
+
+```powershell
+$env:GOOGLE_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Google API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>macOS／Linux 怎么用 Bash 设置密钥？</summary>
+
+如果用 Mac，可以先输入 `bash` 再按 Enter，切换到 Bash。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
+read -r -s -p 'OpenAI API key: ' OPENAI_API_KEY && export OPENAI_API_KEY
+```
+
+```bash
+read -r -s -p 'Google API key: ' GOOGLE_API_KEY && export GOOGLE_API_KEY
+```
+
+</details>
+
+在同一个窗口运行练习。
+
+```powershell
 python starter.py
 ```
 
-- **用 PowerShell** 密钥改成这样设：`$env:ANTHROPIC_API_KEY = "sk-ant-..."`。其他两家把名称换掉就好。
 - **用 `uv` 装 Python** 跳过 `pip` 那行，把 `python` 都换成 `uv run --python 3.12 --with-requirements requirements.txt python`。
 
 预期看到（样本）：
@@ -62,7 +95,7 @@ Narrow AI 专精于特定任务（如下棋、辨识）、AGI 则具备...
 
 ## 不花钱验证程序逻辑
 
-```bash
+```powershell
 python test.py
 ```
 

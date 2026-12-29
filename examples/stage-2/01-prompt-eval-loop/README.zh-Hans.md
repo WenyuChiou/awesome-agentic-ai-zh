@@ -14,7 +14,7 @@
 
 在项目的 `examples/stage-2/01-prompt-eval-loop` 文件夹中运行：
 
-```bash
+```powershell
 python starter.py
 ```
 
@@ -26,7 +26,7 @@ python starter.py
 
 ## 第二步：确认程序没有计算错误
 
-```bash
+```powershell
 python test.py
 python test_anthropic.py
 ```
@@ -36,11 +36,11 @@ python test_anthropic.py
 > 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试：`python test.py` 和 `python test_anthropic.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见[怎么用这份教材](../../../docs/HOW_TO_USE.zh-Hans.md)。
 
 <details markdown="1">
-<summary>可选：本地版，用 Ollama 运行真实模型</summary>
+<summary>选做｜在电脑上用 Ollama 比较两种问法</summary>
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
-```bash
+```powershell
 pip install -r requirements.txt
 ollama pull gemma4:e4b
 python starter.py --live
@@ -53,7 +53,7 @@ python starter.py --live
 </details>
 
 <details markdown="1">
-<summary>可选：云端版，用 Anthropic 运行真实模型</summary>
+<summary>选做｜用 Anthropic 的云端模型比较两种问法</summary>
 
 直接运行 `starter_anthropic.py` 会使用内置的示例答案，不会收费。加上 `--live` 才会把六道题各问两次，共发出 12 次请求，默认使用 `claude-haiku-4-5`。[Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) 的[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)是每百万个输入 token 1 美元、每百万个输出 token 5 美元。
 
@@ -61,16 +61,27 @@ python starter.py --live
 
 <small>模型 ID 与标准费率核对 · 2026-12-29 UTC</small>
 
-```bash
+```powershell
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=sk-ant-...
-python starter_anthropic.py --live
 ```
 
-Windows PowerShell 可改用：
+根据你使用的终端选择一组。看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
+
+**PowerShell**
 
 ```powershell
-$env:ANTHROPIC_API_KEY = "sk-ant-..."
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+**Bash** 如果用 Mac，可以先输入 `bash` 再按 Enter，切换到 Bash。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+在同一个窗口运行练习。
+
+```powershell
 python starter_anthropic.py --live
 ```
 

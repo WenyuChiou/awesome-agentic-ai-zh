@@ -48,19 +48,44 @@ Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 
 **Budget** You can set aside US$0.05 per run. [Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) costs US$1 per million input tokens and US$5 per million output tokens at [standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
 
-To estimate one request in US dollars, use `(input tokens × 1 + output tokens × 5) ÷ 1,000,000`. Tool descriptions and system instructions count as input. One run may make several requests, so add up their costs. If you switch models, use the new rates.
+At those rates, the estimated cost per request in US dollars is `(input tokens × 1 + output tokens × 5) ÷ 1,000,000`. Tool descriptions and system instructions count as input.
+
+Each version makes 1 model request to pick a tool. If you run both once, add the cost of those 2 requests to get the total for the comparison.
+
+C1 exercises 1–6 cost US$0 in API fees if you use only local models. Exercise 7 connects an MCP tool without calling a model. To estimate the chapter total, add the cloud charges for each exercise, including retries. If you switch models, use the new rates.
 
 <small>Model ID and standard rates checked · 2026-12-29 UTC</small>
 
 ```powershell
 pip install -r requirements.txt
-$env:ANTHROPIC_API_KEY = "your-key"
+```
+
+Choose the command for your shell. At the prompt, paste your key and press Enter. Your input stays hidden.
+
+**PowerShell**
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>How do I set a key in Bash on macOS or Linux?</summary>
+
+On a Mac, type `bash` and press Enter to start Bash.
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+</details>
+
+Run the exercise in the same terminal.
+
+```powershell
 
 python starter_bad_anthropic.py
 python starter_good_anthropic.py
 ```
-
-On macOS or Linux, replace the second line with `export ANTHROPIC_API_KEY="your-key"`.
 
 <a id="validate-the-logic-without-api-credits-mock-based"></a>
 ## Validate the logic without API credits

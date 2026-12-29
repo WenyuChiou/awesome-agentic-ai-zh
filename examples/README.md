@@ -80,7 +80,7 @@ python test.py
 </div>
 
 <details markdown="1">
-<summary>展開本機版和雲端版的完整命令、環境與費用提醒</summary>
+<summary>本機版怎麼用 Ollama 跑？</summary>
 
 <a id="path-aollama"></a><a id="本機版ollama"></a>**本機版：Ollama**
 
@@ -93,20 +93,41 @@ python starter.py
 
 本機執行不會產生供應商模型 API 帳單，但仍會使用下載空間、記憶體、電力與時間。檔案、log 和工具權限仍要保護。
 
-<a id="path-banthropic-api"></a><a id="雲端版anthropic-api"></a>**雲端版：Anthropic API**
+</details>
 
-先確認預算。在 PowerShell 提示輸入時再貼上練習用的金鑰，避免寫進指令歷史。
+<a id="cloud-key"></a>
+
+<a id="path-banthropic-api"></a><a id="雲端版anthropic-api"></a>
+
+**雲端版｜怎麼設定 Anthropic API 金鑰？**
+
+程式會用你的 **API 金鑰** 呼叫 Claude，費用會算在你的帳戶上。還沒有金鑰的話，可以參考 [Claude 官方入門指南](https://platform.claude.com/docs/en/get-started)，在 Claude Console 建立一把。
+
+第一次試用前，可以看看還剩多少額度，估算一次要花多少錢。金鑰只在終端機提示時輸入，別貼進程式或提交到 Git。
+
+依你用的終端機選一組。看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
+
+**PowerShell**
 
 ```powershell
-$env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "ANTHROPIC_API_KEY" -AsSecureString)).Password
-python starter_anthropic.py
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-macOS／Linux 把第一行換成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`，貼上金鑰再按 Enter。畫面不會顯示你貼的字。
+**Bash** 用 Mac 的話，可以先輸入 `bash` 再按 Enter，切換到 Bash。
 
-雲端練習可能會用掉額度或產生費用。可以先查官方的價格和用量頁面，訂好預算。請別把金鑰寫進程式或提交到 Git。
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
 
-</details>
+設定好就可以回到原來的練習，在同一個視窗執行程式。
+
+金鑰會放在這個終端機的環境變數裡。從這裡啟動的程式可以讀到它。練習結束後，建議關閉這個視窗。
+
+**選做**　如果你還在前面測試工具的資料夾（`01-function-calling`），可以執行下面這行，看看 Claude 怎麼回答。這一步會使用帳戶額度。
+
+```powershell
+python starter_anthropic.py
+```
 
 ## 🧭 依 Stage 找範例
 
@@ -162,7 +183,7 @@ macOS／Linux 把第一行換成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_
 
 </div>
 
-**想補充範例嗎？** 建議起始程式只放練習需要的部分。Python 的固定邏輯要能離線測試，Skill 套件則要通過專案的檔案結構檢查。環境變數範例只放假金鑰。測試真實模型時，可以用固定題目比較結果。有些步驟會在指定時機自動執行（Hook）。請保留必要的 Hook 和核准步驟。
+**想補充範例嗎？** 建議起始程式只放練習需要的部分。Python 的固定邏輯要能離線測試，Skill 套件則要通過專案的檔案結構檢查。需要金鑰時，可以沿用上面的輸入方式，讓讀者等提示出現再貼上。測試真實模型時，可以用固定題目比較結果。有些步驟會在指定時機自動執行（Hook）。請保留必要的 Hook 和核准步驟。
 
 <details markdown="1">
 <summary>展開 Windows 編碼、貢獻規則與排錯</summary>

@@ -132,6 +132,15 @@ def test_arithmetic_and_schema_safety_regressions_are_locked() -> None:
         assert "bad_missing" in source and "kelvin-ish" in source
 
 
+def test_weather_run_budgets_for_the_tool_request_and_the_final_answer() -> None:
+    folder = _folder("01-function-calling")
+    for locale in ("README.md", "README.en.md", "README.zh-Hans.md"):
+        path = folder / locale
+        before_run, command, _ = path.read_text(encoding="utf-8").partition("python starter_anthropic.py")
+        assert command
+        assert "US$0.001 + US$0.002 = US$0.003" in before_run, path
+
+
 def test_readmes_use_current_commands_and_verification_date() -> None:
     for name in FOLDERS:
         for locale in ("README.md", "README.en.md", "README.zh-Hans.md"):

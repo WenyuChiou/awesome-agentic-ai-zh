@@ -46,17 +46,26 @@ ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter.py
 ```
 
-Budget: the model API costs **$0**, but your hardware, electricity and downloads still cost something. `starter.py` really asks Ollama to write the draft; the other steps are fixed Python code that gives the same result every time.
+**C3 costs** Running one exercise or all five locally costs **$0** in model API fees. Only the drafting step in `starter.py` needs Ollama. The other steps run fixed Python code.
 
 <a id="path-b-anthropic-compare-a-cloud-result"></a>
 ### Cloud version (Anthropic, for comparison)
 
+The cloud version uses `claude-haiku-4-5-20251001` by default. At [standard rates](https://platform.claude.com/docs/en/about-claude/pricing), a million input tokens cost US$1 and a million output tokens cost US$5. One call with 2,000 input tokens and 1,000 output tokens would cost `(2,000 × 1 + 1,000 × 5) ÷ 1,000,000 = US$0.007`.
+
+The draft is short, but the model may need more than one try. Retries also count toward the bill. You could budget **US$0.05** for a first run. Actual costs depend on usage. To see how much the whole chapter cost, add up the cloud charges for all five exercises, including retries.
+
+<small>Model and rates checked · 2026-12-29 UTC</small>
+
+**PowerShell** At the prompt, paste your key and press Enter. Your input stays hidden.
+
 ```powershell
-$env:ANTHROPIC_API_KEY="sk-ant-..."
-.\.venv\Scripts\python.exe starter_anthropic.py
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-Pinned default: `claude-haiku-4-5-20251001`. A request with 2,000 input + 1,000 output tokens costs `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`. This exercise usually writes just one short draft, but it may retry, so first set your provider's spending limit to **$0.05**.
+```powershell
+.\.venv\Scripts\python.exe starter_anthropic.py
+```
 
 <details markdown="1">
 <summary>macOS/Linux commands and verification information</summary>
@@ -67,15 +76,21 @@ uv venv --python 3.11 --seed .venv
 ./.venv/bin/python test.py
 ollama pull qwen2.5:3b
 ./.venv/bin/python starter.py
+```
 
-# Only if you want to compare Claude
-export ANTHROPIC_API_KEY="sk-ant-..."
+On a Mac, type `bash` and press Enter to start Bash. To try Claude instead, run the next two commands in Bash. At the prompt, paste your key and press Enter. Your input stays hidden.
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 ./.venv/bin/python starter_anthropic.py
 ```
 
 Official sources: [LangGraph interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) | [LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence) | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>Packages, model IDs, prices, and official links verified: 2026-08-28 UTC.</small>
+<small>Packages and official links verified: 2026-08-28 UTC.</small>
 </details>
 
 ## Validate the logic without spending money

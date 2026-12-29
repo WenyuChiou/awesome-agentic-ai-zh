@@ -67,7 +67,7 @@
 <a id="-stage-0--環境準備"></a>
 ## 🎒 第 0 步 — 環境準備
 
-建議在課程資料夾**外面**做，例如桌面。macOS／Linux 貼這段：
+建議在課程資料夾以外的地方建立新專案，例如桌面。以下指令適用於 macOS 和 Linux。用 Mac 的話，可以先輸入 `bash` 再按 Enter，切換到 Bash。
 
 ```bash
 # 開一個新資料夾，先寫好哪些檔案不要讓 Git 存
@@ -83,13 +83,18 @@ source .venv/bin/activate
 python -m pip install anthropic requests \
             langgraph langchain langchain-anthropic langchain-core \
             chromadb "tokenizers<1" langfuse fastapi uvicorn pydantic
+```
 
-# Claude API key（去 console.anthropic.com 申請）
-export ANTHROPIC_API_KEY="sk-ant-..."
+還沒有金鑰的話，可以參考 [Claude 官方入門指南](https://platform.claude.com/docs/en/get-started)，在 Claude Console 建立一把。
+
+安裝完成後，再執行下面這一行。看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
 ```
 
 <details markdown="1">
-<summary>Windows PowerShell 貼這段</summary>
+<summary>Windows PowerShell 的安裝和設定方式</summary>
 
 ```powershell
 mkdir paper-summary-bot
@@ -100,8 +105,12 @@ Set-Content .gitignore ".env", ".venv/", "__pycache__/"
 uv venv --python 3.12 --seed .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install anthropic requests langgraph langchain langchain-anthropic langchain-core chromadb "tokenizers<1" langfuse fastapi uvicorn pydantic
+```
 
-$env:ANTHROPIC_API_KEY = "sk-ant-..."
+安裝完成後，再執行下面這一行。看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
 </details>
@@ -844,13 +853,35 @@ tests:
 
 > `langfuse` 在第 0 步已經裝好。
 > **環境變數**（去 [cloud.langfuse.com](https://cloud.langfuse.com) 申請）：
+> 先把範例網址換成自己專案的網址，才能把紀錄送到正確的地方。在同一個視窗設定好網址後，再分別輸入公開金鑰（Public Key）和秘密金鑰（Secret Key）。
+>
+> **Bash**
+>
 > ```bash
-> export LANGFUSE_PUBLIC_KEY="pk-lf-..."
-> export LANGFUSE_SECRET_KEY="sk-lf-..."
-> export LANGFUSE_BASE_URL="https://cloud.langfuse.com"  # 或自架的 URL
+> export LANGFUSE_BASE_URL="https://cloud.langfuse.com"
 > ```
 >
-> Windows PowerShell 可以改寫成 `$env:LANGFUSE_PUBLIC_KEY = "pk-lf-..."`，三行都這樣改。
+> ```bash
+> read -r -s -p 'Langfuse public key: ' LANGFUSE_PUBLIC_KEY && export LANGFUSE_PUBLIC_KEY
+> ```
+>
+> ```bash
+> read -r -s -p 'Langfuse secret key: ' LANGFUSE_SECRET_KEY && export LANGFUSE_SECRET_KEY
+> ```
+>
+> **PowerShell**
+>
+> ```powershell
+> $env:LANGFUSE_BASE_URL = "https://cloud.langfuse.com"
+> ```
+>
+> ```powershell
+> $env:LANGFUSE_PUBLIC_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Langfuse public key' -AsSecureString)).Password
+> ```
+>
+> ```powershell
+> $env:LANGFUSE_SECRET_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Langfuse secret key' -AsSecureString)).Password
+> ```
 
 ```python
 # step7_observability.py
@@ -1047,7 +1078,7 @@ EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-下面這段在 Windows PowerShell 要改兩處，上面的 Dockerfile 不用改。行尾的 `\` 換成 `` ` ``。`$名稱` 換成 `$env:名稱`，例如 `$env:ANTHROPIC_API_KEY`。
+用 Windows PowerShell 時，請把下方指令行尾的 `\` 換成 `` ` ``。Docker 會依照 `-e` 後面的名稱，讀取你在這個視窗設定的環境變數。沒有使用 Langfuse，可以略過它的三行設定。
 
 ```bash
 docker build -t paper-summary-bot .
@@ -1061,9 +1092,10 @@ docker run --rm --read-only --tmpfs /tmp \
 docker run --read-only --tmpfs /tmp -p 127.0.0.1:8000:8000 \
   --mount type=volume,src=paper-summary-memory,dst=/data/paper_memory \
   --mount type=volume,src=paper-summary-model-cache,dst=/home/appuser/.cache/chroma \
-  -e ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY \
-  -e LANGFUSE_PUBLIC_KEY=$LANGFUSE_PUBLIC_KEY \
-  -e LANGFUSE_SECRET_KEY=$LANGFUSE_SECRET_KEY \
+  -e ANTHROPIC_API_KEY \
+  -e LANGFUSE_PUBLIC_KEY \
+  -e LANGFUSE_SECRET_KEY \
+  -e LANGFUSE_BASE_URL \
   paper-summary-bot
 # smoke PASS 後再啟動真實服務；model cache 可重用，但正式 Memory 從未放過假資料。
 # 再依平台補 health check、secret manager、rate limit 與 rollback。

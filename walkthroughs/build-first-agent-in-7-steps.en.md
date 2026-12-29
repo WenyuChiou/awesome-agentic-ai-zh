@@ -68,7 +68,7 @@ Next, you’ll help the assistant remember relevant information, check the summa
 <a id="-stage-0--set-up-your-environment"></a>
 ## 🎒 Step 0 — Set up your environment
 
-Work **outside** the course folder, for example on your desktop. On macOS/Linux, paste this:
+Create a new project outside the course folder, for example on your desktop. Use the commands below on macOS or Linux. On a Mac, type `bash` and press Enter to start Bash.
 
 ```bash
 # Make a new folder and list the files Git should not store
@@ -84,13 +84,18 @@ source .venv/bin/activate
 python -m pip install anthropic requests \
             langgraph langchain langchain-anthropic langchain-core \
             chromadb "tokenizers<1" langfuse fastapi uvicorn pydantic
+```
 
-# Claude API key (apply at console.anthropic.com)
-export ANTHROPIC_API_KEY="sk-ant-..."
+If you need a key, the [Claude quickstart](https://platform.claude.com/docs/en/get-started) shows how to create one in the Claude Console.
+
+When installation finishes, run the next command. At the prompt, paste your key and press Enter. Your input stays hidden.
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
 ```
 
 <details markdown="1">
-<summary>On Windows PowerShell, paste this</summary>
+<summary>Set up the project in Windows PowerShell</summary>
 
 ```powershell
 mkdir paper-summary-bot
@@ -101,8 +106,12 @@ Set-Content .gitignore ".env", ".venv/", "__pycache__/"
 uv venv --python 3.12 --seed .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install anthropic requests langgraph langchain langchain-anthropic langchain-core chromadb "tokenizers<1" langfuse fastapi uvicorn pydantic
+```
 
-$env:ANTHROPIC_API_KEY = "sk-ant-..."
+When installation finishes, run the next command. At the prompt, paste your key and press Enter. Your input stays hidden.
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
 </details>
@@ -850,13 +859,35 @@ Langfuse Python SDK v5 requires `langchain-core` 1.0 or later. Run `pip show lan
 
 > You installed `langfuse` in Step 0.
 > **Env vars** (apply at [cloud.langfuse.com](https://cloud.langfuse.com)):
+> To send traces to the right place, replace the example URL with your project’s URL. Set it in the same terminal, then enter the public key and secret key separately.
+>
+> **Bash**
+>
 > ```bash
-> export LANGFUSE_PUBLIC_KEY="pk-lf-..."
-> export LANGFUSE_SECRET_KEY="sk-lf-..."
-> export LANGFUSE_BASE_URL="https://cloud.langfuse.com"  # or your self-hosted URL
+> export LANGFUSE_BASE_URL="https://cloud.langfuse.com"
 > ```
 >
-> On Windows PowerShell, write `$env:LANGFUSE_PUBLIC_KEY = "pk-lf-..."` instead. Do the same for all three lines.
+> ```bash
+> read -r -s -p 'Langfuse public key: ' LANGFUSE_PUBLIC_KEY && export LANGFUSE_PUBLIC_KEY
+> ```
+>
+> ```bash
+> read -r -s -p 'Langfuse secret key: ' LANGFUSE_SECRET_KEY && export LANGFUSE_SECRET_KEY
+> ```
+>
+> **PowerShell**
+>
+> ```powershell
+> $env:LANGFUSE_BASE_URL = "https://cloud.langfuse.com"
+> ```
+>
+> ```powershell
+> $env:LANGFUSE_PUBLIC_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Langfuse public key' -AsSecureString)).Password
+> ```
+>
+> ```powershell
+> $env:LANGFUSE_SECRET_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Langfuse secret key' -AsSecureString)).Password
+> ```
 
 ```python
 # step7_observability.py
@@ -1053,7 +1084,7 @@ EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-On Windows PowerShell, change two things in the commands below. Leave the Dockerfile above as it is. Replace each `\` at the end of a line with `` ` ``. Write `$env:NAME` in place of `$NAME`, for example `$env:ANTHROPIC_API_KEY`.
+In Windows PowerShell, replace trailing `\` with `` ` ``. Docker reads each name after `-e` from the current environment. You can omit the three Langfuse lines if you don’t use it.
 
 ```bash
 docker build -t paper-summary-bot .
@@ -1068,9 +1099,10 @@ docker run --rm --read-only --tmpfs /tmp \
 docker run --read-only --tmpfs /tmp -p 127.0.0.1:8000:8000 \
   --mount type=volume,src=paper-summary-memory,dst=/data/paper_memory \
   --mount type=volume,src=paper-summary-model-cache,dst=/home/appuser/.cache/chroma \
-  -e ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY \
-  -e LANGFUSE_PUBLIC_KEY=$LANGFUSE_PUBLIC_KEY \
-  -e LANGFUSE_SECRET_KEY=$LANGFUSE_SECRET_KEY \
+  -e ANTHROPIC_API_KEY \
+  -e LANGFUSE_PUBLIC_KEY \
+  -e LANGFUSE_SECRET_KEY \
+  -e LANGFUSE_BASE_URL \
   paper-summary-bot
 # After smoke PASS, start the real service; the model cache may be reused, but the
 # production Memory has never contained fake data. Then add health checks, a secret

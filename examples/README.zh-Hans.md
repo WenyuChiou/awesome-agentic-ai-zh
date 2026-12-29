@@ -81,7 +81,7 @@ python test.py
 </div>
 
 <details markdown="1">
-<summary>展开本地版和云端版的完整命令、环境和费用提醒</summary>
+<summary>本地版怎么用 Ollama 运行？</summary>
 
 <a id="path-aollama"></a><a id="本地版ollama"></a>**本地版：Ollama**
 
@@ -94,20 +94,41 @@ python starter.py
 
 本地运行不会产生供应商模型 API 账单，但仍会使用下载空间、内存、电力和时间。文件、log 和工具权限仍要保护。
 
-<a id="path-banthropic-api"></a><a id="云端版anthropic-api"></a>**云端版：Anthropic API**
+</details>
 
-先确认预算。等 PowerShell 提示输入时再粘贴练习用的密钥，避免写入命令历史。
+<a id="cloud-key"></a>
+
+<a id="path-banthropic-api"></a><a id="云端版anthropic-api"></a>
+
+**云端版｜怎么设置 Anthropic API 密钥？**
+
+程序会用你的 **API 密钥** 调用 Claude，费用会记在你的账号上。还没有密钥的话，可以参考 [Claude 官方入门指南](https://platform.claude.com/docs/en/get-started)，在 Claude Console 创建一个。
+
+第一次试用前，可以看看还剩多少额度，估算一次要花多少钱。只在终端提示时输入密钥，别粘贴到代码里或提交到 Git。
+
+根据你使用的终端选择一组。看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
+
+**PowerShell**
 
 ```powershell
-$env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "ANTHROPIC_API_KEY" -AsSecureString)).Password
-python starter_anthropic.py
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-macOS／Linux 把第一行换成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`，粘贴密钥再按 Enter。屏幕不会显示你粘贴的字。
+**Bash** 如果用 Mac，可以先输入 `bash` 再按 Enter，切换到 Bash。
 
-云端练习可能会用掉额度或产生费用。可以先查看官方的价格和用量页面，定好预算。请别把密钥写进程序或提交到 Git。
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
 
-</details>
+设置好后可以回到原来的练习，在同一个窗口运行程序。
+
+密钥会保存在这个终端的环境变量里。从这里启动的程序可以读取它。练习结束后，建议关闭这个窗口。
+
+**选做**　如果你还在前面测试工具的文件夹（`01-function-calling`），可以运行下面这行，看看 Claude 怎么回答。这一步会使用账户额度。
+
+```powershell
+python starter_anthropic.py
+```
 
 <a id="-根据-stage-找范例"></a>
 ## 🧭 根据 Stage 找示例
@@ -164,7 +185,7 @@ macOS／Linux 把第一行换成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_
 
 </div>
 
-**想补充示例吗？** 建议起始程序只放练习需要的部分。Python 的固定逻辑要能离线测试，Skill 包要通过项目的文件结构检查。环境变量示例只用假密钥。测试真实模型时，可以用固定题目比较结果。有些步骤会在指定时机自动执行（Hook）。请保留必要的 Hook 和批准步骤。
+**想补充示例吗？** 建议起始程序只放练习需要的部分。Python 的固定逻辑要能离线测试，Skill 包要通过项目的文件结构检查。需要密钥时，可以沿用上面的输入方式，让读者等提示出现后再粘贴。测试真实模型时，可以用固定题目比较结果。有些步骤会在指定时机自动执行（Hook）。请保留必要的 Hook 和批准步骤。
 
 <details markdown="1">
 <summary>展开 Windows 编码、贡献规则和故障排查</summary>
