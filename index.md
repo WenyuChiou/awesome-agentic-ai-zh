@@ -24,8 +24,8 @@ hide:
 
 <div class="aaz-start-actions" markdown="1">
 
-<a class="aaz-primary" href="branches/for-everyday-users.md#reminder-practice"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用助手回覆改期信，免寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
-<a class="aaz-coding" href="tracks/cli/A1-cli-intro.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">請助手改檔案裡的一行文字。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
+<a class="aaz-primary" href="branches/for-everyday-users.md#reminder-practice"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用助手回覆改期信，免寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
+<a class="aaz-coding" href="tracks/cli/A1-cli-intro.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">請助手改檔案裡的一行文字。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
 <a class="aaz-build" href="stages/03-tool-use-and-hello-agent.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己做 Agent</strong> <span class="aaz-choice-task">從&nbsp;C1&nbsp;開始，寫程式讓它查氣溫。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
 每週學 5–8 小時：A 約 2 週、B 約 8–10 週、C 約 16–22 週。

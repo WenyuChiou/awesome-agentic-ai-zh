@@ -909,6 +909,9 @@ body :is(.md-header, .md-tabs) {
   text-decoration: none;
 }
 
+/* GitHub needs a line break between links. The site places them in a grid. */
+.md-typeset .aaz-start-actions > p:first-child > br { display: none; }
+
 /* The three home page choices use the colors of their routes on the map. */
 .md-typeset .aaz-intro .aaz-start-actions > p:first-child {
   align-items: stretch;

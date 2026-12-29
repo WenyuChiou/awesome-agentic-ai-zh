@@ -24,8 +24,8 @@ hide:
 
 <div class="aaz-start-actions" markdown="1">
 
-<a class="aaz-primary" href="branches/for-everyday-users.zh-Hans.md#reminder-practice"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用助手回复改期信，不用写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
-<a class="aaz-coding" href="tracks/cli/A1-cli-intro.zh-Hans.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">请助手改文件里的一行文字。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
+<a class="aaz-primary" href="branches/for-everyday-users.zh-Hans.md#reminder-practice"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用助手回复改期信，不用写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
+<a class="aaz-coding" href="tracks/cli/A1-cli-intro.zh-Hans.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">请助手改文件里的一行文字。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
 <a class="aaz-build" href="stages/03-tool-use-and-hello-agent.zh-Hans.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己做 Agent</strong> <span class="aaz-choice-task">从&nbsp;C1&nbsp;开始，写程序让它查气温。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
 每周学 5–8 小时：A 约 2 周、B 约 8–10 周、C 约 16–22 周。

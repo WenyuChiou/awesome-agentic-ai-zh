@@ -434,6 +434,11 @@ def test_docs_landing_exposes_the_localized_first_steps(locale: str, page: Path)
         _without_details(_text(page)), extensions=["extra", "meta"]
     )
     actions = html.split('<div class="aaz-start-actions">', 1)[1].split("</div>", 1)[0]
+    # GitHub strips the route styles. Keep the choices on separate lines there.
+    links = actions.split("</p>", 1)[0]
+    assert len(re.findall(r'</a><br\s*/?>\s*<a class="aaz-(?:coding|build)"', links)) == 2
+    css = _text(ROOT / "docs/stylesheets/extra.css")
+    assert re.search(r'\.aaz-start-actions > p:first-child > br\s*\{\s*display:\s*none;', css)
     assert f'class="aaz-primary" href="branches/for-everyday-users{suffix}.md#' in actions
     assert f'href="resources/first-python{suffix}.md#first-local-exercise"' in html
     assert f'class="aaz-coding" href="tracks/cli/A1-cli-intro{suffix}.md"' in actions
