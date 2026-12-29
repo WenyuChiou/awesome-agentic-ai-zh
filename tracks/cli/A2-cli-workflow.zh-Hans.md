@@ -10,7 +10,7 @@
 
 你在 B2 交代过“不要改测试文件”“改完跑一次测试”。下次新建对话，还要再说一遍吗？
 
-这一站把这些话**存进项目**。常用的规则存一份，偶尔才用的步骤另外存一份。
+这一站会把这句话存到项目里。
 
 ## 📌 学习目标
 
@@ -32,15 +32,13 @@
 
 ## 🧩 先认识三个核心词
 
-- **单次提示（One-off Prompt）** 只用在眼前这件事，例如“今晚改三人份”。
-- **项目规则（Project Instructions）** 每次开始工作前，助手都会先读的一份文件。例如“改完要跑测试”。
-- **技能（Skill）** 像一张食谱，平常收着，需要时才拿出来照做。例如“分享前检查”。
-
-**怎么分？** 每次都要守的，放规则。有好几个步骤、偶尔才用的，做成 Skill。只有今天要用的，直接说就好。
+- **单次提示（One-off Prompt）** 只交代这次的事，比如“今晚改成三人份”。
+- **项目规则（Project Instructions）** 像写给全家看的厨房守则。助手开始工作会读这个文件，比如“改完食谱就跑测试”。
+- **技能（Skill）** 像食谱，需要时照着做。比如分享食谱前，先检查份量和食材。
 
 ## 📚 必读
 
-只看你用的那一家。先找“文件放哪里”。
+做练习 1 时，看你的助手会读哪个规则文件、从哪个文件夹读。练习 2 再看怎么存 Skill。
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　[规则](https://code.claude.com/docs/en/memory)、[Skill](https://code.claude.com/docs/en/skills)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex**　[规则](https://learn.chatgpt.com/docs/agent-configuration/agents-md)、[Skill](https://learn.chatgpt.com/docs/build-skills)
@@ -48,6 +46,8 @@
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> **GitHub Copilot**　[VS Code 的规则](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference)、[Copilot CLI 的规则](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> **OpenCode**　[规则](https://opencode.ai/docs/instructions/)、[Skill](https://opencode.ai/docs/skills/)
 - **Google**　<img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> [Antigravity](https://antigravity.google/docs/customization-discovery/)、<img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/)
+
+[Agent Skills 官方入门](https://agentskills.io/home)有一个 Skill 文件夹的示例。
 
 ## 🛠 动手练习
 
@@ -152,13 +152,7 @@ git commit -m "Add project rules"
 
 这些步骤偶尔才用，**可以做成 Skill**。
 
-**① 新增 Skill 文件。** 先建文件夹，`.agents/skills` 换成练习 1 表上你的位置。
-
-```bash
-mkdir -p .agents/skills/share-check
-```
-
-文件夹可能隐藏了。可以用编辑器打开，在里面新建 `SKILL.md`，注意大小写。
+**① 新增 Skill 文件。** 在编辑器打开 `shopping-list`，照练习 1 的表找 Skill 文件夹。缺少的文件夹可以先建好，再在里面新建 `share-check` 和其中的 `SKILL.md`。
 
 ```markdown
 ---

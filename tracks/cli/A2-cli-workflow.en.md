@@ -34,15 +34,13 @@ About 45 minutes. Saving files is free. When you ask the assistant to do the wor
 
 ## 🧩 Three core terms first
 
-- **One-off prompt** is only for the task in front of you, such as “make it dinner for three tonight.”
-- **Project instructions** are a file the assistant reads every time before it starts work, such as “run the tests after every change.”
-- **Skill** works like a recipe card. You keep it put away and follow it only when you need it, such as “check before sharing.”
-
-**How do you sort them?** Every time? Put it in the rules. Several steps, only now and then? Make it a Skill. Only today? Just say it.
+- **One-off prompt** applies to this task, like “make it dinner for three tonight.”
+- **Project instructions** are like house rules. The assistant reads this file at the start, for example “run tests after editing a recipe.”
+- **Skill** is like a recipe you follow when you need it, such as checking portions before sharing.
 
 ## 📚 Required reading
 
-Read the line for your assistant. Where does the file go?
+For Exercise 1, check which instructions file your tool reads and where it looks. For Exercise 2, check how to save a Skill.
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code:** [Rules](https://code.claude.com/docs/en/memory), [Skills](https://code.claude.com/docs/en/skills)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex:** [Rules](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Skills](https://learn.chatgpt.com/docs/build-skills)
@@ -50,6 +48,8 @@ Read the line for your assistant. Where does the file go?
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> **GitHub Copilot:** [Rules in VS Code](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference), [rules in Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> **OpenCode:** [Rules](https://opencode.ai/docs/instructions/), [Skills](https://opencode.ai/docs/skills/)
 - **Google:** <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> [Antigravity](https://antigravity.google/docs/customization-discovery/), <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/)
+
+See an example Skill folder in the [Agent Skills overview](https://agentskills.io/home).
 
 ## 🛠 Hands-on exercises
 
@@ -160,13 +160,7 @@ You want to send `shopping-list` to your family. Check three things first. Are a
 
 You need these only now and then. **Make them a Skill.**
 
-**① Add the Skill file.** Make its folder first. Replace `.agents/skills` with your Skill folder from Exercise 1.
-
-```bash
-mkdir -p .agents/skills/share-check
-```
-
-The folder may be hidden. You can open it in an editor and add `SKILL.md` inside. Match the case.
+**① Add the Skill file.** In your editor, open `shopping-list` and check Exercise 1 for the Skills folder. Create any missing folders, then add a `share-check` folder and put `SKILL.md` inside.
 
 ```markdown
 ---

@@ -87,7 +87,7 @@ plugins:
         - locale: en
           name: English
           build: true
-          site_description: Use a ready-made AI Agent, change a project with a coding agent, or write your own workflow. Find your first exercise and next step in plain language.
+          site_description: Use an AI Agent, edit with a coding agent, or build your own. Each track starts with a plain language exercise.
           nav_translations:
             首頁: Home
             專案說明: Project overview

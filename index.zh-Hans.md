@@ -24,7 +24,7 @@ hide:
 
 <div class="aaz-start-actions" markdown="1">
 
-[<span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用现成的助手写提醒，不用写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.zh-Hans.md#reminder-practice){ .aaz-primary }
+[<span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用助手回复改期信，不用写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.zh-Hans.md#reminder-practice){ .aaz-primary }
 [<span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">请会改文件的助手改一行。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](tracks/cli/A1-cli-intro.zh-Hans.md){ .aaz-coding }
 [<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己做 Agent</strong> <span class="aaz-choice-task">从&nbsp;C1&nbsp;开始，写程序教它查气温。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.zh-Hans.md){ .aaz-build }
 
@@ -119,7 +119,7 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
 
 下雨了，你想把逛公园改成参观博物馆。助手可以查哪几家开放、票价多少。即使有购票权限，也得先问你要不要买票。
 
-**第一次接触？** [从 Stage 0 认识 AI 智能体](stages/00-foundations.zh-Hans.md){ target="_self" }。想用 [Meta Muse](https://muse.ai/) 这类个人助手（**Personal Agent**），选 A。想请 **Coding Agent** 改文件、写程序，选 B。想自己做 Agent，把步骤接成 **Agentic Workflow**（工作流程），选 C。
+**第一次接触？** [从 Stage 0 认识 AI 智能体](stages/00-foundations.zh-Hans.md){ target="_self" }。想用 <a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="20" height="20" align="absmiddle"> Meta Muse</a> 这类个人助手（**Personal Agent**），选 A。想请 **Coding Agent** 改文件、写程序，选 B。想自己做 Agent，把步骤接成 **Agentic Workflow**（工作流程），选 C。
 
 [试试报销餐费](stages/00-foundations.zh-Hans.md#expense-practice){ target="_self" }　用三笔餐费，请助手分别算出花了多少、能报销多少。
 
@@ -131,11 +131,11 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
 
 <div class="aaz-next-a" markdown="1">
 
-**只用 App，就能走完路线 A。** 朋友约聚餐，请你星期五前回复，没说几点。先[核对提醒草稿](branches/for-everyday-users.zh-Hans.md#reminder-practice)，看时间有没有标成“待确认”，再确认消息还没发送。
+**只用 App，就能走完路线 A。** 客户想提前一小时上课，改期要加钱吗？你可以先[读读这封信](branches/for-everyday-users.zh-Hans.md#reminder-practice)。
 
-接着[看懂日历权限](branches/for-everyday-users.zh-Hans.md#agent-permissions)，再[把约饭的步骤做成 Skill](branches/for-everyday-users.zh-Hans.md#make-a-skill)。最后[串成一套流程](branches/for-everyday-users.zh-Hans.md#build-a-workflow)，从读消息做到设提醒。
+接着[查讲师的空闲时间和合同](branches/for-everyday-users.zh-Hans.md#agent-permissions)，再[把回信的做法写成 Skill](branches/for-everyday-users.zh-Hans.md#make-a-skill)。等客户回复时，讲师刚好多了一场会。[这时候该怎么办？](branches/for-everyday-users.zh-Hans.md#build-a-workflow)
 
-[路线 A · 用助手比价](CAPSTONE.zh-Hans.md#track-a-project)　做完提醒练习，就能开始。建议用电脑做。
+[路线 A · 用助手比价](CAPSTONE.zh-Hans.md#track-a-project)　做完 A1 就能开始，建议用电脑做。
 
 </div>
 
@@ -195,7 +195,7 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
   </a></li>
 <li><a href="branches/for-everyday-users.zh-Hans.md#reminder-practice">
     <span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span>
-    <span><strong>日常用户</strong> <span class="aaz-role-task">把一条消息写成提醒草稿</span></span>
+    <span><strong>日常用户</strong> <span class="aaz-role-task">找出改期信里的两个问题</span></span>
   </a></li>
 </ul>
 </div>
@@ -237,7 +237,7 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
     <span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 3</span>
     <span class="aaz-route-title">工具、连接、技能与记忆</span>
-    <span class="aaz-route-result">用煮晚餐认识工具、连接、Skill 和记忆，再用一次步骤卡。</span>
+    <span class="aaz-route-result">用煮晚餐认识工具、连接、Skill 和记忆，再用一次步骤清单。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>
@@ -250,28 +250,28 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
     <span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span>
     <span class="aaz-route-label">A1</span>
     <span class="aaz-route-title">交代事情</span>
-    <span class="aaz-route-result">朋友没说几点，助手会自己猜吗？核对提醒草稿，确认消息还没发送。</span>
+    <span class="aaz-route-result">读一封改期信，找出时间和费用两个问题。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="branches/for-everyday-users.zh-Hans.md#agent-permissions" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span>
     <span class="aaz-route-label">A2</span>
     <span class="aaz-route-title">连接与权限</span>
-    <span class="aaz-route-result">替两个人找聚餐时间，看懂哪些权限用不到。</span>
+    <span class="aaz-route-result">查讲师的空闲时间和合同，只开放需要的权限。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="branches/for-everyday-users.zh-Hans.md#make-a-skill" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span>
     <span class="aaz-route-label">A3</span>
     <span class="aaz-route-title">做成 Skill</span>
-    <span class="aaz-route-result">把约饭的步骤存成 Skill，换人、换时间都试试看。</span>
+    <span class="aaz-route-result">把改期步骤写成 Skill。参考旧信的语气，费用看这次的合同。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="branches/for-everyday-users.zh-Hans.md#build-a-workflow" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span>
     <span class="aaz-route-label">A4</span>
     <span class="aaz-route-title">串成流程</span>
-    <span class="aaz-route-result">把读消息、找时段、写邀请和设提醒接起来，该问你时会停。</span>
+    <span class="aaz-route-result">收到回信后再查日历。讲师临时有会，先保留原预约。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>

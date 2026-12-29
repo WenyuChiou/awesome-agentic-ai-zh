@@ -243,7 +243,7 @@
 - [ ] 我查過資料能不能用，也知道怎麼讓助手在改動資料前先等人核准。
 - [ ] 我知道這次要用哪個工具，也知道哪些可以先不裝。
 
-**想用手機接著練嗎？** 挑小林的待辦，[請助手寫成提醒草稿](./for-everyday-users.md#reminder-practice)。期限還沒定，請助手先問你。想一次核對多封信，就試試結業專題[用助手比價](../CAPSTONE.md#track-a-project)。
+**想用手機接著練嗎？** 會議沒提到期限，改期信也沒寫費用。你可以到 [A1](./for-everyday-users.md#reminder-practice) 練習找出還要確認的事。想一次核對多封信，可以試試[用助手比價](../CAPSTONE.md#track-a-project)。
 
 **下一站，挑一個。**
 

@@ -196,7 +196,7 @@ git commit -m "Rebuy expired food"
 <details markdown="1">
 <summary>選做｜先加一題考題，再改程式</summary>
 
-蔥沒寫要幾根，買菜清單該怎麼辦？[Stage 3 的步驟卡](../../stages/tools-and-skills.md#step-card)會標「待確認」，這支程式還不會。
+蔥沒寫要幾根，買菜清單該怎麼辦？[Stage 3 的步驟清單](../../stages/tools-and-skills.md#step-card)會標「待確認」，這支程式還不會。
 
 請助手**先加第五題考題**，寫清楚蔥要標「待確認」。跑一次測試，看它變紅燈。再請它改程式，讓五題都變綠燈。
 

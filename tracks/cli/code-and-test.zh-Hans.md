@@ -197,7 +197,7 @@ git commit -m "Rebuy expired food"
 <details markdown="1">
 <summary>选做｜先加一题考题，再改程序</summary>
 
-葱没写要几根，买菜清单该怎么办？[Stage 3 的步骤卡](../../stages/tools-and-skills.zh-Hans.md#step-card)会标“待确认”，这个程序还不会。
+葱没写要几根，买菜清单该怎么办？[Stage 3 的步骤清单](../../stages/tools-and-skills.zh-Hans.md#step-card)会标“待确认”，这个程序还不会。
 
 请助手**先加第五题考题**，写清楚葱要标“待确认”。跑一次测试，看它变红灯。再请它改程序，让五题都变绿灯。
 

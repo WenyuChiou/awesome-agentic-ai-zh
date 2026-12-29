@@ -199,6 +199,25 @@ body[data-md-color-scheme][data-md-color-primary] {
 .md-typeset blockquote > :first-child { margin-block-start: 0; }
 .md-typeset blockquote > :last-child { margin-block-end: 0; }
 
+/* Track A mail. The words remain readable when a renderer drops the colors. */
+.md-typeset mark.aaz-mail-client { --mail-tint: var(--aaz-track-a-edge); }
+.md-typeset mark.aaz-mail-keep { --mail-tint: var(--aaz-track-b-edge); }
+.md-typeset mark.aaz-mail-check { --mail-tint: var(--aaz-track-c-edge); }
+.md-typeset mark:is(.aaz-mail-client, .aaz-mail-keep, .aaz-mail-check) {
+  background: var(--mail-tint);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  color: var(--aaz-ink);
+  border-radius: .16em;
+  padding-inline: .12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.md-typeset.md-content__inner blockquote:has(mark.aaz-mail-check) {
+  background: var(--aaz-track-c);
+  border-inline-start-color: var(--aaz-track-c-edge);
+}
+
 /* ---- Navigation: page tabs, chapter list, headings on this page ---- */
 body :is(.md-header, .md-tabs) {
   --md-primary-fg-color: var(--aaz-card);
@@ -1406,6 +1425,14 @@ body :is(.md-header, .md-tabs) {
 .md-typeset details.aaz-fold[open] > summary { background: none; margin: 0; }
 /* A link opens the section first, so the title has to clear the top bar on its own. */
 .md-typeset .aaz-fold [id] { scroll-margin-block-start: 3.6rem; }
+/* Material jumps to the position of these empty links, ignoring scroll-margin. */
+.md-typeset .aaz-fold > summary > a#step-card:empty,
+.md-typeset:has(#reminder-practice) .aaz-fold > summary > a[id]:empty {
+  display: block;
+  position: relative;
+  inset-block-start: -4.6rem;
+  scroll-margin-block-start: 0;
+}
 .md-typeset details.aaz-fold > summary:hover { background: var(--aaz-nav-active); }
 .md-typeset .aaz-fold__body { padding-block: .1rem 1.6rem; }
 .md-typeset .aaz-fold__body > :first-child { margin-block-start: 0; }

@@ -10,7 +10,7 @@
 
 你在 B2 交代過「不要改測試檔」「改完跑一次測試」。下次開新對話，還要再說一次嗎？
 
-這一站把這些話**存進專案**。常用的規則存一份，偶爾才用的步驟另外存一份。
+這一站會把這句話存到專案裡。
 
 ## 📌 學習目標
 
@@ -32,15 +32,13 @@
 
 ## 🧩 先認識三個核心詞
 
-- **單次提示（One-off Prompt）** 只用在眼前這件事，例如「今晚改三人份」。
-- **專案規則（Project Instructions）** 每次開始工作前，助手都會先讀的一份檔案。例如「改完要跑測試」。
-- **技能（Skill）** 像一張食譜，平常收著，需要時才拿出來照做。例如「分享前檢查」。
-
-**怎麼分？** 每次都要守的，放規則。有好幾個步驟、偶爾才用的，做成 Skill。只有今天要用的，直接說就好。
+- **單次提示（One-off Prompt）** 只交代這次的事，例如「今晚改三人份」。
+- **專案規則（Project Instructions）** 像寫給全家看的廚房守則。助手開始工作會讀這份檔案，例如「改完食譜就跑測試」。
+- **技能（Skill）** 像食譜，需要時照著做。像是分享食譜前，先檢查份量和食材。
 
 ## 📚 必修閱讀
 
-只看你用的那一家。先找「檔案放哪裡」。
+做練習 1 時，看你的助手會讀哪個規則檔、從哪個資料夾讀。練習 2 再看怎麼存 Skill。
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　[規則](https://code.claude.com/docs/en/memory)、[Skill](https://code.claude.com/docs/en/skills)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex**　[規則](https://learn.chatgpt.com/docs/agent-configuration/agents-md)、[Skill](https://learn.chatgpt.com/docs/build-skills)
@@ -48,6 +46,8 @@
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> **GitHub Copilot**　[VS Code 的規則](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference)、[Copilot CLI 的規則](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> **OpenCode**　[規則](https://opencode.ai/docs/instructions/)、[Skill](https://opencode.ai/docs/skills/)
 - **Google**　<img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> [Antigravity](https://antigravity.google/docs/customization-discovery/)、<img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/)
+
+[Agent Skills 官方入門](https://agentskills.io/home)有一個 Skill 資料夾的範例。
 
 ## 🛠 動手練習
 
@@ -152,13 +152,7 @@ git commit -m "Add project rules"
 
 這些步驟偶爾才用，**可以做成 Skill**。
 
-**① 新增 Skill 檔。** 先建資料夾，`.agents/skills` 換成練習 1 表上你的位置。
-
-```bash
-mkdir -p .agents/skills/share-check
-```
-
-資料夾可能隱藏了。可以用編輯器開啟，在裡面新增 `SKILL.md`，注意大小寫。
+**① 新增 Skill 檔。** 在編輯器打開 `shopping-list`，照練習 1 的表找 Skill 資料夾。缺的資料夾可以先建立，再在裡面新增 `share-check` 和其中的 `SKILL.md`。
 
 ```markdown
 ---

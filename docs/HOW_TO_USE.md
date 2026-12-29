@@ -13,7 +13,7 @@
 | 入口 | 想先試什麼？ |
 | :---: | --- |
 | [<img class="course-symbol" src="../resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""><br>Stage&nbsp;0](../stages/00-foundations.md) | **共同基礎（Stage 0–3）**　核對一筆餐費時，AI 代理人會做哪些事？ |
-| [<img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""><br>A1](../branches/for-everyday-users.md#reminder-practice) | **路線 A**　手機裡的個人助手能幫你寫聚餐提醒。 |
+| [<img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""><br>A1](../branches/for-everyday-users.md#reminder-practice) | **路線 A**　用手機讀一封改期信，找出客戶想問的兩件事。 |
 | [<img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""><br>B1](../tracks/cli/A1-cli-intro.md) | **路線 B**　你可以請 Codex 或 Antigravity 改一行買菜清單的說明，再還原。 |
 | [<img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""><br>C1](../stages/03-tool-use-and-hello-agent.md) | **路線 C**　自己寫助手時，程式怎麼把工具查到的結果交給模型？ |
 
@@ -66,7 +66,7 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> 路線 C 選讀
 
-想自己寫助手的話，可以從這個範例開始。在 C1，你會讓程式查出台北和紐約的人口，再算出兩地的人口比例。數字來自練習內建的資料，不能當成最新統計。
+在 C1，你會先做一個回傳固定氣溫的工具。這裡用同章的另一個範例。助手會從練習資料找台北和紐約的人口，再把兩個數字相除。
 
 ### 先認識 `starter.py`
 

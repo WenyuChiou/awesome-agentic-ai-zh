@@ -1358,8 +1358,8 @@ def _everyone_needs(title: str, *, foundation: bool) -> bool:
     return bool(_EXIT_HEADING.search(text) or (foundation and _FOUNDATION_HEADING.search(text)))
 
 
-def fold_sections(content: str, *, locale: str, foundation: bool = False) -> str:
-    """Show the opening, the first section and every other title of a long page."""
+def fold_sections(content: str, *, locale: str, foundation: bool = False, continuous: bool = False) -> str:
+    """Keep a continuous lesson open while retaining navigation and author-supplied details."""
     head, landing, page = content.partition(_LANDING)
     if landing:
         page, tail = page.rsplit("</div>", 1)
@@ -1381,11 +1381,11 @@ def fold_sections(content: str, *, locale: str, foundation: bool = False) -> str
         if guide_intro and f'id="{_GUIDE_FRAGMENTS[locale][-1]}"' in title:
             guide_intro = False
         opened = (
-            guide_intro or index == 0 or bool(_SAFETY_HEADING.search(title)) or _holds_little(body)
+            continuous or guide_intro or index == 0 or bool(_SAFETY_HEADING.search(title)) or _holds_little(body)
             or _everyone_needs(title, foundation=foundation)
         )
         folds.append(_folded(
-            title, _fold_steps(body), level=2, opened=opened, hinted=bool(landing),
+            title, body if continuous else _fold_steps(body), level=2, opened=opened, hinted=bool(landing),
             # A list of core terms is not a list of exercises, and its title already says what it holds.
             steps="" if opened or landing or _TERMS_HEADING.search(title) else _preview(body, locale=locale),
         ))
@@ -1399,6 +1399,8 @@ def on_page_context(context, *, page, config, nav):
         try:
             page.content = fold_sections(
                 page.content, locale=_locale_for_page(src, page.url), foundation=bool(_FOUNDATION_PAGE.match(src)),
+                # A1–A4 follow one email. Folding A3's subheadings hides the reusable instructions.
+                continuous=_strip_locale_suffix(src)[0] == "branches/for-everyday-users",
             )
         except ValueError as error:
             # The line number counts lines of the built page, so name the source file.

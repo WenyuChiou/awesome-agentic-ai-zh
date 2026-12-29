@@ -857,12 +857,18 @@ def test_visible_path_is_progressive_and_keeps_core_terms(role: str, locale: str
     positions = [visible.index(icon) for icon in landmarks]
     assert positions == sorted(positions)
     terms = visible.split("## 🧩", 1)[1].split("\n## ", 1)[0]
+    if role == "everyday-user":
+        assert terms.count('scope="col"') == 2
+        assert re.findall(r'scope="rowgroup" rowspan="(\d+)"', terms) == ["1", "2", "1"]
     for term in CORE_TERMS[role]:
         # English pages use a plain slash, Chinese pages the full-width one.
         term = term.replace("／", "/") if locale == "en" else term
-        # A term is bold in a list, or alone in a bold table cell after its Chinese name.
-        cell = rf"<td><strong>(?:[\u4e00-\u9fff]+（{re.escape(term)}）|{re.escape(term)})</strong></td>"
-        assert f"**{term}" in terms or re.search(cell, terms), term
+        cell = rf"<td><strong>(?:[\u4e00-\u9fff]+（{re.escape(term)}）|{re.escape(term)})</strong>"
+        if role == "everyday-user":
+            # A single text column keeps definitions legible on GitHub mobile.
+            assert re.search(cell + r"<br>[^<]+</td>", terms), term
+        else:
+            assert f"**{term}" in terms or re.search(cell + "</td>", terms), term
     for url in VISIBLE_STARTING_URLS[role]:
         assert url in visible
     assert visible.count("⭐⭐⭐⭐⭐") == VISIBLE_FIVE_STAR_COUNTS[role]
@@ -1056,16 +1062,25 @@ def test_everyday_user_first_exercise_is_copyable_grounded_and_does_not_act(loca
     # Copyable examples wrap at phrase boundaries on narrow screens.
     prompt = " ".join(re.search(r"```text\n(.+?)\n```", exercise, re.S)[1].split())
     fictional, *rules = {
-        "zh-TW": ("虛構", "只用原文裡的事實", "不要猜", "不要替我傳送", "週六", "星期五前"),
-        "en": ("fictional", "Use only facts in the source message", "Do not guess", "Do not send",
-               "on Saturday", "by Friday"),
-        "zh-Hans": ("虚构", "只用原文里的事实", "不要猜", "不要替我发送", "周六", "星期五前"),
+        "zh-TW": ("虛構", "只用原文裡的事實", "不要猜", "不要替我傳送", "週五", "1 月 8 日",
+                  "從下午三點改到兩點", "另外付費嗎", "還需要確認"),
+        "en": ("fictional", "Use only facts in the email", "Do not guess or send anything",
+               "Friday", "January 8", "from 3 p.m. to 2 p.m.", "a fee?", "still need to check"),
+        "zh-Hans": ("虚构", "只用原文里的事实", "不要猜", "不要替我发送", "周五", "1 月 8 日",
+                    "从下午三点改到两点", "另外付费吗", "还需要确认"),
     }[locale]
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    assert f"../stages/00-foundations{suffix}.md" in exercise
+    assert f"../stages/01-llm-basics{suffix}.md#" in exercise
+    # The meeting mentioned in the A3 example must be in A2's input.
+    schedule = _between(PAGES["everyday-user"][locale], "agent-permissions", "make-a-skill")
+    supplied = re.search(r"```text\n(.+?)\n```", schedule, re.S)[1]
+    assert {"zh-TW": "有會", "zh-Hans": "有会", "en": "meeting"}[locale] in supplied
     assert f"**{fictional}**" in exercise
-    for token in (*rules, "Draft", "Facts copied", "Needs confirmation"):
+    for token in rules:
         assert token.casefold() in prompt.casefold(), (locale, token)
-    # The message gives two days but no time, so any time in the reminder is a guess.
-    assert not re.search(r"\d:\d|\d\s*(?:點|点|[ap]\.?m)", prompt)
+    # The client asks about 2 p.m. A1 must not supply A2's alternative or its fee ruling.
+    assert not re.search(r"13:00|1 p\.m|一點|一点|免費|免费|no fee", prompt, re.I)
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
@@ -1078,6 +1093,15 @@ def test_app_task_stands_alone_and_b1_starts_with_a_real_file(locale: str) -> No
     goals = text.split("## 📌", 1)[1].split("## 🎯", 1)[0]
     assert re.findall(r"\]\(#([\w-]+)\)", goals) == list(TRACK_A_STOPS)
     assert all(text.count(f'id="{stop}"') == 1 for stop in TRACK_A_STOPS)
+    stops = list(re.finditer(r'^<a id="(' + "|".join(TRACK_A_STOPS) + r')"></a>$', text, re.M))
+    assert [match[1] for match in stops] == list(TRACK_A_STOPS)
+    for i, match in enumerate(stops, start=1):
+        body = text[match.end():].split("\n## ", 2)
+        assert body[1].startswith(f"A{i} · ") and "```text" in body[1]
+        assert ("Yi-an" if locale == "en" else "以安") in body[1]
+    skill = _between(page, "make-a-skill", "build-a-workflow")
+    assert f"](../stages/tools-and-skills{suffix}.md#step-card)" in skill
+    assert "reply-like-me/SKILL.md" in skill
     assert f"](../tracks/cli/{cli.name})" in text.split("## ✅", 1)[1]
     assert "tracks/cli" not in text.split("## 🛠", 1)[1].split("## 📖", 1)[0]
 
@@ -1123,10 +1147,16 @@ def test_app_learner_can_practice_and_return_without_a_cli(locale: str) -> None:
     personal = _personal_agent_section(locale)
     _, example, after = re.split(r"```(?:text)?\n", personal, maxsplit=2)
     slot = r"(\d\d:\d\d)–(\d\d:\d\d)"
-    mine, friend = re.findall(slot, example)
-    shared, changed = re.findall(slot, after.replace(" to ", "–"))[:2]
-    assert shared == (max(mine[0], friend[0]), min(mine[1], friend[1]))
-    assert changed[0] > mine[1]
+    mine, instructor = re.findall(slot, example)
+    shared = re.search(slot, after).groups()
+    assert shared == (max(mine[0], instructor[0]), min(mine[1], instructor[1]))
+    assert shared == ("13:00", "14:00")
+    follow_up = _between(page, "build-a-workflow", "your-own-workflow")
+    meeting, proposed, left = re.findall(slot, follow_up)
+    assert proposed == shared
+    assert meeting == ("13:30", shared[1])
+    assert left == (shared[0], meeting[0])
+    assert left[1] < shared[1]
 
     lesson = page.read_text(encoding="utf-8").split('id="learn-from-source"', 1)[1]
     lesson = lesson.split('id="product-settings"', 1)[0]
@@ -1244,7 +1274,7 @@ def test_everyday_user_finds_settings_and_chooses_the_next_stop_by_task(locale: 
     assert "](#product-settings)" in _between(page, "make-a-skill", "build-a-workflow")
     rows = re.findall(r"<tr><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td></tr>", settings)
     assert len(rows) == 6 and settings.count('<th scope="col">') == 5
-    no_skill_page = {"zh-TW": "先貼步驟卡", "en": "Paste the step card instead", "zh-Hans": "先贴步骤卡"}[locale]
+    no_skill_page = {"zh-TW": "先貼步驟清單", "en": "Paste the checklist instead", "zh-Hans": "先贴步骤清单"}[locale]
     for _name, permissions, skills, schedules, memory in rows:
         for cell in (permissions, schedules, memory):
             assert re.match(r'<a href="https://[^"]+">', cell), cell
@@ -2082,12 +2112,17 @@ def test_track_role_and_capstone_prompts_fit_a_phone(suffix: str) -> None:
     exercises = []
     for role in ("researcher", "developer", "teacher", "knowledge-worker", "everyday-users"):
         path = ROOT / f"branches/for-{role}{suffix}.md"
-        # The everyday page keeps two optional prompts in a folded block.
         text = path.read_text(encoding="utf-8")
-        visible = text if role == "everyday-users" else _without_details(text)
-        exercise = visible.split("## 🛠", 1)[1].split("\n## ", 1)[0]
+        if role == "everyday-users":
+            # A1–A4 now have separate h2 headings. Include all optional prompts as well.
+            exercise = text.split("## 🛠", 1)[1].split("## 🗺", 1)[0]
+            assert re.findall(r"^## (A[1-4]) · ", exercise, re.M) == ["A1", "A2", "A3", "A4"]
+        else:
+            exercise = _without_details(text).split("## 🛠", 1)[1].split("\n## ", 1)[0]
         blocks = re.findall(r"```text\n(.*?)\n```", exercise, re.DOTALL)
         assert blocks, path
+        if role == "everyday-users":
+            assert len(blocks) >= 9
         exercises.extend(blocks)
 
     capstone = (ROOT / f"CAPSTONE{suffix}.md").read_text(encoding="utf-8")

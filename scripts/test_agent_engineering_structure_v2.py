@@ -24,7 +24,7 @@ LOCALES = {
         "umbrella": "**Agent Production Engineering（Agent 上線工程）**",
         "relationship_heading": "Harness、Loop、Graph 與 Eval 怎麼合作？",
         "cross_system_eval": "Eval 可以讓 Loop 重試、讓 Graph 換路，或要求 Harness 停止",
-        "readme_route": "- C3 · 先畫工作流程圖（**Workflow Graph**），再用框架實作",
+        "readme_route": "- [C3](stages/04-agent-frameworks.md) · 先畫工作流程圖（**Workflow Graph**），再用框架實作",
         "term_status": "**Loop Engineering** 是 IBM 使用的新興說法",
     },
     "en": {
@@ -40,7 +40,7 @@ LOCALES = {
         "umbrella": "**Agent Production Engineering**",
         "relationship_heading": "Harness, loop, graph, and eval: how they work together",
         "cross_system_eval": "Eval can make the Loop retry, make the Graph choose another route, or make the Harness stop",
-        "readme_route": "- C3 · Draw the **Workflow Graph**, then use a framework",
+        "readme_route": "- [C3](stages/04-agent-frameworks.en.md) · Draw the **Workflow Graph**, then use a framework",
         "term_status": "**Loop Engineering** is an emerging label used by IBM",
     },
     "zh-Hans": {
@@ -56,7 +56,7 @@ LOCALES = {
         "umbrella": "**Agent Production Engineering（Agent 上线工程）**",
         "relationship_heading": "Harness、Loop、Graph 与 Eval 怎么合作？",
         "cross_system_eval": "Eval 可以让 Loop 重试、让 Graph 换路，或要求 Harness 停止",
-        "readme_route": "- C3 · 先画工作流程图（**Workflow Graph**），再用框架实现",
+        "readme_route": "- [C3](stages/04-agent-frameworks.zh-Hans.md) · 先画工作流程图（**Workflow Graph**），再用框架实现",
         "term_status": "**Loop Engineering** 是 IBM 使用的新兴说法",
     },
 }

@@ -6,7 +6,7 @@
 
 **怎麼用這份清單**
 
-1. 第一次接觸 AI 代理人？從 [Stage 0](stages/00-foundations.md) 開始。想直接試用 App？先[核對一則提醒](branches/for-everyday-users.md#reminder-practice)。
+1. 第一次接觸 AI 代理人？從 [Stage 0](stages/00-foundations.md) 開始。想直接試用 App？先[讀一封改期信](branches/for-everyday-users.md#reminder-practice)。
 2. 看這一章的**學習目標**和進入條件，做第一個練習。
 3. 把清單複製到自己的筆記，或在 GitHub 複製專案（Fork）。通過章末的**自我檢查**，就在自己的副本打勾。**進度留給自己看，不用交作業。**
 
@@ -32,10 +32,10 @@
 <a id="路線-a--直接用-ai-agent"></a>
 ## 路線 A · 用 Personal Agent
 
-- [ ] 我能[核對提醒草稿](branches/for-everyday-users.md#reminder-practice)，確認助手沒猜時間、沒送出。（A1）
-- [ ] 我能說出[哪些權限這次用不到](branches/for-everyday-users.md#agent-permissions)。時間對不上時，助手會問我。（A2）
-- [ ] 我把一件常做的事[做成 Skill](branches/for-everyday-users.md#make-a-skill)，換人換時間也做得對。（A3）
-- [ ] 我把幾個步驟[串成一套流程](branches/for-everyday-users.md#build-a-workflow)，該問我時會停下來。（A4）
+- [ ] 我能[找出客戶的兩個問題](branches/for-everyday-users.md#reminder-practice)，看出還缺哪些資料。（A1）
+- [ ] 我知道[查空檔要開哪些權限](branches/for-everyday-users.md#agent-permissions)，也能從合約查到費用。（A2）
+- [ ] 我能[把回信的做法寫成 Skill](branches/for-everyday-users.md#make-a-skill)，參考語氣又不會照抄舊報價。（A3）
+- [ ] 我會在[收到回信後再查時間](branches/for-everyday-users.md#build-a-workflow)，遇到衝突就保留原預約。（A4）
 
 做完 A1 就可以做專題，[用助手比價](CAPSTONE.md#track-a-project)，不用學終端機。
 

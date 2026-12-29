@@ -205,7 +205,7 @@ Stars rate how useful each one is for learning. They aren’t GitHub stars. Ask 
 - [ ] I checked permission to use the data. I can make the assistant wait for approval before changing anything.
 - [ ] I know which tool I need for this task and which ones I can skip.
 
-**On your phone?** Take Lin’s task and [ask for a reminder draft](./for-everyday-users.en.md#reminder-practice). Ask the assistant to check with you about the missing deadline. For practice with several emails, try the Capstone, [Compare quotes with an assistant](../CAPSTONE.en.md#track-a-project).
+**On your phone?** The meeting notes lack a deadline. The email in [A1](./for-everyday-users.en.md#reminder-practice) leaves out the fee. Can you spot what needs checking? For more emails, try [Compare quotes with an assistant](../CAPSTONE.en.md#track-a-project).
 
 **Next stop: pick one.**
 

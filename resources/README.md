@@ -4,7 +4,7 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-想用平常的聊天視窗試試看？從 A1 寫一則提醒開始就好。想自己寫程式，再看 Python 範例。
+想用平常的聊天視窗試試看？從 A1 讀一封改期信開始就好。想自己寫程式，再看 Python 範例。
 
 ## 🧭 你現在卡在哪裡？
 
@@ -12,7 +12,7 @@
 <table align="center">
 <thead><tr><th scope="col">你想做什麼</th><th scope="col">從這裡開始</th></tr></thead>
 <tbody>
-<tr><td align="left">試用助手</td><td align="left"><a href="../branches/for-everyday-users.md#reminder-practice">A1 寫一則提醒</a></td></tr>
+<tr><td align="left">試用助手</td><td align="left"><a href="../branches/for-everyday-users.md#reminder-practice">A1 讀一封改期信</a></td></tr>
 <tr><td align="left">認識代理人</td><td align="left"><a href="../stages/00-foundations.md">Stage 0 入門</a></td></tr>
 <tr><td align="left">讓助手教我</td><td align="left"><a href="study-plan.md">用食譜練習</a></td></tr>
 <tr><td align="left">挑一門課</td><td align="left"><a href="courses.md">比較課程</a></td></tr>
@@ -72,7 +72,7 @@
 ## 🔁 看完要回哪裡？
 
 - 想先弄懂原理，從 [Stage 0](../stages/00-foundations.md) 開始。
-- 用現成助手，從 [A1 寫一則提醒](../branches/for-everyday-users.md#reminder-practice)開始。
+- 用現成助手，從 [A1 讀一封改期信](../branches/for-everyday-users.md#reminder-practice)開始。
 - 請 Coding Agent 改檔案，到 [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md)。
 - 想自己做 Agent，到 [C1 接上第一個工具](../stages/03-tool-use-and-hello-agent.md)。
 - 想讀更完整的中文教材，挑 [Hello-Agents](https://github.com/datawhalechina/hello-agents) 的對應章節。它從基本原理講到實作。

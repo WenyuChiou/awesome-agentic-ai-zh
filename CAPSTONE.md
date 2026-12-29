@@ -32,9 +32,9 @@
 
 [下載練習包](examples/capstone/quotation-review/materials/zh-TW.zip)，解壓縮後把 `quotes.xlsx` 複製成 `work.xlsx`。兩輪都改這份副本。用能開啟 Excel 檔的試算表軟體就行，建議在電腦上做。先看 `batch-1`。
 
-**只用 App？** 先試著[寫一則提醒](branches/for-everyday-users.md#reminder-practice)。能指出原句、把沒寫的時間標成「待確認」，也確認提醒還沒送出，就能來比價。這次不用連信箱。
+**只用 App？** 可以先[讀一封改期信](branches/for-everyday-users.md#reminder-practice)。分得清信裡寫了什麼、還缺什麼資料，就可以試著比價。這裡也不用連信箱。
 
-**走路線 A？** 做完 A1 就能開始。A1–A4 都做過再來，可以把約聚餐的流程換成比價。
+**走路線 A？** 做完 A1 就能開始。做過 A1–A4 的話，也可以用查改期費用的方法，一家一家核對報價。
 
 **走路線 B？** 通過 Stage 0–3、B1–B5 和 B、C 共用（[第一頁](stages/harness-and-loop.md)、[第二頁](stages/review-and-trim.md)）的自我檢查，就能開始。在 [B5](tracks/cli/A3-cli-production.md)，你先看計畫、再驗收、最後才決定合併。今天把買菜清單換成報價表，順序一樣。操作網頁那章是選修。
 
