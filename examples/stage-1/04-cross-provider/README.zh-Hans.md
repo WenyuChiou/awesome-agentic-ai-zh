@@ -56,7 +56,9 @@ Narrow AI 专精于特定任务（如下棋、辨识）、AGI 则具备...
 
 想估算这次花了多少钱？可以按[比较费用](#延伸)的方法，把 `in` 和 `out` 的用量换算成美元。
 
-这道题用 Gemini 3.6 Flash 时，[回答和思考的用量](https://aistudio.google.com/docs/thinking)都算输出。假设回答用了 50 个 token，思考用了 30 个，程序会显示 `out=80`。用[输出单价](https://aistudio.google.com/docs/pricing#gemini-3.6-flash)估算时，这 30 个已经算进去了。如果看到 `out=?`，说明用量不完整，这次就先不估算。
+这道题用 [Gemini 3.6 Flash](https://aistudio.google.com/docs/models/gemini-3.6-flash) 时，[回答和思考的用量](https://aistudio.google.com/docs/thinking)都算输出。假设回答用了 50 个 token，思考用了 30 个，程序会显示 `out=80`。用[输出单价](https://aistudio.google.com/docs/pricing#gemini-3.6-flash)估算时，这 30 个已经算进去了。如果看到 `out=?`，说明用量不完整，这次就先不估算。
+
+<small>Gemini 3.6 Flash 型号与输出计费方式核对 · 2026-12-29 UTC</small>
 
 ## 不花钱验证程序逻辑
 

@@ -56,7 +56,9 @@ Narrow AI specializes in a specific task (chess, recognition); AGI by contrast h
 
 To estimate what you spent, [compare costs](#extensions) using the `in` and `out` token counts.
 
-Gemini 3.6 Flash counts [both the answer and thinking](https://aistudio.google.com/docs/thinking) as output. An answer of 50 tokens plus 30 thinking tokens gives `out=80`. Those 30 are already included when you apply the [output price](https://aistudio.google.com/docs/pricing#gemini-3.6-flash). If you see `out=?`, the usage data is incomplete. Skip the estimate for that run.
+[Gemini 3.6 Flash](https://aistudio.google.com/docs/models/gemini-3.6-flash) counts [both the answer and thinking](https://aistudio.google.com/docs/thinking) as output. An answer of 50 tokens plus 30 thinking tokens gives `out=80`. Those 30 are already included when you apply the [output price](https://aistudio.google.com/docs/pricing#gemini-3.6-flash). If you see `out=?`, the usage data is incomplete. Skip the estimate for that run.
+
+<small>Gemini 3.6 Flash model ID and output billing checked · 2026-12-29 UTC</small>
 
 ## Validate the logic without spending money
 
