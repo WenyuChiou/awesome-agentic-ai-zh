@@ -6594,7 +6594,7 @@
         "tag": "v2026.12.28",
         "published_at": "2026-12-28T16:24:50Z"
       },
-      "reference_count": 152,
+      "reference_count": 155,
       "sources": [
         ".github/outreach/_send-day-packages.md",
         ".github/outreach/awesome-claude-code.md",
@@ -6661,7 +6661,10 @@
         "stages/01-llm-basics.zh-Hans.md",
         "stages/03-tool-use-and-hello-agent.en.md",
         "stages/03-tool-use-and-hello-agent.md",
-        "stages/03-tool-use-and-hello-agent.zh-Hans.md"
+        "stages/03-tool-use-and-hello-agent.zh-Hans.md",
+        "stages/04-agent-frameworks.en.md",
+        "stages/04-agent-frameworks.md",
+        "stages/04-agent-frameworks.zh-Hans.md"
       ]
     },
     "wenyuchiou/awesome-mcp-servers": {

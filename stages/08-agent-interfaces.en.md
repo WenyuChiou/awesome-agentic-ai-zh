@@ -28,7 +28,7 @@ Register now
 
 Look for “Saturday at 2 pm” and the line that says so. A button doesn’t mean you have registered.
 
-Start a new chat. Paste the same prompt, replacing “Saturday at 2 pm” with “Time to be announced”. This time the reply should say “Time not listed”.
+In a new chat, repeat the prompt with “Time to be announced” in place of “Saturday at 2 pm”. Expect “Time not listed”.
 
 **What if the site only shows times after you pick a date?** Now the assistant needs to interact with the page.
 
@@ -385,7 +385,9 @@ Check versions and permissions. Set timeouts, step limits and approval rules. Re
 
 <a id="exercise-3-both-tracks-run-agent-code-with-e2b"></a>
 
-**Optional.** Does a timetable plot need internet access? Try your script in an offline sandbox with a read-only **comma-separated values (CSV)** timetable and an output folder. No credentials. Verify the run in the log. Keep just the plot and log.
+**Optional.** No script yet? What files would it need to plot a timetable? Would it need to go online?
+
+In an offline sandbox, use only your script, a read-only **comma-separated values (CSV)** timetable and an output folder. No credentials. Check the log to confirm the script ran in the sandbox. Keep only the plot and log.
 
 <a id="exercise-4-complete-action-loop"></a>
 
@@ -395,9 +397,9 @@ Check versions and permissions. Set timeouts, step limits and approval rules. Re
 
 **Optional.** Use a test page and fake data. **No real logins, payments, emails or Slack messages.**
 
-Check the class time again. Read the screen, suggest a step, check the rules and get approval if needed. Act and verify. Try a mock link to another site. Check the log to confirm it was blocked before connecting.
+Recheck the time. Read the screen, propose a step, check the rules and get any needed approval. Act and verify. Test a mock external link. Does the log show it was blocked before connecting?
 
-Exercises 3–4 can run offline for free. Cloud fees may apply. Set a budget. Stop if you can’t cap costs.
+Exercises 3–4 are free offline. Cloud fees may apply. Set a budget. Stop if you can’t cap costs.
 
 <a id="-hands-on-exercises-one-for-each-track"></a>
 <a id="exercise-1-track-a-cross-app-workflow-with-computer-use"></a>
