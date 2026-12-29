@@ -375,17 +375,18 @@ def render_notes(version: str, *, sha: str | None = None) -> str:
     validate_version(version)
     manifest = validate_notes_manifest(expected_version=version)
     labels = {
-        "zh-TW": "繁體中文",
-        "zh-Hans": "简体中文",
-        "en": "English",
+        "zh-TW": ("繁體中文", "來源"),
+        "zh-Hans": ("简体中文", "来源"),
+        "en": ("English", "source"),
     }
     lines = [f"# {version} — 三語正式版 / Trilingual release", ""]
     for locale in LOCALES:
-        lines.extend([f"## {labels[locale]}", ""])
+        heading, source = labels[locale]
+        lines.extend([f"## {heading}", ""])
         for change in manifest["changes"]:
             links = " · ".join(
-                f"[來源 {index + 1}]({url})" if locale != "en" else f"[source {index + 1}]({url})"
-                for index, url in enumerate(change["links"])
+                f"[{source} {index}]({url})"
+                for index, url in enumerate(change["links"], start=1)
             )
             lines.append(
                 f"- `{change['category']}` {change[locale]} {links}"
