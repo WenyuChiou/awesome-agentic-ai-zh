@@ -6,7 +6,7 @@
 
 [回到专题](../../../CAPSTONE.zh-Hans.md#track-a-project)
 
-十一点再查一次。把九点的比价表和后来收到的六封邮件交给助手。它看得出乙家只补了到货时间吗？**能用文件做完两轮就已经结业**。下面教你怎么少做几次重复的事。
+到了十一点，把九点的比价表和后来收到的六封邮件交给助手。它能看出乙家只补充了到货时间吗？**用文件做完两轮就能结业。** 如果下周还要比价，可以先把这次用过的规则保存下来。
 
 ## 先把比价规则存下来
 
@@ -36,9 +36,11 @@
 
 [下载练习包（邮件和 Excel）](materials/zh-Hans.zip)
 
-用练习包里的 `reference/round-1.xlsx` 副本和 `batch-2` 试一次。再对照 `reference/round-2.xlsx`，看看周报里乙家有没有补上 E18、丙家有没有补上 E16。历次报价应该还是三笔。
+把练习包里的 `reference/round-1.xlsx` 副本和 `batch-2` 交给助手，请它列出修改建议。对照 `reference/round-2.xlsx`，看看周报里乙家有没有补上 E18，丙家有没有补上 E16。
 
-技能只能告诉助手怎么做。能读哪些信、能改哪份表，还得看工具和账号的权限。
+**为什么报价记录还是三条？** 回头看乙家的两封邮件。E10 说“今天可以发货”，只知道货什么时候能发出。E18 才说“明天下午四点前保证送到，价格不变”。两封邮件说的都是 Q28，价格和版本都没变。比价表只需更新到货时间和来源，再把核对时间从 09:00 改为 11:00。
+
+能说清楚这个区别，就可以先停在这里。想让助手直接读邮件或查表，再看下面的连接方法。技能只说明怎么做，能读哪些邮件、能改哪份表，取决于工具和账号权限。
 
 ## 哪些工具需要连接？
 
@@ -51,7 +53,7 @@
 | 改表 | 手动粘贴到练习副本<br>**连接时** [Excel Online (Business)](https://learn.microsoft.com/en-us/connectors/excelonlinebusiness/) 只给运行账号必要的文件权限。核对[上层文件夹的共享设置](https://support.microsoft.com/en-us/onedrive/sharepoint/manage-sharing-and-permissions-in-onedrive-and-sharepoint) |
 | 查记录 | 用 `history.csv` 找 USB32，11 月 3 日每个 87 元<br>**连接时** 先问管理员有没有只读查询，只看货号、日期、数量、币种和单价 |
 
-公司已有查询工具的话，可以用一套共通规则让助手调用它。这套规则叫[**模型上下文协议（Model Context Protocol，MCP）**](https://modelcontextprotocol.io/docs/getting-started/intro)。例如管理员可用 [Microsoft SQL MCP Server](https://learn.microsoft.com/en-us/azure/data-api-builder/mcp/overview) 提供查询。这份练习不必搭建数据库。
+公司已经有查价工具了吗？管理员可以用 [**MCP（Model Context Protocol）**](https://modelcontextprotocol.io/docs/getting-started/intro) 这套通用标准，让助手向工具查询。例如用 [Microsoft SQL MCP Server](https://learn.microsoft.com/en-us/azure/data-api-builder/mcp/overview) 查上次成交价。这次练习用 `history.csv` 就够了。
 
 **先看授权页面。** 遇到不需要的发邮件、删信或广泛读写权限，先停下来，改用导出文件。别用真实客户数据试跑。
 

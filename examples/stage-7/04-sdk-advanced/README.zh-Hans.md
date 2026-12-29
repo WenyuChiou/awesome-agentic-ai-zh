@@ -16,7 +16,9 @@
 
 ## 先跑不花模型费的测试
 
-在项目的 `examples/stage-7/04-sdk-advanced` 文件夹打开 PowerShell，直接复制。macOS／Linux 用[另一组指令](#macos-linux)。
+第一行用 `uv` 为这道题创建独立的 Python 3.11 环境。如果还没装过 `uv`，先按[环境准备](../../../resources/setup-guide.zh-Hans.md#install-python)里的步骤安装，重新打开终端后运行 `uv --version`，看看有没有显示版本号。
+
+在 `examples/stage-7/04-sdk-advanced` 文件夹打开 PowerShell。接着依次运行以下命令。macOS／Linux 请用[另一组命令](#macos-linux)。
 
 ```powershell
 uv venv --python 3.11 --seed .venv
@@ -25,10 +27,12 @@ uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe test_anthropic.py
 ```
 
-看到两份 `🎉`，代表 streaming、空回复和 cache_control 的离线合约都通过。
+看到两份 `🎉`，说明程序能处理模拟的流式输出和空白回复，也把 `cache_control` 放进了请求。测试没有调用云端模型，无法证明缓存是否命中。
+
+**C4 的费用**　在本地做这道题或做完全部六道题，模型 API 费用都是 **$0**。如果也试了云端版，这一章的费用就是每次调用的费用总和，重复运行的也算。
 
 <details markdown="1">
-<summary>本地版：用 Ollama 看 Streaming</summary>
+<summary>本地版｜看看 Ollama 如何分段回复</summary>
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
@@ -37,19 +41,32 @@ ollama pull qwen3.5:4b
 .\.venv\Scripts\python.exe starter.py
 ```
 
-Ollama 不收模型 API 费，但硬件、电力与时间仍有成本。记下你自己的第一段文字时间和总时间；模型、电脑、Prompt 与当下负载都会影响结果。
+本地版会逐段打印文字，最后的 `Total` 是整段回答花的时间。想测量等到第一段文字的时间，可以看 `starter.py` 里的 `stream_to_string()`。它会返回 `first_token_ms` 和 `total_latency_ms`，默认界面只显示总秒数。Ollama 不收模型 API 费，硬件、电力和时间仍有成本。
 
 </details>
 
 <details markdown="1">
-<summary>云端版：用 Anthropic 看 Streaming 与 Prompt caching</summary>
+<summary>云端版｜看 Anthropic 如何分段回复，再检查缓存</summary>
+
+运行一次会先发出一个流式请求，再发出两个缓存示例请求，三次都按用量计费。
+
+这道题默认用 `claude-haiku-4-5-20251001`。按[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，每百万个输入 token 收 1 美元，每百万个输出 token 收 5 美元。
+
+写入 5 分钟缓存时，每百万个 token 收 1.25 美元。读取缓存时，每百万个收 0.10 美元。
+
+开始前，可以先看账号的[每月支出上限](https://platform.claude.com/docs/en/api/rate-limits)。如果用的是共享账号，建议先跟管理员确认可用预算。
+
+<small>模型与费率核查 · 2026-12-29 UTC</small>
+
+**PowerShell** 看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
 
 ```powershell
-$env:ANTHROPIC_API_KEY = "粘贴你的密钥"
-.\.venv\Scripts\python.exe starter_anthropic.py
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-程序默认用 `claude-haiku-4-5-20251001`。Haiku 4.5 的一般 input/output 单价是 `$1 / 1M` 与 `$5 / 1M` tokens。5 分钟 cache write 为一般 input 的 1.25 倍，cache read 为 0.1 倍：
+```powershell
+.\.venv\Scripts\python.exe starter_anthropic.py
+```
 
 ```text
 估算费用 =
@@ -59,7 +76,7 @@ $env:ANTHROPIC_API_KEY = "粘贴你的密钥"
   + output_tokens × $5 / 1M
 ```
 
-先在供应商 Console 设置 `$1` spend limit。实际是否创建或读到 cache，以 usage 字段为准，不以“第二次调用”猜测。
+想知道第二次有没有读到缓存，可以看 `Call 2` 的 `cache_read` 是否大于 0。
 
 </details>
 
@@ -78,10 +95,15 @@ ollama pull qwen3.5:4b
 ./.venv/bin/python starter.py
 ```
 
-想比较 Claude，再执行这两行，会按用量计费。
+想换成 Claude 试试，可以接着用下面的命令。这一步会按用量计费，费率见上面的云端版说明。
+
+**Bash** 如果用 Mac，可以先输入 `bash` 再按 Enter，切换到 Bash。 看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
 
 ```bash
-export ANTHROPIC_API_KEY="粘贴你的密钥"
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 ./.venv/bin/python starter_anthropic.py
 ```
 
@@ -94,21 +116,21 @@ export ANTHROPIC_API_KEY="粘贴你的密钥"
 - **Total latency**：整份回答完成的时间。
 - **Cache breakpoint**：告诉 API“前面这段可以重用”的位置。
 
-这个示例使用 Haiku 4.5。官方最低可缓存长度是 **4,096 tokens**，所以程序故意创建远长于门槛的重复参考文字。程序仍不会宣称一定命中，而是显示：
+云端示例使用 Haiku 4.5，缓存门槛是 **4,096 tokens**。程序特意重复同一段参考文字，保证开头足够长。屏幕显示的单词数和 token 数是两种单位。要知道有没有用到缓存，请看下面两个用量字段。
 
-- `cache_creation_input_tokens > 0`：供应商 usage 显示已创建 cache。
-- `cache_read_input_tokens > 0`：供应商回报读到 cache。
-- 两者都是 0：没有观察到创建或命中，请检查长度、前缀是否完全相同与 TTL。
+- 屏幕上的 `cache_create` 对应 `cache_creation_input_tokens`。大于 0 就表示创建了缓存。
+- 屏幕上的 `cache_read` 对应 `cache_read_input_tokens`，大于 0 表示读到了缓存。
+- 两者都是 0 时，这次没有看到创建或读取的记录。可以再检查开头的长度、内容是否相同，以及缓存是否已过期。
 
 ## 只改一件事
 
-把第二次问题改掉，但保持 `big_system` 完全相同。再看第二次 usage 是否出现 `cache_read_input_tokens`。
+云端版已经替你换好问题了。`starter_anthropic.py` 第一次问 `2+2`，第二次问 `3+3`，两次共用同一段 `big_system`。直接比较 `Call 1` 和 `Call 2` 的 `cache_read`，第二次读到缓存了吗？看同一次运行的结果就够了，不用改程序或再付费重跑。
 
 ## 成功检查
 
 - [ ] Streaming 时会逐段印字，不会把 `None` 当文字。
 - [ ] 整条 stream 没有文字时会失败。
-- [ ] Cache 示例内容明显跨过 4,096-token 门槛。
+- [ ] 我知道云端示例为什么要准备长达 4,096 个 token 以上的相同开头。
 - [ ] 你只根据 usage 说“创建／命中／未观察到”。
 
 <details markdown="1">
@@ -132,8 +154,8 @@ export ANTHROPIC_API_KEY="粘贴你的密钥"
 - ⭐⭐⭐⭐⭐ [Anthropic Prompt caching 官方文档](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)：最低长度、TTL、breakpoint 与 usage 字段的权威来源。
 - ⭐⭐⭐⭐⭐ [Anthropic Pricing](https://platform.claude.com/docs/en/about-claude/pricing)：用当期单价重算，不保存旧的固定账单。
 - ⭐⭐⭐⭐ [Anthropic Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing)：非即时大量工作可再研究 batch。
-- ⭐⭐⭐⭐⭐ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：需要章节式背景时使用。
+- ⭐⭐⭐⭐⭐ [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **7.4 节** 也演示了流式回复。你可以对照这道题，看看程序怎么把一小段一小段的文字拼成完整的回答。
 
 完整清单见 [C4 精选 Projects](../../../stages/07-multi-agent-production.zh-Hans.md#-精选-projects)。
 
-<small>模型、价格、依赖包、cache 条件与链接核查：2026-08-28 UTC。</small>
+<small>依赖包、cache 条件与链接核查：2026-08-28 UTC。</small>

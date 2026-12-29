@@ -16,7 +16,9 @@ Pairs with core exercise 4 in [C4 — Agent Production Engineering: Testable, Ob
 
 ## Run the tests without starting a server
 
-Open PowerShell in the project folder `examples/stage-7/05-deploy` and copy. On macOS or Linux, use the [other set of commands](#macos-linux).
+The first command uses `uv` to create a Python 3.11 environment for this exercise. If you need to [install `uv`](../../../resources/setup-guide.en.md#install-python), reopen your terminal afterwards and check that `uv --version` prints a version number.
+
+Open PowerShell in `examples/stage-7/05-deploy` and run these commands in order. On macOS or Linux, use the [macOS/Linux commands](#macos-linux).
 
 ```powershell
 uv venv --python 3.11 --seed .venv
@@ -27,8 +29,10 @@ uv venv --python 3.11 --seed .venv
 
 Two `🎉` messages mean the offline tests cover 200, 422, 429, 502, 503, and input boundaries. TestClient opens no real network port.
 
+**C4 costs**　Running one exercise or all six locally costs **$0** in model API fees. If you also try cloud versions, add the charges for all calls across the chapter, including any repeats.
+
 <details markdown="1">
-<summary>Local version: start the API with Ollama</summary>
+<summary>Local · Send questions from FastAPI to Ollama</summary>
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
@@ -45,25 +49,36 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/chat `
   -Body '{"message":"Explain an agent in one sentence.","max_tokens":100}'
 ```
 
-Ollama does not charge a provider model API fee. Hardware, electricity, and time still have costs.
+Check whether `answer` addresses the question. Use `request_id` to find the same request in the server logs. Ollama charges no model API fee. Hardware, electricity and time still have costs.
 
 </details>
 
 <details markdown="1">
-<summary>Cloud version: start the API with Anthropic</summary>
+<summary>Cloud · Send questions from FastAPI to Anthropic</summary>
+
+If the local server is running, stop it with Ctrl+C first. Both versions use port `8000`. You can try the same question with the cloud version.
+
+Checking `/health` makes no model call. Each valid request to `/chat` asks the model for a reply and incurs usage charges.
+
+The default model is `claude-haiku-4-5-20251001`. At [standard rates](https://platform.claude.com/docs/en/about-claude/pricing), a million input tokens cost US$1 and a million output tokens cost US$5.
+
+You can check the [monthly spending limit](https://platform.claude.com/docs/en/api/rate-limits) before you start. If you share the account, it’s worth checking the budget with your administrator.
+
+<small>Model and rates checked · 2026-12-29 UTC</small>
+
+**PowerShell** At the prompt, paste your key and press Enter. Your input stays hidden.
 
 ```powershell
-$env:ANTHROPIC_API_KEY = "paste-your-key"
-.\.venv\Scripts\python.exe -m uvicorn starter_anthropic:app --host 127.0.0.1 --port 8000
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-The program uses `claude-haiku-4-5-20251001` by default. Haiku 4.5 costs `$1 / 1M` input tokens and `$5 / 1M` output tokens:
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn starter_anthropic:app --host 127.0.0.1 --port 8000
+```
 
 ```text
 estimated cost = (input_tokens × $1 / 1M) + (output_tokens × $5 / 1M)
 ```
-
-Set a `$1` provider spend limit first. Use returned input/output tokens for an estimate; do not turn one short prompt's cost into a permanent price.
 
 </details>
 
@@ -90,10 +105,15 @@ curl -s -X POST http://127.0.0.1:8000/chat \
   -d '{"message":"Explain an agent in one sentence.","max_tokens":100}'
 ```
 
-To use Claude, set your key, then start the other file. It charges by usage.
+To try Claude, press Ctrl+C in the local server’s terminal to free port `8000`. Set your key and start the cloud server, then send the request above again. This request is billed by usage.
+
+**Bash** On a Mac, type `bash` and press Enter to start Bash. At the prompt, paste your key and press Enter. Your input stays hidden.
 
 ```bash
-export ANTHROPIC_API_KEY="paste-your-key-here"
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 ./.venv/bin/python -m uvicorn starter_anthropic:app --host 127.0.0.1 --port 8000
 ```
 
@@ -104,7 +124,7 @@ export ANTHROPIC_API_KEY="paste-your-key-here"
 - **Endpoint**: one entry offered by a service, such as `POST /chat`.
 - **Schema validation**: checks input shape and limits first; invalid input receives 422.
 - **Liveness** tells you the program is running. The `model` field in `/health` gives the configured model name.
-- **Request ID**: a tracking number for one request; logs store the ID, not the full prompt.
+- A **request ID** lets you trace a request. The `chat()` handler logs the ID and timing without the full prompt.
 - **Non-root container**: the process is not the container administrator, reducing some possible damage.
 
 | Situation | HTTP code | What the client should do |
@@ -118,7 +138,9 @@ export ANTHROPIC_API_KEY="paste-your-key-here"
 
 ## Change one thing
 
-Send `max_tokens=1001` to `/chat`. Confirm that FastAPI returns 422 and never calls the model.
+In the local `/chat` request, change `max_tokens` from `100` to `1001`. The limit is `1000`, so expect `422`. Check the status code in the server terminal.
+
+**Did the request reach the model?** Both versions of `test_chat_rejects_excessive_max_tokens` check only for `422`, which establishes that the input was rejected. To check the call count as well, you could wrap the request in `test.py` with `patch("starter.agent_call")` and use `assert_not_called()` on the mock to verify 0 calls.
 
 ## Success check
 
@@ -148,7 +170,7 @@ Cloud version (Anthropic):
 ```powershell
 docker run --rm --read-only --tmpfs /tmp `
   -p 127.0.0.1:8000:8000 `
-  -e ANTHROPIC_API_KEY=$env:ANTHROPIC_API_KEY `
+  -e ANTHROPIC_API_KEY `
   stage7-agent-api `
   uvicorn starter_anthropic:app --host 0.0.0.0 --port 8000
 ```
@@ -166,7 +188,7 @@ docker run --rm --read-only --tmpfs /tmp \
 ```bash
 docker run --rm --read-only --tmpfs /tmp \
   -p 127.0.0.1:8000:8000 \
-  -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
+  -e ANTHROPIC_API_KEY \
   stage7-agent-api \
   uvicorn starter_anthropic:app --host 0.0.0.0 --port 8000
 ```
@@ -178,7 +200,7 @@ These settings provide a non-root user, loopback port, and read-only filesystem.
 </details>
 
 <details markdown="1">
-<summary>Production additions and common problems</summary>
+<summary>Common issues and what to check before launch</summary>
 
 - Add authentication, authorization, TLS, and rate limiting before exposing the service.
 - Keep liveness cheap. If you need readiness, build a separate dependency check with a timeout and caching.
@@ -195,8 +217,8 @@ These settings provide a non-root user, loopback port, and read-only filesystem.
 - ⭐⭐⭐⭐⭐ [Dockerfile best practices](https://docs.docker.com/build/building/best-practices/): build smaller, updateable, non-root images.
 - ⭐⭐⭐⭐⭐ [Docker port publishing](https://docs.docker.com/engine/network/port-publishing/): understand why `127.0.0.1:8000:8000` is more conservative than publishing on every interface.
 - ⭐⭐⭐⭐ [`awesome-harness-engineering`](https://github.com/ai-boost/awesome-harness-engineering): explore additional harness patterns.
-- ⭐⭐⭐⭐⭐ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): chapter-style agent production background.
+- ⭐⭐⭐⭐⭐ [hello-agents](https://github.com/datawhalechina/hello-agents) shows how a travel assistant uses FastAPI in **Section 13.1**. You can follow a user’s question through the code to find the step that checks the incoming data.
 
 See the full list in [C4 curated projects](../../../stages/07-multi-agent-production.en.md#-curated-projects).
 
-<small>Models, prices, packages, deployment documents, and links checked: 2026-08-28 UTC.</small>
+<small>Packages, deployment documents, and links checked: 2026-08-28 UTC.</small>

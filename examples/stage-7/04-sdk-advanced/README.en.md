@@ -16,7 +16,9 @@ Pairs with Option B in [C4 — Agent Production Engineering: Testable, Observabl
 
 ## Run the model-free tests first
 
-Open PowerShell in the project folder `examples/stage-7/04-sdk-advanced` and copy. On macOS or Linux, use the [other set of commands](#macos-linux).
+The first command uses `uv` to create a Python 3.11 environment for this exercise. If you need to [install `uv`](../../../resources/setup-guide.en.md#install-python), reopen your terminal afterwards and check that `uv --version` prints a version number.
+
+Open PowerShell in `examples/stage-7/04-sdk-advanced` and run these commands in order. On macOS or Linux, use the [macOS/Linux commands](#macos-linux).
 
 ```powershell
 uv venv --python 3.11 --seed .venv
@@ -25,10 +27,12 @@ uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe test_anthropic.py
 ```
 
-Two `🎉` messages mean the streaming, empty-output, and cache_control offline contracts passed.
+Two `🎉` messages mean the program handled simulated streams and blank replies, and included `cache_control` in the request. The tests never contact a cloud model, so they can’t show a cache hit.
+
+**C4 costs**　Running one exercise or all six locally costs **$0** in model API fees. If you also try cloud versions, add the charges for all calls across the chapter, including any repeats.
 
 <details markdown="1">
-<summary>Local version: watch streaming with Ollama</summary>
+<summary>Local · Watch an Ollama response arrive in chunks</summary>
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
@@ -37,19 +41,32 @@ ollama pull qwen3.5:4b
 .\.venv\Scripts\python.exe starter.py
 ```
 
-Ollama does not charge a provider model API fee. Hardware, electricity, and time still have costs. Record your own first visible text time and total time; model, hardware, prompt, and current load all change the result.
+The local version prints text as it arrives. `Total` shows the time for the entire answer in seconds. To measure the wait for the first visible text, see `stream_to_string()` in `starter.py`. It returns `first_token_ms` and `total_latency_ms`. The default display shows only the total. Ollama charges no model API fee. Hardware, electricity and time still have costs.
 
 </details>
 
 <details markdown="1">
-<summary>Cloud version: inspect Anthropic streaming and Prompt caching</summary>
+<summary>Cloud · Watch Anthropic stream a response and check cache usage</summary>
+
+One run sends a streaming request followed by two requests for the cache demo. All three are billed by usage.
+
+The default model is `claude-haiku-4-5-20251001`. At [standard rates](https://platform.claude.com/docs/en/about-claude/pricing), a million input tokens cost US$1 and a million output tokens cost US$5.
+
+A five-minute cache write costs US$1.25 per million tokens. Reading cached input costs US$0.10 per million.
+
+You can check the [monthly spending limit](https://platform.claude.com/docs/en/api/rate-limits) before you start. If you share the account, it’s worth checking the budget with your administrator.
+
+<small>Model and rates checked · 2026-12-29 UTC</small>
+
+**PowerShell** At the prompt, paste your key and press Enter. Your input stays hidden.
 
 ```powershell
-$env:ANTHROPIC_API_KEY = "paste-your-key"
-.\.venv\Scripts\python.exe starter_anthropic.py
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-The program uses `claude-haiku-4-5-20251001` by default. Haiku 4.5 base input/output prices are `$1 / 1M` and `$5 / 1M` tokens. A five-minute cache write is 1.25 times base input, while a cache read is 0.1 times base input:
+```powershell
+.\.venv\Scripts\python.exe starter_anthropic.py
+```
 
 ```text
 estimated cost =
@@ -59,7 +76,7 @@ estimated cost =
   + output_tokens × $5 / 1M
 ```
 
-Set a `$1` provider spend limit first. Decide whether the cache was created or read only from usage fields, not from the fact that this was the second call.
+A `cache_read` value above zero on `Call 2` means the second request read from the cache.
 
 </details>
 
@@ -78,10 +95,15 @@ ollama pull qwen3.5:4b
 ./.venv/bin/python starter.py
 ```
 
-To compare Claude, run these two lines. It charges by usage.
+You can also try Claude with the commands below. This step incurs usage charges at the rates listed in the cloud section above.
+
+**Bash** On a Mac, type `bash` and press Enter to start Bash. At the prompt, paste your key and press Enter. Your input stays hidden.
 
 ```bash
-export ANTHROPIC_API_KEY="paste-your-key-here"
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 ./.venv/bin/python starter_anthropic.py
 ```
 
@@ -94,21 +116,21 @@ export ANTHROPIC_API_KEY="paste-your-key-here"
 - **Total latency**: time until the complete answer finishes.
 - **Cache breakpoint**: the place where an API marks the preceding content as reusable.
 
-This demo uses Haiku 4.5. Its documented minimum cacheable prompt length is **4,096 tokens**, so the program intentionally builds repeated reference text well above that threshold. It still does not promise a hit:
+The cloud demo uses Haiku 4.5, with a minimum of **4,096 tokens** for caching. The program repeats reference text to create a long prefix. The displayed word count differs from a token count. Check the two usage fields below to see what the provider reported.
 
-- `cache_creation_input_tokens > 0`: provider usage reports cache creation.
-- `cache_read_input_tokens > 0`: provider usage reports a cache read.
-- Both are 0: creation or a hit was not observed; check length, an identical prefix, and TTL.
+- `cache_create` displays `cache_creation_input_tokens`. A positive count means the provider created a cache entry.
+- `cache_read` displays `cache_read_input_tokens`. A positive count means the provider read from the cache.
+- Two zeros mean you saw no evidence of either operation. Check the prefix length, whether the prefixes match and whether the cache expired.
 
 ## Change one thing
 
-Change the second question while keeping `big_system` exactly the same. Then inspect whether the second usage record contains `cache_read_input_tokens`.
+The cloud version already changes one thing. In `starter_anthropic.py`, the question changes from `2+2` to `3+3` while `big_system` stays the same. Compare `cache_read` on `Call 1` and `Call 2`. Did the second call read from the cache? You can tell from one run without editing the code or paying for another run.
 
 ## Success check
 
 - [ ] Streaming prints text in pieces and skips `None`.
 - [ ] A stream with no text fails.
-- [ ] The cache demo clearly exceeds the 4,096-token minimum.
+- [ ] I can explain why the cloud demo uses a shared prefix of at least 4,096 tokens.
 - [ ] You describe creation, a hit, or no observed cache only from usage.
 
 <details markdown="1">
@@ -132,8 +154,8 @@ Common problems:
 - ⭐⭐⭐⭐⭐ [Anthropic Prompt caching documentation](https://platform.claude.com/docs/en/build-with-claude/prompt-caching): the primary source for minimum length, TTL, breakpoints, and usage fields.
 - ⭐⭐⭐⭐⭐ [Anthropic Pricing](https://platform.claude.com/docs/en/about-claude/pricing): recalculate with current prices instead of preserving an old fixed bill.
 - ⭐⭐⭐⭐ [Anthropic Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing): explore batch jobs for non-interactive bulk work.
-- ⭐⭐⭐⭐⭐ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): chapter-style background when you need more depth.
+- ⭐⭐⭐⭐⭐ [hello-agents](https://github.com/datawhalechina/hello-agents) includes a streaming example in **Section 7.4**. You can compare how the two programs put short pieces of text together into one reply.
 
 See the full list in [C4 curated projects](../../../stages/07-multi-agent-production.en.md#-curated-projects).
 
-<small>Models, prices, packages, cache conditions, and links checked: 2026-08-28 UTC.</small>
+<small>Packages, cache conditions, and links checked: 2026-08-28 UTC.</small>

@@ -10,17 +10,17 @@
 
 ## 📌 學習目標
 
-- 說出 **fixed-length**、**paragraph-based**、**heading-aware** 三種切法。
-- 知道 **chunk size** 與 **overlap** 會改變搜尋結果。
-- 用同一份文件和同一組問題公平比較三種策略。
-- 阻擋會讓程式卡住的錯誤 overlap。
+- 比較三種切法。一種用固定字數（**fixed-length**）。另外兩種按段落（**paragraph-based**）或標題（**heading-aware**）切。
+- 觀察每段的長度（**chunk size**）和相鄰兩段重複的字數（**overlap**）怎麼影響搜尋結果。
+- 用同一份文件問同樣的問題，看看哪種切法比較容易找到完整答案。
+- 如果每段最多 200 字，兩段能重複 200 字嗎？你會看到程式為什麼拒絕這個設定。
 
 ## 🔑 核心詞
 
 | 核心詞 | 白話意思 |
 |---|---|
 | **Chunk** | 長文件切出來的一小段 |
-| **Chunk size** | 每一段最多多大 |
+| **Chunk size** | 每段最多可以有幾個字 |
 | **Overlap** | 前後兩段重複保留的文字，避免句子剛好被切斷 |
 | **Retrieval** | 用問題找回最有用的段落 |
 
@@ -29,7 +29,7 @@
 - ★★★★★ [LangChain text splitters 官方概念頁](https://docs.langchain.com/oss/python/integrations/splitters)：從簡單切法開始。
 - ★★★★★ [LlamaIndex Semantic Splitter 官方 API](https://docs.llamaindex.ai/en/stable/api_reference/node_parsers/semantic_splitter/)：需要語意斷點時再進階。
 - ★★★★☆ [Unstructured 官方文件](https://docs.unstructured.io/)：PDF、DOCX、HTML 等複雜格式的解析入口。
-- ★★★★☆ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：較完整的 RAG chunking 教材。
+- ★★★★☆ [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **8.3 節** 介紹怎麼切分文件。如果答案剛好跨了兩段，讓前後兩段重疊一小段文字會有幫助嗎？
 
 <sub>資料查核：2026-08-30 UTC。</sub>
 
@@ -48,7 +48,7 @@ python starter.py
 <details markdown="1">
 <summary>選用版（預覽：這一步之後怎麼接到 Claude）</summary>
 
-Chunking 這一步只負責「怎麼切文件」，跟之後用哪一家模型生成答案無關。這裡跑一次 `starter_anthropic.py`，只是先讓你看到同一套切分程式，之後會原封不動接到[練習 4](../04-full-rag-pipeline/README.md) 的 Claude 生成步驟前面。這一步沒有呼叫任何 API，費用是 **$0**。
+`starter_anthropic.py` 也在本機切文件。它用夜市美食這一題試三種切法，只印出各自切成幾段，API 費用是 **$0**。在[練習 4](../04-full-rag-pipeline/README.md)，程式會按標題切分，再找出相關段落交給模型回答。
 
 ```powershell
 python starter_anthropic.py
@@ -56,14 +56,14 @@ python starter_anthropic.py
 
 </details>
 
-**C2 總預算**：五題的本機版全部跑完，API 費用仍是 **$0**（不含下載、磁碟與電費）。選跑雲端版時，費用依 embedding／輸入／輸出 token 實際用量計算；先設小額帳戶上限，成功跑一次就停。
+**C2 的五個練習要花多少錢？** 在自己的電腦上做完五題，模型 API 費用都是 **$0**，但要預留下載時間、硬碟空間和電費。想試雲端版，可以先選一題，看看把文字轉成向量或請模型回答花了多少錢，再決定要不要繼續。
 
 ```powershell
 python test.py
 python test_anthropic.py
 ```
 
-測試只驗切分邏輯，不下載模型。
+`test.py` 顯示 `all pass`，表示三種切分規則和重疊範圍檢查都通過了。`test_anthropic.py` 只檢查選用版能否載入。兩個測試都不下載模型。哪種切法能保留完整答案，還要回到原文看。
 
 ## 三種切法
 
@@ -71,7 +71,7 @@ python test_anthropic.py
 |---|---|---|
 | **Fixed-length** | 每 N 個字切一段 | 沒有清楚格式的 log 或聊天紀錄 |
 | **Paragraph-based** | 遇到空白行就切 | 段落整齊的文章 |
-| **Heading-aware** | 遇到 `#`、`##` 標題就切 | README、wiki、spec |
+| **Heading-aware** | 遇到 `#`、`##` 或 `###` 標題就切 | README、wiki、規格書 |
 
 ```python
 fixed = chunk_fixed(text, chunk_size=200, overlap=40)
@@ -85,11 +85,13 @@ headings = chunk_headings(text)
 0 <= overlap < chunk_size
 ```
 
-如果 `overlap` 等於或大於 `chunk_size`，下一段就不會往前走。程式現在會直接丟出 `ValueError`，不讓它變成無限迴圈。
+每段 200 字，相鄰兩段重複 40 字。下一段的起點就往後移 160 字（200 − 40）。如果 200 字全都重複，程式就會一直讀到同一段。這時會看到 `ValueError`，可以把重複字數改成 0 到 199 之間的整數。
 
 ## 怎麼判斷哪種比較好
 
-不要只數 chunk，也不要只看一個漂亮例子。準備真實問題，確認正確答案所在的段落有沒有進入 top-k。
+先看 `starter.py` 的 `How much does the MRT cost?`。原文 `SAMPLE_DOC` 的 `Transit` 段落寫著 `NT$20-65`。哪種切法把捷運和票價留在同一段？
+
+畫面只顯示第一名的前 80 個字元。沒看到票價時，先把 `best['chunk'][:80]` 改成 `best['chunk']` 再跑一次。票價可能在預覽沒顯示的地方。想比較三種切法，可以用同一組問題，看看各自排在最前面的 `k` 段（`top-k`）。這個範例取兩段（`k=2`），兩段都在 `entry['top']` 裡。
 
 | 要看什麼 | 問自己 |
 |---|---|

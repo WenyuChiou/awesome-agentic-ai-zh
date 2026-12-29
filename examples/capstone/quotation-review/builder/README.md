@@ -8,7 +8,7 @@
 
 在 GitHub 打開這份教材的專案首頁，選你正在讀的分支，再按 **Code → Download ZIP**。解壓縮後找到 `examples/capstone/quotation-review`。保留並排的 `materials` 和 `builder` 兩個資料夾。路線 A、B 的練習包只有資料。
 
-三種語言的程式都讀 `materials/zh-TW` 裡的模擬信和丙家商品頁。Q17 原始條件由人抄錄。讀不到商品頁就標記 `unavailable`。寫入示範只改甲家四格，歷史、週報、乙家的寫入與異常復原紀錄留給你完成。程式沒有信箱、排程、寄信或下單功能。
+三個語言版本共用同一支程式。它讀的是 `materials/zh-TW` 裡的繁中練習信和丙家商品頁。想看簡中或英文譯文，可以到 `materials/zh-Hans` 或 `materials/en` 找同一個信件編號。甲家 Q17 的原始條件已經有人先填好了。讀不到丙家商品頁時，預覽會顯示 `unavailable`。
 
 在 `builder` 資料夾開終端機，用 Python 3.11 以上跑第一批。預覽和評分只用 Python 內建的標準函式庫。可以離線跑，不用申請帳號。
 
@@ -29,13 +29,13 @@ python3 starter.py score --save
 
 用 `uv` 裝 Python 的話，把 `python` 或 `python3` 換成 `uv run --python 3.12 python`。下一節的指令也一樣。
 
-對照 [E08](../materials/zh-TW/batch-1/E08.txt)。甲家每支從 90 降到 85 元，120 支含運共 **10,500 元**。乙家的 `B_total` 還是 `null`，這正是第一題要補的地方。直接沿用上週表格答對 **2/5**，起始程式答對 **4/5**。
+先看 [E08](../materials/zh-TW/batch-1/E08.txt)。甲家每支從 90 降到 85 元，120 支含運共 **10,500 元**。再找乙家的 `B_total`，畫面上還是 `null`，表示程式還沒算出總額。這就是起始程式答錯的第 `D2` 題。沿用上週的表格答對 **2/5**，起始程式答對 **4/5**。
 
 `--save` 會把每題的答案存到 `.cache/dev-before.json`。只要在改程式前存一次。檔案已經在的話，程式會保留原檔。
 
 ## 先補乙家的報價
 
-1. 在 `quote_rules.py` 找到兩個 `TODO`。讀 [E10](../materials/zh-TW/batch-1/E10.txt)，算整盒數和含運總額。只說出貨時，到貨欄留空。
+1. 在 `quote_rules.py` 找到兩個 `TODO`。先看 [E10](../materials/zh-TW/batch-1/E10.txt) 的「10 支一盒，每盒 800 元，免運」。要買 120 支，得買幾盒？算出含運總額 `B_total`。信裡只說今天可以出貨，所以 `B_arrival` 先留 `null`。
 2. 再跑 `python starter.py preview --batch 2`（macOS / Linux 用 `python3 starter.py preview --batch 2`）。這條指令會一起讀兩批信。打開 [E18](../materials/zh-TW/batch-2/E18.txt)。乙家後來保證幾點能送到？讓新版保留原價，更新到貨時間。日期用台北時間 `YYYY-MM-DD HH:MM`。
 3. 改好 `VERSION`，跑 `python starter.py score --compare --trials 2`（macOS / Linux 用 `python3 starter.py score --compare --trials 2`）。程式會跑兩次，每題都跟你剛存的答案比。記下哪題答錯、為什麼、怎麼改。
 
@@ -68,7 +68,9 @@ python3 starter.py approve
 
 </details>
 
-這個練習同時只讓一個人操作。`stage` 會把甲家的版本、單價、來源和查核時間列在 `.cache/review.json`。清單裡的 `E8 版本` 是表格的一格，`E08` 才是信件編號。
+建議一次只由一個人編輯這份檔案。執行 `stage` 後，可以打開 `.cache/review.json`。裡面列出甲家的版本（E8）、單價（G8）、來源（M8）和核對時間（N8）。`E8` 是儲存格，`E08` 是信件編號。
+
+核准後，範例只會把這四格寫進練習副本。剛才算出的乙家總額和到貨時間仍只在預覽裡。接下來要由你補上乙家的寫入、歷次報價和週報，並記錄中斷後怎麼恢復。程式沒有連接信箱，也不會排程、寄信或下單。
 
 1. 先按 Enter 拒絕。檢查原表有沒有變。
 2. **試一次中斷。** 把 `.cache/review.json` 改名為 `paused.json`，再跑 `python starter.py approve`。找不到原清單時，程式應該停下來，不能寫表。記下錯誤訊息。
@@ -123,7 +125,7 @@ python3 starter.py suggest
 
 <small>Anthropic 模型代號與費率查核 · 2026-12-19 UTC</small>
 
-只有你同意傳送練習文字，也已設定好環境變數時，才執行這兩行。
+第一次設定金鑰？[Stage 1 的雲端版說明](../../../../stages/01-llm-basics.md#想用程式問模型嗎選讀)有 PowerShell 和 macOS／Linux 的指令。在同一個終端機設好金鑰，確認願意傳送練習文字後，再執行下面兩行。
 
 ```powershell
 python -m pip install -r requirements.txt

@@ -27,7 +27,7 @@ Imagine placing every sentence on a big map. Sentences that mean similar things 
 
 - ★★★★★ [Sentence Transformers official docs](https://www.sbert.net/): first-party explanation and examples for local embeddings.
 - ★★★★★ [OpenAI `text-embedding-3-small` official model page](https://developers.openai.com/api/docs/models/text-embedding-3-small): cloud model, use cases, and current pricing.
-- ★★★★☆ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): a good next read for a fuller chapter on embeddings and RAG after this exercise.
+- ★★★★☆ [hello-agents](https://github.com/datawhalechina/hello-agents) explains how text becomes a vector in **Section 8.3**. You can compare it with this exercise to see how the program finds sentences with similar meanings but different words.
 
 <sub>Data verified: 2026-08-30 UTC.</sub>
 
@@ -43,18 +43,12 @@ python starter.py
 
 The first run downloads `sentence-transformers/all-MiniLM-L6-v2`. The model runs on your own machine, so the API cost is **$0**.
 
+Look at the 5 results under `I love programming in Python`. Each `sim=` value is a similarity score. How does the first sentence differ from the fifth?
+
 <details markdown="1">
 <summary>Cloud version (OpenAI embeddings)</summary>
 
-```powershell
-pip install -r requirements.txt
-$env:OPENAI_API_KEY = Read-Host "OpenAI API key"
-python starter_anthropic.py
-```
-
-Run the lines one at a time. On macOS or Linux, replace the second line with `read -s OPENAI_API_KEY && export OPENAI_API_KEY`, paste the key, and press Enter. Nothing shows on screen; that is normal.
-
-Anthropic doesn't currently offer its own embedding API; the [official Anthropic embeddings guide](https://platform.claude.com/docs/en/build-with-claude/embeddings) uses Voyage AI as its main example. This starter uses OpenAI so you can do a simple side-by-side with the local result.
+Use only an **OpenAI** key here. The file follows the course naming convention, `starter_anthropic.py`, and sends the 100 sample sentences and the query to OpenAI.
 
 `text-embedding-3-small` is billed by input tokens:
 
@@ -62,11 +56,42 @@ Anthropic doesn't currently offer its own embedding API; the [official Anthropic
 cost = input tokens ÷ 1,000,000 × price per million tokens
 ```
 
-Check the official model page for current pricing before you run it, and set a small usage cap on your API account.
+You can check the current rate on the official model page before you run it.
+
+```powershell
+pip install -r requirements.txt
+```
+
+Choose the command for your shell. At the prompt, paste your key and press Enter. Your input stays hidden.
+
+**PowerShell**
+
+```powershell
+$env:OPENAI_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'OpenAI API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>How do I set a key in Bash on macOS or Linux?</summary>
+
+On a Mac, type `bash` and press Enter to start Bash.
+
+```bash
+read -r -s -p 'OpenAI API key: ' OPENAI_API_KEY && export OPENAI_API_KEY
+```
 
 </details>
 
-**Total C2 budget**: Running the local version of all five exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud versions are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
+Run the exercise in the same terminal.
+
+```powershell
+python starter_anthropic.py
+```
+
+Compare the top 5 sentences in each list. Which ones changed rank? For a different provider, see the Voyage AI example in the [Anthropic embeddings guide](https://platform.claude.com/docs/en/build-with-claude/embeddings).
+
+</details>
+
+**What do the five C2 exercises cost?** Running all five locally costs **$0** in model API fees. You still need time for downloads, disk space and electricity. If you want to try a cloud version, start with one exercise and check what you spent on embeddings or model replies before deciding whether to continue.
 
 ## ✅ Verify without downloading a model
 
