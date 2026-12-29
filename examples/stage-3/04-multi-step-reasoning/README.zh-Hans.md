@@ -9,7 +9,7 @@
 
 > 📚 **先跟踪两个人口数字。** 找到 `lookup_population` 的两次查询结果，再看传给 `divide` 的是哪两个数字。哪个是分母？
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**这一题对应第四章的 4.3 节（Plan-and-Solve：先列计划，再一步一步做）**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **4.3 节** 介绍先列计划、再一步步执行的做法（Plan-and-Solve）。你也可以先列出这道题的计算步骤，再一步步算。
 > - [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)（什么时候该拆步骤、什么时候不要）
 > - 更多教材看 [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
 
@@ -17,6 +17,8 @@
 ## 为什么这题重要
 
 台北的人口是纽约的百分之几？沿用练习 3 的 ReAct 循环，让模型把任务拆成 **3–5 步**。例如，先用工具分别查两地人口，再相除、换算成百分比。
+
+先用小数字试算。假设两地的人口分别是 2 人和 8 人，`divide` 算出 `2 ÷ 8 = 0.25`。要知道每 100 人相当于多少人，`to_percentage` 会把 0.25 乘以 100，得到 25，也就是 25%。
 
 比较不同模型时，请用相同的题目、提示词和工具。逐步记录哪里成功、哪里失败，有没有漏掉步骤或提早停止。这就是这一题的评测（Eval）。
 
@@ -87,18 +89,19 @@ python test_anthropic.py  # 测云端版 starter_anthropic.py
 <a id="两个-path-观察重点"></a>
 ## 两种版本的观察重点
 
-两种版本各跑一次，用这张表记下结果：
+先用这张表核对本地版。想比较云端版，再用同一张表记录结果。
 
 | 看什么 | 怎么判断 |
 |---|---|
-| 有没有走完 4 步 | 数一数 `tool:` 那几行，少了就记下少哪一步 |
+| 有没有走完 4 步 | 本地版看 `tool:` 那几行，云端版看 `trace` 里的工具名称。少了哪一步？ |
 | 顺序对不对 | 先查两地人口，再相除，最后换成百分比 |
 | 有没有自己停下来 | 打印了最终答案，不是做到第 8 轮才停 |
 | 花多少钱 | 本地版是 $0 API 费用；云端版每次先保留 $0.10 |
 
-**同一个循环，换了模型，会在哪一步开始出错？** 这就是练习 4 想让你看到的。真的要挑模型上线时，也是用同一组题目比结果和花费。
+能指出两个人口数字怎么变成百分比，就完成了这道题。想比较不同模型，可以用同一组题目，看看从哪一步开始出现差异，再比较费用。
 
-## 想看更聪明的答案？
+<a id="想看更聪明的答案"></a>
+## 选做：用另一个模型试试看
 
 默认用固定的型号 `claude-haiku-4-5-20251001`。想比较 Sonnet 时：
 
@@ -106,7 +109,7 @@ python test_anthropic.py  # 测云端版 starter_anthropic.py
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```
 
-或在本地版换大一点的模型：
+如果电脑空间足够，也可以先用 `ollama pull` 下载下列其中一个模型，再运行对应的那一行。
 
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py

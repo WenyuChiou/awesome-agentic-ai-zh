@@ -9,7 +9,7 @@
 
 > 📚 **想學得更深？** 這裡只示範重點。想看分章節的教材，可以接著讀：
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**用 JSON 呼叫工具，讀第七章的 7.4.5 節（FunctionCallAgent）；CodeAct 看下一個連結**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **7.4.5 節** 用 FunctionCallAgent 示範如何用 JSON 呼叫工具。想和 CodeAct 比較，可以接著看下面的 smolagents 範例。
 > - [Smolagents 官方範例](https://github.com/huggingface/smolagents/tree/main/examples)
 > - 更多教材看 [C3 精選 Projects](../../../stages/04-agent-frameworks.md#-精選-projects)
 
@@ -22,12 +22,14 @@
 | **JSON tool** | 回一段 JSON：`{"name": "tool_x", "arguments": {...}}` | OpenAI function calling、LangGraph、CrewAI |
 | **CodeAct** | 直接寫一段 Python，由框架執行 | Hugging Face Smolagents |
 
-**這次改用 CodeAct 計算人口比例。** 對照練習 1 和 3，看看讓模型寫程式和讓它用 JSON 呼叫工具有什麼不同。
+還記得 [C1 練習 3](../../stage-3/03-react-from-scratch/README.md) 怎麼算台北和紐約的人口比嗎？當時模型用 JSON 請求程式查人口、做除法。這次用 **CodeAct**，讓模型自己寫 Python 算同一題。執行前先想想，這段程式需要讀到你電腦上的哪些檔案？
 
 <a id="怎麼跑--兩條路徑"></a>
 ## 怎麼跑 — 兩種版本
 
-> ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 這題還需要 Docker；不要把模型產生的程式碼直接放到主機執行。這個示範容器仍可能連網，所以裡面不要放密碼或私密資料。
+> ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 離線測試 `test.py` 和 `test_anthropic.py` 都不用啟動 Docker。要執行本機版或雲端版，先啟動 Docker，確認 `docker version` 成功。接著跑 `test_docker_smoke.py` 檢查容器。
+>
+> 模型寫的程式只能在容器裡執行，別直接在主機上跑。這個示範容器仍可能連網，請把密碼和私密資料留在容器外。
 
 <a id="path-a默認本機免費"></a>
 ### 本機版（預設、免費）
@@ -114,8 +116,8 @@ print(ratio)
 | 比什麼 | JSON tool | CodeAct |
 |---|---|---|
 | 模型回什麼 | 一段 JSON | 一段 Python |
-| 怎麼記住中間結果 | 靠模型自己記，不然就再查一次 | 存進變數（`pop_taipei = ...`） |
-| 要算好幾步時 | 每一步問一次模型 | 一次寫好幾行 |
+| 怎麼記住中間結果 | 程式把工具結果寫進對話紀錄 | 存進變數（`pop_taipei = ...`） |
+| 要算好幾步時 | 模型看完工具結果，再決定下一步 | 一次寫好幾行 |
 | 每一輪的 tokens | 較少 | 較多，因為程式碼比較長 |
 | 小模型做得來嗎 | 比較容易，格式固定 | 比較難，要寫出能跑的 Python |
 | 出錯時看哪裡 | 每次工具呼叫的內容 | 程式碼的執行紀錄 |
@@ -141,7 +143,7 @@ print(ratio)
 
 - **函式的說明文字（docstring）也是提示**：Smolagents 會把 `@tool` 函式的 docstring 交給模型看。寫得不清楚，模型就不知道什麼時候該用它
 - **以為放進 Docker 就安全了**：這份範例只是縮小權限。上線前還要檢查容器裡裝了什麼、有哪些權限、連得到哪裡、資源上限和執行紀錄
-- **`max_steps` 不夠用**：先看卡在哪一步，不要只把數字調大。上限越高越花錢，也越可能一直繞圈
+- **`max_steps` 不夠用**　可以先查是哪一步一直重複。把上限調高可能花更多錢，程式也可能繼續重複同一個動作。
 - **模型寫的程式有語法錯誤**：Smolagents 會把錯誤交回給模型改，但會多用幾步。要不要換模型，看測試結果再決定
 
 ## 想看更聰明的答案？

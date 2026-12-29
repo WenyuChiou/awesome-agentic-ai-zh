@@ -9,7 +9,7 @@
 
 > 📚 **先找第一次查天气的结果。** 读读 `error` 和 `retry_hint`，再看助手下一步做了什么。
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**想看真实的失败经验，读附加章节 Extra09（作者的踩坑记录，有一段讲工具连续失败就先停用）**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **Extra09** 记录了作者遇到的问题。例如，工具连续失败时，可以暂时停用，以免助手一直重试。
 > - [规则 5 结构化错误返回](../../../resources/schema-design-cheatsheet.zh-Hans.md)（本项目的速查表）
 > - 更多教材看 [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
 
@@ -93,7 +93,9 @@ python test_anthropic.py  # 测云端版 starter_anthropic.py
 |---|---|
 | 会不会按 `retry_hint` 重试 | 直接跑一次，看第一次失败后有没有再查 |
 | 一直失败时会不会停 | 把 `starter.py` 最下面的 `[True, False]` 改成五个 `True`，看它会老实说查不到，还是编一个天气 |
-| 分不分得出两种错误 | 把 `network timeout` 改成 `permission denied`，再拿掉 `retry_hint`，看它还会不会一直重试 |
+| 分不分得出两种错误 | 先改回 `[True, False]`，再把 `network timeout` 改成 `permission denied`，去掉 `retry_hint`，看它还会不会重试 |
+
+比较前两次运行的 `tool:` 记录。哪一次真的查到了 `temperature_c`？如果只看到错误，助手能根据什么报出气温？
 
 ## 想看更聪明的答案？
 

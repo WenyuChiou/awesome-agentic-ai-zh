@@ -4,9 +4,7 @@
 
 # Stage 2 exercise: Change one thing, then check the score
 
-This exercise does one thing: have two prompts answer the **same six questions**, then compare their scores.
-
-You will follow this short path:
+Try two prompts on the **same six messages**. Add three examples to the second prompt and see which messages get a different label.
 
 ```text
 same six questions → run the original → add three examples → run again → compare scores
@@ -22,7 +20,9 @@ python starter.py
 
 If you installed Python with `uv`, replace `python` with `uv run --python 3.12 python`. Do the same in Step 2.
 
-You will see `3/6` for the original and `6/6` after adding examples. These are fixed answers built into the program to teach the workflow; **this is not a model leaderboard and does not prove that examples will improve the score every time.**
+The program uses two fixed sets of answers. The original scores `3/6` and the version with examples scores `6/6`. Look at the second message, about an incorrect invoice amount. Its label changes from `other` to `billing`.
+
+**With a live model, the score can stay the same or drop.** If both prompts get four right, did they miss the same two? Pick one message and compare both answers with the expected label.
 
 ## Step 2: Confirm that the program calculates correctly
 
@@ -75,11 +75,11 @@ The default model is `claude-haiku-4-5`. One short prompt call is estimated belo
 </details>
 
 <details markdown="1">
-<summary>How the program works, common snags, and further reading</summary>
+<summary>How does scoring work? What should I check if something goes wrong?</summary>
 
 | Part | Plain-language explanation |
 |---|---|
-| `CASES` | Six fixed test questions, each with a correct label |
+| `CASES` | Six fixed messages, each with its expected label |
 | `build_prompt()` | The original and improved versions differ by three examples only |
 | `evaluate()` | One point for each correct answer |
 | `--live` | Replaces built-in answers with real model answers |
@@ -89,8 +89,8 @@ Common snags:
 - An answer such as `billing, because...` is marked wrong because the output rule requires one label only.
 - If Ollama cannot connect, make sure `ollama serve` is still running.
 - For an Anthropic authentication error, check the environment variable; do not put the key in code or commit it.
-- If the improved version does not score higher, that is normal. Record the score, then change one thing at a time.
+- Before you try another change, record the score and which messages the prompt misclassified.
 
-> 📚 **Want to go deeper?** Read [Anthropic's Prompt Engineering Overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) to understand “define success criteria first, then change the prompt”; then read the [OpenAI Evals guide](https://developers.openai.com/api/docs/guides/evals) for a fuller evaluation workflow. For batch testing, explore [`promptfoo/promptfoo`](https://github.com/promptfoo/promptfoo). The complete resource list remains in [Stage 2 Curated Projects](../../../stages/02-prompt-engineering.en.md#-curated-projects), rather than being duplicated here.
+> 📚 **Want more practice?** You can start with [Anthropic's Prompt Engineering Overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) to define success before you edit a prompt. The [OpenAI Evals guide](https://developers.openai.com/api/docs/guides/evals) covers scoring. For batch tests, you can try [promptfoo](https://github.com/promptfoo/promptfoo). You’ll find more resources in [Stage 2 Curated Projects](../../../stages/02-prompt-engineering.en.md#-curated-projects).
 
 </details>

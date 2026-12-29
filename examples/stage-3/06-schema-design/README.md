@@ -9,7 +9,7 @@
 
 > 📚 **先比較兩份工具說明。** 在 `starter_bad.py` 和 `starter_good.py` 找到 `convert_temperature`。哪一份寫清楚了要傳入的溫度和單位？
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**寫 Skill 也一樣要把說明寫清楚，讀 [Extra08 — 如何寫出好的 Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md)**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 [Extra08 — 如何寫出好的 Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md) 也談到說明怎麼寫。你可以比較一下，助手怎麼知道何時該用某個工具或技能？
 > - [OpenAI 的 Function Calling 說明](https://developers.openai.com/api/docs/guides/function-calling) + [工具規格速查表](../../../resources/schema-design-cheatsheet.md)
 > - 更多教材看 [C1 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)
 
@@ -22,7 +22,7 @@
 2. 看必填欄位（`required`）有沒有列出溫度 `value` 和單位 `unit`。再看 `enum` 是否把單位限於 `celsius` 和 `fahrenheit`。
 3. 檢查 `value` 的型別。溫度要用數字（`number`），寫成字串（`string`）就成了文字。
 
-用同一組題目測試兩個版本，比較助手選到 `convert_temperature` 的次數。
+兩個版本都可能選對 `convert_temperature`。再看看 `observation`。`starter_bad.py` 的工具只回一句文字，`starter_good.py` 的工具才會換算溫度。攝氏 32 度應該是華氏 89.6 度。
 
 <a id="怎麼跑--兩條路徑"></a>
 ## 怎麼跑 — 兩種版本
@@ -37,8 +37,8 @@ pip install -r requirements.txt
 python test.py
 ollama pull qwen2.5:3b
 
-python starter_bad.py # 規格寫得不清楚，看 qwen 會不會選錯
-python starter_good.py # 規格寫清楚，看 qwen 選得對不對
+python starter_bad.py # 先看選了哪個工具
+python starter_good.py # 再看傳入的溫度、單位和換算結果
 ```
 
 預算：**$0 API 費用**；不包含硬體、記憶體與電力成本。
@@ -77,7 +77,11 @@ python test_anthropic.py # 測雲端版 starter_*_anthropic
 | 參數的型別 | 全部是文字（`string`） | 照實際內容用 `number`、`array` |
 | 必填欄位（`required`） | 沒寫 | `["value", "unit"]` |
 | 可以填的值（`enum`） | 沒限制 | `["celsius", "fahrenheit"]` |
-| 失敗時回什麼 | 只有一句錯誤 | 錯誤加上怎麼改（`retry_hint`） |
+| 程式檢查完參數後，`convert_temperature` 函式收到什麼？ | 只有 `value` | `value` 和 `unit` |
+
+**兩個版本都要傳 `value` 和 `unit`。** 假設模型只傳了 `32`，沒說是攝氏還是華氏，兩邊的程式都會擋下來。差別在於 `bad` 版沒在工具規格裡寫明這兩項必填。就算模型兩項都填對了，`bad` 版的程式也只把 `value` 傳給換算函式。
+
+如果單位填錯，程式會在呼叫函式前回傳 `error`。所以這時看不到 `starter_good.py` 和 `starter_good_anthropic.py` 寫在函式裡的 `retry_hint`（重試建議）。
 
 <a id="兩個-path-的觀察重點教學重點"></a>
 ## 兩種版本的觀察重點

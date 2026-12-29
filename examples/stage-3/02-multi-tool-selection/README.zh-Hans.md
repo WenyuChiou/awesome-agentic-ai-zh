@@ -9,14 +9,14 @@
 
 > 📚 **先看助手怎么选工具。** 找出三个工具的说明。哪一句让你知道该用 `calculator` 算这道题？
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**想多练工具调用，读第七章的 7.5 节（工具系统）**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **7.5 节** 介绍工具系统。想知道助手怎么从多个工具里选一个，可以从这里看起。
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use)（从一个工具、多个工具到同时调用，都有可以运行的 notebook）
 > - 更多教材看 [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
 
 
 ## 为什么这题重要
 
-问模型“明天有会议吗？”它会选搜索（`web_search`）、计算（`calculator`），还是查日历（`calendar_lookup`）？试着改写工具规格（Schema）中的名称（`name`）、说明（`description`）或参数（`parameters`），看看模型的选择有没有变。
+两个版本都先问“(19 × 42) − 8 等于多少？”模型有三个工具可选。它可以搜索（`web_search`）、计算（`calculator`）或查日历（`calendar_lookup`）。先看 `tool` 是不是 `calculator`，再看 `observation` 里的答案是不是 `790`。
 
 <a id="怎么跑--两条路径"></a>
 ## 怎么跑 — 两种版本
@@ -57,6 +57,8 @@ macOS／Linux 把第二行换成 `export ANTHROPIC_API_KEY="your-key"`。
    observation: 790
 ✅ 练习 2 通过 — 你已用本机 qwen2.5:3b 跑通 multi-tool selection、$0/run
 ```
+
+换成“明天有会议吗？”会选哪个工具？先看 `test.py` 里的 `test_llm_selects_calendar`。这个测试模拟模型选了 `calendar_lookup`，查的是示例日程。想换题目，可以改 `starter.py` 或 `starter_anthropic.py`。文件末尾的 `assert` 也要跟着改。这道题要检查的是 `calendar_lookup`，原来的算式才用 `calculator`。
 
 <a id="不花钱验证程序逻辑mock-based"></a>
 ## 不花钱验证程序逻辑

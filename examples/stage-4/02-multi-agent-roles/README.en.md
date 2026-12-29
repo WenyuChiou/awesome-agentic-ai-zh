@@ -9,7 +9,7 @@ Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-
 
 > 📚 **Want to go deeper?** This folder shows only the main idea. For full chapters, continue with:
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **For more examples of splitting work, read Section 6.2 (a software team built with AutoGen) and Section 6.4 (two agents writing an e-book together with CAMEL)**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) shows an AutoGen software team in **Section 6.2** and two assistants writing an e-book together with CAMEL in **Section 6.4**.
 > - [CrewAI Examples repo](https://github.com/crewAIInc/crewAI-examples) (official examples, both in order and assigned by a manager; ⚠️ archived 2026-04, still useful as a reference)
 > - More resources: [C3 curated projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
 
@@ -23,12 +23,12 @@ Researcher → Writer → Critic
   (find facts)  (write)  (verify, PASS/ISSUES)
 ```
 
-This is a **role-based pipeline**: you write down each role, goal and task, and CrewAI passes the results along in order.
+CrewAI gives the second agent the research so it can draft a two-sentence opening. **The third agent gets both the research and the draft** and can flag any claims the research doesn’t support.
 
 <a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
-> ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not mix the five C3 `requirements.txt` files.
+> ⚠️ **We recommend a separate Python 3.11 virtual environment (`.venv`) for each exercise.** Frameworks may need different versions of the same package. Installing only the packages from that exercise’s `requirements.txt` inside its environment helps prevent conflicts.
 
 <a id="path-a-default-free-local"></a>
 ### Local version (default, free)
@@ -82,7 +82,7 @@ Official sources: [CrewAI docs](https://docs.crewai.com/) | [LiteLLM docs](https
 .\.venv\Scripts\python.exe test_anthropic.py # cloud version behavior
 ```
 
-The offline tests do not call a real model. They check that there are three roles and three tasks, that the tasks run in order, that results are passed on, and that the crew stops when it is done. To judge the writing, you need a real model.
+Offline tests use sample data to check the 3 roles, the order of the 3 tasks and the stopping conditions. To judge the writing, you’ll need to read the introduction yourself.
 
 <a id="core-crewai-multi-agent-concepts"></a>
 ## How CrewAI organizes the three agents
@@ -138,15 +138,26 @@ This exercise uses `sequential` because the order is easy to follow. `hierarchic
 <a id="observation-across-both-paths"></a>
 ## What to watch in each version
 
-| What to check | Anthropic Claude haiku | Ollama qwen2.5:3b |
-|---|---|---|
-| Did the researcher use `search`? | Read the log and the output | Read the log and the output |
-| Did the writer use the research? | Check with test questions | Check with the same test questions |
-| Did the critic catch mistakes? | It may miss some | It may miss some |
-| How long does it take? | Time it on your network | Time it on your computer |
-| Model API cost | Depends on tokens and number of calls | $0 |
+**Did the critic miss anything?** Both the local and cloud versions print only the final verdict by default. If it starts with `ISSUES`, you may see a list of problems without the draft.
 
-**The point**: more Agents means more handoffs. If one role drops information, the mistake can travel forward. Model size is not the only answer; evaluate role prompts, tool results, handoffs, and stop conditions.
+To check for yourself, you can add these two lines just after `result = crew.kickoff()` in the `run()` function in `starter.py`. Keep the indentation shown. Both versions use this function.
+
+```python
+    for task in result.tasks_output:
+        print(task.raw)
+```
+
+Run it again to see the research notes, draft and verdict in order. Another cloud run incurs a separate charge.
+
+| What do you want to check? | What can you look at? |
+|:---|:---|
+| Did the researcher use `search`? | The three texts alone can’t tell you. You’ll need to log the tool calls separately. |
+| Is the draft supported? | Compare each of its two sentences with the first assistant’s research notes. |
+| Did the critic catch the gaps? | Did it flag the claims you couldn’t find in the notes? |
+| How long does it take? | Time both runs using the same topic. |
+| What does the model API cost? | The local model costs $0 in API fees. For the cloud version, include input and output usage for every call. |
+
+If the first assistant misses a figure, the next two may miss it too. You can check what it found and what it passed on before you change a prompt, a tool or a stopping condition.
 
 ## Common pitfalls
 

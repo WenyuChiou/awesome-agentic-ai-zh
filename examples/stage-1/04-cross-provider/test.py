@@ -10,7 +10,11 @@ Stage 1 練習 4 自我驗證：用 mock 取代三家 SDK、不打 API。
 from __future__ import annotations
 
 import os
+import runpy
 import sys
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -82,6 +86,15 @@ def test_openai_request_uses_reasoning_model_limit():
     with patch.dict(os.environ, {"OPENAI_API_KEY": "sk-fake"}, clear=True), \
          patch.dict(sys.modules, {"openai": module}):
         reply = call_openai("test prompt")
+        output = StringIO()
+        with redirect_stdout(output):
+            runpy.run_path(str(Path(__file__).with_name("starter.py")), run_name="__main__")
+
+    transcript = output.getvalue()
+    assert "latency=" in transcript and "in=20 out=50" in transcript
+    summary = transcript.strip().splitlines()[-1]
+    assert "等待時間" in summary and "用量" in summary
+    assert "費用" not in summary
 
     assert "max_tokens" not in sent
     assert sent["max_completion_tokens"] >= 1000

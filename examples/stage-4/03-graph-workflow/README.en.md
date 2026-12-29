@@ -2,33 +2,36 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 3: Pause the draft until you approve it (LangGraph)
+<a id="exercise-3-pause-the-draft-until-you-approve-it-langgraph"></a>
+# Exercise 3: Simulate approving or rejecting a draft (LangGraph)
 
 Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 3.
 > 🎓 Open a terminal in the project folder `examples/stage-4/03-graph-workflow`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **Want to go deeper?** This folder shows only the main idea. For full chapters, continue with:
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **This exercise matches Section 6.5 (LangGraph)**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) also uses LangGraph in **Section 6.5**. You can compare the examples to see where the workflow branches.
 > - [LangGraph interrupts (human-in-the-loop)](https://docs.langchain.com/oss/python/langgraph/interrupts) + [LangGraph time-travel docs](https://docs.langchain.com/oss/python/langgraph/use-time-travel)
 > - More resources: [C3 curated projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
 
 
 ## Task
 
+**This exercise simulates a review. It never posts the draft online.** The local starter runs one approval and one rejection. The cloud starter runs only the approval. Both supply the decisions automatically.
+
 `classify → [search?] → respond → [HITL] → final`
 
 - **`classify_node`** reads the question and decides whether to look up information (`needs_search`).
 - A **conditional branch** runs `search` first if `needs_search=True`. Otherwise it goes straight to `respond` to draft an answer.
-- At the **human-in-the-loop (HITL) checkpoint**, `review_node` calls `interrupt()` and waits for someone to approve or reject the draft.
-- **`final_node`** records PUBLISHED when `approved=True` and REJECTED otherwise.
+- At the **human-in-the-loop (HITL) checkpoint**, `review_node` calls `interrupt()` to pause the workflow. The starter resumes it with the preset decision.
+- **`final_node`** puts `PUBLISHED` (`approved=True`) or `REJECTED` (`approved=False`) in front of the draft.
 
 This exercise uses **graph state**, a **checkpoint**, `interrupt()`, and `Command(resume=...)`. You can see where the graph pauses and how it resumes from the same `thread_id`.
 
 <a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
-> ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not mix the five C3 `requirements.txt` files.
+> ⚠️ **We recommend a separate Python 3.11 virtual environment (`.venv`) for each exercise.** Frameworks may need different versions of the same package. Installing only the packages from that exercise’s `requirements.txt` inside its environment helps prevent conflicts.
 
 <a id="path-a-ollama-local"></a>
 ### Local version (Ollama)
@@ -130,7 +133,7 @@ state_after = graph.invoke(Command(resume=True), config=config)
 <a id="what-to-watch-on-each-path"></a>
 ## What to watch in each version
 
-Both versions use the same graph. Only the model that writes the draft in `respond` is different. **When you compare them, change only the model, not the graph.**
+Both versions use the same graph. **Compare the approved drafts about Taipei’s population** to see how the two models handle the same question in `respond`.
 
 The node does one thing: it stops, then saves the answer in the state.
 

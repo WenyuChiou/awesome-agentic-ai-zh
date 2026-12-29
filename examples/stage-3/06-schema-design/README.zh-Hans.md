@@ -9,7 +9,7 @@
 
 > 📚 **先比较两份工具说明。** 在 `starter_bad.py` 和 `starter_good.py` 找到 `convert_temperature`。哪一份写清楚了要传入的温度和单位？
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**写 Skill 也一样要把说明写清楚，读 [Extra08 — 如何写出好的 Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md)**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 [Extra08 — 如何写出好的 Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md) 也谈到说明怎么写。你可以比较一下，助手怎么知道什么时候该用某个工具或技能？
 > - [OpenAI 的 Function Calling 说明](https://developers.openai.com/api/docs/guides/function-calling) + [工具规格速查表](../../../resources/schema-design-cheatsheet.zh-Hans.md)
 > - 更多教材看 [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
 
@@ -22,7 +22,7 @@
 2. 看必填字段（`required`）有没有列出温度 `value` 和单位 `unit`。再看 `enum` 是否把单位限定为 `celsius` 和 `fahrenheit`。
 3. 检查 `value` 的类型。温度要用数字（`number`），写成字符串（`string`）就成了文本。
 
-用同一组题目测试两个版本，比较助手选到 `convert_temperature` 的次数。
+两个版本都可能选对 `convert_temperature`。再看看 `observation`。`starter_bad.py` 的工具只返回一句文字，`starter_good.py` 的工具才会换算温度。摄氏 32 度应该是华氏 89.6 度。
 
 <a id="怎么跑--两条路径"></a>
 ## 怎么跑 — 两种版本
@@ -37,8 +37,8 @@ pip install -r requirements.txt
 python test.py
 ollama pull qwen2.5:3b
 
-python starter_bad.py # 规格写得不清楚，看 qwen 会不会选错
-python starter_good.py # 规格写清楚，看 qwen 选得对不对
+python starter_bad.py # 先看选了哪个工具
+python starter_good.py # 再看传入的温度、单位和换算结果
 ```
 
 预算：**$0 API 费用**；不包含硬件、内存与电力成本。
@@ -77,7 +77,11 @@ python test_anthropic.py  # 测云端版 starter_*_anthropic
 | 参数的类型 | 全部是文字（`string`） | 按实际内容用 `number`、`array` |
 | 必填字段（`required`） | 没写 | `["value", "unit"]` |
 | 可以填的值（`enum`） | 没限制 | `["celsius", "fahrenheit"]` |
-| 失败时回什么 | 只有一句错误 | 错误加上怎么改（`retry_hint`） |
+| 程序检查完参数后，`convert_temperature` 函数收到什么？ | 只有 `value` | `value` 和 `unit` |
+
+**两个版本都要传 `value` 和 `unit`。** 假设模型只传了 `32`，没说是摄氏还是华氏，两边的程序都会拒绝这次请求。区别在于 `bad` 版没在工具规范里写明这两项必填。就算模型两项都填对了，`bad` 版的程序也只把 `value` 传给换算函数。
+
+如果单位填错，程序会在调用函数前返回 `error`。所以这时看不到 `starter_good.py` 和 `starter_good_anthropic.py` 写在函数里的 `retry_hint`（重试建议）。
 
 <a id="两个-path-的观察重点教学重点"></a>
 ## 两种版本的观察重点

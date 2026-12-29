@@ -2,33 +2,36 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 3：寫好先暫停，你同意才發布（LangGraph）
+<a id="練習-3寫好先暫停你同意才發布langgraph"></a>
+# 練習 3：模擬審稿，核准或退回草稿（LangGraph）
 
 對應 [C3 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 3。
 > 🎓 在專案的 `examples/stage-4/03-graph-workflow` 資料夾開終端機，照下面的指令裝好套件，先執行離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看模型怎麼回答，再啟動本機模型。[怎麼用這份教材](../../../docs/HOW_TO_USE.md)
 
 > 📚 **想學得更深？** 這裡只示範重點。想看分章節的教材，可以接著讀：
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**這一題對應第六章的 6.5 節（LangGraph）**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **6.5 節** 也用到 LangGraph。你可以對照這題，看看流程在哪裡分成兩條路。
 > - [LangGraph interrupts (human-in-the-loop)](https://docs.langchain.com/oss/python/langgraph/interrupts) + [LangGraph time-travel docs](https://docs.langchain.com/oss/python/langgraph/use-time-travel)
 > - 更多教材看 [C3 精選 Projects](../../../stages/04-agent-frameworks.md#-精選-projects)
 
 
 ## 任務
 
+**這次只演練審稿流程，程式不會把文章貼到網站上。** 本機版預先設好一次同意、一次拒絕。雲端版只示範同意。執行時不用輸入決定。
+
 `classify → [search?] → respond → [HITL] → final`
 
 - **`classify_node`** 讀取問題，決定是否需要查資料（`needs_search`）。
 - **條件分支**讓流程分成兩條路。`needs_search=True` 時先執行 `search`，否則直接到 `respond` 寫草稿。
-- **人工確認**（Human-in-the-loop，HITL）這一步，`review_node` 會呼叫 `interrupt()` 暫停，等人決定是否核准。
-- **`final_node`** 在 `approved=True` 時標記為 PUBLISHED，否則標記為 REJECTED。
+- 這一步要等人決定，稱為**人工確認（Human-in-the-loop，HITL）**。`review_node` 會呼叫 `interrupt()` 暫停流程。範例用預先設定的決定讓流程繼續。
+- **`final_node`** 會在草稿前標出結果。核准（`approved=True`）時顯示 `PUBLISHED`。拒絕（`approved=False`）時顯示 `REJECTED`。
 
 這題用 LangGraph 示範 **graph state（圖狀態）**、**checkpoint（檢查點）**、`interrupt()` 與 `Command(resume=...)`。你可以看見流程停在哪裡，以及它如何從同一個 `thread_id` 繼續。
 
 <a id="怎麼跑--兩條路徑"></a>
 ## 怎麼跑 — 兩種版本
 
-> ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 不要把 C3 五個 `requirements.txt` 混裝。
+> ⚠️ **建議每個練習各建一個 Python 3.11 虛擬環境（`.venv`）。** 不同框架可能需要不同版本的套件。在各自的環境裡只裝這一題的 `requirements.txt`，比較不容易遇到版本衝突。
 
 <a id="path-aollama本機"></a>
 ### 本機版（Ollama）
@@ -130,7 +133,7 @@ state_after = graph.invoke(Command(resume=True), config=config)
 <a id="兩個-path-觀察重點"></a>
 ## 兩種版本的觀察重點
 
-兩種版本用同一張流程圖，只有 `respond` 寫草稿的模型不同。**比較時只換模型，不要同時改流程。**
+兩種版本用同一張流程圖。**比較時，挑兩邊都核准的台北人口題**，看看 `respond` 用不同模型寫出的草稿。
 
 節點裡只做一件事：停下來，拿到答案後記進狀態。
 

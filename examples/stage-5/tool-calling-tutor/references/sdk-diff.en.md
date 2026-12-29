@@ -2,7 +2,7 @@
 
 > [繁體中文](./sdk-diff.md) | [简体中文](./sdk-diff.zh-Hans.md) | **English**
 
-> The same tool loop has different wrappers. Identify the fields, then validate every arg supplied by the model.
+> Both SDKs can request a weather lookup, but they use different fields to record requests and results. First match each result to its request, then check how the code validates arguments.
 
 ## The main differences
 
@@ -13,6 +13,8 @@
 | Args | `call.input` is a dict | `call.function.arguments` is a JSON string |
 | Tool result ID | `tool_use_id` | `tool_call_id` |
 | Common completion signal | `stop_reason == "end_turn"` | `finish_reason == "stop"` |
+
+Suppose you request the weather in Taipei and Taichung together and Taichung’s result arrives first. How do you know which city it belongs to? Each request has its own `call.id`. In the examples below, look for that ID in Anthropic’s `tool_use_id` and in the OpenAI-compatible `tool_call_id`.
 
 Providers and versions can add other values. Check the current official documentation and keep the raw response for debugging.
 

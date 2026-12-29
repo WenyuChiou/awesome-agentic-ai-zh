@@ -9,8 +9,8 @@ Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool
 
 > 📚 **On your first read, look for three things.** How does the assistant request a tool? How does the program return the result? When does the loop stop?
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **This exercise matches Section 4.2 (ReAct); compare your code with the [`learn_version` branch](https://github.com/jjyaoao/HelloAgents/tree/learn_version)**
-> - [The original ReAct paper](https://arxiv.org/abs/2210.03629) (Yao et al. 2022, Section 3) + [pguso/ai-agents-from-scratch](https://github.com/pguso/ai-agents-from-scratch) (built from zero with a local model)
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) covers ReAct in **Section 4.2**. The code on the [`learn_version` branch](https://github.com/jjyaoao/HelloAgents/tree/learn_version) shows how an assistant uses a tool’s result to decide what to do next.
+> - [The original ReAct paper](https://arxiv.org/abs/2210.03629) (Yao et al. 2022, Section 3) + [ai-agents-from-scratch](https://github.com/pguso/ai-agents-from-scratch) (built from zero with a local model)
 > - More resources: [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
 
@@ -102,9 +102,10 @@ Both tests use `unittest.mock`, so they make no real API calls and cost $0. The 
 ✅ test_react_loop_respects_max_iter
 ```
 
-## Program structure walkthrough
+<a id="program-structure-walkthrough"></a>
+## How does the next step get the population figures?
 
-Open `starter.py` and look for these in order:
+Find Taipei’s sample population, `2602000`, in `starter.py`. When `lookup_fact` returns that number, `react_loop` adds it to the conversation in `messages`. Once both figures are there, the model can ask `calculator` to evaluate `2602000 / 8336000`.
 
 | Section | What it does |
 |---|---|
@@ -114,7 +115,9 @@ Open `starter.py` and look for these in order:
 | `TOOL_IMPL` | Which function each tool name runs |
 | `TOOL_FIELDS` | The one field each tool accepts |
 | `execute_tool` | Checks the name and arguments, then runs the tool |
-| `react_loop` | Main loop. Puts each tool result back into `messages` and stops at `max_iter` |
+| `react_loop` | Returns tool results to the model so it can look up another fact, calculate or answer |
+
+The local starter calls the loop with `max_iter=5`. If the model has no answer after 5 rounds, the program stops and prints a warning.
 
 ## Common pitfalls
 

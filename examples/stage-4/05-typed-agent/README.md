@@ -9,7 +9,7 @@
 
 > 📚 **想學得更深？** 這裡只示範重點。想看分章節的教材，可以接著讀：
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**想看另一個例子，讀第六章的 6.3 節：AgentScope 的狼人殺規定每個角色照固定格式回答**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **6.3 節** 用 AgentScope 做了一個狼人殺遊戲。你可以看看程式怎麼規定每個角色要用什麼格式回答。
 > - [Pydantic AI 官方文件](https://ai.pydantic.dev/) + [Instructor library](https://github.com/567-labs/instructor)（另一個讓模型照格式回答的套件）
 > - 更多教材看 [C3 精選 Projects](../../../stages/04-agent-frameworks.md#-精選-projects)
 
@@ -25,12 +25,12 @@ class AnswerWithConfidence(BaseModel):
     sources: list[str]
 ```
 
-Pydantic AI 把**格式檢查**（schema validation）寫進程式。模型沒照格式回答，就擋下來，或請它重答。它只檢查格式，**不能證明答案內容是真的**。
+Pydantic AI 會做 **格式檢查**（schema validation）。`test.py` 裡有一題把 `confidence` 填成 `1.1`，超過上限 1，程式就會擋下來。要是填 `0.9`，卻把台北寫成另一個城市呢？**格式可以通過，城市名稱還得自己核對。**
 
 <a id="怎麼跑--兩條路徑"></a>
 ## 怎麼跑 — 兩種版本
 
-> ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 不要把這題的 Pydantic 需求與 CrewAI 練習混裝。
+> ⚠️ **建議每個練習各建一個 Python 3.11 虛擬環境（`.venv`）。** 不同框架可能需要不同版本的套件。在各自的環境裡只裝這一題的 `requirements.txt`，比較不容易遇到版本衝突。
 
 <a id="path-a默認本機免費"></a>
 ### 本機版（預設、免費）
@@ -125,7 +125,7 @@ result = agent.run_sync(question)
 answer: AnswerWithConfidence = result.output # 已經通過檢查
 ```
 
-**重點**：框架會把格式告訴模型，收到答案就檢查，不合格就照設定重試。重試成功只代表格式對了。
+**重試成功，答案就一定對嗎？** 框架會把格式告訴模型，收到答案後檢查格式，必要時依設定重試。通過格式檢查，還是不能證明答案正確。
 
 <a id="field-constraints"></a>
 ### 規定數字的範圍（`Field`）
@@ -140,13 +140,15 @@ confidence: float = Field(ge=0.0, le=1.0, description="...")
 ### 格式不對就重試（`retries`）
 
 ```python
-Agent(..., retries=3) # 預設是 1，可以調
+Agent(..., retries=2) # 第一次回答後，最多再試 2 次
 ```
 
-格式不對時，Pydantic AI 會把錯誤訊息交回給模型，請它重答。
+格式不對時，Pydantic AI 會把錯誤訊息交回模型，請它重答。兩個版本都用 `starter.py` 裡的 `build_agent()`。想多給一次機會，可以把 `retries=2` 改成 `retries=3`。
 
 <a id="兩個-path-觀察重點"></a>
 ## 兩種版本的觀察重點
+
+範例只印出最後的答案。要比較第一次回答就符合格式的比例和實際重試次數，還需要另外記錄每次請求。
 
 | 看什麼 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|

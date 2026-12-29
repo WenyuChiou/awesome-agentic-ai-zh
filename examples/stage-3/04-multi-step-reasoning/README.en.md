@@ -9,7 +9,7 @@ Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool
 
 > 📚 **Follow the two population figures.** Find the two results from `lookup_population` and compare them with the inputs to `divide`. Which number is the denominator?
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **This exercise matches Section 4.3 (Plan-and-Solve: plan first, then do one step at a time)**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) introduces Plan-and-Solve in **Section 4.3**. You can try it here by listing the steps of the calculation first, then following them one by one.
 > - [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) (when to break a task into steps, and when not to)
 > - More resources: [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
@@ -17,6 +17,8 @@ Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool
 ## Why this matters
 
 What percentage of New York’s population does Taipei have? Reuse the ReAct loop from Exercise 3. Have the model plan **3–5 steps**, using tools to look up both populations, divide one by the other and convert the ratio to a percentage.
+
+Try smaller numbers first. Suppose the two populations are 2 and 8. `divide` gives `2 ÷ 8 = 0.25`. To express that ratio per 100 people, `to_percentage` multiplies 0.25 by 100. The result is 25, or 25%.
 
 Use the same question, prompt and tools for each model. For this evaluation (Eval), record where each model succeeds, fails, skips a step or stops early.
 
@@ -87,18 +89,19 @@ The hard part here is not arithmetic. It is splitting one big task into small st
 <a id="what-to-watch-on-each-path"></a>
 ## What to watch in each version
 
-Run each version once and note the results in this table:
+Use this table to check the local run. If you try the cloud version, record its results alongside it.
 
 | What to check | How to tell |
 |---|---|
-| Did it complete all 4 steps? | Count the `tool:` lines. If there are fewer, note which step is missing |
+| Did it complete all 4 steps? | Check the `tool:` lines locally or the tool names in `trace` for the cloud run. Which steps, if any, are missing? |
 | Was the order right? | Look up both populations, divide, then turn the result into a percentage |
 | Did it stop by itself? | It printed a final answer instead of being cut off at round 8 |
 | What did it cost? | The local version costs $0 in API fees; set aside $0.10 per run for the cloud version |
 
-**Same loop, different model: at which step does it start to go wrong?** That is what Exercise 4 wants you to see. When you choose a model for real use, compare results and cost on the same set of questions too.
+You’re done when you can trace both population figures through to the percentage. To compare models, use the same questions, find the first step where the results differ and compare costs.
 
-## Want smarter answers?
+<a id="want-smarter-answers"></a>
+## Optional practice with another model
 
 The default is the pinned model `claude-haiku-4-5-20251001`. To compare Sonnet:
 
@@ -106,7 +109,7 @@ The default is the pinned model `claude-haiku-4-5-20251001`. To compare Sonnet:
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```
 
-Or, in the local version, switch to a larger model:
+If you have enough disk space, you can also use `ollama pull` to download one of the local models below. Run the line for the model you chose.
 
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py

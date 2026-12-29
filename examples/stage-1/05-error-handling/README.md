@@ -27,6 +27,8 @@
 
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
+`starter.py` 會先試著連到一個沒人回應的連接埠。看到 `APIConnectionError` 是預期結果。接著，程式會連到 Ollama，請模型回一個表情符號。這次有收到回覆嗎？
+
 ```bash
 pip install -r requirements.txt
 python test.py
@@ -34,12 +36,14 @@ ollama pull gemma4:e4b
 python starter.py
 ```
 
-**單次與整章預算**　每次和整章都是 $0。本機版可以看到連不上 Ollama 和內容太長時的反應。
+**單次與整章預算**　每次和整章都是 $0。最後程式會送出一段很長的文字，看看 Ollama 怎麼處理。
 
 用 `uv` 裝 Python 的話，跳過 `pip` 那行，把 `python` 都換成 `uv run --python 3.12 --with-requirements requirements.txt python`。
 
 <a id="path-banthropic想看真實-cloud-錯誤"></a>
 ### 雲端版（Anthropic，看真的出錯時的樣子）
+
+雲端版先故意用錯誤的金鑰。看到 `AuthenticationError` 後，程式才會用你設定的金鑰請模型回一個表情符號。最後再測試過長的輸入。
 
 ```bash
 pip install -r requirements.txt
@@ -49,7 +53,7 @@ python starter_anthropic.py
 
 用 PowerShell 的話，金鑰改成這樣設：`$env:ANTHROPIC_API_KEY = "sk-ant-..."`。
 
-**單次與整章預算**　只有情境 2 會產生回答，用 `claude-haiku-4-5` 每次不到 $0.0005。先跑 1–2 次就好，整章不到 $0.001。
+**單次與整章預算**　請 `claude-haiku-4-5` 回一個 emoji（情境 2），每次估計不到 $0.0005。先跑 1–2 次，整章預估不到 $0.001。
 
 本機版會印出類似這樣的結果：
 

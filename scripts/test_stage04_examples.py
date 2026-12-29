@@ -119,6 +119,11 @@ def test_readme_mirrors_and_reader_contract() -> None:
             require(text.count(".venv") >= 5 and "requirements.txt" in text, f"{name}/{readme}: per-folder environment guidance missing")
             require("<details markdown=\"1\">" in text and "<details markdown=\"1\" open>" not in text, f"{name}/{readme}: details must be closed")
             require("<small>" in text and "2026-08-28 UTC" in text, f"{name}/{readme}: checked date must be inside the detail")
+            course = "[hello-agents](https://github.com/datawhalechina/hello-agents)"
+            require(course in text, f"{name}/{readme}: short course link missing")
+            if name == "02-multi-agent-roles":
+                for part in ("result = crew.kickoff()", "result.tasks_output", "task.raw", "ISSUES"):
+                    require(part in text, f"{name}/{readme}: missing handoff check {part}")
             require(all(value in text for value in parity_values), f"{name}/{readme}: budget/model parity drift")
             require(urls_in(text) == canonical_urls, f"{name}/{readme}: ordered URL mirror drift")
             require(spec["primary_urls"].issubset(set(urls_in(text))), f"{name}/{readme}: required primary source missing")

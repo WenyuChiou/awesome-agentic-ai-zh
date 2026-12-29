@@ -155,8 +155,10 @@ def test_readmes_use_current_commands_and_verification_date() -> None:
             }
             assert all(target in text for target in sibling_links[locale])
             assert "📚" in text, f"{path}: missing depth route"
+            course = "[hello-agents](https://github.com/datawhalechina/hello-agents)"
+            assert course in text, f"{path}: use the short project name and keep the repository URL"
             if name == "01-function-calling":
-                assert text.rstrip().splitlines()[-3].startswith("> - [`datawhalechina/hello-agents`")
+                assert text.rstrip().splitlines()[-3].startswith("> - " + course)
                 assert "github.com/anthropics/claude-cookbooks/tree/main/tool_use" in text
 
 

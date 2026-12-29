@@ -50,13 +50,13 @@ $env:ANTHROPIC_API_KEY = "你的-key"
 python starter_anthropic.py
 ```
 
-程序使用固定模型 ID `claude-haiku-4-5-20251001`，避免模型 alias 之后移动时教学结果悄悄改变。
+程序默认使用 `claude-haiku-4-5-20251001`，这个名称指定了模型版本。云端版也用模拟的天气数据，固定返回 26°C。
 
 **预算提醒**：每次正式运行先预留 `$0.05` 上限。实际费用按 token 数计算：
 
 `输入 token × $1 / 1,000,000 + 输出 token × $5 / 1,000,000`
 
-Tool Use 还会加入系统提示 token；不要把基于无 token 假设的小数写成保证价格。价格核查日：`2026-08-27`。
+这是估算。工具说明和系统提示也会计入输入用量，所以问同一个问题，费用仍可能不同。以上单价核查于 `2026-08-27`。
 
 <details markdown="1">
 <summary>macOS/Linux 命令</summary>
@@ -82,7 +82,7 @@ python test_anthropic.py
 ## 你正在保护什么
 
 - **Allowlist**：只有 `get_weather` 可以执行；模型乱说别的工具名称也不行。
-- **参数验证**：`city` 不能是空字符串，`unit` 只能是 `celsius`，多余字段也会被拒绝。
+- **参数验证**　两个版本都要填城市名称（`city`）。留空或多填一个字段，都会收到错误提示。本地版还要填 `unit`，值只能是 `celsius`。云端版只接收 `city`。
 - **结果配对**：每个结果都带回原本的 `tool_call_id` 或 `tool_use_id`。
 - **错误标记**：云端版失败时会加上 `is_error: true`，让模型知道这不是正常结果。
 
@@ -104,6 +104,6 @@ python test_anthropic.py
 
 > 📚 **想看完整章节？** 这里仅教学第一个最小循环。接着读：
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：章节式中文 Agent 课程；把这题当成 tool calling 的起点。
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **7.5 节** 有工具调用的例子。你可以对照刚才的天气工具，看看程序怎么把结果交回助手。
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use)：从单一工具走到多工具的官方 notebook。
 > - [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)：回到学习地图挑下一个资源。

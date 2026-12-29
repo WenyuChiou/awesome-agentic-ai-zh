@@ -9,13 +9,13 @@ Corresponds to [Stage 1 — Language Models](../../../stages/01-llm-basics.en.md
 
 ## Why compare
 
-Ask Claude, GPT and Gemini the same question. How does artificial general intelligence (AGI) differ from AI designed for a specific task (narrow AI)? Compare all three answers.
+Ask Claude, GPT and Gemini the same question. How does artificial general intelligence (AGI) differ from AI designed for a specific task (narrow AI)? Once you have at least two answers, compare them.
 
 - Which answers start with a definition? Which start with an example?
 - Which sentence explains the difference most clearly?
 - Which examples help? What’s still unclear?
 
-Compare token usage, cost and how long you waited for each response (latency). Your results may change with a different question.
+Read the three numbers above each answer. `latency` is the wait in milliseconds. `in` and `out` count the input and output tokens. Try another question and the results may change.
 
 ## How to run
 
@@ -51,8 +51,10 @@ AGI (artificial general intelligence) can learn and solve problems across domain
 [OpenAI / gpt-5-mini]  latency=612ms  in=24 out=49
 Narrow AI specializes in a specific task (chess, recognition); AGI by contrast has...
 
-✅ Exercise 4 done: 2 answers received. Compare wording, length and cost
+✅ Exercise 4 done: 2 answers received. Check the answers, response times and token counts.
 ```
+
+To estimate what you spent, [compare costs](#extensions) using the `in` and `out` token counts.
 
 ## Validate the logic without spending money
 
@@ -144,6 +146,6 @@ Local runs have no API bill, but they take storage, electricity and time. To fin
 
 ## Extensions
 
-- **Compare costs**: use `PRICING` from [the Stage 1 pricing exercise](../../../stages/01-llm-basics.en.md) and print one more column in dollars.
+- **Compare costs** You can follow the `PRICING` example in [the Stage 1 pricing exercise](../../../stages/01-llm-basics.en.md#exercise-3-pricing--latency). Enter the input and output rates for each model, then add a column for the estimated cost in US dollars.
 - **Run it a few times**: add a loop inside `compare()`, ask the same question five times and see how much the waiting time changes.
 - **Ask another model to score**: let a fourth model grade each answer. [C4 core exercise 1](../../stage-7/02-eval/README.en.md) shows how.

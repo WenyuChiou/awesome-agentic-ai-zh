@@ -9,7 +9,7 @@ Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-
 
 > 📚 **Want to go deeper?** This folder shows only the main idea. For full chapters, continue with:
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **To see more frameworks, read Chapter 6: it compares AutoGen, AgentScope, CAMEL and LangGraph with four small projects**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) compares AutoGen, AgentScope, CAMEL and LangGraph through four small projects in **Chapter 6**.
 > - [LangGraph Quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart) + [CrewAI official docs](https://docs.crewai.com/)
 > - More resources: [C3 curated projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
 
@@ -18,16 +18,16 @@ Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-
 
 Build an assistant that **looks up information and summarizes it**.
 
-- Enter a request such as “summarize Taipei.”
-- The assistant calls `search` to look up information in the knowledge base.
+- Both versions ask the same question, `summarize what you know about Taipei`.
+- The assistant can call `search` to look up information in the sample knowledge base.
 - The model summarizes what it found in 1–2 sentences.
 
-Try this in **LangGraph** and **CrewAI**. Compare how each framework organizes the steps.
+Run both **LangGraph** and **CrewAI**. Find the `taipei` entry in each starter. Which details in the two summaries can you trace to that entry? Which would you need to check elsewhere?
 
 <a id="how-to-run--two-paths--two-frameworks"></a>
 ## How to run — two versions + two frameworks
 
-> ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not install all five `requirements.txt` files together. They use different frameworks, and their package requirements can conflict.
+> ⚠️ **We recommend a separate Python 3.11 virtual environment (`.venv`) for each exercise.** Frameworks may need different versions of the same package. Installing only the packages from that exercise’s `requirements.txt` inside its environment helps prevent conflicts.
 
 <a id="local-comparison"></a>
 
@@ -102,7 +102,7 @@ Official sources: [LangGraph overview](https://docs.langchain.com/oss/python/lan
 | Main parts | `StateGraph`, nodes, edges | `Agent`, `Task`, `Crew` |
 | What you think about first | "Which step does the data go to next?" | "Who is in charge of what?" |
 | Who controls the loop | You draw every branch yourself | `Crew.kickoff()` handles it for you |
-| Where to look when it breaks | The state and checkpoint of each step | The output of each task and the detailed log |
+| Where to check a mistake in the summary | How `tool_node` in `starter.py` adds search results to `messages` | What the `Task` in `starter_crewai.py` tells the assistant to base its summary on |
 | Good for | Flows with branches where you want to see every step | Saying first who plays which role and does which task |
 | How hard it is to start | Medium to high | Low |
 

@@ -131,4 +131,4 @@ if __name__ == "__main__":
     for r in replies:
         assert len(r.text) > 5, f"{r.provider} 的回答太短"
         assert r.in_tokens > 0, f"{r.provider} 沒有回報輸入詞元數"
-    print(f"\n✅ 練習 4 完成：收到 {len(replies)} 家的回答，可以比較說法、長度和費用")
+    print(f"\n✅ 練習 4 完成：收到 {len(replies)} 份回答。可以看看回答內容、等待時間和用量。")

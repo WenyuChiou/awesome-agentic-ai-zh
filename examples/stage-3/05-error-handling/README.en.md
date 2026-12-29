@@ -9,7 +9,7 @@ Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool
 
 > 📚 **Start with the first weather lookup.** Read `error` and `retry_hint`, then check what the assistant did next.
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **For real failures, read the extra chapter Extra09 (the author's lessons learned, in Chinese only; one part covers pausing a tool that keeps failing)**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) describes real failures in **Extra09** (in Chinese). One example shows how to pause a tool after repeated failures so the assistant doesn’t keep retrying.
 > - [Rule 5 — structured error returns](../../../resources/schema-design-cheatsheet.en.md) (a cheatsheet in this repo)
 > - More resources: [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
@@ -93,7 +93,9 @@ With only `"failed"`, the model cannot tell whether to retry or give up. Add an 
 |---|---|
 | Does it follow `retry_hint`? | Run it once and see whether it looks up the weather again after the first failure |
 | Does it stop when every try fails? | Change `[True, False]` near the bottom of `starter.py` to five `True` values. Does it admit that it could not find out, or make up the weather? |
-| Can it tell two kinds of errors apart? | Change `network timeout` to `permission denied` and remove `retry_hint`. Does it still keep retrying? |
+| Can it tell two kinds of errors apart? | Restore `[True, False]`, change `network timeout` to `permission denied` and remove `retry_hint`. Does it still retry? |
+
+Compare the `tool:` lines from the first two runs. Which run returned a `temperature_c` value? If every call failed, what evidence would the assistant have for reporting a temperature?
 
 ## Want smarter answers?
 
