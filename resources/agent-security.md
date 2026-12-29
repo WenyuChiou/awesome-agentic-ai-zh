@@ -14,14 +14,14 @@
 
 - **最小權限（Least Privilege）**：只給用得上的鑰匙。寫摘要只要能讀資料，不必給它刪檔權限。
 - **人工核准（Human Approval）**：動手前讓人確認。系統先停下來，讓你看清楚要發什麼、發到哪裡。得到同意後才發布。
-- **執行紀錄（Execution Log）**：像工作收據，記下系統准許或拒絕了什麼，以及工具有沒有真的執行。用它核對結果，避免把密碼或金鑰寫進紀錄。
+- **執行紀錄（Execution Log）** 可以用來核對程式允許了哪些動作、擋下哪些要求，以及工具有沒有真的執行。紀錄裡不該有密碼或金鑰。
 
 ## 🧭 跟著同一個例子走
 
 走路線 B？讀第 2 步就好，再回到原本那一頁。第 1、3 步是路線 C 的程式練習。
 
 1. [C3：設計工具權限](../stages/04-agent-frameworks.md)。讓 AI 讀指定資料，發布前由程式停下來等你。
-2. [B4：接工具前先檢查](../stages/05-claude-code-ecosystem.md)。<strong>MCP（Model Context Protocol）</strong> 像工具的插座，<strong>Skill</strong> 像操作卡。接上別人的工具或放進別人的操作卡前，先查它會用到什麼資料和指令。
+2. [B4：接工具前先檢查](../stages/05-claude-code-ecosystem.md)。程式可以透過**模型上下文協定（Model Context Protocol，MCP）** 連接工具。別人分享的**技能（Skill）** 會告訴助手怎麼做，也可能附有程式。可以先讀說明和程式，看看需要哪些權限。只想整理摘要，為什麼要讀通訊錄？想不出理由，就先別開放。
 3. [C4：動手驗證](../stages/07-multi-agent-production.md)。執行核心練習 3，看到 `8/8 passed` 就表示離線測試通過。再照[手動步驟](../examples/stage-7/06-safe-execution/README.md)核准一次、拒絕一次，看紀錄裡各多了幾筆。都不用金鑰。
 
 **關鍵習慣**：網頁、文件和工具傳回的內容都當成資料。要執行什麼，仍由程式依權限和核准結果決定。參考[選修章：提示注入](../stages/08-agent-interfaces.md)。

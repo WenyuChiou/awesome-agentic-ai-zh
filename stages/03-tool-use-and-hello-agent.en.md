@@ -117,18 +117,22 @@ The model in the top row only asks. Your code in the bottom row does the work. I
 
 </div>
 
-**Optional: DeepSeek hosted tools (official documentation, checked 2026-12-01 UTC; not tested here).** DeepSeek runs web search, URL reading, and file input for `deepseek-flash` conversations. This is not a new model or **MCP** (Model Context Protocol, a standard for connecting apps to tools and data).
+Can you use a search tool the provider already runs? The optional example below uses DeepSeek.
 
 **Privacy:** Practise with public URLs or synthetic files only. Do not upload private data.
 
 <details markdown="1">
-<summary>DeepSeek API choices, pricing, and official sources</summary>
+<summary>Optional reading. Which tools does DeepSeek provide, and what do they cost?</summary>
+
+DeepSeek provides web search, URL reading and file input for `deepseek-flash` conversations. These are tools available to the same model. The **Model Context Protocol (MCP)** is a standard for connecting applications to tools or data.
 
 DeepSeek announced hosted tools on 2026-11-13. Use web tools when the model decides when to search. Use the standalone Search & Fetch APIs when your code decides when to search or fetch a URL.
 
 Since 2026-11-18, model-triggered search and fetch have no separate call fee; only model token usage is billed. Standalone text search and fetch each cost US$0.75 per 1,000 successful requests. File parsing and **OCR** (optical character recognition, extracting text from images) cost US$0.225 per 1,000 pages.
 
 [Release note](https://api-docs.deepseek.com/updates/?release=releasing-the-full-suite-of-application-apis) · [Web tools](https://api-docs.deepseek.com/guides/web_tools/) · [Search & Fetch](https://api-docs.deepseek.com/guides/search/) · [Pricing](https://api-docs.deepseek.com/quick_start/pricing/)
+
+<small>DeepSeek documentation checked 2026-12-01 UTC. These tools weren’t tested here.</small>
 
 </details>
 
@@ -494,17 +498,17 @@ Both complete versions are in [`05-error-handling`](../examples/stage-3/05-error
 <a id="exercise-6-function-schema-design-fixing-a-bad-schema"></a>
 ### Exercise 6: Does a clear tool description help?
 
-“Convert 32 degrees Celsius to Fahrenheit.” Try the same question with both tool descriptions. Which spells out the value, unit, and allowed choices (`enum`)?
+“Convert 32 degrees Celsius to Fahrenheit.” Would a tool called “process data” be the right one? Compare `starter_bad.py` and `starter_good.py`. Which description spells out the value, unit and allowed choices (`enum`)?
 
 ```powershell
 python examples/stage-3/06-schema-design/test.py
 python examples/stage-3/06-schema-design/test_anthropic.py
 ```
 
-You pass when both show `all pass`. The two descriptions are in `starter_bad.py` and `starter_good.py`. Open them side by side.
+Why do both tests say `all pass`? They simulate two choices. One picks the wrong tool. The other converts the temperature to 89.6 °F. Both match the expected behavior. A live model may choose differently.
 
 <details markdown="1">
-<summary>Expand the five rules, result card, and budget</summary>
+<summary>Five ways to clarify a tool description, how to compare results and what to budget</summary>
 
 1. Use a clear verb plus noun for a tool name, such as `get_weather`.
 2. Say when to use the tool and when not to use it in the description.
@@ -514,16 +518,16 @@ You pass when both show `all pass`. The two descriptions are in `starter_bad.py`
 
 Both complete versions are in [`06-schema-design`](../examples/stage-3/06-schema-design/README.en.md). For more rules and common mistakes, see the [schema design cheatsheet](../resources/schema-design-cheatsheet.en.md).
 
-Copy this result card directly; you do not need to draw a blank table first:
+Try each version 5 times. Count how often `tool` is `convert_temperature`. The `bad` tool only returns text. Only `good` converts the value. Check its `observation` for 89.6 °F.
 
 ```text
-Fixed prompt: ________________
-Bad schema | success __ / 5 | main error: ________________
-Good schema | success __ / 5 | main improvement: ________________
-Conclusion | most helpful field: ________________
+Question: 32°C in °F?
+bad: __ / 5 picked it
+good: __ / 5 picked it
+Which fields differ?
 ```
 
-Record counts, not verdicts such as “this model almost always fails.” The local version has `$0` in API cost; reserve `$0.25` for five cloud comparisons first.
+These counts describe only this exercise. Local API cost is `$0`. For five cloud comparisons, budget `$0.25`.
 
 **Optional local comparison.** [LFM2.5 8B](https://ollama.com/library/lfm2.5/tags) downloads at about 5.2 GB as `lfm2.5:8b`. Memory needs vary. Reuse this chapter's successful call, bad argument, and denial cases. Check the [LFM 1.0 license](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B) first. The standard exercises keep their existing model. <small>Checked 2026-12-03 UTC.</small>
 

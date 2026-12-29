@@ -170,7 +170,7 @@ You’ll see the start of the top passage. Pick one question and check the origi
 <a id="exercise-4-connect-a-complete-rag-pipeline"></a>
 ### Exercise 4: Find facts first, then answer (RAG)
 
-**More passages, better answer?** For 3 questions about a staff handbook, the program shows the passage count and answer.
+Try the handbook before the museum notice. For each of 3 questions, the program lists the passage count and the model’s answer.
 
 ```bash
 cd examples/stage-6/04-full-rag-pipeline
@@ -213,7 +213,8 @@ Use 3–5 short documents you may use. Include Starlight Museum’s opening hour
 
 **Optional memory project.** Have the assistant ask “Next time, should I give you the time before the source?” Save it only with permission. Let people view, edit and delete it. Restart: is it still there? Delete it and check again.
 
-## 🌐 Basic RAG pipeline
+<a id="-basic-rag-pipeline"></a>
+## 🌐 How RAG finds answers
 
 <details markdown="1">
 <summary>How data goes in and answers come out</summary>
@@ -277,7 +278,7 @@ The part that finds information is the **Retriever**. It can search a vector dat
 
 ## 🧭 Want to go deeper? Learn RAG and Memory separately
 
-Where did your assistant get stuck?
+Which happened to you?
 
 ### [Advanced RAG: find the broken step before adding new techniques](../resources/advanced-rag.en.md)
 

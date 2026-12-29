@@ -115,18 +115,22 @@ macOS／Linux 的设置方式是 `export ANTHROPIC_API_KEY="粘贴你的密钥"`
 
 </div>
 
-**选读：DeepSeek 托管工具（官方文档，2026-12-01 UTC 核查；未实测）。** DeepSeek 为 `deepseek-flash` 对话提供网页搜索、网址读取和文件输入。这不是新模型，也不是 **MCP**（Model Context Protocol，连接应用程序与工具或数据的标准）。
+想知道能不能直接用现成的搜索工具？下方选读以 DeepSeek 为例。
 
 **隐私提醒：** 练习只用公开网址或合成文件。不要上传私密数据。
 
 <details markdown="1">
-<summary>DeepSeek API 选择、费用和官方来源</summary>
+<summary>选读：DeepSeek 提供哪些工具？费用怎么算？</summary>
+
+DeepSeek 为 `deepseek-flash` 对话提供网页搜索、网址读取和文件输入。这里介绍的是同一个模型能用的工具。**模型上下文协议（Model Context Protocol，MCP）** 则是让应用程序连接工具或数据的标准。
 
 DeepSeek 于 2026-11-13 公布托管工具。让模型决定何时搜索，用网页工具。要由自己的程序决定何时搜索或读取网址，用独立的 Search & Fetch API。
 
 自 2026-11-18 起，模型触发的搜索和读取不另收调用费。这类调用只计模型 token 费用。独立文字搜索与网页读取，各为每 1,000 次成功请求 US$0.75。文件解析与 **OCR**（光学字符识别）每 1,000 页 US$0.225。
 
 [发布公告](https://api-docs.deepseek.com/updates/?release=releasing-the-full-suite-of-application-apis) · [网页工具](https://api-docs.deepseek.com/guides/web_tools/) · [搜索与读取](https://api-docs.deepseek.com/guides/search/) · [计费](https://api-docs.deepseek.com/quick_start/pricing/)
+
+<small>DeepSeek 官方文档核查 · 2026-12-01 UTC，未实测。</small>
 
 </details>
 
@@ -492,17 +496,17 @@ Anthropic 的失败 `tool_result` 使用 `"is_error": true`。OpenAI-compatible 
 <a id="练习-6function-schema-设计坏-schema-修到好"></a>
 ### 练习 6：工具说明写清楚，差多少？
 
-“把摄氏 32 度换成华氏。”用同一题测两份工具说明。看看哪份写清楚了数值、单位和可选值（`enum`）。
+“把摄氏 32 度换成华氏。”如果工具只叫“处理数据”，助手怎么知道该选哪一个？可以比较 `starter_bad.py` 和 `starter_good.py`。哪份说明列出了数值、单位和可选值（`enum`）？
 
 ```powershell
 python examples/stage-3/06-schema-design/test.py
 python examples/stage-3/06-schema-design/test_anthropic.py
 ```
 
-两个都看到 `all pass` 就过关。两份说明分别在 `starter_bad.py` 和 `starter_good.py`，可以打开对照。
+两份测试都显示 `all pass`，为什么？测试模拟了两种情况。第一种选错了工具，第二种才算出华氏 89.6 度。两次都和预期一样，所以测试通过。换成真实模型，选择可能不同。
 
 <details markdown="1">
-<summary>展开五条规则、结果卡与预算</summary>
+<summary>怎么改工具说明？看五种写法、比较记录和预算</summary>
 
 1. 工具名称用清楚的动词加名词，例如 `get_weather`。
 2. Description 说明何时使用，也说明何时不要使用。
@@ -512,16 +516,16 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 
 两种跑法的完整程序在 [`06-schema-design`](../examples/stage-3/06-schema-design/README.zh-Hans.md)。更多写法和常见错误看[工具规格速查表](../resources/schema-design-cheatsheet.zh-Hans.md)。
 
-直接复制这张结果卡，不必先画空表：
+想比较两份说明，可以让两个版本各跑同一道题 5 次。这次只看 `tool` 选中 `convert_temperature` 几次。`bad` 版即使选对工具，也只返回一段文字。只有 `good` 版真的换算，选对时可以再看 `observation` 是不是华氏 89.6 度。
 
 ```text
-固定题目：________________
-坏 schema｜成功 __ / 5｜主要错误：________________
-好 schema｜成功 __ / 5｜主要改善：________________
-结论｜哪个字段帮助最大：________________
+题目：摄氏 32 度是华氏几度？
+bad 版选对工具 __ / 5 次
+good 版选对工具 __ / 5 次
+两份说明的字段有什么不同？
 ```
 
-只记几次对、几次错，不要写“某模型几乎必错”。本地版的 API 费用是 `$0`；云端版五轮比较先预留 `$0.25`。
+五次的结果只代表这次练习。本地版 API 费用是 `$0`。用云端版比较五轮，建议先预留 `$0.25`。
 
 **本地比较选读。** [LFM2.5 8B](https://ollama.com/library/lfm2.5/tags) 的 `lfm2.5:8b` 下载约 5.2 GB，实际内存需求因环境而异。要比较，可以复用本章成功调用、错误参数和拒绝的案例。先看 [LFM 1.0 许可](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B)。本课程的标准练习仍用原来的模型。 <small>核查：2026-12-03 UTC。</small>
 

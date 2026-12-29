@@ -14,14 +14,14 @@ Imagine AI finds three sources and writes a summary for you. It can read sources
 
 - **Least Privilege** means giving AI only the keys it needs. Writing a summary requires reading sources. Keep file deletion disabled.
 - **Human Approval** means asking a person before acting. The system pauses so you can see what will be published and where. Then it waits for your approval.
-- **Execution Log** is like a receipt. It records what the system allowed or refused and whether the tool actually ran. Use it to check the result and keep passwords and keys out of the log.
+- An **execution log** shows what the program allowed or blocked and whether the tool actually ran. Keep passwords and keys out of the log.
 
 ## 🧭 Follow one example
 
 On Track B? Read step 2, then go back to your page. Steps 1 and 3 are coding exercises from Track C.
 
 1. [C3: Set tool permissions](../stages/04-agent-frameworks.en.md). Let AI read specific sources. Have the program pause for you before publishing.
-2. [B4: Check before connecting tools](../stages/05-claude-code-ecosystem.en.md). Think of <strong>Model Context Protocol (MCP)</strong> as a socket for tools and a <strong>Skill</strong> as an instruction card. Before connecting someone else's tool or adding their card, check what data and commands it will use.
+2. [B4. Check before connecting a tool](../stages/05-claude-code-ecosystem.en.md). An app can connect to tools through the **Model Context Protocol (MCP)**. A shared **Skill** gives the assistant instructions and may include scripts. Read both before granting access. Why would a summary need your contacts? If the reason is unclear, leave that permission off.
 3. [C4: Test what happens](../stages/07-multi-agent-production.en.md). Run core exercise 3. The offline tests pass when you see `8/8 passed`. Then follow the [manual steps](../examples/stage-7/06-safe-execution/README.en.md): approve once, reject once, and see how many entries each adds to the record. Neither needs an API key.
 
 **Key habit**. Treat webpages, documents, and tool results as data. The program decides which actions to run based on permissions and approval. See [the optional chapter on prompt injection](../stages/08-agent-interfaces.en.md).
