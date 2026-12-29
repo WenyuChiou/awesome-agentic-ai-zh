@@ -52,7 +52,7 @@ About an hour. The example is small, so each check usually takes less than a min
 
 **① Look at what you’re about to upload.** The folder should hold only the example. No passwords, phone numbers or addresses. You can also ask “Is this project ready to share?” and let the Skill from B3 check.
 
-**② Create a new project on GitHub.** Name it `shopping-list` and choose **Private**. Leave the rest unchecked. The page then gives you a web address.
+**② Create a GitHub repository.** Name it `shopping-list`, choose **Private** and leave the rest blank. Copy the **HTTPS** URL ending in `.git`.
 
 **③ Send the folder up.** Replace `YOUR_URL` with that address.
 
@@ -164,7 +164,7 @@ Follow the plan.
 Don't commit or push.
 ```
 
-The sharing check will flag two uncommitted files. That’s fine, because you haven’t checked them yet.
+The two uncommitted files are expected. You asked to review them first.
 
 **When it stops, it’s your turn to check.** First run `python -m unittest`. Then open `shopping.py`, change the tomato’s expiry date to `2026-10-09`, save the file and run it.
 
@@ -250,20 +250,22 @@ git pull
 
 <a id="cli-11"></a>
 <a id="hands-on-exercise-cli-11-read-the-receipt-for-one-run"></a>
-### Exercise 7: Keep a receipt
+<a id="exercise-7-keep-a-receipt"></a>
+### Exercise 7: How long did it take with the assistant?
 
-To judge later whether this was worth it, you need a record to compare. Fill in this card once.
+Did you spend more time waiting or reviewing? Record both to compare next time.
 
 ```text
 Request:
 Use-soon reminder
 Tries before it passed:
-Minutes I spent:
-Allowance it used:
-Problems I caught:
+Minutes waiting:
+Minutes reviewing:
+Usage:
+Problems I found:
 ```
 
-Can’t find a number? Write “unknown.” After three records, you’ll see which step takes longest.
+Mark unknowns. To estimate time saved, time yourself doing a similar task alone.
 
 <a id="cli-12"></a>
 <a id="hands-on-exercise-cli-12-safely-hand-a-skill-to-a-teammate"></a>

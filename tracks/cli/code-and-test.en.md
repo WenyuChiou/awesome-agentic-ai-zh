@@ -8,14 +8,14 @@
 
 There are 6 eggs at home, but they expired on October 5. Today is October 8, and the shopping list still says “You have enough. Nothing to buy.”
 
-At this stop, you ask an assistant to fix it. **You don’t need to know how to code.** What you learn is how to check that the fix really works.
+Ask the assistant to fix it. **No coding experience needed** to check its work.
 
 ## 📌 Learning goals
 
-- Run the tests once and understand what they complain about.
+- Run the tests and spot the failure.
 - Ask for the cause first, then let the assistant edit.
-- Use the tests and the diff to check that it didn’t quietly change the exam.
-- Save your work with **Git**, so you can go back to the last save point if something breaks.
+- Check that the tests haven’t changed.
+- Keep the original version with **Git**.
 
 <a id="-entry-conditions"></a>
 ## 🚪 Entry requirements
@@ -43,27 +43,30 @@ You finished [B1](A1-cli-intro.en.md), and the `shopping-list` folder is on your
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Keep a way back</th><td><strong>Git (version control)</strong></td><td>Like the save feature in a game.</td><td>Compare what changed, or go back to how things were.</td></tr>
-<tr><td><strong>Commit</strong></td><td>One save point.</td><td>Save once before the fix, and once more after it.</td></tr>
+<tr><td><strong>Commit</strong></td><td>A snapshot of the changes you selected.</td><td>Commit before editing and again when tests pass.</td></tr>
 </tbody>
 </table>
 </div>
 
 ## 📚 Required reading
 
-1. [How Git keeps versions](../../resources/github-guide.en.md#share-changes). First understand save points and diffs.
+1. [Commit and compare versions in Git](../../resources/github-guide.en.md#share-changes)
 2. [Claude Code: let the assistant check its own work](https://code.claude.com/docs/en/best-practices). See why it helps to give any assistant tests.
 3. [Python: unittest](https://docs.python.org/3/library/unittest.html). Just look at the first example.
 
 ## 🛠 Hands-on exercises
 
-Run all the commands in the `shopping-list` folder. If you use an editor, open its “Terminal” tab. If not, open PowerShell on Windows or Terminal on macOS. Type `cd` and a space, drag the folder in, and press Enter.
+Open your editor’s terminal, PowerShell on Windows or Terminal on macOS. Type `cd` and a space, drag in `shopping-list` and press Enter.
 
 No Python or Git yet? See [how to install them](../../resources/first-python.en.md#first-local-exercise). If your computer only has `python3`, use it in place of `python`. Installed it with `uv`? Type `uv run python` instead.
 
 Run `ls` first. You should see `shopping.py`.
 
 <a id="save-point"></a>
-### Exercise 1: Save first, then edit
+<a id="exercise-1-save-first-then-edit"></a>
+### Exercise 1: Record the first version in Git
+
+Saving updates a file. A **commit** records a version in Git.
 
 ```bash
 git init
@@ -71,7 +74,7 @@ git add .
 git commit -m "Start"
 ```
 
-When you see `4 files changed`, it’s saved.
+Look for `4 files changed` in your first commit.
 
 If you see `Author identity unknown`, follow [these steps](../../resources/first-python.en.md#first-commit-author) to fill in your name, then run the last line again.
 
@@ -141,18 +144,14 @@ python -m unittest
 
 When it wants to run a command, check that it is `python -m unittest` before you approve.
 
-**Still red?** Paste the error message back and ask it to fix it again. **A good limit is three tries.** If all three fail, stop. Go back to the save point with the line below, then ask in a different way.
+**Still failing?** Share the error. Try up to three times. `HEAD` points to the last commit. Check `git diff HEAD -- shopping.py`. Run this only to discard all changes to that file, including staged edits.
 
 ```bash
-git restore shopping.py
+git restore --staged --worktree -- shopping.py
 ```
-
-This line throws away any changes in `shopping.py` that you haven’t committed. Check the file name before you run it.
 
 <a id="check-it"></a>
 ### Exercise 5: Check four things yourself
-
-“The tests passed” from the assistant isn’t enough. Look for yourself.
 
 **① Is the light really green?** Run `python -m unittest` yourself. The last line should be `OK`.
 
@@ -162,19 +161,25 @@ This line throws away any changes in `shopping.py` that you haven’t committed.
 git status --short
 ```
 
-It should list only `shopping.py`. If `test_shopping.py` is there too, the assistant changed the exam. Run `git restore test_shopping.py`, then run the tests again.
+Expect only `shopping.py`. If the tests changed, review `git diff HEAD -- test_shopping.py`. Run this only if you want to discard **all edits to the test file**, including staged edits.
+
+```bash
+git restore --staged --worktree -- test_shopping.py
+```
+
+Check `git status --short` again. Once only `shopping.py` is listed, rerun the tests.
 
 **③ What changed?**
 
 ```bash
-git diff
+git diff HEAD -- shopping.py
 ```
 
-**What if you swap ingredients?** Ask about each line. Does any of the new code only work for eggs?
+In `shopping.py`, `-` marks old lines and `+` marks new ones. Would this work for an expired tomato too?
 
 **④ Is the list correct?** Run `python shopping.py`. You should see `Buy: egg x 3`.
 
-If all four are right, save your work.
+If all four checks pass, you can commit the fix.
 
 ```bash
 git add shopping.py
@@ -206,7 +211,7 @@ Ask the assistant to **add a fifth question first**, saying that green onions sh
 
 Writing the question before you change the program is called **test-driven development (TDD)**.
 
-When you’re done, run `git restore shopping.py test_shopping.py`. The next stops all start from four questions.
+When you’re done, run `git restore --staged --worktree -- shopping.py test_shopping.py`. The next stops all start from four questions.
 
 </details>
 

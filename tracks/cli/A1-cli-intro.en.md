@@ -47,7 +47,7 @@ Pick one you have an account for. The steps are the same.
 
 ## 🧩 Five core terms first
 
-When someone fixes your tap, you agree on the room, then check the work. An assistant is the same.
+Before you start, check which files the assistant can read and edit.
 
 <div class="reader-core-terms">
 <table align="center">
@@ -66,7 +66,7 @@ When someone fixes your tap, you agree on the room, then check the work. An assi
 
 ## 📚 Required reading
 
-Read your assistant’s line. Which files can it read? Does it ask before it edits?
+Does your assistant ask before editing?
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code:** [Quickstart](https://code.claude.com/docs/en/quickstart), [permission modes](https://code.claude.com/docs/en/permission-modes)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex:** [CLI quickstart and setup](https://learn.chatgpt.com/docs/codex/cli)
@@ -108,9 +108,11 @@ Read your assistant’s line. Which files can it read? Does it ask before it edi
 You should see `README.txt`, the program `shopping.py` and the tests `test_shopping.py`. On Windows, use the inner folder if there are two.
 
 <a id="permission-modes"></a>
-**② Open only this folder and make it read-only.** Saying “don’t edit yet” won’t stop it. Use the setting. In a terminal, type `cd` and a space, drag the folder in, and press Enter.
+**② Open just `shopping-list`.** Choose “Open Folder” or type `cd` and a space in a terminal, drag the folder in and press Enter.
 
-| Assistant | How to choose “look, don’t edit” |
+**Plan mode** asks for a plan. Some tools can still edit files. For this check, choose **read-only** if available.
+
+| Assistant | Settings to try for this exercise |
 |:---|:---|
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Code | `claude --permission-mode plan` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> Codex CLI | `codex --sandbox read-only --ask-for-approval never` |
@@ -140,7 +142,7 @@ Don't edit files yet.
 
 It should say **line 4**. The README says `shoping.py`, but the file in the folder is `shopping.py`. One p is missing.
 
-You only find it by comparing file names. A chat app can’t do that.
+Folder access lets the assistant compare file names.
 
 <details markdown="1">
 <summary>Does read-only have gaps too?</summary>

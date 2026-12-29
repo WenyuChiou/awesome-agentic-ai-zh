@@ -45,7 +45,7 @@
 
 ## 🧩 先認識五個核心詞
 
-請人來家裡修水龍頭，會先說好能進哪個房間，修完再檢查。請助手改檔案也一樣。
+改檔前，先確認助手能讀哪裡、能改什麼。
 
 <div class="reader-core-terms">
 <table align="center">
@@ -64,7 +64,7 @@
 
 ## 📚 必修閱讀
 
-只看你用的那一項。先找兩件事：它能讀哪些檔案，改檔前會不會問你。
+找到你的助手，看看它改檔前會不會先問你。
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　[入門](https://code.claude.com/docs/en/quickstart)、[權限模式](https://code.claude.com/docs/en/permission-modes)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex**　[CLI 入門與設定](https://learn.chatgpt.com/docs/codex/cli)
@@ -106,9 +106,11 @@
 打開要看得到說明檔 `README.txt`、程式 `shopping.py` 和測試 `test_shopping.py`。Windows 常多包一層資料夾，用裡面那層。
 
 <a id="permission-modes"></a>
-**② 只開這個資料夾，設成唯讀。** 光說「先別改」擋不住它，要在設定裡選。用終端機的話，先輸入 `cd` 和一個空格，把資料夾拖進視窗，按 Enter。
+**② 只開 `shopping-list`。** 桌面版選「開啟資料夾」。用終端機的話，輸入 `cd` 和一個空格，把資料夾拖進去，按 Enter。
 
-| 助手 | 怎麼選「只看，不改」 |
+**規劃模式**讓助手先提做法，有些工具仍能改檔。這次只找錯，有**唯讀**選項就先選它。
+
+| 助手 | 這次練習可以怎麼設定？ |
 |:---|:---|
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Code | `claude --permission-mode plan` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> Codex CLI | `codex --sandbox read-only --ask-for-approval never` |
@@ -136,7 +138,7 @@ README.txt 哪一行
 
 它應該說**第 4 行**。說明檔寫 `shoping.py`，資料夾裡的檔名是 `shopping.py`，少了一個 p。
 
-只看文字找不出這個錯，要打開資料夾對照檔名。這就是 Coding Agent 比聊天 App 多做的事。
+助手能比對檔名，因為你讓它讀了資料夾。
 
 <details markdown="1">
 <summary>唯讀也有漏洞嗎？</summary>

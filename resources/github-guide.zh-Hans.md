@@ -39,7 +39,7 @@
 </table>
 </div>
 
-在 **History（版本历史）** 找到一条 Commit，点开看 **Diff（差异）**，就知道改了哪几行。作者名称无法证明身份。
+从 **History（版本历史）** 看 **Diff（差异）**，就知道改了哪几行。作者名可以自己填，光看名字无法确认身份。
 
 ![先在电脑开分支（Branch），记下修改（Commit），再上传（Push）到 GitHub。请人看过修改（PR）才合并（Merge），最后把更新拿回电脑（Pull）。](diagrams/github-change-flow.zh-Hans.png)
 

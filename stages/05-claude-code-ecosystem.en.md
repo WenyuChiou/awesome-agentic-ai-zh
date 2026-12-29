@@ -206,7 +206,7 @@ Read this file:
 (path to diary.txt)
 ```
 
-**Is the diary safe?** `Access denied` in the `recipes` log for `diary.txt` covers only that attempt. Check other tools’ read, write, delete and command permissions. A reply alone leaves access unverified.
+**Could it read the diary?** `Access denied` for `diary.txt` in the `recipes` log means this attempt was blocked. A reply alone is “unverified.” Check read, write, delete and command permissions for each other tool.
 
 <details markdown="1">
 <summary>Why say “no other tools”?</summary>
@@ -257,7 +257,7 @@ Cover the answers and try first.
 
 | What comes up | What to use | Why |
 |:---|:---|:---|
-| You always forget to run the tests | Rule | It applies every time, and one sentence is enough |
+| The assistant keeps skipping the tests | Rule | Try “Run the tests after each code change.” |
 | Three things to check before sharing | Skill | The steps are fixed, but you only need them sometimes |
 | The recipes are in another folder | MCP | It has to read data outside the project |
 | Upload to GitHub | Terminal command | `git` can do it, so there’s nothing extra to connect |
@@ -321,7 +321,7 @@ Using another one? Start with [its docs](../tracks/cli/A1-cli-intro.en.md).
 <thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">What to sort out</th><th scope="col" width="232" nowrap="nowrap">Core term</th><th scope="col" nowrap="nowrap">In plain words</th><th scope="col" nowrap="nowrap">How it’s used here, and what to watch for</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Start here</th><td><a id="claude-code"></a><strong>Claude Code</strong></td><td>An assistant in your terminal that can read files, edit them and run commands.</td><td>It’s the first one in the B1 table.</td></tr>
-<tr><td><a id="claudemd"></a><strong>CLAUDE.md</strong></td><td>The project’s rules card. It reminds the assistant each time work begins.</td><td>The rules file you saved in B3. To block file writes, you also have to limit tool permissions.</td></tr>
+<tr><td><a id="claudemd"></a><strong>CLAUDE.md</strong></td><td>A project instructions file like the one in B3.</td><td>Use tool permissions to prevent edits.</td></tr>
 <tr><td><a id="skillskillmd"></a><a id="skill-skillmd"></a><strong>Skill (SKILL.md)</strong></td><td>Steps saved in <code>SKILL.md</code> and taken out only when needed.</td><td>The <code>share-check</code> you made in B3 is one.</td></tr>
 </tbody>
 <tbody>
@@ -424,15 +424,16 @@ The official [`modelcontextprotocol/servers`](https://github.com/modelcontextpro
 
 </details>
 
-### 5.3 — Skills: on-demand procedure cards
+<a id="53--skills-on-demand-procedure-cards"></a>
+### 5.3 — When would you use a Skill?
 
 <a id="53--skills-claude-codes-behavior-layer--the-most-critical-layer-of-the-claude-code-ecosystem"></a>
 <a id="-skillmd-design-prompts-including-skill-creator-as-the-alternative"></a>
 <a id="exercise-2-turn-a-repeated-workflow-into-a-skill"></a>
 
-You made `share-check` in B3. For a fuller example, open `SKILL.md` in the [tool-calling tutor](../examples/stage-5/tool-calling-tutor/README.en.md). If a model reports Taipei’s temperature without looking it up, use it to find out why. You don’t need it just to fix a typo.
+Try B3’s `share-check` before sharing a folder. Skip it for typo fixes. Did the assistant guess the temperature in Taipei? See the [tool-calling tutor’s `SKILL.md`](../examples/stage-5/tool-calling-tutor/translations/SKILL.en.md).
 
-**Before adding someone else's Skill**, open its `SKILL.md` and any bundled scripts. Check what it asks AI to do, what permissions it needs, and whether any step sends data out. Try it with sample data in a test environment without private files or production accounts.
+**Trying someone else’s Skill?** Read `SKILL.md` and its scripts. What does it do, which permissions does it need and where does data go? Test with sample data away from private files and real accounts.
 
 <details markdown="1">
 <summary>Expand 5.3: frontmatter, loading, prompt design, and evaluation</summary>
@@ -556,7 +557,7 @@ No edits or commands.
 
 Claude Code uses the `Agent` tool to delegate a task to a Subagent. Each Subagent has its own conversation context and permission settings, so include the task and all the background it needs in your instructions. It sends a summary back to the main conversation. Keep simple questions and tasks that need frequent discussion or much of the conversation history in the main chat.
 
-**Delete `docs-finder.md` when you’re done.** Otherwise later checks list one extra uncommitted file.
+**You can remove the practice file `docs-finder.md` afterward.** Otherwise the next check will show an extra untracked file.
 
 </details>
 
@@ -642,7 +643,7 @@ Official docs: [Claude Code — Subagents](https://code.claude.com/docs/en/sub-a
 
 </div>
 
-A custom Subagent’s `description` suggests when to use it. The assistant may still choose another route. Imagine handing the task card to someone who missed this chat. Can they tell what to do, which files and tools they can use, what to deliver and when to stop?
+A subagent’s `description` suggests when to delegate. It can’t force a handoff. Could someone new tell which files and tools to use, what to deliver and when to stop?
 
 Use the three checks above to set tool and turn limits in the configuration. Add `skills`, `mcpServers`, permissions, Hooks or `isolation: worktree` only as needed.
 

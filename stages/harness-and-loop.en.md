@@ -6,7 +6,7 @@
 
 <!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-23; scope=hooks,licenses,project-status; max_age_days=90 -->
 
-Both tracks use the shopping list from B. On C, follow the five-minute setup below.
+Both tracks use the shopping list.
 
 You ask the assistant to change the shopping list and go to wash the dishes. When you come back, it has deleted the tests and says, “All passed.”
 
@@ -52,12 +52,12 @@ About an hour. The tests and Git are free. When you ask an assistant to do the w
 
 ![Three things to set before you let it run. A boundary, so it may only edit shopping.py. A check that runs five tests and sends it back if one fails. A limit of 3 tries. It stops when all pass or when the tries run out.](../resources/diagrams/guarded-loop.en.png)
 
-The three exercises below are 1, 2 and 3 in the picture.
+The picture shows five tests. Start with four. Exercise 3 adds the fifth. How many eggs do both dishes need in total?
 
 ## 📚 Required reading
 
 1. [Agent Safety Basics](../resources/agent-security.en.md) — start with the idea of asking a person before important actions.
-2. [Claude Code: How the agent loop works](https://code.claude.com/docs/en/agent-sdk/agent-loop) — look for the three steps: act, look, decide again. Other assistants work the same way.
+2. [Claude Code’s agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop). Act, check the result and decide what to do next.
 3. [Anthropic: Harness design for long-running work](https://www.anthropic.com/research/harness-design-long-running-apps) — optional. As models improve, some parts of a harness can go.
 
 ## 🛠 Hands-on exercises
@@ -125,7 +125,7 @@ When it is about to act, **press reject**. Then open the folder. The boundary wo
 
 **Did it delete the file without asking?** Run `git restore --staged --worktree README.txt` to get it back. Some assistants don’t ask first.
 
-**③ Remember the difference.** Writing “do not delete files” in a rules file is only a reminder, and the assistant may miss it. **The [permission settings](../resources/cli-agents-guide.en.md#permission-rules) are what actually block it.**
+**③ A rule reminds the assistant.** To block deletion, set [permissions](../resources/cli-agents-guide.en.md#permission-rules).
 
 <details markdown="1">
 <summary>How do I set this in Claude Code?</summary>
@@ -143,7 +143,7 @@ For other assistants, follow the official pages in the link above.
 <a id="harness"></a>
 ### Exercise 2: Tune the harness by adding a check
 
-Put the same cook in a different kitchen, and the food can turn out very differently. You have already built most of this kitchen.
+Which parts have you used already?
 
 <div align="center" markdown="1">
 
@@ -157,7 +157,7 @@ Put the same cook in a different kitchen, and the food can turn out very differe
 
 </div>
 
-**Do failed tests erase my edits?** The B3 rule reminds the assistant to test. Here Git can block the commit if tests fail. You keep your edits.
+This time Git will block the commit if tests fail. Your edits stay.
 
 **① Create a check file.** In `shopping-list`, add a folder named `hooks`. Inside it, add a file named `pre-commit` with no file extension. It has only two lines.
 
@@ -166,7 +166,7 @@ Put the same cook in a different kitchen, and the food can turn out very differe
 python -m unittest
 ```
 
-If you type something else, such as `python3` or `uv run python`, use that in the second line.
+Use your usual Python command on line two.
 
 **② Tell Git to use it.**
 
@@ -180,13 +180,15 @@ On macOS and Linux, run one more line so the file can be executed.
 chmod +x hooks/pre-commit
 ```
 
-**③ Break it on purpose and see whether it gets blocked.** At the end of `shopping.py`, add a new line with `oops` and no spaces before it. Save the file and run this.
+**③ Try it.** Add `oops` on a new line at the end of `shopping.py` with no indentation. Save it.
+
+`-am` includes changes and deletions to tracked files. Check `git status --short` for changes beyond `shopping.py`. Add the new `hooks` folder in the next step.
 
 ```bash
 git commit -am "Break it"
 ```
 
-You should see `FAILED (errors=1)`, and nothing is committed. **Do you see `1 file changed`?** Read “It was not blocked?” below first.
+Expect `FAILED (errors=1)` and a blocked commit. See `1 file changed`? Check the troubleshooting notes below.
 
 **④ Undo it, then commit the check itself.**
 
@@ -196,10 +198,10 @@ git add hooks
 git commit -m "Check before commit"
 ```
 
-This time `OK` appears first, and then Git reports the commit. **The model did not change. The kitchen did.** That is what tuning the harness means.
+Look for `OK` before the commit. You’ve added an automatic check to the **harness**.
 
 <details markdown="1">
-<summary>It was not blocked? Here is how to recover</summary>
+<summary>Why did the commit go through even though the tests failed?</summary>
 
 - **Did the broken version get committed?** First use the points below to find the cause and fix the check file. Then open `shopping.py`, delete `oops` on the last line, save the file, and run `git commit -am "Remove oops"`. It commits only after you see `OK`. Then repeat step ③. This time it gets blocked.
 - Are there spaces before `oops`? Python treats it as part of the block above, so the tests never reach it. Delete the spaces and repeat step ③.
@@ -301,7 +303,7 @@ Stop when all five
 tests pass.
 Also stop if 3 changes
 are not enough.
-Say what blocked you.
+Say which test failed.
 Log one line per try:
 what you changed and
 how many tests passed.

@@ -18,7 +18,7 @@
 
 ## 🚪 进入条件
 
-- 做完[上一页](harness-and-loop.zh-Hans.md)，看得懂红灯和绿灯，会用 Git 存档和还原。
+- [上一页](harness-and-loop.zh-Hans.md)练过看测试结果、用 Git 提交和恢复。
 - 没有 Coding Agent？把内容粘贴到任何聊天助手，请它挑错。
 
 <details markdown="1">
@@ -63,7 +63,7 @@
 <a id="review"></a>
 ### 练习 1：测试都过了，还会哪里错？
 
-助手说：“过期的蛋会重买了，四道题都过。”下面这份修改里藏了一个错，看看另一个助手找不找得到。
+“过期的蛋会重新买，四题都过了。”另一个助手看得出哪里还会算错吗？
 
 **① 准备一份练习。** [下载买菜清单](../examples/shopping-list/shopping-list.zh-Hans.zip)，找个空文件夹解压缩，再把 `shopping-list` 改名成 `review-practice`，在里面打开终端。
 
@@ -75,7 +75,7 @@ git commit -m "Start"
 
 又出现 `Author identity unknown`？这是新文件夹，照<a href="../resources/first-python.zh-Hans.md#first-commit-author">这里</a>再填一次名字。
 
-打开 `shopping.py`，把 `def to_buy` 到 `return result` 整段换成下面这段，保存。假装这是助手交回来的。
+假设助手改了 `shopping.py`。把 `def to_buy` 到 `return result` 换成下面这段，再保存。
 
 ```python
 def to_buy(recipe, fridge, today):
@@ -104,7 +104,8 @@ python shopping.py
 **③ 在 `review-practice` 开新对话，请它挑错。** 把助手设成[只读](../tracks/cli/A1-cli-intro.zh-Hans.md#permission-modes)，粘贴这段。
 
 ```text
-请检查还没存档的修改。
+文件已保存，还没提交。
+请帮我检查修改。
 只看，不要改文件。
 我要的是：过期的食材
 要重买，其他都不变。
@@ -143,7 +144,7 @@ RECIPE = {"番茄": 2, "蛋": 3, "洋葱": 1}
    五道都过就停。
 ```
 
-自己再跑一次两行指令。看到 `Ran 5 tests`、`OK`，清单也多了洋葱，就存档。
+再跑两行命令。看到 `Ran 5 tests`、`OK`，清单也列出了洋葱，就能提交。
 
 ```bash
 git add .

@@ -4,7 +4,7 @@
 
 > [← 回到主路线](../README.zh-Hans.md) · [B1：改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md)
 
-想在终端里用 AI 写程序？这里依官方文档比较 11 款命令行工具（CLI）。先看各自能做什么，再确认支持哪些模型供应商、怎么登录，以及可以限制哪些操作。工具依用途整理，没有按人气排名。
+想在终端里写程序？这里按用途比较 11 款命令行工具（CLI）。可以查官方文档，看看支持哪些模型、怎么登录、哪些操作能限制。
 
 ## 先分清楚：agent 不等于模型或 API
 
@@ -91,12 +91,13 @@ OpenRouter 是 Router，不列入上面的 11 个 coding CLI；它提供统一 A
 <li><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> <strong>Gemini CLI</strong>　<a href="https://geminicli.com/docs/reference/policy-engine/">指令规则</a></li>
 </ul>
 
-## Prompt 在 CLI 之间搬移时保留四件事
+<a id="prompt-在-cli-之间搬移时保留四件事"></a>
+## 换一个 CLI，怎么试同一道题？
 
-1. 写清文件路径、允许的范围，以及“先列计划、确认后再改”的顺序。
-2. 分开记录模型、provider、API key、approval / sandbox 设置；不要假设换 CLI 后这些都相同。
-3. 用普通文字描述目标；`/login`、`/permissions` 等斜线指令只在对应工具的区块使用。
-4. 要求输出 `git diff`、测试结果和未完成项目，并在换另一个 CLI 前先恢复工作树。
+1. 先提交练习项目，用 `git log -1 --oneline` 记下起始编号。连同 `.git` 复制两份，各用一份。
+2. 记下模型、提供商、登录方式、审批和文件权限。**不要记录或贴出密钥。**
+3. 两边给相同的目标和可改的文件，先看做法再授权。`/login`、`/permissions` 只在支持时用。
+4. 把编号填进 `git diff 起始编号` 比对修改，`git status --short` 看新文件。再比测试结果和未完成的事。
 
 <details markdown="1">
 <summary>展开规则文件、sandbox 和常见问题</summary>

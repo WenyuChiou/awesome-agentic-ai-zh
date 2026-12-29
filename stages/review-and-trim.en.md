@@ -18,7 +18,7 @@ This page does two things: **ask a second assistant to find mistakes, then delet
 
 ## 🚪 Entry requirements
 
-- You finished [the previous page](harness-and-loop.en.md). You can tell a red light from a green light, and you can save and undo with Git.
+- The [previous page](harness-and-loop.en.md) covers test results, commits and undoing edits.
 - No coding agent? Paste the text into any chat assistant and ask it to find mistakes.
 
 <details markdown="1">
@@ -63,7 +63,7 @@ Exercise 1 follows this picture.
 <a id="review"></a>
 ### Exercise 1: All the tests pass. What could still be wrong?
 
-The assistant says, “Expired eggs are on the list now. All four questions pass.” The change below hides one mistake. See whether another assistant can find it.
+“Expired eggs are back on the list. All four tests pass.” Can another assistant spot the bug?
 
 **① Get a practice copy ready.** [Download the shopping list](../examples/shopping-list/shopping-list.en.zip), unzip it in an empty folder, and rename `shopping-list` to `review-practice`. Open a terminal there.
 
@@ -75,7 +75,7 @@ git commit -m "Start"
 
 `Author identity unknown` again? <a href="../resources/first-python.en.md#first-commit-author">Fill in your name</a> for this new folder.
 
-Open `shopping.py`. Replace everything from `def to_buy` to `return result` with the code below, then save the file. Pretend your assistant just handed it back.
+Imagine this was the assistant’s edit. In `shopping.py`, replace `def to_buy` through `return result` with this code and save.
 
 ```python
 def to_buy(recipe, fridge, today):
@@ -104,8 +104,9 @@ All four questions pass, and you see `OK`. The list says `Buy: egg x 3`. **So fa
 **③ Open a new chat in `review-practice` and ask it to find mistakes.** [Make the assistant read-only](../tracks/cli/A1-cli-intro.en.md#permission-modes), then paste this.
 
 ```text
-Check the change that
-isn't committed yet.
+I saved my edits but
+haven’t committed them.
+Please review them.
 Look only. Don't edit.
 I asked for this: buy
 expired food again.
@@ -151,7 +152,7 @@ the list misses it.
    five pass.
 ```
 
-Run the two commands yourself. When you see `Ran 5 tests`, `OK`, and the onion on the list, save your work.
+Rerun both commands. Look for `Ran 5 tests`, `OK` and the onion on the list before committing.
 
 ```bash
 git add .

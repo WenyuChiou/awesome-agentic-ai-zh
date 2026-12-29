@@ -39,7 +39,7 @@ Found a typo? Here’s where to report it and how to suggest a fix.
 </table>
 </div>
 
-Find a commit in **History**. Its **Diff** shows which lines changed. The author’s name alone doesn’t prove identity.
+Choose a commit in **History**. Its **Diff** shows which lines changed. Anyone can set an author name in Git, so the name alone can’t prove identity.
 
 ![On your computer, create a branch and commit the change, then push it to GitHub. Open a pull request, merge it after a review, and pull the new main back to your computer.](diagrams/github-change-flow.en.png)
 

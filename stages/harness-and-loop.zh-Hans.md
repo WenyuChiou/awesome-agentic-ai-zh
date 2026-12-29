@@ -6,7 +6,7 @@
 
 <!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-23; scope=hooks,licenses,project-status; max_age_days=90 -->
 
-一起用 B 的购物清单练习。走 C？下方有五分钟准备步骤。
+这次两条路线都用购物清单练习。
 
 你请助手改买菜清单，自己去洗碗。回来一看，它把测试删了，还说“全部通过”。
 
@@ -52,12 +52,12 @@
 
 ![放手让它做之前，先安排三件事。设边界，只能改 shopping.py。加检查，自动跑五道测试，没过就再改一次。定上限，最多改 3 次。全部通过或试满 3 次，都会停下来。](../resources/diagrams/guarded-loop.zh-Hans.png)
 
-下面三个练习，就是图上的 1、2、3。
+图中有五题。前两个练习只跑四题，到练习 3 才加上“两道菜共要几颗蛋？”
 
 ## 📚 必读
 
 1. [Agent 安全入门](../resources/agent-security.zh-Hans.md)　先看“重要动作先问人”。
-2. [Claude Code：Agent loop 怎么运作](https://code.claude.com/docs/en/agent-sdk/agent-loop)　看“做、看、再决定”这三步。换成别家助手，道理一样。
+2. [Claude Code 的 Agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop)　做一步、看结果，再决定下一步。
 3. [Anthropic：长时间工作的 Harness 怎么设计](https://www.anthropic.com/research/harness-design-long-running-apps)　选读。模型变强后，有些设计可以拿掉。
 
 ## 🛠 动手练习
@@ -125,7 +125,7 @@ git rm README.txt
 
 **没问你就删了？** 执行 `git restore --staged --worktree README.txt` 救回来。有些助手不会先问。
 
-**③ 记住这个差别。** 在规则文件写“不要删文件”只是提醒，它可能会漏看。**真正挡得住的是[权限设置](../resources/cli-agents-guide.zh-Hans.md#permission-rules)。**
+**③ 规则会提醒助手别删文件。** 要阻止删除，还得设置[权限](../resources/cli-agents-guide.zh-Hans.md#permission-rules)。
 
 <details markdown="1">
 <summary>Claude Code 怎么设？</summary>
@@ -143,7 +143,7 @@ git rm README.txt
 <a id="harness"></a>
 ### 练习 2：调 Harness，加一道检查
 
-同一位厨师，换一间厨房，做出来的菜可能差很多。你已经盖好大半间厨房了。
+前面的练习已经用到了哪些设置？
 
 <div align="center" markdown="1">
 
@@ -157,7 +157,7 @@ git rm README.txt
 
 </div>
 
-**测试没通过，文件还在吗？** B3 用规则提醒助手。这次让 Git 拦下提交（commit），保留修改。
+这次让 Git 在测试没通过时拦下提交，保留修改。
 
 **① 建一个检查文件。** 在 `shopping-list` 里新增 `hooks` 文件夹，里面放一个叫 `pre-commit` 的文件，没有扩展名。内容只有两行。
 
@@ -166,7 +166,7 @@ git rm README.txt
 python -m unittest
 ```
 
-平常不是打 `python` 的人，第二行要换成你打的那个。
+第二行的 `python` 可以换成你平常用的命令。
 
 **② 叫 Git 使用它。**
 
@@ -180,13 +180,15 @@ macOS 和 Linux 再多跑一行，让文件可以执行。
 chmod +x hooks/pre-commit
 ```
 
-**③ 故意弄坏，看它挡不挡。** 在 `shopping.py` 最后另起一行，从最左边写上 `oops`，保存后执行。
+**③ 试试看。** 在 `shopping.py` 最后另起一行，顶格写 `oops` 再保存。
+
+`-am` 会一起提交已跟踪文件的修改和删除。先用 `git status --short` 确认只改了 `shopping.py`。新的 `hooks` 文件夹下一步再加。
 
 ```bash
 git commit -am "Break it"
 ```
 
-应该看到 `FAILED (errors=1)`，而且提交被拦下。**看到 `1 file changed`？** 先看下面的“没有挡下来？”。
+`FAILED (errors=1)` 表示测试失败，提交应该被拦下。看到 `1 file changed`？可以看下方的排查说明。
 
 **④ 还原，再提交检查文件。**
 
@@ -196,10 +198,10 @@ git add hooks
 git commit -m "Check before commit"
 ```
 
-这次先看到 `OK`，才会提交成功。**模型没有变，变的是厨房。** 这就是调 Harness。
+看到 `OK` 才能提交。你刚给 **Harness** 加了一项自动检查。
 
 <details markdown="1">
-<summary>没有挡下来？这样救回来</summary>
+<summary>测试没通过，为什么还是提交成功了？</summary>
 
 - **出错的版本已经提交了？** 先照下面几点找出原因，修好检查文件。再打开 `shopping.py`，删掉最后一行的 `oops`，保存后执行 `git commit -am "Remove oops"`。看到 `OK` 才会提交。接着重做第 ③ 步，这次会被挡下来。
 - `oops` 前面有空格？Python 会把它当成上一段的一部分，测试跑不到那里。把空格删掉，再做一次第 ③ 步。
@@ -292,7 +294,7 @@ with log_path.open("a", encoding="utf-8") as handle:
 
 五题都过就停。
 改满 3 次没过也停，
-说你卡在哪里。
+说明哪一题还没通过。
 每次留一行记录：
 改了什么、过了几题。
 ```
