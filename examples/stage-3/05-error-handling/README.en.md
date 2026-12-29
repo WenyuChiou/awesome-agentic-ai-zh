@@ -42,7 +42,11 @@ Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 
 **Budget** You can set aside US$0.10 per run. [Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) costs US$1 per million input tokens and US$5 per million output tokens at [standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
 
-At those rates, the estimated cost per request in US dollars is `(input tokens × 1 + output tokens × 5) ÷ 1,000,000`. Tool descriptions and system instructions count as input. C1 exercises 1–6 cost US$0 in API fees if you use only local models. Exercise 7 connects an MCP tool without calling a model. For the chapter’s cloud total, add up all requests, including retries. If you switch models, use the new rates.
+At those rates, the estimated cost per request in US dollars is `(input tokens × 1 + output tokens × 5) ÷ 1,000,000`. Tool descriptions and system instructions count as input.
+
+The first weather lookup is set to fail. The program shows the error to the model so it can decide what to do next. The default is 1 model request per round for up to 5 rounds. Include the round that handles the error in the total.
+
+C1 exercises 1–6 cost US$0 in API fees if you use only local models. Exercise 7 connects an MCP tool without calling a model. To estimate the chapter total, add the cloud charges for each exercise, including retries. If you switch models, use the new rates.
 
 <small>Model ID and standard rates checked · 2026-12-29 UTC</small>
 
