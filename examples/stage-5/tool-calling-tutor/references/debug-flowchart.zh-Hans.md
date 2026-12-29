@@ -2,7 +2,7 @@
 
 > [繁體中文](./debug-flowchart.md) | **简体中文** | [English](./debug-flowchart.en.md)
 
-> 先看症状，再做最小检查。对应 `SKILL.md` Step 2。
+> 对照 `SKILL.md` 的 Step 2。模型没用工具看 A，参数有误看 B，重复或漏掉步骤看 C。还没写工具规格，就从 D 开始。
 
 ## Section A — Symptom (a)：LLM 完全不触发 tool_calls
 
@@ -71,20 +71,26 @@ convert_temperature(value="32 Celsius", unit="")
 
 ## Section C — Symptom (c)：ReAct loop 跑不停
 
-先检查三件事：
+如果同一步一直重复，先检查三件事。
 
-1. 把完整 assistant response 接回 `messages`。
-2. tool result 带回正确的 `tool_call_id` 或 `tool_use_id`。
-3. tool result 要自成一体，例如 `{"city":"Taipei","forecast":"rain"}`，不能只返回 `"ok"`。
+1. 把助手的完整回复加回 `messages`。
+2. 每个结果都要带回对应的 `tool_call_id` 或 `tool_use_id`。
+3. 结果要能回答问题。只返回 `"ok"` 看不出天气。`{"city":"Taipei","forecast":"rain"}` 才看得出地点和预报。
 
-Loop 一定要有 `MAX_STEPS`。到上限时停止并报告，不可无限重试。
+用 `MAX_STEPS` 限制总步数。达到上限就停下来，说明还有哪些事没做完。
 
-## Section D — Symptom (d)：多步任务漏了一步
+<a id="section-d--symptom-d多步任务漏了一步"></a>
+<a id="section-d-symptom-d多步任务漏了一步"></a>
+### (c) 多步任务漏了一步
 
-例如算完比例后，忘了再转成百分比。可以这样检查：
+例如，助手查完两地人口，算出比例就停了。题目问的是百分比，还少了哪一步？
 
-1. 用固定案例记录实际的 tool sequence。
-2. 在 description 写清楚顺序，例如 `Call this last after dividing.`。
-3. 要求一份短而可检查的工具计划，只列步骤和工具名称；不要要求、保存或公开模型的隐藏推理。
+1. 用同一道题目重新运行，记录工具实际调用的顺序。
+2. 在 `to_percentage` 的 `description` 里写清楚顺序。可以写 `Call this last after dividing.`
+3. 请助手列一份简短、可核对的计划，只写步骤和工具名称。不要要求、保存或公开模型的隐藏推理。
 
 可跑的多步示例：[C1 multi-step reasoning](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/04-multi-step-reasoning)。
+
+## Section D (d) 第一次写工具规格
+
+想做温度换算工具，还不知道该接收哪些数据？回到 `SKILL.md` 的 Step 2 (d)，先确认使用的 SDK。再依次说明工具用途、使用时机、参数类型、字段限制和错误处理。对照[温度换算示例](schema-evolution.zh-Hans.md)，看看 `value` 和 `unit` 怎么写。

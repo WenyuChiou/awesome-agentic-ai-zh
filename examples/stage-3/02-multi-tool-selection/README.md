@@ -9,14 +9,14 @@
 
 > 📚 **先看助手怎麼選工具。** 找出三個工具的說明。哪一句讓你知道該用 `calculator` 算這道題？
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**想多練工具呼叫，讀第七章的 7.5 節（工具系統）**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **7.5 節** 介紹工具系統。想知道助手怎麼從好幾個工具裡選一個，可以從這裡看起。
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use)（從一個工具、多個工具到同時呼叫，都有可以執行的 notebook）
 > - 更多教材看 [C1 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)
 
 
 ## 為什麼這題重要
 
-問模型「明天有會議嗎？」它會選搜尋（`web_search`）、計算（`calculator`），還是查行事曆（`calendar_lookup`）？試著改寫工具規格（Schema）中的名稱（`name`）、說明（`description`）或參數（`parameters`），看看模型的選擇有沒有變。
+兩個版本都先問「(19 × 42) − 8 等於多少？」模型有三個工具可選。它可以搜尋（`web_search`）、計算（`calculator`）或查行事曆（`calendar_lookup`）。先看 `tool` 是不是 `calculator`，再看 `observation` 裡的答案是不是 `790`。
 
 <a id="怎麼跑--兩條路徑"></a>
 ## 怎麼跑 — 兩種版本
@@ -38,6 +38,12 @@ python starter.py
 <a id="path-banthropic雲端比較"></a>
 ### 雲端版（Anthropic、拿來比較）
 
+**預算提醒**　跑一次程式，可以先預留 US$0.05。[Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) 的[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)是每百萬個輸入 token 1 美元、每百萬個輸出 token 5 美元。
+
+估算一次請求的費用（美元），可以用 `(輸入 token 數 × 1 + 輸出 token 數 × 5) ÷ 1,000,000`。工具說明和系統提示也算輸入。程式可能送出好幾次請求，總費用是這幾次的加總。換模型時，單價也要跟著換。
+
+<small>模型 ID 與標準費率核對 · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
 $env:ANTHROPIC_API_KEY = "your-key"
@@ -45,8 +51,6 @@ python starter_anthropic.py
 ```
 
 macOS／Linux 把第二行換成 `export ANTHROPIC_API_KEY="your-key"`。
-
-預算：每次先保留 **$0.05**。實際費用依 `輸入 tokens × $1 / 1,000,000 + 輸出 tokens × $5 / 1,000,000` 計算，Tool Use 還會加入 prompt tokens；價格查核日：`2026-08-27`。
 
 預期看到（本機版）：
 
@@ -57,6 +61,8 @@ macOS／Linux 把第二行換成 `export ANTHROPIC_API_KEY="your-key"`。
    observation: 790
 ✅ 練習 2 通過 — 你已用本機 qwen2.5:3b 跑通 multi-tool selection、$0/run
 ```
+
+換成「明天有會議嗎？」會選哪個工具？先看 `test.py` 的 `test_llm_selects_calendar`。這個測試模擬模型選了 `calendar_lookup`，查的是範例行程。想換題目，可以改 `starter.py` 或 `starter_anthropic.py`。檔案最後的 `assert` 也要跟著改。這一題要檢查的是 `calendar_lookup`，原本的算式才用 `calculator`。
 
 <a id="不花錢驗證程式邏輯mock-based"></a>
 ## 不花錢驗證程式邏輯

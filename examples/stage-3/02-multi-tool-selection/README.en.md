@@ -9,14 +9,14 @@ Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool
 
 > 📚 **Start with tool selection.** Read the three tool descriptions. Which line tells you to use `calculator` for the arithmetic problem?
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **For more practice with tool calls, read Section 7.5 (the tool system)**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) covers the tool system in **Section 7.5**. It’s a good place to explore how an assistant chooses among several tools.
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use) (runnable notebooks: one tool, several tools, and calls made at the same time)
 > - More resources: [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
 
 ## Why this matters
 
-Ask the model, “Do I have a meeting tomorrow?” Will it pick `web_search`, `calculator` or `calendar_lookup`? Change the `name`, `description` or `parameters` in a tool’s schema and see whether the model makes a different choice.
+Both versions start with “What is (19 × 42) − 8?” The model can choose `web_search`, `calculator` or `calendar_lookup`. Check that `tool` is `calculator`, then look for `790` in `observation`.
 
 <a id="how-to-run--two-paths"></a>
 ## How to run — two versions
@@ -38,6 +38,12 @@ Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 <a id="path-b-anthropic-cloud-comparison"></a>
 ### Cloud version (Anthropic, for comparison)
 
+**Budget** You can set aside US$0.05 per run. [Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) costs US$1 per million input tokens and US$5 per million output tokens at [standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
+
+To estimate one request in US dollars, use `(input tokens × 1 + output tokens × 5) ÷ 1,000,000`. Tool descriptions and system instructions count as input. One run may make several requests, so add up their costs. If you switch models, use the new rates.
+
+<small>Model ID and standard rates checked · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
 $env:ANTHROPIC_API_KEY = "your-key"
@@ -45,8 +51,6 @@ python starter_anthropic.py
 ```
 
 On macOS or Linux, replace the second line with `export ANTHROPIC_API_KEY="your-key"`.
-
-Budget: reserve **$0.05** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
 
 Expected output (local version). The program prints in Chinese, so this is a translation:
 
@@ -57,6 +61,8 @@ Expected output (local version). The program prints in Chinese, so this is a tra
    observation: 790
 ✅ Exercise 2 passed — you ran multi-tool selection locally on qwen2.5:3b, $0/run
 ```
+
+What if you ask “Do I have a meeting tomorrow?” In `test.py`, `test_llm_selects_calendar` simulates a model choosing `calendar_lookup` and checks the result against sample events. If you try that question in `starter.py` or `starter_anthropic.py`, update its final tool name check (`assert`) to expect `calendar_lookup` instead of `calculator`.
 
 <a id="validate-the-logic-without-api-credits-mock-based"></a>
 ## Validate the logic without API credits

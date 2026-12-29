@@ -9,7 +9,7 @@ Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-
 
 > 📚 **Want to go deeper?** This folder shows only the main idea. For full chapters, continue with:
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **For another example, read Section 6.3: the werewolf game built with AgentScope makes every role answer in a fixed format**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) uses AgentScope to build a Werewolf game in **Section 6.3**. You can see how the program specifies a response format for each role.
 > - [Pydantic AI official docs](https://ai.pydantic.dev/) + [Instructor library](https://github.com/567-labs/instructor) (another library that makes a model answer in a set format)
 > - More resources: [C3 curated projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
 
@@ -25,12 +25,12 @@ class AnswerWithConfidence(BaseModel):
     sources: list[str]
 ```
 
-Pydantic AI puts the **format check (schema validation)** into the program. If the model does not follow the format, the answer is rejected or the model is asked again. This checks only the format; it **does not prove the answer is true**.
+Pydantic AI checks the **format (schema validation)**. In `test.py`, it rejects a `confidence` of `1.1` because the maximum is 1. What if the score is `0.9` but the answer names a different city? **The format can pass even when the city is wrong.**
 
 <a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
-> ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not mix this Pydantic requirement set with the CrewAI exercises.
+> ⚠️ **Each exercise needs its own Python 3.11 virtual environment (`.venv`).** Frameworks may need different package versions. Install only this exercise’s `requirements.txt`. Do not combine it with the files from other exercises.
 
 <a id="path-a-default-free-local"></a>
 ### Local version (default, free)
@@ -125,7 +125,7 @@ result = agent.run_sync(question)
 answer: AnswerWithConfidence = result.output   # already checked
 ```
 
-**Key point**: the framework tells the model the format, checks the answer when it arrives, and retries as you set if it does not pass. A successful retry only means the format is right.
+**Does a successful retry mean the answer is right?** The framework tells the model which format to use, checks each reply and retries according to your settings. Passing this check does not prove the answer is correct.
 
 <a id="field-constraints"></a>
 ### Limit the range of a number (`Field`)
@@ -140,13 +140,15 @@ confidence: float = Field(ge=0.0, le=1.0, description="...")
 ### Retry when the format is wrong (`retries`)
 
 ```python
-Agent(..., retries=3)  # the default is 1; you can change it
+Agent(..., retries=2)  # Up to 2 retries after the first answer
 ```
 
-When the format is wrong, Pydantic AI hands the error message back to the model and asks it to answer again.
+When the format is wrong, Pydantic AI sends the error back to the model and asks it to try again. Both versions use `build_agent()` in `starter.py`. To allow one more retry, change `retries=2` to `retries=3`.
 
 <a id="what-to-watch-on-each-path"></a>
 ## What to watch in each version
+
+The starters print only the final answer. To compare how often the first reply matches the format and how many retries it takes, you’ll need to log each request separately.
 
 | What to check | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|

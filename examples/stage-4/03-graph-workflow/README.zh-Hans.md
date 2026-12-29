@@ -2,33 +2,36 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 练习 3：写好先暂停，你同意才发布（LangGraph）
+<a id="练习-3写好先暂停你同意才发布langgraph"></a>
+# 练习 3：模拟审稿，批准或退回草稿（LangGraph）
 
 对应 [C3 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 3。
 > 🎓 在项目的 `examples/stage-4/03-graph-workflow` 文件夹打开终端，按下面的命令装好依赖包，先运行离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看模型怎么回答，再启动本地模型。[怎么用这份教材](../../../docs/HOW_TO_USE.zh-Hans.md)
 
 > 📚 **想学得更深？** 这里只示范重点。想看分章节的教材，可以接着读：
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**这一题对应第六章的 6.5 节（LangGraph）**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **6.5 节** 也用到了 LangGraph。你可以对照这道题，看看流程在哪里分成两条路。
 > - [LangGraph interrupts (human-in-the-loop)](https://docs.langchain.com/oss/python/langgraph/interrupts) + [LangGraph time-travel docs](https://docs.langchain.com/oss/python/langgraph/use-time-travel)
 > - 更多教材看 [C3 精选 Projects](../../../stages/04-agent-frameworks.zh-Hans.md#-精选-projects)
 
 
 ## 任务
 
+**这次只演练审稿流程，程序不会把文章发到网站上。** 本地版预先设置了一次同意、一次拒绝。云端版只演示同意。运行时不用输入决定。
+
 `classify → [search?] → respond → [HITL] → final`
 
 - **`classify_node`** 读取问题，决定是否需要查资料（`needs_search`）。
 - **条件分支**让流程分成两条路。`needs_search=True` 时先运行 `search`，否则直接到 `respond` 写草稿。
-- **人工确认**（Human-in-the-loop，HITL）这一步，`review_node` 会调用 `interrupt()` 暂停，等人决定是否批准。
-- **`final_node`** 在 `approved=True` 时标记为 PUBLISHED，否则标记为 REJECTED。
+- 这一步要等人决定，称为**人工确认（Human-in-the-loop，HITL）**。`review_node` 会调用 `interrupt()` 暂停流程。示例用预先设定的决定让流程继续。
+- **`final_node`** 会在草稿前标出结果。批准（`approved=True`）时显示 `PUBLISHED`。拒绝（`approved=False`）时显示 `REJECTED`。
 
 这题用 LangGraph 示范 **graph state（图状态）**、**checkpoint（检查点）**、`interrupt()` 与 `Command(resume=...)`。你可以看见流程停在哪里，以及它如何从同一个 `thread_id` 继续。
 
 <a id="怎么跑--两条路径"></a>
 ## 怎么跑 — 两种版本
 
-> ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 不要把 C3 五个 `requirements.txt` 混装。
+> ⚠️ **每个练习都需要单独的 Python 3.11 虚拟环境（`.venv`）。** 不同框架可能需要不同版本的依赖包。请只安装这道题的 `requirements.txt`，不要合并其他练习的依赖清单。
 
 <a id="path-aollama本机"></a>
 ### 本地版（Ollama）
@@ -130,7 +133,7 @@ state_after = graph.invoke(Command(resume=True), config=config)
 <a id="两个-path-观察重点"></a>
 ## 两种版本的观察重点
 
-两种版本用同一张流程图，只有 `respond` 写草稿的模型不同。**比较时只换模型，不要同时改流程。**
+两个版本用同一张流程图。**比较时，挑两边都批准的台北人口题**，看看 `respond` 用不同模型写出的草稿。
 
 节点里只做一件事：停下来，拿到答案后记进状态。
 

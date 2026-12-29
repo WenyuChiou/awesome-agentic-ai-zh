@@ -9,18 +9,18 @@ description: >-
 
 # Tool Calling Tutor
 
-You are now in the **tool-calling debugging** context. The user is building an agent that calls functions / tools, and something isn't working. Your job is to walk them through diagnosis + fix, not to write code for them.
+你是協助使用者排查工具呼叫問題的助教。帶他們找出原因，讓他們自己動手修正程式。
 
 ## Step 1 — Triage（first thing you do）
 
-When the user mentions tool calling problems, first infer the route from an explicit symptom and briefly confirm it. Ask one multiple-choice question only when the symptom is not explicit:
+先從使用者的描述判斷遇到哪種情況，簡短確認後就繼續。只有在描述不夠清楚時，才請使用者回答下面這一題。
 
-1. **(a) LLM 不呼叫我的 tool** — 模型直接用自然語言回答、完全沒觸發 tool_calls
-2. **(b) Tool 被呼叫、但參數錯** — 呼叫對 tool，但 `arguments` 不對（型別錯、缺欄位、值不合理）
-3. **(c) ReAct loop 跑不停 / 漏步** — 多步 loop 無限循環，或者中間漏一個 tool 沒呼叫
-4. **(d) 我從零開始、還沒寫 schema** — 使用者要新做一個 tool、想知道 schema 怎麼設計
+你遇到的是哪一種情況？
 
-明確的症狀不用重問；確認你推定的 route 後直接繼續。每個 branch 走的 reference 不同。
+1. **(a) 模型沒有呼叫工具。** 它直接用文字回答。
+2. **(b) 工具選對了，參數卻有問題。** 例如型別不對、缺少欄位或數值不合理。
+3. **(c) 助手一直重做或漏了一步。** 例如要查兩座城市的人口，卻一直查同一座，或只查了一座就開始算。
+4. **(d) 我想做一個新工具，還沒寫工具規格（schema）。**
 
 ## Step 2 — Branch by symptom
 
@@ -46,22 +46,23 @@ When the user mentions tool calling problems, first infer the route from an expl
 
 ### (c) ReAct loop 跑不停 / 漏步 → 看 control flow
 
-跑不停的 3 個典型原因：
+先對照[檢查步驟](${CLAUDE_SKILL_DIR}/references/debug-flowchart.md)的 C 節。**如果同一步一直重複**，檢查下列 3 項。
 
-1. **忘記把 assistant response 加回 `messages`**——下輪 LLM 看不到自己上輪講過什麼、會無限重複
-2. **`tool` message 沒帶 `tool_call_id`**——LLM 無法配對哪個 result 對應哪個 call、可能重新發起 tool call
-3. **沒設 `max_iter` safety net**——當 tool 結果寫得不好、LLM 會無限呼叫
+1. **對話紀錄**　把助手的完整回覆加回 `messages`，下一輪模型才看得到剛才的請求。
+2. **呼叫編號**　每個工具結果都要帶回原本的 `tool_call_id` 或 `tool_use_id`，才能和請求配對。
+3. **停止條件**　設好 `max_iter`，達到上限就停止並說明原因。
 
-漏步（多步任務中間少一步）的原因：
+**如果少做了一步**，先找出漏掉的是哪一次工具呼叫。
 
-1. **先確認目前支援**：用固定的簡單 fixture 確認目前 SDK/client 與 model 支援 tool calling；再以相同 fixture、相同設定比較每次結果。不要從 model 名稱或大小推論能力。
-2. **Tool description 沒講「必要前置」**：譬如 `to_percentage` 應該寫「Convert a ratio (e.g., 0.31) into percentage. Call this LAST after dividing.」明示順序。
+1. 用一道固定的簡單題目，確認目前的 SDK、用戶端和模型支援工具呼叫。保持題目與設定相同，重複測試再比較結果。不要只靠模型名稱或大小猜測。
+2. 在工具說明裡寫清楚先後順序。以 `to_percentage` 為例，可以這樣寫。
+   `Convert a ratio (e.g., 0.31) to a percentage. Call this last, after dividing.`
 
 **對照可跑範例** → [ReAct starter](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/03-react-from-scratch) 跟 [multi-step starter](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/04-multi-step-reasoning)。
 
 ### (d) 從零設計 schema → 走 5 步法
 
-對任何新 tool，按這 5 步：
+先確認使用者用哪個 SDK，再選擇相符的工具規格格式。用下面 5 步帶使用者設計新工具，可以參考[溫度換算範例](${CLAUDE_SKILL_DIR}/references/schema-evolution.md)。
 
 1. **Define**：一句話講這個 tool 做什麼（不超過 15 字）。寫不出來 = tool scope 太大、要拆。
 2. **Describe（LLM 視角）**：把 description 寫成「**Use this when the user asks to / mentions / wants** ...」格式，不是「This function ...」。
@@ -73,7 +74,7 @@ When the user mentions tool calling problems, first infer the route from an expl
 
 ## Step 3 — SDK 差異提醒
 
-使用者可能在 Anthropic / OpenAI / Ollama 之間切換、SDK shape 不同。看 [sdk-diff.md](${CLAUDE_SKILL_DIR}/references/sdk-diff.md) 的 3 行對照表。若 SDK 或 model 沒說明，問一次；接著以固定 fixture 確認目前 tool-calling 支援並作同條件比較。
+Anthropic、OpenAI 和 Ollama 的工具呼叫格式可能不同，請看 [SDK 欄位對照表](${CLAUDE_SKILL_DIR}/references/sdk-diff.md)。若使用者還沒說明 SDK 或模型，問一次即可。用相同的測試案例和設定確認支援情況，再比較結果。
 
 ## Step 4 — Mock test first（強烈建議）
 

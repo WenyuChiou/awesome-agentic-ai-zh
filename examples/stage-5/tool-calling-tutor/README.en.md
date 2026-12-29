@@ -20,7 +20,7 @@ Describe what happened. The tutor uses these four situations to choose what to c
 ## Dual purpose
 
 - **To fix an exercise**, install the tutor, type `/tool-calling-tutor`, and paste the result you saw.
-- **To write your own tutor**, open [SKILL.md](./translations/SKILL.en.md) and see how it explains when to use it and when to skip it. The supporting material is in `references/`, and the test cases are in `evals/evals.json`.
+- **To see how a Skill works**, open [SKILL.md](./translations/SKILL.en.md) without installing it. Start with the four cases and follow how the tutor decides what to check next. The supporting material is in `references/` and the test cases are in `evals/evals.json`.
 
 ## Install
 
@@ -84,9 +84,11 @@ Enter this command in Claude Code:
 /tool-calling-tutor
 ```
 
-Expected: the skill opens and asks for, or confirms, the matching symptom route. This is the deterministic installation check. Automatic loading is context-dependent, so do not use it as proof that installation worked.
+The tutor should ask what happened. Try “The model called the weather tool but left out the city.” It should guide you through checking the arguments sent to the tool. If you describe the problem up front, it should confirm what it understood and continue.
 
-Claude Code detects changes in an existing personal or project skills directory during the session. Restart only when the top-level skills directory did not exist when the session started.
+Use the command above to check the installation. Whether the tutor opens automatically depends on the conversation.
+
+Claude Code can detect a new tutor in an existing personal or project `skills` directory. Restart Claude Code if you created the top-level `skills` directory during this session.
 
 ## What's inside
 

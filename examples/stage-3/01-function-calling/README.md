@@ -45,18 +45,18 @@ python starter.py
 
 在剛才跑測試的視窗貼上指令。如果你直接跳到這裡，先完成上面的「第一個動作」。
 
+程式預設使用 `claude-haiku-4-5-20251001`，這個名稱指定了模型版本。雲端版也用模擬的天氣資料，固定回傳 26°C。
+
+**預算提醒**　跑一次程式，可以先預留 US$0.05。[Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) 的[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)是每百萬個輸入 token 1 美元、每百萬個輸出 token 5 美元。
+
+估算一次請求的費用（美元），可以用 `(輸入 token 數 × 1 + 輸出 token 數 × 5) ÷ 1,000,000`。工具說明和系統提示也算輸入。程式可能送出好幾次請求，總費用是這幾次的加總。換模型時，單價也要跟著換。
+
+<small>模型 ID 與標準費率核對 · 2026-12-29 UTC</small>
+
 ```powershell
 $env:ANTHROPIC_API_KEY = "你的-key"
 python starter_anthropic.py
 ```
-
-程式預設使用固定版本 `claude-haiku-4-5-20251001`，避免模型 alias 日後移動時，教學結果悄悄改變。
-
-**預算提醒**：每次正式執行先保留 `$0.05` 上限。實際費用依 token 數計算：
-
-`輸入 token × $1 / 1,000,000 + 輸出 token × $5 / 1,000,000`
-
-Tool Use 還會加入系統提示 token；不要把沒有 token 假設的小數寫成保證價格。價格查核日：`2026-08-27`。
 
 <details markdown="1">
 <summary>macOS／Linux 指令</summary>
@@ -82,7 +82,7 @@ python test_anthropic.py
 ## 你正在保護什麼
 
 - **Allowlist**：只有 `get_weather` 可以執行；模型亂說別的工具名稱也不行。
-- **參數驗證**：`city` 不能是空字串，`unit` 只能是 `celsius`，多餘欄位也會被拒絕。
+- **參數驗證**　兩個版本都要填城市名稱（`city`）。留白或多填一個欄位，都會收到錯誤訊息。本機版還要填 `unit`，值只能是 `celsius`。雲端版只收 `city`。
 - **結果配對**：每個結果都帶回原本的 `tool_call_id` 或 `tool_use_id`。
 - **錯誤標記**：雲端版失敗時會加上 `is_error: true`，讓模型知道這不是正常結果。
 
@@ -104,6 +104,6 @@ python test_anthropic.py
 
 > 📚 **想看完整章節？** 這裡只教第一個最小迴圈。接著讀：
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：章節式中文 Agent 課程；把這題當成 tool calling 的起點。
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **7.5 節** 有工具呼叫的例子。你可以對照剛才的天氣工具，看看程式怎麼把結果交回助手。
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use)：從單一工具走到多工具的官方 notebook。
 > - [C1 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)：回到學習地圖挑下一個資源。

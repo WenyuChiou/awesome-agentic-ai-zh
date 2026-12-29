@@ -9,8 +9,8 @@
 
 > 📚 **第一次讀程式，先找三個地方。** 助手怎麼請求使用工具？程式怎麼把結果交回去？迴圈什麼時候會停？
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**這一題對應第四章的 4.2 節（ReAct），程式可以對照 [`learn_version` 分支](https://github.com/jjyaoao/HelloAgents/tree/learn_version)**
-> - [ReAct 原論文](https://arxiv.org/abs/2210.03629)（Yao et al. 2022 第 3 節） + [pguso/ai-agents-from-scratch](https://github.com/pguso/ai-agents-from-scratch)（用本機模型從零做起）
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **4.2 節** 介紹 ReAct。你可以對照 [`learn_version` 分支](https://github.com/jjyaoao/HelloAgents/tree/learn_version) 的程式，看看助手怎麼根據工具的結果決定下一步。
+> - [ReAct 原論文](https://arxiv.org/abs/2210.03629)（Yao et al. 2022 第 3 節） + [ai-agents-from-scratch](https://github.com/pguso/ai-agents-from-scratch)（用本機模型從零做起）
 > - 更多教材看 [C1 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)
 
 
@@ -54,6 +54,12 @@ python starter.py
 <a id="path-banthropic雲端比較"></a>
 ### 雲端版（Anthropic、拿來比較）
 
+**預算提醒**　跑一次程式，可以先預留 US$0.05。[Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) 的[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)是每百萬個輸入 token 1 美元、每百萬個輸出 token 5 美元。
+
+估算一次請求的費用（美元），可以用 `(輸入 token 數 × 1 + 輸出 token 數 × 5) ÷ 1,000,000`。工具說明和系統提示也算輸入。程式可能送出好幾次請求，總費用是這幾次的加總。換模型時，單價也要跟著換。
+
+<small>模型 ID 與標準費率核對 · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
 $env:ANTHROPIC_API_KEY = "your-key"
@@ -61,8 +67,6 @@ python starter_anthropic.py
 ```
 
 macOS／Linux 把第二行換成 `export ANTHROPIC_API_KEY="your-key"`。
-
-預算：每次先保留 **$0.05**。實際費用依 `輸入 tokens × $1 / 1,000,000 + 輸出 tokens × $5 / 1,000,000` 計算，Tool Use 還會加入 prompt tokens；價格查核日：`2026-08-27`。
 
 預期看到（本機版）。模型每次用的句子可能不同：
 
@@ -105,9 +109,10 @@ python test_anthropic.py # 測雲端版 starter_anthropic.py
 🎉 all pass — 本機版 ReAct loop 邏輯正確
 ```
 
-## 程式結構走查
+<a id="程式結構走查"></a>
+## 程式怎麼把查到的人口交給下一步？
 
-打開 `starter.py`，照這個順序找：
+打開 `starter.py`，找出台北的範例人口 `2602000`。`lookup_fact` 查到這個數字後，`react_loop` 會把它放進對話紀錄 `messages`。等兩地的人口都查到了，模型就能請 `calculator` 算 `2602000 / 8336000`。
 
 | 段 | 在做什麼 |
 |---|---|
@@ -117,7 +122,9 @@ python test_anthropic.py # 測雲端版 starter_anthropic.py
 | `TOOL_IMPL` | 工具名稱對應到哪個函式 |
 | `TOOL_FIELDS` | 每個工具只收哪個欄位 |
 | `execute_tool` | 先檢查名稱和參數，通過才執行 |
-| `react_loop` | 主迴圈。把工具結果放回 `messages`，到 `max_iter` 就停 |
+| `react_loop` | 把工具結果交回模型，讓它決定要再查、計算，還是回答 |
+
+本機版執行時設了 `max_iter=5`。跑完 5 輪還沒得到答案，程式就會停下來並顯示警告。
 
 ## 常見坑
 

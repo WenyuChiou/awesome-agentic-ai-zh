@@ -35,7 +35,7 @@ class Reply:
     model: str
     text: str
     in_tokens: int
-    out_tokens: int
+    out_tokens: int | None
     latency_ms: int
 
 
@@ -90,19 +90,23 @@ def call_gemini(prompt: str) -> Reply | None:
         return None
     from google import genai
 
+    model = "gemini-3.6-flash"
     client = genai.Client()
     t0 = time.time()
     r = client.models.generate_content(
-        model="gemini-3.5-flash",
+        model=model,
         contents=prompt,
     )
     usage = getattr(r, "usage_metadata", None)
+    # Google 把回答和思考分開記錄，兩者都算輸出。缺少回答用量時不能當成零。
+    answer_tokens = getattr(usage, "candidates_token_count", None)
+    thinking_tokens = getattr(usage, "thoughts_token_count", None) or 0
     return Reply(
         provider="Google",
-        model="gemini-3.5-flash",
+        model=model,
         text=r.text,
         in_tokens=getattr(usage, "prompt_token_count", 0) or 0,
-        out_tokens=getattr(usage, "candidates_token_count", 0) or 0,
+        out_tokens=answer_tokens + thinking_tokens if answer_tokens is not None else None,
         latency_ms=int((time.time() - t0) * 1000),
     )
 
@@ -123,7 +127,8 @@ if __name__ == "__main__":
     replies = compare(PROMPT)
 
     for r in replies:
-        print(f"\n[{r.provider} / {r.model}]  latency={r.latency_ms}ms  in={r.in_tokens} out={r.out_tokens}")
+        out = r.out_tokens if r.out_tokens is not None else "?"
+        print(f"\n[{r.provider} / {r.model}]  latency={r.latency_ms}ms  in={r.in_tokens} out={out}")
         print(r.text)
 
     # === 自我驗證 ===
@@ -131,4 +136,4 @@ if __name__ == "__main__":
     for r in replies:
         assert len(r.text) > 5, f"{r.provider} 的回答太短"
         assert r.in_tokens > 0, f"{r.provider} 沒有回報輸入詞元數"
-    print(f"\n✅ 練習 4 完成：收到 {len(replies)} 家的回答，可以比較說法、長度和費用")
+    print(f"\n✅ 練習 4 完成：收到 {len(replies)} 份回答。可以看看回答內容、等待時間和用量。")

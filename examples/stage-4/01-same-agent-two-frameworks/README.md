@@ -9,7 +9,7 @@
 
 > 📚 **想學得更深？** 這裡只示範重點。想看分章節的教材，可以接著讀：
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**想看更多框架，讀第六章：它用四個小專案比較 AutoGen、AgentScope、CAMEL 和 LangGraph**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的**第六章**用四個小專案，帶你比較 AutoGen、AgentScope、CAMEL 和 LangGraph。
 > - [LangGraph Quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart) + [CrewAI 官方文件](https://docs.crewai.com/)
 > - 更多教材看 [C3 精選 Projects](../../../stages/04-agent-frameworks.md#-精選-projects)
 
@@ -18,16 +18,16 @@
 
 做一個能**先查資料、再寫摘要**的助手。
 
-- 先輸入問題，例如「summarize Taipei」。
-- 助手呼叫 `search`，從知識庫找資料。
+- 兩個版本都請助手介紹台北（`summarize what you know about Taipei`）。
+- 助手可以呼叫 `search`，從範例知識庫找資料。
 - 模型把查到的資料整理成 1–2 句話。
 
-分別用 **LangGraph** 和 **CrewAI** 做一次，比較兩種框架如何安排這些步驟。
+用 **LangGraph** 和 **CrewAI** 各跑一次。打開兩份程式，找到 `taipei` 那筆資料。兩段摘要裡，哪些說法能在這筆資料裡找到？有哪一句需要另外查證？
 
 <a id="怎麼跑--兩條路徑--兩個-framework"></a>
 ## 怎麼跑 — 兩種版本、兩個框架
 
-> ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 不要把五個 `requirements.txt` 混在一起安裝；它們示範不同的框架，套件需求可能互相衝突。
+> ⚠️ **每個練習都需要自己的 Python 3.11 虛擬環境（`.venv`）。** 不同框架可能需要不同版本的套件。請只安裝這一題的 `requirements.txt`，不要合併其他練習的套件清單。
 
 <a id="local-comparison"></a>
 
@@ -103,7 +103,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 | 主要零件 | `StateGraph`、節點（node）、連線（edge） | `Agent`、`Task`、`Crew` |
 | 先想什麼 | 「資料走到哪一步」 | 「誰負責哪件事」 |
 | 迴圈誰控制 | 你自己畫出每個分岔 | `Crew.kickoff()` 幫你處理 |
-| 出錯時看哪裡 | 每一步的狀態和檢查點 | 每個任務的輸出和詳細紀錄 |
+| 摘要有誤時先查哪裡 | `starter.py` 的 `tool_node` 怎麼把搜尋結果放進 `messages` | `starter_crewai.py` 的 `Task` 要求助手根據什麼寫摘要 |
 | 適合 | 有分岔、要看清楚每一步的流程 | 想先說好角色和任務怎麼分工 |
 | 上手難度 | 中到高 | 低 |
 

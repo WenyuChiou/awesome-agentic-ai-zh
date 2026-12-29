@@ -9,7 +9,7 @@ Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-
 
 > 📚 **Want to go deeper?** This folder shows only the main idea. For full chapters, continue with:
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **For calling tools with JSON, read Section 7.4.5 (FunctionCallAgent); for CodeAct, use the next link**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) shows how FunctionCallAgent calls tools with JSON in **Section 7.4.5**. You can compare that approach with CodeAct in the smolagents examples below.
 > - [Smolagents official examples](https://github.com/huggingface/smolagents/tree/main/examples)
 > - More resources: [C3 curated projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
 
@@ -22,12 +22,16 @@ Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-
 | **JSON tool** | Returns a piece of JSON: `{"name": "tool_x", "arguments": {...}}` | OpenAI function calling, LangGraph, CrewAI |
 | **CodeAct** | Writes a piece of Python, and the framework runs it | Hugging Face Smolagents |
 
-**Use CodeAct to calculate a population ratio.** Compare this approach with Exercises 1 and 3. How does having the model write code differ from calling a tool with JSON?
+In [C1 Exercise 3](../../stage-3/03-react-from-scratch/README.en.md), the model used JSON to request two population figures and divide Taipei’s by New York’s. With **CodeAct**, it writes Python to solve the same problem. Before you run that code, consider which files on your computer it needs to read.
 
 <a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
-> ⚠️ **Give each exercise its own Python 3.11 `.venv`.** This one also requires Docker. Never run model-generated code directly on the host. This teaching container may still access the network, so do not put secrets or private data inside it.
+> ⚠️ **Each exercise needs its own Python 3.11 virtual environment (`.venv`).** Frameworks may need different package versions. Install only this exercise’s `requirements.txt`. Do not combine it with the files from other exercises.
+
+The offline checks `test.py` and `test_anthropic.py` run without Docker. Before running either the local or cloud starter, start Docker, check that `docker version` succeeds and run `test_docker_smoke.py` to check the container.
+>
+> Run model-generated code only inside the container. Never run it directly on the host. The demo container may still have network access, so keep secrets and private data out of it.
 
 <a id="path-a-default-free-local"></a>
 ### Local version (default, free)
@@ -114,8 +118,8 @@ This example runs the code in a Docker container and adds several limits. The co
 | What to compare | JSON tool | CodeAct |
 |---|---|---|
 | What the model returns | A piece of JSON | A piece of Python |
-| How it keeps results along the way | The model has to remember them or look them up again | Saved in a variable (`pop_taipei = ...`) |
-| Several calculation steps | Asks the model once per step | Writes several lines at once |
+| How it keeps intermediate results | The program adds tool results to the conversation | The code stores them in variables (`pop_taipei = ...`) |
+| Several calculation steps | The model reads tool results before deciding what to do next | The model can write several lines at once |
 | Tokens per round | Fewer | More, because the code is longer |
 | Can a small model do it? | Easier: the format is fixed | Harder: the Python has to run |
 | Where to look when it breaks | Each tool call | The log of the code that ran |
@@ -141,7 +145,7 @@ This example runs the code in a Docker container and adds several limits. The co
 
 - **The docstring of a function is part of the prompt**: Smolagents shows the docstring of each `@tool` function to the model. If it is unclear, the model does not know when to use the tool
 - **Thinking that Docker alone makes it safe**: this example only narrows what the code can do. Before production, also check what is inside the container, its permissions, what it can connect to, its resource limits and its logs
-- **`max_steps` runs out**: find out which step it got stuck on instead of only raising the number. A higher limit costs more and makes endless loops more likely
+- **You reach `max_steps`.** Check whether the program is repeating a step. Raising the limit could cost more without solving the problem.
 - **The code from the model has a syntax error**: Smolagents hands the error back so the model can fix it, but that uses extra steps. Check your test results before you switch models
 
 ## Want smarter answers?

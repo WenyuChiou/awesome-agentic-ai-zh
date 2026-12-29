@@ -9,7 +9,7 @@ Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool
 
 > 📚 **Compare the tool descriptions.** Find `convert_temperature` in `starter_bad.py` and `starter_good.py`. Which version tells you how to supply the temperature and unit?
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **A Skill needs a clear description too; read [Extra08 — How to Write a Good Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md) (in Chinese only)**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) also covers descriptions in [Extra08 — How to Write a Good Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md) (in Chinese). How does the assistant know when to use a particular tool or Skill?
 > - [OpenAI Function Calling guide](https://developers.openai.com/api/docs/guides/function-calling) + [the schema design cheatsheet](../../../resources/schema-design-cheatsheet.en.md)
 > - More resources: [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
@@ -22,7 +22,7 @@ Ask “What’s 32 degrees Celsius in Fahrenheit?” Which tool does the model c
 2. Check whether `required` lists both `value` and `unit`. Does `enum` limit the unit to `celsius` and `fahrenheit`?
 3. Check the type of `value`. A temperature should be a `number`. A `string` would treat it as text.
 
-Test both versions on the same questions. Count how often the assistant chooses `convert_temperature` in each one.
+Both versions can pick `convert_temperature`. Now check `observation`. The tool in `starter_bad.py` just returns a line of text. The one in `starter_good.py` does the conversion. You should get 89.6°F for 32°C.
 
 <a id="how-to-run--two-paths"></a>
 ## How to run — two versions
@@ -37,14 +37,20 @@ pip install -r requirements.txt
 python test.py
 ollama pull qwen2.5:3b
 
-python starter_bad.py    # unclear spec: see whether qwen picks the wrong tool
-python starter_good.py   # clear spec: see whether qwen picks the right one
+python starter_bad.py    # Check which tool the model chose
+python starter_good.py   # Check the input temperature, unit and result
 ```
 
 Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 
 <a id="path-b-anthropic-cloud-comparison"></a>
 ### Cloud version (Anthropic, for comparison)
+
+**Budget** You can set aside US$0.05 per run. [Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) costs US$1 per million input tokens and US$5 per million output tokens at [standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
+
+To estimate one request in US dollars, use `(input tokens × 1 + output tokens × 5) ÷ 1,000,000`. Tool descriptions and system instructions count as input. One run may make several requests, so add up their costs. If you switch models, use the new rates.
+
+<small>Model ID and standard rates checked · 2026-12-29 UTC</small>
 
 ```powershell
 pip install -r requirements.txt
@@ -55,8 +61,6 @@ python starter_good_anthropic.py
 ```
 
 On macOS or Linux, replace the second line with `export ANTHROPIC_API_KEY="your-key"`.
-
-Budget: reserve **$0.05** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
 
 <a id="validate-the-logic-without-api-credits-mock-based"></a>
 ## Validate the logic without API credits
@@ -77,7 +81,11 @@ Both tests use `unittest.mock`. They never call a real API, so they cost $0. The
 | Argument types | Everything is text (`string`) | `number` or `array`, to match the real data |
 | Required fields (`required`) | Not listed | `["value", "unit"]` |
 | Allowed values (`enum`) | No limit | `["celsius", "fahrenheit"]` |
-| What comes back on failure | Only an error | An error plus how to fix it (`retry_hint`) |
+| What reaches `convert_temperature` after validation? | Only `value` | Both `value` and `unit` |
+
+**Both versions require `value` and `unit` at runtime.** If the model gives the temperature as `32` without saying Celsius or Fahrenheit, both programs reject the request. The `bad` schema leaves out that requirement. Even when the model supplies both fields correctly, the `bad` version passes only `value` to the conversion function.
+
+An invalid unit produces an `error` before the function runs. That’s why you won’t see the `retry_hint` inside the function in `starter_good.py` or `starter_good_anthropic.py`.
 
 <a id="what-to-watch-on-each-path-the-teaching-point"></a>
 ## What to watch in each version

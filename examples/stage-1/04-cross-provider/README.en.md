@@ -9,17 +9,17 @@ Corresponds to [Stage 1 — Language Models](../../../stages/01-llm-basics.en.md
 
 ## Why compare
 
-Ask Claude, GPT and Gemini the same question. How does artificial general intelligence (AGI) differ from AI designed for a specific task (narrow AI)? Compare all three answers.
+Ask Claude, GPT and Gemini the same question. How does artificial general intelligence (AGI) differ from AI designed for a specific task (narrow AI)? Once you have at least two answers, compare them.
 
 - Which answers start with a definition? Which start with an example?
 - Which sentence explains the difference most clearly?
 - Which examples help? What’s still unclear?
 
-Compare token usage, cost and how long you waited for each response (latency). Your results may change with a different question.
+Read the three numbers above each answer. `latency` is the wait in milliseconds. `in` and `out` count the input and output tokens. Try another question and the results may change.
 
 ## How to run
 
-**Budget** Local runs cost $0, each time and for the whole chapter. In the cloud, start with one short question per provider and pay for what you use. Check the official pricing pages first and set a limit you’re comfortable with.
+**Budget** Running Ollama locally costs US$0 in model API fees. It still uses your computer and electricity. The script calls every provider with a configured key. To compare two providers, you can set just those two keys and ask each one question. Each provider bills for usage, so it helps to check the rates and set a budget first.
 
 The steps below use cloud models. If you don’t have a cloud key, start with the [local version](#path-a) further down, which uses Ollama on your computer.
 
@@ -51,8 +51,14 @@ AGI (artificial general intelligence) can learn and solve problems across domain
 [OpenAI / gpt-5-mini]  latency=612ms  in=24 out=49
 Narrow AI specializes in a specific task (chess, recognition); AGI by contrast has...
 
-✅ Exercise 4 done: 2 answers received. Compare wording, length and cost
+✅ Exercise 4 done: 2 answers received. Check the answers, response times and token counts.
 ```
+
+To estimate what you spent, [compare costs](#extensions) using the `in` and `out` token counts.
+
+[Gemini 3.6 Flash](https://aistudio.google.com/docs/models/gemini-3.6-flash) counts [both the answer and thinking](https://aistudio.google.com/docs/thinking) as output. An answer of 50 tokens plus 30 thinking tokens gives `out=80`. Those 30 are already included when you apply the [output price](https://aistudio.google.com/docs/pricing#gemini-3.6-flash). If you see `out=?`, the usage data is incomplete. Skip the estimate for that run.
+
+<small>Gemini 3.6 Flash model ID and output billing checked · 2026-12-29 UTC</small>
 
 ## Validate the logic without spending money
 
@@ -60,7 +66,7 @@ Narrow AI specializes in a specific task (chess, recognition); AGI by contrast h
 python test.py
 ```
 
-All 5 tests replace the SDKs with `unittest.mock.patch`. The `⚠ skip` lines in between appear because the tests leave out keys on purpose. You can ignore them.
+All 6 tests run offline. Tests that need a model response use simulated data. Some keys are left out on purpose, so `⚠ skip` is expected. Look for the six checks below and `🎉 all pass` on the last line.
 
 ```
 ✅ test_skip_when_no_key
@@ -68,8 +74,7 @@ All 5 tests replace the SDKs with `unittest.mock.patch`. The `⚠ skip` lines in
 ✅ test_reply_dataclass_shape
 ✅ test_compare_one_provider_set
 ✅ test_openai_request_uses_reasoning_model_limit
-
-🎉 all pass — Cross-provider ...
+✅ test_gemini_output_includes_thinking_once
 ```
 
 <a id="program-structure-walkthrough"></a>
@@ -85,7 +90,7 @@ All 5 tests replace the SDKs with `unittest.mock.patch`. The `⚠ skip` lines in
 ## Common pitfalls
 
 1. **Each company has its own call.** Anthropic uses `messages.create`, OpenAI uses `chat.completions.create` and Google uses `models.generate_content`. Put the results into the same fields before you compare them.
-2. **The token fields have different names.** Anthropic has `input_tokens / output_tokens`, OpenAI has `prompt_tokens / completion_tokens`, and Google has `prompt_token_count / candidates_token_count`.
+2. **The token fields have different names.** Anthropic has `input_tokens / output_tokens`, OpenAI has `prompt_tokens / completion_tokens`, and Google has `prompt_token_count / (candidates_token_count + thoughts_token_count)`.
 3. **One missing key stops everything.** Skip that company and carry on. The same goes for a live product: when one company is down, the others should still answer.
 4. **No waiting time recorded.** You can’t compare speed after the run is over. In a live product, this number helps you decide which company to ask first.
 
@@ -144,6 +149,6 @@ Local runs have no API bill, but they take storage, electricity and time. To fin
 
 ## Extensions
 
-- **Compare costs**: use `PRICING` from [the Stage 1 pricing exercise](../../../stages/01-llm-basics.en.md) and print one more column in dollars.
+- **Compare costs** You can follow the `PRICING` example in [the Stage 1 pricing exercise](../../../stages/01-llm-basics.en.md#exercise-3-pricing--latency). Enter the input and output rates for each model, then add a column for the estimated cost in US dollars.
 - **Run it a few times**: add a loop inside `compare()`, ask the same question five times and see how much the waiting time changes.
 - **Ask another model to score**: let a fourth model grade each answer. [C4 core exercise 1](../../stage-7/02-eval/README.en.md) shows how.

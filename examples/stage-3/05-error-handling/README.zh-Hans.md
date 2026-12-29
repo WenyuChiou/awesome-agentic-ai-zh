@@ -9,7 +9,7 @@
 
 > 📚 **先找第一次查天气的结果。** 读读 `error` 和 `retry_hint`，再看助手下一步做了什么。
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**想看真实的失败经验，读附加章节 Extra09（作者的踩坑记录，有一段讲工具连续失败就先停用）**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **Extra09** 记录了作者遇到的问题。例如，工具连续失败时，可以暂时停用，以免助手一直重试。
 > - [规则 5 结构化错误返回](../../../resources/schema-design-cheatsheet.zh-Hans.md)（本项目的速查表）
 > - 更多教材看 [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
 
@@ -40,6 +40,12 @@ python starter.py
 <a id="path-banthropic云端比较"></a>
 ### 云端版（Anthropic、拿来比较）
 
+**预算提醒**　运行一次程序，可以先预留 US$0.10。[Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) 的[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)是每百万个输入 token 1 美元、每百万个输出 token 5 美元。
+
+估算一次请求的费用（美元），可以用 `(输入 token 数 × 1 + 输出 token 数 × 5) ÷ 1,000,000`。工具说明和系统提示也算输入。程序可能发送多次请求，总费用是这几次的总和。换模型时，单价也要跟着换。
+
+<small>模型 ID 与标准费率核对 · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
 $env:ANTHROPIC_API_KEY = "your-key"
@@ -47,8 +53,6 @@ python starter_anthropic.py
 ```
 
 macOS／Linux 把第二行换成 `export ANTHROPIC_API_KEY="your-key"`。
-
-预算：每次先预留 **$0.10**。实际费用按 `输入 tokens × $1 / 1,000,000 + 输出 tokens × $5 / 1,000,000` 计算，Tool Use 还会加入 prompt tokens；价格核查日：`2026-08-27`。
 
 预期看到（本地版，模型按建议重试了时）。程序显示繁体字：
 
@@ -93,7 +97,9 @@ python test_anthropic.py  # 测云端版 starter_anthropic.py
 |---|---|
 | 会不会按 `retry_hint` 重试 | 直接跑一次，看第一次失败后有没有再查 |
 | 一直失败时会不会停 | 把 `starter.py` 最下面的 `[True, False]` 改成五个 `True`，看它会老实说查不到，还是编一个天气 |
-| 分不分得出两种错误 | 把 `network timeout` 改成 `permission denied`，再拿掉 `retry_hint`，看它还会不会一直重试 |
+| 分不分得出两种错误 | 先改回 `[True, False]`，再把 `network timeout` 改成 `permission denied`，去掉 `retry_hint`，看它还会不会重试 |
+
+比较前两次运行的 `tool:` 记录。哪一次真的查到了 `temperature_c`？如果只看到错误，助手能根据什么报出气温？
 
 ## 想看更聪明的答案？
 

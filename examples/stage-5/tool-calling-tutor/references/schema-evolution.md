@@ -2,11 +2,11 @@
 
 > **繁體中文** | [简体中文](./schema-evolution.zh-Hans.md) | [English](./schema-evolution.en.md)
 
-> 同一個溫度轉換工具，分四步修好。Schema 幫模型填表，程式仍必須驗證每個值。
+> 這個溫度換算工具需要兩項資料，溫度和單位。下面用四步改寫工具規格（schema），讓模型知道怎麼填。程式仍要逐項檢查。
 
 ## Iteration 0：原始壞 schema
 
-```python
+```json
 {
     "name": "convert",
     "description": "Convert a value.",
@@ -22,11 +22,13 @@
 
 這份 schema 有四個問題：工作說不清楚、數字被當成文字、欄位可漏掉、單位寫法沒有限制。
 
-固定用「Convert 32 Celsius to Fahrenheit」測試，記錄：有沒有呼叫 tool、args 能不能解析、型別是否正確、必填欄位是否存在、值是否通過程式驗證。
+每次都問「Convert 32 Celsius to Fahrenheit」。記下模型有沒有呼叫工具、程式能不能讀出參數、型別和必填欄位是否正確，以及輸入是否通過檢查。
+
+接下來四步只摘錄要改的欄位，完整的 JSON 放在第 4 步後面。
 
 ## Iteration 1：說清楚何時使用
 
-```python
+```text
 "description": "Use this when the user asks to convert temperatures between Fahrenheit and Celsius."
 ```
 
@@ -34,7 +36,7 @@
 
 ## Iteration 2：使用正確型別
 
-```python
+```text
 "value": {
     "type": "number",
     "description": "Temperature value to convert"
@@ -45,7 +47,7 @@
 
 ## Iteration 3：標出必填欄位
 
-```python
+```text
 "required": ["value", "unit"]
 ```
 
@@ -53,7 +55,7 @@
 
 ## Iteration 4：限制可接受的值
 
-```python
+```text
 "unit": {
     "type": "string",
     "enum": ["celsius", "fahrenheit"],
@@ -63,7 +65,9 @@
 
 ### 最終 schema
 
-```python
+這是完整的工具規格。JSON 裡的 `additionalProperties` 設為 `false`，表示工具不接受規格以外的欄位。
+
+```json
 {
     "name": "convert_temperature",
     "description": "Use this when the user asks to convert temperatures between Fahrenheit and Celsius.",

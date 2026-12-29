@@ -9,7 +9,7 @@ Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool
 
 > 📚 **Start with the first weather lookup.** Read `error` and `retry_hint`, then check what the assistant did next.
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **For real failures, read the extra chapter Extra09 (the author's lessons learned, in Chinese only; one part covers pausing a tool that keeps failing)**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) describes real failures in **Extra09** (in Chinese). One example shows how to pause a tool after repeated failures so the assistant doesn’t keep retrying.
 > - [Rule 5 — structured error returns](../../../resources/schema-design-cheatsheet.en.md) (a cheatsheet in this repo)
 > - More resources: [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
@@ -40,6 +40,12 @@ Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 <a id="path-b-anthropic-cloud-comparison"></a>
 ### Cloud version (Anthropic, for comparison)
 
+**Budget** You can set aside US$0.10 per run. [Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) costs US$1 per million input tokens and US$5 per million output tokens at [standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
+
+To estimate one request in US dollars, use `(input tokens × 1 + output tokens × 5) ÷ 1,000,000`. Tool descriptions and system instructions count as input. One run may make several requests, so add up their costs. If you switch models, use the new rates.
+
+<small>Model ID and standard rates checked · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
 $env:ANTHROPIC_API_KEY = "your-key"
@@ -47,8 +53,6 @@ python starter_anthropic.py
 ```
 
 On macOS or Linux, replace the second line with `export ANTHROPIC_API_KEY="your-key"`.
-
-Budget: reserve **$0.10** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
 
 Expected output (local version, when the model follows the hint and retries). The program prints in Chinese, so this is a translation:
 
@@ -93,7 +97,9 @@ With only `"failed"`, the model cannot tell whether to retry or give up. Add an 
 |---|---|
 | Does it follow `retry_hint`? | Run it once and see whether it looks up the weather again after the first failure |
 | Does it stop when every try fails? | Change `[True, False]` near the bottom of `starter.py` to five `True` values. Does it admit that it could not find out, or make up the weather? |
-| Can it tell two kinds of errors apart? | Change `network timeout` to `permission denied` and remove `retry_hint`. Does it still keep retrying? |
+| Can it tell two kinds of errors apart? | Restore `[True, False]`, change `network timeout` to `permission denied` and remove `retry_hint`. Does it still retry? |
+
+Compare the `tool:` lines from the first two runs. Which run returned a `temperature_c` value? If every call failed, what evidence would the assistant have for reporting a temperature?
 
 ## Want smarter answers?
 

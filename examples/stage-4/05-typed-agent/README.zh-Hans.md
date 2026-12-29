@@ -9,7 +9,7 @@
 
 > 📚 **想学得更深？** 这里只示范重点。想看分章节的教材，可以接着读：
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**想看另一个例子，读第六章的 6.3 节：AgentScope 的狼人杀规定每个角色按固定格式回答**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **6.3 节** 用 AgentScope 做了一个狼人杀游戏。你可以看看程序怎么规定每个角色要用什么格式回答。
 > - [Pydantic AI 官方文档](https://ai.pydantic.dev/) + [Instructor library](https://github.com/567-labs/instructor)（另一个让模型按格式回答的库）
 > - 更多教材看 [C3 精选 Projects](../../../stages/04-agent-frameworks.zh-Hans.md#-精选-projects)
 
@@ -25,12 +25,12 @@ class AnswerWithConfidence(BaseModel):
     sources: list[str]
 ```
 
-Pydantic AI 把**格式检查**（schema validation）写进程序里。模型没按格式回答，就挡下来，或请它重答。它只检查格式，**不能证明答案内容是真的**。
+Pydantic AI 会做 **格式检查**（schema validation）。`test.py` 里有一题把 `confidence` 填成 `1.1`，超过上限 1，程序就会拦下来。要是填 `0.9`，却把台北写成另一个城市呢？**格式可以通过，城市名称还得自己核对。**
 
 <a id="怎么跑--两条路径"></a>
 ## 怎么跑 — 两种版本
 
-> ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 不要把这题的 Pydantic 需求与 CrewAI 练习混装。
+> ⚠️ **每个练习都需要单独的 Python 3.11 虚拟环境（`.venv`）。** 不同框架可能需要不同版本的依赖包。请只安装这道题的 `requirements.txt`，不要合并其他练习的依赖清单。
 
 <a id="path-a默认本机免费"></a>
 ### 本地版（默认、免费）
@@ -125,7 +125,7 @@ result = agent.run_sync(question)
 answer: AnswerWithConfidence = result.output # 已经通过检查
 ```
 
-**重点**：框架会把格式告诉模型，收到答案就检查，不合格就按设置重试。重试成功只代表格式对了。
+**重试成功，答案就一定对吗？** 框架会把格式告诉模型，收到答案后检查格式，必要时按设置重试。通过格式检查，还是不能证明答案正确。
 
 <a id="field-constraints"></a>
 ### 规定数字的范围（`Field`）
@@ -140,17 +140,19 @@ confidence: float = Field(ge=0.0, le=1.0, description="...")
 ### 格式不对就重试（`retries`）
 
 ```python
-Agent(..., retries=3) # 默认是 1，可以调
+Agent(..., retries=2) # 第一次回答后，最多再试 2 次
 ```
 
-格式不对时，Pydantic AI 会把错误消息交回给模型，请它重答。
+格式不对时，Pydantic AI 会把错误消息交回模型，请它重答。两个版本都用 `starter.py` 里的 `build_agent()`。想多给一次机会，可以把 `retries=2` 改成 `retries=3`。
 
 <a id="两个-path-观察重点"></a>
 ## 两种版本的观察重点
 
+示例只打印最后的答案。要比较第一次回答就符合格式的比例和实际重试次数，还需要另外记录每次请求。
+
 | 看什么 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
-| 第一次就按格式回答 | 用同一组题目测 | 用同一组题目测 |
+| 第一次回答就符合格式 | 用同一组题目测 | 用同一组题目测 |
 | 重试了几次 | 记下实际次数 | 记下实际次数 |
 | 信心分数在 0–1 之间 | Pydantic 会检查 | Pydantic 会检查 |
 | 来源是一份清单 | Pydantic 会检查 | Pydantic 会检查 |

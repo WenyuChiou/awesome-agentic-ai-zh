@@ -2,7 +2,7 @@
 
 > [繁體中文](./sdk-diff.md) | **简体中文** | [English](./sdk-diff.en.md)
 
-> 同一个 tool loop，外包装不同。先认清字段，再验证 model 提供的 args。
+> 同样是查天气，两种 SDK 记录工具请求和结果的字段不同。先看结果怎么配对，再看程序怎么检查参数。
 
 ## 先看差在哪里
 
@@ -13,6 +13,8 @@
 | Args | `call.input` 是 dict | `call.function.arguments` 是 JSON string |
 | Tool result ID | `tool_use_id` | `tool_call_id` |
 | 常见完成信号 | `stop_reason == "end_turn"` | `finish_reason == "stop"` |
+
+假设同时查台北和台中的天气，台中的结果先回来。怎么知道这条数据属于台中？每次请求都有自己的 `call.id`。可以对照下面两段程序。Anthropic 把它填进 `tool_use_id`，OpenAI 兼容版填进 `tool_call_id`。
 
 不同 provider 或版本可能增加其他值。使用前要查看当前官方文档，并保存原始 response 方便 debug。
 

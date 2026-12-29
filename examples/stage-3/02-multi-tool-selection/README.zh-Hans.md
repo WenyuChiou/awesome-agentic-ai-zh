@@ -9,14 +9,14 @@
 
 > 📚 **先看助手怎么选工具。** 找出三个工具的说明。哪一句让你知道该用 `calculator` 算这道题？
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**想多练工具调用，读第七章的 7.5 节（工具系统）**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **7.5 节** 介绍工具系统。想知道助手怎么从多个工具里选一个，可以从这里看起。
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use)（从一个工具、多个工具到同时调用，都有可以运行的 notebook）
 > - 更多教材看 [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
 
 
 ## 为什么这题重要
 
-问模型“明天有会议吗？”它会选搜索（`web_search`）、计算（`calculator`），还是查日历（`calendar_lookup`）？试着改写工具规格（Schema）中的名称（`name`）、说明（`description`）或参数（`parameters`），看看模型的选择有没有变。
+两个版本都先问“(19 × 42) − 8 等于多少？”模型有三个工具可选。它可以搜索（`web_search`）、计算（`calculator`）或查日历（`calendar_lookup`）。先看 `tool` 是不是 `calculator`，再看 `observation` 里的答案是不是 `790`。
 
 <a id="怎么跑--两条路径"></a>
 ## 怎么跑 — 两种版本
@@ -38,6 +38,12 @@ python starter.py
 <a id="path-banthropic云端比较"></a>
 ### 云端版（Anthropic、拿来比较）
 
+**预算提醒**　运行一次程序，可以先预留 US$0.05。[Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) 的[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)是每百万个输入 token 1 美元、每百万个输出 token 5 美元。
+
+估算一次请求的费用（美元），可以用 `(输入 token 数 × 1 + 输出 token 数 × 5) ÷ 1,000,000`。工具说明和系统提示也算输入。程序可能发送多次请求，总费用是这几次的总和。换模型时，单价也要跟着换。
+
+<small>模型 ID 与标准费率核对 · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
 $env:ANTHROPIC_API_KEY = "your-key"
@@ -45,8 +51,6 @@ python starter_anthropic.py
 ```
 
 macOS／Linux 把第二行换成 `export ANTHROPIC_API_KEY="your-key"`。
-
-预算：每次先预留 **$0.05**。实际费用按 `输入 tokens × $1 / 1,000,000 + 输出 tokens × $5 / 1,000,000` 计算，Tool Use 还会加入 prompt tokens；价格核查日：`2026-08-27`。
 
 预期看到（本地版）。程序显示繁体字：
 
@@ -57,6 +61,8 @@ macOS／Linux 把第二行换成 `export ANTHROPIC_API_KEY="your-key"`。
    observation: 790
 ✅ 练习 2 通过 — 你已用本机 qwen2.5:3b 跑通 multi-tool selection、$0/run
 ```
+
+换成“明天有会议吗？”会选哪个工具？先看 `test.py` 里的 `test_llm_selects_calendar`。这个测试模拟模型选了 `calendar_lookup`，查的是示例日程。想换题目，可以改 `starter.py` 或 `starter_anthropic.py`。文件末尾的 `assert` 也要跟着改。这道题要检查的是 `calendar_lookup`，原来的算式才用 `calculator`。
 
 <a id="不花钱验证程序逻辑mock-based"></a>
 ## 不花钱验证程序逻辑
