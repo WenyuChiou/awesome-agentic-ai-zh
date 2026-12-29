@@ -152,7 +152,7 @@ git commit -m "Add project rules"
 
 這些步驟可以存成 **Skill**。
 
-**① 建立技能檔案。** 在表中的 Skill 路徑下新增 `share-check` 資料夾。打開它，把下面這段存成 `SKILL.md`。
+**① 建立技能檔。** 先照表中的 Skill 路徑建好缺少的資料夾。再建 `share-check`，打開後把下文存成 `SKILL.md`。
 
 ```markdown
 ---

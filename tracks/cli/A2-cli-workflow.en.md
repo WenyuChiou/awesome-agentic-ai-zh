@@ -160,7 +160,7 @@ Before sharing `shopping-list`, check for missing files, private information and
 
 You can save these checks as a **Skill**.
 
-**① Create `share-check/SKILL.md`.** Inside the Skills folder from the table, create a `share-check` folder. Save the following text there as `SKILL.md`.
+**① Create `share-check/SKILL.md`.** Find your assistant’s Skills path in the table. Create any missing folders, then add a `share-check` folder. Open it and save the text below as `SKILL.md`.
 
 ```markdown
 ---

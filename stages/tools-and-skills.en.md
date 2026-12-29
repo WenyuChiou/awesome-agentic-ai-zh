@@ -16,7 +16,7 @@ With a **search tool**, the assistant can look up the store’s posted hours. To
 
 - Tell which tasks the assistant can do on its own, and which need a **tool**, a connected account or a question to you first.
 - Explain how a **connector** differs from **MCP** (Model Context Protocol).
-- Learn how to check and remove a saved preference.
+- Find and delete a preference you saved for practice. If **memory** is unavailable, paste your preference with the menu.
 - Use a checklist once, and see what it looks like saved as a **Skill**.
 
 ## 🚪 Entry requirements
@@ -265,7 +265,7 @@ All optional. Handy when you write a Skill or connect an account.
 
 - [ ] I can say what each task needs: checking the supermarket, reading the shopping list and buying eggs.
 - [ ] I can explain in one sentence how a connector differs from MCP.
-- [ ] I can check for a saved preference or paste it with the menu.
+- [ ] I can verify that the practice preference is gone or paste my preference with the menu.
 - [ ] The assistant followed the checklist, listed the eggs to buy and marked the green onions “Needs confirmation.”
 - [ ] I can use the grocery example to explain how memory, rules and Skills differ.
 

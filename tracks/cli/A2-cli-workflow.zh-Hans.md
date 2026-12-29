@@ -152,7 +152,7 @@ git commit -m "Add project rules"
 
 这些步骤可以保存为 **Skill**。
 
-**① 创建技能文件。** 在表中的 Skill 路径下新建 `share-check` 文件夹。打开它，把下面这段存为 `SKILL.md`。
+**① 创建技能文件。** 先按表中 Skill 路径建好缺少的文件夹。再建 `share-check`，打开后把下文存为 `SKILL.md`。
 
 ```markdown
 ---
