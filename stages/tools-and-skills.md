@@ -40,7 +40,7 @@
 <tr><td><strong>MCP（Model Context Protocol，模型上下文協定）</strong></td><td>不同電器可以用同一種插座。</td><td>助手和工具都採用這套規格，就有共同的溝通方式。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">偏好與規則</th><td><strong>記憶（Memory）</strong></td><td>朋友記得你不吃辣，炒菜就沒放辣椒。</td><td>助手記下你的口味，下次排菜單時就能參考。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle"><strong>偏好與規則</strong></th><td><strong>記憶（Memory）</strong></td><td>朋友記得你不吃辣，炒菜就沒放辣椒。</td><td>助手記下你的口味，下次排菜單時就能參考。</td></tr>
 <tr><td><strong>規則（Rules）</strong></td><td>冰箱上貼著「做菜前先洗手」。</td><td>希望每道食譜都用公克？可以寫在「自訂指示」裡。</td></tr>
 </tbody>
 <tbody>
@@ -189,7 +189,7 @@
 
 番茄夠用，不必買。蛋過期了，要重買 3 顆。蔥沒寫要多少，應該標「待確認」。
 
-**② 換道菜，怎麼沿用清單？** 支援 Agent Skills 的助手能讀取技能資料夾。`SKILL.md` 先寫名稱和使用時機，再列步驟。
+**② 換道菜，怎麼沿用清單？** 把步驟存進資料夾，方便不同助手讀取。這套共用格式叫 **Agent Skills**。`SKILL.md` 先寫名稱和使用時機，再列步驟。
 
 ```markdown
 ---

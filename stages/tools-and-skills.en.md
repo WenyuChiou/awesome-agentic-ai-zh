@@ -40,7 +40,7 @@ No need to memorize these. Start with the kitchen column, then come back when yo
 <tr><td><strong>MCP (Model Context Protocol)</strong></td><td>Different appliances fit the same outlet.</td><td>The assistant and the tool use a shared format to exchange information.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Preferences and settings</th><td><strong>Memory</strong></td><td>A friend remembers you avoid spicy food and leaves out the chilies.</td><td>The assistant can use a saved preference when you plan your next meal.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle"><strong>Preferences and rules</strong></th><td><strong>Memory</strong></td><td>A friend remembers you avoid spicy food and leaves out the chilies.</td><td>The assistant can use a saved preference when you plan your next meal.</td></tr>
 <tr><td><strong>Rules</strong></td><td>A note on the fridge says “Wash your hands before cooking.”</td><td>Want ingredient weights in grams every time? You can add that to your custom instructions.</td></tr>
 </tbody>
 <tbody>
@@ -50,7 +50,7 @@ No need to memorize these. Start with the kitchen column, then come back when yo
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Before acting</th><td><strong>Approval</strong></td><td>Your helper calls you before spending money on groceries.</td><td>Stops before ordering, sending or deleting, and waits for your OK.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">At a set time</th><td><strong>Schedule</strong></td><td>Set a timer on the rice cooker the night before.</td><td>If your assistant supports scheduling, you can set a grocery reminder for Thursday evenings.</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">At a set time</th><td><strong>Schedule</strong></td><td>Set the rice cooker at night and the rice is ready in the morning.</td><td>If your assistant supports scheduling, you can set a grocery reminder for Thursday evenings.</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Putting it all together</th><td><strong>Workflow</strong></td><td>Check the fridge, buy groceries, cook and serve, one step after another.</td><td>Passes the result of one step to the next, and stops where it should ask you.</td></tr>
@@ -212,7 +212,7 @@ At home:
 
 You have enough tomatoes, so there’s no need to buy any. The eggs have expired, so you need 3 new ones. The recipe doesn’t say how many green onions, so they should be marked “Needs confirmation.”
 
-**② How could you reuse the checklist for another meal?** An assistant that supports Agent Skills can read a folder containing `SKILL.md`. The file names the Skill, says when to use it and lists the steps.
+**② How could you reuse the checklist for another meal?** You can save the steps in a folder that compatible assistants can read. The shared format is called **Agent Skills**. The `SKILL.md` file names the Skill, says when to use it and lists the steps.
 
 ```markdown
 ---

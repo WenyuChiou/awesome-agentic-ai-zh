@@ -35,7 +35,7 @@ About 45 minutes. Saving files is free. When you ask the assistant to do the wor
 ## 🧩 Three core terms first
 
 - **One-off prompt** applies to this task, like “make it dinner for three tonight.”
-- **Project instructions** go in a file. One rule might ask the assistant to run tests after every recipe edit.
+- **Project instructions** are like kitchen rules. You can put “Run the tests after each code change” in the project’s rules file.
 - **Skill** is another word for a reusable routine. Like a recipe, it’s there when you need it. One Skill could check for missing files before sharing.
 
 ## 📚 Required reading
@@ -310,7 +310,7 @@ Optional · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-mo
 <a id="-self-check-before-stage-5"></a>
 ## ✅ Self-check before B4
 
-- [ ] I know I can specify tonight’s servings in chat, save the testing requirement as a project rule and keep the pre-sharing checks in a Skill.
+- [ ] I can find tonight’s headcount in the chat, the test command in the project rules and the checks to run before sharing in the Skill.
 - [ ] In a new chat, the assistant ran the tests on its own without me repeating the rules.
 - [ ] `share-check` found that `menu.txt` doesn’t exist, and it didn’t change any files.
 - [ ] The rules file and the Skill are both saved in Git.
