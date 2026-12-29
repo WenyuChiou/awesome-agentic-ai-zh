@@ -105,14 +105,14 @@ python starter_anthropic.py
 
 macOS／Linux 把第一行换成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`，粘贴密钥再按 Enter。屏幕不会显示你粘贴的字。
 
-云端调用可能使用额度或产生费用。运行前查看当天官方 pricing／usage 页面，设置自己能接受的上限；不要把 key 写进程序或 commit。
+云端练习可能会用掉额度或产生费用。可以先查看官方的价格和用量页面，定好预算。请别把密钥写进程序或提交到 Git。
 
 </details>
 
 <a id="-根据-stage-找范例"></a>
 ## 🧭 根据 Stage 找示例
 
-这里只列实际存在的文件夹；短练习仍会直接放在 Stage 章节中。
+先在表格左栏找你正在读的章节，再看右栏的文件夹。文件夹沿用早期编号，所以 C2 的代码在 `stage-6/`，C3 的代码在 `stage-4/`。**做 C3 时，每道题都要单独创建一个 Python 3.11 环境。** 有些短练习直接放在章节里。
 
 <div align="center" markdown="1">
 
@@ -164,7 +164,7 @@ macOS／Linux 把第一行换成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_
 
 </div>
 
-设计底线：每个 Python 练习都要能用离线测试检查固定逻辑；Skill 包由 repository 结构测试检查。starter 保持小；环境变量只放假 key 示例；真实模型行为用固定 eval 核对；不要关闭必要 hook 或 approval。
+**想补充示例吗？** 建议起始程序只放练习需要的部分。Python 的固定逻辑要能离线测试，Skill 包要通过项目的文件结构检查。环境变量示例只用假密钥。测试真实模型时，可以用固定题目比较结果。有些步骤会在指定时机自动执行（Hook）。请保留必要的 Hook 和批准步骤。
 
 <details markdown="1">
 <summary>展开 Windows 编码、贡献规则和故障排查</summary>

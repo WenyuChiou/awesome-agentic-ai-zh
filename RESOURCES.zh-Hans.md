@@ -15,7 +15,7 @@
 | 我现在想要…… | 从这里开始 |
 |:---|:---|
 | 从头学习 AI Agent | [Stage 0](stages/00-foundations.zh-Hans.md)<br>⭐⭐⭐⭐⭐ |
-| 分清模型怎么学会与怎么被使用 | [模型训练与调整指南](resources/model-training-guide.zh-Hans.md)<br>⭐⭐⭐⭐⭐ |
+| 了解模型怎么学习、怎么回答问题 | [模型训练与调整指南](resources/model-training-guide.zh-Hans.md)<br>⭐⭐⭐⭐⭐ |
 | 查一个不懂的词 | [术语表](resources/glossary.zh-Hans.md)<br>⭐⭐⭐⭐⭐ |
 | 选择一个 CLI Agent | [CLI 助手指南](resources/cli-agents-guide.zh-Hans.md)<br>⭐⭐⭐⭐ |
 | 把 Agent 接到外部工具 | [MCP／Skills 目录](resources/mcp-skills-catalog.zh-Hans.md)<br>⭐⭐⭐⭐⭐ |
@@ -26,13 +26,13 @@
 <a id="三个核心用语mcp--skills--plugins"></a>
 ## 🧩 三个核心词：MCP、Skill、Plugin
 
-**MCP**（Model Context Protocol，模型上下文协议）就像共用插座，让不同的 AI 应用程序用同一套规则连接数据和工具。这套协议是开放的。连上后能做什么，还要看服务器设置、账号权限，以及你同意了哪些操作。
+**MCP**（Model Context Protocol，模型上下文协议）是一套公开的连接规则。不同的 AI 助手都能用同样的方式连接数据和工具。连接后能做什么，还要看服务器设置、账号权限和你同意的操作。
 
-**Skill** 就像一份食谱，写下助手可以照着做的步骤。除了指令，还能附上脚本、模板和参考资料。每个产品存放和加载 Skill 的方式可能不同。
+一份 **Skill**（技能）列出助手可以反复照做的步骤，还能附上脚本、模板和参考资料。不同助手存放和读取技能的方式可能不同。
 
-**Plugin**：某个 host 提供的安装包，可以一起带入 Skill、命令、hook 或 MCP 设置；Plugin 不是 MCP 规范的一部分。
+有些助手可以安装 **Plugin**（插件），一次添加多项功能。插件可以包含技能、命令、遇到特定事件就执行的动作（hook）或 MCP 设置。MCP 规范没有规定插件格式，换个助手可能就得换一套插件。
 
-想亲手做一次，前往 [B4](stages/05-claude-code-ecosystem.zh-Hans.md)。想先分清 App／Connector、CLI Agent 与 MCP Server，查看 [CLI 助手指南](resources/cli-agents-guide.zh-Hans.md)。
+想让助手按照你的习惯回复客户的改期邮件，先试 [A3](branches/for-everyday-users.zh-Hans.md#make-a-skill)。想接入工具，跟着 [B4](stages/05-claude-code-ecosystem.zh-Hans.md) 做一次。想比较 App／Connector、CLI Agent 和 MCP Server，请看 [CLI 助手指南](resources/cli-agents-guide.zh-Hans.md)。
 
 ## 📚 五个安全起点
 
@@ -43,14 +43,14 @@
 | 起点 | 先学什么 |
 |:---|:---|
 | [Official MCP Registry](https://registry.modelcontextprotocol.io/)<br>⭐⭐⭐⭐⭐ | 找已发布的 MCP Server；安装前仍要检查维护者、权限和来源 |
-| [servers](https://github.com/modelcontextprotocol/servers)<br>⭐⭐⭐⭐⭐ | 看 MCP 功能如何实现；这是教学用 reference implementations，不等于 production 推荐 |
+| [servers](https://github.com/modelcontextprotocol/servers)<br>⭐⭐⭐⭐⭐ | 看 MCP 服务器如何工作。这些是教学示例，正式上线前仍需另行评估 |
 | [skills](https://github.com/anthropics/skills)<br>⭐⭐⭐⭐⭐ | 看 Agent Skill 的文件夹、指令和资源如何组合 |
-| [github-mcp-server](https://github.com/github/github-mcp-server)<br>⭐⭐⭐⭐⭐ | 通过官方实现了解 OAuth、工具组和 repository 权限 |
+| [github-mcp-server](https://github.com/github/github-mcp-server)<br>⭐⭐⭐⭐⭐ | 看官方示例如何用 OAuth 授权、选择工具和管理代码库权限 |
 | [hello-agents](https://github.com/datawhalechina/hello-agents)<br>⭐⭐⭐⭐⭐ | 用中文教材系统学习 Agent 原理和实现 |
 
 </div>
 
-> ⚠️ **先少给钥匙**：MCP Server 可能读取、创建、发送或删除真实数据。先用只读、最小权限和测试 workspace；write、send、delete 前保留 **Human Approval（人工批准）**。
+> ⚠️ **先限制读取范围**。MCP Server 可能读取、创建、发送或删除真实数据。先在测试环境中，只开放必要的只读权限（read-only）。每次写入、发送或删除前，都要先获得 **Human Approval（人工批准）**。
 
 <a id="daily-tool-integrations"></a>
 <a id="接日常工具常用-mcp-server--skill"></a>

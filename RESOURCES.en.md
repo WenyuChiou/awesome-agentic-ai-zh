@@ -15,7 +15,7 @@ You do not need to read the whole list. Pick the task you want to do now:
 | I want to… | Start here |
 |:---|:---|
 | Learn AI agents from the beginning | [Stage 0](stages/00-foundations.en.md)<br>⭐⭐⭐⭐⭐ |
-| Understand how models learn and how they are used | [Model training guide](resources/model-training-guide.en.md)<br>⭐⭐⭐⭐⭐ |
+| Understand how models learn and answer questions | [Model training guide](resources/model-training-guide.en.md)<br>⭐⭐⭐⭐⭐ |
 | Look up an unfamiliar term | [Glossary](resources/glossary.en.md)<br>⭐⭐⭐⭐⭐ |
 | Choose a CLI agent | [CLI agents guide](resources/cli-agents-guide.en.md)<br>⭐⭐⭐⭐ |
 | Connect an Agent to external tools | [MCP / Skills catalog](resources/mcp-skills-catalog.en.md)<br>⭐⭐⭐⭐⭐ |
@@ -26,13 +26,13 @@ You do not need to read the whole list. Pick the task you want to do now:
 <a id="three-core-terms-mcp--skills--plugins"></a>
 ## 🧩 Three core terms: MCP, Skill, and Plugin
 
-**MCP (Model Context Protocol)** is an open standard that lets AI apps connect to data and tools. Think of it as a shared socket. What the app can do depends on the server settings, account permissions and the actions you approve.
+**MCP (Model Context Protocol)** is an open standard that lets different AI assistants connect to data and tools in the same way. What an assistant can do depends on server settings, account permissions and the actions you approve.
 
-A **Skill** is like a recipe an assistant can follow again. Along with the instructions, it can include scripts, templates and references. Each product may store and load Skills differently.
+A **Skill** lists steps an assistant can follow again. It can also include scripts, templates and references. Assistants may store and load Skills differently.
 
-**Plugin**: an installable package provided by a host. It may bundle Skills, commands, hooks, or MCP configuration; Plugins are not part of the MCP specification.
+Some assistants let you install a **Plugin** to add several features at once. It can include Skills, commands, actions that run when an event occurs (hooks), or MCP settings. MCP does not define a plugin format, so another assistant may need a different plugin.
 
-For a hands-on example, go to [B4](stages/05-claude-code-ecosystem.en.md). To separate Apps / Connectors, CLI Agents, and MCP Servers, see the [CLI agents guide](resources/cli-agents-guide.en.md).
+Try [A3](branches/for-everyday-users.en.md#make-a-skill) to reply in your own style when a customer asks to reschedule. Follow [B4](stages/05-claude-code-ecosystem.en.md) to connect a tool. To compare Apps, Connectors, CLI Agents and MCP Servers, see the [CLI agents guide](resources/cli-agents-guide.en.md).
 
 ## 📚 Five safe starting points
 
@@ -43,14 +43,14 @@ Start with official entry points or complete learning materials, then evaluate c
 | Starting point | Learn first |
 |:---|:---|
 | [Official MCP Registry](https://registry.modelcontextprotocol.io/)<br>⭐⭐⭐⭐⭐ | Find published MCP Servers; still check the maintainer, permissions, and source |
-| [servers](https://github.com/modelcontextprotocol/servers)<br>⭐⭐⭐⭐⭐ | See educational reference implementations; they are not a production recommendation |
+| [servers](https://github.com/modelcontextprotocol/servers)<br>⭐⭐⭐⭐⭐ | See how MCP servers work. Evaluate these teaching examples before using them in production. |
 | [skills](https://github.com/anthropics/skills)<br>⭐⭐⭐⭐⭐ | See how Agent Skill folders, instructions, and resources fit together |
-| [github-mcp-server](https://github.com/github/github-mcp-server)<br>⭐⭐⭐⭐⭐ | Learn OAuth, tool groups, and repository permissions from an official implementation |
+| [github-mcp-server](https://github.com/github/github-mcp-server)<br>⭐⭐⭐⭐⭐ | See how to authorize access with OAuth, choose tools and control repository permissions |
 | [hello-agents](https://github.com/datawhalechina/hello-agents)<br>⭐⭐⭐⭐⭐ | Learn Agent principles and implementation chapter by chapter, in Chinese or English |
 
 </div>
 
-> ⚠️ **Start with fewer keys**: an MCP Server may read, create, send, or delete real data. Begin with read-only access, least privilege, and a test workspace; keep **Human Approval** before write, send, or delete actions.
+> ⚠️ **Limit read access first.** An MCP Server may read, create, send or delete real data. Start in a test workspace with only the read-only access you need. Require **Human Approval** before each write, send or delete action.
 
 <a id="daily-tool-integrations"></a>
 <a id="daily-tool-integrations-mcp-servers--skills"></a>

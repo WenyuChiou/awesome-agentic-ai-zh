@@ -56,7 +56,7 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">學了什麼</th><td><strong>Course（課程）</strong></td><td>一系列影片、文章和練習。</td><td>先看會做出什麼作品。上完課不一定有證書。</td></tr>
 <tr><td><strong>Certificate of Completion（完成證書）</strong></td><td>你完成了指定內容。</td><td>它不等於學位，也不能單憑它判斷你能否讓系統上線。</td></tr>
-<tr><td><strong>Skill Badge（技能徽章）</strong></td><td>平台記錄你練過的技能。</td><td>看取得徽章要做哪項任務。</td></tr>
+<tr><td><strong>Skill Badge（技能徽章）</strong></td><td>平台頒給學員的徽章，記錄你練過什麼。</td><td>看取得徽章要完成哪項任務。助手用的 Skill 則是一組做事步驟。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">修課或考試</th><td><strong>Professional Certificate（專業課程證書）</strong></td><td>學校或平台在你修完一系列課程後頒發。</td><td>通常不等於學位或執照。</td></tr>
@@ -91,7 +91,7 @@
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="144">中文供應商路線</th><td><div data-field="entry"><strong><a href="https://www.nvidia.cn/training/certification/generative-ai-llm-learning-path/">NVIDIA — 代理式 AI 中文學習路徑</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>語言與費用：</strong> 簡體中文；有免費自學資源，部分自學與講師帶領的課程需付費</div><div data-field="outcome"><strong>學習或實作：</strong> 依序學 RAG Agent、Agentic AI 應用、評估與 production deployment。</div></td><td><div data-field="limits"><strong>證書／限制：</strong> 部分課程授予 DLI 培訓證書；價格與排課依官方頁，且內容偏 NVIDIA stack。</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://edu.aliyun.com/certification/cldm02">阿里雲 — 基於百煉平台構建智能體應用</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="cost"><strong>語言與費用：</strong> 簡體中文；目前可免費啟用</div><div data-field="outcome"><strong>學習或實作：</strong> 透過百煉平台設定 Agent 與工作流程，練習智能體編排，再連到網站、釘釘等場景。</div></td><td><div data-field="limits"><strong>證書／限制：</strong> 完成學習與考試後領 Clouder 證書；需符合官方列出的身分文件條件，且綁百煉平台。</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://edu.aliyun.com/certification/cldm02">阿里雲 — 基於百煉平台構建智能體應用</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="cost"><strong>語言與費用：</strong> 簡體中文；目前可免費啟用</div><div data-field="outcome"><strong>學習或實作：</strong> 在百煉設定助手，安排它先做什麼、接著做什麼，再把流程接到網站或釘釘。</div></td><td><div data-field="limits"><strong>證書／限制：</strong> 完成學習與考試後領 Clouder 證書；需符合官方列出的身分文件條件，且綁百煉平台。</div></td></tr>
   </tbody>
 </table>
 </div>
@@ -117,7 +117,7 @@
 
 看一下小林那一行。訂會議室的期限應該是 **未定**。如果助手填了週五，請它找出原文哪一句提過這個期限。
 
-**用現成助手**　留下原文、清單和你改過的地方。到 [A3](../branches/for-everyday-users.md#make-a-skill) 把它做成 Skill，下次換一則訊息再試。
+**用現成助手**　留下原文、清單和你改過的地方。參考 [A3 回覆改期信的例子](../branches/for-everyday-users.md#make-a-skill)，把整理清單的步驟寫成技能（Skill），換一份會議紀錄再試。
 
 **自己開發**　保留程式或操作示範。先在 [C1](../stages/03-tool-use-and-hello-agent.md) 接工具，到 [C3](../stages/04-agent-frameworks.md) 安排步驟，再用 [C4](../stages/07-multi-agent-production.md) 的評測（Eval）檢查助手會不會亂填期限。
 

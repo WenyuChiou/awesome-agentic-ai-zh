@@ -56,7 +56,7 @@ This table keeps names consistent across Stages. General readers do not need to 
 <tr><td>Graph Engineering</td><td>Workflow Graph engineering</td><td>C3 / C4</td></tr>
 <tr><td>Tool Use</td><td>Using tools</td><td>C1</td></tr>
 <tr><td>Function Calling</td><td>Function / tool calling</td><td>C1</td></tr>
-<tr><td>Tool Schema</td><td>Tool description card</td><td>C1</td></tr>
+<tr><td>Tool Schema</td><td>Tool input rules</td><td>C1</td></tr>
 <tr><td>Tool Call</td><td>Tool request</td><td>C1</td></tr>
 <tr><td>Tool Result</td><td>Tool result</td><td>C1</td></tr>
 <tr><td>Structured Output</td><td>Machine-readable output</td><td>C1</td></tr>
@@ -243,7 +243,7 @@ An **Agentic Workflow** is a process you design yourself, where AI decides some 
 
 ### Tool Schema
 
-A **Tool Schema** is a tool description card with its name, purpose, input fields, types, and required values. A schema constrains format, but it cannot prove that model-supplied content is safe or true.
+A **Tool Schema** lists a tool’s name, purpose, input types and required fields. A weather tool may require a city and allow a choice of units. Valid inputs can still be false or unsafe.
 
 ### Tool Call
 
@@ -357,7 +357,7 @@ A **Permission** decides what the assistant can see and change. Turn on only wha
 
 ### Rules
 
-**Rules** are things to follow every time, such as giving amounts in grams. Write them in the settings once.
+**Rules** tell the assistant what to do each time. Try adding “Use grams for ingredients” to custom instructions.
 
 ### Schedule
 
@@ -367,7 +367,7 @@ A **Schedule** runs a task at a set time, such as a grocery reminder every Thurs
 
 ### MCP (Model Context Protocol)
 
-**MCP** is a plug standard many connectors share. It links AI applications to outside data and tools. A Server may expose **Prompts**, **Resources**, and **Tools**, while the Host / Client decides presentation, consent, and transport. Use the <a href="https://modelcontextprotocol.io/specification">current specification</a> for fields, transports, and security rules.
+Many connectors use **MCP** to link assistants to data and tools. A Server can offer **Prompts**, **Resources** and **Tools**. The Host and Client shape display, consent and transport. See the <a href="https://modelcontextprotocol.io/specification">current specification</a> for fields, transports and security rules.
 
 📍 Start with [Stage 3](../stages/tools-and-skills.en.md). To set it up yourself: [5.2 in B4](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation)
 
@@ -379,17 +379,17 @@ A **Schedule** runs a task at a set time, such as a grocery reminder every Thurs
 
 ### Skills / SKILL.md
 
-A **Skill** supplies instructions on demand. The [Agent Skills specification](https://agentskills.io/specification) requires a folder with `name` and `description` in the `SKILL.md` frontmatter. Check permissions, scripts and supporting files before installing.
+A **Skill** gives an assistant steps to follow when needed. The [Agent Skills specification](https://agentskills.io/specification) requires `name` and `description` at the top of `SKILL.md` in the Skill folder. Check permissions, scripts and attachments before installing.
 
-📍 See [the example in Stage 3](../stages/tools-and-skills.en.md#step-card), then make one in [B3](../tracks/cli/A2-cli-workflow.en.md)
+📍 Try [A3’s rescheduling email](../branches/for-everyday-users.en.md#make-a-skill) or the [Stage 3 example](../stages/tools-and-skills.en.md#step-card). Write `SKILL.md` in [B3](../tracks/cli/A2-cli-workflow.en.md).
 
 ### One-off Prompt
 
-A **One-off Prompt** is an instruction used only for the current task. Put rules that apply every time in Project Instructions, and turn a repeated workflow into a Skill.
+“Cook for three tonight” is a **One-off Prompt**. In B3’s shopping app, “Test every recipe change” belongs in Project Instructions. Save reusable steps as a Skill.
 
 ### Plugin / Marketplace
 
-A **Plugin** packages components such as Skills, commands, hooks, or MCP configuration for distribution; a **Marketplace** is a catalog for finding and installing those packages.
+A **Plugin** bundles Skills, commands, event triggers (hooks) or MCP settings. Find and install plugins in a **Marketplace**.
 
 ### Slash Command
 

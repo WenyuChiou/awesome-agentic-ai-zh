@@ -421,6 +421,36 @@ def test_output_contract_and_review_routing_fail_closed(page: Path) -> None:
     assert namespace["should_continue"](passed) == "done"
 
 
+# The review step receives the summary but has no paper to verify it against.
+SOURCE_REMINDERS = {
+    "zh-TW": "仍要核對原文",
+    "zh-Hans": "仍要核对原文",
+    "en": "still check the source",
+}
+
+
+@pytest.mark.parametrize("locale,page", PAGES.items())
+def test_summary_review_reminds_readers_to_check_the_source(locale: str, page: Path) -> None:
+    namespace = stage4_contract_namespace(read(page))
+    namespace["llm"] = SimpleNamespace(invoke=lambda prompt: SimpleNamespace(content="PASS"))
+    result = namespace["reflect"](
+        {"messages": [SimpleNamespace(type="ai", content=VALID_SUMMARY)], "revisions": 0}
+    )
+    assert result["review_verdict"] == "PASS"
+    assert SOURCE_REMINDERS[locale] in result["messages"][0].content
+
+
+@pytest.mark.parametrize("page", PAGES.values())
+def test_initial_draft_counts_towards_the_two_review_limit(page: Path) -> None:
+    namespace = stage4_contract_namespace(read(page))
+    draft = [SimpleNamespace(type="ai", content="missing labels")]
+    first = namespace["reflect"]({"messages": draft, "revisions": 0})
+    assert namespace["should_continue"](first) == "agent"
+    second = namespace["reflect"]({"messages": draft, "revisions": first["revisions"]})
+    assert second["revisions"] == 2
+    assert namespace["should_continue"](second) == "needs_review"
+
+
 @pytest.mark.parametrize("page", PAGES.values())
 def test_observability_emits_safe_root_metadata_and_traces_the_current_agent(page: Path) -> None:
     events = {"propagated": [], "agent_calls": [], "span_updates": []}

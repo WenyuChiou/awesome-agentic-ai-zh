@@ -143,8 +143,6 @@ Do not install MCP just because you see it. First ask whether an in-service App/
 5. [Model Context Protocol — Registry](https://modelcontextprotocol.io/registry/about): the official list of MCP Servers, still in preview. A listing means the name was checked. It doesn’t mean the code is safe.
 6. [Zapier — Classic Zaps quick start guide](https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide): triggers, actions, testing, and publishing.
 
-**Optional · Gemini agent for business** runs multi-step tasks from Google Workspace. For example, ask it to gather action items from Gmail into Sheets for you to check. The global rollout began on 2026-12-09 and timing varies by account and organization. **Minis**, configurable agents for repeated tasks, are still in preview. ([Google Cloud documentation](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)) <small>Access checked · 2026-12-11 UTC</small>
-
 <a id="curated-projects"></a>
 ## ⭐ Curated tools, projects, and official entry points
 Stars rate how useful each one is for learning. They aren’t GitHub stars. Ask an administrator before using a cloud service; self-hosted tools still need updates, backups, permissions, and data-flow checks.
@@ -167,6 +165,10 @@ Stars rate how useful each one is for learning. They aren’t GitHub stars. Ask 
 
 <a id="workflows-you-can-build-by-frequency"></a>
 ## 🧪 More uses in office work
+
+**Optional · Gemini agent for business** runs multi-step tasks from Google Workspace. For example, ask it to gather action items from Gmail into Sheets for you to check. The global rollout began on 2026-12-09 and timing varies by account and organization. **Minis**, configurable agents for repeated tasks, are still in preview. ([Google Cloud documentation](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent))
+
+<small>Access checked · 2026-12-11 UTC</small>
 
 <details markdown="1"><summary>Advanced office workflows and product-manager use</summary>
 
@@ -193,7 +195,7 @@ Stars rate how useful each one is for learning. They aren’t GitHub stars. Ask 
 <details markdown="1"><summary>🧯 Alternatives and troubleshooting</summary>
 
 - Missing data: check that you can open the Source yourself. Then check the account, date range, sync and admin settings.
-- Duplicate tasks: check whether the workflow’s own action fires the trigger again. Add a unique ID or a deduplication rule.
+- Did processing the same notes twice give Lin two tasks to prepare the FAQs? Compare the owner, task and, if available, the meeting date or unique ID. Ask someone to confirm if you’re unsure. For automated tasks, check whether the action of adding a task fires the same trigger again.
 - Invented Owner / Due date: require a Source sentence on every row. If something is missing, write Needs confirmation.
 - Unsure about MCP: start with the App / Connector inside the service. Consider an MCP Server only when no ready-made connection does the job.
 - Self-hosting is too much work: start with a cloud service your organization has approved. Self-hosting is not a shortcut to privacy or security.

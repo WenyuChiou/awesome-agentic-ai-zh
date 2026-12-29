@@ -103,13 +103,13 @@ python starter_anthropic.py
 
 On macOS or Linux, replace the first line with `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`, paste the key, and press Enter. Nothing shows on screen.
 
-A cloud call may use quota or create charges. Before running it, check the current official pricing/usage page and set a limit you accept. Never put a key in source code or a commit.
+Cloud exercises may use credits or cost money. Check current prices and usage on the provider’s site and set a budget first. Keep keys out of code and commits.
 
 </details>
 
 ## 🧭 Find examples by Stage
 
-This table lists folders that actually exist. Short exercises still live directly inside their Stage pages.
+Find your chapter in the left column, then look up its folder on the right. The folders still use the old numbering. C2 is in `stage-6/` and C3 is in `stage-4/`. **Use a separate Python 3.11 environment for each C3 exercise.** Some short exercises are in the chapters themselves.
 
 <div align="center" markdown="1">
 
@@ -161,7 +161,7 @@ Open that exercise's `README` first. File names change with the lesson, so a fol
 
 </div>
 
-Design baseline: every Python exercise must check its fixed logic with an offline test; repository structure tests check the Skill package. Keep starters small; use fake keys in examples; check real model behavior with fixed evals; never disable required hooks or approvals.
+**Adding an example?** Keep the starter small. Test deterministic Python logic offline and check Skill packages with the repository’s structure tests. Use dummy keys in environment variable examples. Compare live model responses on a fixed set of cases. Hooks run automatically at specific points in a workflow. Keep required hooks and approvals in place.
 
 <details markdown="1">
 <summary>Expand Windows encoding, contribution rules, and troubleshooting</summary>

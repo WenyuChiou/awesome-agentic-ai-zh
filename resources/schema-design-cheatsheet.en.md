@@ -45,10 +45,15 @@ LLMs are loose with `type: string` and pass arbitrary text. Tighten where possib
 
 ### Rule 3: Be careful with `required` vs optional
 
-- In ordinary JSON Schema, `required` lists fields without which execution cannot proceed.
+- In JSON Schema, `required` lists fields that must be present. The rules for each field determine whether its value can be `null`.
 - A default does not mean the provider will fill it for you; the program must apply defaults explicitly.
-- **OpenAI strict mode is an exception**: every property must be listed in `required`; truly optional fields use a type that includes `null`, with `additionalProperties: false`.
-- Anthropic, Ollama, and other compatible endpoints support strict mode differently; do not treat one provider’s rule as universal.
+- In the **OpenAI strict mode** setup here, list every field in `properties` under `required` and set `additionalProperties: false`. To let the user leave a value unspecified, include `null` in its `type`.
+- Strict mode support varies across Anthropic, Ollama and other compatible services. Check the rules for the service you use.
+
+Suppose this strict weather tool requires both `city` and `unit`, and allows `null` for `unit`. Which input is valid?
+
+- `{"city":"Taipei","unit":null}` works. The field is present, but the user didn’t specify a unit.
+- `{"city":"Taipei"}` fails. The `unit` field is missing.
 
 ```python
 # Bad: timezone listed as required → LLM invents "Asia/Taipei" even if not mentioned
@@ -151,10 +156,10 @@ This JSON shape is an application convention, not a mandatory format for every A
 
 ## Schema evolution tips
 
-- Before adding a param, check provider rules: ordinary schemas can add an optional field with a default; OpenAI strict mode requires listing it in `required` and using `null` to represent omission
+- Check the service’s rules before adding a parameter. Ordinary schemas allow an optional field with a default. In the strict setup above, keep the field in `required` and use `null` for an unspecified value if the schema allows it.
 - Changing a param's meaning → ship a new tool (`get_weather_v2`), deprecate the old one before removing
 - Changes to `description` → rerun the same eval; do not assume a small text change has no behavioral effect
-- Before production: use [promptfoo](https://github.com/promptfoo/promptfoo) to eval "does the LLM pick the right tool on 5-10 typical queries"
+- Before launch, try 5 to 10 typical questions in [promptfoo](https://github.com/promptfoo/promptfoo) and check whether the model picks the right tool.
 
 ---
 
@@ -162,6 +167,6 @@ This JSON shape is an application convention, not a mandatory format for every A
 
 - [Anthropic — Define Tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) — official schema and description guidance
 - [Anthropic — Handle Tool Calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) — Tool Result and `is_error`
-- [OpenAI — Function Calling](https://developers.openai.com/api/docs/guides/function-calling) — strict mode and function schema specification
+- [OpenAI — Function Calling](https://developers.openai.com/api/docs/guides/function-calling) covers how to define a function’s inputs and what strict mode checks.
 - [C1 — Tool Use & Your First Agent Loop](../stages/03-tool-use-and-hello-agent.en.md) — main exercises
-- [B4, section 5.2 — MCP foundation](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation) — MCP servers also use tool schemas, but host, permissions, and protocol layers differ
+- [B4 5.2 — MCP basics](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation) also uses tool schemas. With an MCP server, compare the host application, how permissions work and how data is exchanged.

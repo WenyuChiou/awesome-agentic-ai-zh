@@ -373,7 +373,7 @@ This is a small learning project.
 
 A **Skill** is a folder with a name, when to use it and what to do, so you can use it again. It does not block risky actions.
 
-First action: create `.claude/skills/hello-skill/SKILL.md`.
+Create `.claude/skills/hello-skill/SKILL.md`. Check two things separately. Is the reply bilingual? Does the log show that `hello-skill` ran?
 
 <details markdown="1">
 <summary>View a directly copyable SKILL.md</summary>
@@ -386,12 +386,16 @@ description: When the user explicitly asks for a greeting, reply in two language
 
 When the user asks for a greeting:
 
-1. Say hello once in Traditional Chinese.
-2. Say hello once in English.
+1. Greet the user in Traditional Chinese.
+2. Greet them again in English.
 3. Do not read files, use the network, or run other tools.
 ```
 
-Open `claude` in that project and enter “Please say hello.” Seeing both languages, with no extra actions, means you are done.
+Open `claude` in this project and enter “Please greet me.” Check that the greeting comes first in Traditional Chinese and then in English, with no extra actions.
+
+Look for `hello-skill` in the activity log for that request. If the tool shows no log, record only whether the reply matched your expectations. The reply alone can’t tell you which Skill ran.
+
+Try another request, such as “Please greet my new colleague.”
 
 For fuller responsibility boundaries, see [B4 5.3 — Skills](../stages/05-claude-code-ecosystem.en.md#53--skills-on-demand-procedure-cards); for more examples, see the [Cookbook](cookbook.en.md).
 

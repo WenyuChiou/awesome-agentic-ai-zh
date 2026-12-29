@@ -56,7 +56,7 @@
 <tr><td>Graph Engineering</td><td>Workflow Graph 工程</td><td>C3／C4</td></tr>
 <tr><td>Tool Use</td><td>工具使用</td><td>C1</td></tr>
 <tr><td>Function Calling</td><td>函式／工具呼叫</td><td>C1</td></tr>
-<tr><td>Tool Schema</td><td>工具綱要／工具說明卡</td><td>C1</td></tr>
+<tr><td>Tool Schema</td><td>工具規格</td><td>C1</td></tr>
 <tr><td>Tool Call</td><td>工具請求</td><td>C1</td></tr>
 <tr><td>Tool Result</td><td>工具結果</td><td>C1</td></tr>
 <tr><td>Structured Output</td><td>結構化輸出</td><td>C1</td></tr>
@@ -247,7 +247,7 @@
 
 ### Tool Schema（工具綱要）
 
-**Tool Schema** 是工具說明卡，列出名稱、用途、輸入欄位、型別與必填條件。Schema 可以限制格式，但不能保證模型給的內容安全或真實。
+查天氣時，城市必填，溫度單位可以選填。**Tool Schema**（工具規格）列出工具名稱、用途、輸入欄位、資料型別和哪些欄位必填。它能限制格式，無法保證模型填的內容安全或正確。
 
 ### Tool Call（工具請求）
 
@@ -363,7 +363,7 @@
 
 ### Rules（規則）
 
-**Rules** 是每次都要遵守的事，例如份量一律用公克。寫進設定一次，不用每次提醒。
+**Rules（規則）** 是你希望助手每次都遵守的做法。例如，你可以把「食材重量都用公克表示」寫進自訂指示。
 
 ### Schedule（排程）
 
@@ -373,7 +373,7 @@
 
 ### MCP（Model Context Protocol）
 
-**MCP** 是很多連接器背後共用的接頭規格，讓 AI 應用接上外部資料與工具。Server 可提供 **Prompts**、**Resources** 與 **Tools**；Host／Client 決定如何呈現、授權與傳遞。完整欄位、transport 與安全規則以<a href="https://modelcontextprotocol.io/specification">現行規格</a>為準。
+許多連接器都用 **MCP** 這套規格，讓 AI 助手連接外部資料和工具。伺服器（Server）可以提供提示範本（**Prompts**）、資料（**Resources**）和工具（**Tools**）。使用者看到什麼、如何授權和傳輸資料，還要看主程式（Host）和用戶端（Client）的設計。欄位、傳輸方式和安全規則可查<a href="https://modelcontextprotocol.io/specification">現行規格</a>。
 
 📍 先看 [Stage 3](../stages/tools-and-skills.md)，要自己設定再看 [B4 的 5.2](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)
 
@@ -385,17 +385,17 @@
 
 ### Skills / SKILL.md
 
-**Skill** 是需要時才讀取的操作指引。依 [Agent Skills 規格](https://agentskills.io/specification)，技能資料夾的 `SKILL.md` 開頭須有 `name` 和 `description`。安裝前先查權限、腳本與附件。
+**Skill**（技能）把一件事的做法寫成步驟，助手需要時才讀取。依 [Agent Skills 規格](https://agentskills.io/specification)，技能資料夾的 `SKILL.md` 開頭須有 `name` 和 `description`。安裝前先查權限、腳本與附件。
 
-📍 先看 [Stage 3 的例子](../stages/tools-and-skills.md#step-card)，再到 [B3](../tracks/cli/A2-cli-workflow.md) 自己做一個
+📍 看 [A3 怎麼回覆改期信](../branches/for-everyday-users.md#make-a-skill)，或看 [Stage 3 的例子](../stages/tools-and-skills.md#step-card)。想自己寫 `SKILL.md`，請看 [B3](../tracks/cli/A2-cli-workflow.md)。
 
 ### One-off Prompt（單次提示）
 
-**One-off Prompt** 是只服務眼前任務的一次性交代。每次都要遵守的規則放 Project Instructions；重複使用的流程才整理成 Skill。
+「今晚改成三人份」只適用今天這一餐，這就是 **One-off Prompt（單次提示）**。在 B3 的購物清單程式裡，「每次改食譜都要重跑測試」就適合寫進專案規則（Project Instructions）。想重複用一整套步驟，可以整理成 Skill。
 
 ### Plugin / Marketplace
 
-**Plugin** 是把 Skills、commands、hooks 或 MCP 設定等元件包在一起的發布單位；**Marketplace** 是找到與安裝這些套件的目錄。
+**Plugin**（外掛）可一次安裝技能、指令、事件發生時自動執行的動作（hook）或 MCP 設定。你可以到 **Marketplace**（外掛市集）找外掛並安裝。
 
 ### Slash Command
 

@@ -45,10 +45,15 @@ LLM 對 `type: string` 自由度高、容易亂傳。能用窄型別就用：
 
 ### 規則 3：required vs optional 分清楚
 
-- 一般 JSON Schema 中，`required` 列出少了就不能執行的欄位。
+- 在一般 JSON Schema 裡，`required` 列出一定要出現的欄位。欄位能不能填 `null`，要看這個欄位的規格。
 - 有預設值不代表供應商一定會替你填值；程式要明確套用 default。
-- **OpenAI strict mode 是例外**：properties 全部要列入 `required`，真正可選的欄位用包含 `null` 的 type 表示，並設定 `additionalProperties: false`。
-- Anthropic、Ollama 與其他 compatible endpoint 的 strict 支援不同；不要把一家規則當成通用規格。
+- 這裡用的是 **OpenAI strict mode**。`properties` 中的每個欄位都要列入 `required`。還要設定 `additionalProperties: false`。如果允許使用者不指定某個值，就讓該欄位的 `type` 包含 `null`。
+- Anthropic、Ollama 和其他相容服務對嚴格模式的支援各有不同，使用前請查各自的規格。
+
+沿用查天氣的工具。假設這次的嚴格設定要求 `city` 和 `unit` 都要出現，也允許 `unit` 的值是 `null`。下面兩筆資料，哪一筆符合規格？
+
+- `{"city":"Taipei","unit":null}` 符合規格。`unit` 有出現，使用者沒指定單位。
+- `{"city":"Taipei"}` 不符合規格。整個 `unit` 欄位都不見了。
 
 ```python
 # 壞：把 timezone 列 required，LLM 會亂編「Asia/Taipei」即便使用者沒提到
@@ -151,10 +156,10 @@ Tool 失敗只回 `null` 或 `{}`，模型可能把空資料當成功。回傳�
 
 ## Schema 演進的小建議
 
-- 加參數先確認供應商規則：一般 schema 可加 optional + default；OpenAI strict mode 則要把欄位列為 required，並用 `null` 表示可省略
+- 增加參數前先查服務的規格。一般情況可以加選填欄位和預設值。上面的嚴格設定下，欄位仍須列入 `required`。若規格允許，可用 `null` 表示未指定值。
 - 改參數含義 → 開新 tool（`get_weather_v2`），舊的標 deprecated 一段時間再下
 - description 改了要重新跑同一組 eval；不要假設文字小改一定沒有行為差異
-- 上 production 前用 [promptfoo](https://github.com/promptfoo/promptfoo) eval 一下「LLM 在 5-10 個典型 query 是否選對 tool」
+- 上線前可以挑 5 到 10 個常見問題，用 [promptfoo](https://github.com/promptfoo/promptfoo) 檢查模型有沒有選對工具。
 
 ---
 
@@ -162,6 +167,6 @@ Tool 失敗只回 `null` 或 `{}`，模型可能把空資料當成功。回傳�
 
 - [Anthropic — Define Tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) — 官方 schema 與 description 指南
 - [Anthropic — Handle Tool Calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) — Tool Result 與 `is_error`
-- [OpenAI — Function Calling](https://developers.openai.com/api/docs/guides/function-calling) — strict mode 與 function schema 規格
+- [OpenAI — Function Calling](https://developers.openai.com/api/docs/guides/function-calling) 說明怎麼定義函式的輸入規格，以及嚴格模式（strict mode）會檢查什麼。
 - [C1 — 工具使用與第一個 Agent Loop](../stages/03-tool-use-and-hello-agent.md) — 主要動手練習
-- [B4 5.2 — MCP 基礎](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎) — MCP server 也使用 tool schema，但 host、權限與協定層不同
+- [B4 5.2 — MCP 基礎](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎) 也會用到工具規格。換成 MCP 伺服器後，可以比較由哪個應用程式連接、權限怎麼設定，以及資料怎麼傳遞。

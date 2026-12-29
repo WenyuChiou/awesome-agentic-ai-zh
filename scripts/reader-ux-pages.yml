@@ -3524,17 +3524,17 @@ pages:
       min_definition_chars: 20
       terms:
         - id: recipe
-          zh-TW: {term: Recipe, label: "Recipe（實作配方）"}
+          zh-TW: {term: Recipe, label: "Recipe（實作範例）"}
           en: {term: Recipe, label: Recipe}
-          zh-Hans: {term: Recipe, label: "Recipe（实践配方）"}
+          zh-Hans: {term: Recipe, label: "Recipe（实战示例）"}
         - id: skill
-          zh-TW: {term: Skill, label: "Skill（操作卡）"}
+          zh-TW: {term: Skill, label: "Skill（技能）"}
           en: {term: Skill, label: Skill}
-          zh-Hans: {term: Skill, label: "Skill（操作卡）"}
+          zh-Hans: {term: Skill, label: "Skill（技能）"}
         - id: mcp-server
-          zh-TW: {term: MCP Server, label: "MCP Server（工具轉接站）"}
+          zh-TW: {term: MCP Server, label: "MCP Server（MCP 伺服器）"}
           en: {term: MCP Server, label: MCP Server}
-          zh-Hans: {term: MCP Server, label: "MCP Server（工具转接站）"}
+          zh-Hans: {term: MCP Server, label: "MCP Server（MCP 服务器）"}
         - id: community-integration
           zh-TW: {term: Community Integration, label: "Community Integration（社群整合）"}
           en: {term: Community Integration, label: Community Integration}
@@ -3850,9 +3850,9 @@ pages:
         - "Gemini Notebook"
     required_visible_sections:
       task-router:
-        zh-TW: {heading: "🧭 你現在卡在哪裡？", anchor: -你現在卡在哪裡}
-        en: {heading: "🧭 What are you stuck on?", anchor: -what-are-you-stuck-on}
-        zh-Hans: {heading: "🧭 你现在卡在哪里？", anchor: -你现在卡在哪里}
+        zh-TW: {heading: "🧭 你想先試哪一件事？", anchor: -你想先試哪一件事}
+        en: {heading: "🧭 What would you like to try first?", anchor: -what-would-you-like-to-try-first}
+        zh-Hans: {heading: "🧭 你想先试哪件事？", anchor: -你想先试哪件事}
       core-terms:
         zh-TW: {heading: "🧩 先分清楚五個詞", anchor: -先分清楚五個詞}
         en: {heading: "🧩 Five words to know first", anchor: -five-words-to-know-first}
@@ -3885,9 +3885,9 @@ pages:
           en: {term: Guide, label: Guide}
           zh-Hans: {term: Guide, label: "Guide（指南）"}
         - id: cookbook
-          zh-TW: {term: Cookbook, label: "Cookbook（食譜）"}
+          zh-TW: {term: Cookbook, label: "Cookbook（實作範例集）"}
           en: {term: Cookbook, label: Cookbook}
-          zh-Hans: {term: Cookbook, label: "Cookbook（食谱）"}
+          zh-Hans: {term: Cookbook, label: "Cookbook（实战示例集）"}
         - id: catalog
           zh-TW: {term: Catalog, label: "Catalog（目錄）"}
           en: {term: Catalog, label: Catalog}
