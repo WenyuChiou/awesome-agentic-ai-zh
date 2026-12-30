@@ -74,7 +74,7 @@ function bestDays(plan) {
 
 function draw() {
   const { days, people } = plan, counts = count(plan), best = bestDays(plan);
-  try { localStorage.setItem("dinner-zh-Hans", JSON.stringify(plan)); } catch { /* 浏览器不让网页存数据时，照常使用，只是不会留下来。 */ }
+  try { localStorage.setItem("dinner-zh-Hans-b2", JSON.stringify(plan)); } catch { /* 浏览器不让网页存数据时，照常使用，只是不会留下来。 */ }
   $("days").replaceChildren(...days.map((day, d) => {
     const box = document.createElement("div"), number = document.createElement("b"), tag = document.createElement("small");
     box.className = best.includes(d) ? "day best" : "day";
@@ -115,7 +115,7 @@ $("add").onsubmit = event => {
 };
 $("must").onchange = event => { plan.must = event.target.value; draw(); };
 $("reset").onclick = () => { if (confirm("要清掉填好的回复吗？")) { plan = structuredClone(start); draw(); } };
-try { plan = JSON.parse(localStorage.getItem("dinner-zh-Hans")) || plan; } catch { /* 浏览器不让网页存数据时，照常使用，只是不会留下来。 */ }
+try { plan = JSON.parse(localStorage.getItem("dinner-zh-Hans-b2")) || plan; } catch { /* 浏览器不让网页存数据时，照常使用，只是不会留下来。 */ }
 draw();
 // Shown inside a lesson page: let the frame grow with the content.
 if (window.frameElement) new ResizeObserver(() => {

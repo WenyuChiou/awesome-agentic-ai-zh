@@ -104,7 +104,7 @@ function toRows(text) {
 
 // If someone replies twice, use the later one. Unclear replies never count as free and are listed.
 function readReplies(rows) {
-  const [head, ...lines] = rows, at = head.indexOf("Name");
+  const [head = [], ...lines] = rows, at = head.indexOf("Name");
   const dayAt = head.map((_, i) => i).filter(i => i !== at && head[i] && !["Timestamp", "Email Address", "Email", "Note", "Case", "Must come", "Expected"].includes(head[i]));
   if (at < 0 || !dayAt.length) return null;
   const people = [], unclear = new Map();
@@ -122,7 +122,7 @@ function readReplies(rows) {
 
 function draw() {
   const { days, people } = plan, counts = count(plan), best = bestDays(plan);
-  try { localStorage.setItem("dinner-en", JSON.stringify(plan)); } catch { /* If the browser blocks storage, the page still works. It just won't remember the replies. */ }
+  try { localStorage.setItem("dinner-en-b5", JSON.stringify(plan)); } catch { /* If the browser blocks storage, the page still works. It just won't remember the replies. */ }
   $("days").replaceChildren(...days.map((day, d) => {
     const box = document.createElement("div"), number = document.createElement("b"), tag = document.createElement("small");
     box.className = best.includes(d) ? "day best" : "day";
@@ -163,7 +163,7 @@ $("add").onsubmit = event => {
 };
 $("must").onchange = event => { plan.must = event.target.value; draw(); };
 $("reset").onclick = () => { if (confirm("Clear the replies you filled in?")) { plan = structuredClone(start); draw(); } };
-try { plan = JSON.parse(localStorage.getItem("dinner-en")) || plan; } catch { /* If the browser blocks storage, the page still works. It just won't remember the replies. */ }
+try { plan = JSON.parse(localStorage.getItem("dinner-en-b5")) || plan; } catch { /* If the browser blocks storage, the page still works. It just won't remember the replies. */ }
 $("file").onchange = async event => {
   const [file] = event.target.files;
   if (!file) return;
@@ -178,7 +178,7 @@ $("file").onchange = async event => {
 $("cases").onchange = async event => {
   const [file] = event.target.files;
   if (!file) return;
-  const [head, ...lines] = toRows(await file.text()), col = name => head.indexOf(name);
+  const [head = [], ...lines] = toRows(await file.text()), col = name => head.indexOf(name);
   event.target.value = "";
   if (col("Case") < 0 || !readReplies([head, ...lines])) { $("score").textContent = "This file can’t be read. Your data hasn’t changed."; return; }
   const groups = new Map();

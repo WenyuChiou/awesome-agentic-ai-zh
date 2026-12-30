@@ -260,9 +260,10 @@ To make your own, save the second block below as `.claude/agents/docs-finder.md`
 ```text
 Ask docs-finder to
 read only START.txt.
-Which line names
-A.csv? Cite the line
-or report no match.
+Which line names the
+draft message? Cite
+the line or report
+no match.
 ```
 
 ```markdown
@@ -282,7 +283,7 @@ No edits or commands.
 
 Claude Code uses the `Agent` tool to delegate a task to a Subagent. Each Subagent has its own conversation context and permission settings, so include the task and all the background it needs in your instructions. It sends a summary back to the main conversation. Keep simple questions and tasks that need frequent discussion or much of the conversation history in the main chat.
 
-**Afterward**, you can remove the practice `docs-finder.md` and the copy of `START.txt` in `work`.
+**Afterward**, you can remove the practice `docs-finder.md` and the copy of `START.txt` in `dinner`.
 
 </details>
 

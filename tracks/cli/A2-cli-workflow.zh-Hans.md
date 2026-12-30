@@ -152,7 +152,7 @@ Hugging Face 也有免费的 <a href="https://huggingface.co/learn/context-cours
 “清空”按钮。
 ```
 
-改一格再刷新。回复还在，就换下一件。表格空了，就照 [B1 的表](A1-cli-intro.zh-Hans.md#dinner-first)填回去。
+表格空了，先照 [B1 的表](A1-cli-intro.zh-Hans.md#dinner-first)填好。改一格再刷新。还在就改回来，换下一件。
 
 **③ 再补同票。** 把大勇改成只有周日有空，周六和周日就都是 **3 人**。
 

@@ -145,7 +145,7 @@
 
 - `bills/A.csv` 和 `B.csv` 欄位順序不同。練習只支援這兩種格式、整數金額、沒有引號或逗號的項目名稱。每筆交易的編號在練習包內不會重複，真的帳單不一定有。
 - `check-ledger/SKILL.md` 給助手核對用。打開網頁不會啟動助手。
-- `demo/inbox` 有兩份模擬帳單，`demo/private.txt` 是測試用的假檔案。可以拿來練 [B3 的唯讀連線](../../stages/05-claude-code-ecosystem.md#connect-recipes)，確認助手讀不到外面那份。
+- `demo/inbox` 有兩份模擬帳單，`demo/private.txt` 是測試用的假檔案。想練唯讀連線，照 [B3 的步驟](../../stages/05-claude-code-ecosystem.md#connect-recipes)做，把 `demo` 換成這一份，改問「有哪幾份帳單？」，再確認助手讀不到外面那份。
 - `lab/index.html` 故意把一月的報帳項目算進二月。可以複製一份練習修正，再跟 `B4/index.html` 對照。
 
 ## 想改進這份開源範例？

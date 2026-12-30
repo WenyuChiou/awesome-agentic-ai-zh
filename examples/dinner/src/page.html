@@ -130,7 +130,7 @@ function toRows(text) {
 
 // {{ruleSame}}
 function readReplies(rows) {
-  const [head, ...lines] = rows, at = head.indexOf("{{colName}}");
+  const [head = [], ...lines] = rows, at = head.indexOf("{{colName}}");
   const dayAt = head.map((_, i) => i).filter(i => i !== at && head[i] && !{{notDays}}.includes(head[i]));
   if (at < 0 || !dayAt.length) return null;
   const people = [], unclear = new Map();
@@ -214,7 +214,7 @@ $("file").onchange = async event => {
 $("cases").onchange = async event => {
   const [file] = event.target.files;
   if (!file) return;
-  const [head, ...lines] = toRows(await file.text()), col = name => head.indexOf(name);
+  const [head = [], ...lines] = toRows(await file.text()), col = name => head.indexOf(name);
   event.target.value = "";
   if (col("{{colCase}}") < 0 || !readReplies([head, ...lines])) { $("score").textContent = "{{badFile}}"; return; }
   const groups = new Map();

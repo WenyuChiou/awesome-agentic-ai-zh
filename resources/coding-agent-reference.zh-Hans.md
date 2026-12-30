@@ -255,7 +255,7 @@ Claude Code 内置的主要 Subagents 是 `Explore`、`Plan` 和 `general-purpos
 ```text
 请交给 docs-finder。
 只读 START.txt，
-找出提到 A.csv 的行。
+找出提到通知草稿的行。
 请附行号，没找到就说
 没找到。
 ```
@@ -277,7 +277,7 @@ No edits or commands.
 
 Claude Code 通过 `Agent` 工具把工作交给 Subagent。它有自己的对话内容和权限设置，所以要一次交代清楚任务和必要的背景。做完后，它会把摘要传回主对话。简单的问题、需要反复讨论的事，或必须参考大段对话的工作，留在主对话处理比较方便。
 
-**试完后**，可以移除这次加入的 `docs-finder.md` 和复制到 `work` 的 `START.txt`。
+**试完后**，可以移除这次加入的 `docs-finder.md` 和复制到 `dinner` 的 `START.txt`。
 
 </details>
 
@@ -397,7 +397,7 @@ maxTurns: 10
 
 用 Subagent 或团队分工时，先说好谁负责哪些文件。如果几个助手都要改同一份文件，可以用 Worktree 让它们各改一份副本。Agent teams 不会自动为每位成员创建 Worktree。
 
-**Dynamic workflows** 把“下一步做什么”写进 JavaScript 脚本，不限定用哪个 Claude 模型。用 `/workflows` 看进度。付费套餐、Anthropic API、Amazon Bedrock、Google Cloud Agent Platform 和 Microsoft Foundry 都能用。Pro 方案要先在 `/config` 打开。
+**Dynamic workflows** 把“下一步做什么”写进 JavaScript 脚本，不限定用哪个 Claude 模型。用 `/workflows` 看进度。付费套餐、Anthropic API、Amazon Bedrock、Google Cloud Agent Platform 和 Microsoft Foundry 都能用。Pro 套餐要先在 `/config` 打开。
 
 </details>
 

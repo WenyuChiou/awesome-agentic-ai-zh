@@ -145,7 +145,7 @@
 
 - `bills/A.csv` 和 `B.csv` 字段顺序不同。练习只支持这两种格式、整数金额、没有引号或逗号的项目名称。每笔交易的编号在练习包内不会重复，真的账单不一定有。
 - `check-ledger/SKILL.md` 给助手核对用。打开网页不会启动助手。
-- `demo/inbox` 有两份模拟账单，`demo/private.txt` 是测试用的假文件。可以拿来练 [B3 的只读连接](../../stages/05-claude-code-ecosystem.zh-Hans.md#connect-recipes)，确认助手读不到外面那份。
+- `demo/inbox` 有两份模拟账单，`demo/private.txt` 是测试用的假文件。想练只读连接，照 [B3 的步骤](../../stages/05-claude-code-ecosystem.zh-Hans.md#connect-recipes)做，把 `demo` 换成这一份，改问“有哪几份账单？”，再确认助手读不到外面那份。
 - `lab/index.html` 故意把一月的报销项目算进二月。可以复制一份练习修正，再跟 `B4/index.html` 对照。
 
 ## 想改进这份开源示例？

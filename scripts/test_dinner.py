@@ -126,6 +126,8 @@ def test_odd_replies_go_back_to_the_assistant_and_never_pass(tmp_path: Path, rep
     (tmp_path / "notice.txt").write_text(WORDS["en"][0].format("Sun", 1, ""), encoding="utf-8")
     result = subprocess.run([sys.executable, tmp_path / "check.py"], capture_output=True, text=True, encoding="utf-8")
     assert result.returncode == 2 and "Traceback" not in result.stderr
+    # Someone else's birthday? The message has to name the line to change.
+    assert ("Change MUST" in result.stderr) == ("Jay" in replies)
     (tmp_path / "replies.csv").unlink()
     assert subprocess.run([sys.executable, tmp_path / "check.py"], capture_output=True).returncode == 2
 
@@ -147,7 +149,7 @@ new Function(...Object.keys(world), page.split("<script>")[1].split("</script>")
   for (const [input, csv] of steps) {
     await at(input).onchange({ target: { files: [{ text: async () => csv }], value: "" } });
     const text = id => at(id).textContent;
-    seen.push({ answer: text("answer"), imported: text("imported"), score: text("score"),
+    seen.push({ answer: text("answer"), waiting: text("waiting"), imported: text("imported"), score: text("score"),
       results: at("results").children.map(row => row.children.map(cell => cell.textContent)),
       people: at("people").children.map(row => row.children[0].textContent) });
   }
@@ -177,8 +179,9 @@ def test_the_finished_page_passes_six_cases_and_the_practice_copy_only_four(lang
     good, broken = (_use_page(_kit_file(language, f"{name}/index.html"), ("cases", cases)) for name in ("B5", "lab"))
     marks = [[row[2][0] for row in run["seen"][0]["results"][1:]] for run in (good, broken)]
     assert marks == [["✓"] * 6, ["✓"] * 4 + ["✗"] * 2]
-    # Saved under one name, the replies of the broken copy would come back in the good page.
-    assert not set(good["keys"]) & set(broken["keys"])
+    # Pages that save under one name would show the replies of another station.
+    names = [_use_page(_kit_file(language, f"{station}/index.html"))["keys"] for station in ("B2", "B3")]
+    assert len({key for keys in (*names, good["keys"], broken["keys"]) for key in keys}) == 4
 
 
 @every_language
@@ -188,6 +191,22 @@ def test_the_page_and_the_checker_count_the_same_replies(tmp_path: Path, languag
     assert days[1] in seen["answer"] and not {days[0], days[2]} & {day for day in days if day in seen["answer"]}
     assert len(seen["people"]) == 10
     assert _check(tmp_path, language, notice.format(days[1], 7, waiting)).returncode == 0
+
+
+def test_whoever_left_one_day_blank_still_has_to_reply(tmp_path: Path) -> None:
+    replies = "Name,Fri,Sat\nAnn,Free,Free\nJay,Busy,Free\nBen,Busy,\n"
+    [seen] = _use_page(_kit_file("en", "B3/index.html"), ("file", replies))["seen"]
+    assert "Sat" in seen["answer"] and "Ben" in seen["waiting"] and "Jay" not in seen["waiting"]
+    (tmp_path / "check.py").write_bytes((_source("en") / "check.py").read_bytes())
+    (tmp_path / "replies.csv").write_text(replies, encoding="utf-8")
+    for named, code in (("Ben", 0), ("none", 2)):
+        (tmp_path / "notice.txt").write_text(WORDS["en"][0].format("Sat", 2, named), encoding="utf-8")
+        assert subprocess.run([sys.executable, tmp_path / "check.py"], capture_output=True).returncode == code
+
+
+def test_an_empty_file_gets_an_explanation() -> None:
+    replies, cases = _use_page(_kit_file("en", "B5/index.html"), ("file", ""), ("cases", "\n,,\n"))["seen"]
+    assert replies["imported"] and len(replies["people"]) == 4 and cases["score"]
 
 
 def test_the_page_reads_the_files_a_spreadsheet_really_saves() -> None:

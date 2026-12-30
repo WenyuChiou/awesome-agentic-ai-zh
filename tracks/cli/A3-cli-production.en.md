@@ -145,7 +145,7 @@ In case 5, Jay replied twice and the page counted both. In case 6, “It depends
 <a id="hand-over"></a>
 ### Exercise 3: Let a friend be the organizer
 
-**① Get three files ready.** Give your friend `index.html`, `guide.txt` and the made-up `replies.csv` from the kit’s `B3` folder. Your real replies contain names, so leave those out for now. Send them as one zip file, to open on a computer.
+**① Get three files ready.** Give your friend `index.html`, `guide.txt` and the made-up `replies.csv` from the kit’s `B3` folder. Your real replies contain names, so leave those out for now. Send them as one zip file, to unzip on a computer.
 
 The guide can look like this. Put it in your own words.
 

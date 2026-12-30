@@ -50,11 +50,13 @@ def check(people, notice):
     """Return one (passed, message) pair for each item."""
     if not people:
         return [(False, "Replies: nobody found. Does the first row say Name?")]
+    if MUST and MUST not in people:
+        return [(False, f"Replies: {MUST} is not in the file. Change MUST at the top of check.py")]
     best = best_days(people)
     if not best:
         return [(False, "Day: no day works, so ask the organizer first")]
     day = notice.get("Day", "")
-    waiting = {name for name, row in people.items() if not any(row[day] in ANSWERS for day in days_of(people))}
+    waiting = {name for name, row in people.items() if not all(row[day] in ANSWERS for day in days_of(people))}
     listed = {name.strip() for name in notice.get("No reply", "").split(",") if name.strip() not in ("", "none")}
     people_count = str(best.get(day, max(best.values())))
     wanted = (

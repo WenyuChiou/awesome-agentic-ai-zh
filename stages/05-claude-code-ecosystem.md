@@ -157,7 +157,7 @@
 
 有一題查不到答案，就先不要接。
 
-**② 打開連接器。** 找 Google 雲端硬碟或試算表。登入時先看授權畫面，它通常看得到整個雲端硬碟，不只這一份。有「唯讀」或「每次都問」就選。不想給它看，就不要連，把 `replies.csv` 留在 `dinner` 一樣能做。
+**② 打開連接器。** 找 Google 雲端硬碟或試算表。登入時先看授權畫面，連接器通常看得到整個雲端硬碟，不只這一份。有「唯讀」或「每次都問」就選。不想給它看，就不要連，把 `replies.csv` 留在 `dinner` 一樣能做。
 
 - <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　用 claude.ai 帳號登入時，在 [claude.ai 的連接器](https://claude.ai/customize/connectors)加好的，這裡會自動出現。輸入 `/mcp` 可以查看。
 - <img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **ChatGPT 桌面版的 Codex**　在 **Settings → Plugins** 安裝 Google Drive，再按 **Connect**。權限先選 **Always ask**，每次都問你。
@@ -167,7 +167,7 @@
 
 <small>各家做法查核 · 2026-12-30 UTC · 只看官方說明，沒有實測：[Claude Code](https://code.claude.com/docs/en/mcp)、[ChatGPT](https://help.openai.com/en/articles/11487775-connectors-in-chatgpt)、[Antigravity](https://antigravity.google/docs/mcp)</small>
 
-**③ 請它只讀，不要改。** 用檔案的話，把第一行換成「請讀 replies.csv」。
+**③ 請它只讀，不要改。** 用檔案的話，把前兩行換成「請讀 replies.csv」。
 
 ```text
 請讀這份試算表：

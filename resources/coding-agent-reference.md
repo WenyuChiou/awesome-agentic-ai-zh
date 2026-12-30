@@ -254,7 +254,7 @@ Claude Code 內建的主要 Subagents 是 `Explore`、`Plan` 和 `general-purpos
 ```text
 請交給 docs-finder。
 只讀 START.txt，
-找出提到 A.csv 的行。
+找出提到通知草稿的行。
 請附行號，沒找到就說
 沒找到。
 ```
@@ -276,7 +276,7 @@ No edits or commands.
 
 Claude Code 透過 `Agent` 工具把工作交給 Subagent。它有自己的對話內容和權限設定，所以要一次交代清楚任務和必要的背景。做完後，它會把摘要傳回主對話。簡單的問題、需要反覆討論的事，或必須參考大段對話的工作，留在主對話處理比較方便。
 
-**試完後**，可以移除這次加入的 `docs-finder.md` 和複製到 `work` 的 `START.txt`。
+**試完後**，可以移除這次加入的 `docs-finder.md` 和複製到 `dinner` 的 `START.txt`。
 
 </details>
 

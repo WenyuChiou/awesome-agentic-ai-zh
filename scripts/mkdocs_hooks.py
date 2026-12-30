@@ -28,8 +28,6 @@ import unicodedata
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
-from mkdocs.utils import get_relative_url
-
 # The switcher is always the very first element of the README; the
 # banner that follows is <div align="center"> (different), so a
 # non-greedy first-match on align="right" is safe.
@@ -870,6 +868,8 @@ def embed_live_demos(html: str, *, url: str) -> str:
     GitHub drops frames, so the Markdown keeps a picture that links to the published
     page. The site already serves that page, so it can show the real thing instead.
     """
+    from mkdocs.utils import get_relative_url
+
     return _LIVE_DEMO.sub(
         lambda match: (
             f'<iframe class="aaz-live-demo" src="{get_relative_url(match[1], url)}" '

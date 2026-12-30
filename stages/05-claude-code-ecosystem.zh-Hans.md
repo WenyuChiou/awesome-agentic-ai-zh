@@ -157,7 +157,7 @@
 
 有一题查不到答案，就先不要接。
 
-**② 打开连接器。** 找 Google 云端硬盘或电子表格。登录时先看授权页面，它通常看得到整个云端硬盘，不只这一份。有“只读”或“每次都问”就选。不想给它看，就不要连，把 `replies.csv` 留在 `dinner` 一样能做。
+**② 打开连接器。** 找 Google 云端硬盘或电子表格。登录时先看授权页面，连接器通常看得到整个云端硬盘，不只这一份。有“只读”或“每次都问”就选。不想给它看，就不要连，把 `replies.csv` 留在 `dinner` 一样能做。
 
 - <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　用 claude.ai 账号登录时，在 [claude.ai 的连接器](https://claude.ai/customize/connectors)加好的，这里会自动出现。输入 `/mcp` 可以查看。
 - <img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **ChatGPT 桌面版的 Codex**　在 **Settings → Plugins** 安装 Google Drive，再按 **Connect**。权限先选 **Always ask**，每次都问你。
@@ -167,7 +167,7 @@
 
 <small>各家做法核查 · 2026-12-30 UTC · 只看官方说明，没有实测：[Claude Code](https://code.claude.com/docs/en/mcp)、[ChatGPT](https://help.openai.com/en/articles/11487775-connectors-in-chatgpt)、[Antigravity](https://antigravity.google/docs/mcp)</small>
 
-**③ 请它只读，不要改。** 用文件的话，把第一行换成“请读 replies.csv”。
+**③ 请它只读，不要改。** 用文件的话，把前两行换成“请读 replies.csv”。
 
 ```text
 请读这份电子表格：
@@ -352,7 +352,7 @@ Windows 的路径要写成 `C:\\Users\\...`，反斜杠打两次。
 }
 ```
 
-Grok Build 用它的工具前，会先问你。VS Code 在你信任过的文件夹里可能不会再问，所以粘贴前先看清楚指令。
+Grok Build 用它的工具前，会先问你。VS Code 在你信任过的文件夹里可能不会再问，所以粘贴前先看清楚命令。
 
 </details>
 

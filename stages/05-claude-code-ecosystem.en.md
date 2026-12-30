@@ -163,7 +163,7 @@ Name:
 
 If you can’t find one of the answers, don’t connect it yet.
 
-**② Turn on the connector.** Look for Google Drive or Google Sheets. Read the sign-in screen first. It can usually see your whole Drive, not just this file. Choose “read-only” or “always ask” if offered. Rather not share it? Keep `replies.csv` in `dinner` instead.
+**② Turn on the connector.** Look for Google Drive or Google Sheets. Read the sign-in screen first. The connector can usually see your whole Drive, not just this file. Choose “read-only” or “always ask” if offered. Don’t want that? Keep `replies.csv` in `dinner` instead.
 
 - <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code.** If you sign in with a claude.ai account, the connectors you add at [claude.ai](https://claude.ai/customize/connectors) show up here automatically. Type `/mcp` to see them.
 - <img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex in the ChatGPT app.** Install Google Drive in **Settings → Plugins**, then click **Connect**. Start with **Always ask**, so it checks with you every time.

@@ -153,7 +153,7 @@ Both are free, open-source projects that many people use. Look at how they’re 
 
 - `bills/A.csv` and `B.csv` use different column orders. The exercise supports only these two formats, whole amounts, and item names without quotes or commas. IDs never repeat within the kit. Real statements may not have them.
 - `check-ledger/SKILL.md` is for your assistant. Opening the page doesn’t start one.
-- `demo/inbox` holds two sample statements, and `demo/private.txt` is a fake file for testing. Use them to practice the [read-only connection in B3](../../stages/05-claude-code-ecosystem.en.md#connect-recipes) and confirm that the assistant can’t read the file outside.
+- `demo/inbox` holds two sample statements, and `demo/private.txt` is a fake file for testing. To practice a read-only connection, follow [the steps in B3](../../stages/05-claude-code-ecosystem.en.md#connect-recipes) with this `demo` folder. Ask “Which statements are there?” instead, then confirm that the assistant can’t read the file outside.
 - `lab/index.html` deliberately counts January claims in February. Fix a copy and compare it with `B4/index.html`.
 
 ## Want to improve this open-source example?

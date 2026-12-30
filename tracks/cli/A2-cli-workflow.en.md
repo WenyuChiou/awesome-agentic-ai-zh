@@ -159,7 +159,7 @@ Also add a "Clear"
 button.
 ```
 
-Change one cell and reload. If the reply is still there, move on. Table empty? Fill in [B1’s replies](A1-cli-intro.en.md#dinner-first) again.
+Table empty? Fill in [B1’s replies](A1-cli-intro.en.md#dinner-first) first. Change a cell and reload. If it stays, change it back and move on.
 
 **③ Next, handle ties.** Set Dan to free on Sunday only. Saturday and Sunday now both have **3**.
 
