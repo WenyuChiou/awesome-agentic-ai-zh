@@ -161,8 +161,9 @@ Start with the tag in the exercise. The table shows download sizes from Ollama�
 | Range | Default tag | Official download size | Why |
 |:---|:---|---:|:---|
 | Stages 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | Chat and Prompt exercises |
-| C1–C3 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | Current default for tool-use examples |
-| C4 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | Evaluation, observability, and deployment; `06-safe-execution` needs no model |
+| C1–C4 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | The trip assistant and the tool-use exercises |
+| C2 | [`qwen3-embedding:0.6b`](https://ollama.com/library/qwen3-embedding:0.6b) | 639 MB | Finds notices with a similar meaning (checked 2026-12-30) |
+| C4, optional | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | Evaluation, observability, and deployment in `stage-7/`; `06-safe-execution` needs no model |
 
 </div>
 

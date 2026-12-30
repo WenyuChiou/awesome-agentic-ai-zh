@@ -169,8 +169,9 @@ def test_shared_model_guide_separates_stage7_from_function_calling() -> None:
             for line in guide.splitlines()
             if "`qwen3.5:4b`" in line and "4.0 GB" in line
         )
-        assert qwen25_row.startswith("| C1–C3 |"), path
-        assert qwen35_row.startswith("| C4 |"), path
+        # The trip assistant uses one model from C1 to C4. Only the optional C4 folders use the other.
+        assert qwen25_row.startswith("| C1–C4 |"), path
+        assert re.match(r"\| C4(?:, optional| 選做| 选做) \|", qwen35_row) and "`stage-7/`" in qwen35_row, path
 
     # Station names, not the old stage numbers: "Stage 3" is now a no-code page.
     contract_rows = (ROOT / "CLAUDE.md").read_text(encoding="utf-8").splitlines()
@@ -178,9 +179,9 @@ def test_shared_model_guide_separates_stage7_from_function_calling() -> None:
     production_row = next(
         row for row in contract_rows if row.startswith(f"| **`{OLLAMA_MODEL}`** |")
     )
-    assert "C1–C3 (files `stages/03`, `06`, `04`)" in tool_use_row
-    assert "C4 (stages/07)" in production_row and "4.0 GB" in production_row
-    assert "does not replace the C1–C3 tool-use default" in production_row
+    assert "C1–C4 trip assistant (`examples/trip`)" in tool_use_row
+    assert "Optional C4 exercises (`examples/stage-7`)" in production_row and "4.0 GB" in production_row
+    assert "does not replace the tool-use default" in production_row
 
     setup_paths = tuple(
         ROOT / "resources" / name

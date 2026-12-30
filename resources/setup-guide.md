@@ -159,7 +159,7 @@
 - Ollama 也有[雲端模型](https://docs.ollama.com/cloud)。只想用本機，依[常見問題](https://docs.ollama.com/faq)設定 `disable_ollama_cloud` 或 `OLLAMA_NO_CLOUD=1`。
 - LM Studio 下載好模型後可以[離線使用](https://lmstudio.ai/docs/app/offline)。哪些功能會連網，看[隱私說明](https://lmstudio.ai/app-privacy)。
 
-這份教材的練習用這三個本機模型：Stage 1–2 用 `gemma4:e4b`，C1–C3 的工具練習用 `qwen2.5:3b`，C4 用 `qwen3.5:4b`。這是教材的預設，不是模型排名。
+這份教材的練習主要用這三個本機模型：Stage 1–2 用 `gemma4:e4b`，C1–C4 用 `qwen2.5:3b`，C4 的選做練習用 `qwen3.5:4b`。這是教材的預設，不是模型排名。
 
 </details>
 
