@@ -50,11 +50,13 @@ def check(people, notice):
     """返回每一项的结果：(有没有通过, 说明)。"""
     if not people:
         return [(False, "回复：找不到任何人，请看第一行有没有“名字”")]
+    if MUST and MUST not in people:
+        return [(False, f"回复：找不到“{MUST}”，请改 check.py 最上面的 MUST")]
     best = best_days(people)
     if not best:
         return [(False, "日期：没有一天可以约，请先问组织者")]
     day = notice.get("日期", "")
-    waiting = {name for name, row in people.items() if not any(row[day] in ANSWERS for day in days_of(people))}
+    waiting = {name for name, row in people.items() if not all(row[day] in ANSWERS for day in days_of(people))}
     listed = {name for name in notice.get("还没回", "").split("、") if name and name != "无"}
     people_count = str(best.get(day, max(best.values())))
     wanted = (

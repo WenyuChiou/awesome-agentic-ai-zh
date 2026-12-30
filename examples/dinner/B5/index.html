@@ -104,7 +104,7 @@ function toRows(text) {
 
 // 同一個人回兩次，看後面那次。看不懂的回覆不算有空，另外列出來。
 function readReplies(rows) {
-  const [head, ...lines] = rows, at = head.indexOf("名字");
+  const [head = [], ...lines] = rows, at = head.indexOf("名字");
   const dayAt = head.map((_, i) => i).filter(i => i !== at && head[i] && !["時間戳記", "電子郵件地址", "電子郵件", "備註", "題目", "一定要到", "應該推薦"].includes(head[i]));
   if (at < 0 || !dayAt.length) return null;
   const people = [], unclear = new Map();
@@ -122,7 +122,7 @@ function readReplies(rows) {
 
 function draw() {
   const { days, people } = plan, counts = count(plan), best = bestDays(plan);
-  try { localStorage.setItem("dinner", JSON.stringify(plan)); } catch { /* 瀏覽器不讓網頁存資料時，照常使用，只是不會留下來。 */ }
+  try { localStorage.setItem("dinner-b5", JSON.stringify(plan)); } catch { /* 瀏覽器不讓網頁存資料時，照常使用，只是不會留下來。 */ }
   $("days").replaceChildren(...days.map((day, d) => {
     const box = document.createElement("div"), number = document.createElement("b"), tag = document.createElement("small");
     box.className = best.includes(d) ? "day best" : "day";
@@ -163,7 +163,7 @@ $("add").onsubmit = event => {
 };
 $("must").onchange = event => { plan.must = event.target.value; draw(); };
 $("reset").onclick = () => { if (confirm("要清掉填好的回覆嗎？")) { plan = structuredClone(start); draw(); } };
-try { plan = JSON.parse(localStorage.getItem("dinner")) || plan; } catch { /* 瀏覽器不讓網頁存資料時，照常使用，只是不會留下來。 */ }
+try { plan = JSON.parse(localStorage.getItem("dinner-b5")) || plan; } catch { /* 瀏覽器不讓網頁存資料時，照常使用，只是不會留下來。 */ }
 $("file").onchange = async event => {
   const [file] = event.target.files;
   if (!file) return;
@@ -178,7 +178,7 @@ $("file").onchange = async event => {
 $("cases").onchange = async event => {
   const [file] = event.target.files;
   if (!file) return;
-  const [head, ...lines] = toRows(await file.text()), col = name => head.indexOf(name);
+  const [head = [], ...lines] = toRows(await file.text()), col = name => head.indexOf(name);
   event.target.value = "";
   if (col("題目") < 0 || !readReplies([head, ...lines])) { $("score").textContent = "讀不懂這個檔案，原本的資料沒有動。"; return; }
   const groups = new Map();

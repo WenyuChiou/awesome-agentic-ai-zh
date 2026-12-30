@@ -74,7 +74,7 @@ function bestDays(plan) {
 
 function draw() {
   const { days, people } = plan, counts = count(plan), best = bestDays(plan);
-  try { localStorage.setItem("dinner-en", JSON.stringify(plan)); } catch { /* If the browser blocks storage, the page still works. It just won't remember the replies. */ }
+  try { localStorage.setItem("dinner-en-b2", JSON.stringify(plan)); } catch { /* If the browser blocks storage, the page still works. It just won't remember the replies. */ }
   $("days").replaceChildren(...days.map((day, d) => {
     const box = document.createElement("div"), number = document.createElement("b"), tag = document.createElement("small");
     box.className = best.includes(d) ? "day best" : "day";
@@ -115,7 +115,7 @@ $("add").onsubmit = event => {
 };
 $("must").onchange = event => { plan.must = event.target.value; draw(); };
 $("reset").onclick = () => { if (confirm("Clear the replies you filled in?")) { plan = structuredClone(start); draw(); } };
-try { plan = JSON.parse(localStorage.getItem("dinner-en")) || plan; } catch { /* If the browser blocks storage, the page still works. It just won't remember the replies. */ }
+try { plan = JSON.parse(localStorage.getItem("dinner-en-b2")) || plan; } catch { /* If the browser blocks storage, the page still works. It just won't remember the replies. */ }
 draw();
 // Shown inside a lesson page: let the frame grow with the content.
 if (window.frameElement) new ResizeObserver(() => {

@@ -104,7 +104,7 @@ function toRows(text) {
 
 // 同一个人回两次，看后面那次。看不懂的回复不算有空，另外列出来。
 function readReplies(rows) {
-  const [head, ...lines] = rows, at = head.indexOf("名字");
+  const [head = [], ...lines] = rows, at = head.indexOf("名字");
   const dayAt = head.map((_, i) => i).filter(i => i !== at && head[i] && !["时间戳记", "电子邮件地址", "电子邮件", "备注", "题目", "一定要到", "应该推荐"].includes(head[i]));
   if (at < 0 || !dayAt.length) return null;
   const people = [], unclear = new Map();
@@ -122,7 +122,7 @@ function readReplies(rows) {
 
 function draw() {
   const { days, people } = plan, counts = count(plan), best = bestDays(plan);
-  try { localStorage.setItem("dinner-zh-Hans", JSON.stringify(plan)); } catch { /* 浏览器不让网页存数据时，照常使用，只是不会留下来。 */ }
+  try { localStorage.setItem("dinner-zh-Hans-b5", JSON.stringify(plan)); } catch { /* 浏览器不让网页存数据时，照常使用，只是不会留下来。 */ }
   $("days").replaceChildren(...days.map((day, d) => {
     const box = document.createElement("div"), number = document.createElement("b"), tag = document.createElement("small");
     box.className = best.includes(d) ? "day best" : "day";
@@ -163,7 +163,7 @@ $("add").onsubmit = event => {
 };
 $("must").onchange = event => { plan.must = event.target.value; draw(); };
 $("reset").onclick = () => { if (confirm("要清掉填好的回复吗？")) { plan = structuredClone(start); draw(); } };
-try { plan = JSON.parse(localStorage.getItem("dinner-zh-Hans")) || plan; } catch { /* 浏览器不让网页存数据时，照常使用，只是不会留下来。 */ }
+try { plan = JSON.parse(localStorage.getItem("dinner-zh-Hans-b5")) || plan; } catch { /* 浏览器不让网页存数据时，照常使用，只是不会留下来。 */ }
 $("file").onchange = async event => {
   const [file] = event.target.files;
   if (!file) return;
@@ -178,7 +178,7 @@ $("file").onchange = async event => {
 $("cases").onchange = async event => {
   const [file] = event.target.files;
   if (!file) return;
-  const [head, ...lines] = toRows(await file.text()), col = name => head.indexOf(name);
+  const [head = [], ...lines] = toRows(await file.text()), col = name => head.indexOf(name);
   event.target.value = "";
   if (col("题目") < 0 || !readReplies([head, ...lines])) { $("score").textContent = "读不懂这个文件，原本的数据没有动。"; return; }
   const groups = new Map();
