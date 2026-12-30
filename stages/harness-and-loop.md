@@ -77,7 +77,7 @@ bills/B.csv。
 
 ## 🛠 動手練習
 
-**選做｜買菜清單**　用 [B4 的練習副本](../tracks/cli/code-and-test.md#save-point)，或照下方準備。先確認四題測試全過。
+**選做｜買菜清單**　用 [B4 的練習副本](../tracks/cli/shopping-list-lab.md#save-point)，或照下方準備。先確認四題測試全過。
 
 <details markdown="1">
 <summary>選做｜準備有版本紀錄的買菜清單</summary>

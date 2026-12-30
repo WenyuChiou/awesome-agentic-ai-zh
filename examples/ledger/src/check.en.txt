@@ -11,4 +11,5 @@ description: After an edit to the expense tracker, check entries, refunds and re
    - With F03 already present (e.g. after a restore), February should total 240. Reimporting another.csv should leave it at 240.
    - In both cases, reject missing.csv for its blank date. Totals must not change.
 5. When available, check the categories, report and restored entries.
+   On a fresh B4 or B5 example, January claims are 210 and February claims are 0. Only breakfast and lunch belong in the January list.
 6. List expected and actual results with evidence. Mark unsupported or unrun checks as untested and say why.

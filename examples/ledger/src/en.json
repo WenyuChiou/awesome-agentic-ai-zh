@@ -46,8 +46,11 @@
  "B1": "Dinner was personal. How much can you claim?",
  "B2": "The bookshop refunded 100. Enter refunds as negative amounts.",
  "B3": "Preview a statement before you add it.",
- "B4": "What did you spend in February? Check the report and any uncategorized items below.",
+ "B4": "How much can you claim for January? Switch months to compare spending and claims.",
  "B5": "Save a backup before closing this page. Load it when you come back.",
  "all": "Total net spend",
- "choose": "Choose CSV file"
+ "choose": "Choose CSV file",
+ "monthly": "Claim this month",
+ "saveList": "Download claim list",
+ "labNote": "Debugging exercise · This copy mixes up months. Use the sample data to find out why."
 }

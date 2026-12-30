@@ -22,7 +22,7 @@ What survives a reload? Add backups, then check for double counting.
 
 ## 🚪 Entry requirements
 
-Use [B4](code-and-test.en.md#ledger-b4). February missing after reload? Import A and B for 180. The app is free. Check plan costs and [permissions](../../stages/harness-and-loop.en.md).
+Use [B4](code-and-test.en.md#ledger-b4). Import A and B if February is missing (180). Free app. Check agent costs and [permissions](../../stages/harness-and-loop.en.md).
 
 [Download Daybook](../../examples/ledger/ledger.en.zip) · [Which version?](../../examples/ledger/README.en.md)
 
@@ -47,7 +47,9 @@ Never upload files.
 2. **Testing.** Import `another.csv`. F03 adds a second breakfast (60) that day. February reaches **240**. Try `missing.csv`. Expect a date warning and unchanged totals.
 3. Save a backup. Load it in a new window. Cancel. Nothing should change. Load again and confirm. Check February (**240**) and January (**560**).
 
-A friend or a new chat can **review** your work. For **evaluation (Eval)**, repeat the same import, refund and restore checks after each edit.
+Ask for a peer **review**. For **evaluation (Eval)**, compare versions on the same cases.
+
+![Check January, test February, ask a peer and repeat after changes.](../../resources/diagrams/ledger-checks.en.png)
 
 ```text
 Use check-ledger.
@@ -59,16 +61,20 @@ anything untested.
 
 ## Hand it to someone else
 
-Remove personal data. Share `index.html`, `LICENSE`, sample bills and instructions. No backups. Can a friend import bills, read the report, back up and restore without AI? Try it solo, too.
+Share `index.html`, `LICENSE`, samples and instructions. Omit personal data and backups.
 
-Try exporting to Excel or see how [Firefly III](https://github.com/firefly-iii/firefly-iii) handles accounts. AGPL-3.0 license (copyleft) — derivative products that ship modifications must follow the terms. [Resources](#b5-resources) · [Finish](#b5-check)
+Without AI, can a colleague import, download January claims (**210**) and restore from a full backup? The claim list alone won’t restore the app.
+
+<a id="borrow-accounts"></a>
+
+Try Excel export or explore accounts in [Firefly III](https://github.com/firefly-iii/firefly-iii). Check its AGPL-3.0 license before reusing code. [Resources](#b5-resources) · [Finish](#b5-check)
 
 <small>Firefly III license checked · 2026-12-30 UTC</small>
 
 <a id="ledger-options"></a>
 ## Optional · Test a different project
 
-Use the repaired `shopping-list` from [the B4 optional exercise](code-and-test.en.md#save-point). Keep it separate from your tracker.
+Use the repaired `shopping-list` from [the B4 optional exercise](shopping-list-lab.en.md#save-point). Keep it separate from your tracker.
 
 <details markdown="1">
 <summary>Optional · What changes if the tomatoes expire earlier?</summary>
@@ -106,7 +112,7 @@ run the code.
 
 **③ Check the activity log.** The second list needs 2 more tomatoes because the 2 in the fridge expired. If you see 2 tomatoes and 3 eggs, check whether it used the built-in recipe.
 
-Only an explanation and no record of a run? You can confirm the arithmetic. [B4’s commands](code-and-test.en.md#red-light) check the original recipe. Grandma’s recipe still needs a separate run.
+Only an explanation and no record of a run? You can confirm the arithmetic. [B4’s commands](shopping-list-lab.en.md#red-light) check the original recipe. Grandma’s recipe still needs a separate run.
 
 **Want to run both checks yourself in Python?**
 
@@ -131,7 +137,7 @@ print(to_buy(recipe, fridge, TODAY))
 
 “Those tomatoes expire tomorrow. Can the list remind us to use them first?” Try reviewing this change together on GitHub.
 
-Use the built-in recipe after [B4’s Git lab](code-and-test.en.md#save-point) and [the pre-commit check](../../stages/harness-and-loop.en.md#harness). Verify all 4 tests. Inspect and commit only instructions and Skills you intend to share.
+Use the built-in recipe after [B4’s Git lab](shopping-list-lab.en.md#save-point) and [the pre-commit check](../../stages/harness-and-loop.en.md#harness). Verify all 4 tests. Inspect and commit only instructions and Skills you intend to share.
 
 Need an account? [Start with GitHub](../../resources/github-guide.en.md).
 

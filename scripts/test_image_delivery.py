@@ -25,12 +25,12 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_current_repository_stays_inside_the_delivery_ratchet() -> None:
     metrics, errors = delivery.check_delivery(ROOT)
     assert not errors
-    assert metrics.png_count == delivery.MAX_PNG_COUNT == 81
+    assert metrics.png_count == delivery.MAX_PNG_COUNT == 93
     assert delivery.MAX_TOTAL_BYTES <= 12_600_000
     assert delivery.MAX_SINGLE_BYTES <= 740_000
     assert delivery.MAX_PAGE_BYTES <= 1_660_000
-    assert delivery.EXPECTED_RENDERED_DIAGRAMS == 87
-    assert delivery.EXPECTED_RENDERED_LAZY == 84
+    assert delivery.EXPECTED_RENDERED_DIAGRAMS == 99
+    assert delivery.EXPECTED_RENDERED_LAZY == 96
     assert delivery.EXPECTED_RENDERED_EAGER == 3
     assert metrics.largest_image is not None
     assert metrics.heaviest_page is not None
@@ -82,6 +82,14 @@ def test_every_picture_slides_sideways_on_a_phone_with_a_hint_in_its_language() 
     assert ".aaz-diagram__swipe { display: none; }" in css
     phone = css.split("Phones: keep the words readable", 1)[1].split("\n}\n", 1)[0]
     assert "overflow-x: auto" in phone and "width: 34rem" in phone
+
+
+def test_ledger_overviews_fit_on_phones_without_a_misleading_swipe_hint() -> None:
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
+    phone = css.split("Phones: keep the words readable", 1)[1].split("\n}\n", 1)[0]
+    selector = '.aaz-diagram__image-link[href*="/diagrams/ledger-"]'
+    assert selector + " img { width: 100%; }" in phone
+    assert selector + " + .aaz-diagram__caption .aaz-diagram__swipe" in phone
 
 
 def test_budget_checker_reports_image_and_page_regressions() -> None:

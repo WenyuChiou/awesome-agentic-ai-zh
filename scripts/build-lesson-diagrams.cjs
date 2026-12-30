@@ -19,6 +19,11 @@ const FONT = { "zh-TW": "Noto Sans CJK TC", en: "Noto Sans CJK TC", "zh-Hans": "
 const W = 1045, H = 588, SCALE = 1.6;
 // Same colours as the learning map on the home page.
 const T = {
+  indigo: { line: "#6286a5", ink: "#315774", paper: "#eef4f8" },
+  sage: { line: "#5c907f", ink: "#2a6255", paper: "#eaf3ea" },
+  honey: { line: "#c58e50", ink: "#8b5524", paper: "#fff2dd" },
+  plum: { line: "#8e82ad", ink: "#564978", paper: "#f3eff9" },
+  rose: { line: "#c77d70", ink: "#963f36", paper: "#fbede7" },
   blue: { line: "#0668ff", ink: "#07559e", paper: "#f3f8ff" }, green: { line: "#00965a", ink: "#00693f", paper: "#f0faf5" },
   orange: { line: "#ff8500", ink: "#984605", paper: "#fff8ef" }, purple: { line: "#5820bd", ink: "#4216a8", paper: "#f8f6ff" },
   red: { line: "#e5264b", ink: "#a8132f", paper: "#fff5f6" }, grey: { line: "#626b79", ink: "#33435c", paper: "#f7f9fc" },
@@ -81,7 +86,72 @@ const lanes = (b, [who, art, tone], [who2, art2, tone2]) => {
   b.icon(art2, 88, LOW + 2, 96); b.label(88, LOW + 56, 122, who2, "", tone2, { size: /^[\w ]{8,}$/.test(who2) ? 23 : 25 });
 };
 
+// A warm background and muted accents for the four pictures in the expense tool workshop.
+const paper = b => b.back.push('<rect width="100%" height="100%" fill="#fffcf5"/>');
+
 const layouts = {
+  "ledger-roadmap": (b, t) => {
+    // The same example grows from a single control to a tool a colleague can use.
+    paper(b);
+    const icons = ["edit", "rules", "cloud-down", "sheet", "package"];
+    const tones = ["indigo", "sage", "honey", "plum", "rose"];
+    t.steps.forEach(([label, note], i) => {
+      const x = 122 + 200 * i, tone = tones[i];
+      if (i) b.line(`M${x-132} 245h54`, tone, { width: 3 });
+      b.station(x, 245, icons[i], tone, { size: 118, n: "B" + (i + 1) });
+      b.label(x, 324, 180, label, note, tone, { size: 26, small: 21 });
+    });
+    b.lane(45, 456, 955, 98, "sage");
+    b.icon("monitor", 109, 505, 72);
+    b.text(167, 484, 800, t.result, { align: "left", size: 27, weight: 700, color: T.sage.ink });
+  },
+
+  "ledger-tools": (b, t) => {
+    paper(b);
+    const tones = ["indigo", "sage", "honey"];
+    t.tools.forEach(([name, question, example], i) => {
+      const x = 191 + 331 * i, tone = tones[i];
+      b.lane(x - 149, 147, 298, 330, tone, 24);
+      b.icon(["rules", "check", "integrate"][i], x, 226, 114);
+      b.text(x, 294, 270, name, { size: 29, weight: 700, color: T[tone].ink });
+      b.text(x, 352, 270, question, { size: 22, weight: 700 });
+      b.text(x, 399, 270, example, { size: 21 });
+    });
+    b.text(W / 2, 509, 965, t.result, { size: 25, color: T.sage.ink, weight: 700 });
+  },
+
+  "ledger-team": (b, t) => {
+    paper(b);
+    // Two independent sources of evidence, joined only at the human comparison.
+    const top = 160, dy = 198;
+    [0, 1].forEach(i => {
+      const y = top + i * dy, tone = i ? "sage" : "indigo";
+      b.card(36, y, 334, 148, i ? "magnifier" : "developer", tone, ...t.jobs[i],
+        { art: 87, big: 24, small: 20, fill: false });
+      b.line(`M380 ${y+74}h42`, tone);
+      b.lane(446, y, 227, 148, tone);
+      b.label(560, y + 34, 205, ...t.results[i], tone, { size: 25, small: 22 });
+      b.line(`M684 ${y+74}H724V${i?368:298}H770`, tone);
+    });
+    b.plain(793, 208, 215, 250, "honey", { fill: T.honey.paper });
+    b.icon("you", 901, 273, 95);
+    b.label(901, 327, 193, ...t.you, "honey", { size: 25, small: 21 });
+    b.text(W / 2, 531, 995, t.result, { size: 23, weight: 700, color: T.rose.ink });
+  },
+
+  "ledger-checks": (b, t) => {
+    paper(b);
+    t.checks.forEach(([name, question, example], i) => {
+      const x = 40 + (i % 2) * 495, y = 142 + Math.floor(i / 2) * 213;
+      const tone = ["indigo", "sage", "honey", "plum"][i];
+      b.lane(x, y, 470, 188, tone);
+      b.icon(["magnifier", "scales", "you", "compare"][i], x + 70, y + 94, 101);
+      b.text(x + 141, y + 23, 311, name, { size: 25, align: "left", weight: 700, color: T[tone].ink });
+      b.text(x + 141, y + 72, 311, question, { size: 22, align: "left", weight: 700 });
+      b.text(x + 141, y + 115, 311, example, { size: 20, align: "left" });
+    });
+  },
+
   // What the assistant does on top, what you decide below.
   "dinner-workflow": (b, t) => {
     const x = [230, 410, 612, 762, 936], s = BOXED / 2, stop = 511;
@@ -461,7 +531,7 @@ for path in sys.argv[1:]:
       const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: SCALE });
       const t = tight(raw), board = new Board(t), path = join(OUT, `${name}${SUFFIX[lang]}.png`);
       layouts[name](board, t);
-      await page.setContent(`<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>${css}body{font-family:"${FONT[lang]}",sans-serif}</style><body>${board.svg()}<div class="edge"></div></body></html>`);
+      await page.setContent(`<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>${css}body{font-family:"${FONT[lang]}","${lang === "zh-Hans" ? "Microsoft YaHei" : "Noto Sans TC"}",sans-serif}</style><body>${board.svg()}<div class="edge"></div></body></html>`);
       await page.evaluate(() => document.fonts.ready);
       const found = await page.evaluate(problems);
       if (found.length) { bad += found.length; console.error(`${name} ${lang}\n  ${found.join("\n  ")}`); }

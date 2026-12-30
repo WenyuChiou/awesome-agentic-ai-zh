@@ -81,7 +81,7 @@ Allow about an hour for the shopping exercise. Tests and Git are free. Agent rev
 <a id="review"></a>
 ### Exercise 1: All the tests pass. What could still be wrong?
 
-**Optional shopping list practice** · Start with [B4’s Git exercise](../tracks/cli/code-and-test.en.md#save-point). Could an item be missing even if all four tests pass?
+**Optional shopping list practice** · Start with [B4’s Git exercise](../tracks/cli/shopping-list-lab.en.md#save-point). Could an item be missing even if all four tests pass?
 
 **① [Download the shopping list](../examples/shopping-list/shopping-list.en.zip)** and unzip it in an empty folder. Rename `shopping-list` to `review-practice` and open a terminal there.
 

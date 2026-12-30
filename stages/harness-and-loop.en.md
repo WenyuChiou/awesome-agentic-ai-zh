@@ -80,7 +80,7 @@ The shopping exercise starts with four tests. Exercise 3 adds the fifth shown he
 
 ## 🛠 Hands-on exercises
 
-**Optional shopping list practice** · Use [B4’s practice copy](../tracks/cli/code-and-test.en.md#save-point) or the setup below. Check that all four tests pass first.
+**Optional shopping list practice** · Use [B4’s practice copy](../tracks/cli/shopping-list-lab.en.md#save-point) or the setup below. Check that all four tests pass first.
 
 <details markdown="1">
 <summary>Optional · Set up the shopping project with a Git history</summary>

@@ -1,11 +1,4 @@
-byId('download').onclick = () => {
-  const file = new Blob([JSON.stringify(rows, null, 2)], {type: 'application/json'});
-  const link = document.createElement('a');
-  link.download = 'ledger.json';
-  link.href = URL.createObjectURL(file);
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-};
+byId('download').onclick = () => downloadFile('ledger.json', JSON.stringify(rows, null, 2), 'application/json');
 byId('json').onchange = async event => {
   const file = event.target.files[0];
   event.target.value = '';

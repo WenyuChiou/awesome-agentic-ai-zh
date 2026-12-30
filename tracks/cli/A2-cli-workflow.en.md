@@ -10,7 +10,7 @@
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
-You spent 300 on a book and got 100 back. You want categories and refunds. Will you need to explain how refunds work every time you change the tracker?
+In B1 you picked expenses to claim. Now imagine spending 300 on a book and getting 100 back. How can the page show that you spent only 200? Will you have to explain refunds to the assistant every time it edits the page?
 
 ## 📌 Learning goals
 
@@ -190,7 +190,7 @@ In a practice copy, ask it to change the built-in recipe to 4 tomatoes and 5 egg
 <details markdown="1">
 <summary>Optional · Once you use Git, try a Skill that checks a folder before you share it</summary>
 
-After [the Git exercise in B4](code-and-test.en.md#save-point), start with a clean working tree and try `share-check`.
+After [the Git exercise in B4](shopping-list-lab.en.md#save-point), start with a clean working tree and try `share-check`.
 
 **① Create `share-check/SKILL.md`.** Find your assistant’s Skills path in the table. Create any missing folders, then add a `share-check` folder. Open it and save the text below as `SKILL.md`.
 

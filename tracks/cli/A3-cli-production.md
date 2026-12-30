@@ -47,7 +47,9 @@
 2. **測試（Testing）**　再匯入 `another.csv`。這次是 F03，同一天又買了一份 60 元的早餐，二月變成 **240 元**。選缺日期的 `missing.csv`，應有提示，金額不變。
 3. 下載備份。在另一個視窗打開同一份網頁，載入備份。先取消，確認原本的資料還在。再載入並確認，二月應回到 **240 元**，一月仍是 **560 元**。
 
-**審查（Review）** 可以找另一個人或開新對話，看看自己漏了什麼。把重複匯入、退款、還原這幾個例子留下來，每次改版都用同一組標準評估助手的成果，就是**評測（Evaluation，簡稱 Eval）**。
+請別人幫忙找漏掉的問題，就是**審查（Review）**。每次改版都用同一組案例和標準來比較成果，就是**評測（Evaluation，簡稱 Eval）**。
+
+![先核對一月，再換二月測試，請同事試用，改版後重跑同一組案例。](../../resources/diagrams/ledger-checks.png)
 
 ```text
 請照 check-ledger
@@ -59,16 +61,20 @@
 
 ## 換個人試試看
 
-可以只交給朋友 `index.html`、`LICENSE`、模擬帳單和一份自己寫的使用說明。先檢查網頁裡沒有私人明細，不附備份。朋友能不開助手就匯入帳單、看月報，再自己備份和還原嗎？沒有人方便試，可以自己另開空資料夾練一次。
+可以分享 `index.html`、`LICENSE`、模擬帳單和說明，不附私人明細或備份。
 
-想自己加功能？可以試著匯出 Excel，或參考 [Firefly III](https://github.com/firefly-iii/firefly-iii) 如何管理多個帳戶。AGPL-3.0 license（傳染性開源）— 修改後散布的衍生產品需遵守條款。做到這裡就能看[精選資源](#b5-resources)和[完成條件](#b5-check)。
+關掉助手，同事能匯入帳單、下載一月明細，再備份還原嗎？報帳明細只列勾選的 **210 元**，還原要用完整備份。
+
+<a id="borrow-accounts"></a>
+
+想自己加功能？可以試著匯出 Excel，或參考 [Firefly III](https://github.com/firefly-iii/firefly-iii) 怎麼分帳戶。這裡只看設計，若要沿用程式碼，建議先讀 AGPL-3.0 授權條款。[精選資源](#b5-resources) · [完成條件](#b5-check)
 
 <small>Firefly III 授權查核 · 2026-12-30 UTC</small>
 
 <a id="ledger-options"></a>
 ## 選做｜用另一個專案練習程式測試
 
-以下使用 [B4 選做練習](code-and-test.md#save-point) 修好的 `shopping-list`，不用動記帳本。
+以下使用 [B4 選做練習](shopping-list-lab.md#save-point) 修好的 `shopping-list`，不用動記帳本。
 
 <details markdown="1">
 <summary>選做｜改一下食材的到期日，清單會跟著變嗎？</summary>
@@ -104,7 +110,7 @@ to_buy 算兩次。
 
 **③ 對照執行紀錄。** 第二次多買 2 顆番茄，因為原本那 2 顆也過期了。若答案是 2 顆番茄、3 顆蛋，先看它是不是用了程式內建的食譜。
 
-只看到一段解釋，找不到執行紀錄？目前只能說數字算對了。可以用 [B4 的指令](code-and-test.md#red-light) 另查原食譜，奶奶這份仍要分開試。
+只看到一段解釋，找不到執行紀錄？目前只能說數字算對了。可以用 [B4 的指令](shopping-list-lab.md#red-light) 另查原食譜，奶奶這份仍要分開試。
 
 **想自己用 Python 驗算嗎？**
 
@@ -129,7 +135,7 @@ print(to_buy(recipe, fridge, TODAY))
 
 家人問「番茄明天就到期了，清單能不能提醒先用掉？」這次就拿這個需求，練習在 GitHub 一起看修改。
 
-這裡改用程式內建的食譜。先完成 [B4 的 Git 練習](code-and-test.md#save-point)和[提交前檢查](../../stages/harness-and-loop.md#harness)。確認 4 項測試通過，把要分享的規則檔和 Skill 逐一檢查、提交，再往下做。
+這裡改用程式內建的食譜。先完成 [B4 的 Git 練習](shopping-list-lab.md#save-point)和[提交前檢查](../../stages/harness-and-loop.md#harness)。確認 4 項測試通過，把要分享的規則檔和 Skill 逐一檢查、提交，再往下做。
 
 有 GitHub 帳號。第一次用？先看[開源專案入門](../../resources/github-guide.md)。
 

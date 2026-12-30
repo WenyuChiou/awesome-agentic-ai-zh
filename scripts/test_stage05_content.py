@@ -344,7 +344,7 @@ def test_first_reading_and_recommended_project_stay_visible(page: Path) -> None:
 
 
 @pytest.mark.parametrize("page", PAGES)
-def test_recipe_connection_is_pinned_read_only_and_proven_by_a_refusal(page: Path) -> None:
+def test_ledger_connection_is_pinned_read_only_and_proven_by_a_refusal(page: Path) -> None:
     labs = page.read_text(encoding="utf-8").split('<a id="connect-recipes"></a>', 1)[1]
     labs, questions = labs.split('<a id="before-you-connect"></a>', 1)
     server, claude = re.findall(r"```bash\n(.*?)\n```", labs, re.S)
@@ -353,21 +353,22 @@ def test_recipe_connection_is_pinned_read_only_and_proven_by_a_refusal(page: Pat
     assert re.fullmatch(r"@modelcontextprotocol/server-filesystem@\d+\.\d+\.\d+", command[2])
     assert len(command) == 6
     # Every way to add the server must carry the same limits.
-    assert claude == f"claude mcp add recipes -- {server}"
-    config = json.loads(_fence_containing(labs, '"mcpServers"', "json"))["mcpServers"]["recipes"]
+    assert claude == f"claude mcp add ledger-bills -- {server}"
+    config = json.loads(_fence_containing(labs, '"mcpServers"', "json"))["mcpServers"]["ledger-bills"]
     assert [config["command"], *config["args"]] == command
     for cli in ("claude", "codex", "copilot", "agy"):
-        assert f"`{cli} mcp add recipes -- …` | `{cli} mcp remove recipes`" in labs
-    assert "`gemini mcp add recipes …` | `gemini mcp remove recipes`" in labs
+        assert f"`{cli} mcp add ledger-bills -- …` | `{cli} mcp remove ledger-bills`" in labs
+    assert "`gemini mcp add ledger-bills …` | `gemini mcp remove ledger-bills`" in labs
 
     visible = re.sub(r"<details\b.*?</details>", "", labs, flags=re.S)
-    recipe, prompt, tree, tools, read, refused = re.findall(r"```text\n(.*?)\n```", visible, re.S)
-    assert "│   └── tomato-egg.txt" in tree and "\n└── diary.txt" in tree
-    assert prompt.strip() and prompt != recipe
-    shopping, = re.findall(r"```text\n(.*?)\n```", labs.split("`Access denied`", 1)[1], re.S)
-    # The fridge has two good tomatoes. All the eggs have expired.
-    assert re.findall(r"\d+", recipe) == ["3", "4"] and re.findall(r"\d+", shopping) == ["1", "4"]
-    assert "tomato-egg.txt" in read and "diary.txt" in refused
+    headers, prompt, tree, tools, read, refused = re.findall(r"```text\n(.*?)\n```", visible, re.S)
+    assert "│   ├── A.csv" in tree and "│   └── B.csv" in tree and "\n└── private.txt" in tree
+    assert prompt.strip() and prompt != headers
+    assert headers.splitlines() == ["A: id,date,name,amount", "B: date,name,amount,id"]
+    result, = re.findall(r"```text\n(.*?)\n```", labs.split("`Access denied`", 1)[1], re.S)
+    assert re.findall(r"\d+", result) == ["01", "60", "02", "120", "180"]
+    assert all(name in read for name in ("A.csv", "B.csv")) and "demo/private.txt" in refused
+    assert all("ledger-bills" in text for text in (tools, read, refused))
     assert "git restore" not in labs
     steps = [labs.index(step) for step in (claude, tools, read, refused, "`Access denied`")]
     assert steps == sorted(steps)

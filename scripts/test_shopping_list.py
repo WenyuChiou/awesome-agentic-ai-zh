@@ -61,7 +61,7 @@ def test_download_matches_the_folder_in_the_repository(tmp_path, language):
     assert names == sorted(path.name for path in (FOLDER / language).iterdir() if path.name != "__pycache__")
     for name in names:
         assert (folder / name).read_bytes() == (FOLDER / language / name).read_bytes()
-    assert f"`{len(names)} files changed`" in lesson("tracks/cli/code-and-test", language)
+    assert f"`{len(names)} files changed`" in lesson("tracks/cli/shopping-list-lab", language)
 
 
 @every_kit
@@ -79,7 +79,7 @@ def test_b1_points_at_the_only_wrong_line(tmp_path, language):
 @every_kit
 def test_b4_starts_red_and_turns_green_after_the_described_fix(tmp_path, language):
     folder = unpack(tmp_path, language)
-    b4 = lesson("tracks/cli/code-and-test", language)
+    b4 = lesson("tracks/cli/shopping-list-lab", language)
     _line, before, enough, after, buy_eggs = QUOTES[language]
     assert run(folder, "shopping.py") == (0, enough + "\n") and before.format(enough) in b4
     code, output = run(folder, "-m", "unittest")

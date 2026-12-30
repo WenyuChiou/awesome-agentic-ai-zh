@@ -39,7 +39,7 @@ README、PROGRESS、CAPSTONE、章節頁首、章末下一站與路線圖必須�
 - **B 不綁廠商。** 練習用任何 Coding Agent 都能做。Claude Code 專屬的零件留在 B3 後半，當查閱資料。
 - **C 才需要 RAG。** 要自己寫迴圈、自己接資料的人，才會用到 C1 的 Agent Loop 和 C2 的檢索。A、B 不教 RAG。
 - **邊界、Harness、Loop 由 B、C 一起學。** B 調整助手現成的設定，C 自己寫程式，觀念和練習資料夾相同。
-- **B1–B5 用同一個開源離線記帳本。** 三語練習包放在 `examples/ledger/`，用瀏覽器開啟 `work/index.html`，只改練習副本。Stage 3 保留煮晚餐的例子，`shopping-list` 只用於 B1 的改錯字暖身。
+- **B1–B5 用同一個開源離線記帳本。** 三語練習包放在 `examples/ledger/`，用瀏覽器開啟 `work/index.html`，只改練習副本。Stage 3 保留煮晚餐的例子，`shopping-list` 保留給 B1 暖身與後續選修，Git 和 Python 測試另放在 `tracks/cli/shopping-list-lab.md`。
 
 ### 主 README 的固定閱讀形狀
 
@@ -60,7 +60,7 @@ README、PROGRESS、CAPSTONE、章節頁首、章末下一站與路線圖必須�
 - 每站先說情境、目標與準備。先讓讀者認識這次會用到的詞、看過相關資料，再動手練習，最後用精選專案和自我檢查延伸。時間與費用收合。
 - B3–B5 先完成記帳本，再提供選做的工具練習。主線先說明欄位、工作流程或備份。MCP、Git、GitHub 各有自己的核心詞與必修閱讀，放在對應的選做練習前，讓只想做記帳本的人可以直接接到下一站。
 - 練習標題、成果與可複製的提示詞保持可見。提示詞每行不超過 11 個全形字，手機上才不會換行。
-- B1 先唯讀，改正買菜清單說明檔的一個錯字再還原，接著替現成的記帳本加上可報帳總額。B2 存分類和退款規則，做 `check-ledger` 這個 Skill。B3 預覽、匯入模擬帳單，食譜資料夾的唯讀 MCP 連接選做。B4 做月報並核對明細，也可以請助手平行分工。兩頁 B、C 共用之後，B5 驗證、備份、還原和分享。Git、Python 和 GitHub 都是選做。
+- 路線 B 用 Coding Agent 做可離線開啟的報帳工具，路線 C 才開發會選工具的代理人。B1 為記帳網頁加入勾選和可報帳總額，買菜清單可以暖身。B2 保存退款規則和 `check-ledger` Skill。B3 預覽並匯入模擬帳單，選做的唯讀 MCP 連線只開放 `demo/inbox`。B4 下載單月明細，選做可請另一個助手驗算，或修正 `lab/index.html` 故意混算月份的錯誤。B5 練習備份、還原和交給同事試用。原有 Git、Python 自動測試留在 `tracks/cli/shopping-list-lab.md`。
 - 工具依來源查核唯讀設定、規則檔位置與 `mcp add` 指令。做法不同的助手列成一張表，不替任何一家排名。
 - B5 如果選做 GitHub Actions，工作流程只給 `contents: read`，固定 commit 編號，`persist-credentials: false`，並設定時間上限。自動合併、推送、部署都不是初學者的第一步。
 - 共用第一頁的三個練習順序固定：設邊界、調 Harness、跑 Loop。Loop 一定有次數上限，助手不能改測試檔。
@@ -82,7 +82,7 @@ README、PROGRESS、CAPSTONE、章節頁首、章末下一站與路線圖必須�
 | **B1** 改記帳本 | 「三筆餐費花了 360 元，能報帳多少？」 | 練習改一行再還原。請助手加入可報帳總額，用 Stage 0 的明細核對 210 元。 |
 | **B2** 存規則，做 Skill | 「書店退了 100 元，怎麼記？」 | 用負數記退款，保存分類規則，再用 `check-ledger` 核對淨支出與可報帳金額。 |
 | **B3** 匯入帳單 | 「整份帳單都要重打嗎？」 | 先預覽模擬的 CSV 帳單，確認後才匯入，再試一次相同檔案，確認沒有重複入帳。 |
-| **B4** 做月報，對總額 | 「二月的數字對嗎？」 | 逐筆加總，和月報核對，找出待分類的項目。可選擇讓兩個助手分頭查。 |
+| **B4** 做月報，對總額 | 「哪些費用可以報帳？」 | 對照淨支出與勾選金額，下載單月報帳明細。選做時可以分工核對，或在副本修正跨月錯誤。 |
 | **B、C 共用** 第一頁 | 「哪些事它能自己做？什麼時候要停？」 | 設邊界、調 Harness、跑有次數上限的 Loop。 |
 | **B、C 共用** 第二頁 | 「測試都過了，還會哪裡錯？換模型後哪些規則能刪？」 | 請另一個助手挑錯，再逐條檢查規則檔。 |
 | **B5** 核對結果 | 「怎麼讓朋友也能試？」 | 換一份模擬帳單驗證結果。下載備份、還原後再核對。分享程式附上授權，只用模擬資料。 |
@@ -135,11 +135,11 @@ Stage 4 使用兩層 stacked PR：第一層只定稿三語教材、官方事實�
 
 Stage 4 的五個可執行資料夾必須各自建立 Python 3.11 `.venv`，不能把不同 framework 的 `requirements.txt` 合併安裝。每題的本機版與雲端版測試都要實際走過核心行為；只確認 import 成功不算驗收。LangGraph 要測分支、checkpoint、`interrupt()` 與 `Command(resume=...)`；CrewAI 要測角色、handoff 與有界停止；CodeAct 只在受限 Docker executor 示範模型程式碼，Jupyter 控制埠只綁 loopback，並明說一般 bridge 仍可對外連線、不是 production sandbox；typed output 要明說格式正確不等於內容真實。
 
-B3 前半從記帳本預覽、匯入模擬帳單開始，練習判斷需要哪種工具和連接前該問的五件事。想試唯讀 MCP 連接時，再做食譜練習。後半是「查閱：各家助手的生態系」。先用一張看得見的表比較 Claude Code、Codex、Antigravity、Grok Build（原 Cursor）和 GitHub Copilot，再以 Claude Code 為例保留 5.1–5.8。後半介紹的零件有 **Claude Code**、**CLAUDE.md**、**Skill**、**MCP**、**Hook**、**Plugin／Marketplace**、**Subagent**、**Worktree** 與 **Claude Agent SDK**。5.1–5.8 heading、練習標題、成果、第一個可複製動作、必修閱讀、推薦專案與 36 筆五星資源保持可見；時間、認證、費用、語法、prompt、排錯與補充原理預設收合。不得用「精簡」刪掉 MCP 的 Tools／Resources／Prompts、Skill／Subagent 差異、Hook 阻擋邊界、Worktree 檔案隔離或 Agent SDK hosting 安全。
+B3 前半從記帳本預覽、匯入模擬帳單開始，練習判斷需要哪種工具和連接前該問的五件事。選做的 MCP 練習只讀 `demo/inbox` 裡的兩份帳單，並確認讀取外面的 `private.txt` 會被拒絕。後半是「查閱：各家助手的生態系」。先用一張看得見的表比較 Claude Code、Codex、Antigravity、Grok Build（原 Cursor）和 GitHub Copilot，再以 Claude Code 為例保留 5.1–5.8。後半介紹的零件有 **Claude Code**、**CLAUDE.md**、**Skill**、**MCP**、**Hook**、**Plugin／Marketplace**、**Subagent**、**Worktree** 與 **Claude Agent SDK**。5.1–5.8 heading、練習標題、成果、第一個可複製動作、必修閱讀、推薦專案與 36 筆五星資源保持可見；時間、認證、費用、語法、prompt、排錯與補充原理預設收合。不得用「精簡」刪掉 MCP 的 Tools／Resources／Prompts、Skill／Subagent 差異、Hook 阻擋邊界、Worktree 檔案隔離或 Agent SDK hosting 安全。
 
 Stage 5 的 36 筆學習資源固定分成 `4／9／8／7／4／4` 六組，使用真正 HTML `rowspan`；三語保留相同 URL、順序與五星編輯評分，移除會變動的 GitHub stars。Claude Code、MCP、Skills、Plugins、Subagents、Dynamic workflows、Agent SDK 與 security 使用 90 天 freshness marker；查核日期以小字放在對應可見資源區附近。
 
-B3 只放一張圖 `coding-agent-parts`，固定在 5.1 前，回答「什麼時候用到哪一個」：開工前、動手時、要分工、想分享。圖上寫「規則檔」，不綁某一家的檔名，也不加編號，正文明寫不是安裝順序。Worktree 不能畫成完整 sandbox，Plugin 不能畫成 runtime 必經步驟，**Plugin 不連到 Worktree**；Worktree 是另外選用的檔案樹隔離方式。Hook 不能畫成每次都阻擋。Subagent、agent view、agent teams、Dynamic workflows、Worktree 與 `/batch` 的成熟度與責任邊界以官方現行文件為準。Dynamic workflows 要教成可讀、可重跑的 JavaScript 編排，不得綁成某個 Claude 型號專屬功能；現行觸發方式是明說要 use／run a workflow 或使用 `ultracode`，literal `workflow` 只可放在 v2.1.160 前的歷史說明。找不到官方正式來源的功能名稱或模型綁定不得當成一般可用功能教學。Repo 或規格第一次在正文被點名時就要有官方超連結；完整資源表再補狀態、授權、限制與五星編輯評分。
+B3 前半用 `ledger-tools` 說明規則、Skill 和唯讀 MCP 連線的分工。後半的 `coding-agent-parts` 固定在 5.1 前，回答「什麼時候用到哪一個」：開工前、動手時、要分工、想分享。圖上寫「規則檔」，不綁某一家的檔名，也不加編號，正文明寫不是安裝順序。Worktree 不能畫成完整 sandbox，Plugin 不能畫成 runtime 必經步驟，**Plugin 不連到 Worktree**；Worktree 是另外選用的檔案樹隔離方式。Hook 不能畫成每次都阻擋。Subagent、agent view、agent teams、Dynamic workflows、Worktree 與 `/batch` 的成熟度與責任邊界以官方現行文件為準。Dynamic workflows 要教成可讀、可重跑的 JavaScript 編排，不得綁成某個 Claude 型號專屬功能；現行觸發方式是明說要 use／run a workflow 或使用 `ultracode`，literal `workflow` 只可放在 v2.1.160 前的歷史說明。找不到官方正式來源的功能名稱或模型綁定不得當成一般可用功能教學。Repo 或規格第一次在正文被點名時就要有官方超連結；完整資源表再補狀態、授權、限制與五星編輯評分。
 
 Stage 5 使用兩層 stacked PR：第一層定稿三語教材、官方事實包、圖、資源表與 reader-UX gate，也必須同步修正正文直接連到的 cookbook／glossary／Stage 7.5 術語矛盾，不能讓讀者點出去立刻看見舊說法；第二層才更新 `examples/stage-5/tool-calling-tutor/` 的可執行實作。兩層都保留 branch 與 upstream，未經使用者明確同意不合併、不清理。
 
@@ -394,7 +394,7 @@ agent 寫過 vs 沒寫過 ≠ 多讀一篇 paper vs 少讀一篇。寫過的人�
 - 多會 dilute（讀者覺得負擔大、跳過）
 - 少會 under-cover（譬如 Stage 1 只有 3 個 動手練習，但要涵蓋 API call / token / pricing / cross-provider / error handling / local LLM——所以該 stage 後來補到 6 個）
 - Stage 3 也是明確的 6 題例外：完整來回、多工具、ReAct loop、多步任務、錯誤處理與 schema eval 各自有不同成功條件；主線先要求 1–3，4–6 作為穩定性加固，避免一次造成負擔。
-- Stage 5（B3）的練習從匯入模擬帳單開始，食譜資料夾的唯讀 MCP 連接選做。5.1–5.8 是查閱入口，不要寫成各自都有 2–3 題。
+- Stage 5（B3）的練習從匯入模擬帳單開始，唯讀 MCP 連線練習沿用同一組模擬帳單。5.1–5.8 是查閱入口，不要寫成各自都有 2–3 題。
 
 ---
 

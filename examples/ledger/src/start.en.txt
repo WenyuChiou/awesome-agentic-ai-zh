@@ -8,3 +8,8 @@ check-ledger gives your assistant a checklist. The page works offline and does n
 
 Use fictional data only. Closing or reloading the page resets the example. In B5 you can save a backup and load it next time.
 Include LICENSE when sharing the code. Leave out personal statements and backups.
+
+Optional exercises
+B3 grants the tool read access to demo/inbox only. The dummy file demo/private.txt stays outside.
+B4 uses lab/index.html, which mixes up months on purpose. Edit a copy. B4 contains the working version.
+The claim list is a text file for readers. Save a full backup in B5 to continue editing later.

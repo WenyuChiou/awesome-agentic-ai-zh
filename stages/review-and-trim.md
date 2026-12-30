@@ -78,7 +78,7 @@ B 沿用記帳本。選做買菜練習才用到 Python 和 Git。沒有 Coding A
 <a id="review"></a>
 ### 練習 1：測試都過了，還會哪裡錯？
 
-**選做｜買菜清單**　先看 [B4 的 Git 練習](../tracks/cli/code-and-test.md#save-point)。四題都過了，還會漏買嗎？
+**選做｜買菜清單**　先看 [B4 的 Git 練習](../tracks/cli/shopping-list-lab.md#save-point)。四題都過了，還會漏買嗎？
 
 **① [下載買菜清單](../examples/shopping-list/shopping-list.zip)**，在空資料夾解壓縮，把 `shopping-list` 改名為 `review-practice`，在裡面開終端機。
 

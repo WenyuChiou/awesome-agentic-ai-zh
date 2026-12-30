@@ -78,7 +78,7 @@ B 沿用记账本。选做买菜练习才用到 Python 和 Git。没有 Coding A
 <a id="review"></a>
 ### 练习 1：测试都过了，还会哪里错？
 
-**选做｜买菜清单**　先看 [B4 的 Git 练习](../tracks/cli/code-and-test.zh-Hans.md#save-point)。四题都过了，还会漏买吗？
+**选做｜买菜清单**　先看 [B4 的 Git 练习](../tracks/cli/shopping-list-lab.zh-Hans.md#save-point)。四题都过了，还会漏买吗？
 
 **① [下载买菜清单](../examples/shopping-list/shopping-list.zh-Hans.zip)**，在空文件夹解压缩，把 `shopping-list` 改名为 `review-practice`，在里面打开终端。
 

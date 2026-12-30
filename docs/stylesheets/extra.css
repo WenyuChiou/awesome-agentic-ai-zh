@@ -1317,6 +1317,11 @@ body :is(.md-header, .md-tabs) {
     display: block;
     color: var(--md-default-fg-color--light);
   }
+  /* Track B uses short labels. Keep the whole sequence visible on first view. */
+  .md-typeset .aaz-diagram__image-link[href*="/diagrams/ledger-"] img { width: 100%; }
+  .md-typeset .aaz-diagram__image-link[href*="/diagrams/ledger-"] + .aaz-diagram__caption .aaz-diagram__swipe {
+    display: none;
+  }
 }
 .md-typeset .aaz-diagram__caption {
   font-size: .75rem;

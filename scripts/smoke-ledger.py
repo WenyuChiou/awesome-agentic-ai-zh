@@ -28,6 +28,13 @@ def exercise(page, folder, step, width, capture, suffix):
         get("#import").click()
         upload("B.csv")
         assert get("#total").inner_text() == "620"
+    if step >= 4:
+        assert get("#monthlyClaim").inner_text() == "0"
+        assert get("#claimLines li").count() == 0 and get("#saveClaim").is_disabled()
+        get("#months").select_option("2026-01")
+        assert get("#monthlyClaim").inner_text() == "210"
+        assert get("#claimLines li").count() == 2
+        assert get("#claims").inner_text() == "210"
     if step and capture and width == 850:
         # Each figure shows the part of the working page relevant to this chapter.
         feature = [None, "#claims", "#entry", "#csv", "#chart", "#download"][step]
@@ -46,10 +53,35 @@ def exercise(page, folder, step, width, capture, suffix):
         get("#import").click()
         assert get("#total").inner_text() == "800"
     if step >= 4:
+        get("#months").select_option("2026-02")
         assert all(n in get("#comparison").inner_text() for n in ("180", "380"))
         assert "120" in get("#review").inner_text()
         get("#months").select_option("2026-01")
         assert "560" in get("#comparison").inner_text()
+        with page.expect_download() as txt:
+            get("#saveClaim").click()
+        assert txt.value.suggested_filename == "claims-2026-01.txt"
+        output = txt.value.path().read_text(encoding="utf-8")
+        assert all(x in output for x in ("2026-01-08", "80", "130", "210"))
+        assert all(x not in output for x in ("2026-02", "150", "300", "120"))
+        # Editing a January line keeps January in view.
+        def toggle(index):
+            get(".row").nth(index).get_by_role("button").first.click()
+            get("#claim").click()
+            get("#save").click()
+
+        toggle(1)
+        assert get("#monthlyClaim").inner_text() == "80"
+        assert get("#months").input_value() == "2026-01"
+        toggle(1)
+        get("#months").select_option("2026-02")
+        toggle(5)
+        assert get("#monthlyClaim").inner_text() == "60"
+        assert get("#claimLines li").count() == 1
+        assert get("#claims").inner_text() == "270" and "180" in get("#comparison").inner_text()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        toggle(5)
+        assert get("#monthlyClaim").inner_text() == "0" and get("#saveClaim").is_disabled()
     if step == 5:
         get("#csv").set_input_files(folder / "bills/another.csv")
         get("#import").click()
@@ -110,6 +142,11 @@ def main(capture):
             page = browser.new_page(device_scale_factor=1.5, offline=True,
                                     locale={"": "zh-TW", ".en": "en-US", ".zh-Hans": "zh-CN"}[suffix])
             page.on("pageerror", lambda error: errors.append(str(error)))
+            # The optional lab has a deliberately wrong filter and no working export.
+            page.goto((root / "ledger/lab/index.html").as_uri())
+            assert page.locator("#months").input_value() == "2026-02"
+            assert page.locator("#monthlyClaim").inner_text() == "210"
+            assert page.locator("#saveClaim").is_hidden()
             for width in (320, 375, 768, 850, 1440):
                 for step in range(6):
                     exercise(page, root / "ledger", step, width, capture, suffix)

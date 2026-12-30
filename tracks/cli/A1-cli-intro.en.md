@@ -10,11 +10,11 @@
 
 > <a href="../../stages/tools-and-skills.en.md">← Stage 3 Tools and skills</a> · **Track B · Use a coding agent** · [Next: B2](A2-cli-workflow.en.md)
 
-In [Stage 3](../../stages/tools-and-skills.en.md), you asked for a shopping list. A friend sends you the project. Which file would you open first?
+Could you tick a few expenses and download a claim list?
 
-A **Coding Agent** can read files you share, explain the code and edit it. Try one reversible change in the shopping project. Then add a feature to your expense tracker.
+[Stage 3](../../stages/tools-and-skills.en.md) covered using tools. On Track B you design an expense page. A **Coding Agent** helps write the code. The page runs without AI. Build an agent on Track C.
 
-[Get the practice folder](#practice-copy) · [Choose an assistant](#choose-cli) · [Start the tracker](#ledger-b1)
+[Build the tool](#ledger-b1) · [Pick an agent](#choose-cli) · [Try the shopping list](#practice-copy)
 
 ## 📌 Learning goals
 
@@ -22,6 +22,8 @@ A **Coding Agent** can read files you share, explain the code and edit it. Try o
 - Check the proposed fix before allowing one edit.
 - Compare the file before and after.
 - Add reimbursements to a tracker and check both totals.
+
+![Add selection, refunds, statement imports and monthly claims, then share the page.](../../resources/diagrams/ledger-roadmap.en.png)
 
 ## 🚪 Entry requirements
 
@@ -164,9 +166,9 @@ and after the edit.
 
 [Download Daybook](../../examples/ledger/ledger.en.zip) · [Which version?](../../examples/ledger/README.en.md)
 
-Remember the [three meals in Stage 0](../../stages/00-foundations.en.md#expense-practice)? The page adds up your spending. How much can you claim for the trip?
+Which [Stage 0 meals](../../stages/00-foundations.en.md#expense-practice) can you claim?
 
-Extract the ZIP and open `work/index.html` in your browser. Add, edit and delete an entry. Reload to reset the example. Open **only** `work` in your coding agent and try this.
+Unzip and open `work/index.html` in a browser. Try adding an entry. Reload to reset. Open only `work` in your agent.
 
 ```text
 What would you change?
@@ -177,7 +179,7 @@ spending and claims.
 Keep all features.
 ```
 
-Once the plan looks right, let it edit. Reopen the page. Claim breakfast (80) and lunch (130), leaving dinner (150) out. Uncheck lunch. Spending stays at **360** while claims fall from **210** to **80**.
+Approve the edit. Reopen and tick breakfast (80) and lunch (130), skipping dinner (150). Untick lunch. Spending stays at **360**. Claims drop from **210** to **80**.
 
 ![Breakfast and lunch account for 210 of the 360 spent](../../examples/ledger/screens/B1.en.png)
 

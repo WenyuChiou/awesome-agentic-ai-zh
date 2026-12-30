@@ -17,7 +17,7 @@
 | [B1](../../tracks/cli/A1-cli-intro.zh-Hans.md#ledger-b1) | `B1/index.html` | 勾选早餐与午餐。花了 360，可报 210。 |
 | [B2](../../tracks/cli/A2-cli-workflow.zh-Hans.md#ledger-b2) | `B2/index.html` | 买书 300、退款 −100。净支出 560。 |
 | [B3](../../stages/05-claude-code-ecosystem.zh-Hans.md#ledger-b3) | `B3/index.html` | 依序导入 A、B、A。二月仍是 180。 |
-| [B4](../../tracks/cli/code-and-test.zh-Hans.md#ledger-b4) | `B4/index.html` | 二月比一月少 380，还有一笔待分类。 |
+| [B4](../../tracks/cli/code-and-test.zh-Hans.md#ledger-b4) | `B4/index.html` | 一月报销明细合计 210。二月净支出 180，可报 0。 |
 | [B5](../../tracks/cli/A3-cli-production.zh-Hans.md#ledger-b5) | `B5/index.html` | 再记一笔早餐，从备份还原后二月是 240。 |
 
 ## 练习数据怎么用？
@@ -25,6 +25,8 @@
 - `bills/A.csv` 和 `B.csv` 列顺序不同。练习只支持这两种格式、整数金额、没有引号或逗号的项目名称。每笔交易的编号在练习包内唯一。
 - `another.csv` 是另一笔早餐。`missing.csv` 故意少了日期。
 - `check-ledger/SKILL.md` 给助手核对用。打开网页不会启动助手。
+- B3 选做时，只让 `ledger-bills` 读取 `demo/inbox` 里的两份模拟账单。用 `demo/private.txt` 确认这条连接拒绝读取外面的测试档。其他工具的权限要另外查。
+- B4 的 `lab/index.html` 故意把一月的报销项目算进二月。可以复制一份练习修正，再跟 `B4/index.html` 对照。
 
 ## 想改进这份开源示例？
 

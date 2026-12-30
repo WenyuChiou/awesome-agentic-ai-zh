@@ -9,7 +9,7 @@
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
-买了一本 300 元的书，书店又退了 100 元。这次想加上退款和分类。下次改版时，还得提醒助手别把退款算成支出吗？
+上一站，你已经能勾选要报销的费用了。现在买了一本 300 元的书，书店又退了 100 元。要怎么让网页算出你只花了 200 元？下次改版时，还要再跟助手解释一次吗？
 
 ## 📌 学习目标
 
@@ -179,7 +179,7 @@
 <details markdown="1">
 <summary>选做｜用 Git 存好版本后，也可以做一个分享前检查的 Skill</summary>
 
-做完 [B4 的 Git 练习](code-and-test.zh-Hans.md#save-point)，确认没有其他改动，再试 `share-check`。
+做完 [B4 的 Git 练习](shopping-list-lab.zh-Hans.md#save-point)，确认没有其他改动，再试 `share-check`。
 
 **① 创建技能文件。** 先按表中 Skill 路径建好缺少的文件夹。再建 `share-check`，打开后把下文存为 `SKILL.md`。
 

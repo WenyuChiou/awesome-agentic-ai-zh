@@ -8,14 +8,14 @@
 
 <!-- freshness: canonical=tracks/cli/code-and-test.md; verified_on=2026-12-30; scope=licenses,project-status,availability; max_age_days=90 -->
 
-一月和二月合計 740 元。你想知道的是「這個月花得比較少嗎？錢都花在哪裡？」
+一月花了 560 元，能報多少？可以加個「下載報帳明細」按鈕，省得每月重抄。
 
 ## 📌 學習目標
 
 - 把匯入、分類和計算串成每個月能重用的流程。
-- 看懂支出圖，找出還需要你確認的項目。
+- 讓網頁只列出當月勾選的項目，並下載明細。
 - 決定哪些事交給助手，什麼時候請它停下來。
-- 對照明細，確認圖表和金額一致。
+- 換個月份，確認淨支出和報帳金額都算對了。
 
 ## 🚪 進入條件
 
@@ -25,38 +25,50 @@
 
 <a id="ledger-b4"></a>
 
-## 讓記帳本每個月都能做同一件事
+## 一張帳單，兩個總數
 
-**工作流程（Workflow）** 就是事情的先後順序。先看帳單、確認匯入，再加總。遇到陌生的店名，金額照算，分類留給你。把「認得」和「不認得」兩條路畫出來，就是**流程圖（Graph）**。
+**淨支出**是所有花費扣掉退款。**報帳金額**只算勾選的項目。自己付的晚餐也算支出，但不列入報帳明細。
+
+選檔、預覽、匯入、按月加總，就是這次的**工作流程（Workflow）**。能認出店名就分類，否則留給你判斷。畫出這兩條路，就是**流程圖（Graph）**。
 
 ```text
-只改 index.html。
-我想選月份看分類圖表，
+請只改 index.html。
+我想按月看分類圖表，
 比較這個月和上個月
-的淨支出。
-請列出不認識的店，
-金額也要算進總額。
-缺上月資料時請提醒我。
+的淨支出。沒上月資料
+就提醒我。陌生的店
+先列待分類，照算金額。
+
+另外列出當月勾選的
+日期、項目和金額，
+算出合計，
+讓我下載成文字檔。
+沒勾選時顯示 0，
+停用下載按鈕。
 ```
 
-![二月餐飲 60 元、待分類 120 元，合計 180 元，比一月少 380 元](../../examples/ledger/screens/B4.png)
+![一月淨支出 560 元，只有早餐 80 元和午餐 130 元打勾，可下載的報帳明細合計 210 元。](../../examples/ledger/screens/B4.png)
 
-一月 **560 元**，二月 **180 元**，少了 **380 元**。如果報表只算了 60 元，看看那筆 120 元是不是漏了。試著改分類，總額應該不變。
+可以用 `B4/index.html` 對照自己做的網頁。
 
-### 要再找一個助手嗎？
+1. 選一月，按「下載報帳明細」。文字檔裡應該只有早餐 80 元、午餐 130 元，合計 **210 元**。當月淨支出是 **560 元**。
+2. 換到二月，兩筆都沒勾。可報 **0 元**，不能下載。淨支出是 **180 元**，比一月少 **380 元**。如果只看到 60 元，看看待分類的 120 元有沒有漏算。
 
-一個助手就夠了。想多核對一次？可以把五筆明細和兩份模擬帳單貼給另一個唯讀助手，請它獨立算。只有第一個助手能改檔。
+### 想再找人核對一次嗎？
+
+可以自己驗算，也可以讓第一個助手改網頁副本，第二個只看一月五筆明細和勾選狀態，另算一次。
 
 ```text
-請用一月五筆明細和
-二月 A、B 兩份模擬帳單
-算出差額，再對照網頁。
-請指出每個數字怎麼來。
-看不到畫面就告訴我。
-不要修改檔案。
+請只看我提供的明細，
+列出一月勾選的項目，
+逐筆加總。
+缺資料時請問我。
+不要改檔。
 ```
 
-**執行環境（Harness）** 限制能讀寫的範圍。把核對的助手設成唯讀。改完看結果，再決定要不要重試，這叫**迴圈（Loop）**。試三次還不對就停。若每次儲存前都要自動檢查，可以用**掛鉤（Hook）** 在那一刻執行程式。
+![一個助手改副本，另一個加總一月勾選的項目，由你確認明細是否相符。](../../resources/diagrams/ledger-team.png)
+
+**執行環境（Harness）** 限制助手能讀寫哪些檔案。核對的助手可以設為唯讀。金額不同，先找出差在哪一筆，改完再比一次。看結果決定下一步，叫做**迴圈（Loop）**。三次還不對就停下來查。**掛鉤（Hook）** 讓特定動作觸發程式，例如存檔時自動核對金額。
 
 <details markdown="1">
 <summary>選做｜各家助手怎麼分工？</summary>
@@ -71,16 +83,16 @@ Antigravity 的 [/goal](https://antigravity.google/docs/commands/goal/) 能持�
 
 </details>
 
-想保留一月原本的數字，助手卻想直接改帳單，該讓它改嗎？繼續看 [B、C 共用](../../stages/harness-and-loop.md)。
+想保留一月原本的數字，助手卻想改原始 CSV 檔，該讓它改嗎？繼續看 [B、C 共用](../../stages/harness-and-loop.md)。
 
-接著可以看[精選資源](#ledger-reading)。下面的 **Git** 和 Python 練習選做。
+可以先看[精選資源](#ledger-reading)，或用下面的練習找出一個很容易漏掉的錯誤。
 
 <a id="recipe-run"></a>
 
 <a id="ledger-options"></a>
 ## 選做｜想自己看懂程式改了哪裡？
 
-可以[另解壓一份](A1-cli-intro.md)，保留原食譜。先把 `README.txt` 第 4 行改成 `python shopping.py`。
+`lab/index.html` 是一份故意算錯月份的網頁，適合練習找錯。
 
 ## 🧩 先認識五個核心詞
 
@@ -88,9 +100,9 @@ Antigravity 的 [/goal](https://antigravity.google/docs/commands/goal/) 能持�
 <table align="center">
 <thead><tr><th scope="col">什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">找出哪裡錯</th><td><strong>Bug（程式錯誤）</strong></td><td>程式照著寫的做，但寫的不是你要的。</td><td>只數有幾顆蛋，沒看到期日。</td></tr>
-<tr><td><strong>測試（Test）</strong></td><td>一張考卷，題目和正確答案都先寫好。</td><td>四題買菜情況，跑一行指令就對完答案。</td></tr>
-<tr><td><strong>紅燈、綠燈（Fail／Pass）</strong></td><td>有一題答錯就是紅燈，全對才是綠燈。</td><td>一開始是紅燈，修好後變綠燈。</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">找出哪裡錯</th><td><strong>Bug（程式錯誤）</strong></td><td>程式照著寫的做，但寫的不是你要的。</td><td>一月勾選的早餐跑到二月。</td></tr>
+<tr><td><strong>測試（Test）</strong></td><td>一張考卷，題目和正確答案都先寫好。</td><td>切到二月，預期可報 0 元。</td></tr>
+<tr><td><strong>紅燈、綠燈（Fail／Pass）</strong></td><td>有一題答錯就是紅燈，全對才是綠燈。</td><td>看到 210 元就沒通過，看到 0 元才通過這一項。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">留一條後路</th><td><strong>Git（版本管理）</strong></td><td>像遊戲的存檔功能。</td><td>比對改了哪裡，也能回到之前的樣子。</td></tr>
@@ -105,202 +117,128 @@ Antigravity 的 [/goal](https://antigravity.google/docs/commands/goal/) 能持�
 
 1. [用 Git 提交和比較版本](../../resources/github-guide.md#share-changes)　找回舊版。
 2. [Claude Code：讓助手能自己檢查](https://code.claude.com/docs/en/best-practices)　看為什麼要給助手測試。
-3. [Python：unittest](https://docs.python.org/3/library/unittest.html)　只看開頭的範例。
+3. [Python：unittest](https://docs.python.org/3/library/unittest.html)　想試自動測試時，可以搭配[買菜清單選修](shopping-list-lab.md#recipe-run)。
 
 ## 🛠 動手練習
 
-在終端機或 PowerShell 輸入 `cd` 和空格，拖入 `shopping-list`，按 Enter。
+把 `lab/index.html` 複製到新的空資料夾，只讓助手開這個資料夾。下面六步用瀏覽器就能驗收，想看版本差異再用 Git。
 
 <details markdown="1">
-<summary>還沒安裝 Python 或 Git？</summary>
+<summary>想第一次用 Git？</summary>
 
-還沒裝 Python 或 Git？看[安裝說明](../../resources/first-python.md#first-local-exercise)。必要時把 `python` 換成 `python3` 或 `uv run python`。
+可以參考[安裝說明](../../resources/first-python.md#first-local-exercise)。在終端機輸入 `cd` 加空格，拖入剛建的資料夾，按 Enter。用 `ls` 確認只有 `index.html`。如果資料夾已在別的專案裡，可以改用一般備份。
 
 </details>
 
-先執行 `ls`，看到 `shopping.py` 再往下。
-
-<a id="save-point"></a>
 <a id="練習-1先存檔再動手"></a>
+<a id="save-point"></a>
+
 ### 練習 1：用 Git 記下第一版
 
-在練習副本執行這行，再展開下面的步驟。提交後會看到 `4 files changed`。
+先留著原本的 `lab/index.html`，隨時可以重新複製。選擇用 Git 的話，首次提交應該只看到一個檔案（`1 file changed`）。
+
+<details markdown="1">
+<summary>如何記下修改前的版本？</summary>
 
 ```bash
 git init
-```
-
-<details markdown="1">
-<summary>選取四個檔案並提交</summary>
-
-按「儲存」會更新檔案。**提交**才會把版本記到 Git。
-
-```bash
-git add .gitignore README.txt shopping.py test_shopping.py
+git add index.html
 git commit -m "Start"
 ```
 
-出現 `Author identity unknown`？照[這裡的說明](../../resources/first-python.md#first-commit-author)填名字，再執行最後一行。
+出現 `Author identity unknown` 時，可以參考[設定作者](../../resources/first-python.md#first-commit-author)。
 
 </details>
 
 <a id="red-light"></a>
-### 練習 2：跑測試，看見紅燈
 
-先執行程式。
+<a id="練習-2跑測試看見紅燈"></a>
+### 練習 2：換到二月，看看哪裡算錯
 
-```bash
-python shopping.py
-```
-
-它說「都夠了，不用買」。再讓測試對答案。
-
-```bash
-python -m unittest
-```
-
-只有過期那題會錯。
+用瀏覽器開啟副本，選二月。沒有勾選任何一筆，「本月可報帳」卻顯示 210 元。先看看那兩筆費用的日期。
 
 <details markdown="1">
-<summary>怎麼讀這段錯誤訊息？</summary>
+<summary>為什麼淨支出卻是對的？</summary>
 
-畫面很長，先找這幾行。
-
-```text
-FAIL: test_3_expired
-- {}
-+ {'蛋': 3} : 過期重買
-FAILED (failures=1)
-```
-
-`-` 後面是程式給的答案，`{}` 表示什麼都不買。`+` 後面是正確答案，要買 3 顆蛋。四題錯一題，就是紅燈。
+二月的兩筆支出是 60 元和 120 元，加起來是 180 元。出錯的是報帳明細，多列了一月的早餐和午餐。
 
 </details>
 
 <a id="ask-why"></a>
+
 ### 練習 3：先問原因，還不要改
 
-把助手[設成唯讀](A1-cli-intro.md#permission-modes)，貼上這段。
+可以把助手[設成唯讀](A1-cli-intro.md#permission-modes)，請它查這兩個金額各自從哪裡來。
 
 ```text
-請執行這行測試，
-會有一題沒過：
-python -m unittest
-再讀 shopping.py
-和 test_shopping.py。
-用一句話說原因，
-再說你打算改哪裡。
-先不要改檔。
+二月沒勾任何一筆，
+為什麼還能報 210 元？
+請指出哪兩筆被算進來，
+再解釋程式怎麼選月份。
+先別改檔。
 ```
-
-程式只算數量，沒看日期。
-
-唯讀時不能執行？可以貼上練習 2 的錯誤訊息。
-
-<a id="fix-it"></a>
-### 練習 4：讓它修
-
-[切回可改檔的模式](A1-cli-intro.md#switch-mode)，接著問。若換了對話，請附上剛才的回答。
-
-```text
-照你剛才說的修。
-只改 shopping.py，
-不要改測試，
-也不要寫死「蛋」。
-到期日當天還能用。
-改完跑一次
-python -m unittest
-```
-
-四題都要通過。
-
-它要執行指令時，看清楚是 `python -m unittest` 再同意。
 
 <details markdown="1">
-<summary>沒通過，怎麼重試或還原？</summary>
+<summary>怎麼判斷說明有沒有道理？</summary>
 
-**沒過？** 貼回錯誤，最多試三次。`HEAD` 是上次提交。先看 `git diff HEAD -- shopping.py`，確定要放棄這個檔案的所有修改才還原。
+對照第一步的副本，看看助手指出的日期和金額是否都能在原始明細裡找到。
 
-```bash
-git restore --staged --worktree -- shopping.py
+</details>
+
+<a id="fix-it"></a>
+
+### 練習 4：讓它修
+
+確認原因後，可以[開放修改](A1-cli-intro.md#switch-mode)，只讓它改這個網頁。
+
+```text
+請只改 index.html。
+報帳明細只列當月
+已勾選的項目。
+請保留原始資料和
+淨支出的算法。
 ```
+
+<details markdown="1">
+<summary>如果只把總數改成 0 呢？</summary>
+
+切回一月就知道了。可以請助手解釋每個月怎麼挑出要列的項目，再試一次。
 
 </details>
 
 <a id="check-it"></a>
+
 ### 練習 5：自己驗收四件事
 
-**①** `python -m unittest` 最後應該是 `OK`。
-
-應該只改了 `shopping.py`，清單上只有 3 顆蛋。
+重新整理後，一月、二月各查兩個數字。一月淨支出 **560**、可報 **210**。二月淨支出 **180**、可報 **0**。練習副本只驗算金額，下載功能留在完成版。
 
 <details markdown="1">
-<summary>查看檔案、比對結果，再提交</summary>
-
-**② 只改了該改的檔案嗎？**
+<summary>用 Git 看它改了哪裡</summary>
 
 ```bash
-git status --short
+git diff -- index.html
 ```
 
-應該只有 `shopping.py`。如果測試也變了，先看 `git diff HEAD -- test_shopping.py`。確定要放棄測試檔的修改，才執行下一行。
+看過差異，確認只改了挑選報帳項目的方式，才考慮存成下一版。
 
 ```bash
-git restore --staged --worktree -- test_shopping.py
-```
-
-再看一次 `git status --short`，只剩 `shopping.py` 就重跑測試。
-
-**③ 改了什麼？**
-
-```bash
-git diff HEAD -- shopping.py
-```
-
-行首 `-` 是舊寫法，`+` 是新寫法。番茄過期也會重買嗎？
-
-**④ 清單對了嗎？** 執行 `python shopping.py`，應該看到「要買：蛋 3 顆」。
-
-四項都對就能提交。
-
-```bash
-git add shopping.py
-git commit -m "Rebuy expired food"
+git add index.html
+git commit -m "Fix monthly claims"
 ```
 
 </details>
 
 <a id="try-another"></a>
-### 練習 6：換一種食材，再還原
 
-打開 `shopping.py`，把番茄的到期日改成 `2026-10-01`，按儲存後再執行。
+<a id="練習-6換一種食材再還原"></a>
+### 練習 6：換個月份，再還原
 
-```text
-要買：番茄 2 顆
-要買：蛋 3 顆
-```
-
-試完記得還原，清單應該只剩 3 顆蛋。
+選二月，編輯二月的早餐，勾選可報帳並儲存。這時可報 **60 元**，淨支出仍是 180 元。回到一月，確認仍是 210 元。
 
 <details markdown="1">
-<summary>怎麼還原？如果只買蛋呢？</summary>
+<summary>怎麼回到練習前的狀態？</summary>
 
-**只買蛋？** 可能只修了蛋的判斷。用 `git restore shopping.py` 還原，請助手也處理其他過期食材，再做練習 5。
-
-試完用 `git restore shopping.py` 還原。再跑一次，應該只買 3 顆蛋。
-
-</details>
-
-<details markdown="1">
-<summary>選做｜先加一題考題，再改程式</summary>
-
-蔥沒寫要幾根，買菜清單該怎麼辦？[Stage 3 的步驟清單](../../stages/tools-and-skills.md#step-card)會標「待確認」，這支程式還不會。
-
-請助手**先加第五題考題**，寫清楚蔥要標「待確認」。跑一次測試，看它變紅燈。再請它改程式，讓五題都變綠燈。
-
-先寫考題再改程式，叫**測試驅動開發（Test-Driven Development，TDD）**。
-
-試完執行 `git restore --staged --worktree -- shopping.py test_shopping.py`。後面幾站都從四題開始。
+重新整理會重設這次勾選的資料，修過的程式還在。要重做除錯練習，可以從 `lab` 再複製一份到另一個空資料夾。
 
 </details>
 
@@ -308,10 +246,8 @@ git commit -m "Rebuy expired food"
 
 ## 🙋 測試結果不對，怎麼查？
 
-- **`Ran 0 tests`**　你可能不在 `shopping-list` 裡。
-- **找不到 `python`**　改用 `python3`、`py` 或 `uv run python`。
-- **找不到 `git`**　裝好後，重開終端機。
-- **一開始就是綠燈**　檔案改過了，重新解壓一份。
+- 一開始二月就是 0 元？可能開到了 `B4` 的完成版。
+- 改完仍是 210 元？可以對照瀏覽器的路徑，確認打開的是修改過的副本。
 
 <a id="ledger-reading"></a>
 

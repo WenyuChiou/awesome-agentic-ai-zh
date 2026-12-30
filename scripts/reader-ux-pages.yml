@@ -1801,9 +1801,9 @@ pages:
         en: {heading: "🛠 Hands-on exercises", anchor: -hands-on-exercises}
         zh-Hans: {heading: "🛠 动手练习", anchor: -动手练习}
       exercise-1:
-        zh-TW: {heading: "練習 1：先貼食譜，再試試唯讀連接", anchor: 練習-1先貼食譜再試試唯讀連接}
-        en: {heading: "Exercise 1: Paste the recipe, then try a read-only connection", anchor: exercise-1-paste-the-recipe-then-try-a-read-only-connection}
-        zh-Hans: {heading: "练习 1：先贴食谱，再试试只读连接", anchor: 练习-1先贴食谱再试试只读连接}
+        zh-TW: {heading: "練習 1：只讀兩份模擬帳單", anchor: 練習-1只讀兩份模擬帳單}
+        en: {heading: "Exercise 1: Read only two sample statements", anchor: exercise-1-read-only-two-sample-statements}
+        zh-Hans: {heading: "练习 1：只读两份模拟账单", anchor: 练习-1只读两份模拟账单}
       exercise-2:
         zh-TW: {heading: "練習 2：接任何工具前，先問五件事", anchor: 練習-2接任何工具前先問五件事}
         en: {heading: "Exercise 2: Ask five questions before you connect any tool", anchor: exercise-2-ask-five-questions-before-you-connect-any-tool}
@@ -2807,9 +2807,9 @@ pages:
         en: {heading: "Exercise 1: Record the first version in Git", anchor: exercise-1-record-the-first-version-in-git}
         zh-Hans: {heading: "练习 1：用 Git 记下第一版", anchor: 练习-1用-git-记下第一版}
       exercise-2:
-        zh-TW: {heading: "練習 2：跑測試，看見紅燈", anchor: 練習-2跑測試看見紅燈}
-        en: {heading: "Exercise 2: Run the tests and see a red light", anchor: exercise-2-run-the-tests-and-see-a-red-light}
-        zh-Hans: {heading: "练习 2：跑测试，看见红灯", anchor: 练习-2跑测试看见红灯}
+        zh-TW: {heading: "練習 2：換到二月，看看哪裡算錯", anchor: 練習-2換到二月看看哪裡算錯}
+        en: {heading: "Exercise 2: Find the February mistake", anchor: exercise-2-find-the-february-mistake}
+        zh-Hans: {heading: "练习 2：换到二月，看看哪里算错", anchor: 练习-2换到二月看看哪里算错}
       exercise-3:
         zh-TW: {heading: "練習 3：先問原因，還不要改", anchor: 練習-3先問原因還不要改}
         en: {heading: "Exercise 3: Ask for the cause first, and don’t change anything yet", anchor: exercise-3-ask-for-the-cause-first-and-dont-change-anything-yet}
@@ -2823,9 +2823,9 @@ pages:
         en: {heading: "Exercise 5: Check four things yourself", anchor: exercise-5-check-four-things-yourself}
         zh-Hans: {heading: "练习 5：自己验收四件事", anchor: 练习-5自己验收四件事}
       exercise-6:
-        zh-TW: {heading: "練習 6：換一種食材，再還原", anchor: 練習-6換一種食材再還原}
-        en: {heading: "Exercise 6: Try another food, then undo it", anchor: exercise-6-try-another-food-then-undo-it}
-        zh-Hans: {heading: "练习 6：换一种食材，再还原", anchor: 练习-6换一种食材再还原}
+        zh-TW: {heading: "練習 6：換個月份，再還原", anchor: 練習-6換個月份再還原}
+        en: {heading: "Exercise 6: Switch months and reset", anchor: exercise-6-switch-months-and-reset}
+        zh-Hans: {heading: "练习 6：换个月份，再还原", anchor: 练习-6换个月份再还原}
       stuck:
         zh-TW: {heading: "🙋 測試結果不對，怎麼查？", anchor: -測試結果不對怎麼查}
         en: {heading: "🙋 Unexpected test results?", anchor: -unexpected-test-results}

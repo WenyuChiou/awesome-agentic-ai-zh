@@ -47,7 +47,9 @@
 2. **测试（Testing）**　再导入 `another.csv`。这次是 F03，同一天又买了一份 60 元的早餐，二月变成 **240 元**。选缺日期的 `missing.csv`，应有提示，金额不变。
 3. 下载备份。在另一个窗口打开同一份网页，加载备份。先取消，确认原本的数据还在。再加载并确认，二月应回到 **240 元**，一月仍是 **560 元**。
 
-**审查（Review）** 可以找另一个人或开新对话，看看自己漏了什么。把重复导入、退款、还原这几个例子留下来，每次改版都用同一组标准评估助手的成果，就是**评测（Evaluation，简称 Eval）**。
+请别人帮忙找漏掉的问题，就是**审查（Review）**。每次改版都用同一组案例和标准来比较成果，就是**评测（Evaluation，简称 Eval）**。
+
+![先核对一月，再换二月测试，请同事试用，改版后重跑同一组案例。](../../resources/diagrams/ledger-checks.zh-Hans.png)
 
 ```text
 请照 check-ledger
@@ -59,16 +61,20 @@
 
 ## 换个人试试看
 
-可以只交给朋友 `index.html`、`LICENSE`、模拟账单和一份自己写的使用说明。先检查网页里没有私人明细，不附备份。朋友能不开助手就导入账单、看月报，再自己备份和还原吗？没有人方便试，可以自己另开空文件夹练一次。
+可以分享 `index.html`、`LICENSE`、模拟账单和说明，不附私人明细或备份。
 
-想自己加功能？可以试着导出 Excel，或参考 [Firefly III](https://github.com/firefly-iii/firefly-iii) 如何管理多个账户。AGPL-3.0 license（传染性开源）— 修改后散布的衍生产品需遵守条款。做到这里就能看[精选资源](#b5-resources)和[完成条件](#b5-check)。
+关掉助手，同事能导入账单、下载一月明细，再备份还原吗？报销明细只列勾选的 **210 元**，还原要用完整备份。
+
+<a id="borrow-accounts"></a>
+
+想自己加功能？可以试着导出 Excel，或参考 [Firefly III](https://github.com/firefly-iii/firefly-iii) 怎么分账户。这里只看设计，若要沿用代码，建议先读 AGPL-3.0 授权条款。[精选资源](#b5-resources) · [完成条件](#b5-check)
 
 <small>Firefly III 许可核对 · 2026-12-30 UTC</small>
 
 <a id="ledger-options"></a>
 ## 选做｜用另一个项目练习程序测试
 
-以下使用 [B4 选做练习](code-and-test.zh-Hans.md#save-point) 修好的 `shopping-list`，不用动记账本。
+以下使用 [B4 选做练习](shopping-list-lab.zh-Hans.md#save-point) 修好的 `shopping-list`，不用动记账本。
 
 <details markdown="1">
 <summary>选做｜改一下食材的到期日，清单会跟着变吗？</summary>
@@ -104,7 +110,7 @@ to_buy 算两次。
 
 **③ 对照运行记录。** 第二次多买 2 颗番茄，因为原本那 2 颗也过期了。若答案是 2 颗番茄、3 颗蛋，先看它是不是用了程序内置的食谱。
 
-只看到一段解释，找不到运行记录？目前只能说数字算对了。可以用 [B4 的指令](code-and-test.zh-Hans.md#red-light) 另查原食谱，奶奶这份仍要分开试。
+只看到一段解释，找不到运行记录？目前只能说数字算对了。可以用 [B4 的指令](shopping-list-lab.zh-Hans.md#red-light) 另查原食谱，奶奶这份仍要分开试。
 
 **想自己用 Python 验算吗？**
 
@@ -129,7 +135,7 @@ print(to_buy(recipe, fridge, TODAY))
 
 家人问“番茄明天就到期了，清单能不能提醒先用掉？”这次就拿这个需求，练习在 GitHub 一起看修改。
 
-这里改用程序内置的食谱。先完成 [B4 的 Git 练习](code-and-test.zh-Hans.md#save-point)和[提交前检查](../../stages/harness-and-loop.zh-Hans.md#harness)。确认 4 项测试通过，把要分享的规则文件和 Skill 逐一检查、提交，再往下做。
+这里改用程序内置的食谱。先完成 [B4 的 Git 练习](shopping-list-lab.zh-Hans.md#save-point)和[提交前检查](../../stages/harness-and-loop.zh-Hans.md#harness)。确认 4 项测试通过，把要分享的规则文件和 Skill 逐一检查、提交，再往下做。
 
 有 GitHub 账号。第一次用？先看[开源项目入门](../../resources/github-guide.zh-Hans.md)。
 
