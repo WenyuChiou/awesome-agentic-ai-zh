@@ -65,6 +65,38 @@
 </table>
 </div>
 
+## 📚 必读
+
+找到你的助手，看看它改文件前会不会先问你。
+
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　[入门](https://code.claude.com/docs/en/quickstart)、[权限模式](https://code.claude.com/docs/en/permission-modes)
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex**　[CLI 入门与设置](https://learn.chatgpt.com/docs/codex/cli)
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> **Grok Build（原 Cursor）**　[助手模式](https://docs.grok.com/build/agents-window/help/ai-features/agent)
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> **GitHub Copilot**　[在 VS Code 看改动](https://code.visualstudio.com/docs/agents/run/review-code-edits)、[Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli)
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> **OpenCode**　[内置助手](https://opencode.ai/docs/agents/)
+- **Google**　<img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> [Antigravity CLI 模式](https://antigravity.google/docs/cli/modes/)、<img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> [Gemini CLI 规划模式](https://geminicli.com/docs/cli/plan-mode/)
+
+<details markdown="1">
+<summary>还没选工具，或没有这些账号？依手边条件挑一个</summary>
+
+<table align="center">
+<thead>
+<tr><th scope="col">你手边有什么</th><th scope="col">先试哪个工具</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Anthropic 账号或应用程序接口（Application Programming Interface，API）</th><td><a href="https://code.claude.com/docs/en/quickstart"><img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Code</a></td></tr>
+<tr><th scope="row">ChatGPT 或 OpenAI API</th><td><a href="https://learn.chatgpt.com/docs/codex/cli"><img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> Codex</a></td></tr>
+<tr><th scope="row">GitHub 账号</th><td><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli"><img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> GitHub Copilot</a>，先确认你的方案能不能用。</td></tr>
+<tr><th scope="row">个人 Google 账号</th><td><a href="https://antigravity.google/product/antigravity-cli"><img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity CLI</a><br>免费版、Plus、Google AI Pro 和 Ultra 都能选 <a href="https://antigravity.google/docs/models/">Gemini Helium</a>。先试默认的 High。</td></tr>
+<tr><th scope="row">已有 Gemini CLI 使用权</th><td><a href="https://geminicli.com/docs/"><img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini CLI</a><br>先确认公司的 Code Assist 授权，或原有的付费 API 密钥、Vertex AI 设置是否仍可用。</td></tr>
+<tr><th scope="row">想自己选模型服务，或申请不到上面的账号</th><td><a href="https://opencode.ai/docs/">OpenCode</a>、<a href="https://goose-docs.ai/">goose</a>、<a href="https://aider.chat/docs/">Aider</a>、<a href="https://docs.pi.dev/latest">Pi</a></td></tr>
+<tr><th scope="row">想在自己电脑跑模型</th><td><a href="https://ollama.com/">Ollama</a>，还要搭配上面的助手才能改文件。</td></tr>
+</tbody>
+</table>
+
+<small>[Google 账号适用范围](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) · 2026-12-18 UTC · Helium 2026-12-20 UTC</small>
+</details>
+
 ## 🛠 动手练习
 
 > **安全提醒**　密码、密钥和登录资料别贴进对话，也别存进项目。
@@ -223,6 +255,7 @@ README.txt 第 4 行
 <a id="动手练习-cli-4用假凭证观察认证失败"></a>
 <a id="-卡住了先看是哪一种"></a>
 
+<a id="-助手没按预期做"></a>
 ## 🙋 需要帮忙吗？
 
 <details markdown="1">
@@ -236,38 +269,6 @@ README.txt 第 4 行
 </details>
 
 - **每次都要重讲规则**　到 [B2](A2-cli-workflow.zh-Hans.md#cli-5) 把规则存下来。
-
-## 📚 必读
-
-找到你的助手，看看它改文件前会不会先问你。
-
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　[入门](https://code.claude.com/docs/en/quickstart)、[权限模式](https://code.claude.com/docs/en/permission-modes)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex**　[CLI 入门与设置](https://learn.chatgpt.com/docs/codex/cli)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> **Grok Build（原 Cursor）**　[助手模式](https://docs.grok.com/build/agents-window/help/ai-features/agent)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> **GitHub Copilot**　[在 VS Code 看改动](https://code.visualstudio.com/docs/agents/run/review-code-edits)、[Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> **OpenCode**　[内置助手](https://opencode.ai/docs/agents/)
-- **Google**　<img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> [Antigravity CLI 模式](https://antigravity.google/docs/cli/modes/)、<img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> [Gemini CLI 规划模式](https://geminicli.com/docs/cli/plan-mode/)
-
-<details markdown="1">
-<summary>还没选工具，或没有这些账号？依手边条件挑一个</summary>
-
-<table align="center">
-<thead>
-<tr><th scope="col">你手边有什么</th><th scope="col">先试哪个工具</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">Anthropic 账号或应用程序接口（Application Programming Interface，API）</th><td><a href="https://code.claude.com/docs/en/quickstart"><img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Code</a></td></tr>
-<tr><th scope="row">ChatGPT 或 OpenAI API</th><td><a href="https://learn.chatgpt.com/docs/codex/cli"><img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> Codex</a></td></tr>
-<tr><th scope="row">GitHub 账号</th><td><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli"><img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> GitHub Copilot</a>，先确认你的方案能不能用。</td></tr>
-<tr><th scope="row">个人 Google 账号</th><td><a href="https://antigravity.google/product/antigravity-cli"><img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity CLI</a><br>免费版、Plus、Google AI Pro 和 Ultra 都能选 <a href="https://antigravity.google/docs/models/">Gemini Helium</a>。先试默认的 High。</td></tr>
-<tr><th scope="row">已有 Gemini CLI 使用权</th><td><a href="https://geminicli.com/docs/"><img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini CLI</a><br>先确认公司的 Code Assist 授权，或原有的付费 API 密钥、Vertex AI 设置是否仍可用。</td></tr>
-<tr><th scope="row">想自己选模型服务，或申请不到上面的账号</th><td><a href="https://opencode.ai/docs/">OpenCode</a>、<a href="https://goose-docs.ai/">goose</a>、<a href="https://aider.chat/docs/">Aider</a>、<a href="https://docs.pi.dev/latest">Pi</a></td></tr>
-<tr><th scope="row">想在自己电脑跑模型</th><td><a href="https://ollama.com/">Ollama</a>，还要搭配上面的助手才能改文件。</td></tr>
-</tbody>
-</table>
-
-<small>[Google 账号适用范围](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) · 2026-12-18 UTC · Helium 2026-12-20 UTC</small>
-</details>
 
 ## 🎯 精选 Projects
 

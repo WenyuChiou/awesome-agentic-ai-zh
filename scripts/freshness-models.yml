@@ -337,13 +337,17 @@ cli_agents_guide_updates:
 
 track_b2_fact_pack:
   canonical: 'tracks/cli/code-and-test.md'
-  verified_on: '2026-12-22'
-  scope: ['licenses', 'project-status']
+  verified_on: '2026-12-30'
+  scope: ['licenses', 'project-status', 'availability']
   official_sources:
     learn_git_branching: 'https://github.com/pcottle/learnGitBranching'
     pytest: 'https://github.com/pytest-dev/pytest'
     python_unittest: 'https://docs.python.org/3/library/unittest.html'
     claude_code_best_practices: 'https://code.claude.com/docs/en/best-practices'
+    antigravity_goal: 'https://antigravity.google/docs/commands/goal/'
+    antigravity_swarm: 'https://antigravity.google/docs/swarm/'
+    antigravity_teamwork: 'https://antigravity.google/docs/teamwork/'
+    codex_goals: 'https://developers.openai.com/codex/cli/slash-commands/'
 
 track_a2_fact_pack:
   canonical: 'tracks/cli/A2-cli-workflow.md'
@@ -852,7 +856,7 @@ verified_pages:
     required_scopes: ['cli-tools', 'access', 'permissions', 'maintenance']
     max_age_days: 90
   - canonical: 'tracks/cli/code-and-test.md'
-    required_scopes: ['licenses', 'project-status']
+    required_scopes: ['licenses', 'project-status', 'availability']
     max_age_days: 90
   - canonical: 'stages/tools-and-skills.md'
     required_scopes: ['skills', 'connectors', 'mcp', 'memory', 'availability']

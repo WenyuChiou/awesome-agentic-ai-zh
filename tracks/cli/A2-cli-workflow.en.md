@@ -2,6 +2,7 @@
 
 > [繁體中文](./A2-cli-workflow.md) | [简体中文](./A2-cli-workflow.zh-Hans.md) | **English**
 
+<a id="b3--do-you-have-to-say-it-again-every-time"></a>
 <a id="a2--make-cli-agents-follow-the-same-method-every-time"></a>
 <a id="a2--do-i-have-to-repeat-the-rule-for-every-notice"></a>
 
@@ -331,6 +332,7 @@ Optional · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-mo
 <a id="-self-check-before-a3"></a>
 <a id="a2-check"></a>
 <a id="-self-check-before-stage-5"></a>
+<a id="-self-check-before-b4"></a>
 ## ✅ Self-check before B3
 
 - [ ] I know why the refund is −100 and can verify 560 and 210.

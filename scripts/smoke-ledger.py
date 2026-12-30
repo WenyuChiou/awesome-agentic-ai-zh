@@ -77,6 +77,13 @@ def exercise(page, folder, step, width, capture, suffix):
         get("#json").set_input_files(dest)
         page.wait_for_function("document.querySelector('#total').textContent === '800'")
         assert "240" in get("#comparison").inner_text()
+        # The review Skill may start on a restored page where F03 is already present.
+        for bill in ("A.csv", "B.csv", "A.csv", "another.csv", "missing.csv"):
+            get("#csv").set_input_files(folder / "bills" / bill)
+            get("#preview:not(:empty)").wait_for()
+            assert get("#import").is_hidden()
+            assert get("#total").inner_text() == "800"
+            assert "240" in get("#comparison").inner_text()
 
     total = int(get("#total").inner_text())
     get("#name").fill("Tea")

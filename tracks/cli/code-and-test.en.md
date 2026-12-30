@@ -2,9 +2,11 @@
 
 > [繁體中文](./code-and-test.md) | [简体中文](./code-and-test.zh-Hans.md) | **English**
 
+<a id="b2--you-changed-the-code-how-do-you-know-nothing-broke"></a>
+
 > [← B3 Import statements](../../stages/05-claude-code-ecosystem.en.md) · **Track B · Use a coding agent** · [Next: Shared by B and C](../../stages/harness-and-loop.en.md)
 
-<!-- freshness: canonical=tracks/cli/code-and-test.md; verified_on=2026-12-22; scope=licenses,project-status; max_age_days=90 -->
+<!-- freshness: canonical=tracks/cli/code-and-test.md; verified_on=2026-12-30; scope=licenses,project-status,availability; max_age_days=90 -->
 
 You spent 740 over two months. Did you spend less this month? Where did the money go?
 
@@ -15,6 +17,7 @@ You spent 740 over two months. Did you spend less this month? Where did the mone
 - Decide when the assistant should stop.
 - Check the chart against the entries.
 
+<a id="-entry-conditions"></a>
 ## 🚪 Entry requirements
 
 Continue with [B3](../../stages/05-claude-code-ecosystem.en.md#ledger-b3). Reloading resets the entries. If February is empty, import A and B once each. The page is free. Agent charges depend on your plan.
@@ -65,7 +68,9 @@ The **harness** limits access. Set the checker to read-only. Edit, check and dec
 
 Antigravity’s [/goal](https://antigravity.google/docs/commands/goal/) works toward an outcome without a built-in iteration cap. [/swarm](https://antigravity.google/docs/swarm/) adds a shared board. It is in preview and uses quota faster. Paid [/teamwork](https://antigravity.google/docs/teamwork/) suits multi-day projects.
 
-Codex also uses `/goal` in [Persistent mode](https://learn.chatgpt.com/docs/reference/slash-commands). A regular chat is enough here.
+In the [Codex CLI](https://developers.openai.com/codex/cli/slash-commands/), `/goal` lets you set, pause or resume a goal. A regular chat is enough for this report.
+
+<small>Features and plan availability checked · 2026-12-30 UTC</small>
 
 </details>
 
@@ -323,7 +328,7 @@ When you’re done, run `git restore --staged --worktree -- shopping.py test_sho
 </table>
 </div>
 
-<small>Data checked: 2026-12-22 UTC</small>
+<small>Data checked: 2026-12-30 UTC</small>
 
 <a id="b2-check"></a>
 

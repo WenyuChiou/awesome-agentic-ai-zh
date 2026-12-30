@@ -2,6 +2,8 @@
 
 > [繁體中文](./05-claude-code-ecosystem.md) | [简体中文](./05-claude-code-ecosystem.zh-Hans.md) | **English**
 
+<a id="b4--connect-a-tool-how-can-the-assistant-read-data-kept-elsewhere"></a>
+
 > [← B2 Save rules and make a Skill](../tracks/cli/A2-cli-workflow.en.md) · **Track B · Use a coding agent** · [B4 Monthly reports →](../tracks/cli/code-and-test.en.md)
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
@@ -17,6 +19,7 @@ Two statements show dates, shops and amounts in different orders. What happens i
 - Decide when to pick a file and when to connect a tool.
 - If you connect one, verify both allowed and refused reads.
 
+<a id="-entry-requirements-and-reading-paths"></a>
 ## 🚪 Entry requirements
 
 Use the [B2](../tracks/cli/A2-cli-workflow.en.md) tracker and `check-ledger` Skill. Missing entries? Copy `B2/index.html`. Start with five entries totaling 560 and sample bills from `bills`.
@@ -28,6 +31,8 @@ Use the [B2](../tracks/cli/A2-cli-workflow.en.md) tracker and `check-ledger` Ski
 ## Preview the entries before importing
 
 **Comma-separated values (CSV)** store a table as text. Open `A.csv` and `B.csv` in a text editor. The transaction ID (`id`) comes first in one and last in the other.
+
+Compare [Actual Budget](https://github.com/actualbudget/actual) (MIT) and its [column mapping](https://actualbudget.org/docs/transactions/importing/). Real statements may lack unique IDs.
 
 Paste the contents of the two fictional files into the chat, then describe the change.
 
@@ -46,8 +51,6 @@ unsorted.
 Import A, then preview B. Before confirmation the total is 560 + 60 = **620**. Confirm B and import A again. Both months still total **740**. February accounts for **180**, including an unsorted purchase of 120.
 
 ![The second statement previews one unsorted entry for 120 before it is added](../examples/ledger/screens/B3.en.png)
-
-Compare [Actual Budget](https://github.com/actualbudget/actual) (MIT) and its [column mapping](https://actualbudget.org/docs/transactions/importing/). Real statements may lack unique IDs.
 
 **[Continue to B4](../tracks/cli/code-and-test.en.md#ledger-b4)**. Try the recipe below only for direct folder access.
 
@@ -92,6 +95,7 @@ Practise on a recipe and a dummy diary. Once you have checked the boundary, repe
 <a id="track-a-practice"></a>
 <a id="connect-recipes"></a>
 <a id="exercise-4-connect-a-restricted-mcp-server"></a>
+<a id="exercise-1-connect-the-family-recipes-read-only"></a>
 ### Exercise 1: Paste the recipe, then try a read-only connection
 
 **Just for tonight.** Paste these three lines from Grandma into your chat, followed by the question below.

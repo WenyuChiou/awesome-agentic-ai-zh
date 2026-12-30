@@ -2,6 +2,7 @@
 
 > [繁體中文](./A3-cli-production.md) | [简体中文](./A3-cli-production.zh-Hans.md) | **English**
 
+<a id="b5--from-one-request-to-a-change-you-can-merge"></a>
 <a id="a3--check-links-with-github"></a>
 <a id="a3--connect-a-cli-agent-to-a-safe-team-workflow"></a>
 
@@ -12,14 +13,14 @@ What survives a reload? Add backups, then check for double counting.
 ## 📌 Learning goals
 
 - Save a backup and restore it in another window.
-- Check a duplicate import and a second purchase for the same amount.
+- Tell a duplicate from another purchase at the same price.
 - Compare the agent’s claims with what you saw.
 - Share a clean copy.
 - Optional · Collaborate on GitHub.
 
 ## 🚪 Entry requirements
 
-Use [B4](code-and-test.en.md#ledger-b4). February missing after reload? Import A and B for 180. The app is free. Check your agent plan and [permissions](../../stages/harness-and-loop.en.md).
+Use [B4](code-and-test.en.md#ledger-b4). February missing after reload? Import A and B for 180. The app is free. Check plan costs and [permissions](../../stages/harness-and-loop.en.md).
 
 [Download Daybook](../../examples/ledger/ledger.en.zip) · [Which version?](../../examples/ledger/README.en.md)
 
@@ -27,39 +28,38 @@ Use [B4](code-and-test.en.md#ledger-b4). February missing after reload? Import A
 
 ## Try a second breakfast
 
+A **backup** saves your entries. **Restore** reads them back. See the [samples](../../examples/ledger/README.en.md).
+
 ```text
-Only edit index.html.
-Let me save a backup
-and load it in a new
-window. Ask me before
-replacing any entries.
-If loading fails, keep
-the original data.
-Do not upload files.
+Edit only index.html.
+Add backup and restore
+across windows. Ask
+before replacing data.
+Keep entries on error.
+Never upload files.
 ```
 
 ![Download a backup and confirm before replacing entries in another window](../../examples/ledger/screens/B5.en.png)
 
-1. **Verification.** Pick `A.csv` again. F01 is already there, so February stays at **180**.
-2. **Testing.** Import `another.csv`. F03 is a second breakfast on the same day for 60. February reaches **240**. Try `missing.csv`. A missing date should trigger a warning and leave totals unchanged.
-3. Save a backup. Open the page in a new window and load the backup. Cancel and check that nothing changed. Load again and confirm. February should return to **240**, with January still at **560**.
+1. **Verification.** Reimport `A.csv`. F01 is already there. February stays at **180**.
+2. **Testing.** Import `another.csv`. F03 adds a second breakfast that day for 60. February reaches **240**. Try `missing.csv`. Expect a date warning and no change in totals.
+3. Save a backup. Load it in a new window. Cancel. Nothing should change. Reload the backup and confirm. Expect **240** for February and **560** for January.
 
-For a **review**, ask a person or a new chat to find omissions. Recheck imports, refunds and restores against the same criteria after each change. That’s **evaluation (Eval)**.
+For a **review**, ask a friend or a new chat what you missed. Reusing the same checks for imports, refunds and restores after each edit is **evaluation (Eval)**.
 
 ```text
-Use check-ledger with
-the sample statements.
-List both expected
-and actual results.
-Flag any checks you
-could not run.
+Use check-ledger.
+Check for F03 first.
+Compare expected and
+actual results. Flag
+anything untested.
 ```
 
 ## Hand it to someone else
 
 Remove personal data. Share `index.html`, `LICENSE`, sample bills and instructions. No backups. Can a friend import bills, read the report, back up and restore without AI? Try it solo, too.
 
-Try Excel export or see how [Firefly III](https://github.com/firefly-iii/firefly-iii) (AGPL-3.0) handles accounts. [Resources](#b5-resources) · [Finish](#b5-check)
+Try exporting to Excel or see how [Firefly III](https://github.com/firefly-iii/firefly-iii) handles accounts. AGPL-3.0 license (copyleft) — derivative products that ship modifications must follow the terms. [Resources](#b5-resources) · [Finish](#b5-check)
 
 <a id="ledger-options"></a>
 ## Optional · Test a different project

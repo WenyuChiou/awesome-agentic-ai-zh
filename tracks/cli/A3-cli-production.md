@@ -2,6 +2,7 @@
 
 > **繁體中文** | [简体中文](./A3-cli-production.zh-Hans.md) | [English](./A3-cli-production.en.md)
 
+<a id="b5--從一個需求跑到可以合併"></a>
 <a id="a3--讓-github-自動檢查連結"></a><a id="a3--把-cli-agent-接進安全的團隊流程"></a>
 
 > [← B、C 共用](../../stages/review-and-trim.md) · **路線 B · 用 Coding Agent** · 下一站：[結業專題](../../CAPSTONE.md#track-a-project)
@@ -27,6 +28,8 @@
 
 ## 先試試第二份早餐
 
+**備份**會把明細另存成一個檔案。**還原**時，你可以從這個檔案把明細找回來。先看[練習包的資料說明](../../examples/ledger/README.md)，再請助手加這兩個功能。
+
 ```text
 只改 index.html。
 我想下載一份完整備份，
@@ -46,6 +49,7 @@
 
 ```text
 請照 check-ledger
+先看有沒有 F03。
 用模擬帳單檢查記帳本。
 分開列出預期和實際結果。
 沒測過的也請寫清楚。
@@ -55,7 +59,7 @@
 
 可以只交給朋友 `index.html`、`LICENSE`、模擬帳單和一份自己寫的使用說明。先檢查網頁裡沒有私人明細，不附備份。朋友能不開助手就匯入帳單、看月報，再自己備份和還原嗎？沒有人方便試，可以自己另開空資料夾練一次。
 
-想自己加功能？可以試著匯出 Excel，或參考 [Firefly III](https://github.com/firefly-iii/firefly-iii)（AGPL-3.0）如何管理多個帳戶。做到這裡就能看[精選資源](#b5-resources)和[完成條件](#b5-check)。
+想自己加功能？可以試著匯出 Excel，或參考 [Firefly III](https://github.com/firefly-iii/firefly-iii)如何管理多個帳戶。AGPL-3.0 license（傳染性開源）— 修改後散布的衍生產品需遵守條款。做到這裡就能看[精選資源](#b5-resources)和[完成條件](#b5-check)。
 
 <a id="ledger-options"></a>
 ## 選做｜用另一個專案練習程式測試

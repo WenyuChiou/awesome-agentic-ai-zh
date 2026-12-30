@@ -2,6 +2,7 @@
 
 > [繁體中文](./05-claude-code-ecosystem.md) | **简体中文** | [English](./05-claude-code-ecosystem.en.md)
 
+<a id="b4--接工具资料放在别的地方助手怎么读"></a>
 <a id="stage-5--claude-code-生态系统-"></a>
 
 <a id="stage-5--claude-code-生态系claude-code-ecosystem"></a>
@@ -18,9 +19,11 @@
 ## 📌 学习目标
 
 - 看懂导入预览，分辨重复交易和两笔同额消费。
-- 判断什么时候选档就够，什么时候值得接工具。
+- 判断什么时候选文件就够，什么时候值得接工具。
 - 选做连接时，确认能读取指定文件，也能拒绝范围外的要求。
 
+<a id="-进入条件与阅读路径"></a>
+<a id="-进入条件与阅读路线"></a>
 ## 🚪 进入条件
 
 沿用 [B2](../tracks/cli/A2-cli-workflow.zh-Hans.md) 的记账本和 `check-ledger` Skill。少了买书和退款？可以复制 `B2/index.html`。五笔共 560 元，另备 `bills` 模拟账单。
@@ -32,6 +35,8 @@
 ## 先看明细，确认再导入
 
 **逗号分隔值（Comma-Separated Values，CSV）** 是把表格存成文本的一种格式。用文本编辑器打开 `A.csv` 和 `B.csv`。交易编号 `id` 在第一份的开头，第二份却在最后。
+
+可以对照 [Actual Budget](https://github.com/actualbudget/actual)（MIT）的[列设置](https://actualbudget.org/docs/transactions/importing/)。只有练习数据保证每笔交易都有唯一编号。
 
 把两个模拟档的内容贴给助手，再说说你需要什么。
 
@@ -49,8 +54,6 @@
 先导入 A，再预览 B。确认前只有 560 + 60 = **620**。按下确认后再导入一次 A，两个月合计仍是 **740 元**。其中二月花了 **180 元**，有一笔 120 元还不知道该归哪一类。
 
 ![第二张账单先显示 120 元的待分类交易，确认后才入账](../examples/ledger/screens/B3.zh-Hans.png)
-
-可以对照 [Actual Budget](https://github.com/actualbudget/actual)（MIT）的[列设置](https://actualbudget.org/docs/transactions/importing/)。只有练习数据保证每笔交易都有唯一编号。
 
 **[接着做 B4 月报](../tracks/cli/code-and-test.zh-Hans.md#ledger-b4)**。想让助手直接读文件夹，才需要下面的食谱练习。
 
@@ -95,6 +98,7 @@
 <a id="track-a-practice"></a>
 <a id="connect-recipes"></a>
 <a id="练习-4连接受限的-mcp-server"></a><a id="练习-4接一个受限-mcp-server"></a>
+<a id="练习-1接上家人的食谱只能读"></a>
 ### 练习 1：先贴食谱，再试试只读连接
 
 **今晚只用一次。** 把奶奶写的这三行粘贴到对话里，再贴上下面的问题。

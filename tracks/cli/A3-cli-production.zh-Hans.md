@@ -2,6 +2,7 @@
 
 > [繁體中文](./A3-cli-production.md) | **简体中文** | [English](./A3-cli-production.en.md)
 
+<a id="b5--从一个需求跑到可以合并"></a>
 <a id="a3--把-cli-agent-接入安全的团队流程"></a><a id="a3--让-github-自动检查链接"></a><a id="a3--把-cli-agent-接进安全的团队流程"></a>
 
 > [← B、C 共用](../../stages/review-and-trim.zh-Hans.md) · **路线 B · 用 Coding Agent** · 下一站：[结业专题](../../CAPSTONE.zh-Hans.md#track-a-project)
@@ -27,6 +28,8 @@
 
 ## 先试试第二份早餐
 
+**备份**会把明细另存为一个文件。**还原**时，你可以从这个文件找回明细。先看[练习包的数据说明](../../examples/ledger/README.zh-Hans.md)，再请助手加这两个功能。
+
 ```text
 只改 index.html。
 我想下载一份完整备份，
@@ -46,6 +49,7 @@
 
 ```text
 请照 check-ledger
+先看有没有 F03。
 用模拟账单检查记账本。
 分开列出预期和实际结果。
 没测过的也请写清楚。
@@ -55,7 +59,7 @@
 
 可以只交给朋友 `index.html`、`LICENSE`、模拟账单和一份自己写的使用说明。先检查网页里没有私人明细，不附备份。朋友能不开助手就导入账单、看月报，再自己备份和还原吗？没有人方便试，可以自己另开空文件夹练一次。
 
-想自己加功能？可以试着导出 Excel，或参考 [Firefly III](https://github.com/firefly-iii/firefly-iii)（AGPL-3.0）如何管理多个账户。做到这里就能看[精选资源](#b5-resources)和[完成条件](#b5-check)。
+想自己加功能？可以试着导出 Excel，或参考 [Firefly III](https://github.com/firefly-iii/firefly-iii)如何管理多个账户。AGPL-3.0 license（传染性开源）— 修改后散布的衍生产品需遵守条款。做到这里就能看[精选资源](#b5-resources)和[完成条件](#b5-check)。
 
 <a id="ledger-options"></a>
 ## 选做｜用另一个项目练习程序测试

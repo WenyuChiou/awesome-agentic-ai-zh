@@ -2,6 +2,7 @@
 
 > **繁體中文** | [简体中文](./A2-cli-workflow.zh-Hans.md) | [English](./A2-cli-workflow.en.md)
 
+<a id="b3--每次都要重講一次嗎"></a>
 <a id="a2--換一則通知還要重講一次嗎"></a><a id="a2--讓-cli-agent-每次都照同一套方法做事"></a>
 
 > [← B1 改記帳本](A1-cli-intro.md) · **路線 B · 用 Coding Agent** · [下一站：B3 匯入帳單](../../stages/05-claude-code-ecosystem.md)
@@ -312,6 +313,7 @@ git commit -m "Add share-check skill"
 <a id="-進-a3-前的自我檢查"></a>
 <a id="a2-check"></a>
 <a id="-進-stage-5-前的自我檢查"></a>
+<a id="-進-b4-前的自我檢查"></a>
 ## ✅ 進 B3 前的自我檢查
 
 - [ ] 我知道退款為什麼要填 −100，也能核對 560 和 210。

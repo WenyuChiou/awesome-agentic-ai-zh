@@ -2678,7 +2678,7 @@ pages:
       en: 7170
       zh-Hans: 4534
     max_open_details: 0
-    visible_section_order: [learning-goals, entry-requirements, where-to-use, core-terms, hands-on, exercise-1, exercise-2, required-reading, projects, completion]
+    visible_section_order: [learning-goals, entry-requirements, where-to-use, core-terms, required-reading, hands-on, exercise-1, exercise-2, projects, completion]
     required_visible_sections:
       learning-goals:
         zh-TW: {heading: "📌 學習目標", anchor: -學習目標}

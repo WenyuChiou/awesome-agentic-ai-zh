@@ -70,3 +70,74 @@ def test_statement_identity_and_totals_survive_the_month_boundary(locale):
         assert expected == {r["id"]: (r["date"], r["name"], int(r["amount"])) for r in (first, second)}
         assert sum(x[2] for x in expected.values()) == 180
         assert 180 + int(another["amount"]) == 240
+
+
+# Readers may have bookmarked the old titles even though the lesson numbers moved.
+LEGACY_FRAGMENTS = {
+    "zh-TW": (
+        ("-助手沒照預期做",),
+        (
+            "-進-b4-前的自我檢查",
+            "b3--每次都要重講一次嗎",
+        ),
+        (
+            "-進入條件與閱讀路線",
+            "b4--接工具資料放在別的地方助手怎麼讀",
+            "練習-1接上家人的食譜只能讀",
+        ),
+        ("b2--改完程式怎麼知道沒弄壞",),
+        ("b5--從一個需求跑到可以合併",),
+    ),
+    "zh-Hans": (
+        ("-助手没按预期做",),
+        (
+            "-进-b4-前的自我检查",
+            "b3--每次都要重讲一次吗",
+        ),
+        (
+            "-进入条件与阅读路径",
+            "-进入条件与阅读路线",
+            "b4--接工具资料放在别的地方助手怎么读",
+            "练习-1接上家人的食谱只能读",
+        ),
+        ("b2--改完程序怎么知道没弄坏",),
+        ("b5--从一个需求跑到可以合并",),
+    ),
+    "en": (
+        ("-what-if-the-assistant-didnt-do-what-you-expected",),
+        (
+            "-self-check-before-b4",
+            "b3--do-you-have-to-say-it-again-every-time",
+        ),
+        (
+            "-entry-requirements-and-reading-paths",
+            "b4--connect-a-tool-how-can-the-assistant-read-data-kept-elsewhere",
+            "exercise-1-connect-the-family-recipes-read-only",
+        ),
+        (
+            "-entry-conditions",
+            "b2--you-changed-the-code-how-do-you-know-nothing-broke",
+        ),
+        ("b5--from-one-request-to-a-change-you-can-merge",),
+    ),
+}
+
+
+@pytest.mark.parametrize("locale,suffix", build.LOCALES.items())
+def test_old_track_b_bookmarks_and_reading_order(locale, suffix):
+    for chapter, fragments in zip(CHAPTERS, LEGACY_FRAGMENTS[locale], strict=True):
+        text = (ROOT / f"{chapter}{suffix}.md").read_text(encoding="utf-8")
+        for fragment in fragments:
+            assert text.count(f'<a id="{fragment}"></a>') == 1, fragment
+        assert text.index("## 🧩") < text.index("## 📚") < text.index("## 🛠")
+
+
+@pytest.mark.parametrize("suffix", build.LOCALES.values())
+def test_review_skill_covers_before_and_after_restore(suffix):
+    with ZipFile(KIT / f"ledger{suffix}.zip") as kit:
+        skill = kit.read("ledger/check-ledger/SKILL.md").decode()
+    step = skill.split("\n4. ", 1)[1].split("\n5. ", 1)[0]
+    assert all(name in step for name in ("A.csv", "B.csv", "another.csv", "F03", "180", "240"))
+    restored = step.rsplit("F03", 1)[-1]
+    assert "240" in restored and "180" not in restored
+    assert step.count("F03") >= 2 and step.count("240") >= 2

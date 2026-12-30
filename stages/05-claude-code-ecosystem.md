@@ -2,6 +2,7 @@
 
 > **繁體中文** | [简体中文](./05-claude-code-ecosystem.zh-Hans.md) | [English](./05-claude-code-ecosystem.en.md)
 
+<a id="b4--接工具資料放在別的地方助手怎麼讀"></a>
 <a id="stage-5--claude-code-生態系claude-code-ecosystem"></a>
 
 > [← B2 存規則，做 Skill](../tracks/cli/A2-cli-workflow.md) · **路線 B · 用 Coding Agent** · [B4 做月報 →](../tracks/cli/code-and-test.md)
@@ -19,6 +20,7 @@
 - 判斷什麼時候選檔就夠，什麼時候值得接工具。
 - 選做連接時，確認能讀取指定檔案，也能拒絕範圍外的要求。
 
+<a id="-進入條件與閱讀路線"></a>
 ## 🚪 進入條件
 
 沿用 [B2](../tracks/cli/A2-cli-workflow.md) 的記帳本和 `check-ledger` Skill。少了買書和退款？可以複製 `B2/index.html`。五筆共 560 元，另備 `bills` 模擬帳單。
@@ -30,6 +32,8 @@
 ## 先看明細，確認再匯入
 
 **逗號分隔值（Comma-Separated Values，CSV）** 是把表格存成文字的一種格式。用文字編輯器打開 `A.csv` 和 `B.csv`。交易編號 `id` 在第一份的開頭，第二份卻在最後。
+
+可以對照 [Actual Budget](https://github.com/actualbudget/actual)（MIT）的[欄位設定](https://actualbudget.org/docs/transactions/importing/)。只有練習資料保證每筆交易都有唯一編號。
 
 把兩個模擬檔的內容貼給助手，再說說你需要什麼。
 
@@ -47,8 +51,6 @@
 先匯入 A，再預覽 B。確認前只有 560 + 60 = **620**。按下確認後再匯一次 A，兩個月合計仍是 **740 元**。其中二月花了 **180 元**，有一筆 120 元還不知道該歸哪一類。
 
 ![第二張帳單先顯示 120 元的待分類交易，確認後才入帳](../examples/ledger/screens/B3.png)
-
-可以對照 [Actual Budget](https://github.com/actualbudget/actual)（MIT）的[欄位設定](https://actualbudget.org/docs/transactions/importing/)。只有練習資料保證每筆交易都有唯一編號。
 
 **[接著做 B4 月報](../tracks/cli/code-and-test.md#ledger-b4)**。想讓助手直接讀資料夾，才需要下面的食譜練習。
 
@@ -92,6 +94,7 @@
 <a id="track-a-practice"></a>
 <a id="connect-recipes"></a>
 <a id="練習-4接一個受限-mcp-server"></a>
+<a id="練習-1接上家人的食譜只能讀"></a>
 ### 練習 1：先貼食譜，再試試唯讀連接
 
 **今晚只用一次。** 把奶奶寫的這三行貼進對話，再貼下一段問題。

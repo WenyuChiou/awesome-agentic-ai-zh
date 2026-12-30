@@ -2,9 +2,11 @@
 
 > [繁體中文](./code-and-test.md) | **简体中文** | [English](./code-and-test.en.md)
 
+<a id="b2--改完程序怎么知道没弄坏"></a>
+
 > [← B3 导入账单](../../stages/05-claude-code-ecosystem.zh-Hans.md) · **路线 B · 用 Coding Agent** · [下一站：B、C 共用](../../stages/harness-and-loop.zh-Hans.md)
 
-<!-- freshness: canonical=tracks/cli/code-and-test.md; verified_on=2026-12-22; scope=licenses,project-status; max_age_days=90 -->
+<!-- freshness: canonical=tracks/cli/code-and-test.md; verified_on=2026-12-30; scope=licenses,project-status,availability; max_age_days=90 -->
 
 一月和二月合计 740 元。你想知道的是“这个月花得比较少吗？钱都花在哪里？”
 
@@ -63,7 +65,9 @@
 
 Antigravity 的 [/goal](https://antigravity.google/docs/commands/goal/) 能持续朝目标工作，没有内置轮数上限。[/swarm](https://antigravity.google/docs/swarm/) 让几个助手共用留言板，还在预览中，额度用得较快。跨好几天的大项目才需要考虑付费的 [/teamwork](https://antigravity.google/docs/teamwork/)。
 
-在 Codex 里，[持续运行模式](https://learn.chatgpt.com/docs/reference/slash-commands) 也用 `/goal` 设置目标。这份练习用一般对话就足够。
+在 [Codex CLI](https://developers.openai.com/codex/cli/slash-commands/) 里也可以用 `/goal` 设置目标，过程中可以暂停或继续。做这份月报，用普通对话就够了。
+
+<small>功能与套餐核查 · 2026-12-30 UTC</small>
 
 </details>
 
@@ -319,7 +323,7 @@ git commit -m "Rebuy expired food"
 </table>
 </div>
 
-<small>资料核查：2026-12-22 UTC</small>
+<small>资料核查：2026-12-30 UTC</small>
 
 <a id="b2-check"></a>
 
