@@ -86,7 +86,7 @@
 </table>
 </div>
 
-一次來回是 `model → tool call → execute → tool result → model`。
+一次來回是這樣：模型填單，你的程式去查，再把結果交回模型。
 
 ![查一次天氣的六步。模型發現缺資料，填好請求。你的程式檢查請求、查天氣，把結果送回去。模型再寫成回答。](../resources/diagrams/tool-use-loop.png)
 
@@ -248,7 +248,7 @@ else:
     print("問了 5 次還沒有答案，先停。")
 ```
 
-再跑一次，它會查兩天，然後回答。**這就是你的第一個 Agent。**
+再跑一次，它會查兩天，然後回答。看過結果再想下一步，就是 ReAct。**這就是你的第一個 Agent。**
 
 多出來的幾行在做這些事。
 
@@ -344,7 +344,7 @@ python starter_anthropic.py
 用雲端版時，這些資料會送到模型公司，不想讓人看到的先別放。
 
 <a id="-寫第一個-agent-前的五條底線"></a>
-**動手前，先記住這五件事。** 後面每一站都會用到。
+**換上自己的工具前，先看這五件事。** 後面每一站都會用到。
 
 1. 只執行允許清單上的工具，別用 `eval()` 執行模型給的文字。
 2. 先檢查模型填的內容，再動手。
@@ -553,20 +553,16 @@ Windows 的路徑要寫成 `C:\\Users\\...`，反斜線打兩次。
     <tr><td><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft AI Agents for Beginners</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想換一套課程學時，挑一章讀。</td><td>維護中；MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">自己動手寫</th><td><a href="https://github.com/pguso/ai-agents-from-scratch">ai-agents-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用 TypeScript 和本機模型從零寫起，也有 Python 版。對照你在練習 2 寫的迴圈。</td><td>維護中；MIT</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">自己動手寫</th><td><a href="https://github.com/pguso/ai-agents-from-scratch">ai-agents-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用 TypeScript 和本機模型從零寫起，也有 Python 版。對照你在練習 2 寫的迴圈。</td><td>維護中；MIT</td></tr>
     <tr><td><a href="https://huggingface.co/learn/agents-course/en/unit1/tools">Hugging Face · Tools</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>查天氣需要提供什麼資料？</td><td>免費教材，示範工具怎麼運作。</td></tr>
-    <tr><td><a href="https://adk.dev/get-started/python/">Google Agent Development Kit (ADK)</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐</span></td><td>傳入不同城市，為什麼範例都回 10:30 AM？</td><td>可免費閱讀，實跑需設定模型。</td></tr>
-    <tr><td><a href="https://github.com/lsdefine/GenericAgent">GenericAgent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想看小型框架怎麼寫時看。</td><td>維護中；MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">跟框架比一比</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>這裡的助手用寫程式來呼叫工具，可以比比看。</td><td>維護中；Apache-2.0</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">跟框架比一比</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>這裡的助手用寫程式來呼叫工具，可以比比看。</td><td>維護中；Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/google/adk-python">ADK Python</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>對照查時間的範例，看工具怎麼交給助手。</td><td>Apache-2.0。先看範例，再看原始碼。</td></tr>
-    <tr><td><a href="https://docs.langchain.com/oss/python/langchain/agents">LangChain · Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>對照自己寫的迴圈，找出工具在哪裡執行。</td><td>官方指南，部分範例需模型金鑰。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">一章一章讀</th><td><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想一章一章完整讀時看這套。先看第一章和第四章。</td><td>維護中；CC BY-NC-SA 4.0</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">一章一章讀</th><td><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想一章一章完整讀時看這套。先看第一章和第四章。</td><td>維護中；CC BY-NC-SA 4.0</td></tr>
     <tr><td><a href="https://github.com/datawhalechina/how-agentic">How-Agentic</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>同一位作者的新書。先看第一章，用一個旅行助手講迴圈。</td><td>維護中；CC BY-NC-SA 4.0，有英文版</td></tr>
-    <tr><td><a href="https://github.com/jjyaoao/HelloAgents">HelloAgents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>搭配上面那套教材的程式。先確認對應的分支。</td><td>維護中；授權看專案說明</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">固定格式</th><td><a href="https://github.com/567-labs/instructor">instructor</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想讓答案一定有固定欄位時看。</td><td>原 <code>jxnl/instructor</code> 已轉址；MIT</td></tr>

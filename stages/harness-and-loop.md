@@ -8,12 +8,12 @@
 
 流程會跑了，可是它做完，你還得自己看一遍。看到錯又要叫它改，改完再看。
 
-這一頁做三件事：畫好它能改的範圍、讓電腦自動檢查，沒過就讓它自己改，最多三次。
+這一頁先畫好它能改的範圍，再加一道自動檢查，沒過就讓它自己改，最多三次。
 
 ## 📌 學習目標
 
 - 分清楚哪些事它能自己做、哪些要先問、哪些不能做。
-- 加一道每次標準都一樣的自動檢查。
+- 加一道自動檢查，每次標準都一樣。
 - 讓助手看結果自己再改，也約好什麼時候停。
 
 ## 🚪 進入條件
@@ -23,12 +23,12 @@
 
 路線 B [下載約飯練習包](../examples/dinner/dinner.zip)，解壓縮後把裡面的 `loop` 複製到桌面，讓助手只打開這一份。通知故意寫錯三個地方，等一下讓助手自己改對。
 
-檢查要用 Python。先問助手「這台電腦有 Python 嗎？」沒有就到 <a href="https://www.python.org/downloads/">Python 官網</a>下載，再重開助手。
+路線 B 的檢查要用 Python。先問助手「這台電腦有 Python 嗎？」沒有就到 <a href="https://www.python.org/downloads/">Python 官網</a>下載，再重開助手。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
 
-約 40 分鐘。檢查不收費，也不用另外裝套件。請助手做事會用到你的方案額度。
+路線 B 約 40 分鐘，不用另外裝套件。檢查不收費，請助手做事會用到你的方案額度。路線 C 約 15 分鐘，在自己電腦上跑，不收費。
 
 </details>
 
@@ -43,7 +43,7 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>補上檢查</th><td><strong>Harness（執行架構）</strong></td><td>規則、工具、流程和檢查，合起來就是它。</td><td>這一頁補上檢查。</td></tr>
-<tr><td><strong>Hook（自動檢查點）</strong></td><td>做到某一步，就自動執行你設好的程式。</td><td>通知一改完，就自動核對。</td></tr>
+<tr><td><strong>Hook（自動執行的程式）</strong></td><td>做到某一步，就自己跑起來。</td><td>通知一改完，就自動核對。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>再試幾次</th><td><strong>Agent Loop（助手的迴圈）</strong></td><td>做一步、看結果，再決定下一步。</td><td>核對沒過，就再改一次。</td></tr>
@@ -260,7 +260,7 @@ Antigravity 的 `/goal` 沒有次數上限，更要自己寫明。
 <a id="-路線-bc-差在哪"></a><a id="for-track-c"></a>
 ## 🧭 走路線 C？讓出遊小助手自己檢查
 
-C3 的草稿常漏掉「晚上 7 點」。寫完先檢查，漏了就請它重寫，這叫 **Reflection（反思）**。
+C3 的草稿常漏掉「晚上 7 點」。寫完由程式檢查，漏了就請它重寫，這叫 **Reflection（反思）**。
 
 **① 在 `examples/trip/C3` 新增 `my_loop.py`**，貼上這段。
 
@@ -281,6 +281,7 @@ def check(draft):
 
 
 notes = [do(step) for step in PLAN]
+print("查到：\n" + "\n".join(notes))
 extra = []
 for number in range(1, MAX_TRIES + 1):
     draft = write(notes + extra)
@@ -289,38 +290,32 @@ for number in range(1, MAX_TRIES + 1):
     if not missing:
         print("通過，停")
         break
-    print("沒寫到：", missing)
+    print("沒寫到：", "、".join(missing))
     extra = [f"\n上次的草稿：{draft}\n沒寫到「{'」和「'.join(missing)}」，請補上，重寫整則訊息。"]
 else:
     print("試滿了，停下來給你看")
 ```
 
-計畫先寫死，比較好看出草稿改了什麼。寫好的版本在 `loop.py`。路線 B 用說的，這裡用寫的。
-
-<div align="center" markdown="1">
-
-| 問自己 | 路線 B 怎麼設 | 路線 C 怎麼寫 |
-|:---|:---|:---|
-| **它能碰什麼？** | 權限模式、開哪個資料夾 | 只把需要的函式交給模型 |
-| **誰來檢查？** | 檢查程式或 Hook，再加上你 | `check`，不問模型 |
-| **什麼時候停？** | 寫在提示詞裡，自己看紀錄 | `MAX_TRIES` |
-
-</div>
+- 計畫先寫死，比較好看出草稿改了什麼。
+- 最後的 `else` 跟 `for` 對齊。三次都沒通過，才會跑到這裡。
+- 前面的核心詞，這裡都有。**邊界**是它只寫字、不能送出，**停止條件**是 `MAX_TRIES`。規則、計畫和檢查合起來，就是你自己的 **Harness**。
+- 寫好的版本在 `loop.py`。
 
 </details>
 
 **② 跑 `python my_loop.py`。**
 
 ```text
+查到：……
 第 1 次：我想週日去星光館看星星……
-沒寫到： ['週日晚上 7 點']
+沒寫到： 週日晚上 7 點
 第 2 次：我想週日晚上7點去星光館……
 通過，停
 ```
 
 **③ 看它會不會停。** 把 `MAX_TRIES` 改成 `1`，它會說「試滿了」。
 
-**④ 故意把檢查寫錯。** 改回 `3`，把 `MUST` 的「週日」改成「週五」。實際試過，它編了週五的天氣來過關。**檢查寫錯，它就照著錯**，`MUST` 要自己先核對。
+**④ 故意把檢查寫錯。** 改回 `3`，把 `MUST` 的「週日」改成「週五」。實際試過，它編了週五的天氣來過關。**檢查寫錯，它就照著錯。** 試完把「週五」改回「週日」。
 
 這兩種做法也試過，都不可靠。
 
@@ -362,9 +357,9 @@ else:
 <a id="shared-check"></a>
 ## ✅ 往下走之前的自我檢查
 
-- [ ] 助手想改 `replies.csv`，沒有改成功。
-- [ ] `check.py` 從三項沒過，變成全部通過。
-- [ ] 換成沒有一天可以的回覆，它會停下來問我。
+- [ ] 路線 B：助手想改 `replies.csv`，沒有改成功。
+- [ ] 路線 B：`check.py` 從三項沒過，變成全部通過。
+- [ ] 路線 B：換成沒有一天可以的回覆，它會停下來問我。
 - [ ] 路線 C：`my_loop.py` 會補上時間，試滿了也會停。
 
 這次對了，換一題也會對嗎？[下一頁](review-and-trim.md)先請另一個助手挑錯，再到 [B5](../tracks/cli/A3-cli-production.md) 或 [C4](07-multi-agent-production.md) 用考題驗收。

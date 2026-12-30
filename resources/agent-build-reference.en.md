@@ -2,7 +2,7 @@
 
 > [繁體中文](./agent-build-reference.md) | [简体中文](./agent-build-reference.zh-Hans.md) | **English**
 
-> [← Back to C3 Order the steps](../stages/04-agent-frameworks.en.md) · [← Back to C4 Hand it to friends](../stages/07-multi-agent-production.en.md) · **Look-up page for Track C**
+> [← Back to C3 Order the steps](../stages/04-agent-frameworks.en.md) · [← Back to C4 Go live](../stages/07-multi-agent-production.en.md) · **Look-up page for Track C**
 
 <!-- freshness: canonical=resources/agent-build-reference.md; verified_on=2026-12-16; scope=frameworks,releases,maintenance,licenses,security,evals,observability,hosted-agents; max_age_days=90 -->
 
@@ -51,7 +51,7 @@ You can write all three without a framework. A framework saves repeated code and
 
 </details>
 
-### Nineteen frameworks compared
+### Compare 19 projects
 
 The stars are study advice, not GitHub stars. Before real use, check the version and license in the official docs again.
 
@@ -67,8 +67,8 @@ The stars are study advice, not GitHub stars. Before real use, check the version
     </tr>
   </thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Run the workflow</th><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Those who need state, checkpoints, HITL, and replayable workflows.</td><td>Maintained; MIT. A low-level runtime that requires more design work from you.</td></tr>
-    <tr><td><a href="https://github.com/microsoft/semantic-kernel">Microsoft Semantic Kernel</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Existing .NET / Java / Python Microsoft stacks.</td><td>Maintained; MIT. Microsoft also provides guidance for migrating to Agent Framework.</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Run the workflow</th><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You need saved progress, a pause for approval, and a replay of every step.</td><td>Maintained; MIT. A low-level runtime that requires more design work from you.</td></tr>
+    <tr><td><a href="https://github.com/microsoft/semantic-kernel">Microsoft Semantic Kernel</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You already use Microsoft tools for .NET, Java, or Python.</td><td>Maintained; MIT. Microsoft also provides guidance for migrating to Agent Framework.</td></tr>
     <tr><td><a href="https://github.com/agno-agi/agno">Agno</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Those who want to manage Agents, Teams, and Workflows with AgentOS.</td><td>Maintained; Apache-2.0. Its platform scope is broad; confirm you really need the whole stack first.</td></tr>
     <tr><td><a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>New Python / .NET Microsoft Agent projects.</td><td>Python 1.x stable; MIT. Official AutoGen and Semantic Kernel migration paths are available.</td></tr>
   </tbody>
@@ -89,7 +89,7 @@ The stars are study advice, not GitHub stars. Before real use, check the version
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Special uses</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Document-heavy, retrieval, and knowledge workflows.</td><td>Maintained; MIT. Stronger at finding data than at arranging steps, so two stars fewer than in C2.</td></tr>
     <tr><td><a href="https://github.com/agentscope-ai/agentscope">AgentScope</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Researching multi-agent systems and needing visualization and studio tools.</td><td>Maintained; Apache-2.0. Check community, deployment, and language needs first.</td></tr>
-    <tr><td><a href="https://github.com/langchain-ai/langchain">LangChain</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Those who need high-level building blocks for models, retrieval, tools, and middleware.</td><td>Maintained; MIT. Complex orchestration can move down to LangGraph.</td></tr>
+    <tr><td><a href="https://github.com/langchain-ai/langchain">LangChain</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Those who need high-level building blocks for models, retrieval, tools, and middleware.</td><td>Maintained; MIT. When the flow gets complicated, let LangGraph run it.</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Infrastructure</th><td><a href="https://github.com/maximhq/bifrost">Bifrost</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Those who want to self-host a gateway, connect multiple providers through one interface, and practise routing, fallback, and load balancing.</td><td>Maintained; Apache-2.0. It is infrastructure rather than an Agent framework; adaptive load balancing, clustering, and some guardrails are enterprise features.</td></tr>
@@ -130,7 +130,7 @@ First ask whether the work can be split. Then ask who decides the next step.
 
 | Way to share | How it works | Good for | Watch first |
 |:---|:---|:---|:---|
-| **Hand over** (Routing / Handoff) | A looks at it, then passes it to B | Sorting support requests, calling in an expert | Which data and permissions go along |
+| **Hand off** (Routing / Handoff) | A looks at it, then passes it to B | Sorting support requests, calling in an expert | Which data and permissions go along |
 | **Relay** (Sequential) | B starts when A is done | Work with a fixed order | An early mistake carries through |
 | **At the same time** (Parallel) | Several pieces run together | Separate searches or checks | You wait for the slowest, and someone must merge |
 | **A lead assigns** (Supervisor–Worker) | One splits the work, several do it | Big tasks to break up and combine | Everything goes through the lead |
@@ -144,7 +144,7 @@ First ask whether the work can be split. Then ask who decides the next step.
 - Routing / Handoff: [OpenAI Agents SDK handoffs](https://openai.github.io/openai-agents-python/handoffs/) is the current official entry point. [OpenAI Swarm](https://github.com/openai/swarm) remains only for educational source reading; OpenAI recommends migrating production use to the Agents SDK.
 - Sequential / Supervisor–Worker: [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) can make nodes, edges, state, and checkpoints explicit.
 - Parallel: suitable for independent research directions; if tasks share substantial context or depend closely on one another, separating them can instead lose information.
-- Debate / Society: further reading includes the [AutoGen paper](https://arxiv.org/abs/2308.08155), [CAMEL](https://arxiv.org/abs/2303.17760), [ChatDev](https://arxiv.org/abs/2307.07924), and [Generative Agents](https://arxiv.org/abs/2304.03442). A paper shows that one design can be studied; it does not make that design your production default.
+- Debate / Society: further reading includes the [AutoGen paper](https://arxiv.org/abs/2308.08155), [CAMEL](https://arxiv.org/abs/2303.17760), [ChatDev](https://arxiv.org/abs/2307.07924), and [Generative Agents](https://arxiv.org/abs/2304.03442). A design that works in a paper isn’t always the one to start with.
 - Want another assistant to check opening hours? A Claude Code subagent can look them up in its own conversation. Set its tools in a configuration file and let Claude Code assign the work. No Python needed. See [5.5 in B3](coding-agent-reference.en.md#track-b-start).
 
 </details>
@@ -204,7 +204,7 @@ Work from top to bottom. If one row fails, stop there first.
 
 **The assistant says “sent.” Did it work?** Check the test inbox. For an **Outcome Eval**, the right recipient should get exactly one email. A **Trajectory Eval** checks the steps. Which tools ran? How many tries did it take? Did anyone approve the send first? How many tokens did it use? In this exercise, sending without approval fails even if the email reaches the right person.
 
-Build cases from real failures first: for each error, keep a de-identified input, expected Outcome, forbidden actions, and reproduction steps. Do not copy production data into a public repo; use structurally equivalent fake data when needed.
+Start with mistakes that really happened. For each one, keep the question without personal details, the result you wanted, what it must not do, and how to make it happen again. Do not copy production data into a public repo; use structurally equivalent fake data when needed.
 
 <a id="agent-harness"></a>
 ### Eight things to prepare around the assistant
@@ -283,7 +283,7 @@ You will also meet these words when comparing two versions.
 |:---|:---|:---|
 | **Trial** | One actual attempt at one case | Run a case more than once when model output can vary |
 | **Baseline** | Measure before changing anything | Gives old and new versions the same starting point |
-| **Regression** | The new version becomes worse past a preset limit | Check quality, cost, safety, and reliability together |
+| **Regression** | Something that used to work stops working. Agree first on how much worse counts | Check quality, cost, safety, and reliability together |
 | **Development Set** | Practice questions you may look at | Rerun after changes and use failures to improve the system |
 | **Holdout Set** | The final exam you do not peek at | Open only for a release candidate or final validation |
 
@@ -323,7 +323,7 @@ Ask five questions before trusting a score:
 
 Before comparing, record the dataset/task split, harness commit, grader version, model settings, and trial count; do not combine results from different versions into one ranking.
 
-Do not copy one SOTA score into the page as a permanent fact. Release decisions should use your own cases, rubric, complete trajectories, cost, and latency. Whenever you change the model, Prompt, Tool, or Harness, rerun the development/reference cases first; do not tune repeatedly on the frozen holdout. Open the holdout only for a release candidate or final validation.
+Leaderboard scores change, so don’t treat one as a fixed fact. To decide what to ship, look at your own questions, the steps it took, the cost, and the wait. Whenever you change the model, Prompt, Tool, or Harness, rerun the development/reference cases first; do not tune repeatedly on the frozen holdout. Open the holdout only for a release candidate or final validation.
 
 </details>
 

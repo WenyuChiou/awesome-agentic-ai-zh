@@ -64,13 +64,13 @@ C2 最後那一題，助手翻了公告，卻忘了查天氣。要做的事一�
 <tr><td nowrap><strong>Workflow（工作流程）</strong></td><td>由程式決定先後的一串步驟。</td><td>列步驟、去查、寫草稿、等你回答。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>交給框架</th><td nowrap><strong>Framework（框架）</strong></td><td>別人寫好、可以直接用的一套工具。</td><td>用 LangGraph 排順序、存進度。</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>交給框架</th><td nowrap><strong>Framework（框架）</strong></td><td>別人寫好、可以直接套用的一套程式。</td><td>用 LangGraph 排順序、存進度。</td></tr>
 <tr><td nowrap><strong>Graph（流程圖）</strong></td><td>一格做一件事，叫<strong>節點（Node）</strong>；箭頭叫<strong>連線（Edge）</strong>。</td><td>四個節點，查資料那格會重複做。</td></tr>
 <tr><td nowrap><strong>State（狀態）</strong></td><td>做到哪裡、手上有什麼，都記在這裡。</td><td>計畫、查到的資料、草稿。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>停下來等你</th><td nowrap><strong>Checkpoint（檢查點）</strong></td><td>把目前的狀態存成檔案。</td><td>關掉視窗，明天再回答也行。</td></tr>
-<tr><td nowrap><strong>Human-in-the-loop（HITL，人工確認）</strong></td><td>重要的一步，先等人點頭。</td><td>你回答 <code>y</code> 才送出。</td></tr>
+<tr><td nowrap><strong>Human-in-the-loop（HITL，人工核准）</strong></td><td>重要的一步，先等人點頭。</td><td>你回答 <code>y</code> 才送出。</td></tr>
 </tbody>
 </table>
 </div>
@@ -96,7 +96,7 @@ C2 最後那一題，助手翻了公告，卻忘了查天氣。要做的事一�
 
 ## 📚 必修閱讀
 
-建議先讀第 1 篇，後面兩篇邊做邊看。
+建議先讀第 1 篇，後面兩篇邊做邊看。英文看不懂可以先跳過，不影響練習。
 
 1. <a href="https://www.anthropic.com/engineering/building-effective-agents">Building Effective Agents</a> ⭐⭐⭐⭐⭐ — 英文。看什麼時候用固定流程，什麼時候才交給 Agent 決定。
 2. <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md">Hello-Agents 第四章</a> ⭐⭐⭐⭐⭐ — 簡中。先看 4.3 節，練習 2 做的就是這個。
@@ -114,14 +114,14 @@ python -m pip install -r requirements.txt
 
 ### 練習 1：先跑一次，看它怎麼照計畫做
 
-**① 先不用模型。** 計畫和草稿都是事先寫好的。最後問你要不要送出，輸入 `y` 或 `n`。
+**① 先不用模型。** 計畫和草稿都是事先寫好的。最後問你要不要送出，輸入 `y` 或 `n`。示範不會留下檔案。
 
 ```powershell
 python demo.py
 python demo.py 2
 ```
 
-第二行的計畫多了一步「訂車票」。程式只認得「翻公告」和「查天氣」，所以那一步直接略過。
+第二次，模型多列了一步「訂車票」。程式只認得「翻公告」和「查天氣」，所以做的還是那三步。
 
 **② 換成真的模型。** 打開 Ollama，再執行這一行。
 
@@ -154,6 +154,8 @@ cp -r ../C2/notices .
 沒留著的話，第一行改用 `cp ../C2/search.py my_search.py`。
 
 新增 `my_plan.py`。每做完一步，就跑一次 `python my_plan.py`。
+
+這次用不到 `my_agent.py`。步驟先列好了，就不用讓模型邊做邊挑工具。它先留著，兩種寫法都很常用。
 
 **① 只請模型列步驟。**
 
@@ -221,7 +223,7 @@ if __name__ == "__main__":
         print("查到：", notes[-1])
 ```
 
-三步都有做，一步也沒漏。**這裡沒有問模型**，程式照著計畫去查就好。
+三步都有做，一步也沒漏。**這裡不讓模型決定**，程式照著計畫去查就好。翻公告還是會用到 Ollama。
 
 天氣為什麼要寫「很可能下雨」？實際試過，只寫「降雨機率 80%」，小模型反而挑了週六。查到的結果寫得白話一點，它比較不會看錯。
 
@@ -248,13 +250,15 @@ def send(draft):
     if input("要送出嗎？(y/n) ").strip().lower() == "y":
         send(draft)
         print("送出了，存在 outbox.txt")
+    else:
+        print("好，沒有送出")
 ```
 
-跑兩次，一次回答 `n`，一次回答 `y`。打開 `outbox.txt`，應該只有一則。
+先刪掉練習 1 留下的 `outbox.txt`。跑兩次，一次回答 `n`，一次回答 `y`，再打開它，只會有一則。
 
-`send` 是程式在做，模型自己送不出去。**收不回來的事，由程式把關，不要只在規則裡拜託模型。**
+`send` 是程式在做，模型自己送不出去。**收不回來的事，交給程式擋比較保險**，只在規則裡拜託模型不太夠。
 
-卡住時，可以對照 `plan.py`。
+卡住時，可以對照 `plan.py`。它多了幾個參數，是為了測試時能換掉模型，做的事一樣。
 
 <a id="stage4-graph"></a>
 <a id="-什麼是-multi-agent-framework"></a>
@@ -312,8 +316,8 @@ def approve_node(state):
 ```
 
 - **`State`**　寫好要記住哪三樣東西。
-- **每個 `_node`**　讀現在的狀態，做一件事，再交回改了什麼。
-- **`interrupt`**　停在這裡等你。你的回答會變成它的結果。
+- **每個 `_node`**　讀現在的狀態，做一件事，再把改過的那幾樣交回去。
+- **`interrupt`**　停在這裡等你，這就是 Human-in-the-loop。你之後回答的 `y` 或 `n`，就是它拿到的值。
 
 **② 連起來，再加上存檔。** 接在 ① 的後面。
 
@@ -346,8 +350,10 @@ else:
 
 - **`add_edge`**　做完這格，固定去下一格。
 - **`add_conditional_edges`**　先問 `where_next`。還有步驟就再做一步，做完了才寫草稿。
-- **`SqliteSaver`**　每做完一格，就把狀態存進 `my_progress.db`。
+- **`SqliteSaver`**　每做完一格，就把狀態存進 `my_progress.db`。存下來的每一份都是 Checkpoint。
 - **`thread_id`**　替這趟出遊取個名字，下次才找得到同一份進度。
+- **`sys.argv`**　指令後面多打的字。`python my_graph.py y` 的 `y` 就在這裡。
+- **`Command(resume=…)`**　把你的回答，交給剛才停住的那一格。
 
 **③ 停下來，關掉，再接著做。**
 
@@ -361,7 +367,7 @@ python my_graph.py
 python my_graph.py y
 ```
 
-它沒有重新列計畫，也沒有重查，直接送出剛才那份草稿。
+它沒有重新列計畫，也沒有重查，直接送出剛才那份草稿。再回答一次，畫面是空的，因為已經沒有草稿在等你。
 
 **框架省下什麼？** 你寫的 `make_plan`、`do`、`write` 一行都沒改。它幫你管的是順序、進度和暫停。只有三步、當場就回答，練習 2 的寫法就很夠用。
 
@@ -377,6 +383,7 @@ python my_graph.py y
 - **`IndentationError`**　練習 2 的 ④ 前面要空 4 格。
 - **想從頭來過**　直接刪掉 `my_progress.db` 和 `outbox.txt`。
 - **`Connection error`**　Ollama 還沒打開。
+- **還是不行**　看這個資料夾的 [README](../examples/trip/C3/README.md)。
 
 </details>
 
@@ -413,7 +420,7 @@ python starter_anthropic.py y
 2. 在 `do` 裡，替每種步驟寫好要做的事。先用寫死的假資料就好。
 3. 最後一步停下來問你，再把結果存成檔案。
 
-**動手前，先分清楚哪些步驟收不回來。** 寄信、付款、刪檔案，都放在你同意之後。查資料那幾步，只給讀取的權限。
+**換上自己的三步前，先分清楚哪些收不回來。** 寄信、付款、刪檔案，都放在你同意之後。查資料那幾步，只讓它讀，不讓它改。
 
 ## 🔎 想多練一點？挑一題就好
 
@@ -439,36 +446,11 @@ python starter_anthropic.py y
 
 <a id="兩個維度先分清楚workflow-vs-agent--single-vs-multi"></a>
 <a id="什麼時候真的需要-multi-agent不要硬上"></a>
-<details markdown="1">
-<summary>要不要分給好幾個助手做？（Multi-Agent）</summary>
-
-從左上角開始，不夠用再往右或往下走一格。
-
-<div align="center" markdown="1">
-
-| | 程式決定下一步 | 模型決定下一步 |
-|:---|:---|:---|
-| **一個做** | 先查資料，再寫稿 | 看完資料，再決定下一步 |
-| **分工做** | 各做一段，先後排好 | 幾個助手，看情況交接 |
-
-</div>
-
-先讓一個助手做完。真的做不好，再想分工，動手前先問自己這幾件事。
-
-- 工作能拆開嗎？每個助手要交出什麼，說得清楚嗎？
-- 哪些可以同時做？最後誰負責合起來？
-- 用同一組題目測過，真的比一個助手好嗎？多花的時間和費用值得嗎？
-
-Anthropic 做過一次[分工查資料的系統](https://www.anthropic.com/engineering/multi-agent-research-system)，用掉的 tokens 約是一般聊天的 `15×`。分工不一定比較省，也不一定比較準。
-
-常見的五種分工方式、交接（Handoff）和編排（Orchestration），看[查閱頁](../resources/agent-build-reference.md#agent-patterns)。
-
-</details>
-
 <table align="center">
 <thead><tr><th scope="col">你遇到什麼</th><th scope="col">接著看</th></tr></thead>
 <tbody>
-<tr><th scope="row">不知道選哪個框架</th><td><a href="../resources/agent-build-reference.md#agent-frameworks">查閱頁：19 個框架比一比</a></td></tr>
+<tr><th scope="row">想分給好幾個助手做<br>（Multi-Agent）</th><td>先讓一個做完。真的做不好，再看<a href="../resources/agent-build-reference.md#agent-patterns">查閱頁：一個做，還是分工做？</a></td></tr>
+<tr><th scope="row">不知道選哪個框架</th><td><a href="../resources/agent-build-reference.md#agent-frameworks">查閱頁：19 個專案比一比</a></td></tr>
 <tr><th scope="row">想看 LangGraph 的另一個例子</th><td><a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph">Hugging Face：把信件分類</a>，英文</td></tr>
 <tr><th scope="row">想比較四種框架的寫法</th><td><a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md">Hello-Agents 第六章</a>，簡中，LangGraph 在 6.5 節</td></tr>
 <tr><th scope="row">想用現成的助手分工</th><td><a href="../resources/coding-agent-reference.md#track-b-start">B3 查閱頁的 5.5</a></td></tr>

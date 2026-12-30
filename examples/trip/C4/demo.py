@@ -38,4 +38,5 @@ if __name__ == "__main__":
     if pick not in ("1", "2", "3"):
         sys.exit("請填 1、2 或 3，例如 python demo.py 2")
     print("（這次沒有用模型，回答是事先存好的）")
-    exam(answer=said(int(pick) - 1), search=pages)
+    known = [case for case in CASES if case["問題"] in SAID]  # 你自己加的題目沒有存答案，先跳過
+    exam(answer=said(int(pick) - 1), search=pages, cases=known)

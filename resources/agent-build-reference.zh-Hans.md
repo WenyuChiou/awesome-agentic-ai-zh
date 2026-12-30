@@ -2,7 +2,7 @@
 
 > [繁體中文](./agent-build-reference.md) | **简体中文** | [English](./agent-build-reference.en.md)
 
-> [← 回到 C3 排流程](../stages/04-agent-frameworks.zh-Hans.md) · [← 回到 C4 交给朋友用](../stages/07-multi-agent-production.zh-Hans.md) · **路线 C 的查阅页**
+> [← 回到 C3 排流程](../stages/04-agent-frameworks.zh-Hans.md) · [← 回到 C4 上线](../stages/07-multi-agent-production.zh-Hans.md) · **路线 C 的查阅页**
 
 <!-- freshness: canonical=resources/agent-build-reference.md; verified_on=2026-12-16; scope=frameworks,releases,maintenance,licenses,security,evals,observability,hosted-agents; max_age_days=90 -->
 
@@ -51,7 +51,7 @@ C3、C4 只用到最少的几样东西。这一页把其他选择收在一起，
 
 </details>
 
-### 19 个框架比一比
+### 19 个项目比一比
 
 星等是学习时的阅读建议，和 GitHub 的星数无关。要正式用之前，请再到官方文档看一次版本和许可证。
 
@@ -67,8 +67,8 @@ C3、C4 只用到最少的几样东西。这一页把其他选择收在一起，
     </tr>
   </thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">排流程</th><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>要 state、checkpoint、HITL 与可重播流程。</td><td>维护中；MIT。低阶 runtime，需要自己做较多设计。</td></tr>
-    <tr><td><a href="https://github.com/microsoft/semantic-kernel">Microsoft Semantic Kernel</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>既有 .NET／Java／Python Microsoft 技术栈。</td><td>维护中；MIT。Microsoft 另提供迁移到 Agent Framework 的指南。</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">排流程</th><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>要保存进度、等人批准，还想重播每一步。</td><td>维护中；MIT。低阶 runtime，需要自己做较多设计。</td></tr>
+    <tr><td><a href="https://github.com/microsoft/semantic-kernel">Microsoft Semantic Kernel</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>本来就用 Microsoft 的 .NET、Java 或 Python 工具。</td><td>维护中；MIT。Microsoft 另提供迁移到 Agent Framework 的指南。</td></tr>
     <tr><td><a href="https://github.com/agno-agi/agno">Agno</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>要把 Agent、Team、Workflow 接到 AgentOS 管理。</td><td>维护中；Apache-2.0。平台范围大，先确认是否真的需要整套。</td></tr>
     <tr><td><a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>新建 Python／.NET Microsoft Agent 项目。</td><td>Python 1.x stable；MIT。有 AutoGen／Semantic Kernel 官方迁移路径。</td></tr>
   </tbody>
@@ -89,7 +89,7 @@ C3、C4 只用到最少的几样东西。这一页把其他选择收在一起，
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">专门用途</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>文档密集、retrieval 与知识工作流程。</td><td>维护中；MIT。强项是查资料，不是排流程，所以比 C2 少两星。</td></tr>
     <tr><td><a href="https://github.com/agentscope-ai/agentscope">AgentScope</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>研究多 Agent、需要可视化与 studio 工具。</td><td>维护中；Apache-2.0。先确认社区、部署与语言需求。</td></tr>
-    <tr><td><a href="https://github.com/langchain-ai/langchain">LangChain</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>要模型、retrieval、tool 与 middleware 的高阶积木。</td><td>维护中；MIT。复杂 orchestration 可下沉到 LangGraph。</td></tr>
+    <tr><td><a href="https://github.com/langchain-ai/langchain">LangChain</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>要模型、retrieval、tool 与 middleware 的高阶积木。</td><td>维护中；MIT。流程变复杂，再交给 LangGraph 排。</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">基础设施</th><td><a href="https://github.com/maximhq/bifrost">Bifrost</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想自建 gateway，以统一接口连接多家 provider，并练习 routing、fallback 与 load balancing。</td><td>维护中；Apache-2.0。它是 infrastructure，不是 Agent framework；adaptive load balancing、clustering 与部分 guardrails 属于 enterprise 功能。</td></tr>
@@ -130,7 +130,7 @@ C3、C4 只用到最少的几样东西。这一页把其他选择收在一起，
 
 | 分工方式 | 怎么做 | 适合什么 | 先注意什么 |
 |:---|:---|:---|:---|
-| **转交**（Routing／Handoff） | A 看过后，交给 B | 客服分类、转给专家 | 交接时要给哪些数据和权限 |
+| **交接**（Routing／Handoff） | A 看过后，交给 B | 客服分类、转给专家 | 交接时要给哪些数据和权限 |
 | **接力**（Sequential） | A 做完，才轮到 B | 有固定先后的事 | 前面错了，后面跟着错 |
 | **同时做**（Parallel） | 好几份一起跑 | 各查各的、各检查各的 | 要等最慢的那份，最后谁来合并 |
 | **主管分派**（Supervisor–Worker） | 一位分工作，好几位去做 | 大任务拆开再汇总 | 全都要经过主管，容易堵住 |
@@ -144,7 +144,7 @@ C3、C4 只用到最少的几样东西。这一页把其他选择收在一起，
 - Routing／Handoff：[OpenAI Agents SDK handoffs](https://openai.github.io/openai-agents-python/handoffs/) 是现行官方入口。[OpenAI Swarm](https://github.com/openai/swarm) 只保留作为教育用 source reading；官方已建议 production 迁移到 Agents SDK。
 - Sequential／Supervisor–Worker：[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) 可以把 node、edge、state 与 checkpoint 明确画出。
 - Parallel：适合彼此独立的研究方向；若工作共享大量 context 或紧密依赖，分开反而会丢失信息。
-- Debate／Society：可延伸阅读 [AutoGen paper](https://arxiv.org/abs/2308.08155)、[CAMEL](https://arxiv.org/abs/2303.17760)、[ChatDev](https://arxiv.org/abs/2307.07924) 与 [Generative Agents](https://arxiv.org/abs/2304.03442)。论文证明一种设计能被研究，不代表它是你的 production 默认方案。
+- Debate／Society：可延伸阅读 [AutoGen paper](https://arxiv.org/abs/2308.08155)、[CAMEL](https://arxiv.org/abs/2303.17760)、[ChatDev](https://arxiv.org/abs/2307.07924) 与 [Generative Agents](https://arxiv.org/abs/2304.03442)。论文做得出来，不代表你一开始就该这样做。
 - 如果只想请另一个助手查开放时间，可以用 Claude Code 的子智能体（Subagent）。用设置文件指定它能用的工具，让它在自己的对话里查资料，省下自己写 Python 分派工作的步骤。见 [B3 的 5.5](coding-agent-reference.zh-Hans.md#track-b-start)。
 
 </details>
@@ -204,7 +204,7 @@ C3、C4 只用到最少的几样东西。这一页把其他选择收在一起，
 
 **助手说“发出去了”，就算成功吗？** 可以先查测试邮箱。收件人正确，而且只收到一封，才算通过**结果评测（Outcome Eval）**。再看**过程评测（Trajectory Eval）**。用了哪些工具？试了几次？有没有先获得批准？用了多少 token？这道题就算发对了，没先获得批准也不算通过。
 
-案例先从真实失败创建：每遇到一次错误，就留下去识别化的输入、预期 Outcome、禁止动作与重现步骤。正式数据不能直接拷贝进公开 repo；必要时改成结构相同的假数据。
+考题先从真的出过的错来。每错一次，就留下去掉个人信息的问题、应该要有的结果、不能做的事，还有怎么重现。正式数据不能直接拷贝进公开 repo；必要时改成结构相同的假数据。
 
 <a id="agent-harness"></a>
 ### 助手外面那一层，要准备好八件事
@@ -283,7 +283,7 @@ C4 的一题只写了问题、要有的字和该翻到哪一段。要给更多�
 |:---|:---|:---|
 | **Trial（试跑）** | 同一题实际做一次 | 模型结果会变动时，同一个 case 要跑多次 |
 | **Baseline（基线）** | 改之前先量一次 | 提供新旧版本的比较起点 |
-| **Regression（退步）** | 新版本超过预先门槛地变差 | 同时检查质量、成本、安全与可靠性 |
+| **Regression（退步）** | 改完以后，原本会的变不会了。差多少才算，先讲好 | 同时检查质量、成本、安全与可靠性 |
 | **Development Set（开发集）** | 平常可以看的练习题 | 每次修改后重跑并用失败改善系统 |
 | **Holdout Set（保留集）** | 平常不偷看的最后考卷 | 只在准备发布的版本或最后验证时打开 |
 
@@ -323,7 +323,7 @@ Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystif
 
 比较前记录 dataset／task split、harness commit、grader 版本、模型设置与 trial 次数；版本不同时不要直接拼成同一张排名表。
 
-不要把页面上的某个 SOTA 分数抄成永久事实。上线判断应该以自己的案例、rubric、完整 trajectory、成本和延迟为主。每次更换模型、Prompt、Tool 或 Harness，先重新运行 development/reference cases；frozen holdout 不用于逐次调整，只在准备发布的版本或最后验证时打开。
+排行榜的分数会变，别当成固定的事实。要不要上线，还是看自己的考题、过程记录、花费和要等多久。每次更换模型、Prompt、Tool 或 Harness，先重新运行 development/reference cases；frozen holdout 不用于逐次调整，只在准备发布的版本或最后验证时打开。
 
 </details>
 

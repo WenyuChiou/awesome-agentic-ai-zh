@@ -29,22 +29,36 @@ notice.txt
 
 路线 B 做到这里就可以到 [B5](../tracks/cli/A3-cli-production.zh-Hans.md)。下面的买菜清单是选做。只想学怎么删规则，看[练习 2](#trim)。
 
-**路线 C** 可从[找漏掉的情况](#review)开始。
+**路线 C**　上一页的 `check` 也只看你写进 `MUST` 的字。再跑一次 `python my_loop.py`，把“查到”那几行和最后的草稿，贴给 ChatGPT、Claude 或 Gemini 这类聊天助手，前面加上这段。
+
+```text
+假设你是收到消息的朋友。
+只看下面的资料，
+这条消息哪里写错、
+漏掉，或看不懂？
+没找到，就说没找到。
+```
+
+它说的先自己核对。例如它说“没写几点”，资料里真的有“晚上 7 点”，就把这几个字加进 `MUST`。资料没写的事，像在哪里集合，就不用加。
+
+接着做[练习 2 的路线 C](#trim-rules-c)，再到 [C4](07-multi-agent-production.zh-Hans.md)。
 
 <a id="dinner-review"></a>
 ## 📌 学习目标
 
-- 用新对话挑错，再自己验证。
-- 把错误写成考题。精简规则后重考。
+- 开一个新对话请助手挑错，再自己试试它说的对不对。
+- 把找到的错写成考题。规则删短以后，再考一次。
 
 ## 🚪 进入条件
 
 路线 B 接着用上一页的通知。选做的买菜练习才用到 Python 和 Git。没有 Coding Agent，就把练习粘贴给聊天助手。
 
+路线 C 带着 `my_loop.py` 和 C2 的 `my_search.py`。核心词先看误报、漏报和退步就好。
+
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
 
-买菜练习约一小时。测试和 Git 不收费。请助手挑错会用到你的套餐额度。
+买菜练习约一小时，路线 C 约 20 分钟。测试和 Git 不收费。请助手挑错会用到你的套餐额度。
 
 </details>
 
@@ -72,9 +86,9 @@ notice.txt
 
 ## 📚 必读
 
-1. [Claude Code：哪些事可以不用做了](https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing)　对照自己的规则文件。
-2. [OpenAI：让 AGENTS.md 精简](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)　哪些规则可以删？
-3. [Claude Code 团队的审查流程](https://claude.dev/blog/solving-code-review-at-anthropic/)　读“Layer by layer”。
+1. <a href="https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing">Claude Code：哪些事可以不用做了</a>　对照自己的规则文件。
+2. <a href="https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra">OpenAI：让 AGENTS.md 精简</a>　哪些规则可以删？
+3. <a href="https://claude.dev/blog/solving-code-review-at-anthropic/">Claude Code 团队的审查流程</a>　读“Layer by layer”。
 
 <a id="ledger-options"></a>
 ## 🛠 动手练习
@@ -205,10 +219,10 @@ git commit -m "Buy food that is not at home"
 
 **在 GitHub 的 PR 上**
 
-- [Claude Code Review](https://code.claude.com/docs/en/code-review)　Team 和 Enterprise 套餐可用。要检查什么，可以写在 [REVIEW.md](https://code.claude.com/docs/en/code-review-customize)。
-- [Codex](https://learn.chatgpt.com/docs/third-party/github)　在 PR 留言 `@codex review` 就会开始。
-- [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review)　在 Reviewers 选 Copilot。
-- [Grok Build 的 Bugbot](https://docs.grok.com/build/agents-window/bugbot)
+- <a href="https://code.claude.com/docs/en/code-review">Claude Code Review</a>　Team 和 Enterprise 套餐可用。要检查什么，可以写在 <a href="https://code.claude.com/docs/en/code-review-customize">REVIEW.md</a>。
+- <a href="https://learn.chatgpt.com/docs/third-party/github">Codex</a>　在 PR 留言 `@codex review` 就会开始。
+- <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review">GitHub Copilot</a>　在 Reviewers 选 Copilot。
+- <a href="https://docs.grok.com/build/agents-window/bugbot">Grok Build 的 Bugbot</a>
 
 各家的套餐和费用不同，打开之前先看官方文档。要让它自动运行，先看 [这份风险清单](../tracks/cli/github-lab.zh-Hans.md#ai-in-ci)。
 
@@ -264,9 +278,21 @@ git commit -m "Buy food that is not at home"
 
 </details>
 
-**写下原因**，例如“日期要补零，不然会比错”，[帮助手判断新情况](https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions)。
+留下来的规则，顺手<a href="https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions">写上原因</a>，例如“日期要补零，不然会比错”。助手遇到没写到的情况，才知道怎么判断。
 
-**路线 C**　第 ②、③ 步用 [C2 星光馆](06-memory-rag.zh-Hans.md#stage6-museum)的 `generate()`。每次少一句提示，重问开馆时间和票价。[C4](07-multi-agent-production.zh-Hans.md) 会教你用考卷比较。
+<a id="trim-rules-c"></a>
+<details markdown="1">
+<summary>走路线 C？拿掉 <code>RULES</code> 的一句试试看</summary>
+
+规则就写在 [C2](06-memory-rag.zh-Hans.md#stage6-museum) 的 `my_search.py` 里，做这三步就好。
+
+1. 拿掉“只看下面的公告。”这一句，跑 `python my_search.py`，看两题的答案有没有变。
+2. 放回去，换成拿掉最后一句“公告没提到，……不要猜。”，再跑一次。
+3. 全部放回去。C4 会用到这份规则。
+
+实际试过，第一句拿掉没差。拿掉最后一句，关门时间就答错了。只看两题不太够，[C4](07-multi-agent-production.zh-Hans.md) 会用六题一起看。
+
+</details>
 
 **② 回到练习 1 的 `review-practice`。** 没有规则文件就贴上前面九条，请助手直接看这些规则。
 
@@ -284,19 +310,19 @@ git commit -m "Buy food that is not at home"
 
 Claude Code 的 [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#audit-your-instruction-files) 能找出过时或矛盾的规则，你同意后才改。
 
-**③ 一次试一条。** 用九条规则请助手把食谱改成 4 颗蛋。拿掉第 2 条“不要偷懒”，另开对话用剩下八条重试。若用自己的规则文件，就试着拿掉重复的一句。
+**③ 一次试一条。** 用九条规则请助手把食谱改成 4 颗蛋。拿掉第 2 条“不要偷懒”，另开对话用剩下八条重试。用自己的规则文件的话，可以先拿掉重复的那一句。
 
 - 它有没有自己跑测试？
 - 有没有改到其他文件？
 - 你纠正了几次？
 
-每次试完确认只改了练习食谱，用 `git restore shopping.py` 还原。若已提交过规则文件，变差时可用 `git restore 规则文件` 还原，换成实际文件名。效果相同且只有规则文件变动，再用 `git commit -am "Trim rules"`。
+每次试完确认只改了练习食谱，用 `git restore shopping.py` 还原。规则文件提交过的话，变差了就用 `git restore` 加上你的规则文件名还原。结果一样，而且只动到规则文件，再用 `git commit -am "Trim rules"` 存起来。
 
-[Anthropic 的做法](https://www.anthropic.com/research/harness-design-long-running-apps)是模型变强后，一次拿掉一步重测。
+<a href="https://www.anthropic.com/research/harness-design-long-running-apps">Anthropic 的做法</a>是模型变强后，一次拿掉一步重测。
 
 ![重考同一组题。错误重现就保留步骤，否则可简化。保留权限、沙箱、操作记录、人工批准和还原方法。](../resources/diagrams/model-harness-fit.zh-Hans.png)
 
-**保留权限、人工批准和还原方法。** 换模型或规则失效时再检查。
+权限、人工批准和还原的方法，建议都留着。换了模型，或发现规则不管用了，再回来看一次。
 
 <a id="reports"></a>
 ## 📊 公开的报告怎么说？
@@ -336,7 +362,7 @@ Claude Code 的 [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#
 
 | 谁公开的 | 他们看到什么 | 你可以先学这招 |
 |:---|:---|:---|
-| OpenAI<br />[人还跟得上吗](https://openai.com/index/human-oversight-of-ai-research/) | “遇到这个选择时，Codex 是怎么做的？”研究员从三个答案中选一个。只算他们把重要性评为 7/7 且选了答案的题目，答对率是 51%。 | 请它列出“你替我决定了哪些事”，再看成果。 |
+| OpenAI<br />[人还跟得上吗](https://openai.com/index/human-oversight-of-ai-research/) | “遇到这个选择时，Codex 是怎么做的？”研究员从三个答案中选一个。只看他们觉得最重要、也有作答的那些题，大约答对一半（51%）。 | 请它列出“你替我决定了哪些事”，再看成果。 |
 | OpenAI<br />[一次拿掉一条](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) | GPT-6.3 的使用指南建议，格式、写法这类笼统的规则，可以试着拿掉。 | 一次只拿掉一条，用同一组题目比。 |
 | Anthropic<br />[先说要查几次](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) | Opus 5.6 会自己多检查几次，有些工作因此变久。 | 小修改就直接说：“改完查一次就停。” |
 
@@ -372,7 +398,8 @@ Claude Code 的 [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#
 
 - [ ] 我在新对话里请助手挑错，也自己核对过结果。
 - [ ] 选做程序练习时，我加了第五题，并试过精简规则后的结果。
+- [ ] 路线 C：我拿掉 `RULES` 的一句，说得出哪个答案变了。
 
 **路线 B** 到 [B5](../tracks/cli/A3-cli-production.zh-Hans.md)，用六题考题看看网页还准不准。
 
-**路线 C** 到 [C4](07-multi-agent-production.zh-Hans.md)，测试助手出错或中断后能否安全继续。
+**路线 C** 到 [C4](07-multi-agent-production.zh-Hans.md)，先出六题考考它，再看它断电重跑，会不会多发一条。

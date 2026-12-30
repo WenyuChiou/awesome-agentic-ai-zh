@@ -14,7 +14,7 @@
 | `plan.py` | 自己手寫的版本。照練習 2 寫完就像這樣 |
 | `starter.py` | 本機版，用 Ollama 和 LangGraph。照練習 3 寫完就像這樣 |
 | `starter_anthropic.py` | 雲端版，用 Anthropic。翻公告還是用 Ollama |
-| `loop.py` | 寫完自己檢查，最多改三次。[B、C 共用](../../../stages/harness-and-loop.md#for-track-c)會用到 |
+| `loop.py` | 寫完自己檢查，最多試三次。[B、C 共用](../../../stages/harness-and-loop.md#for-track-c)會用到 |
 | `test.py`、`test_anthropic.py` | 不用模型，檢查程式有沒有寫壞 |
 
 翻公告用的是 `../C2` 的 `search.py` 和公告，兩個資料夾要放在一起。
@@ -29,7 +29,7 @@ python -m pip install -r requirements.txt
 python demo.py
 ```
 
-`python demo.py 2` 的計畫多了一步「訂車票」，程式不認得，就略過。
+`python demo.py 2` 裡，模型多列了一步「訂車票」。程式不認得，就不做。
 
 ### 本機版（Ollama，API 費用 `$0`）
 

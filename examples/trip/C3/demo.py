@@ -37,10 +37,11 @@ if __name__ == "__main__":
     if pick not in PLANS:
         sys.exit("請填 1 或 2，例如 python demo.py 2")
     print("（這次沒有用模型，計畫和草稿是事先寫好的）")
+    print("模型列了：", "、".join(PLANS[pick].splitlines()))
     with tempfile.TemporaryDirectory() as folder:
         plan.OUTBOX = Path(folder) / "outbox.txt"
         db = sqlite3.connect(":memory:", check_same_thread=False)
         app = build(SqliteSaver(db), script(pick), lambda what, top: [STARS])
         run(app)
-        run(app, reply=input("示範時直接回答就好，要送出嗎？(y/n) ").strip().lower())
+        run(app, reply=input("（示範時直接回答，不會留下檔案）要送出嗎？(y/n) ").strip().lower())
         db.close()

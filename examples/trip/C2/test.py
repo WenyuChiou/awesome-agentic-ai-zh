@@ -42,12 +42,11 @@ def test_every_piece_keeps_the_name_of_its_notice():
 
 
 def test_the_closest_piece_comes_first():
-    # 假的 embedding：數有幾個字一樣，只用來檢查排序
-    def count_same_letters(texts):
-        letters = sorted(set("".join(texts)))
-        return [[float(letter in text) for letter in letters] for text in texts]
+    # 假的 embedding：只看有沒有這兩個詞，用來檢查排序
+    def look_for_two_words(texts):
+        return [[float(word in text) for word in ("月河館", "停車場")] for text in texts]
 
-    found = search("開車的話，月河館附近有停車場嗎？", embed=count_same_letters)
+    found = search("開車的話，月河館附近有停車場嗎？", embed=look_for_two_words)
     assert source(found[0]) == "月河館參觀公告｜怎麼去" and len(found) == 2
 
 

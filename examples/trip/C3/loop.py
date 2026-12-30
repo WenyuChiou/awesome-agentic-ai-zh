@@ -29,11 +29,13 @@ def write_until_ok(notes, ask=ask):
         if not missing:
             print("通過，停")
             return draft, True
-        print(f"　　　　沒寫到：{'、'.join(missing)}")
+        print("沒寫到：", "、".join(missing))
         extra = [f"\n上次的草稿：{draft}\n沒寫到「{'」和「'.join(missing)}」，請補上，重寫整則訊息。"]
-    print(f"試滿 {MAX_TRIES} 次還沒過，停下來給你看")
+    print("試滿了，停下來給你看")
     return draft, False
 
 
 if __name__ == "__main__":
-    write_until_ok([do(step) for step in PLAN])
+    notes = [do(step) for step in PLAN]
+    print("查到：\n" + "\n".join(notes))
+    write_until_ok(notes)
