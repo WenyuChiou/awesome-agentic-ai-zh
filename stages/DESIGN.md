@@ -137,7 +137,7 @@ Stage 4 的五個可執行資料夾必須各自建立 Python 3.11 `.venv`，不�
 
 B3 先分「拿資料」和「幫忙動手」兩類工具，再練習匯入 `replies.csv`、讓助手自己去讀，和連接前該問的五件事。選做的 MCP 練習只讀 `demo/inbox` 裡的一份回覆，並確認讀取外面的 `private.txt` 會被拒絕。原本後半的「各家助手的生態系」搬到 `resources/coding-agent-reference.md`：一張看得見的表比較 Claude Code、Codex、Antigravity、Grok Build（原 Cursor）和 GitHub Copilot，再以 Claude Code 為例保留 5.1–5.8。B3 留有舊錨點，外部連結不會壞。查閱頁介紹的零件有 **Claude Code**、**CLAUDE.md**、**Skill**、**MCP**、**Hook**、**Plugin／Marketplace**、**Subagent**、**Worktree** 與 **Claude Agent SDK**。5.1–5.8 heading、練習標題、成果、第一個可複製動作、必修閱讀、推薦專案與 36 筆五星資源保持可見；時間、認證、費用、語法、prompt、排錯與補充原理預設收合。不得用「精簡」刪掉 MCP 的 Tools／Resources／Prompts、Skill／Subagent 差異、Hook 阻擋邊界、Worktree 檔案隔離或 Agent SDK hosting 安全。
 
-Stage 5 的 36 筆學習資源固定分成 `4／9／8／7／4／4` 六組，使用真正 HTML `rowspan`；三語保留相同 URL、順序與五星編輯評分，移除會變動的 GitHub stars。Claude Code、MCP、Skills、Plugins、Subagents、Dynamic workflows、Agent SDK 與 security 使用 90 天 freshness marker；查核日期以小字放在對應可見資源區附近。
+Stage 5 的 36 筆學習資源分在兩頁：查閱頁四組 `4／8／4／4`，B3 兩組 `9／7`（MCP 與 Plugins／Marketplaces），使用真正 HTML `rowspan`；三語保留相同 URL、順序與五星編輯評分，移除會變動的 GitHub stars。Claude Code、MCP、Skills、Plugins、Subagents、Dynamic workflows、Agent SDK 與 security 使用 90 天 freshness marker；查核日期以小字放在對應可見資源區附近。
 
 B3 用 `dinner-tools` 說明兩類工具。查閱頁的 `coding-agent-parts` 固定在 5.1 前，回答「什麼時候用到哪一個」：開工前、動手時、要分工、想分享。圖上寫「規則檔」，不綁某一家的檔名，也不加編號，正文明寫不是安裝順序。Worktree 不能畫成完整 sandbox，Plugin 不能畫成 runtime 必經步驟，**Plugin 不連到 Worktree**；Worktree 是另外選用的檔案樹隔離方式。Hook 不能畫成每次都阻擋。Subagent、agent view、agent teams、Dynamic workflows、Worktree 與 `/batch` 的成熟度與責任邊界以官方現行文件為準。Dynamic workflows 要教成可讀、可重跑的 JavaScript 編排，不得綁成某個 Claude 型號專屬功能；現行觸發方式是明說要 use／run a workflow 或使用 `ultracode`，literal `workflow` 只可放在 v2.1.160 前的歷史說明。找不到官方正式來源的功能名稱或模型綁定不得當成一般可用功能教學。Repo 或規格第一次在正文被點名時就要有官方超連結；完整資源表再補狀態、授權、限制與五星編輯評分。
 
@@ -290,7 +290,7 @@ A 藍、B 綠、C 橘，大家共用的部分都用紫色。三條路線先走�
 ### 核心詞契約
 
 - 每個完成回溯的 Stage／Track，都要在第一個練習前放一個可見核心詞區；不能藏進 `<details>`。
-- 每個詞獨立說明「它是什麼、像什麼、這章用它做什麼、正確技術名稱」。先用白話搭橋，再保留英文名、縮寫或規格名稱，讓讀者之後查得到。新建或輪到閱讀體驗重整的頁面，若有四個以上核心詞或可分成兩組以上，使用一張保持展開的合併表：分類、正式核心詞、白話說法、本章用途／技術界線；同組使用獨立 `<tbody>` 與真正 `rowspan`，不在表格前後再複製同內容速記。只有四到九個詞、不必分組、每個詞一兩句就說得完時，可以改用條列，像角色頁、設定指南和 B1–B5。每列仍要有粗體正式名稱、白話說明和這章的用法，手機上才不用左右滑。尚未重整的既有頁面依 stacked PR 順序遷移，不在單一 PR 一次改寫全站。
+- 每個詞獨立說明「它是什麼、像什麼、這章用它做什麼、正確技術名稱」。先用白話搭橋，再保留英文名、縮寫或規格名稱，讓讀者之後查得到。新建或輪到閱讀體驗重整的頁面，若有四個以上核心詞或可分成兩組以上，使用一張保持展開的合併表：分類、正式核心詞、白話說法、本章用途／技術界線；同組使用獨立 `<tbody>` 與真正 `rowspan`，不在表格前後再複製同內容速記。只有四到九個詞、不必分組、每個詞一兩句就說得完時，可以改用條列，像角色頁、設定指南和 B1–B5。細節見寫作指南。每列仍要有粗體正式名稱、白話說明和這章的用法，手機上才不用左右滑。尚未重整的既有頁面依 stacked PR 順序遷移，不在單一 PR 一次改寫全站。
 - 核心詞只收後文、練習或 self-check 真的會用到的概念。普通名詞不為了湊數拉進來；也不能為了縮短頁面刪除重要術語。
 - 三語使用相同概念 ID 與順序，內容意思一致。翻譯可以自然，但不能一種語言多講限制、另一種語言少講用途。
 - `scripts/reader-ux-pages.yml` 的 `core_terms` 會鎖住核心區與第一題的位置、第一次可見用法的粗體、定義標籤順序和最低解釋長度。這是結構 gate；比喻與定義是否正確仍由人工 review 判斷。
