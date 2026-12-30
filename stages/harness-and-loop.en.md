@@ -75,8 +75,8 @@ The shopping exercise starts with four tests. Exercise 3 adds the fifth shown he
 
 ## 📚 Required reading
 
-1. [Agent Safety Basics](../resources/agent-security.en.md)
-2. [Claude Code’s agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop)
+1. [Agent Safety Basics](../resources/agent-security.en.md). When should the assistant ask you first?
+2. [Claude Code’s agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop). How does the result guide the next step?
 
 ## 🛠 Hands-on exercises
 

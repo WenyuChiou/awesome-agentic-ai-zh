@@ -164,6 +164,11 @@ For the optional lab.
 
 **① Check what you’ll upload.** Share only practice files. Look for passwords, phone numbers and addresses. You can also try [B2’s pre-sharing check](A2-cli-workflow.en.md#cli-6).
 
+Create a **Private** repository. Look for `shopping.py` after the upload.
+
+<details markdown="1">
+<summary>Set up the repository and upload your copy</summary>
+
 **② Create a GitHub repository.** Name it `shopping-list`, choose **Private** and leave the rest blank. Copy the **HTTPS** URL ending in `.git`.
 
 **③ Send the folder up.** Replace `YOUR_URL` with that address.
@@ -174,7 +179,7 @@ git remote add origin YOUR_URL
 git push -u origin main
 ```
 
-Refresh the page. If you see `shopping.py`, it worked.
+</details>
 
 <details markdown="1">
 <summary>Asked to sign in? Do this</summary>
@@ -190,9 +195,9 @@ Don’t paste passwords or keys to your assistant.
 <a id="hands-on-exercise-cli-10-give-a-pr-one-more-read-only-checker"></a>
 ### Exercise 2: Ask GitHub to run the tests too
 
-The check from the last stop runs only on your computer. It misses edits made on another computer or on the web page.
+Local checks miss edits made elsewhere, including on GitHub.
 
-**① Add the check file.** On the project page, choose **Add file → Create new file**. Name it `.github/workflows/tests.yml` and paste this.
+**①** Choose **Add file → Create new file**. Name it `.github/workflows/tests.yml` and paste this.
 
 ```yaml
 name: Tests
@@ -210,11 +215,11 @@ jobs:
       - run: python3 -m unittest
 ```
 
-Each PR runs the tests on a clean computer. `contents: read` lets it only read files. `timeout-minutes` gives it five minutes at most.
+Every PR runs the tests. `contents: read` limits access to reading. `timeout-minutes` sets a five-minute limit.
 
 **② Click Commit changes** and save it straight to `main`.
 
-**③ Bring it to your own computer.**
+**③ Sync your copy.**
 
 ```bash
 git pull
@@ -223,66 +228,42 @@ git pull
 <a id="plan-first"></a>
 ### Exercise 3: Read the plan before you say yes
 
-<details markdown="1">
-<summary>See the request and copy the prompt</summary>
-
-[Set your assistant to read-only](A1-cli-intro.en.md#permission-modes) and paste the request.
+[Use read-only mode](A1-cli-intro.en.md#permission-modes) to get a plan.
 
 ```text
-My family wants this:
-if food expires today
-or tomorrow, the list
-says "Use soon".
-No reminder for later
-expiry dates.
-None if it has already
-expired.
-
-Plan first:
-1. Which tests to add
-2. Which files
-   to change
-3. How to tell
-   it's done
-Don't edit files yet.
+Only flag food that
+expires today or
+tomorrow as
+"Use soon".
+List tests, files and
+how to check the fix.
+Don't edit yet.
 ```
 
-Ask yourself three things as you read.
-
-- **Do the tests tell four kinds of dates apart?** Expired, today, tomorrow and the day after each have their own answer.
-- **Does it touch only the files it should?** Just `shopping.py` and `test_shopping.py`.
-- **Do you understand it?** If not, ask for plain words before you say yes.
-
-</details>
+Check all four cases (expired, today, tomorrow, later). Only `shopping.py` and `test_shopping.py` should change. Ask about any unclear steps.
 
 <a id="run-the-flow"></a>
 ### Exercise 4: Let it finish, then take over
 
-<details markdown="1">
-<summary>Check the change and the tests, then push the branch</summary>
-
-Happy with the plan? [Switch back to a mode that can edit files](A1-cli-intro.en.md#switch-mode) and paste this in **the same chat**. If switching starts a new chat, copy the plan first and paste it in too.
+Ready? [Allow edits](A1-cli-intro.en.md#switch-mode). In a new chat, paste the plan again.
 
 ```text
+New branch: use-soon
+Add a failing test.
 Follow the plan.
-1. Create a branch
-   named use-soon.
-2. Add the tests first
-   and see them fail.
-3. Edit the code and
-   run the tests.
-   If tests fail, try
-   at most 3 fixes.
-4. Once they pass,
-   check if it's ready
-   to share.
-5. List the files you
-   changed, how many
-   tries it took and
-   anything you're
-   unsure about.
-Don't commit or push.
+Test after each fix.
+Try up to 3 fixes.
+On success run the
+pre-sharing check.
+List changes, tries
+and open questions.
+No commit or push.
 ```
+
+Expect passing tests and two files to review.
+
+<details markdown="1">
+<summary>Check the reminder, reset the date, then commit and push</summary>
 
 The two uncommitted files are expected. You asked to review them first.
 
@@ -319,7 +300,7 @@ Then `git diff` is empty. Use `git diff origin/main` to see what it changed. If 
 <a id="open-pr"></a>
 ### Exercise 5: Open a PR and confirm the check really works
 
-**① Open the PR.** On GitHub, click **Compare & pull request**. Write three things in the description, then click **Create pull request**.
+**①** Choose **Compare & pull request**. Describe the change, then click **Create pull request**.
 
 ```text
 What changed:
@@ -343,13 +324,13 @@ Scroll down until **Tests** shows a green check mark.
 
 </details>
 
-**② Break it once on purpose.** On the PR page, click `use-soon` under the title and edit `shopping.py` right there. Add `oops` as the last line, with no spaces before it. Save to the same branch.
+**② Test the check.** Click `use-soon` under the PR title. Edit `shopping.py` online. Add `oops` on a new line at the end, with no indentation. Save on that branch.
 
-The check on your computer doesn’t cover the web page, so it saves. Soon the PR gets a **red cross**. Click it to find `NameError`.
+Local checks miss web edits. Click the **red cross** on the PR to find `NameError`.
 
-**③ Change it back.** Edit the file again and delete `oops`. Wait for it to turn green.
+**③** Remove `oops` and wait for the check to pass.
 
-**Seeing only green doesn’t prove the check works.** Once it has turned red, you can trust it.
+It turned red when you added the error.
 
 <a id="you-decide"></a>
 ### Exercise 6: You decide whether to merge
@@ -375,10 +356,10 @@ git pull
 <a id="exercise-7-keep-a-receipt"></a>
 ### Exercise 7: How long did it take with the assistant?
 
-<details markdown="1">
-<summary>Compare how long it took with and without help</summary>
-
 Did you spend more time waiting or reviewing? Record both to compare next time.
+
+<details markdown="1">
+<summary>Log time and usage</summary>
 
 ```text
 Request:
@@ -476,9 +457,9 @@ Claude Code and Codex both have official GitHub Actions that can comment on a PR
 <a id="hands-on-exercise-cli-9-connect-only-one-mcp-server"></a>
 ### What else would you like to learn?
 
-- **Connect outside data** — Go back to [B3](../../stages/05-claude-code-ecosystem.en.md#connect-recipes) and practice reading just one folder.
-- **Split work between two assistants** — One looks things up while the other edits files. See [5.5 in B3](../../stages/05-claude-code-ecosystem.en.md#track-b-start) and the [Subagent cookbook](../../resources/subagent-cookbook.en.md).
-- **Compare results from many runs** — Start with [evaluation and records in C4](../../stages/07-multi-agent-production.en.md), then pick a tool below.
+- [Read one folder](../../stages/05-claude-code-ecosystem.en.md#connect-recipes)
+- [Split work between two assistants](../../stages/05-claude-code-ecosystem.en.md#track-b-start) · [Examples](../../resources/subagent-cookbook.en.md)
+- [Compare multiple runs](../../stages/07-multi-agent-production.en.md)
 - **Follow along by phone** — Steps are below. Don’t approve a command you can’t follow.
 
 <a id="from-your-phone"></a>

@@ -108,7 +108,7 @@ If the assistant tries to edit the source statements, should you let it? Continu
 
 For the optional lab.
 
-1. [Commit and compare versions in Git](../../resources/github-guide.en.md#share-changes)
+1. [Commit and compare versions in Git](../../resources/github-guide.en.md#share-changes). Find an earlier version.
 2. [Claude Code: let the assistant check its own work](https://code.claude.com/docs/en/best-practices). See why it helps to give any assistant tests.
 3. [Python: unittest](https://docs.python.org/3/library/unittest.html). Just look at the first example.
 
@@ -116,7 +116,12 @@ For the optional lab.
 
 Open your editor’s terminal, PowerShell on Windows or Terminal on macOS. Type `cd` and a space, drag in `shopping-list` and press Enter.
 
+<details markdown="1">
+<summary>Need Python or Git?</summary>
+
 No Python or Git yet? See [how to install them](../../resources/first-python.en.md#first-local-exercise). If your computer only has `python3`, use it in place of `python`. Installed it with `uv`? Type `uv run python` instead.
+
+</details>
 
 Run `ls` first. You should see `shopping.py`.
 
@@ -124,18 +129,21 @@ Run `ls` first. You should see `shopping.py`.
 <a id="exercise-1-save-first-then-edit"></a>
 ### Exercise 1: Record the first version in Git
 
+Run this in your practice copy, then follow the steps below. Look for `4 files changed` after you commit.
+
+```bash
+git init
+```
+
 <details markdown="1">
-<summary>Save the original practice files</summary>
+<summary>Stage and commit the four files</summary>
 
 Saving updates a file. A **commit** records a version in Git.
 
 ```bash
-git init
 git add .gitignore README.txt shopping.py test_shopping.py
 git commit -m "Start"
 ```
-
-Look for `4 files changed` in your first commit.
 
 If you see `Author identity unknown`, follow [these steps](../../resources/first-python.en.md#first-commit-author) to fill in your name, then run the last line again.
 
@@ -143,9 +151,6 @@ If you see `Author identity unknown`, follow [these steps](../../resources/first
 
 <a id="red-light"></a>
 ### Exercise 2: Run the tests and see a red light
-
-<details markdown="1">
-<summary>Run the commands and find the failing test</summary>
 
 First run the program.
 
@@ -158,6 +163,11 @@ It says “You have enough. Nothing to buy.” Now let the tests check the answe
 ```bash
 python -m unittest
 ```
+
+Only the expired food test should fail.
+
+<details markdown="1">
+<summary>How do I read the failure?</summary>
 
 The output is long. Look for these lines first.
 
@@ -175,9 +185,6 @@ After `-` is the program’s answer. `{}` means buy nothing. After `+` is the co
 <a id="ask-why"></a>
 ### Exercise 3: Ask for the cause first, and don’t change anything yet
 
-<details markdown="1">
-<summary>Ask about the error message</summary>
-
 [Make the assistant read-only](A1-cli-intro.en.md#permission-modes), then paste this.
 
 ```text
@@ -192,17 +199,12 @@ your plan.
 Don't edit files yet.
 ```
 
-It should say: **the program looks only at how many there are, not at the expiry date.** If it wants to change the tests, don’t agree yet. The exam is right. The program is wrong.
+The code counts items but ignores expiry dates.
 
-**Does it say it can’t run commands in read-only mode?** Paste the red-light message from Exercise 2 and ask again.
-
-</details>
+If read-only mode blocks commands, paste the failure from exercise 2.
 
 <a id="fix-it"></a>
 ### Exercise 4: Let it fix the program
-
-<details markdown="1">
-<summary>Fix the program without editing tests</summary>
 
 [Switch back to a mode that can edit files](A1-cli-intro.en.md#switch-mode), and paste this in the **same chat**. If switching starts a new chat, copy its last answer first and paste that in too.
 
@@ -218,7 +220,12 @@ When you finish, run
 python -m unittest
 ```
 
+All four tests should pass.
+
 When it wants to run a command, check that it is `python -m unittest` before you approve.
+
+<details markdown="1">
+<summary>How do I retry or undo a change?</summary>
 
 **Still failing?** Share the error. Try up to three times. `HEAD` points to the last commit. Check `git diff HEAD -- shopping.py`. Run this only to discard all changes to that file, including staged edits.
 
@@ -231,10 +238,12 @@ git restore --staged --worktree -- shopping.py
 <a id="check-it"></a>
 ### Exercise 5: Check four things yourself
 
-<details markdown="1">
-<summary>Check the changes and the output</summary>
+**①** Run `python -m unittest`. Look for `OK`.
 
-**① Is the light really green?** Run `python -m unittest` yourself. The last line should be `OK`.
+Only `shopping.py` should change. The list should call for just 3 eggs.
+
+<details markdown="1">
+<summary>Check files and output before committing</summary>
 
 **② Did it change only the right file?**
 
@@ -272,17 +281,17 @@ git commit -m "Rebuy expired food"
 <a id="try-another"></a>
 ### Exercise 6: Try another food, then undo it
 
-<details markdown="1">
-<summary>Change the tomato date and undo it</summary>
-
-A green light covers only the questions on the exam. Try one that wasn’t on it.
-
 Open `shopping.py`, change the tomato’s expiry date to `2026-10-01`, save the file and run it again.
 
 ```text
 Buy: tomato x 2
 Buy: egg x 3
 ```
+
+Undo the change. The list should show just 3 eggs.
+
+<details markdown="1">
+<summary>Undo the change or check why only eggs appeared</summary>
 
 **Only eggs?** The fix may work for “egg” and nothing else. Undo your date change with `git restore shopping.py`. Ask for a fix that works for any expired food, not just “egg.” Then repeat Exercise 5.
 
@@ -340,4 +349,4 @@ When you’re done, run `git restore --staged --worktree -- shopping.py test_sho
 - [ ] I can explain the monthly difference and where unsorted spending went.
 - [ ] I know who may edit, who only reads and when to stop.
 
-If the assistant tries to edit the source statements, should you let it? Continue to the [shared B and C lesson](../../stages/harness-and-loop.en.md).
+[Next: Who can edit a statement?](../../stages/harness-and-loop.en.md)

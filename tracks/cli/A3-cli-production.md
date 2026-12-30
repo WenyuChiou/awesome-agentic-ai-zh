@@ -162,6 +162,11 @@ print(to_buy(recipe, fridge, TODAY))
 
 **① 先看一眼要上傳什麼。** 請只分享練習檔，確認沒有密碼、電話或地址。也可以用 [B2 的分享前檢查](A2-cli-workflow.md#cli-6) 再看一次。
 
+可以先建一個 **Private** 儲存庫。上傳後，頁面會出現 `shopping.py`。
+
+<details markdown="1">
+<summary>建立儲存庫並上傳副本</summary>
+
 **② 建立 GitHub 儲存庫。** 名稱填 `shopping-list`，選 **Private**，其餘留空。建立後選 **HTTPS**，複製結尾是 `.git` 的網址。
 
 **③ 把資料夾送上去。** 把 `你的網址` 換成剛才那個網址。
@@ -172,7 +177,7 @@ git remote add origin 你的網址
 git push -u origin main
 ```
 
-重新整理頁面，看到 `shopping.py` 就成功了。
+</details>
 
 <details markdown="1">
 <summary>要你登入？照這樣做</summary>
@@ -187,9 +192,9 @@ git push -u origin main
 <a id="cli-10"></a>
 ### 練習 2：請 GitHub 也跑一次測試
 
-上一站的檢查只裝在你的電腦上。換一台電腦，或在網頁上直接改，它就管不到。
+本機檢查管不到別台電腦或網頁上的修改。
 
-**① 新增檢查檔。** 在 GitHub 專案頁選 **Add file → Create new file**，檔名填 `.github/workflows/tests.yml`，貼上這段。
+**①** 在 GitHub 選 **Add file → Create new file**，填 `.github/workflows/tests.yml`，貼上以下設定。
 
 ```yaml
 name: Tests
@@ -207,11 +212,11 @@ jobs:
       - run: python3 -m unittest
 ```
 
-意思是：有人開 PR，就在一台乾淨的電腦上跑測試。`contents: read` 只讓它讀檔案，`timeout-minutes` 讓它最多跑五分鐘。
+每個 PR 都會跑測試。`contents: read` 只允許讀取，`timeout-minutes` 限時五分鐘。
 
 **② 按 Commit changes**，直接存到 `main`。
 
-**③ 抓回自己的電腦。**
+**③ 同步到電腦。**
 
 ```bash
 git pull
@@ -220,55 +225,37 @@ git pull
 <a id="plan-first"></a>
 ### 練習 3：先看計畫，再同意動手
 
-<details markdown="1">
-<summary>看這次的需求和可以複製的提問</summary>
-
-把助手[設成唯讀](A1-cli-intro.md#permission-modes)，貼上家人的需求。
+可以[設成唯讀](A1-cli-intro.md#permission-modes)，先看計畫。
 
 ```text
-家人想要這個功能：
 食材今天或明天到期，
-清單就提醒「先用掉」。
-後天以後的不用提醒，
-已經過期的也不用。
-
-先列計畫：
-1. 要加哪些考題
-2. 要改哪些檔案
-3. 怎樣算做完
-先不要改檔。
+才在清單上提醒
+「先用掉」。不改檔。
+請列出測試、要改的檔案
+和驗收方法。
 ```
 
-看計畫時，問自己三件事。
-
-- **考題有沒有分清楚四種日子？** 過期、今天、明天、後天，各有不同答案。
-- **只動了該動的檔案嗎？** 應該只有 `shopping.py` 和 `test_shopping.py`。
-- **看得懂嗎？** 看不懂就請它用白話再說一次，別急著同意。
-
-</details>
+計畫要涵蓋已過期、今天、明天和後天，只改 `shopping.py` 和 `test_shopping.py`。看不懂的地方可以先問。
 
 <a id="run-the-flow"></a>
 ### 練習 4：放手讓它做完，再交給你
 
-<details markdown="1">
-<summary>核對修改和測試，再上傳分支</summary>
-
-計畫沒問題，就[切回可以改檔的模式](A1-cli-intro.md#switch-mode)，在**同一個對話**貼上這段。換模式會重開對話的話，先複製計畫，再一起貼上。
+計畫沒問題，再[開放修改](A1-cli-intro.md#switch-mode)。換了對話的話，記得貼上計畫。
 
 ```text
-照計畫做。
-1. 開新分支 use-soon。
-2. 先加考題，確認
-   測試亮紅燈。
-3. 改程式，跑測試。
-   沒過最多改 3 次。
-4. 綠燈後，做一次
-   分享前檢查。
-5. 列出改了哪些檔案、
-   改了幾次、還有什麼
-   不確定的地方。
-不要提交，也不要上傳。
+請開分支 use-soon。
+先寫測試，確認沒通過
+再照計畫改。每改一次
+就重測，最多改三次。
+全過後做分享前檢查。
+列出修改、次數和疑問。
+不要提交或上傳。
 ```
+
+測試應該全過，兩個檔案等你確認。
+
+<details markdown="1">
+<summary>核對提醒、還原日期，再提交和上傳</summary>
 
 分享前檢查可能會列出兩個尚未提交的檔案。剛才請助手把修改留給你看，所以這很正常。
 
@@ -305,7 +292,7 @@ git push -u origin use-soon
 <a id="open-pr"></a>
 ### 練習 5：開 PR，確認檢查真的有用
 
-**① 開 PR。** 回到 GitHub 頁面，按 **Compare & pull request**。說明欄寫清楚三件事，再按 **Create pull request**。
+**①** 按 **Compare & pull request**，寫好說明，再按 **Create pull request**。
 
 ```text
 改了什麼：
@@ -327,13 +314,13 @@ git push -u origin use-soon
 
 </details>
 
-**② 故意弄壞一次。** 在 PR 頁點標題下方的 `use-soon`，直接用網頁編輯 `shopping.py`，最後加一行 `oops`，前面不要有空格，存到同一個分支。
+**②** 點 PR 標題下的 `use-soon`。在網頁編輯 `shopping.py`，最後另起一行寫 `oops`，不要縮排，存回同一分支。
 
-你電腦上的檢查管不到網頁，所以存得進去。但是過一會兒，PR 會變成**紅色叉叉**。點進去看，能找到 `NameError`。
+本機檢查不會攔下網頁修改。點 PR 的**紅色叉叉**，找 `NameError`。
 
-**③ 改回來。** 再編輯一次，刪掉 `oops`。等它變回綠燈。
+**③** 刪掉 `oops`，等檢查變回綠燈。
 
-**只看過綠燈，還不知道檢查有沒有用。** 看過它亮紅燈，才能放心。
+看過它亮紅燈，才知道它抓得到這個錯誤。
 
 <a id="you-decide"></a>
 ### 練習 6：由你決定要不要合併
@@ -358,10 +345,10 @@ git pull
 <a id="練習-7留一張收據"></a>
 ### 練習 7：這次請助手幫忙，花了多少時間？
 
-<details markdown="1">
-<summary>比較自己做和請助手做花了多久</summary>
-
 等助手比較久，還是自己檢查比較久？把兩段時間都記下來，下次就能比較。
+
+<details markdown="1">
+<summary>記錄時間和額度</summary>
 
 ```text
 需求：提醒先用快到期的
@@ -448,9 +435,9 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 <a id="動手練習-cli-9只連一個-mcp-server"></a><a id="cli-9"></a>
 ### 還想學什麼？
 
-- **接外部資料**　回到 [B3](../../stages/05-claude-code-ecosystem.md#connect-recipes)，練習只讀一個資料夾。
-- **請兩個助手分工**　一個查資料、一個改檔案，看 [B3 的 5.5](../../stages/05-claude-code-ecosystem.md#track-b-start) 和[派工範例集](../../resources/subagent-cookbook.md)。
-- **比較很多次的結果**　先看 [C4 的評測和紀錄](../../stages/07-multi-agent-production.md)，再挑下面的工具。
+- [只讀一個資料夾](../../stages/05-claude-code-ecosystem.md#connect-recipes)
+- [兩個助手怎麼分工](../../stages/05-claude-code-ecosystem.md#track-b-start) · [派工範例集](../../resources/subagent-cookbook.md)
+- [比較多次執行的結果](../../stages/07-multi-agent-production.md)
 - **用手機接著看**　做法收在下面。小螢幕上看不懂的指令，先不要按同意。
 
 <a id="from-your-phone"></a>

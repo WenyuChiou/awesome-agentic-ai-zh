@@ -73,7 +73,7 @@ Allow about an hour for the shopping exercise. Tests and Git are free. Agent rev
 ## 📚 Required reading
 
 1. [Claude Code: What you can stop doing](https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing). Compare the table with your rules.
-2. [OpenAI: Keep your AGENTS.md lean](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)
+2. [OpenAI: Keep your AGENTS.md lean](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra). Which rules could you drop?
 3. [How the Claude Code team reviews changes](https://claude.dev/blog/solving-code-review-at-anthropic/). Read “Layer by layer.”
 
 ## 🛠 Hands-on exercises

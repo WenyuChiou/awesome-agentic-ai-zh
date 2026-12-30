@@ -177,3 +177,28 @@ def test_reference_license_has_a_visible_scoped_date(chapter, project, license_i
         if project == "Firefly III":
             assert f"verified_on={date[1]}; scope=firefly-iii-license;" in text
     assert len(dates) == 1
+
+
+@pytest.mark.parametrize("suffix", build.LOCALES.values())
+def test_optional_exercises_explain_the_result_before_any_steps_are_folded(suffix):
+    for stem, numbers, prompted in ((CHAPTERS[3], range(1, 7), (3, 4)), (CHAPTERS[4], (3, 4, 7), (3, 4))):
+        text = (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
+        exercises = text.split("## 🛠", 1)[1].split("\n### ")
+        for number in numbers:
+            section = exercises[number].split("\n## ", 1)[0]
+            intro = section.split("\n", 1)[1].split("<details", 1)[0]
+            assert re.search(r"\w", intro), (stem, suffix, number)
+            if number in prompted:
+                assert "```text\n" in intro and "```" in intro.split("```text\n", 1)[1]
+            if stem == CHAPTERS[3] and number == 1:
+                assert "4 files changed" in intro
+
+
+@pytest.mark.parametrize("suffix", build.LOCALES.values())
+def test_shared_reading_links_explain_what_to_look_for(suffix):
+    for stem, expected in (("harness-and-loop", 2), ("review-and-trim", 3)):
+        text = (ROOT / "stages" / f"{stem}{suffix}.md").read_text(encoding="utf-8")
+        reading = text.split("## 📚", 1)[1].split("\n## ", 1)[0]
+        links = re.findall(r"^\d+\. \[.+?\]\([^)]+\)(.*)$", reading, re.M)
+        assert len(links) == expected and all(note.strip() for note in links)
+        assert "<details" not in reading

@@ -72,8 +72,8 @@ bills/B.csv。
 
 ## 📚 必读
 
-1. [Agent 安全入门](../resources/agent-security.zh-Hans.md)
-2. [Claude Code 的 Agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop)
+1. [Agent 安全入门](../resources/agent-security.zh-Hans.md)　何时该先问你？
+2. [Claude Code 的 Agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop)　结果怎么影响下一步？
 
 ## 🛠 动手练习
 

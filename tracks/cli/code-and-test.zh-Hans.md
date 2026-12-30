@@ -103,7 +103,7 @@ Antigravity 的 [/goal](https://antigravity.google/docs/commands/goal/) 能持�
 
 这份书单搭配选做练习。
 
-1. [用 Git 提交和比较版本](../../resources/github-guide.zh-Hans.md#share-changes)
+1. [用 Git 提交和比较版本](../../resources/github-guide.zh-Hans.md#share-changes)　找回旧版。
 2. [Claude Code：让助手能自己检查](https://code.claude.com/docs/en/best-practices)　看为什么要给助手测试。
 3. [Python：unittest](https://docs.python.org/3/library/unittest.html)　只看开头的示例。
 
@@ -111,7 +111,12 @@ Antigravity 的 [/goal](https://antigravity.google/docs/commands/goal/) 能持�
 
 在终端或 PowerShell 输入 `cd` 和空格，拖入 `shopping-list`，按回车。
 
+<details markdown="1">
+<summary>还没安装 Python 或 Git？</summary>
+
 还没装 Python 或 Git？看[安装说明](../../resources/first-python.zh-Hans.md#first-local-exercise)。必要时把 `python` 换成 `python3` 或 `uv run python`。
+
+</details>
 
 先执行 `ls`，看到 `shopping.py` 再往下。
 
@@ -120,18 +125,21 @@ Antigravity 的 [/goal](https://antigravity.google/docs/commands/goal/) 能持�
 <a id="练习-1先存档再动手"></a>
 ### 练习 1：用 Git 记下第一版
 
+在练习副本运行这行，再展开下面的步骤。提交后会看到 `4 files changed`。
+
+```bash
+git init
+```
+
 <details markdown="1">
-<summary>在练习副本存下第一版</summary>
+<summary>选取四个文件并提交</summary>
 
 点“保存”会更新文件。**提交**才会把版本记到 Git。
 
 ```bash
-git init
 git add .gitignore README.txt shopping.py test_shopping.py
 git commit -m "Start"
 ```
-
-看到 `4 files changed`，第一版就提交好了。
 
 出现 `Author identity unknown`？照[这里的说明](../../resources/first-python.zh-Hans.md#first-commit-author)填名字，再执行最后一行。
 
@@ -139,9 +147,6 @@ git commit -m "Start"
 
 <a id="red-light"></a>
 ### 练习 2：跑测试，看见红灯
-
-<details markdown="1">
-<summary>运行指令，找出没通过的那一题</summary>
 
 先执行程序。
 
@@ -155,6 +160,11 @@ python shopping.py
 python -m unittest
 ```
 
+只有过期那题会错。
+
+<details markdown="1">
+<summary>怎么读这段错误消息？</summary>
+
 输出很长，先找这几行。
 
 ```text
@@ -164,15 +174,12 @@ FAIL: test_3_expired
 FAILED (failures=1)
 ```
 
-`-` 后面是程序给的答案，`{}` 表示什么都不买。`+` 后面是正确答案，要买 3 颗蛋。四题错了一题，就是红灯。
+`-` 后面是程序给的答案，`{}` 表示什么都不买。`+` 后面是正确答案，要买 3 个鸡蛋。四题错了一题，就是红灯。
 
 </details>
 
 <a id="ask-why"></a>
 ### 练习 3：先问原因，还不要改
-
-<details markdown="1">
-<summary>把错误消息交给助手看</summary>
 
 把助手[设成只读](A1-cli-intro.zh-Hans.md#permission-modes)，粘贴这段。
 
@@ -187,17 +194,12 @@ python -m unittest
 先不要改文件。
 ```
 
-**程序只看数量，没看日期。** 测试没错，改程序就好。
+程序只算数量，没看日期。
 
-**它说只读时不能执行指令？** 把练习 2 的红灯消息贴给它，一样问原因。
-
-</details>
+只读时不能运行？可以粘贴练习 2 的错误消息。
 
 <a id="fix-it"></a>
 ### 练习 4：让它修
-
-<details markdown="1">
-<summary>确认只修程序，保留原本的考题</summary>
 
 [切回可修改文件的模式](A1-cli-intro.zh-Hans.md#switch-mode)，接着问。如果换了对话，请附上刚才的回答。
 
@@ -211,7 +213,12 @@ python -m unittest
 python -m unittest
 ```
 
+四题都要通过。
+
 它要执行指令时，看清楚是 `python -m unittest` 再同意。
+
+<details markdown="1">
+<summary>没通过，怎么重试或还原？</summary>
 
 **没通过？** 贴回错误，最多试三次。`HEAD` 是上次提交。先看 `git diff HEAD -- shopping.py`，确定要放弃这个文件的所有修改再还原。
 
@@ -224,10 +231,12 @@ git restore --staged --worktree -- shopping.py
 <a id="check-it"></a>
 ### 练习 5：自己验收四件事
 
-<details markdown="1">
-<summary>比较修改前后的程序和结果</summary>
+**①** `python -m unittest` 最后应该是 `OK`。
 
-**① 真的绿灯吗？** 自己跑 `python -m unittest`，最后一行要是 `OK`。
+应该只改了 `shopping.py`，清单上只有 3 个鸡蛋。
+
+<details markdown="1">
+<summary>查看文件、比对结果，再提交</summary>
 
 **② 只改了该改的文件吗？**
 
@@ -265,11 +274,6 @@ git commit -m "Rebuy expired food"
 <a id="try-another"></a>
 ### 练习 6：换一种食材，再还原
 
-<details markdown="1">
-<summary>把番茄的到期日往前改，再还原</summary>
-
-绿灯只代表考过的题目答对了。再试一题没考过的。
-
 打开 `shopping.py`，把番茄的到期日改成 `2026-10-01`，保存后再执行。
 
 ```text
@@ -277,9 +281,14 @@ git commit -m "Rebuy expired food"
 要买：蛋 3 颗
 ```
 
+试完记得还原，清单上应该只剩 3 个鸡蛋。
+
+<details markdown="1">
+<summary>怎么还原？如果只买蛋呢？</summary>
+
 **只买蛋？** 可能只改了鸡蛋的判断。用 `git restore shopping.py` 还原，请助手也处理其他过期食材，再做练习 5。
 
-试完用 `git restore shopping.py` 还原。再跑一次，应该只买 3 颗蛋。
+试完用 `git restore shopping.py` 还原。再跑一次，应该只买 3 个鸡蛋。
 
 </details>
 
@@ -333,4 +342,4 @@ git commit -m "Rebuy expired food"
 - [ ] 我能从两个月的明细算出差额，也知道待分类的支出算在哪里。
 - [ ] 我知道谁可以改文件、谁只看数据，以及什么时候该停。
 
-想保留一月原本的数字，助手却想直接改账单，该让它改吗？继续看 [B、C 共用](../../stages/harness-and-loop.zh-Hans.md)。
+[下一页：谁可以改账单？](../../stages/harness-and-loop.zh-Hans.md)

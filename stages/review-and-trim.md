@@ -70,7 +70,7 @@ B 沿用記帳本。選做買菜練習才用到 Python 和 Git。沒有 Coding A
 ## 📚 必修閱讀
 
 1. [Claude Code：哪些事可以不用做了](https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing)　對照自己的規則檔。
-2. [OpenAI：讓 AGENTS.md 精簡](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)
+2. [OpenAI：讓 AGENTS.md 精簡](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)　哪些規則可以刪？
 3. [Claude Code 團隊的審查流程](https://claude.dev/blog/solving-code-review-at-anthropic/)　讀「Layer by layer」。
 
 ## 🛠 動手練習
