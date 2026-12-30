@@ -40,13 +40,13 @@ About an hour, with nothing to install. What you ask the assistant to do counts 
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">Think about</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
+<thead><tr><th scope="col" nowrap>Think about</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">The route</th><td><strong>Workflow</strong></td><td>The steps of a job, in order, so you can follow them again.</td><td>Saved as <code>flow.md</code>.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>The route</th><td><strong>Workflow</strong></td><td>The steps of a job, in order, so you can follow them again.</td><td>Saved as <code>flow.md</code>.</td></tr>
 <tr><td><strong>Conditional branch</strong></td><td>The result decides which path to take.</td><td>If two days tie, it stops and asks you.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Who checks</th><td><strong>Subagent</strong></td><td>Another assistant that takes on one piece of work.</td><td>It counts alone, without seeing the first answer.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Who checks</th><td><strong>Subagent</strong></td><td>Another assistant that takes on one piece of work.</td><td>It counts alone, without seeing the first answer.</td></tr>
 <tr><td><strong>Human approval</strong></td><td>An important step waits until you say “OK”.</td><td>You see the message first.</td></tr>
 </tbody>
 </table>

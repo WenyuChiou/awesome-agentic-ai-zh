@@ -2966,7 +2966,7 @@ pages:
       required-reading: {min_links: 2}
       read-more: {min_links: 3}
       projects: {min_links: 3, min_ratings: 2}
-    # One-off Prompt is now part of Context. The table under the terms still says when to just ask.
+    # Bug, Test, Fail/Pass, Git and Commit left with the Git exercise. shopping-list-lab teaches all five in its table.
     core_terms:
       section_id: core-terms
       first_exercise_section_id: exercise-1
@@ -3076,7 +3076,7 @@ pages:
       next-topics: {min_links: 4}
       read-more: {min_links: 3}
       projects: {min_links: 16, min_ratings: 16}
-    # Bug, Test, Fail/Pass, Git and Commit left with the Git exercise. shopping-list-lab teaches all five in its table.
+    # One-off Prompt is now part of Context. The table under the terms still says when to just ask.
     core_terms:
       section_id: core-terms
       first_exercise_section_id: exercise-1

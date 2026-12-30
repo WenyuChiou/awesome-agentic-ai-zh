@@ -309,6 +309,8 @@ TRACK_B_TERMS = {
     "stages/harness-and-loop": (2, 2, 2),
     "stages/review-and-trim": (2, 2, 2),
     "tracks/cli/A3-cli-production": (2, 2),
+    "tracks/cli/shopping-list-lab": (3, 2),
+    "tracks/cli/github-lab": (2, 2),
 }
 
 
@@ -319,10 +321,11 @@ def test_track_b_terms_are_a_table_on_github_and_a_list_on_the_site(stem: str, s
     terms = text.split("## 🧩", 1)[1].split("\n## ", 1)[0]
     assert "<details" not in terms and terms.count('class="reader-core-terms reader-terms-list"') == 1
     table = terms.split('<div class="reader-core-terms', 1)[1].split("</div>", 1)[0]
-    assert len(re.findall(r'<th scope="col">[^<]+</th>', table)) == 4
+    # On GitHub, `nowrap` keeps a short group name such as 動手前 on one line.
+    assert re.search(r'<tr><th scope="col" nowrap>[^<]+</th>(?:<th scope="col">[^<]+</th>){3}</tr>', table)
     rows = []
     for group, size in zip(re.findall(r"<tbody>(.*?)</tbody>", table, re.S), TRACK_B_TERMS[stem], strict=True):
-        assert f'<th scope="rowgroup" rowspan="{size}"' in group
+        assert f'<th scope="rowgroup" rowspan="{size}" align="center" valign="middle" nowrap>' in group
         found = [re.findall(r"<td>(.*?)</td>", row, re.S) for row in re.findall(r"<tr>(.*?)</tr>", group, re.S)]
         assert len(found) == size
         rows += found
@@ -334,6 +337,31 @@ def test_track_b_terms_are_a_table_on_github_and_a_list_on_the_site(stem: str, s
     assert "reader-terms-list" not in site and len(items) == len(rows)
     dash, gap = (" — ", " ") if suffix == ".en" else (" ", "")
     assert items == [f"{term}{dash}{meaning}{gap}{use}" for term, meaning, use in rows]
+
+
+def test_every_page_with_a_term_list_is_checked_here() -> None:
+    marked = {
+        path.relative_to(ROOT).as_posix()
+        for folder in ("stages", "tracks", "branches", "resources", "examples")
+        for path in (ROOT / folder).rglob("*.md")
+        if 'class="reader-core-terms reader-terms-list"' in path.read_text(encoding="utf-8")
+    }
+    assert marked == {f"{stem}{suffix}.md" for stem in TRACK_B_TERMS for suffix in ("", ".en", ".zh-Hans")}
+
+
+@pytest.mark.parametrize("broken", (
+    lambda text: text.replace("<tr><td><strong>", '<tr class="x"><td><strong>', 1),
+    lambda text: re.sub(r"<thead>.*?</thead>\n", "", text, count=1, flags=re.S),
+    lambda text: re.sub(r"<tbody>.*?</tbody>\n", "", text, flags=re.S),
+    lambda text: re.sub(r"(<td><strong>[^<]+</strong></td>)<td>.*?</td>", r"\1", text, count=1),
+), ids=("row it cannot read", "no header", "no terms", "missing cell"))
+def test_a_broken_term_table_stops_the_build(broken) -> None:
+    text = (ROOT / "tracks/cli/A1-cli-intro.md").read_text(encoding="utf-8")
+    terms = '<div class="reader-core-terms' + text.split('<div class="reader-core-terms', 1)[1].split("</div>", 1)[0] + "</div>"
+    assert "<ul>" in mkdocs_hooks.list_short_terms(terms, locale="zh-TW")
+    assert broken(terms) != terms
+    with pytest.raises(ValueError):
+        mkdocs_hooks.list_short_terms(broken(terms), locale="zh-TW")
 
 
 def test_only_marked_term_tables_become_a_list() -> None:

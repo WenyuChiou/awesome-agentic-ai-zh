@@ -31,10 +31,19 @@
 <a id="-先认识三个核心词"></a>
 ## 🧩 先认识四个核心词
 
-- **分支（Branch）** 项目的一份分身。在上面改，不会动到正式版 `main`。
-- **合并请求（Pull Request，PR）** 把修改摊开来给人看，同意了才放进正式版本。
-- **持续集成（Continuous Integration，CI）** 每次有人提交修改，就自动检查一次。这里用 **GitHub Actions** 跑测试。
-- **审查（Review）** 合并前，由人看过差异和检查结果，再决定要不要收。
+<div class="reader-core-terms reader-terms-list">
+<table align="center">
+<thead><tr><th scope="col" nowrap>什么时候用</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>动手改</th><td><strong>分支（Branch）</strong></td><td>项目的一份分身。在上面改，不会动到正式版 <code>main</code>。</td><td>在 <code>use-soon</code> 加上到期提醒。</td></tr>
+<tr><td><strong>合并请求（Pull Request，PR）</strong></td><td>把修改摊开来给人看，同意了才放进正式版本。</td><td>说明改了什么、怎么确认。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>合并前</th><td><strong>持续集成（Continuous Integration，CI）</strong></td><td>每次有人提交修改，就自动检查一次。</td><td>用 <strong>GitHub Actions</strong> 跑测试。</td></tr>
+<tr><td><strong>审查（Review）</strong></td><td>由人看过差异和检查结果，再决定要不要收。</td><td>这次由你来看。</td></tr>
+</tbody>
+</table>
+</div>
 
 ## 📚 必读
 

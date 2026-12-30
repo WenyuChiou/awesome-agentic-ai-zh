@@ -40,14 +40,14 @@ About an hour. What you ask the assistant to do counts toward your plan’s usag
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
+<thead><tr><th scope="col" nowrap>When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Giving instructions</th><td><strong>Context</strong></td><td>Everything the assistant can see this time.</td><td>Picking out what it really needs is called <strong>context engineering</strong>.</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>Giving instructions</th><td><strong>Context</strong></td><td>Everything the assistant can see this time.</td><td>Picking out what it really needs is called <strong>context engineering</strong>.</td></tr>
 <tr><td><strong>Project instructions</strong></td><td>Agreements that always apply. The assistant reads them in every new chat.</td><td>Such as “no reply doesn’t count as free”.</td></tr>
 <tr><td><strong>Skill</strong></td><td>Like a recipe: steps you keep until you need them.</td><td>Here it checks the days and counts.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Undoing</th><td><strong>Restore</strong></td><td>Going back when you don’t like a change.</td><td>For now, practice by copying files.</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>Undoing</th><td><strong>Restore</strong></td><td>Going back when you don’t like a change.</td><td>For now, practice by copying files.</td></tr>
 </tbody>
 </table>
 </div>

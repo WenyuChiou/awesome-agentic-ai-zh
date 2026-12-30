@@ -54,16 +54,16 @@
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">何時用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<thead><tr><th scope="col" nowrap>什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">有現成的</th><td><strong>連接器（Connector）</strong></td><td>助手裡現成的選項。按幾下、登入帳號，就能讀你的試算表。</td><td>怎麼看權限，<a href="../branches/for-everyday-users.md#agent-permissions">路線 A 的 A2</a> 有例子。</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>有現成的</th><td><strong>連接器（Connector）</strong></td><td>助手裡現成的選項。按幾下、登入帳號，就能讀你的試算表。</td><td>怎麼看權限，<a href="../branches/for-everyday-users.md#agent-permissions">路線 A 的 A2</a> 有例子。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">自己接</th><td><strong>模型上下文協定（Model Context Protocol，MCP）</strong></td><td>助手和工具溝通的共同規格，像規格相同的插座。</td><td>選做練習會用到。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>自己接</th><td><strong>模型上下文協定（Model Context Protocol，MCP）</strong></td><td>助手和工具溝通的共同規格，像規格相同的插座。</td><td>選做練習會用到。</td></tr>
 <tr><td><strong>MCP 伺服器（MCP Server）</strong></td><td>照這套規格提供工具的程式。</td><td>沒有連接器時，自己設定一個。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">一次裝好</th><td><strong>外掛（Plugin）</strong></td><td>把工具和 Skill 打包，一次裝好。</td><td>有些助手的連接器要這樣裝。</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>一次裝好</th><td><strong>外掛（Plugin）</strong></td><td>把工具和 Skill 打包，一次裝好。</td><td>有些助手的連接器要這樣裝。</td></tr>
 </tbody>
 </table>
 </div>

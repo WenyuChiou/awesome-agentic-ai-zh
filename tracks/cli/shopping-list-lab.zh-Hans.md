@@ -21,16 +21,16 @@
 
 ## 🧩 先认识五个核心词
 
-<div class="reader-core-terms">
+<div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">什么时候用</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
+<thead><tr><th scope="col" nowrap>什么时候用</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">找出哪里错</th><td><strong>Bug（程序错误）</strong></td><td>程序照着写的做，但写的不是你要的。</td><td>只数有几颗蛋，没看到期日。</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>找出哪里错</th><td><strong>Bug（程序错误）</strong></td><td>程序照着写的做，但写的不是你要的。</td><td>只数有几颗蛋，没看到期日。</td></tr>
 <tr><td><strong>测试（Test）</strong></td><td>一张考卷，题目和正确答案都先写好。</td><td>四题买菜情况，跑一行指令就对完答案。</td></tr>
 <tr><td><strong>红灯、绿灯（Fail／Pass）</strong></td><td>有一题答错就是红灯，全对才是绿灯。</td><td>一开始是红灯，修好后变绿灯。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">留一条后路</th><td><strong>Git（版本管理）</strong></td><td>像游戏的存档功能。</td><td>比对改了哪里，也能回到之前的样子。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>留一条后路</th><td><strong>Git（版本管理）</strong></td><td>像游戏的存档功能。</td><td>比对改了哪里，也能回到之前的样子。</td></tr>
 <tr><td><strong>Commit（提交）</strong></td><td>把选好的修改记成一个版本。</td><td>修改前、测试通过后各提交一次。</td></tr>
 </tbody>
 </table>

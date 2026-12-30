@@ -1152,7 +1152,11 @@ def list_short_terms(html: str, *, locale: str) -> str:
 
     def replace(match: re.Match[str]) -> str:
         items = []
-        for row in re.findall(r"<tr>(.*?)</tr>", match[0], re.S)[1:]:
+        rows = re.findall(r"<tr>(.*?)</tr>", match[0], re.S)
+        # A row this step cannot read would vanish from the site without a word.
+        if len(rows) < 2 or len(rows) != match[0].count("<tr") or "<td" in rows[0]:
+            raise ValueError("reader-terms-list needs a header row, then plain <tr> rows")
+        for row in rows[1:]:
             term, meaning, use = re.findall(r"<td>(.*?)</td>", row, re.S)
             items.append(f"<li>{term}{' — ' if english else ' '}{meaning}{' ' if english else ''}{use}</li>")
         return "<ul>\n" + "\n".join(items) + "\n</ul>"

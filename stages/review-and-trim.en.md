@@ -58,17 +58,17 @@ Allow about an hour for the shopping exercise. Tests and Git are free. Agent rev
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">Think about</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">How you use it here</th></tr></thead>
+<thead><tr><th scope="col" nowrap>Think about</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Who finds mistakes</th><td><strong>Agent review</strong></td><td>One assistant does the work, another looks for mistakes.</td><td>See whether the message has the wrong day.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Who finds mistakes</th><td><strong>Agent review</strong></td><td>One assistant does the work, another looks for mistakes.</td><td>See whether the message has the wrong day.</td></tr>
 <tr><td><strong>Diff</strong></td><td>Only the lines that changed.</td><td>Give this to the assistant that checks.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Is it right?</th><td><strong>False Positive</strong></td><td>It reports a mistake that isn’t one.</td><td>Try it yourself. If nothing is wrong, leave it.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Is it right?</th><td><strong>False Positive</strong></td><td>It reports a mistake that isn’t one.</td><td>Try it yourself. If nothing is wrong, leave it.</td></tr>
 <tr><td><strong>False Negative</strong></td><td>There is a mistake, and it misses it.</td><td>Even when it finds nothing, run the tests.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Do you still need the rule?</th><td><strong>Rules file (AGENTS.md, CLAUDE.md)</strong></td><td>Notes the assistant reads every time it starts.</td><td>Keep only what it can’t find out by itself.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Do you still need the rule?</th><td><strong>Rules file (AGENTS.md, CLAUDE.md)</strong></td><td>Notes the assistant reads every time it starts.</td><td>Keep only what it can’t find out by itself.</td></tr>
 <tr><td><strong>Regression</strong></td><td>After a change, something that used to work stops working.</td><td>Delete a rule, then repeat the same task.</td></tr>
 </tbody>
 </table>

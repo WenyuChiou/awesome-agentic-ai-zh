@@ -1259,10 +1259,10 @@ def test_track_b_handoff_uses_real_files_and_a_check_that_has_failed(suffix: str
     overview = lab.split('id="put-online"', 1)[0]
     ci_definition = next(
         line for line in overview.splitlines()
-        if line.startswith("- **") and "Continuous Integration".casefold() in line.casefold()
+        if "<td><strong>" in line and "Continuous Integration".casefold() in line.casefold()
     )
     every_change = {"": "自動檢查一次", ".zh-Hans": "自动检查一次", ".en": "every submitted change automatically"}[suffix]
-    assert "**GitHub Actions**" in ci_definition and every_change in ci_definition
+    assert "<strong>GitHub Actions</strong>" in ci_definition and every_change in ci_definition
     check = lab.split('id="cli-10"', 1)[1].split('id="plan-first"', 1)[0]
     assert "contents: read" in check and "pull_request_target" not in check
     assert "id-token: write" not in lab and "contents: write" not in lab

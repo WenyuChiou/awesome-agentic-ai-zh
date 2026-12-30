@@ -52,17 +52,17 @@ notice.txt
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">先想什麼</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<thead><tr><th scope="col" nowrap>先想什麼</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰來挑錯</th><td><strong>Agent Review（請 Agent 審查）</strong></td><td>一個助手做，另一個助手挑錯。</td><td>看通知裡有沒有寫錯日期。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>誰來挑錯</th><td><strong>Agent Review（請 Agent 審查）</strong></td><td>一個助手做，另一個助手挑錯。</td><td>看通知裡有沒有寫錯日期。</td></tr>
 <tr><td><strong>Diff（差異）</strong></td><td>只列出哪幾行改了。</td><td>把這份交給挑錯的助手看。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">它說得準嗎</th><td><strong>誤報（False Positive）</strong></td><td>它說有錯，其實沒有。</td><td>自己試一次，沒錯就不用改。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>它說得準嗎</th><td><strong>誤報（False Positive）</strong></td><td>它說有錯，其實沒有。</td><td>自己試一次，沒錯就不用改。</td></tr>
 <tr><td><strong>漏抓（False Negative）</strong></td><td>真的有錯，它沒看到。</td><td>它說沒問題，測試還是要跑。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">規則還要嗎</th><td><strong>規則檔（AGENTS.md、CLAUDE.md）</strong></td><td>助手每次開工都會先讀的約定。</td><td>只留它自己看不出來的事。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>規則還要嗎</th><td><strong>規則檔（AGENTS.md、CLAUDE.md）</strong></td><td>助手每次開工都會先讀的約定。</td><td>只留它自己看不出來的事。</td></tr>
 <tr><td><strong>退步（Regression）</strong></td><td>改完以後，原本會的變不會了。</td><td>刪掉規則後，重做同一件事。</td></tr>
 </tbody>
 </table>

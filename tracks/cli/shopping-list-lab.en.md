@@ -21,16 +21,16 @@ You need a computer, Python and Git. Setup instructions appear in the exercises.
 
 ## 🧩 Five core terms first
 
-<div class="reader-core-terms">
+<div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">When you use it</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">How you use it here</th></tr></thead>
+<thead><tr><th scope="col" nowrap>When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Find what is wrong</th><td><strong>Bug</strong></td><td>The program does what was written, but what was written isn’t what you want.</td><td>It counts the eggs but doesn’t look at the expiry date.</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>Find what is wrong</th><td><strong>Bug</strong></td><td>The program does what was written, but what was written isn’t what you want.</td><td>It counts the eggs but doesn’t look at the expiry date.</td></tr>
 <tr><td><strong>Test</strong></td><td>An exam with the questions and correct answers written in advance.</td><td>Four shopping questions. One command checks all the answers.</td></tr>
 <tr><td><strong>Red light, green light (fail/pass)</strong></td><td>One wrong answer means a red light. Only all correct means a green light.</td><td>Red at first, then green after the fix.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Keep a way back</th><td><strong>Git (version control)</strong></td><td>Like the save feature in a game.</td><td>Compare what changed, or go back to how things were.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Keep a way back</th><td><strong>Git (version control)</strong></td><td>Like the save feature in a game.</td><td>Compare what changed, or go back to how things were.</td></tr>
 <tr><td><strong>Commit</strong></td><td>A snapshot of the changes you selected.</td><td>Commit before editing and again when tests pass.</td></tr>
 </tbody>
 </table>

@@ -78,15 +78,15 @@
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">何時用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<thead><tr><th scope="col" nowrap>什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">動手前</th><td><strong>Coding Agent（程式開發助手）</strong></td><td>能在你的電腦上讀檔案、寫檔案、執行程式的助手。</td><td>你說想要什麼，它問問題、寫出草稿。</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" nowrap>動手前</th><td><strong>Coding Agent（程式開發助手）</strong></td><td>能在你的電腦上讀檔案、寫檔案、執行程式的助手。</td><td>你說想要什麼，它問問題、寫出草稿。</td></tr>
 <tr><td><strong>需求（Requirement）</strong></td><td>誰要用、遇到什麼麻煩、怎樣才算做好。</td><td>寫進 <code>plan.txt</code>，後面幾站都會用到。</td></tr>
 <tr><td><strong>工作資料夾（Workspace）</strong></td><td>這次開給助手用的資料夾。</td><td>新建一個空的 <code>dinner</code>，別開整個桌面。</td></tr>
 <tr><td><strong>權限（Permission）</strong></td><td>哪些事它可以直接做，哪些要先問你。</td><td>討論時先不讓它改檔，說好了再開放。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">動手時</th><td><strong>草稿（Prototype）</strong></td><td>先做出最簡單、能試的樣子，還不是成品。</td><td>一個網頁檔，打開來核對三天的人數。</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>動手時</th><td><strong>草稿（Prototype）</strong></td><td>先做出最簡單、能試的樣子，還不是成品。</td><td>一個網頁檔，打開來核對三天的人數。</td></tr>
 </tbody>
 </table>
 </div>

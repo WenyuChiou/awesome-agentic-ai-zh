@@ -31,10 +31,19 @@
 <a id="-先認識三個核心詞"></a>
 ## 🧩 先認識四個核心詞
 
-- **分支（Branch）** 專案的一份分身。在上面改，不會動到正式版 `main`。
-- **合併請求（Pull Request，PR）** 把修改攤開來給人看，同意了才放進正式版本。
-- **持續整合（Continuous Integration，CI）** 每次有人送出修改，就自動檢查一次。這裡用 **GitHub Actions** 跑測試。
-- **審查（Review）** 合併前，由人看過差異和檢查結果，再決定要不要收。
+<div class="reader-core-terms reader-terms-list">
+<table align="center">
+<thead><tr><th scope="col" nowrap>什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>動手改</th><td><strong>分支（Branch）</strong></td><td>專案的一份分身。在上面改，不會動到正式版 <code>main</code>。</td><td>在 <code>use-soon</code> 加上到期提醒。</td></tr>
+<tr><td><strong>合併請求（Pull Request，PR）</strong></td><td>把修改攤開來給人看，同意了才放進正式版本。</td><td>說明改了什麼、怎麼確認。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>合併前</th><td><strong>持續整合（Continuous Integration，CI）</strong></td><td>每次有人送出修改，就自動檢查一次。</td><td>用 <strong>GitHub Actions</strong> 跑測試。</td></tr>
+<tr><td><strong>審查（Review）</strong></td><td>由人看過差異和檢查結果，再決定要不要收。</td><td>這次由你來看。</td></tr>
+</tbody>
+</table>
+</div>
 
 ## 📚 必修閱讀
 

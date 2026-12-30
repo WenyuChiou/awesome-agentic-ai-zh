@@ -79,15 +79,15 @@
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">何时用</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
+<thead><tr><th scope="col" nowrap>什么时候用</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">动手前</th><td><strong>Coding Agent（程序开发助手）</strong></td><td>能在你的电脑上读文件、写文件、运行程序的助手。</td><td>你说想要什么，它问问题、写出草稿。</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" nowrap>动手前</th><td><strong>Coding Agent（程序开发助手）</strong></td><td>能在你的电脑上读文件、写文件、运行程序的助手。</td><td>你说想要什么，它问问题、写出草稿。</td></tr>
 <tr><td><strong>需求（Requirement）</strong></td><td>谁要用、遇到什么麻烦、怎样才算做好。</td><td>写进 <code>plan.txt</code>，后面几站都会用到。</td></tr>
 <tr><td><strong>工作文件夹（Workspace）</strong></td><td>这次开给助手用的文件夹。</td><td>新建一个空的 <code>dinner</code>，别开整个桌面。</td></tr>
 <tr><td><strong>权限（Permission）</strong></td><td>哪些事它可以直接做，哪些要先问你。</td><td>讨论时先不让它改文件，说好了再开放。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">动手时</th><td><strong>草稿（Prototype）</strong></td><td>先做出最简单、能试的样子，还不是成品。</td><td>一个网页文件，打开来核对三天的人数。</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>动手时</th><td><strong>草稿（Prototype）</strong></td><td>先做出最简单、能试的样子，还不是成品。</td><td>一个网页文件，打开来核对三天的人数。</td></tr>
 </tbody>
 </table>
 </div>

@@ -10,7 +10,7 @@
 
 > <a href="../../stages/tools-and-skills.en.md">← Stage 3 Tools and skills</a> · **Track B · Use a coding agent** · [Next: B2](A2-cli-workflow.en.md)
 
-You ask the group chat, “When can we have dinner?” The replies trickle in, and you end up scrolling back to count which day suits the most people.
+You ask the group chat, “When can we have dinner?” Replies trickle in, and you scroll back to count which day suits the most people.
 
 Would a small web page that counts for you help? The hard part is often saying what you want. Here a **coding agent** helps you think it through, then makes a first draft.
 
@@ -21,7 +21,7 @@ Would a small web page that counts for you help? The hard part is often saying w
 ## 📌 Learning goals
 
 - Say what you want so an assistant can follow it.
-- Let it ask first, then write a plan.
+- Let it ask, then write a plan.
 - Make a draft and check its numbers.
 - Note what the draft is missing.
 
@@ -49,7 +49,7 @@ You need Stages 0–3, a computer and an assistant that opens folders. **No codi
 <a id="where-do-you-usually-work"></a>
 ## 🧭 Where do you want to use it?
 
-Start with an assistant you already have, as long as it opens folders and creates files.
+Start with one you already have, as long as it opens folders and creates files.
 
 <img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="absmiddle" /> **Desktop app or editor (recommended).** Try Codex in the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app) or [Google Antigravity](https://antigravity.google/). In VS Code, use [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview). [Grok Build](https://docs.grok.com/build) (formerly Cursor) works too.
 
@@ -80,15 +80,15 @@ Start with an assistant you already have, as long as it opens folders and create
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
+<thead><tr><th scope="col" nowrap>When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Before</th><td><strong>Coding agent</strong></td><td>An assistant that reads and writes files and runs programs on your computer.</td><td>It asks, then writes a draft.</td></tr>
-<tr><td><strong>Requirement</strong></td><td>Who it’s for, their problem, and what counts as done.</td><td>Goes in <code>plan.txt</code>.</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" nowrap>Before</th><td><strong>Coding agent</strong></td><td>An assistant that reads and writes files and runs programs on your computer.</td><td>It asks, then writes a draft.</td></tr>
+<tr><td><strong>Requirement</strong></td><td>Who it’s for, their problem, and what counts as done.</td><td>Goes in <code>plan.txt</code> for later stops.</td></tr>
 <tr><td><strong>Workspace</strong></td><td>The folder the assistant can use.</td><td>Use an empty <code>dinner</code> folder, not your whole desktop.</td></tr>
 <tr><td><strong>Permission</strong></td><td>What it may do alone, and what it must ask about.</td><td>Allow edits once you agree on the plan.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Building</th><td><strong>Prototype</strong></td><td>The simplest version you can try.</td><td>One web page file.</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>Building</th><td><strong>Prototype</strong></td><td>The simplest version you can try.</td><td>One web page. Check its counts.</td></tr>
 </tbody>
 </table>
 </div>

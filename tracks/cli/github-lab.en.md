@@ -32,10 +32,19 @@ About one to two hours. The example is small, so each check usually takes less t
 <a id="-three-core-terms-first"></a>
 ## 🧩 Four core terms first
 
-- **Branch** — A separate copy of the project. Changes there don’t touch the main version, `main`.
-- **Pull request (PR)** — Shows a change to people. It joins the main version only after someone agrees.
-- **Continuous integration (CI)** — Checks every submitted change automatically. Here **GitHub Actions** runs the tests.
-- **Review** — Before merging, a person reads the changes and check results, then decides whether to accept them.
+<div class="reader-core-terms reader-terms-list">
+<table align="center">
+<thead><tr><th scope="col" nowrap>When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Changing</th><td><strong>Branch</strong></td><td>A separate copy of the project. Changes there don’t touch the main version, <code>main</code>.</td><td>Add a reminder on <code>use-soon</code>.</td></tr>
+<tr><td><strong>Pull request (PR)</strong></td><td>Shows a change to people. It joins <code>main</code> only after someone agrees.</td><td>Say what changed and how you checked.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Before merging</th><td><strong>Continuous integration (CI)</strong></td><td>Checks every submitted change automatically.</td><td><strong>GitHub Actions</strong> runs the tests.</td></tr>
+<tr><td><strong>Review</strong></td><td>A person reads the changes and check results, then decides whether to accept them.</td><td>Here, that’s you.</td></tr>
+</tbody>
+</table>
+</div>
 
 ## 📚 Required reading
 

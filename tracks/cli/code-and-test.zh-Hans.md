@@ -9,7 +9,7 @@
 
 <!-- freshness: canonical=tracks/cli/code-and-test.md; verified_on=2026-12-30; scope=licenses,project-status,availability; max_age_days=90 -->
 
-回复进得来了。可是每约一次饭，你还是要说“读回复”“算日期”“写通知”，做完一件，再说下一件。
+回复进得来了。可是每约一次饭，你还是要说“读回复”“算日期”“写通知”，它做完，你再说下一件。
 
 这一站，你会把这些事排成一条流程，交代一次就好。遇到该由你决定的事，它会停下来问你。
 
@@ -39,13 +39,13 @@ B3 的网页给人点，流程给助手跑，会连通知一起写好。两边�
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">先想什么</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
+<thead><tr><th scope="col" nowrap>先想什么</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">怎么走</th><td><strong>流程（Workflow）</strong></td><td>把要做的事排好顺序写下来，下次照着同一套走。</td><td>这次写成 <code>flow.md</code>。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>怎么走</th><td><strong>流程（Workflow）</strong></td><td>把要做的事排好顺序写下来，下次照着同一套走。</td><td>这次写成 <code>flow.md</code>。</td></tr>
 <tr><td><strong>条件分支（Conditional Branch）</strong></td><td>看结果决定走哪条路。</td><td>两天一样多人，就停下来问你。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">谁来确认</th><td><strong>子助手（Subagent）</strong></td><td>另外开的一个助手。</td><td>请它独立算一次，不看第一个助手的答案。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>谁来确认</th><td><strong>子助手（Subagent）</strong></td><td>另外开的一个助手。</td><td>请它独立算一次，不看第一个助手的答案。</td></tr>
 <tr><td><strong>人工批准（Human Approval）</strong></td><td>重要的一步先停住，等你说“可以”才往下。</td><td>通知先给你看过。</td></tr>
 </tbody>
 </table>

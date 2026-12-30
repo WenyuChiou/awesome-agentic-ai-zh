@@ -54,16 +54,16 @@ Then think about how to connect it. If a file is enough, use a file.
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
+<thead><tr><th scope="col" nowrap>When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Ready-made</th><td><strong>Connector</strong></td><td>A ready-made option inside your assistant. A few clicks and a sign-in, and it can read your sheet.</td><td><a href="../branches/for-everyday-users.en.md#agent-permissions">A2 on Track A</a> shows how to check its permissions.</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>Ready-made</th><td><strong>Connector</strong></td><td>A ready-made option inside your assistant. A few clicks and a sign-in, and it can read your sheet.</td><td><a href="../branches/for-everyday-users.en.md#agent-permissions">A2 on Track A</a> shows how to check its permissions.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Nothing ready-made</th><td><strong>Model Context Protocol (MCP)</strong></td><td>A shared standard for how assistants and tools talk, like a wall socket that fits every plug.</td><td>The optional exercise uses it.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Nothing ready-made</th><td><strong>Model Context Protocol (MCP)</strong></td><td>A shared standard for how assistants and tools talk, like a wall socket that fits every plug.</td><td>The optional exercise uses it.</td></tr>
 <tr><td><strong>MCP server</strong></td><td>A program that offers tools through that standard.</td><td>No connector? Set one up yourself.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">All in one</th><td><strong>Plugin</strong></td><td>Tools and Skills packed into one install.</td><td>Some assistants add connectors this way.</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>All in one</th><td><strong>Plugin</strong></td><td>Tools and Skills packed into one install.</td><td>Some assistants add connectors this way.</td></tr>
 </tbody>
 </table>
 </div>

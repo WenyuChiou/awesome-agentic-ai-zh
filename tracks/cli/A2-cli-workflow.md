@@ -39,14 +39,14 @@
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">何時用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<thead><tr><th scope="col" nowrap>什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">交代時</th><td><strong>上下文（Context）</strong></td><td>助手這次看得到的所有東西。</td><td>挑出它真正需要的，就是<strong>上下文工程（Context Engineering）</strong>。</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>交代時</th><td><strong>上下文（Context）</strong></td><td>助手這次看得到的所有東西。</td><td>挑出它真正需要的，就是<strong>上下文工程（Context Engineering）</strong>。</td></tr>
 <tr><td><strong>專案規則（Project Instructions）</strong></td><td>每次都適用的約定，開新對話時會自動讀。</td><td>像是「沒回覆的人不算有空」。</td></tr>
 <tr><td><strong>技能（Skill）</strong></td><td>像一份食譜，把步驟留到需要時再用。</td><td>這次用來核對日期和人數。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">改壞時</th><td><strong>還原（Restore）</strong></td><td>改得不滿意，就換回之前的版本。</td><td>先用複製檔案來練習。</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>改壞時</th><td><strong>還原（Restore）</strong></td><td>改得不滿意，就換回之前的版本。</td><td>先用複製檔案來練習。</td></tr>
 </tbody>
 </table>
 </div>

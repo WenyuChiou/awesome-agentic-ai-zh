@@ -38,13 +38,13 @@
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">何時用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<thead><tr><th scope="col" nowrap>什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">自己先考</th><td><strong>測試（Testing）</strong></td><td>先寫好題目和答案，再看網頁答得對不對。</td><td>六題都寫在 <code>cases.csv</code>。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>自己先考</th><td><strong>測試（Testing）</strong></td><td>先寫好題目和答案，再看網頁答得對不對。</td><td>六題都寫在 <code>cases.csv</code>。</td></tr>
 <tr><td><strong>評測（Evaluation，簡稱 Eval）</strong></td><td>用同一組題目再考一次，看有沒有退步。</td><td>每改一版，六題全部重跑。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">請別人用</th><td><strong>審查（Review）</strong></td><td>請別人實際用一次，找出你沒想到的地方。</td><td>請朋友當一次主辦人，記下在哪裡卡住。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>請別人用</th><td><strong>審查（Review）</strong></td><td>請別人實際用一次，找出你沒想到的地方。</td><td>請朋友當一次主辦人，記下在哪裡卡住。</td></tr>
 <tr><td><strong>交付（Delivery）</strong></td><td>你不在旁邊，對方也用得起來，才算交出去。</td><td>附上 <code>guide.txt</code>，寫好怎麼用。</td></tr>
 </tbody>
 </table>

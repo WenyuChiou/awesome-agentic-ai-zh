@@ -37,17 +37,17 @@ About 40 minutes. The check is free and needs no extra packages. What you ask th
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">Think about</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
+<thead><tr><th scope="col" nowrap>Think about</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Set limits</th><td><strong>Boundary</strong></td><td>What it can do, and what it must not touch.</td><td>It may edit the message, but not your friends’ replies.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Set limits</th><td><strong>Boundary</strong></td><td>What it can do, and what it must not touch.</td><td>It may edit the message, but not your friends’ replies.</td></tr>
 <tr><td><strong>Human approval</strong></td><td>It stops and asks a person first.</td><td>You see the message before it goes to your friends.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Add checks</th><td><strong>Harness</strong></td><td>The rules, tools, workflow and checks together.</td><td>This page adds the checks.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Add checks</th><td><strong>Harness</strong></td><td>The rules, tools, workflow and checks together.</td><td>This page adds the checks.</td></tr>
 <tr><td><strong>Hook</strong></td><td>When the work reaches a certain step, a program you chose runs automatically.</td><td>Every edit gets checked.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Try again</th><td><strong>Agent loop</strong></td><td>Do one step, look at the result, then decide the next step.</td><td>If a check fails, change it again.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Try again</th><td><strong>Agent loop</strong></td><td>Do one step, look at the result, then decide the next step.</td><td>If a check fails, change it again.</td></tr>
 <tr><td><strong>Stop condition</strong></td><td>Agree in advance when to stop trying.</td><td>When everything passes, or after three edits.</td></tr>
 </tbody>
 </table>

@@ -40,13 +40,13 @@ About an hour, plus the time your friend needs to try it. Nothing to install. Wh
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
+<thead><tr><th scope="col" nowrap>When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Test it yourself</th><td><strong>Testing</strong></td><td>Write the questions and answers first, then see whether the page gets them right.</td><td>All six cases are in <code>cases.csv</code>.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Test it yourself</th><td><strong>Testing</strong></td><td>Write the questions and answers first, then see whether the page gets them right.</td><td>All six cases are in <code>cases.csv</code>.</td></tr>
 <tr><td><strong>Evaluation (eval)</strong></td><td>Run the same cases again and see whether anything got worse.</td><td>After every change, rerun all six.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Let someone else use it</th><td><strong>Review</strong></td><td>Ask someone else to use it and find what you didn’t think of.</td><td>A friend plays the organizer. Note where they get stuck.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Let someone else use it</th><td><strong>Review</strong></td><td>Ask someone else to use it and find what you didn’t think of.</td><td>A friend plays the organizer. Note where they get stuck.</td></tr>
 <tr><td><strong>Delivery</strong></td><td>It counts as handed over when the other person can use it without you there.</td><td>Add <code>guide.txt</code>, which explains how to use it.</td></tr>
 </tbody>
 </table>
