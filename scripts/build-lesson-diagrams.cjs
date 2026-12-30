@@ -89,24 +89,28 @@ const lanes = (b, [who, art, tone], [who2, art2, tone2]) => {
 // A warm background and muted accents for the four pictures in the expense tool workshop.
 const paper = b => b.back.push('<rect width="100%" height="100%" fill="#fffcf5"/>');
 
+// The stops of one track on a single line, with one sentence about all of them underneath.
+function stations(b, t, icons) {
+  paper(b);
+  const tones = ["indigo", "sage", "honey", "plum", "rose", "indigo"], step = 853 / (icons.length - 1);
+  t.steps.forEach(([n, label, note], i) => {
+    const x = 96 + step * i, tone = tones[i];
+    if (i) b.line(`M${x - step + 57.6} 232h${step - 126.6}`, tone, { width: 3 });
+    b.station(x, 232, icons[i], tone, { size: 104 });
+    b.pill(x, 180, n, tone, { w: /^[BC]\d/.test(n) ? 46 : /C/.test(n) ? 74 : 60 });
+    b.label(x, 298, Math.min(step - 4.6, 184), label, note, tone, { size: 23.5, small: 19.5 });
+  });
+  b.lane(34, 428, 977, 128, "sage");
+  b.icon("check", 92, 492, 70);
+  b.text(142, 446, 800, t.checkTitle, { align: "left", size: 25, weight: 700, color: T.sage.ink });
+  b.text(142, 488, 850, t.checks, { align: "left", size: 21.5 });
+}
+
 const layouts = {
-  "dinner-roadmap": (b, t) => {
-    // One dinner planner all the way. Each stop hands the assistant a little more; the check under it grows too.
-    paper(b);
-    const icons = ["edit", "rules", "integrate", "branches", "workflow", "package"];
-    const tones = ["indigo", "sage", "honey", "plum", "rose", "indigo"];
-    t.steps.forEach(([n, label, note], i) => {
-      const x = 96 + 170.6 * i, tone = tones[i];
-      if (i) b.line(`M${x - 113} 232h44`, tone, { width: 3 });
-      b.station(x, 232, icons[i], tone, { size: 104 });
-      b.pill(x, 180, n, tone, { w: /^B\d/.test(n) ? 46 : /C/.test(n) ? 74 : 60 });
-      b.label(x, 298, 166, label, note, tone, { size: 23.5, small: 19.5 });
-    });
-    b.lane(34, 428, 977, 128, "sage");
-    b.icon("check", 92, 492, 70);
-    b.text(142, 446, 800, t.checkTitle, { align: "left", size: 25, weight: 700, color: T.sage.ink });
-    b.text(142, 488, 850, t.checks, { align: "left", size: 21.5 });
-  },
+  // One dinner planner all the way. Each stop hands the assistant a little more; the check under it grows too.
+  "dinner-roadmap": (b, t) => stations(b, t, ["edit", "rules", "integrate", "branches", "workflow", "package"]),
+  // One trip helper all the way. Each stop fixes the trouble the last one left.
+  "trip-roadmap": (b, t) => stations(b, t, ["weather", "magnifier", "workflow", "check", "package"]),
 
   "dinner-tools": (b, t) => {
     // Two kinds of tools on top, four ways to connect them below, easiest first.

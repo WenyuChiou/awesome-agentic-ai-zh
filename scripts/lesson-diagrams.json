@@ -468,6 +468,29 @@
    "fullNote": "它说明卡在哪里"
   }
  },
+ "trip-roadmap": {
+  "zh-TW": {
+   "title": "從查天氣，到朋友也能用的出遊小助手",
+   "sub": "都是同一個小助手，一站多一項本事",
+   "steps": [["C1", "會查天氣", "天氣工具<br>和迴圈"], ["C2", "會翻公告", "找資料<br>記偏好"], ["C3", "照計畫做", "先列步驟<br>送出前問你"], ["共用", "自己檢查", "不對就改<br>最多三次"], ["C4", "交給朋友", "準備考題<br>留下紀錄"]],
+   "checkTitle": "每一站都解決一個新麻煩",
+   "checks": "不知道天氣 → 公告太多看不完 → 步驟一多就漏掉 → 通知寫錯了 → 換個問題還準嗎"
+  },
+  "zh-Hans": {
+   "title": "从查天气，到朋友也能用的出游小助手",
+   "sub": "都是同一个小助手，一站多一项本事",
+   "steps": [["C1", "会查天气", "天气工具<br>和循环"], ["C2", "会翻公告", "找资料<br>记偏好"], ["C3", "照计划做", "先列步骤<br>发送前问你"], ["共用", "自己检查", "不对就改<br>最多三次"], ["C4", "交给朋友", "准备考题<br>留下记录"]],
+   "checkTitle": "每一站都解决一个新麻烦",
+   "checks": "不知道天气 → 公告太多看不完 → 步骤一多就漏掉 → 通知写错了 → 换个问题还准吗"
+  },
+  "en": {
+   "title": "From a weather lookup to a shared trip helper",
+   "sub": "One helper. It learns more at each station",
+   "steps": [["C1", "Check it", "Weather tool<br>and a loop"], ["C2", "Read notices", "Find facts,<br>keep tastes"], ["C3", "Follow a plan", "List the steps,<br>ask you first"], ["B + C", "Check itself", "Fix mistakes,<br>three tries"], ["C4", "Share it", "Test questions<br>and records"]],
+   "checkTitle": "Each station fixes a new problem",
+   "checks": "No weather data → Too many notices → Missed steps → Wrong message → New asks"
+  }
+ },
  "branch-decision-tree": {
   "zh-TW": {
    "title": "你想先試哪件事？",
@@ -523,24 +546,24 @@
    "sub": "模型只提出請求，你的程式才真的動手",
    "model": "模型",
    "code": "你的程式",
-   "steps": [["缺資料", "不知道<br>今天的天氣"], ["填請求單", "這叫<br>Tool Call"], ["檢查請求", "工具對嗎？<br>城市有填嗎？"], ["執行工具", "查到 26°C<br>（示範資料）"], ["送回結果", "這叫<br>Tool Result"], ["寫成回答", "台北現在 26°C"]],
-   "stop": "城市空白？<br>就在這裡擋下"
+   "steps": [["缺資料", "不知道<br>週六的天氣"], ["填請求單", "這叫<br>Tool Call"], ["檢查請求", "工具對嗎？<br>有這天的資料嗎？"], ["執行工具", "週六 26 度<br>降雨 80%"], ["送回結果", "這叫<br>Tool Result"], ["寫成回答", "週六可能下雨"]],
+   "stop": "沒有這天？<br>就在這裡擋下"
   },
   "en": {
    "title": "One weather lookup: who does what?",
    "sub": "The model only asks. Your code does the work",
    "model": "Model",
    "code": "Your code",
-   "steps": [["Needs data", "It can't know<br>today's weather"], ["Fills in a request", "This is the<br>Tool Call"], ["Checks it", "Known tool?<br>City filled in?"], ["Runs it", "Gets 26°C<br>(sample data)"], ["Returns it", "This is the<br>Tool Result"], ["Answers", "26°C in Taipei"]],
-   "stop": "No city?<br>It stops here"
+   "steps": [["Needs data", "It can't know<br>Saturday's weather"], ["Fills in a request", "This is the<br>Tool Call"], ["Checks it", "Known tool?<br>Known day?"], ["Runs it", "Saturday: 26°C<br>80% rain"], ["Returns it", "This is the<br>Tool Result"], ["Answers", "Rain is likely"]],
+   "stop": "Unknown day?<br>It stops here"
   },
   "zh-Hans": {
    "title": "查一次天气，谁负责哪一步？",
    "sub": "模型只提出请求，你的程序才真的动手",
    "model": "模型",
    "code": "你的程序",
-   "steps": [["缺数据", "不知道<br>今天的天气"], ["填请求单", "这叫<br>Tool Call"], ["检查请求", "工具对吗？<br>城市有填吗？"], ["执行工具", "查到 26°C<br>（示范数据）"], ["送回结果", "这叫<br>Tool Result"], ["写成回答", "台北现在 26°C"]],
-   "stop": "城市空白？<br>就在这里挡下"
+   "steps": [["缺数据", "不知道<br>周六的天气"], ["填请求单", "这叫<br>Tool Call"], ["检查请求", "工具对吗？<br>有这天的数据吗？"], ["执行工具", "周六 26 度<br>降雨 80%"], ["送回结果", "这叫<br>Tool Result"], ["写成回答", "周六可能下雨"]],
+   "stop": "没有这天？<br>就在这里挡下"
   }
  },
  "coding-agent-parts": {
