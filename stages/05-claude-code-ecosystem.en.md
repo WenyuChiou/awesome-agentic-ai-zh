@@ -517,28 +517,29 @@ The `description` works like a title in a table of contents. Say clearly when to
 To check a Skill, copy this:
 
 ```text
-Please check this SKILL.md:
-1. Does the description say
-   when to use it and
-   when not to?
-2. Does the main file keep
-   only the needed steps,
-   with details moved to
+Check this SKILL.md:
+1. Does the
+   description say
+   when to use it
+   and when not to?
+2. Does it keep just
+   the key steps, with
+   details in
    references/?
-3. Does each step have
-   a success condition
-   you can verify?
-4. If a workflow has side
-   effects, is the model
-   kept from starting it?
-5. Do the relative links,
-   scripts and examples
-   really exist?
-For each item, reply
-PASS or FAIL, where the
-evidence is and the
-smallest fix.
-Do not overwrite the file.
+3. Can you check when
+   each step is done?
+4. If a step changes
+   something outside,
+   is the model barred
+   from starting it
+   on its own?
+5. Do relative links,
+   scripts and samples
+   exist?
+For each, give PASS
+or FAIL, evidence and
+the smallest fix.
+Leave files intact.
 ```
 
 Skills follow the open Agent Skills standard, so the steps themselves can move to another assistant. The folder, the settings at the top, the permissions and the tool names may differ. Check them again after you move a Skill.
@@ -603,7 +604,7 @@ The primary built-in Claude Code Subagents are `Explore`, `Plan`, and `general-p
 To make your own, save the second block below as `.claude/agents/docs-finder.md`. Wait a few seconds, then paste this. If Claude can’t find it, restart.
 
 ```text
-Hand this to docs-finder.
+Ask docs-finder:
 Read only README.txt.
 Find the command that
 runs the program.

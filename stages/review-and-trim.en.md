@@ -17,7 +17,7 @@ Say I move February’s
 120 from Unsorted to
 Travel and pick B.csv
 again. What could go
-wrong? Give me one case
+wrong? Give one case
 I can check.
 Review once and stop.
 No edits or uploads.
@@ -123,7 +123,7 @@ All four questions pass, and you see `OK`. The list says `Buy: egg x 3`. **So fa
 
 ```text
 I saved my edits but
-haven’t committed them.
+have yet to commit.
 Please review them.
 Look only. Don't edit.
 I asked for this: buy
@@ -155,13 +155,13 @@ You have no onion at home, and the list doesn’t tell you to buy one. **This ti
 **⑤ Turn the mistake into a test.** If it happens again, the test catches it first. Open another chat that <a href="../tracks/cli/A1-cli-intro.en.md#switch-mode">can edit files</a>, and paste this.
 
 ```text
-Food that isn't in the
-fridge gets skipped, so
-the list misses it.
+If the fridge has none
+of an ingredient, it
+never makes the list.
 1. Add a 5th question.
    The recipe needs
    1 onion.
-   The fridge has none.
+   None in the fridge.
    Answer: buy 1.
 2. Run the tests and
    see the red light.
@@ -244,10 +244,11 @@ The longer the rules file, the easier it is to miss the important lines.
    zeros: 2026-01-05
 7. When done, run
    python -m unittest
-8. Before sharing, look
-   for private data,
-   update notes, zip,
-   then unzip and try
+8. Before sharing,
+   check for private
+   data, update notes,
+   zip it, then unzip
+   and test it
 9. Never delete files
 ```
 
@@ -283,7 +284,7 @@ The longer the rules file, the easier it is to miss the important lines.
 Read the rules file of
 this project. Make a
 list. Don't edit it.
-Give each rule a label:
+Label each rule:
 DELETE: the files show
   it, or it's just
   cheering on
@@ -292,8 +293,8 @@ MOVE: steps needed now
   and then
 BLOCK: must never go
   wrong
-Say why in one sentence
-for each rule.
+Give one sentence per
+rule to say why.
 ```
 
 Claude Code’s [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#audit-your-instruction-files) flags outdated or conflicting rules. It waits for approval before changing them.

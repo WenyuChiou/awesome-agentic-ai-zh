@@ -4,6 +4,7 @@ import importlib.util
 from io import BytesIO, StringIO
 from pathlib import Path
 import re
+from unicodedata import east_asian_width
 from zipfile import ZipFile
 
 import pytest
@@ -141,3 +142,19 @@ def test_review_skill_covers_before_and_after_restore(suffix):
     restored = step.rsplit("F03", 1)[-1]
     assert "240" in restored and "180" not in restored
     assert step.count("F03") >= 2 and step.count("240") >= 2
+
+
+@pytest.mark.parametrize("suffix", build.LOCALES.values())
+def test_track_b_copyable_prompts_fit_eleven_full_width_characters(suffix):
+    """DESIGN limits prompts to 11 full-width characters (22 ASCII columns)."""
+    for chapter in (*CHAPTERS, "stages/harness-and-loop", "stages/review-and-trim"):
+        path = ROOT / f"{chapter}{suffix}.md"
+        blocks = re.findall(r"```(?:text|markdown)\n(.*?)\n```", path.read_text(encoding="utf-8"), re.S)
+        assert blocks, path
+        for block in blocks:
+            # Directory trees, raw test output, run logs and YAML metadata are not prompts.
+            if block.startswith(("my-plugin/", "FAIL:", "---\n", "Try 1:", "第 1 次：", "Test added:", "加考題　", "加考题　")):
+                continue
+            for line in block.splitlines():
+                width = sum(2 if east_asian_width(c) in "WF" else 1 for c in line)
+                assert width <= 22, (path.name, line)

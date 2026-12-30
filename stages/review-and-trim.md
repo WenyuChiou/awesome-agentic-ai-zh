@@ -10,9 +10,10 @@
 
 ```text
 只看 work/index.html
-和模擬帳單 bills/B.csv。
+和模擬帳單
+bills/B.csv。
 把二月待分類的 120 元
-改成交通後，再選 B.csv，
+改成交通，再選 B.csv，
 哪裡可能出錯？請給我
 一個能核對的例子。
 只查一次就停。

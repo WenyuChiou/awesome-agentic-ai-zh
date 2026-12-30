@@ -14,15 +14,15 @@ work/index.html and
 two mock statements,
 bills/A.csv and
 bills/B.csv.
-Work offline. Choose A,
+Work offline. Pick A,
 then B, then A again.
 Confirm new entries
-only. Report the number
+only. Give the count
 added each time.
 Stop after one round.
 No edits or uploads.
-If blocked, stop and say
-what you couldn’t test.
+If blocked, stop and
+list untested steps.
 ```
 
 If the agent can’t do this, keep the same permissions. Try it yourself in the browser. The last A should add **0 entries**.
@@ -293,7 +293,7 @@ Use `/hooks` to confirm the settings loaded. Then ask the assistant to create `h
 ```text
 Goal: cook two dishes
 at once and add up the
-ingredients they share.
+shared ingredients.
 The stir-fry needs
 3 eggs. The soup
 needs 2. With no eggs
@@ -303,8 +303,8 @@ in the fridge, buy 5.
    Run the tests.
    Expect a red light.
 2. Change shopping.py
-   only. Leave the four
-   old tests alone.
+   only. Leave all
+   four tests intact.
 3. Run the tests.
    If they fail, find
    out why and change

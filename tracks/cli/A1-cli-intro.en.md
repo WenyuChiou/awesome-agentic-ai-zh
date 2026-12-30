@@ -174,7 +174,7 @@ Only edit index.html.
 Let me mark expenses
 I can claim. Show both
 spending and claims.
-Keep existing features.
+Keep all features.
 ```
 
 Once the plan looks right, let it edit. Reopen the page. Claim breakfast (80) and lunch (130), leaving dinner (150) out. Uncheck lunch. Spending stays at **360** while claims fall from **210** to **80**.

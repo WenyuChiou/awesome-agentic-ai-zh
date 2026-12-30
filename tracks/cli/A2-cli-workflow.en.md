@@ -93,19 +93,21 @@ See an example Skill folder in the [Agent Skills overview](https://agentskills.i
 Use Taiwan dollars.
 Record refunds as
 negative amounts.
-Keep statements intact.
+Keep the bills intact.
 ```
 
 **③ Ask for refunds and categories in a new chat.**
 
 ```text
 Only edit index.html.
-Add food, books, travel
-and unsorted entries.
+Add food, books,
+travel and unsorted
+categories.
 Allow refunds. Load
 five January entries:
-the meals, a book (300)
-and a refund (100).
+the meals, a book
+(300) and a refund
+(100).
 Mark only breakfast
 and lunch as claims.
 ```
@@ -144,7 +146,7 @@ Add a check of your own, such as “Unchecking lunch must leave spending unchang
 ```text
 I changed the tracker.
 Check the refunds and
-claims with the sample.
+claims in the sample.
 Which checks did you
 run? What do I still
 need to try myself?
@@ -169,12 +171,12 @@ After the Git exercise and the expiry fix in B4, add these five rules to the ins
    alone unless I ask
    for a new question.
 3. After a change, run
-   `python -m unittest`
+   python -m unittest
 4. If any test fails,
    stop and tell me
    which one.
 5. Don't commit. Leave
-   it for me to review.
+   it for my review.
 ```
 
 In a practice copy, ask it to change the built-in recipe to 4 tomatoes and 5 eggs. Expect 2 tomatoes and 5 eggs on the list. Check the log for a test run, then put the original quantities back.
@@ -237,14 +239,14 @@ git commit -m "Add share-check skill"
 Can the assistant spot a missing file? Save this line at the end of `README.txt` without committing it.
 
 ```text
-New menu? See menu.txt.
+Menus are in menu.txt.
 ```
 
 **③ Open a new chat and ask one question.** Don’t name the Skill yet. See whether the assistant uses it on its own.
 
 ```text
-Can I share this folder
-with my family now?
+Can I share this
+folder with my family?
 ```
 
 It should say **not yet**, and point out two things.

@@ -35,8 +35,10 @@ Only edit index.html.
 Let me pick a month.
 Chart net spending by
 category. Compare it
-with last month. Count
-and flag unknown shops.
+with last month.
+Include spending at
+unknown shops and
+flag those entries.
 Say when the previous
 month is missing.
 ```
@@ -185,8 +187,8 @@ python -m unittest
 Then read shopping.py
 and test_shopping.py.
 Give the cause in one
-sentence. Then say what
-you plan to change.
+sentence. Then tell me
+your plan.
 Don't edit files yet.
 ```
 
@@ -205,9 +207,9 @@ It should say: **the program looks only at how many there are, not at the expiry
 [Switch back to a mode that can edit files](A1-cli-intro.en.md#switch-mode), and paste this in the **same chat**. If switching starts a new chat, copy its last answer first and paste that in too.
 
 ```text
-Go ahead with that fix.
+Please apply the fix.
 Edit only shopping.py.
-Don't change the tests.
+Keep tests unchanged.
 It must work for any
 food, not just "egg".
 Food is still fine on

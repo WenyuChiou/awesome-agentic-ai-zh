@@ -229,8 +229,8 @@ My family wants this:
 if food expires today
 or tomorrow, the list
 says "Use soon".
-No reminder if it lasts
-longer than that.
+No reminder for later
+expiry dates.
 None if it has already
 expired.
 
@@ -267,8 +267,8 @@ Follow the plan.
    and see them fail.
 3. Edit the code and
    run the tests.
-   If they fail, change
-   it 3 times at most.
+   If tests fail, try
+   at most 3 fixes.
 4. Once they pass,
    check if it's ready
    to share.
@@ -319,7 +319,7 @@ Then `git diff` is empty. Use `git diff origin/main` to see what it changed. If 
 
 ```text
 What changed:
-Food that expires today
+Food expiring today
 or tomorrow now gets a
 "Use soon" reminder.
 How I checked:
@@ -379,7 +379,7 @@ Did you spend more time waiting or reviewing? Record both to compare next time.
 ```text
 Request:
 Use-soon reminder
-Tries before it passed:
+Tries until it passed:
 Minutes waiting:
 Minutes reviewing:
 Usage:
