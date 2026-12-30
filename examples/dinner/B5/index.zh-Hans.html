@@ -102,6 +102,8 @@ function toRows(text) {
   return rows.map(row => row.map(cell => cell.trim())).filter(row => row.some(cell => cell));
 }
 
+const rowsOf = async file => toRows(await file.text().catch(() => ""));
+
 // 同一个人回两次，看后面那次。看不懂的回复不算有空，另外列出来。
 function readReplies(rows) {
   const [head = [], ...lines] = rows, at = head.indexOf("名字");
@@ -171,7 +173,7 @@ try { plan = JSON.parse(localStorage.getItem("dinner-zh-Hans-b5")) || plan; } ca
 $("file").onchange = async event => {
   const [file] = event.target.files;
   if (!file) return;
-  const read = readReplies(toRows(await file.text()));
+  const read = readReplies(await rowsOf(file));
   event.target.value = "";
   if (!read) { $("imported").textContent = "读不懂这个文件，原本的数据没有动。"; return; }
   if (!confirm(`读到 ${read.people.length} 位朋友。要换掉画面上的回复吗？`)) return;
@@ -182,7 +184,7 @@ $("file").onchange = async event => {
 $("cases").onchange = async event => {
   const [file] = event.target.files;
   if (!file) return;
-  const [head = [], ...lines] = toRows(await file.text()), col = name => head.indexOf(name);
+  const [head = [], ...lines] = await rowsOf(file), col = name => head.indexOf(name);
   event.target.value = "";
   if (col("题目") < 0 || !readReplies([head, ...lines])) { $("score").textContent = "读不懂这个文件，原本的数据没有动。"; return; }
   const groups = new Map();

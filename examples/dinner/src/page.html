@@ -128,6 +128,8 @@ function toRows(text) {
   return rows.map(row => row.map(cell => cell.trim())).filter(row => row.some(cell => cell));
 }
 
+const rowsOf = async file => toRows(await file.text().catch(() => ""));
+
 // {{ruleSame}}
 function readReplies(rows) {
   const [head = [], ...lines] = rows, at = head.indexOf("{{colName}}");
@@ -205,7 +207,7 @@ try { plan = JSON.parse(localStorage.getItem("{{store}}")) || plan; } catch { /*
 $("file").onchange = async event => {
   const [file] = event.target.files;
   if (!file) return;
-  const read = readReplies(toRows(await file.text()));
+  const read = readReplies(await rowsOf(file));
   event.target.value = "";
   if (!read) { $("imported").textContent = "{{badFile}}"; return; }
   if (!confirm(`{{askA}}${read.people.length}{{askB}}`)) return;
@@ -218,7 +220,7 @@ $("file").onchange = async event => {
 $("cases").onchange = async event => {
   const [file] = event.target.files;
   if (!file) return;
-  const [head = [], ...lines] = toRows(await file.text()), col = name => head.indexOf(name);
+  const [head = [], ...lines] = await rowsOf(file), col = name => head.indexOf(name);
   event.target.value = "";
   if (col("{{colCase}}") < 0 || !readReplies([head, ...lines])) { $("score").textContent = "{{badFile}}"; return; }
   const groups = new Map();
