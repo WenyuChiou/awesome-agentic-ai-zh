@@ -156,7 +156,11 @@ $("add").onsubmit = event => {
   $("name").value = ""; draw();
 };
 $("must").onchange = event => { plan.must = event.target.value; draw(); };
-$("reset").onclick = () => { if (confirm("Clear the replies you filled in?")) { plan = structuredClone(start); draw(); } };
+$("reset").onclick = () => {
+  if (!confirm("Clear the replies you filled in?")) return;
+  plan = structuredClone(start); draw();
+  if ($("imported")) $("imported").textContent = "";
+};
 try { plan = JSON.parse(localStorage.getItem("dinner-en-b3")) || plan; } catch { /* If the browser blocks storage, the page still works. It just won't remember the replies. */ }
 $("file").onchange = async event => {
   const [file] = event.target.files;
