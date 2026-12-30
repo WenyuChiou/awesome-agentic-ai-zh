@@ -93,7 +93,7 @@ const layouts = {
   "dinner-roadmap": (b, t) => {
     // One dinner planner all the way. Each stop hands the assistant a little more; the check under it grows too.
     paper(b);
-    const icons = ["edit", "rules", "integrate", "workflow", "bell", "package"];
+    const icons = ["edit", "rules", "integrate", "branches", "workflow", "package"];
     const tones = ["indigo", "sage", "honey", "plum", "rose", "indigo"];
     t.steps.forEach(([n, label, note], i) => {
       const x = 96 + 170.6 * i, tone = tones[i];

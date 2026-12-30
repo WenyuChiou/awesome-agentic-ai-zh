@@ -1,4 +1,4 @@
-# B1 — 想做一個自己的工具，從哪裡開始？
+# B1 — 想做一個自己的工具，怎麼跟助手說？
 
 > **繁體中文** | [简体中文](./A1-cli-intro.zh-Hans.md) | [English](./A1-cli-intro.en.md)
 
@@ -12,24 +12,22 @@
 
 想約朋友吃飯，在群組裡問「哪天有空？」大家陸續回覆，最後還是得一則一則往回找，自己數哪天最多人能到。
 
-如果有個小網頁幫你數，會不會省事一點？這一站，你會從空資料夾開始，用說的請**程式開發助手（Coding Agent）** 做出來。
+如果有個小網頁幫你數，會不會省事一點？想做東西的時候，最難的常常是說清楚自己要什麼。這一站，你會請**程式開發助手（Coding Agent）** 陪你想清楚，再做一個草稿。
 
-<a class="aaz-live-demo" href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B1/index.html"><img src="../../examples/dinner/screens/B1.png" alt="約飯網頁。週五 1 人、週六 3 人、週日 2 人，建議約週六，大勇還沒回覆。" width="560" /></a>
+<a class="aaz-live-demo" href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B1/index.html"><img src="../../examples/dinner/screens/B1.png" alt="約飯網頁的草稿。週五 1 人、週六 3 人、週日 2 人，建議約週六，大勇還沒回覆。" width="560" /></a>
 
-<a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B1/index.html"><strong>打開做好的網頁玩玩看</strong></a>　點「有空」「沒空」，推薦的日子會跟著變。
-
-[直接開始做](#dinner-ask)
+**草稿大概長這樣。** <a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B1/index.html">打開來點點看</a>，再[開始做自己的](#dinner-ask)。
 
 ## 📌 學習目標
 
 - 把想要的工具，說成助手聽得懂的需求。
-- 從空資料夾做出一個能打開的網頁。
-- 自己先數一次，再看網頁算得對不對。
-- 加上自己的條件，改壞了能回到上一版。
+- 請助手先問問題，再整理成一份說明。
+- 做出一個能打開的草稿，自己核對數字。
+- 找出草稿還缺什麼，留到下一站再改。
 
-![B1 做出來，B2 存規則，B3 接資料，B4 串流程，共用章節自動檢查，B5 交給別人用。](../../resources/diagrams/dinner-roadmap.png)
+![B1 想清楚，B2 守規則，B3 接工具，B4 串流程，共用章節放手跑，B5 做完成。](../../resources/diagrams/dinner-roadmap.png)
 
-路線 B 都用同一個約飯工具，每一站多加一點。
+路線 B 都在做同一個約飯網頁。這一站先有草稿，到 B5 才交給朋友用。
 
 ## 🚪 進入條件
 
@@ -38,9 +36,9 @@
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
 
-- 第一次大約 45 分鐘，不含安裝助手。
+- 第一次大約 40 分鐘，不含安裝助手。
 - 登入和額度依助手而異。這裡會用到十幾次短對話，按量付費的話，建議先看一下餘額。
-- 做好的網頁只在你的電腦上，用瀏覽器打開不收費，也不用連網路。
+- 草稿只在你的電腦上，用瀏覽器打開不收費，也不用連網路。
 
 </details>
 
@@ -49,7 +47,7 @@
 <a id="依現有條件選入口"></a><a id="你平常在哪裡工作"></a>
 ## 🧭 你想在哪裡用？
 
-能開啟資料夾、幫你建立檔案的助手就可以。選一個手邊有的就好。
+能開啟資料夾、幫你建立檔案的助手就可以。選手邊有的就好。
 
 <img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="absmiddle" /> **桌面版或編輯器（建議）**　可以試試 [ChatGPT 桌面版](https://learn.chatgpt.com/docs/app)裡的 Codex，或 [Google Antigravity](https://antigravity.google/)。平常用 VS Code，裡面就有 [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview)。[Grok Build](https://docs.grok.com/build)（原 Cursor）也可以。
 
@@ -82,13 +80,13 @@
 <table align="center">
 <thead><tr><th scope="col">什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">動手前</th><td><strong>Coding Agent（程式開發助手）</strong></td><td>能在你的電腦上讀檔案、寫檔案、執行程式的助手。</td><td>你說想要什麼，它寫出網頁。</td></tr>
-<tr><td><strong>需求（Requirement）</strong></td><td>誰要用、遇到什麼麻煩、怎樣才算做好。</td><td>「幫我找出最多朋友有空的那天。」</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">動手前</th><td><strong>Coding Agent（程式開發助手）</strong></td><td>能在你的電腦上讀檔案、寫檔案、執行程式的助手。</td><td>你說想要什麼，它問問題、寫出草稿。</td></tr>
+<tr><td><strong>需求（Requirement）</strong></td><td>誰要用、遇到什麼麻煩、怎樣才算做好。</td><td>寫進 <code>plan.txt</code>，後面幾站都會用到。</td></tr>
 <tr><td><strong>工作資料夾（Workspace）</strong></td><td>這次開給助手用的資料夾。</td><td>新建一個空的 <code>dinner</code>，別開整個桌面。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">動手時</th><td><strong>權限（Permission）</strong></td><td>哪些事它可以直接做，哪些要先問你。</td><td>討論時先不讓它改檔，說好了再開放。</td></tr>
-<tr><td><strong>還原（Restore）</strong></td><td>改得不滿意，換回之前的版本。</td><td>每次大改之前，先複製一份網頁。</td></tr>
+<tr><td><strong>草稿（Prototype）</strong></td><td>先做出最簡單、能試的樣子，還不是成品。</td><td>一個網頁檔，打開來核對三天的人數。</td></tr>
 </tbody>
 </table>
 </div>
@@ -135,7 +133,7 @@
 <thead><tr><th scope="col">它可能會問</th><th scope="col">這次可以這樣回</th></tr></thead>
 <tbody>
 <tr><td>誰會用？</td><td>只有我自己。朋友在群組回覆，我再輸入。</td></tr>
-<tr><td>有哪幾天可以選？</td><td>週五、週六、週日。</td></tr>
+<tr><td>有哪幾天可以選？</td><td>先放週五、週六、週日。</td></tr>
 <tr><td>還沒回覆的人怎麼算？</td><td>不算有空，另外列出名字。</td></tr>
 <tr><td>資料要存起來嗎？</td><td>這次先不用。</td></tr>
 </tbody>
@@ -143,30 +141,47 @@
 
 **「還沒回覆」要特別說清楚。** 如果沒講，助手把它當成有空，算出來的日子就不一樣了。
 
-**④ 請它說一次給你聽。**
+**④ 請它整理成一份說明。** 這一步會建立檔案，先照[這張表](#switch-mode)開放修改。
 
 ```text
-請用五行以內整理：
-這個網頁會做什麼、
+請把我們說好的事
+存成 plan.txt。
+分成四段：
+誰會用、
+想解決什麼麻煩、
 這次先不做什麼、
 怎樣才算做好。
-我同意之後再動手。
+先不要做網頁。
 ```
 
-說得不對就直接告訴它，改到你同意為止。
+打開 `plan.txt` 看一次，寫得不對就請它改。內容大概會像這樣。
+
+```text
+誰會用：我自己
+麻煩：要翻訊息，
+自己數誰哪天有空
+先不做：存資料、
+讓朋友自己填
+怎樣算做好：
+看得到每天幾人有空，
+沒回的另外列名字
+```
+
+「先不做什麼」很有用。少了它，助手可能一次做太多。
 
 <a id="dinner-first"></a>
 <a id="cli-1"></a>
 <a id="動手練習-cli-1在-demo-repo-內先讀取再做一個可復原的小改動"></a><a id="動手練習-cli-1改一行再還原副本"></a>
-### 練習 2：做出第一版，自己數一次
+### 練習 2：做一個草稿，自己數一次
 
-**① 照[這張表](#switch-mode)開放修改，再請它動手。**
+**① 請它照著說明做。**
 
 ```text
-可以開始做了。
-請只做一個檔案，
+請照 plan.txt
+做一個草稿。
+只要一個檔案，
 叫 index.html。
-不用安裝任何東西，
+不用安裝東西，
 也不用連網路，
 用瀏覽器就能打開。
 做好後告訴我怎麼開。
@@ -188,7 +203,7 @@
 
 **③ 先別看答案，自己數一次。** 週五 **1 人**、週六 **3 人**、週日 **2 人**，所以是週六。大勇要列在「還沒回」。
 
-跟你數的一樣，第一版就完成了。畫面可以不同，數字要對。
+跟你數的一樣就對了。畫面可以不同。
 
 **數字不一樣呢？** 把你數的和看到的都告訴它，比只說「算錯了」有用。
 
@@ -202,55 +217,36 @@
 
 <a id="dinner-change"></a>
 <a id="ledger-b1"></a>
-### 練習 3：大勇回覆了，結果還對嗎？
+### 練習 3：多試幾下，草稿還缺什麼？
 
-**① 大勇說他只有週日可以。** 改好他的三格，再數一次。週六 3 人，週日也是 **3 人**。
+這次先找出問題，還不用急著改。
 
-你的網頁兩天都有標出來嗎？第一版可能只標一天，因為剛才沒提過「一樣多怎麼辦」。
+**① 大勇說他只有週日可以。** 改好他的三格，再數一次。週六 3 人，週日也是 **3 人**。草稿兩天都有標出來嗎？
 
-**② 改之前，先留一份。** 複製 `index.html`，把副本改名成 `index-1.html`。
+**② 重新整理網頁。** 剛才改的還在嗎？
 
-**③ 把看到的情形告訴助手。** 這次小安是壽星，一定要到，也一起說。
+**③ 想想這次的情況。** 小安是壽星，一定要到。草稿知道這件事嗎？
+
+**④ 把發現記下來。** 你的草稿可能不太一樣，寫自己看到的就好。
 
 ```text
-大勇回覆後，週六和
-週日都有 3 個人。
-請讓兩天都標出來。
+先不要改網頁。
+請在 plan.txt 最後
+加一段「還缺什麼」：
 
-我還想選一位
-「一定要到」的朋友。
-他沒空的日子
-就不要推薦。
-其他功能請不要動。
+1. 兩天一樣多時，
+   只標出其中一天
+2. 重新整理後，
+   填好的都不見了
+3. 不能指定
+   誰一定要到
 ```
 
-**④ 重新整理網頁，試三次。**
-
-<table align="center">
-<thead><tr><th scope="col">怎麼試</th><th scope="col">應該看到</th></tr></thead>
-<tbody>
-<tr><td>大勇只有週日有空</td><td>週六、週日都推薦</td></tr>
-<tr><td>選小安一定要到</td><td>只推薦週六</td></tr>
-<tr><td>取消小安，把大勇改回還沒回</td><td>跟練習 2 一樣</td></tr>
-</tbody>
-</table>
-
-**為什麼要試第三次？** 加了新功能，原本對的地方也可能壞掉。
-
-**⑤ 試試回到上一版。** 把現在的檔案改名成 `index-2.html`，再複製 `index-1.html`，改名成 `index.html`。重新整理，「一定要到」應該不見了。確認後再換回來。
-
-<details markdown="1">
-<summary>想對照做好的版本，或再做一個？</summary>
-
-- [第一版](https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B1/first/index.html)　一樣多人時只會標出一天。
-- [改良版](https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B1/index.html)　兩天都標，也能選誰一定要到。
-- [離線記帳本](../../examples/ledger/README.md)　拿現成的網頁，請助手加上「哪些可以報帳」。
-
-</details>
+**為什麼不現在一次改完？** 三件事一起改，哪裡壞了會很難找。下一站會先教你留一份舊的，再一次改一件。
 
 ### 做完了，換成自己的事
 
-**群組裡也能投票，為什麼還要自己做？** 只想知道哪天最多人，投票就夠了。像「壽星一定要到」這種自己的條件，就很適合自己做。
+**群組裡也能投票，為什麼還要自己做？** 只想知道哪天最多人，投票就夠了。有「壽星一定要到」這種自己的條件，就適合自己做。
 
 還有什麼事，每次都要自己數、自己對？可以寫下這三句，再做一次練習 1。
 
@@ -340,7 +336,7 @@
 
 </details>
 
-[回練習 2，做出第一版](#dinner-first)
+[回練習 1，整理成說明](#dinner-ask)
 
 <a id="cli-2下次還要提醒它別猜時間嗎"></a><a id="cli-2"></a>
 <a id="動手練習-cli-2讓專案規則被正確讀到"></a>
@@ -361,8 +357,8 @@
 - **改了卻沒變**　先重新整理網頁，再確認打開的是 `dinner` 裡的 `index.html`。
 - **想傳給朋友自己填**　這一版還不行。朋友打開的是另一份，填了你也看不到，先由你輸入就好。
 - **說「尚未登入」**　先檢查帳號，不用動權限。
-- **說「不允許寫入」**　你可能還在只看不改的模式。切到練習 2 的模式就好，別急著全部開放。
-- **多改了別的地方**　把留下來的那一份複製回來，說清楚只要改哪裡，再試一次。
+- **說「不允許寫入」**　你可能還在只看不改的模式。切到[可以改檔的模式](#switch-mode)就好，別急著全部開放。
+- **做了一堆你沒要的功能**　請它看 `plan.txt` 的「先不做什麼」，把多的拿掉。
 - **想讀別的資料夾**　可以按拒絕，再確認你只開了 `dinner`。
 
 </details>
@@ -406,9 +402,9 @@
 
 ## ✅ 進 B2 前的自我檢查
 
-- [ ] 我能用一兩句話，說出這個網頁解決什麼麻煩。
-- [ ] 我自己數過三天的人數，跟網頁一樣。
-- [ ] 大勇回覆後，網頁會標出兩天。選小安一定要到，就只剩週六。
-- [ ] 我試過回到上一版，也換回來了。
+- [ ] 我的 `plan.txt` 寫了誰會用、解決什麼、先不做什麼、怎樣算做好。
+- [ ] 我自己數過三天的人數，跟草稿一樣。
+- [ ] 還沒回覆的人有另外列出來，沒有算成有空。
+- [ ] 我記下了草稿還缺什麼。
 
-明天再打開，剛才填的回覆全不見了。開新對話請助手加上存檔，它還記得「沒回覆不算有空」嗎？到 [B2](A2-cli-workflow.md) 看看怎麼不用每次重講。
+明天開新對話，請助手把缺的補上。它還記得「沒回覆不算有空」嗎？到 [B2](A2-cli-workflow.md) 看看怎麼不用每次重講。

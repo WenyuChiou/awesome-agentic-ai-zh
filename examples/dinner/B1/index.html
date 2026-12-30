@@ -43,7 +43,6 @@ footer { margin-top: 14px; font-size: .86rem; color: #62696a }
 <thead><tr><th scope="col">朋友</th><th scope="col">週五</th><th scope="col">週六</th><th scope="col">週日</th></tr></thead>
 <tbody id="people"></tbody>
 </table>
-<div class="row"><label for="must">一定要到</label><select id="must"></select></div>
 <form class="row" id="add"><input id="name" maxlength="10" placeholder="再加一位朋友" aria-label="朋友的名字" required><button>加入</button></form>
 <footer>點格子可以切換：還沒回 → 有空 → 沒空。重新整理會回到一開始的四個人。</footer>
 </main>
@@ -57,14 +56,12 @@ const people = [
   { name: "小雨", replies: ["no", "yes", "yes"] },
   { name: "大勇", replies: ["wait", "wait", "wait"] },
 ];
-let must = "";
 const $ = id => document.getElementById(id);
 
 // 沒回覆的人不算有空，名字另外列出來。
 function bestDays(counts) {
-  const open = days.map((_, d) => !must || people.find(p => p.name === must).replies[d] === "yes");
-  const most = Math.max(0, ...counts.filter((_, d) => open[d]));
-  return most ? days.map((_, d) => d).filter(d => open[d] && counts[d] === most) : [];
+  const most = Math.max(...counts);
+  return most ? [counts.indexOf(most)] : [];
 }
 
 function draw() {
@@ -77,7 +74,6 @@ function draw() {
     return box;
   }));
   $("answer").textContent = !best.length ? "目前還選不出日期"
-    : best.length > 1 ? `${best.map(d => days[d]).join("和")}一樣多人，挑一天就好`
     : `建議約${days[best[0]]}`;
   const waiting = people.filter(p => p.replies.includes("wait")).map(p => p.name);
   $("waiting").textContent = waiting.length ? `還沒回：${waiting.join("、")}` : "大家都回覆了";
@@ -93,9 +89,7 @@ function draw() {
     });
     return row;
   }));
-  $("must").replaceChildren(new Option("沒有", ""), ...people.map(p => new Option(p.name, p.name, false, p.name === must)));
 }
-$("must").onchange = event => { must = event.target.value; draw(); };
 $("add").onsubmit = event => {
   event.preventDefault();
   const name = $("name").value.trim();
