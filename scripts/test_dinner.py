@@ -123,7 +123,7 @@ new Function(...Object.keys(world), page.split("<script>")[1].split("</script>")
   const seen = [];
   for (const [input, csv] of steps) {
     if (csv === null) at(input).onclick();
-    else await at(input).onchange({ target: { files: [{ text: async () => csv }], value: "" } });
+    else await at(input).onchange({ target: { files: [{ text: async () => { if (csv === false) throw Error("gone"); return csv; } }], value: "" } });
     const text = id => at(id).textContent;
     seen.push({ answer: text("answer"), waiting: text("waiting"), imported: text("imported"), score: text("score"),
       results: at("results").children.map(row => row.children.map(cell => cell.textContent)),
@@ -134,8 +134,8 @@ new Function(...Object.keys(world), page.split("<script>")[1].split("</script>")
 """
 
 
-def _use_page(page: str, *steps: tuple[str, str | None]) -> dict:
-    """Each step names a file button and the file it reads, or a plain button and None."""
+def _use_page(page: str, *steps: tuple[str, str | bool | None]) -> dict:
+    """Each step names a file button and the file it reads (False: it cannot be read), or a plain button and None."""
     node = shutil.which("node")
     if node is None:
         pytest.skip("node is not installed")
@@ -181,8 +181,9 @@ def test_whoever_left_one_day_blank_still_has_to_reply(tmp_path: Path) -> None:
         assert subprocess.run([sys.executable, tmp_path / "check.py"], capture_output=True).returncode == code
 
 
-def test_an_empty_file_gets_an_explanation() -> None:
-    replies, cases = _use_page(_kit_file("en", "B5/index.html"), ("file", ""), ("cases", "\n,,\n"))["seen"]
+@pytest.mark.parametrize("content", ["", "\n,,\n", False])
+def test_a_file_without_replies_gets_an_explanation(content: str | bool) -> None:
+    replies, cases = _use_page(_kit_file("en", "B5/index.html"), ("file", content), ("cases", content))["seen"]
     assert replies["imported"] and len(replies["people"]) == 4 and cases["score"]
 
 

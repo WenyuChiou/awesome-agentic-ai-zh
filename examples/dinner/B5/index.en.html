@@ -102,6 +102,8 @@ function toRows(text) {
   return rows.map(row => row.map(cell => cell.trim())).filter(row => row.some(cell => cell));
 }
 
+const rowsOf = async file => toRows(await file.text().catch(() => ""));
+
 // If someone replies twice, use the later one. Unclear replies never count as free and are listed.
 function readReplies(rows) {
   const [head = [], ...lines] = rows, at = head.indexOf("Name");
@@ -171,7 +173,7 @@ try { plan = JSON.parse(localStorage.getItem("dinner-en-b5")) || plan; } catch {
 $("file").onchange = async event => {
   const [file] = event.target.files;
   if (!file) return;
-  const read = readReplies(toRows(await file.text()));
+  const read = readReplies(await rowsOf(file));
   event.target.value = "";
   if (!read) { $("imported").textContent = "This file can’t be read. Your data hasn’t changed."; return; }
   if (!confirm(`Found ${read.people.length} friends. Replace the replies on the page?`)) return;
@@ -182,7 +184,7 @@ $("file").onchange = async event => {
 $("cases").onchange = async event => {
   const [file] = event.target.files;
   if (!file) return;
-  const [head = [], ...lines] = toRows(await file.text()), col = name => head.indexOf(name);
+  const [head = [], ...lines] = await rowsOf(file), col = name => head.indexOf(name);
   event.target.value = "";
   if (col("Case") < 0 || !readReplies([head, ...lines])) { $("score").textContent = "This file can’t be read. Your data hasn’t changed."; return; }
   const groups = new Map();
