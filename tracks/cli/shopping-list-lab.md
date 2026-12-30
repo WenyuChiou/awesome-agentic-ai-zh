@@ -2,7 +2,7 @@
 
 > **繁體中文** | [简体中文](./shopping-list-lab.zh-Hans.md) | [English](./shopping-list-lab.en.md)
 
-這是 [B4](code-and-test.md#ledger-b4) 的延伸練習。想知道程式改了一行，怎麼自動檢查其他地方有沒有跟著出錯？這裡用 B1 的買菜清單練習。只想做報帳工具，可以直接去 [B5](A3-cli-production.md#ledger-b5)。
+這是路線 B 的選做練習。想知道程式改了一行，怎麼自動檢查其他地方有沒有跟著出錯？這裡用一份買菜清單，練習 Git 和自動測試。只想做約飯網頁，可以[回到 B4](code-and-test.md)。
 
 ## 📌 學習目標
 
@@ -17,7 +17,7 @@
 <a id="ledger-options"></a>
 ## 選做｜想自己看懂程式改了哪裡？
 
-可以[另解壓一份](A1-cli-intro.md)，保留原食譜。先把 `README.txt` 第 4 行改成 `python shopping.py`。
+可以[下載買菜清單](../../examples/shopping-list/shopping-list.zip)，解壓縮一份來改，保留原食譜。先把 `README.txt` 第 4 行改成 `python shopping.py`。
 
 ## 🧩 先認識五個核心詞
 
@@ -251,10 +251,10 @@ git commit -m "Rebuy expired food"
 - **一開始就是綠燈**　檔案改過了，重新解壓一份。
 ## 🎯 精選 Projects
 
-[B1 的買菜清單](A1-cli-intro.md#practice-copy) 附上完整程式和四項測試，適合第一次練習除錯。
+[買菜清單](../../examples/shopping-list/shopping-list.zip) 附上完整程式和四項測試，適合第一次練習除錯。
 
 ## ✅ 自我檢查
 
 - [ ] 四項測試都通過，而且我能說明為什麼過期的蛋不能算進庫存。
 
-[回到報帳工具](code-and-test.md#ledger-b4) · [接著做備份和還原](A3-cli-production.md#ledger-b5)
+[回到 B4](code-and-test.md) · [接著用 GitHub 一起改](github-lab.md)

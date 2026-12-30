@@ -10,7 +10,7 @@
 
 在章節裡讀過一個觀念，來這裡動手試一次。先挑一題，從它的 README 開始。只裝這題需要的工具就好。
 
-**走路線 B？** 直接打開[開源記帳本](ledger/README.md)，在瀏覽器裡離線試算三筆餐費。Git 和 Python 都是選做。
+**走路線 B？** 先看[約飯練習包](dinner/README.md)，每一站做好的網頁都能直接打開。想再做一個，還有[開源記帳本](ledger/README.md)。
 
 > **雲端範例相容性**：範例保留 Haiku 4.5 相容性基準。使用雲端前先看該題預算；換新模型不能只改型號。離線測試不代表真實模型品質。
 
@@ -146,7 +146,7 @@ python starter_anthropic.py
 | [B3](../stages/05-claude-code-ecosystem.md) | 接工具、Claude Code 零件與 Skill | `stage-5/`：1 個；其餘是章內練習 |
 | [C2](../stages/06-memory-rag.md) | Embedding、RAG 與 Memory | `stage-6/`：5 個 |
 | [C4](../stages/07-multi-agent-production.md) | **Agent Production Engineering** | `stage-7/`：6 個；核心順序是 Eval → Observability → Safe Execution → Deploy |
-| [B1–B5](../tracks/cli/A1-cli-intro.md) | 用 Coding Agent 改記帳本 | [離線記帳本](ledger/README.md)，B1 暖身另用[買菜清單](shopping-list/shopping-list.zip) |
+| [B1–B5](../tracks/cli/A1-cli-intro.md) | 用 Coding Agent 做約飯網頁 | [約飯練習包](dinner/README.md)。選做：[離線記帳本](ledger/README.md)、[買菜清單](shopping-list/shopping-list.zip) |
 
 </div>
 

@@ -98,6 +98,8 @@ _PAGE_TITLE_ICONS = {
     "tracks/cli/code-and-test": "terminal",
     "tracks/cli/A2-cli-workflow": "reading",
     "tracks/cli/A3-cli-production": "check",
+    "tracks/cli/github-lab": "branches",
+    "resources/coding-agent-reference": "reading",
     "branches/for-researcher": "researcher",
     "branches/for-developer": "developer",
     "branches/for-teacher": "teacher",
@@ -137,7 +139,9 @@ _FULL_SIZE_LABELS = {
 }
 # On a phone the words in a picture stay readable because it keeps its width and slides sideways.
 _LEDGER_ZOOM_LABELS = {"zh-TW": "放大閱讀", "zh-Hans": "放大阅读", "en": "Zoom in"}
-_LEDGER_DIAGRAM = re.compile(r"ledger-(?:roadmap|tools|team|checks)(?:\.en|\.zh-Hans)?\.png")
+_LEDGER_DIAGRAM = re.compile(
+    r"(?:ledger-(?:roadmap|tools|team|checks)|dinner-(?:roadmap|tools|flow|harness|loop|cases))(?:\.en|\.zh-Hans)?\.png"
+)
 _SWIPE_LABELS = {
     "zh-TW": "左右滑動，看完整張圖",
     "en": "Swipe sideways to see it all",
@@ -360,7 +364,7 @@ def _resolve_source_target(src_path: str, href_path: str) -> str:
 
 
 _HOW_TO_USE = re.compile(r"docs/HOW_TO_USE(?:\.en|\.zh-Hans)?\.md")
-_LOCALIZED_KIT_DIRS = ("examples/shopping-list/", "examples/ledger/")
+_LOCALIZED_KIT_DIRS = ("examples/shopping-list/", "examples/ledger/", "examples/dinner/")
 
 
 def _is_public_markdown(path: str) -> bool:

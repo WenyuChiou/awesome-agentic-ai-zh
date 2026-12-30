@@ -95,12 +95,12 @@
 
 看你選的助手就好。先找怎麼開啟資料夾，還有改檔前會不會問你。
 
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　[入門](https://code.claude.com/docs/en/quickstart)、[權限模式](https://code.claude.com/docs/en/permission-modes)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex**　[CLI 入門與設定](https://learn.chatgpt.com/docs/codex/cli)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> **Grok Build（原 Cursor）**　[助手模式](https://docs.grok.com/build/agents-window/help/ai-features/agent)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> **GitHub Copilot**　[在 VS Code 看改動](https://code.visualstudio.com/docs/agents/run/review-code-edits)、[Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> **OpenCode**　[內建助手](https://opencode.ai/docs/agents/)
-- **Google**　<img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> [Antigravity CLI 模式](https://antigravity.google/docs/cli/modes/)、<img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> [Gemini CLI 規劃模式](https://geminicli.com/docs/cli/plan-mode/)
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　<a href="https://code.claude.com/docs/en/quickstart">入門</a>、<a href="https://code.claude.com/docs/en/permission-modes">權限模式</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex**　<a href="https://learn.chatgpt.com/docs/codex/cli">CLI 入門與設定</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> **Grok Build（原 Cursor）**　<a href="https://docs.grok.com/build/agents-window/help/ai-features/agent">助手模式</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> **GitHub Copilot**　<a href="https://code.visualstudio.com/docs/agents/run/review-code-edits">在 VS Code 看改動</a>、<a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli">Copilot CLI</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> **OpenCode**　<a href="https://opencode.ai/docs/agents/">內建助手</a>
+- **Google**　<img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> <a href="https://antigravity.google/docs/cli/modes/">Antigravity CLI 模式</a>、<img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> <a href="https://geminicli.com/docs/cli/plan-mode/">Gemini CLI 規劃模式</a>
 
 ## 🛠 動手練習
 
@@ -293,18 +293,6 @@
 
 </details>
 
-<details markdown="1">
-<summary>唯讀也有漏洞嗎？</summary>
-
-- **Claude Code** 的 `plan` 會擋下改檔工具，但它查資料時執行的指令仍可能動到檔案。它拿出計畫問你要不要開始時，一同意就會離開唯讀。
-- **Codex** 的唯讀擋得住寫入，但它仍讀得到其他資料夾。
-- **OpenCode** 預設可以讀寫工作資料夾以外的地方。
-- **ChatGPT 桌面版**和 **Antigravity** 的 `/plan` 是請它先提做法，再動手。[ChatGPT](https://learn.chatgpt.com/docs/reference/slash-commands) 和 [Antigravity](https://antigravity.google/docs/plan) 的說明都沒有說會鎖住檔案。
-
-**只開這個資料夾，就只能讀這裡嗎？** 還要看工具權限。練習資料夾只放範例，別放密碼和真實資料。
-
-</details>
-
 [回練習 1，先說想要什麼](#dinner-ask)
 
 <a id="switch-mode"></a>
@@ -362,6 +350,21 @@
 - **想讀別的資料夾**　可以按拒絕，再確認你只開了 `dinner`。
 
 </details>
+
+## 📖 想多懂一點？這些都免費
+
+先挑一個就好。論文是英文的，看開頭的摘要就夠。
+
+<table align="center">
+<thead><tr><th scope="col">你可能會想問</th><th scope="col">可以看這個</th></tr></thead>
+<tbody>
+<tr><th scope="row">一件大事，怎麼拆小？</th><td>課程　<a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-TW/07-planning-design/README.md">微軟：規劃設計</a><br>繁中，有影片。先看「任務分解」。</td></tr>
+<tr><th scope="row">需求可以寫到多完整？</th><td>GitHub　<a href="https://github.com/github/spec-kit">spec-kit</a><br>先寫規格再動手的工具。看它分成哪幾步。</td></tr>
+<tr><th scope="row">沒說清楚，會怎樣？</th><td>論文　<a href="https://arxiv.org/abs/2505.13360">What Prompts Don't Say</a><br>沒寫的要求，模型約四成會自己猜到。換個模型，更容易出錯。</td></tr>
+</tbody>
+</table>
+
+<small>內容查核 · 2026-12-30 UTC</small>
 
 ## 🎯 精選 Projects
 

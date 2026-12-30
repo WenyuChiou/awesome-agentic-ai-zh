@@ -157,6 +157,7 @@ python scripts/release_manifest.py validate-pdfs \
 | `build-dark-roadmap.py` | 網站深色模式的主圖 | Playwright、Chrome | 沒有自動比對，重跑後看圖 |
 | `build-social-card.cjs` | GitHub 和文件站的社群分享圖（`resources/ui/social/`）。字在 `social-card.json` | Node、Playwright、Noto Sans CJK Bold。英文字型 Plus Jakarta Sans 已放在 `fonts/`，用 SIL OFL 1.1 授權，不適用這個 repo 的 MIT | 字重疊、超出框線，或太靠近圖示、邊緣時會直接停下。再跑 `python -m pytest scripts/test_social_card.py -q` 核對週數和讀者，看過圖後手動上傳到 GitHub 的 Social preview |
 | `build-shopping-list.py` | B1 暖身和選做練習用的買菜清單練習包（三個 ZIP） | Python | `python -m pytest scripts/test_shopping_list.py -q` |
+| `build-dinner.py` | 由 `examples/dinner/src/` 產生約飯練習包、各站網頁和 `dinner.zip`；加 `--check` 只比對 | Python | `python -m pytest scripts/test_dinner.py -q` |
 | `build-ledger.py` / `smoke-ledger.py` | 產生三語記帳練習包，用 Chromium 檢查操作與畫面 | Python，瀏覽器測試另需 Playwright | `python -m pytest scripts/test_ledger.py -q` · `python scripts/smoke-ledger.py` |
 
 設計規則和每張教材圖的用途，寫在 [`locale-variant-prompts.md`](../resources/diagrams/locale-variant-prompts.md)。

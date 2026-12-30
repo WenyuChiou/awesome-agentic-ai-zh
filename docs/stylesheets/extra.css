@@ -1343,6 +1343,10 @@ body :is(.md-header, .md-tabs) {
     .md-typeset .aaz-diagram__image-link[href*="/diagrams/ledger-"] + .aaz-diagram__caption .aaz-diagram__swipe {
       display: none;
     }
+    .md-typeset .aaz-diagram__image-link[href*="/diagrams/dinner-"] img { width: 100%; }
+    .md-typeset .aaz-diagram__image-link[href*="/diagrams/dinner-"] + .aaz-diagram__caption .aaz-diagram__swipe {
+      display: none;
+    }
     .md-typeset .aaz-diagram__zoom:has(input:checked) + .aaz-diagram__image-link img {
       width: 45rem;
     }

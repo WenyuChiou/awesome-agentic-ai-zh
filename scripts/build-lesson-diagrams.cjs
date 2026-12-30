@@ -108,6 +108,71 @@ const layouts = {
     b.text(142, 488, 850, t.checks, { align: "left", size: 21.5 });
   },
 
+  "dinner-tools": (b, t) => {
+    // Two kinds of tools on top, four ways to connect them below, easiest first.
+    paper(b);
+    t.kinds.forEach(([name, what, examples], i) => {
+      const x = 36 + 495 * i, tone = ["indigo", "rose"][i];
+      b.lane(x, 134, 478, 176, tone, 24);
+      b.icon(["sheet", "tools"][i], x + 74, 222, 104);
+      b.text(x + 146, 156, 320, name, { size: 29, align: "left", weight: 700, color: T[tone].ink });
+      b.text(x + 146, 204, 320, what, { size: 22.5, align: "left", weight: 700 });
+      b.text(x + 146, 242, 322, examples, { size: 20.5, align: "left" });
+    });
+    b.text(40, 330, 960, t.waysTitle, { size: 25, align: "left", weight: 700, color: T.sage.ink });
+    t.ways.forEach(([name, note], i) => {
+      const x = 36 + 249 * i, tone = ["sage", "sage", "honey", "plum"][i];
+      if (i) b.line(`M${x - 23} 474h9`, "sage", { width: 3 });
+      b.plain(x, 378, 226, 186, tone);
+      b.icon(["package", "integrate", "bolt", "gear"][i], x + 113, 424, 66);
+      b.label(x + 113, 462, 210, name, note, tone, { size: 24, small: 20 });
+    });
+  },
+
+  // The assistant's three steps on top, your two decisions below.
+  "dinner-flow": (b, t) => {
+    const x = [250, 480, 730], s = BOXED / 2;
+    lanes(b, [t.helper, "robot", "blue"], [t.you, "you", "orange"]);
+    [0, 1].forEach(i => b.line(`M${x[i] + s} ${UP}H${x[i + 1] - s - 11}`, "blue"));
+    ["sheet", "calendar", "envelope"].forEach((a, i) => { b.station(x[i], UP, a, "blue", { n: i + 1 }); b.label(x[i], UP + 53, 210, ...t.steps[i], "blue"); });
+    b.line(`M${x[1] + s + 47} ${UP + 3}V${LOW - s - 14}`, "orange", { dash: true });
+    b.station(x[1] + s + 47, LOW, "scales", "orange", { dash: true }); b.label(x[1] + s + 47, LOW + 53, 220, ...t.stops, "orange");
+    b.icon("stop", x[0] + 45, LOW, 82); b.label(x[0] + 45, LOW + 53, 240, ...t.none, "orange");
+    b.line(`M${x[1] + s + 22} ${UP + 3}V352H${x[0] + 45}V${LOW - 53}`, "orange", { dash: true });
+    b.line(`M${x[2] + s} ${UP}H${898 - 18}Q898 ${UP} 898 ${UP + 18}V${LOW - s - 24}`, "orange");
+    b.station(898, LOW, "check", "orange", { n: 4 }); b.label(898, LOW + 53, 200, ...t.steps[3], "orange");
+  },
+
+  "dinner-harness": (b, t) => {
+    paper(b);
+    b.lane(36, 134, 973, 358, "sage", 28);
+    b.station(176, 270, "robot", "indigo", { size: 150, art: .84 });
+    b.label(176, 356, 236, t.model, t.modelNote, "indigo", { size: 28, small: 21 });
+    t.parts.forEach(([name, from, note], i) => {
+      const x = 330 + (i % 2) * 336, y = 158 + Math.floor(i / 2) * 160, tone = ["sage", "honey", "plum", "rose"][i];
+      b.plain(x, y, 320, 146, tone);
+      b.icon(["rules", "integrate", "branches", "key"][i], x + 52, y + 73, 74);
+      b.text(x + 100, y + 20, 212, name, { size: 24.5, align: "left", weight: 700, color: T[tone].ink });
+      b.text(x + 100, y + 56, 212, from, { size: 19, align: "left", weight: 700 });
+      b.text(x + 100, y + 84, 214, note, { size: 20.5, align: "left" });
+    });
+    b.text(W / 2, 516, 980, t.next, { size: 23.5, weight: 700, color: T.rose.ink });
+  },
+
+  "dinner-loop": (b, t) => layouts["guarded-loop"](b, t),
+
+  "dinner-cases": (b, t) => {
+    paper(b);
+    t.cases.forEach(([name, note], i) => {
+      const x = 36 + (i % 3) * 331, y = 138 + Math.floor(i / 3) * 186, tone = ["indigo", "sage", "honey", "plum", "rose", "indigo"][i];
+      b.plain(x, y, 311, 168, tone);
+      b.pill(x + 30, y, i + 1, tone, { w: 34 });
+      b.icon(["calendar", "scales", "forbidden", "envelope", "compare", "ask"][i], x + 58, y + 86, 82);
+      b.beside(x + 110, y + 86, 196, name, note, tone, { size: 24, small: 20, h: 130 });
+    });
+    b.text(W / 2, 528, 980, t.result, { size: 24, weight: 700, color: T.sage.ink });
+  },
+
   "ledger-roadmap": (b, t) => {
     // The same example grows from a single control to a tool a colleague can use.
     paper(b);

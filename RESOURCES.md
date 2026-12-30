@@ -32,7 +32,7 @@
 
 有些助手可以安裝 **Plugin**（外掛），一次加入多項功能。外掛可以包含技能、指令、遇到特定事件就執行的動作（hook）或 MCP 設定。MCP 規格沒有規定外掛格式，換個助手可能就得換一套外掛。
 
-想讓助手照你的習慣回覆客戶的改期信，先試 [A3](branches/for-everyday-users.md#make-a-skill)。想讓記帳本讀取範例帳單，跟著 [B3](stages/05-claude-code-ecosystem.md) 做一次。想比較 App／Connector、CLI Agent 和 MCP Server，請看 [CLI 助手指南](resources/cli-agents-guide.md)。
+想讓助手照你的習慣回覆客戶的改期信，先試 [A3](branches/for-everyday-users.md#make-a-skill)。想讓助手讀 Google 試算表，跟著 [B3](stages/05-claude-code-ecosystem.md) 做一次。想比較 App／Connector、CLI Agent 和 MCP Server，請看 [CLI 助手指南](resources/cli-agents-guide.md)。
 
 ## 📚 五個安全起點
 

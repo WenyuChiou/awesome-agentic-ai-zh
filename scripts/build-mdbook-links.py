@@ -79,12 +79,13 @@ def resolve_url(
     destination = output / relative
     image = relative.startswith((
         "resources/", "stages/", "branches/", "walkthroughs/", "examples/ledger/screens/",
+        "examples/dinner/screens/",
     )) and suffix in {
         ".png", ".svg", ".webp", ".jpg", ".jpeg", ".gif",
     }
     # The local exercise links straight to the ZIP. Never send <img> to a GitHub HTML viewer.
-    ledger = re.fullmatch(r"examples/ledger/ledger(?:\.en|\.zh-Hans)?\.zip", relative)
-    if (image or ledger) and asset.is_file():
+    kit = re.fullmatch(r"examples/(ledger|dinner)/\1(?:\.en|\.zh-Hans)?\.zip", relative)
+    if (image or kit) and asset.is_file():
         destination.parent.mkdir(parents=True, exist_ok=True)
         if not destination.is_file():
             shutil.copyfile(asset, destination)

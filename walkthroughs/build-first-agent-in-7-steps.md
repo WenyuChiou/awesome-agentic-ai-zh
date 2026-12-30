@@ -525,7 +525,7 @@ description: 使用者提供 arXiv 論文網址、編號（如 2210.03629）或�
 
 **沒看到使用紀錄？** 可以直接輸入 `/paper-summary 2210.03629` 再試一次。想調整使用時機，可以改 `description`。較長的範例放在 `references/`，方便日後更換。
 
-**選讀**　想讓別人也能安裝這個 Skill？[B3 的外掛與市集](../stages/05-claude-code-ecosystem.md#54--plugins-與-marketplaces)介紹了另一種分享方式。
+**選讀**　想讓別人也能安裝這個 Skill？[B3 的外掛與市集](../resources/coding-agent-reference.md#54--plugins-與-marketplaces)介紹了另一種分享方式。
 
 ---
 

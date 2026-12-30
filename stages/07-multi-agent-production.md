@@ -163,7 +163,7 @@ Eval 可以讓 Loop 重試、讓 Graph 換路，或要求 Harness 停止。把 H
 | 元件 | 白話解釋 | 上線前要問 |
 |:---|:---|:---|
 | **1. Orchestration／Run loop** | 決定下一步做什麼 | 誰開始、誰停止、交接失敗怎麼辦？ |
-| **2. Tool／Permission boundary** | 只給它需要的鑰匙 | 哪些工具能讀、能寫、能刪？派 Subagent 前見 [B3 5.5 的三個檢查](05-claude-code-ecosystem.md#subagent-preflight-checks)。 |
+| **2. Tool／Permission boundary** | 只給它需要的鑰匙 | 哪些工具能讀、能寫、能刪？派 Subagent 前見 [B3 5.5 的三個檢查](../resources/coding-agent-reference.md#subagent-preflight-checks)。 |
 | **3. Context／State／Checkpoint** | 保存它現在做到哪裡 | 中斷後能不能從正確位置繼續？ |
 | **4. Retry／Recovery／Idempotency** | 跌倒能重來，又不會重複扣款 | 重試會不會重複寄信、付款或寫資料？ |
 | **5. Guardrail／Human approval** | 危險動作先問大人 | 哪些操作一定要人按核准？ |

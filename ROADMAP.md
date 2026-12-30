@@ -53,7 +53,7 @@
 ## ✅ 最近完成
 
 - 學習地圖從兩條路線變成三條，共用基礎多了 [Stage 3](stages/tools-and-skills.md)。
-- 路線 B 從 Stage 0 的三筆餐費出發，用同一個開源記帳本練習分類、處理退款和匯入範例帳單。到 [B4 做月報，對總額](tracks/cli/code-and-test.md)，再用明細核對月報。
+- 路線 B 改用同一個約飯網頁當例子。從 [B1](tracks/cli/A1-cli-intro.md) 的一個想法開始，到 [B5](tracks/cli/A3-cli-production.md) 交給朋友用。原本的記帳本留作選做。
 - B、C 共用多了兩頁：[邊界、Harness 與 Loop](stages/harness-and-loop.md)，和[挑錯與精簡規則](stages/review-and-trim.md)。
 - 教材的 22 張圖全部重畫，圖裡的例子和旁邊的練習一致。
 

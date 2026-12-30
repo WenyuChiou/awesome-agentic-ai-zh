@@ -25,7 +25,7 @@
 | 整理會議紀錄、信件和週報 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
 | 連上行事曆或雲端硬碟 | **路線 A** | [A2 連接與權限](./for-everyday-users.md#agent-permissions) |
 | 每週都做的事，串成一套流程 | **路線 A** | [A3 做成 Skill](./for-everyday-users.md#make-a-skill)，再到 [A4 串成流程](./for-everyday-users.md#build-a-workflow) |
-| 一次改很多份檔案，或改小工具 | **路線 B** | [B1 改記帳本](../tracks/cli/A1-cli-intro.md) |
+| 一次改很多份檔案，或改小工具 | **路線 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.md) |
 | 做一個同事也能用的工具 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md) |
 
 </div>

@@ -4,11 +4,11 @@
 
 > **這件事值得多找一個助手嗎？** 兩件事能分開做嗎？做完後，你看得出結果對不對嗎？如果還不確定，先看[適合留在原對話的四種情況](#什麼時候不該派子助手)。
 >
-> 📋 [B3 的 5.5](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) 介紹子助手（subagent）。這裡整理了 **15 個情境**。每個情境都會說明適合用哪個子助手、什麼時候用不到，並附上可以直接複製的提示詞（Prompt）。
+> 📋 [B3 的 5.5](coding-agent-reference.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) 介紹子助手（subagent）。這裡整理了 **15 個情境**。每個情境都會說明適合用哪個子助手、什麼時候用不到，並附上可以直接複製的提示詞（Prompt）。
 >
-> ⚠️ **第一次用子助手？** 先看 B3 5.5 的[派 Subagent 前的三個檢查](../stages/05-claude-code-ecosystem.md#subagent-preflight-checks)，把工具和回合數限制好再開始。
+> ⚠️ **第一次用子助手？** 先看 B3 5.5 的[派 Subagent 前的三個檢查](coding-agent-reference.md#subagent-preflight-checks)，把工具和回合數限制好再開始。
 >
-> **用別家助手？** Codex、Antigravity、Grok Build 和 Copilot 也能分工，做法見 [B3 的對照表](../stages/05-claude-code-ecosystem.md#ecosystems)。
+> **用別家助手？** Codex、Antigravity、Grok Build 和 Copilot 也能分工，做法見 [B3 的對照表](coding-agent-reference.md#ecosystems)。
 
 ---
 
@@ -57,7 +57,7 @@ suggested fix. Do not edit files.
 
 Claude 找不到它時，再重開一次 Claude Code。不想建檔案，就請 Claude 改派 `general-purpose`，提示詞照用。
 
-> 📌 每個內建子助手的用途，以[官方清單](https://code.claude.com/docs/en/sub-agents)為準。什麼工作值得分出去，看 [B3 的 5.5](../stages/05-claude-code-ecosystem.md#可派遣的-subagent-有哪些)。哪種任務用哪一個，看本頁最後的索引。
+> 📌 每個內建子助手的用途，以[官方清單](https://code.claude.com/docs/en/sub-agents)為準。什麼工作值得分出去，看 [B3 的 5.5](coding-agent-reference.md#可派遣的-subagent-有哪些)。哪種任務用哪一個，看本頁最後的索引。
 
 > 💡 **Claude 列出的名稱跟這一頁不一樣？** 可能是你裝了外掛，或 Claude Code 的版本不同。找用途最接近的來用就好。例如沒有 `Explore`，用 `general-purpose` 也能找檔案。
 
@@ -409,7 +409,7 @@ React Hook Form + Zod>. Include: component code, validation schema,
 
 ## 接下來
 
-- **想弄懂子助手、Skill 和 MCP 差在哪裡** → [B3 的 5.5](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能)
+- **想弄懂子助手、Skill 和 MCP 差在哪裡** → [B3 的 5.5](coding-agent-reference.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能)
 - **想自己寫子助手、讓幾個分工，或找出問題** → [子助手進階使用](./subagent-advanced.md)
 - **想看子助手跟其他 Agent 做法的差別** → [Agent 工具怎麼分](./agent-paradigms.md#subagent--在-agent-runtime-裡再-spawn-agent)
 - **查名詞** → [名詞表的 Subagent](./glossary.md#subagent子助手)
