@@ -284,13 +284,14 @@ git commit -m "Buy food that is not at home"
 <details markdown="1">
 <summary>走路线 C？拿掉 <code>RULES</code> 的一句试试看</summary>
 
-规则就写在 [C2](06-memory-rag.zh-Hans.md#stage6-museum) 的 `my_search.py` 里，做这三步就好。
+规则就写在 [C2](06-memory-rag.zh-Hans.md#stage6-museum) 的 `my_search.py` 里。先在最下面多加一题，前面空 4 格：`answer("在星光馆弄丢东西，去哪里找？")`。
 
-1. 拿掉“只看下面的公告。”这一句，跑 `python my_search.py`，看两题的答案有没有变。
-2. 放回去，换成拿掉最后一句“公告没提到，……不要猜。”，再跑一次。
-3. 全部放回去。C4 会用到这份规则。
+1. 跑 `python my_search.py`，记下三题的答案。
+2. 拿掉“只看下面的公告。”，再跑一次，哪几题变了？
+3. 放回去，换成拿掉最后一句“公告没提到，……不要猜。”，再跑一次。
+4. 全部放回去。C4 会用到这份规则。
 
-实际试过，第一句拿掉没差。拿掉最后一句，关门时间就答错了。只看两题不太够，[C4](07-multi-agent-production.zh-Hans.md) 会用六题一起看。
+实际试过，少了第一句，开门时间那题变成“公告没写”。少了最后一句，弄丢东西那题说可以寄存行李，根本没回答到。少问那一题，就看不出来。[C4](07-multi-agent-production.zh-Hans.md) 会用六题一起看。
 
 </details>
 

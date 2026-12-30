@@ -29,7 +29,7 @@ def failed(number):
 
 
 def test_the_same_score_can_hide_a_different_mistake():
-    assert failed(0) == ["星光馆周日有导览吗？"]
+    assert failed(0) == ["可以坐地铁去月河馆吗？"]
     assert "在星光馆弄丢东西，去哪里找？" in failed(1)
     assert failed(2) == []
     assert set(SAID) <= {case["问题"] for case in CASES}
