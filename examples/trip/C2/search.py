@@ -26,6 +26,8 @@ def load_chunks(folder=Path(__file__).parent / "notices"):
     chunks = []
     for file in sorted(folder.glob("*.md")):
         name, *parts = file.read_text(encoding="utf-8").split("\n## ")
+        if not name.startswith("# "):
+            sys.exit(f"{file.name} 的第一行要寫公告名稱，例如 # 星光館參觀公告")
         chunks += [name.strip("# \n") + "｜" + part.strip() for part in parts]
     return chunks
 

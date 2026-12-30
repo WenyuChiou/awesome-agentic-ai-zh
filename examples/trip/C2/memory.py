@@ -18,7 +18,8 @@ FILE = Path(__file__).parent / "my_memory.json"
 
 
 def load():
-    return json.loads(FILE.read_text(encoding="utf-8")) if FILE.exists() else []
+    text = FILE.read_text(encoding="utf-8").strip() if FILE.exists() else ""
+    return json.loads(text or "[]")  # 還沒有檔案，或內容被清空，都當作沒記過
 
 
 def save(notes):
@@ -45,7 +46,9 @@ def forget(number):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] == "forget" and sys.argv[2].isdigit():
+    if len(sys.argv) > 1:
+        if sys.argv[1] != "forget" or len(sys.argv) != 3 or not sys.argv[2].isdigit():
+            sys.exit("要刪除，請寫第幾筆，例如 python memory.py forget 1")
         try:
             print("刪掉了：", forget(int(sys.argv[2])))
         except ValueError as problem:

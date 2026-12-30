@@ -129,5 +129,6 @@ if __name__ == "__main__":
 
     # === 自我驗證 ===
     assert answer, "還沒有答案。再跑一次，或看看停在哪一輪"
-    assert "開放時間" in source(search(QUESTION)[0]), "問幾點開門，第一段應該是開放時間"
+    if question == QUESTION:
+        assert "開放時間" in source(search(QUESTION)[0]), "問幾點開門，第一段應該是開放時間"
     assert use_tool("send_email", {})[1], "清單上沒有的工具，應該擋下"

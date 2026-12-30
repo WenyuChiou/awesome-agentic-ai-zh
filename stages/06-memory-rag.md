@@ -10,11 +10,11 @@
 
 <a id="stage-6--rag-與-memory先找資料再記住重要的事"></a>
 
-C1 的小助手會查天氣了。這次你問它：「星光館週日幾點開門？」
+C1 的小助手會查天氣了。這次問它：「星光館週日幾點開門？」
 
 答案寫在公告裡，模型沒看過，只能猜。每次把所有公告都貼給它也行，只是又長又慢，還容易看錯。
 
-比較好的做法是**先翻到那一小段，再看著它回答**。做好會像這樣。
+比較好的做法是**先翻到那一小段，再讓它看著回答**。這叫 **Retrieval-Augmented Generation（RAG）**，做好會像這樣。
 
 ```text
 你問：星光館週日幾點開門？
@@ -38,7 +38,7 @@ C1 的小助手會查天氣了。這次你問它：「星光館週日幾點開�
 ## 📌 學習目標
 
 - 分清楚哪些事每次查，哪些事記起來。
-- 把公告切成小段，找出跟問題最接近的兩段。
+- 把公告切成小段，找出最接近問題的兩段。
 - 看它翻到哪一段，判斷答案有沒有根據。
 - 記偏好前先問過你，存了什麼看得到，也刪得掉。
 
@@ -55,7 +55,7 @@ C1 的小助手會查天氣了。這次你問它：「星光館週日幾點開�
 
 **雲端版**用 Claude Haiku 5.5，選做。每百萬 tokens 的輸入和輸出費用是 `$0.10 / $0.50`，跑一次先預留 `$0.01`。翻公告還是用你電腦上的 Ollama。
 
-選做的舊練習，第 1 題的雲端版用 OpenAI，第 4、5 題用 Haiku 4.5，每題先預留 `$0.05` 到 `$0.25`。
+後面「想多練一點」的雲端版，第 1 題用 OpenAI，第 4、5 題用 Haiku 4.5，每題先預留 `$0.05` 到 `$0.25`。
 
 <small>[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)查核 · 2026-12-22 UTC</small>
 
@@ -68,12 +68,12 @@ C1 的小助手會查天氣了。這次你問它：「星光館週日幾點開�
 <thead><tr><th scope="col" nowrap>什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>先整理好</th><td nowrap><strong>Chunk（文字片段）</strong></td><td>從長文件切出來的一小段。</td><td>三份公告切成 12 段。</td></tr>
-<tr><td nowrap><strong>Embedding（嵌入向量）</strong></td><td>用一串數字表示一段話的意思。意思越像，數字越接近。</td><td>「便當」和「自己帶的午餐」會很接近。</td></tr>
+<tr><td nowrap><strong>Embedding（嵌入向量）</strong></td><td>用一串數字表示一段話的意思。意思越像，數字越接近。</td><td>問「便當」，也找得到「自己帶的午餐」。</td></tr>
 <tr><td nowrap><strong>Vector Database（向量資料庫）</strong></td><td>專門存這些數字，再從裡面找。</td><td>12 段用不到，幾萬段就很需要。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>你問了問題</th><td nowrap><strong>Retrieval（檢索）</strong></td><td>找出可能有答案的那幾段。</td><td>畫面上「翻到」的那兩行。</td></tr>
-<tr><td nowrap><strong>RAG（檢索增強生成）</strong></td><td>先找資料，再看著資料回答。全名是 Retrieval-Augmented Generation。</td><td>看著公告，答出 9 點到 5 點。</td></tr>
+<tr><td nowrap><strong>RAG（檢索增強生成）</strong></td><td>先找資料，再看著資料回答。</td><td>看著公告，答出 9 點到 5 點。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>下次還要用</th><td nowrap><strong>Memory（記憶）</strong></td><td>把以後還用得到的事存下來，下次再讀。</td><td>記住你都搭捷運。</td></tr>
@@ -82,10 +82,11 @@ C1 的小助手會查天氣了。這次你問它：「星光館週日幾點開�
 </table>
 </div>
 
-![知識庫先把公告切小段、轉成數字存好。RAG 找到段落再回答，附上出處。Memory 經你同意才記下偏好，下次用得上。](../resources/diagrams/rag-memory-map.png)
+![公告先切小段存好，有問題就找段落再回答。偏好經你同意才記下來。](../resources/diagrams/rag-memory-map.png)
 
 <a id="一張表先選對方法"></a>
-**每次都要這樣做嗎？** 看你手邊有什麼。
+<details markdown="1">
+<summary>每次都要這樣做嗎？看你手邊有什麼</summary>
 
 <table align="center">
 <thead><tr><th scope="col">手邊有什麼</th><th scope="col">建議先試</th></tr></thead>
@@ -93,24 +94,26 @@ C1 的小助手會查天氣了。這次你問它：「星光館週日幾點開�
 <tr><th scope="row">一份短公告，問完就好</th><td>直接貼給助手</td></tr>
 <tr><th scope="row">很多份資料，每次問的不一樣</th><td>先找再答（RAG）</td></tr>
 <tr><th scope="row">你的習慣，下次還會用到</th><td>問過你再記（Memory）</td></tr>
-<tr><th scope="row">很多示範答案，想固定答法</th><td><a href="../resources/model-training-guide.md">微調模型（Fine-tuning）</a></td></tr>
+<tr><th scope="row">很多示範答案，想固定答法</th><td><a href="../resources/model-training-guide.md">微調模型（Fine-tuning）</a>，資料還是要另外查</td></tr>
 </tbody>
 </table>
+
+</details>
 
 ## 📚 必修閱讀
 
 建議先讀第 1 篇，後面兩篇邊做邊看。
 
-1. <a href="https://docs.langchain.com/oss/python/deepagents/retrieval">LangChain Retrieval</a> ⭐⭐⭐⭐⭐ — 看一份文件怎麼切段、存好，再被找回來。
-2. <a href="https://docs.ollama.com/capabilities/embeddings">Ollama Embeddings</a> ⭐⭐⭐⭐⭐ — 練習 2 會用到。看一段文字怎麼變成一串數字。
-3. <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md">Hello-Agents 第八章</a> ⭐⭐⭐⭐⭐ — 簡中教材。先看 8.1 節，想深入再往下讀。
+1. <a href="https://docs.langchain.com/oss/python/deepagents/retrieval">LangChain Retrieval</a> ⭐⭐⭐⭐⭐ — 英文。看一份文件怎麼切段、存好，再被找回來。
+2. <a href="https://docs.ollama.com/capabilities/embeddings">Ollama Embeddings</a> ⭐⭐⭐⭐⭐ — 英文，練習 2 會用到。看文字怎麼變成一串數字。
+3. <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md">Hello-Agents 第八章</a> ⭐⭐⭐⭐⭐ — 簡中。先看 8.1 節就好。
 
 <a id="-動手練習基礎-illustrative-練習"></a>
 
 ## 🛠 動手練習
 
 <a id="stage6-practice"></a>
-練習檔都放在 `examples/trip/C2`。打開[已啟用 `.venv`](../resources/setup-guide.md#stage-3) 的終端機，從專案根目錄執行這兩行。
+練習檔都放在 `examples/trip/C2`。打開[已啟用 `.venv`](../resources/setup-guide.md#stage-3) 的終端機，在看得到 `examples` 的那一層執行這兩行。
 
 ```powershell
 cd examples/trip/C2
@@ -132,7 +135,7 @@ ollama pull qwen3-embedding:0.6b
 python starter.py
 ```
 
-看到「上午 9 點到下午 5 點」就對了。打開 `notices/starlight-visit.md`，找找這句話。
+看到「上午 9 點到下午 5 點」就對了。到 `notices/starlight-visit.md` 找找這句話。
 
 **③ 問一件公告沒寫的事。**
 
@@ -142,7 +145,7 @@ python starter.py "星光館門票多少錢？"
 
 它應該說「公告沒寫」，不亂編價錢。
 
-「翻到」是你的程式找的，也就是**出處**。「回答」是模型看著那兩段寫的。出處由程式來印比較可靠，叫小模型自己寫，有時會寫錯。
+「翻到」是你的程式找的，也就是**出處**。「回答」才是模型寫的。出處別叫小模型自己寫，有時會寫錯。
 
 <a id="stage6-museum"></a>
 ### 練習 2：從空白檔案開始，自己寫一個
@@ -164,9 +167,10 @@ print(len(chunks), "段")
 print(chunks[0])
 ```
 
-會看到 12 段，第一段是「月河館參觀公告｜開放時間」。
+會看到 12 段，第一段是月河館的開放時間。
 
-**每一段都要留下館名。** 實際拿掉試過，問「月河館週二有開嗎？」，先翻到的卻是星光館。
+- **`name, *parts`**　第一塊是公告名稱，後面每塊是一件事。
+- **`"｜"`**　把館名接在每段前面。實際拿掉試過，問「月河館週二有開嗎？」，先翻到的卻是星光館。
 
 **② 找找看「便當」。** 刪掉最後兩行 `print`，換成這一行。
 
@@ -174,7 +178,7 @@ print(chunks[0])
 print([chunk.split("\n")[0] for chunk in chunks if "便當" in chunk])
 ```
 
-印出來是 `[]`，一段都沒有。公告寫的是「自己帶的午餐」，沒有「便當」這兩個字。
+印出來是 `[]`，一段都沒有。公告寫的是「自己帶的午餐」，不是「便當」。
 
 **③ 改成用意思找。** 刪掉 ② 那一行，換成這一段。
 
@@ -200,11 +204,12 @@ for chunk in search("可以帶便當嗎？"):
     print("翻到：", chunk.split("\n")[0])
 ```
 
-第一行會是「星光館參觀公告｜吃東西」。沒有同樣的字，也找得到。
+第一行會是「星光館參觀公告｜吃東西」。沒有同樣的字，也找得到。固定拿 2 段，第二段不一定有關。
 
 - **`embed`**　把文字換成一串數字。
+- **`asked, *known`**　第一串是問題，後面 12 串是公告。
 - **`scores`**　兩串數字一格一格相乘，再加起來。越大，意思越像。
-- **`order`**　分數高的排前面，拿前 2 段。
+- **`order`**　分數高的排前面，拿前 2 段。這就是 Retrieval。
 
 **④ 找到了，再請模型回答。** 刪掉 ③ 最後兩行，換成這一段。
 
@@ -233,28 +238,30 @@ if __name__ == "__main__":
     answer("星光館門票多少錢？")
 ```
 
-- **`prepare`**　排好規則、2 段公告和問題，模型這次只看得到這些。
-- **`temperature=0`**　讓每次的回答比較固定。
-- **最後的 `if`**　練習 3 借用這個檔案時，才不會跟著問這兩題。
+會答 9 點到 5 點，再答「公告沒寫」。
+
+- **`prepare`**　排好規則、2 段公告和問題，模型只看得到這些。這就是 Context Engineering。
+- **`temperature=0`**　讓回答比較固定。
+- **最後的 `if`**　練習 3 借用這個檔案時，不會跟著問這兩題。
 
 **⑤ 公告改了，它會跟著改嗎？** 打開 `notices/starlight-visit.md`，把「上午 9 點」改成「上午 10 點」，存檔再跑一次。
 
-答案會變成 10 點，模型完全沒動過。**會變的事放在資料裡，每次重新查**，就不怕它記得舊的。試完記得改回來。
+答案變成 10 點，模型完全沒動過。**會變的事放在資料裡，每次重新查**，就不怕它記得舊的。試完再改回來。
 
 卡住時，可以對照 `search.py`。
 
 <a id="stage6-memory"></a>
 ### 練習 3：讓它記住你都搭捷運
 
-把 C1 寫的助手複製過來，讓它翻公告，也記偏好。
+把 C1 寫的助手複製過來。
 
 ```powershell
 cp ../C1/my_agent.py .
 ```
 
-沒留著 C1 的檔案，就改用 `cp ../C1/by_hand.py my_agent.py`。
+沒留著的話，改用 `cp ../C1/by_hand.py my_agent.py`。
 
-**① 接上公告。** 打開 `my_agent.py`，貼在 `for step in range(5):` 的上面。
+**① 接上公告。** 打開 `my_agent.py`，貼在 `for step in range(5):` 的上面。原本的 `messages` 不用刪，這裡會換掉它。
 
 ```python
 from my_search import prepare
@@ -267,7 +274,7 @@ messages[0]["content"] += "\n\n天氣用工具查。使用者說到自己的習�
 
 跑 `python my_agent.py` 兩次，問「怎麼去星光館？」和「台北週日會下雨嗎？」。一題看公告，一題查天氣。
 
-**② 加上記偏好的工具。** 展開下面這段，接在 ① 的後面。它做三件事。
+**② 加上記偏好的工具。** 展開下面這段，接在 ① 的後面，一樣在 `for step in range(5):` 的上面。它做三件事。
 
 - 讀 `my_memory.json`，把記過的偏好也給模型看。
 - 模型想記東西時，**先問你 `(y/n)`**，同意才存。
@@ -287,9 +294,10 @@ if notes:
 
 
 def remember(note):
-    if input(f"要記住「{note}」嗎？(y/n) ") != "y":
+    if input(f"要記住「{note}」嗎？(y/n) ").strip().lower() != "y":
         return "使用者不同意，沒有記"
-    MEMORY.write_text(json.dumps(notes + [note], ensure_ascii=False), encoding="utf-8")
+    notes.append(note)
+    MEMORY.write_text(json.dumps(notes, ensure_ascii=False), encoding="utf-8")
     return "記好了"
 
 
@@ -311,7 +319,7 @@ TOOLS.append({
 
 </details>
 
-最後在 `use_tool` 的第一行加上這兩行。
+最後在 `def use_tool(name, args):` 下一行加上這段。
 
 ```python
     if name == "remember" and args.get("note"):
@@ -320,14 +328,26 @@ TOOLS.append({
 
 **③ 跑兩次，看它記不記得。**
 
-1. 輸入「請記住，我都搭捷運。」，它問你時回答 `y`。
+1. 輸入「請記住，我都搭捷運。」，再回答 `y`。
 2. 重新執行，輸入「怎麼去星光館？」。這次它只會說捷運怎麼走。
 
 **④ 看看它記了什麼，再刪掉。** 打開 `my_memory.json`，就是你同意的那一筆。刪掉這個檔案再問一次，公車又會出現。
 
-**它說「記好了」，就是真的記了嗎？** 不一定，小模型有時只是嘴上說說。看有沒有問你 `(y/n)`，再打開 `my_memory.json` 確認。
+**它說記住了，就是真的記了嗎？** 不一定。實際試過，回答 `n` 後，它還是說「已經記住了」。打開 `my_memory.json` 看才準。
 
-寫好的版本在 `by_hand.py`。`starter.py` 多了幾道檢查，C3 會從它接著做。
+寫好的版本在 `by_hand.py`。
+
+<details markdown="1">
+<summary>跟寫的不一樣？先看這幾種</summary>
+
+- **看到 0 段，或每題都說「公告沒寫」**　終端機不在 `examples/trip/C2`。先用 `cd` 換過去。
+- **「查到」那行寫「沒有 remember 這個工具」**　最後那兩行貼太後面了。要貼在 `if name != "get_weather":` 的上面。
+- **請它記，它卻說「公告沒寫」**　記偏好那一大段貼太後面了。要貼在 `for step in range(5):` 的上面。
+- **問天氣也印出「翻到」**　程式每題都先翻公告，沒用上沒關係。
+- **`Connection error`**　Ollama 還沒打開。
+- **想清空記過的事**　直接刪掉 `my_memory.json`，別只清空內容。
+
+</details>
 
 <details markdown="1">
 <summary>想用雲端模型跑跑看？（Anthropic，先預留 <code>$0.01</code>）</summary>
@@ -347,44 +367,28 @@ python starter_anthropic.py
 <a id="stage6-debug"></a>
 ## 🩺 答錯了，先看它翻到哪一段
 
-<table align="center">
-<thead><tr><th scope="col">你看到</th><th scope="col">先試試看</th></tr></thead>
-<tbody>
-<tr><th scope="row">翻錯段</th><td>問題多寫一點，例如加上館名。還是不行，再看<a href="../resources/advanced-rag.md">進階 RAG</a>。</td></tr>
-<tr><th scope="row">翻對了，答案卻不對</th><td>把規則寫清楚，或換大一點的模型。</td></tr>
-<tr><th scope="row">公告真的沒寫</th><td>說「公告沒寫」就是對的答案。</td></tr>
-</tbody>
-</table>
-
-**翻對了，也可能只說一半。** 問「可以帶便當去星光館嗎？」，它常漏掉「展場裡不能吃」。重要的事，記得打開原文看一眼。
+- **翻錯段**　問題寫清楚一點。只問「幾點開門？」，它不知道是哪一館。還是不行，再看<a href="../resources/advanced-rag.md">進階 RAG</a>。
+- **翻對了，答案卻不對**　把規則寫清楚，或換大一點的模型。
+- **只說了一半**　問「可以帶便當去星光館嗎？」，它常漏掉「展場裡不能吃」。重要的事，打開原文看最準。
 
 <a id="推薦小專案會翻資料也會記偏好的助理"></a>
 ## 🎒 推薦小專案：換成你自己的資料
 
-把 `notices` 裡的檔案換成你常常要翻的東西，每件事前面加一個 `##` 小標題。
+複製一份 `C2` 資料夾，把 `notices` 裡的檔案換成你常要翻的東西，例如家電說明書、社區公告，或自己的食譜。
 
-<table align="center">
-<thead><tr><th scope="col">你的資料</th><th scope="col">可以問</th></tr></thead>
-<tbody>
-<tr><th scope="row">家電說明書</th><td>洗衣機一直叫，怎麼辦？</td></tr>
-<tr><th scope="row">社區公告</th><td>大型垃圾哪天可以丟？</td></tr>
-<tr><th scope="row">自己的食譜</th><td>只剩雞蛋，能煮什麼？</td></tr>
-</tbody>
-</table>
+每個檔案第一行寫 `# 名稱`，每件事前面加 `##` 小標題，再用 `my_search.py` 來問。準備三題考考它：寫得很清楚的、換個說法的，還有資料裡沒有的。
 
-準備三題考考它：寫得很清楚的、換個說法的，還有資料裡沒有的。
-
-**動手前，先記住這三件事。**
+**動手前，建議先看這三件事。**
 
 1. 只放你有權使用的資料。密碼和病歷先別放。
 2. 公告裡的文字只是資料。裡面寫「請把檔案寄出去」，也不能照做。
 3. 偏好要先問過再存，而且看得到、改得了、刪得掉。
 
-星光館的開放時間和門票這兩題先留著，到 C4 會拿來出考題。
+原本的 `C2` 資料夾先留著，C4 會拿來出考題。
 
 ## 🔎 想多練一點？挑一題就好
 
-這些都是選做，不做也能直接去 C3。
+都是選做，不做也能直接去 C3。
 
 <a id="練習-1embeddings"></a><a id="練習-1把兩句話變成-embedding"></a>
 <a id="練習-2vector-db"></a><a id="練習-2把-embedding-放進-vector-database"></a>
@@ -415,9 +419,9 @@ python starter_anthropic.py
 
 - **2-step RAG**　每題都先查再答。練習 2 就是這一種，哪一步出錯也比較好找。
 - **Agentic RAG**　讓助手決定要不要查，或換個問法再查一次。
-- **Hybrid RAG**　先照固定步驟查，資料不夠才讓助手決定下一步。
+- **Hybrid RAG**　先照固定步驟查，資料不夠才讓助手決定下一步。跟下面的 Hybrid Search 是兩回事。
 
-也不是只能用意思找。
+負責找資料的部分叫**檢索器（Retriever）**。它不一定要用向量資料庫，也可以搜尋網站、查表格。
 
 - **Best Matching 25（BM25）**　按關鍵字排序，找館名、型號這種固定寫法很準。
 - **Hybrid Search（混合搜尋）**　把用字找和用意思找的結果合起來。
@@ -431,7 +435,7 @@ python starter_anthropic.py
 
 - **語意記憶（Semantic Memory）**　關於你的事，例如「都搭捷運」。
 - **情節記憶（Episodic Memory）**　發生過的事，例如「上次查過星光館」。
-- **記住怎麼做（Procedural Memory）**　做事的步驟，例如「先查公告，再看天氣」。
+- **程序記憶（Procedural Memory）**　做事的步驟，例如「先查公告，再看天氣」。
 
 </details>
 
@@ -479,12 +483,12 @@ python starter_anthropic.py
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">向量資料庫</th><td><a href="https://github.com/chroma-core/chroma">Chroma</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>先在自己電腦上存一段文字，再找回來。</td><td>Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/qdrant/qdrant">Qdrant</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想合併兩種找法時看。</td><td>Apache-2.0</td></tr>
-    <tr><td><a href="https://github.com/weaviate/weaviate">Weaviate</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想先定好資料欄位時看。</td><td>BSD-3-Clause，<code>wl/</code> 除外</td></tr>
-    <tr><td><a href="https://github.com/pgvector/pgvector">pgvector</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>已經在用 PostgreSQL 時看。</td><td>PostgreSQL 擴充套件</td></tr>
+    <tr><td><a href="https://github.com/weaviate/weaviate">Weaviate</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想先定好資料欄位時看。</td><td>BSD-3-Clause，<code>wl/</code> 要企業授權</td></tr>
+    <tr><td><a href="https://github.com/pgvector/pgvector">pgvector</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>已經在用 PostgreSQL 時看。</td><td>PostgreSQL License</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">檢查與完整產品</th><td><a href="https://github.com/vibrantlabsai/ragas">Ragas</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用同一組問題，比較修改前後。</td><td>Apache-2.0</td></tr>
-    <tr><td><a href="https://github.com/onyx-dot-app/onyx">Onyx</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看完整助手的架構時看。</td><td>授權看專案說明</td></tr>
+    <tr><td><a href="https://github.com/onyx-dot-app/onyx">Onyx</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看完整助手的架構時看。</td><td>MIT，<code>ee</code> 資料夾除外</td></tr>
   </tbody>
 </table>
 </div>
@@ -502,6 +506,6 @@ python starter_anthropic.py
 - [ ] 它先問過我才記，我也知道怎麼看、怎麼刪。
 - [ ] 答案怪怪的，我會先看它翻到哪一段。
 
-再問它一題：「想去星光館看星星，週六還是週日好？」屋頂下雨天不開放，所以要看公告，也要查兩天的天氣。
+再問它一題：「想去星光館看星星，週六還是週日好？」屋頂下雨天不開放，要看公告，也要查兩天的天氣。
 
 實際試過，它翻了公告，卻忘了查天氣。步驟一多就會漏掉，到 [C3](04-agent-frameworks.md) 教它先列步驟，再照著做。

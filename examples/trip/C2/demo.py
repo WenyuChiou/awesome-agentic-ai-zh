@@ -36,10 +36,11 @@ def says(text):
     return Obj(content=text, tool_calls=None)
 
 
-HOURS, STARS, WAY = "星光館參觀公告｜開放時間", "星光館參觀公告｜屋頂星空台", "星光館參觀公告｜怎麼去"
+HOURS, STARS = "星光館參觀公告｜開放時間", "星光館參觀公告｜屋頂星空台"
+WAY, FOOD = "星光館參觀公告｜怎麼去", "星光館參觀公告｜吃東西"
 SCRIPTS = {
     "1": (QUESTION, pages(HOURS, STARS), [says("星光館週日開放時間是上午 9 點到下午 5 點。")]),
-    "2": ("星光館門票多少錢？", pages(HOURS, STARS), [says("公告沒寫")]),
+    "2": ("星光館門票多少錢？", pages(HOURS, FOOD), [says("公告沒寫")]),
     "3": ("請記住，我都搭捷運。", pages(WAY), [wants("remember", note="都搭捷運"), says("好，下次只說捷運怎麼走。")]),
 }
 

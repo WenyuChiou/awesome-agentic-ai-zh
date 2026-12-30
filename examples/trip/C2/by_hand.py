@@ -67,9 +67,10 @@ if notes:
 
 
 def remember(note):
-    if input(f"要記住「{note}」嗎？(y/n) ") != "y":
+    if input(f"要記住「{note}」嗎？(y/n) ").strip().lower() != "y":
         return "使用者不同意，沒有記"
-    MEMORY.write_text(json.dumps(notes + [note], ensure_ascii=False), encoding="utf-8")
+    notes.append(note)
+    MEMORY.write_text(json.dumps(notes, ensure_ascii=False), encoding="utf-8")
     return "記好了"
 
 

@@ -68,6 +68,15 @@ def test_a_preference_is_saved_only_after_yes():
             assert ("記好了" in result) == (reply == "y")
 
 
+def test_two_preferences_are_both_kept_and_an_empty_file_is_fine():
+    with my_answer(" Y "):
+        for note in ("都搭捷運", "不吃辣"):
+            use_tool("remember", {"note": note})
+        assert memory.load() == ["都搭捷運", "不吃辣"]
+        memory.FILE.write_text("", encoding="utf-8")
+        assert memory.load() == []
+
+
 def test_the_next_question_uses_the_preference_and_forget_removes_it():
     question, find, _ = SCRIPTS["1"]
     with my_answer("n", notes=["都搭捷運"]):

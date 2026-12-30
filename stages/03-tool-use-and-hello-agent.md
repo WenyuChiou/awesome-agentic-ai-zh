@@ -302,7 +302,7 @@ python demo.py 3
 
 > **答案看起來很順，就是對的嗎？** 如果在 `day` 的說明裡加上 `"enum": ["週六", "週日"]`，它就只能選這兩天。這時再問週五，`qwen2.5:3b` 試了 4 次都改查週六，也沒說自己換了日子。所以先看它查了哪一天，再看答案。
 
-寫好的版本在 `by_hand.py`，卡住時可以對照。`starter.py` 多了幾道檢查，C2 會從它接著做。
+寫好的版本在 `by_hand.py`，卡住時可以對照。你的 `my_agent.py` 先留著，C2 會接著用。
 
 <details markdown="1">
 <summary>想用雲端模型跑跑看？（Anthropic，先預留 <code>$0.01</code>）</summary>
