@@ -95,7 +95,7 @@
 
 <a id="track-a使用-cli-agent-把工作做完"></a><a id="track-b用-coding-agent-开发"></a><a id="-路线-b用-coding-agent-开发"></a>
 ### <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> 路线 B：用 Coding Agent
-**Coding Agent** 能读档、改文件、运行指令。从 [B1](tracks/cli/A1-cli-intro.zh-Hans.md) 开始，你会把一个开源记账本改成报销工具。做好后，关掉助手也能用。
+**Coding Agent** 能读取和修改文件、执行命令。从 [B1](tracks/cli/A1-cli-intro.zh-Hans.md) 开始，你会把一个开源记账本改成报销工具。做好后，关掉助手也能用。
 
 <details class="readme-fold" markdown="1">
 <summary>看 B1–B5 各章学什么</summary>

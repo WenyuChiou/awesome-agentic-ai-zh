@@ -25,7 +25,7 @@
 - `bills/A.csv` 和 `B.csv` 列顺序不同。练习只支持这两种格式、整数金额、没有引号或逗号的项目名称。每笔交易的编号在练习包内唯一。
 - `another.csv` 是另一笔早餐。`missing.csv` 故意少了日期。
 - `check-ledger/SKILL.md` 给助手核对用。打开网页不会启动助手。
-- B3 选做时，只让 `ledger-bills` 读取 `demo/inbox` 里的两份模拟账单。用 `demo/private.txt` 确认这条连接拒绝读取外面的测试档。其他工具的权限要另外查。
+- B3 选做时，只让 `ledger-bills` 读取 `demo/inbox` 里的两份模拟账单。用 `demo/private.txt` 确认这条连接拒绝读取外面的测试文件。其他工具的权限要另外查。
 - B4 的 `lab/index.html` 故意把一月的报销项目算进二月。可以复制一份练习修正，再跟 `B4/index.html` 对照。
 
 ## 想改进这份开源示例？

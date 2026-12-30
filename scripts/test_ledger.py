@@ -198,6 +198,8 @@ def test_reference_license_has_a_visible_scoped_date(chapter, project, license_i
         dates.add(date[1])
         if project == "Firefly III":
             assert f"verified_on={date[1]}; scope=firefly-iii-license;" in text
+            note = {"": "傳染性開源", ".zh-Hans": "传染性开源", ".en": "copyleft"}[suffix]
+            assert note in after_link[0]
     assert len(dates) == 1
 
 
@@ -230,3 +232,9 @@ def test_shared_reading_links_explain_what_to_look_for(suffix):
         links = re.findall(r"^\d+\. \[.+?\]\([^)]+\)(.*)$", reading, re.M)
         assert len(links) == expected and all(note.strip() for note in links)
         assert "<details" not in reading
+
+
+def test_simplified_chinese_ledger_uses_clear_file_terms():
+    for stem in ("README", CHAPTERS[2], "examples/ledger/README"):
+        text = (ROOT / f"{stem}.zh-Hans.md").read_text(encoding="utf-8")
+        assert not re.search(r"测试档|读档|模拟档|练习档", text), stem

@@ -30,7 +30,7 @@ Use [B4](code-and-test.en.md#ledger-b4). Import A and B if February is missing (
 
 ## Try a second breakfast
 
-A **backup** saves your entries. **Restore** reads them back. See the [samples](../../examples/ledger/README.en.md).
+A **backup** saves entries. **Restore** reloads them. [Samples](../../examples/ledger/README.en.md).
 
 ```text
 Edit only index.html.
@@ -61,13 +61,13 @@ anything untested.
 
 ## Hand it to someone else
 
-Share `index.html`, `LICENSE`, samples and instructions. Omit personal data and backups.
+Share `index.html`, `LICENSE`, samples and instructions. No private data or backups.
 
-Without AI, can a colleague import, download January claims (**210**) and restore from a full backup? The claim list alone won’t restore the app.
+Without AI, can a peer import, download January claims (**210**) and restore? Use the full backup.
 
 <a id="borrow-accounts"></a>
 
-Try Excel export or explore accounts in [Firefly III](https://github.com/firefly-iii/firefly-iii). Check its AGPL-3.0 license before reusing code. [Resources](#b5-resources) · [Finish](#b5-check)
+Try Excel export or explore [Firefly III](https://github.com/firefly-iii/firefly-iii) accounts. AGPL-3.0 license (copyleft) — derivative products that ship modifications must follow the terms. [Resources](#b5-resources) · [Finish](#b5-check)
 
 <small>Firefly III license checked · 2026-12-30 UTC</small>
 

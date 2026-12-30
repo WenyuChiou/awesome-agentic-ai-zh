@@ -134,6 +134,8 @@ _FULL_SIZE_LABELS = {
     "zh-Hans": "打开原图（新标签页）",
 }
 # On a phone the words in a picture stay readable because it keeps its width and slides sideways.
+_LEDGER_ZOOM_LABELS = {"zh-TW": "放大閱讀", "zh-Hans": "放大阅读", "en": "Zoom in"}
+_LEDGER_DIAGRAM = re.compile(r"ledger-(?:roadmap|tools|team|checks)(?:\.en|\.zh-Hans)?\.png")
 _SWIPE_LABELS = {
     "zh-TW": "左右滑動，看完整張圖",
     "en": "Swipe sideways to see it all",
@@ -622,8 +624,13 @@ def enhance_diagram_html(content: str, *, locale: str) -> str:
         alt = _attribute(image, "alt") or "diagram"
         aria_label = html_lib.escape(f"{label}: {alt}", quote=True)
         swipe = _SWIPE_LABELS.get(locale, _SWIPE_LABELS["zh-TW"])
+        zoom = ""
+        if _LEDGER_DIAGRAM.fullmatch(basename):
+            zoom_label = _LEDGER_ZOOM_LABELS.get(locale, _LEDGER_ZOOM_LABELS["zh-TW"])
+            zoom = f'<label class="aaz-diagram__zoom"><input type="checkbox"> {zoom_label}</label>\n'
         return (
             '<figure class="aaz-diagram">\n'
+            f'{zoom}'
             f'<a class="aaz-diagram__image-link" href="{src}" target="_blank" '
             f'rel="noopener" aria-label="{aria_label}">{image}</a>\n'
             f'<figcaption class="aaz-diagram__caption"><span class="aaz-diagram__swipe">{swipe}</span>'

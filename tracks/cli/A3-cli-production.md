@@ -67,7 +67,7 @@
 
 <a id="borrow-accounts"></a>
 
-想自己加功能？可以試著匯出 Excel，或參考 [Firefly III](https://github.com/firefly-iii/firefly-iii) 怎麼分帳戶。這裡只看設計，若要沿用程式碼，建議先讀 AGPL-3.0 授權條款。[精選資源](#b5-resources) · [完成條件](#b5-check)
+想加 Excel 匯出或分帳戶？可以參考 [Firefly III](https://github.com/firefly-iii/firefly-iii) 的帳戶設計。AGPL-3.0 license（傳染性開源）— 修改後散布的衍生產品需遵守條款。[精選資源](#b5-resources) · [完成條件](#b5-check)
 
 <small>Firefly III 授權查核 · 2026-12-30 UTC</small>
 
