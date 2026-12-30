@@ -111,6 +111,33 @@ const layouts = {
   "dinner-roadmap": (b, t) => stations(b, t, ["edit", "rules", "integrate", "branches", "workflow", "package"]),
   // One trip helper all the way. Each stop fixes the trouble the last one left.
   "trip-roadmap": (b, t) => stations(b, t, ["weather", "magnifier", "workflow", "check", "package"]),
+  "trip-plan-flow": (b, t) => {
+    // Five stops with one step that repeats, then what the graph calls each part.
+    paper(b);
+    const y = 256, s = 48, x = [112, 306, 500, 694], end = 842;
+    b.lane(26, 134, 993, 260, "indigo", 24);
+    for (const i of [0, 1, 2]) b.line(`M${x[i] + s} ${y}H${x[i + 1] - s - 11}`, "indigo");
+    b.line(`M${x[1] + 24} ${y - s - 1}V194Q${x[1] + 24} 182 ${x[1] + 12} 182H${x[1] - 12}Q${x[1] - 24} 182 ${x[1] - 24} 194V${y - s - 11}`, "honey");
+    b.text(x[1], 146, 200, t.again, { size: 20.5, weight: 700, color: T.honey.ink });
+    ["rules", "magnifier", "edit", "you"].forEach((a, i) => { const tone = i === 3 ? "honey" : "indigo"; b.station(x[i], y, a, tone, { size: 96, art: i === 3 ? .84 : .76 }); b.label(x[i], y + 54, 200, t.steps[i][0], t.steps[i][1], tone, { size: 24, small: 20 }); });
+    for (const [to, turn, tone, a, words] of [[202, -12, "sage", "launch", t.yes], [330, 12, "rose", "stop", t.no]]) {
+      b.line(`M${x[3] + s} ${y}H757Q767 ${y} 767 ${y + turn}V${to - turn}Q767 ${to} 777 ${to}H${end - 47}`, tone);
+      b.station(end, to, a, tone, { size: 72 }); b.beside(end + 46, to, 132, words[0], words[1], tone, { size: 24, small: 20 });
+    }
+    t.parts.forEach(([head, en, note], i) => b.card(26 + i * 335, 412, 323, 154, ["package", "branches", "memory"][i], ["sage", "honey", "plum"][i], head, note, { art: 76, big: 25, small: 20.5, en }));
+  },
+  "trip-send-once": (b, t) => {
+    // The same power cut twice: without a number the friend gets two messages, with one only one.
+    paper(b);
+    t.rows.forEach(([name, steps, result], r) => {
+      const top = 132 + r * 222, y = top + 92, tone = ["rose", "sage"][r], x = [134, 372, 610, 872];
+      b.lane(26, top, 993, 206, tone, 24);
+      b.pill(134, top + 24, name, tone, { w: t.pill, h: 32, size: 20 });
+      for (const i of [0, 1, 2]) b.line(`M${x[i] + 41} ${y}H${x[i + 1] - 52}`, tone);
+      steps.forEach(([head, note], i) => { b.station(x[i], y, [["envelope", "bolt", "envelope"], ["tag", "bolt", "magnifier"]][r][i], tone, { size: 82, art: .78 }); b.label(x[i], y + 42, 226, head, note, tone, { size: 23, small: 20 }); });
+      b.station(x[3], y, ["fail", "check"][r], tone, { size: 82, art: .8 }); b.label(x[3], y + 42, 260, result[0], result[1], tone, { size: 24, small: 20 });
+    });
+  },
 
   "dinner-tools": (b, t) => {
     // Two kinds of tools on top, four ways to connect them below, easiest first.
@@ -234,41 +261,6 @@ const layouts = {
     for (const [at, head, note, tone] of [[y, t.pass, t.passNote, "green"], [low, t.full, t.fullNote, "orange"]])
       b.words.push(`<div style="left:844px;top:${at - 44}px;width:178px;height:88px;display:flex;flex-direction:column;justify-content:center"><b style="font-size:25px;line-height:1.3;color:${T[tone].ink}">${head}</b><span style="font-size:20.5px;line-height:1.32;margin-top:2px">${note}</span></div>`);
   },
-  // Two questions, four boxes. Start in the top left corner.
-  "agent-framework-choice-map": (b, t) => {
-    const w = 424, h = 172, x = [122, 595], y = [174, 388], tones = ["green", "blue", "orange", "purple"];
-    ["terminal", "robot"].forEach((art, i) => { b.icon(art, x[i] + t.headAt[i], 137, 40); b.text(x[i] + t.headAt[i] + 31, 121, 330, t.cols[i], { size: 24, weight: 700, color: NAVY, align: "left" }); });
-    t.rows.forEach((row, i) => b.words.push(`<div style="left:18px;top:${y[i]}px;width:96px;height:${h}px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;line-height:1.3;font-weight:700;color:${NAVY}">${row}</div>`));
-    t.cells.forEach(([name, note], i) => {
-      const cx = x[i % 2], cy = y[i >> 1], mid = cy + h / 2;
-      b.back.push(`<rect data-box x="${cx}" y="${cy}" width="${w}" height="${h}" rx="22" fill="${T[tones[i]].paper}" stroke="${T[tones[i]].line}" stroke-width="${i ? 2.6 : 4}"/>`);
-      b.words.push(`<div style="left:${cx + 194}px;top:${cy + 8}px;width:${w - 200}px;height:${h - 16}px;display:flex;flex-direction:column;justify-content:center"><b style="font-size:${t.nameSize}px;line-height:1.3;color:${T[tones[i]].ink}">${name}</b><span style="font-size:20.5px;line-height:1.36;margin-top:4px">${note}</span></div>`);
-      const small = (from, to) => b.line(`M${from} ${mid}H${to}`, tones[i], { width: 3 });
-      if (i === 0) { b.icon("magnifier", cx + 48, mid, 64); small(cx + 86, cx + 104); b.icon("edit", cx + 144, mid, 64); }
-      if (i === 1) b.icon("robot", cx + 94, mid, 118);
-      if (i === 2) ["student", "teacher-person", "you"].forEach((art, k) => { b.icon(art, cx + 36 + k * 64, mid, 46); if (k) small(cx + k * 64 - 4, cx + k * 64); });
-      if (i === 3) b.icon("team", cx + 94, mid, 136);
-    });
-    b.pill(x[0] + 30 + t.startWidth / 2, y[0], t.start, "green", { w: t.startWidth, h: 34, size: 21 });
-    for (const row of y) b.line(`M${x[0] + w + 2} ${row + h / 2}H${x[1] - 11}`, "grey");
-    for (const col of x) b.line(`M${col + w / 2} ${y[0] + h + 2}V${y[1] - 11}`, "grey");
-  },
-  // Three rows of cards, then how one case grows into a checked set.
-  "eval-case-anatomy": (b, t) => {
-    const art = [["prompt", "setup"], ["goal", "forbidden", "reading"], ["scales", "tag"]], tones = ["blue", "green", "orange"];
-    t.groups.forEach(([name, items], g) => {
-      const y = 122 + g * 119, w = (1009 - 158 - (items.length - 1) * 10) / items.length;
-      b.lane(26, y, 993, 111, tones[g], 20);
-      b.words.push(`<div style="left:34px;top:${y}px;width:118px;height:111px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;line-height:1.3;font-weight:700;color:${T[tones[g]].ink}">${name}</div>`);
-      items.forEach(([head, en, note], k) => b.card(158 + k * (w + 10), y + 9, w, 93, art[g][k], tones[g], head, note, { art: items.length > 2 ? 56 : 62, big: en ? 23 : 21.5, small: 19.5, en }));
-    });
-    b.back.push(`<rect x="26" y="486" width="993" height="88" rx="18" fill="#fff" stroke="#cdd3dd" stroke-width="1.8"/>`);
-    [["rules", t.case], ["knowledge-worker", t.suite], ["check", t.set]].forEach(([a, [head, en]], i) => {
-      const x = 60 + i * 332; b.icon(a, x + 30, 530, 58);
-      b.words.push(`<div style="left:${x + 70}px;top:490px;width:196px;height:80px;display:flex;flex-direction:column;justify-content:center"><b style="font-size:23px;line-height:1.3;color:${NAVY}">${head}</b>${en ? `<span style="font-size:18.5px;line-height:1.3">${en}</span>` : ""}</div>`);
-      if (i) b.line(`M${x - 58} 530H${x - 18}`, "grey");
-    });
-  },
   // The line keeps coming back to the teacher.
   "teacher-ai-review-loop": (b, t) => {
     const x = [246, 396, 572, 724, 900], s = BOXED / 2, art = ["goal", "edit", "check", "reading", "workflow"], tones = ["blue", "purple", "blue", "green", "blue"];
@@ -374,23 +366,6 @@ const layouts = {
     b.pill(522, 334, t.look, "grey", { w: t.lookWidth, h: 36, size: 22 });
     t.cards.forEach(([head, en, note], i) => { b.plain(cx[i], 386, w, 104, tones[i], { fill: T[tones[i]].paper }); b.icon(pic[i], cx[i] + 56, 438, 74); b.beside(cx[i] + 104, 438, w - 110, `${head}${en ? `<span style="font-size:18.5px;font-weight:400;color:${T.grey.line};margin-left:9px">${en}</span>` : ""}`, note, tones[i]); });
     b.plain(26, 502, 993, 72, "grey", { fill: T.grey.paper, dash: true }); b.icon("key", 78, 538, 54); b.beside(120, 538, 890, `${t.keep}<span style="font-weight:400;font-size:21.5px;color:${TEXT};margin-left:14px">${t.keepNote}</span>`, "", "grey", { size: 23, h: 60 });
-  },
-  // Harness is the frame, Loop the way back, Graph the fork, Eval the lane below.
-  "agent-production-relationship": (b, t) => {
-    const y = 286, s = 46, x = [122, 346, 570], up = 238, low = 346, end = 824, fork = 634;
-    b.back.push(`<rect x="26" y="138" width="993" height="282" rx="24" fill="${T.blue.paper}" stroke="${T.blue.line}" stroke-width="3" stroke-dasharray="11 8"/>`);
-    b.icon("key", 70, 172, 42); b.text(98, 154, 560, `<b style="color:${T.blue.ink};font-size:24px;margin-right:12px">${t.harness}</b>${t.harnessNote}`, { size: 20.5, align: "left" });
-    b.line(`M${x[1]} ${y - s - 1}V222Q${x[1]} 208 ${x[1] - 14} 208H${x[0] + 14}Q${x[0]} 208 ${x[0]} 222V${y - s - 11}`, "orange");
-    b.pill((x[0] + x[1]) / 2, 208, t.loop, "orange", { w: 132, h: 32, size: 20 }); b.text((x[0] + x[1]) / 2, 230, 130, t.loopNote, { size: 20, color: T.orange.ink, weight: 700, lh: 1.26 });
-    b.line(`M${x[0] + s} ${y + 14}H${x[1] - s - 11}`, "blue"); b.line(`M${x[1] + s} ${y}H${x[2] - s - 11}`, "blue");
-    ["magnifier", "robot", "you"].forEach((a, i) => { b.station(x[i], y, a, i === 2 ? "orange" : "blue", { size: 92, art: i ? .84 : .8 }); b.label(x[i], y + 52, 212, t.steps[i][0], t.steps[i][1], i === 2 ? "orange" : "blue", { size: 24, small: 20 }); });
-    for (const [to, turn, tone] of [[up, -14, "green"], [low, 14, "red"]]) b.line(`M${x[2] + s} ${y}H${fork - 8}Q${fork} ${y} ${fork} ${y + turn}V${to - turn}Q${fork} ${to} ${fork + 14} ${to}H${end - 49}`, tone);
-    b.pill(716, 176, t.graph, "green", { w: 188, h: 32, size: 20 });
-    b.text(712, up - 34, 110, t.yes, { size: 20.5, weight: 700, color: T.green.ink }); b.text(713, low - 34, 134, t.no, { size: 20.5, weight: 700, color: T.red.ink });
-    b.station(end, up, "launch", "green", { size: 76 }); b.beside(end + 48, up, 142, t.send[0], t.send[1], "green", { size: 24, small: 20 });
-    b.station(end, low, "stop", "red", { size: 76 }); b.beside(end + 48, low, 142, t.halt[0], t.halt[1], "red", { size: 24, small: 20 });
-    b.lane(26, 434, 993, 140, "green"); b.icon("scales", 97, 478, 70); b.label(97, 511, 136, t.grader[0], "", "green", { size: 23 }); b.text(97, 543, 138, t.grader[1], { size: 18, lh: 1.2 });
-    t.checks.forEach(([head, en, note], i) => b.card(172 + i * 421, 450, 409, 108, ["package", "compare"][i], "green", head, note, { art: 70, big: 24, small: 21, en }));
   },
   // Three questions first, three familiar names after.
   "agent-tool-axes": (b, t) => {

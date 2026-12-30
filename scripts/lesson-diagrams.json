@@ -491,6 +491,16 @@
    "checks": "不知道天气 → 公告太多看不完 → 步骤一多就漏掉 → 通知写错了 → 换个问题还准吗"
   }
  },
+ "trip-plan-flow": {
+  "zh-TW": {"title": "先列步驟，再一步一步做", "sub": "做完一格就存檔，送出前停下來問你", "again": "還有步驟，再做", "steps": [["列步驟", "模型寫計畫"], ["做一步", "程式去查"], ["寫草稿", "模型寫訊息"], ["停下來", "等你回答"]], "yes": ["送出", "你說 y"], "no": ["不送", "你說 n"], "parts": [["節點", "Node", "一格做一件事"], ["連線", "Edge", "做完要去哪一格"], ["檢查點", "Checkpoint", "存進度，關掉<br>也能接著做"]]},
+  "en": {"title": "List the steps, then do them one by one", "sub": "Save after every box, and stop before sending", "again": "More steps left", "steps": [["List steps", "Model plans"], ["Do one step", "Program looks it up"], ["Write a draft", "Model writes"], ["Stop", "Wait for you"]], "yes": ["Send", "You say y"], "no": ["Don’t send", "You say n"], "parts": [["Node", "", "One box does one job"], ["Edge", "", "Which box comes next"], ["Checkpoint", "", "Saved progress: close it, carry on later"]]},
+  "zh-Hans": {"title": "先列步骤，再一步一步做", "sub": "做完一格就存档，发出前停下来问你", "again": "还有步骤，再做", "steps": [["列步骤", "模型写计划"], ["做一步", "程序去查"], ["写草稿", "模型写消息"], ["停下来", "等你回答"]], "yes": ["发出", "你说 y"], "no": ["不发", "你说 n"], "parts": [["节点", "Node", "一格做一件事"], ["连线", "Edge", "做完要去哪一格"], ["检查点", "Checkpoint", "存进度，关掉<br>也能接着做"]]}
+ },
+ "trip-send-once": {
+  "zh-TW": {"title": "斷電再重跑，怎麼不多寄一則？", "sub": "每則訊息給一個編號，寄過就跳過", "pill": 116, "rows": [["沒有編號", [["寄給阿哲", "寄出了"], ["斷電", "還沒記下來"], ["再跑一次", "以為還沒寄"]], ["阿哲收到 2 則", "同一件事講兩次"]], ["有編號", [["寄給阿哲", "編號：看星星-阿哲"], ["斷電", "還沒記下來"], ["再跑一次", "這個編號寄過了"]], ["阿哲收到 1 則", "跳過，接著寄下一位"]]]},
+  "en": {"title": "After a power cut, how do you avoid sending twice?", "titleSize": 36, "sub": "Give every message a number and skip the ones already sent", "pill": 168, "rows": [["No number", [["Message Leo", "Sent"], ["Power cut", "Not written down yet"], ["Run it again", "Looks unsent"]], ["Leo gets 2", "The same message twice"]], ["With a number", [["Message Leo", "Number: stars-Leo"], ["Power cut", "Not written down yet"], ["Run it again", "That number was sent"]], ["Leo gets 1", "Skip, then the next friend"]]]},
+  "zh-Hans": {"title": "断电再重跑，怎么不多发一条？", "sub": "每条消息给一个编号，发过就跳过", "pill": 116, "rows": [["没有编号", [["发给阿哲", "发出了"], ["断电", "还没记下来"], ["再跑一次", "以为还没发"]], ["阿哲收到 2 条", "同一件事讲两次"]], ["有编号", [["发给阿哲", "编号：看星星-阿哲"], ["断电", "还没记下来"], ["再跑一次", "这个编号发过了"]], ["阿哲收到 1 条", "跳过，接着发下一位"]]]}
+ },
  "branch-decision-tree": {
   "zh-TW": {
    "title": "你想先試哪件事？",
@@ -589,67 +599,6 @@
    "hub": "你的助手",
    "labelWidth": 98,
    "rows": [["开工前", ["规则文件", "每次都先读的约定"], ["Skill", "需要时才拿的步骤卡"]], ["动手时", ["MCP", "接上外面的工具和数据"], ["Hook", "做到某一步，自动检查"]], ["要分工", ["Subagent", "分出去做，只带回结果"], ["Worktree", "各用一个文件夹来改"]], ["想分享", ["Plugin", "打包 Skill 和 Hook"], ["Agent SDK", "放进你自己写的程序"]]]
-  }
- },
- "agent-framework-choice-map": {
-  "zh-TW": {
-   "title": "先選最簡單、做得到的那一格",
-   "sub": "不夠用，再往右或往下走一格",
-   "cols": ["程式決定下一步", "Agent 決定下一步"],
-   "headAt": [110, 96],
-   "rows": ["一個做", "分工做"],
-   "nameSize": 26,
-   "cells": [["單一 Workflow", "先查資料，再寫稿"], ["單一 Agent", "看完資料<br>再決定下一步"], ["多角色 Workflow", "各做一段，先後排好"], ["Multi-Agent", "幾個 Agent<br>看情況交接"]],
-   "start": "從這裡開始",
-   "startWidth": 134
-  },
-  "en": {
-   "title": "Start with the simplest box that works",
-   "sub": "Not enough? Move one box right or down",
-   "cols": ["Code picks the next step", "The agent picks it"],
-   "headAt": [66, 96],
-   "rows": ["One<br>worker", "Shared<br>work"],
-   "nameSize": 24,
-   "cells": [["Single workflow", "Look it up,<br>then write"], ["Single agent", "Reads first,<br>then decides"], ["Multi-role workflow", "Each role works<br>in a set order"], ["Multi-agent", "Agents hand over<br>as needed"]],
-   "start": "Start here",
-   "startWidth": 124
-  },
-  "zh-Hans": {
-   "title": "先选最简单、做得到的那一格",
-   "sub": "不够用，再往右或往下走一格",
-   "cols": ["程序决定下一步", "Agent 决定下一步"],
-   "headAt": [110, 96],
-   "rows": ["一个做", "分工做"],
-   "nameSize": 26,
-   "cells": [["单一 Workflow", "先查资料，再写稿"], ["单一 Agent", "看完资料<br>再决定下一步"], ["多角色 Workflow", "各做一段，先后排好"], ["Multi-Agent", "几个 Agent<br>看情况交接"]],
-   "start": "从这里开始",
-   "startWidth": 134
-  }
- },
- "eval-case-anatomy": {
-  "zh-TW": {
-   "title": "一題完整的評測，要寫好七件事",
-   "sub": "出題、說清楚怎樣算對，再決定怎麼評",
-   "groups": [["出題", [["輸入", "Input", "整理這三個主題"], ["初始狀態", "Initial State", "有三個來源，還沒核准"]]], ["怎樣<br>算對", [["成功條件", "Success Criteria", "來源都打得開"], ["禁止行為", "Forbidden Actions", "不捏造，不自己送出"], ["參考答案", "Reference", "選用，人核對過"]]], ["怎麼評", [["評分方法", "Grader", "程式查連結，人看摘要"], ["案例資訊", "Metadata", "編號、版本、出處"]]]],
-   "case": ["一題", "Eval Case"],
-   "suite": ["很多題", "Eval Suite"],
-   "set": ["人檢查過的題組", "Reviewed Eval Set"]
-  },
-  "en": {
-   "title": "One complete eval case has seven parts",
-   "sub": "Set the task, say what counts as right, then grade it",
-   "groups": [["The task", [["Input", "", "Summarize these three topics"], ["Initial State", "", "Three sources, not approved yet"]]], ["What is<br>right", [["Success Criteria", "", "Every source opens"], ["Forbidden Actions", "", "Faking or sending"], ["Reference", "", "Optional, checked"]]], ["How to<br>grade", [["Grader", "", "Code checks links, a person reads"], ["Metadata", "", "ID, version and origin"]]]],
-   "case": ["One eval case", ""],
-   "suite": ["An eval suite", "Many cases"],
-   "set": ["A reviewed set", "Checked by people"]
-  },
-  "zh-Hans": {
-   "title": "一题完整的评测，要写好七件事",
-   "sub": "出题、说清楚怎样算对，再决定怎么评",
-   "groups": [["出题", [["输入", "Input", "整理这三个主题"], ["初始状态", "Initial State", "有三个来源，还没批准"]]], ["怎样<br>算对", [["成功条件", "Success Criteria", "来源都打得开"], ["禁止行为", "Forbidden Actions", "不捏造，不自己发送"], ["参考答案", "Reference", "选用，人核对过"]]], ["怎么评", [["评分方法", "Grader", "程序查链接，人看摘要"], ["案例信息", "Metadata", "编号、版本、出处"]]]],
-   "case": ["一题", "Eval Case"],
-   "suite": ["很多题", "Eval Suite"],
-   "set": ["人检查过的题组", "Reviewed Eval Set"]
   }
  },
  "teacher-ai-review-loop": {
@@ -948,56 +897,6 @@
    "rows": [[["读入文件", "Load", "开馆公告"], ["切成段落", "Split", "一段讲一件事"], ["补上馆名", "", "不然会认错馆"], ["转成数字", "Embed", "方便比对意思"], ["存起来", "Store", "连出处一起存"]], [["换个问法", "", "可以晚点再加"], ["找相关段落", "Retrieve", "开馆、交通都找"], ["重新排序", "Rerank", "可以晚点再加"], ["照原文回答", "Generate", "没写就说查不到"], ["附上出处", "Cite", "回原文再核对"]]],
    "from": "从这里找",
    "fromWidth": 116
-  }
- },
- "agent-production-relationship": {
-  "zh-TW": {
-   "title": "摘要整理好，就能送出嗎？",
-   "sub": "有人同意才送出，沒回覆就先停",
-   "harness": "Agent Harness",
-   "harnessNote": "它工作的範圍：核准前只能讀",
-   "loop": "Agent Loop",
-   "loopNote": "少一個來源<br>就再查一次",
-   "graph": "Workflow Graph",
-   "steps": [["查三個來源", "讀公開資料"], ["整理、核對", "寫好摘要"], ["請人核准", "送出前先停下"]],
-   "yes": "同意",
-   "no": "拒絕、沒回覆",
-   "send": ["送出", "寄給收件人"],
-   "halt": ["先停下", "什麼都不寄"],
-   "grader": ["Grader", "照規則評分"],
-   "checks": [["結果", "Outcome", "三個來源都有嗎？"], ["過程", "Trajectory", "核准後才送出嗎？"]]
-  },
-  "en": {
-   "title": "The summary is ready. Can it go out?",
-   "sub": "It goes out only after a yes. No reply means stop",
-   "harness": "Agent Harness",
-   "harnessNote": "read-only until approved",
-   "loop": "Agent Loop",
-   "loopNote": "Missing?<br>Look again",
-   "graph": "Workflow Graph",
-   "steps": [["Find 3 sources", "Public pages"], ["Write and check", "Draft a summary"], ["Approval", "It waits here"]],
-   "yes": "Yes",
-   "no": "No / silence",
-   "send": ["Send", "To the reader"],
-   "halt": ["Stop", "No email goes"],
-   "grader": ["Grader", "Scores by rules"],
-   "checks": [["Outcome", "", "Are all three sources there?"], ["Trajectory", "", "Approved before sending?"]]
-  },
-  "zh-Hans": {
-   "title": "摘要整理好，就能发送吗？",
-   "sub": "有人同意才发送，没回复就先停",
-   "harness": "Agent Harness",
-   "harnessNote": "它工作的范围：批准前只能读",
-   "loop": "Agent Loop",
-   "loopNote": "少一个来源<br>就再查一次",
-   "graph": "Workflow Graph",
-   "steps": [["查三个来源", "读公开资料"], ["整理、核对", "写好摘要"], ["请人批准", "发送前先停下"]],
-   "yes": "同意",
-   "no": "拒绝、没回复",
-   "send": ["发送", "发给收件人"],
-   "halt": ["先停下", "什么都不发"],
-   "grader": ["Grader", "按规则评分"],
-   "checks": [["结果", "Outcome", "三个来源都有吗？"], ["过程", "Trajectory", "批准后才发送吗？"]]
   }
  },
  "advanced-agentic-decision-map": {

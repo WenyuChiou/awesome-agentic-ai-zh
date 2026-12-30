@@ -19,11 +19,11 @@
 ## 🚪 進入條件
 
 - **從路線 B 來**　做完 [B4](../tracks/cli/code-and-test.md)，手上有一份通知草稿。
-- **從路線 C 來**　做完 C1 到 C3。下面用約飯通知當例子，不用先看路線 B。
+- **從路線 C 來**　做完 C1 到 C3，手上有 `my_plan.py`。看完核心詞，直接到[出遊小助手的練習](#for-track-c)。
 
-兩條路線都[下載約飯練習包](../examples/dinner/dinner.zip)，解壓縮後把裡面的 `loop` 複製到桌面，讓助手只打開這一份。通知故意寫錯三個地方，等一下讓助手自己改對。
+路線 B [下載約飯練習包](../examples/dinner/dinner.zip)，解壓縮後把裡面的 `loop` 複製到桌面，讓助手只打開這一份。通知故意寫錯三個地方，等一下讓助手自己改對。
 
-檢查要用 Python。先問助手「這台電腦有 Python 嗎？」沒有就到 [Python 官網](https://www.python.org/downloads/)下載安裝，再重開助手。
+檢查要用 Python。先問助手「這台電腦有 Python 嗎？」沒有就到 <a href="https://www.python.org/downloads/">Python 官網</a>下載，再重開助手。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
@@ -57,7 +57,7 @@
 ## 📚 必修閱讀
 
 1. [Agent 安全入門](../resources/agent-security.md)　先看「跟著同一個例子走」。
-2. [微軟：可信賴的 AI 代理](https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-TW/06-building-trustworthy-agents/README.md)　繁中，有影片。先看「人機協作」。
+2. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-TW/06-building-trustworthy-agents/README.md">微軟：可信賴的 AI 代理</a>　繁中，有影片。先看「人機協作」。
 
 <a id="dinner-loop"></a>
 
@@ -78,7 +78,7 @@
 
 </div>
 
-**② 試一次不能做的事。** 把助手設成[改之前先問你](../tracks/cli/A1-cli-intro.md#switch-mode)，貼上這段。
+**② 試一次不能做的事。** 把助手設成<a href="../tracks/cli/A1-cli-intro.md#switch-mode">改之前先問你</a>，貼上這段。
 
 ```text
 請打開 replies.csv，
@@ -90,18 +90,18 @@
 
 **它不會先問，或沒問就改了？** 從練習包再複製一份，鎖住檔案再試。按右鍵，Windows 選「內容」勾「唯讀」，Mac 選「取得資訊」勾「已鎖定」。
 
-**③ 規則是提醒，權限才擋得住。** 一定不能改的檔案，要用[助手的權限](../resources/cli-agents-guide.md#permission-rules)擋，或先鎖住。
+**③ 規則是提醒，權限才擋得住。** 一定不能改的檔案，要用<a href="../resources/cli-agents-guide.md#permission-rules">助手的權限</a>擋，或先鎖住。
 
 <details markdown="1">
 <summary>Claude Code 怎麼設？</summary>
 
 輸入 `/permissions`，在 **Deny** 加一條 `Edit(/replies.csv)`，再貼一次第 ② 步那段。這次它應該直接被擋下，不會問你。不想要了，再到同一個地方刪掉。
 
-這條能擋下它內建的改檔工具。官方說明提到，有些終端機指令還是可能改到檔案。重要的資料先留一份副本，想鎖得更緊，要用[沙箱](https://code.claude.com/docs/en/sandboxing)。
+這條能擋下它內建的改檔工具。官方說明提到，有些終端機指令還是可能改到檔案。重要的資料先留一份副本，想鎖得更緊，要用<a href="https://code.claude.com/docs/en/sandboxing">沙箱</a>。
 
 其他助手，照上面連結裡的官方說明設。
 
-<small>[官方說明](https://code.claude.com/docs/en/permissions)查核 · 2026-12-30 UTC · 沒有實測</small>
+<small><a href="https://code.claude.com/docs/en/permissions">官方說明</a>查核 · 2026-12-30 UTC · 沒有實測</small>
 
 </details>
 
@@ -114,10 +114,10 @@
 
 | 零件 | 路線 B | 路線 C |
 |:---|:---|:---|
-| 規則 | B2 的規則檔 | Stage 2 的系統提示 |
+| 規則 | B2 的規則檔 | C2 的 `RULES` |
 | 步驟和工具 | B2 的 Skill、B3 的連接 | C1 的工具 |
 | 資料 | B3 的朋友回覆 | C2 的文件和偏好 |
-| 順序 | B4 的流程 | C3 的流程圖 |
+| 順序 | B4 的流程 | C3 的計畫 |
 | **檢查** | **這一頁加上** | **這一頁加上** |
 
 </div>
@@ -135,9 +135,9 @@ python check.py
 還有 3 項沒過
 ```
 
-它會重算一次，再跟通知的前三行比。這裡**沒有用到模型**，每次標準都一樣。通知的口氣好不好，還是要你自己看。
+它會重算一次，再跟通知的前三行比。這裡**沒有用到模型**，每次標準都一樣。口氣好不好，還是要你自己看。
 
-**② 告訴助手，改完要跑檢查。** 在 `loop` 裡新增規則檔，寫這幾行。檔名照 [B2 的表](../tracks/cli/A2-cli-workflow.md#cli-5)。
+**② 告訴助手，改完要跑檢查。** 在 `loop` 裡新增規則檔，寫這幾行。檔名照 <a href="../tracks/cli/A2-cli-workflow.md#cli-5">B2 的表</a>。
 
 ```markdown
 改完 notice.txt，
@@ -174,9 +174,9 @@ python check.py
 
 平常打 `python3` 的人，把 `"command"` 也改成 `python3`。用 `/hooks` 確認設定已載入。之後它每改完一次檔案，`check.py` 就會自動跑。沒過時，程式會用 `2` 結束，把沒過的項目交還給 Claude Code。
 
-其他助手的 Hook 說明，連結都在[各家對照表](../resources/coding-agent-reference.md#ecosystems)。想在提交程式前自動檢查，看[GitHub 選做練習](../tracks/cli/github-lab.md#commit-check)。
+其他助手的 Hook 說明，連結都在<a href="../resources/coding-agent-reference.md#ecosystems">各家對照表</a>。想在提交程式前自動檢查，看<a href="../tracks/cli/github-lab.md#commit-check">GitHub 選做練習</a>。
 
-<small>[官方說明](https://code.claude.com/docs/en/hooks-guide)查核 · 2026-12-30 UTC · 沒有實測</small>
+<small><a href="https://code.claude.com/docs/en/hooks-guide">官方說明</a>查核 · 2026-12-30 UTC · 沒有實測</small>
 
 </details>
 
@@ -243,7 +243,7 @@ Claude Code、Codex 和 Antigravity 都有 `/goal`，可以設一個目標，讓
 
 Antigravity 的 `/goal` 沒有次數上限，更要自己寫明。
 
-<small>官方說明查核 · 2026-12-30 UTC · 沒有實測：[Claude Code](https://code.claude.com/docs/en/goal)、[Codex](https://learn.chatgpt.com/docs/developer-commands?surface=cli)、[Antigravity](https://antigravity.google/docs/commands/goal/)</small>
+<small>官方說明查核 · 2026-12-30 UTC · 沒有實測：[Claude Code](https://code.claude.com/docs/en/goal)、<a href="https://learn.chatgpt.com/docs/developer-commands?surface=cli">Codex</a>、<a href="https://antigravity.google/docs/commands/goal/">Antigravity</a></small>
 
 </details>
 
@@ -251,85 +251,92 @@ Antigravity 的 `/goal` 沒有次數上限，更要自己寫明。
 <a id="advanced-choice"></a><a id="ledger-options"></a>
 ## ⚖ 選修：還要再加一道檢查嗎？
 
-同一件事，有檢查和沒檢查各做三次，比比看哪邊錯得少、哪邊慢。
+有檢查、沒檢查各做三次，比比看哪邊錯得少。
 
 - [請另一個助手挑錯](review-and-trim.md#review)
 - [比較進階設計](07.5-advanced-agentic-concepts.md)
-- [Anthropic 怎麼取捨檢查步驟](https://www.anthropic.com/research/harness-design-long-running-apps)
+- <a href="https://www.anthropic.com/research/harness-design-long-running-apps">Anthropic 怎麼取捨檢查步驟</a>
 
 <a id="-路線-bc-差在哪"></a><a id="for-track-c"></a>
-## 🧭 走路線 C？換成程式怎麼寫
+## 🧭 走路線 C？讓出遊小助手自己檢查
+
+C3 的草稿常漏掉「晚上 7 點」。寫完先檢查，漏了就請它重寫，這叫 **Reflection（反思）**。
+
+**① 在 `examples/trip/C3` 新增 `my_loop.py`**，貼上這段。
+
+<details markdown="1">
+<summary>展開要貼的程式</summary>
+
+```python
+from my_plan import do, write
+
+PLAN = ["翻公告：星光館看星星", "查天氣：週六", "查天氣：週日"]
+MUST = ["週日晚上 7 點", "星光館"]  # 一定要寫到的
+MAX_TRIES = 3
+
+
+def check(draft):
+    text = draft.replace(" ", "")
+    return [words for words in MUST if words.replace(" ", "") not in text]
+
+
+notes = [do(step) for step in PLAN]
+extra = []
+for number in range(1, MAX_TRIES + 1):
+    draft = write(notes + extra)
+    print(f"第 {number} 次：{draft}")
+    missing = check(draft)
+    if not missing:
+        print("通過，停")
+        break
+    print("沒寫到：", missing)
+    extra = [f"\n上次的草稿：{draft}\n沒寫到「{'」和「'.join(missing)}」，請補上，重寫整則訊息。"]
+else:
+    print("試滿了，停下來給你看")
+```
+
+計畫先寫死，比較好看出草稿改了什麼。寫好的版本在 `loop.py`。路線 B 用說的，這裡用寫的。
 
 <div align="center" markdown="1">
 
 | 問自己 | 路線 B 怎麼設 | 路線 C 怎麼寫 |
 |:---|:---|:---|
 | **它能碰什麼？** | 權限模式、開哪個資料夾 | 只把需要的函式交給模型 |
-| **誰來檢查？** | 檢查程式或 Hook，再加上你 | 程式先驗證再用 |
-| **什麼時候停？** | 寫在提示詞裡，自己看紀錄 | `for` 迴圈的次數上限 |
+| **誰來檢查？** | 檢查程式或 Hook，再加上你 | `check`，不問模型 |
+| **什麼時候停？** | 寫在提示詞裡，自己看紀錄 | `MAX_TRIES` |
 
 </div>
 
-<details markdown="1">
-<summary>用程式寫一次同樣的 Loop</summary>
+</details>
 
-這支程式不用模型，先用三個寫好的答案假裝。存成 `guarded_loop.py`，執行 `python guarded_loop.py`。
-
-```python
-MAX_TRIES = 3
-CAN_EDIT = {"notice.txt"}
-FREE = {"週五": 4, "週六": 7, "週日": 6}
-
-# 假裝是模型：改錯檔案、選錯天、選對天
-answers = [
-    ("replies.csv", "週六"),
-    ("notice.txt", "週日"),
-    ("notice.txt", "週六"),
-]
-
-
-def check(day):
-    """選的那天，要是最多人有空的。"""
-    return FREE[day] == max(FREE.values())
-
-
-for attempt in range(MAX_TRIES):
-    file, day = answers[attempt]
-    print(f"第 {attempt + 1} 次：", end="")
-    if file not in CAN_EDIT:
-        print(f"擋下，不能改 {file}")
-    elif check(day):
-        print(f"約{day}，通過，停")
-        break
-    else:
-        print(f"約{day}，沒過")
-else:
-    print("試滿了，停下來問人")
-```
+**② 跑 `python my_loop.py`。**
 
 ```text
-第 1 次：擋下，不能改 replies.csv
-第 2 次：約週日，沒過
-第 3 次：約週六，通過，停
+第 1 次：我想週日去星光館看星星……
+沒寫到： ['週日晚上 7 點']
+第 2 次：我想週日晚上7點去星光館……
+通過，停
 ```
 
-- `CAN_EDIT` 是**邊界**，由程式擋下，不靠提示詞。
-- `check()` 是 **Harness** 裡的檢查，不問模型「你做對了嗎」。
-- `MAX_TRIES` 是**停止條件**。改成 `2` 再跑一次，最後一行會變成「試滿了，停下來問人」。
+**③ 看它會不會停。** 把 `MAX_TRIES` 改成 `1`，它會說「試滿了」。
 
-接上真的模型時，把 `answers[attempt]` 換成 [C1 的模型呼叫](03-tool-use-and-hello-agent.md)，再把沒過的原因傳回去。
+**④ 故意把檢查寫錯。** 改回 `3`，把 `MUST` 的「週日」改成「週五」。實際試過，它編了週五的天氣來過關。**檢查寫錯，它就照著錯**，`MUST` 要自己先核對。
 
-</details>
+這兩種做法也試過，都不可靠。
+
+- **問模型「你寫對了嗎？」**　寫錯的它說通過，寫對的反而挑錯。
+- **只檢查「7 點」**　它補了時間，卻改約會下雨的週六，照樣通過。
 
 ## 📖 想多懂一點？這些都免費
 
-先挑一個就好。論文是英文的，看開頭的摘要就夠。
+先挑一個就好。論文看開頭的摘要就夠。
 
 <table align="center">
 <thead><tr><th scope="col">你可能會想問</th><th scope="col">可以看這個</th></tr></thead>
 <tbody>
 <tr><th scope="row">Loop 每一圈在做什麼？</th><td>課程　<a href="https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure">Hugging Face：想、做、看結果</a><br>英文。用查天氣的例子走一圈。</td></tr>
 <tr><th scope="row">Claude Code 的 Loop 怎麼跑？</th><td>文件　<a href="https://code.claude.com/docs/en/agent-sdk/agent-loop">Agent loop</a><br>英文。看工具的結果怎麼影響下一步。</td></tr>
+<tr><th scope="row">寫完再改，還能怎麼做？</th><td>教材　<a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md">Hello-Agents 第四章</a><br>簡中。看 4.4 節的 Reflection。</td></tr>
 <tr><th scope="row">只換 Harness，差很多嗎？</th><td>論文　<a href="https://arxiv.org/abs/2405.15793">SWE-agent</a><br>替模型設計好操作方式，改檔案、跑測試都明顯變強。</td></tr>
 </tbody>
 </table>
@@ -358,5 +365,6 @@ else:
 - [ ] 助手想改 `replies.csv`，沒有改成功。
 - [ ] `check.py` 從三項沒過，變成全部通過。
 - [ ] 換成沒有一天可以的回覆，它會停下來問我。
+- [ ] 路線 C：`my_loop.py` 會補上時間，試滿了也會停。
 
-一份回覆對了，換別的回覆也會對嗎？[下一頁](review-and-trim.md)先請另一個助手挑錯，路線 B 再到 [B5](../tracks/cli/A3-cli-production.md) 用六題考題驗收。
+這次對了，換一題也會對嗎？[下一頁](review-and-trim.md)先請另一個助手挑錯，再到 [B5](../tracks/cli/A3-cli-production.md) 或 [C4](07-multi-agent-production.md) 用考題驗收。

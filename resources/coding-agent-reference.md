@@ -242,7 +242,7 @@ my-plugin/
 2. **權限模式**：主對話開著 `bypassPermissions`、`acceptEdits` 或 auto 模式時，Subagent 會用同一個模式。Claude Code 會忽略它自己設定的 `permissionMode`。
 3. **回合上限**：用 `maxTurns` 限制它最多跑幾個回合。到上限時它會停下來。Claude Code v2.1.246 起會把這時交回的結果標為「未完成」。接手前，先確認任務做到哪裡。
 
-只給讀取工具也不等於安全。`Read`、`Grep`、`Glob` 仍讀得到專案裡和任務無關的檔案，例如 `.env`。要限制讀取範圍，得靠權限規則或沙箱，可以對照 [C4 的 Harness 檢查表](../stages/07-multi-agent-production.md#harness-的-8-個核心元件)。
+只給讀取工具也不等於安全。`Read`、`Grep`、`Glob` 仍讀得到專案裡和任務無關的檔案，例如 `.env`。要限制讀取範圍，得靠權限規則或沙箱，可以對照 [查閱頁的八件事清單](agent-build-reference.md#agent-harness)。
 
 <a id="練習-5用一個-subagent-做唯讀檢查"></a>
 **想試一次？** 把約飯練習包裡的 `START.txt` 複製到 `dinner`。在 `dinner` 加入下面的 `docs-finder`，請它找出哪一行提到通知草稿。可以看 `Agent` 工具紀錄，確認是它查的。

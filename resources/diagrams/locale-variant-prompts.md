@@ -35,8 +35,9 @@ node scripts/build-lesson-diagrams.cjs
 | `model-harness-fit` | B、C 共用、進階設計 | 換了模型，這一步還需要嗎 |
 | `tool-use-loop` | C1 | 模型只提出請求，程式才動手 |
 | `rag-memory-map`、`rag-pipeline-overview` | C2 | 哪些事每次查，哪些事記起來；公告怎麼存，答案怎麼找回來 |
-| `agent-framework-choice-map` | C3 | 先選哪一種流程 |
-| `agent-production-relationship`、`eval-case-anatomy` | C4 | 摘要能不能送出；一題評測要寫好哪七件事 |
+| `trip-roadmap` | C1 | 同一個出遊小助手，從 C1 到 C4 每一站多了什麼 |
+| `trip-plan-flow` | C3 | 先列步驟，再一步一步做，你同意才送出 |
+| `trip-send-once` | C4 | 斷電重跑，有沒有編號差在哪 |
 | `interface-choice-map`、`agent-guardrail-patterns` | 選修：操作網頁 | 先用哪個工具；每一關沒過會怎樣 |
 | `advanced-agentic-decision-map` | 選修：進階設計 | 同一個錯又出現，加哪一種做法 |
 | `research-citation` | 研究人員 | 一句話寫進文獻回顧前要核對什麼 |
@@ -387,23 +388,9 @@ GitHub stars 或其他容易漂移的指標。箭頭只能落在卡片／節點�
 - Locale variants must preserve every card position, icon, arrow route, border, spacing, number, and technical English term. Only the explanatory prose changes language.
 - Arrows must use whitespace lanes. Text, icons, arrowheads, borders, and chips must never overlap.
 
-## 2026-09-13 · Stage 7 上線工程關係與 Eval Case
+## 2026-12-30 · 三組舊圖退場
 
-新增兩組三語 PNG：
-
-- `agent-production-relationship.{png,en.png,zh-Hans.png}`
-- `eval-case-anatomy.{png,en.png,zh-Hans.png}`
-
-內建圖片生成工具沒有暴露可選 model ID，因此只記錄實際使用的內建圖片生成工具，不宣稱手動指定某個模型版本。兩組圖皆以本專案既有的 `1672×941`、奶油白背景、深藍文字、亮色圓角卡、簡單代表性圖示與大留白為共同畫風。繁中先定稿，英文與簡中沿用相同格線、卡片位置、箭頭路徑與色彩角色，只替換文字。
-
-Workflow Graph 是帶條件的分支路線。Harness 可以是路線中的工作環境，Harness 裡可以執行 Loop。Eval 橫跨整個流程，不宣稱 `Harness + Eval = Loop`。
-
-2026-12-21 · `agent-production-relationship` 改用「摘要整理好，能送出嗎？」串起四個概念。米白底、灰藍和鼠尾草綠，淡杏色標出反覆核對的 Agent Loop。Agent Harness 限制工具與權限。Workflow Graph 先查三個來源、整理、請人核准。同意才送出，拒絕或未回覆就停。下方列出 Outcome、Trajectory、Grader 三個實際評測元素，讓讀者對照結果、過程與評分方法。三語以繁中圖為構圖參考，使用內建圖片生成工具，保留 1672 × 941 畫布，無損壓縮 PNG。
-
-`eval-case-anatomy` 只回答「完整 Eval Case 有哪些部分」：Input、Initial State、Success Criteria、Forbidden Actions、Optional Reference Answer、Grader 與 Case Metadata 是七個同層欄位。Input 只是完整 Eval Case 的其中一格。下方再整理 `Eval Suite → Reviewed Eval Set`，並註明 Golden／Reference Set 是需回到來源確認定義的外部名稱，不只是 input，也不等於訓練資料或 few-shot 範例。
-
-人工逐張檢查三語標題、七個欄位、箭頭、警告與 footer；文字、圖示、箭頭、邊框沒有重疊。圖中不放價格、stars、模型版本、benchmark 分數或供應商標誌。
-
+`agent-framework-choice-map`、`agent-production-relationship`、`eval-case-anatomy` 用的是「研究助理寄摘要」的例子。C3、C4 改用出遊小助手後就不再使用，三語共九張一起移除。選擇圖改成 C3 頁面裡的小表格，評測七格改成查閱頁 `resources/agent-build-reference` 的表格。
 
 ## 2026-10-28 · Stage 0 Git／GitHub 修改流程
 

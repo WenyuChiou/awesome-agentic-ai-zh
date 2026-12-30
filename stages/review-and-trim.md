@@ -29,7 +29,17 @@ notice.txt
 
 路線 B 做到這裡就可以到 [B5](../tracks/cli/A3-cli-production.md)。下面的買菜清單是選做。只想學怎麼刪規則，看[練習 2](#trim)。
 
-**路線 C** 可從[找漏掉的情況](#review)開始。
+**路線 C**　上一頁的 `check` 也只看你寫進 `MUST` 的字。把查到的三行資料和最後的草稿，貼給任何一個聊天助手，前面加上這段。
+
+```text
+假設你是收到訊息的朋友。
+只看下面的資料，
+這則訊息哪裡寫錯、
+漏掉，或看不懂？
+沒找到，就說沒找到。
+```
+
+它說的先自己核對，對了才把那件事加進 `MUST`。接著做[練習 2](#trim)，再到 [C4](07-multi-agent-production.md)。
 
 <a id="dinner-review"></a>
 ## 📌 學習目標
@@ -72,9 +82,9 @@ notice.txt
 
 ## 📚 必修閱讀
 
-1. [Claude Code：哪些事可以不用做了](https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing)　對照自己的規則檔。
-2. [OpenAI：讓 AGENTS.md 精簡](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)　哪些規則可以刪？
-3. [Claude Code 團隊的審查流程](https://claude.dev/blog/solving-code-review-at-anthropic/)　讀「Layer by layer」。
+1. <a href="https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing">Claude Code：哪些事可以不用做了</a>　對照自己的規則檔。
+2. <a href="https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra">OpenAI：讓 AGENTS.md 精簡</a>　哪些規則可以刪？
+3. <a href="https://claude.dev/blog/solving-code-review-at-anthropic/">Claude Code 團隊的審查流程</a>　讀「Layer by layer」。
 
 <a id="ledger-options"></a>
 ## 🛠 動手練習
@@ -205,10 +215,10 @@ git commit -m "Buy food that is not at home"
 
 **在 GitHub 的 PR 上**
 
-- [Claude Code Review](https://code.claude.com/docs/en/code-review)　Team 和 Enterprise 方案可用。要檢查什麼，可以寫在 [REVIEW.md](https://code.claude.com/docs/en/code-review-customize)。
-- [Codex](https://learn.chatgpt.com/docs/third-party/github)　在 PR 留言 `@codex review` 就會開始。
-- [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review)　在 Reviewers 選 Copilot。
-- [Grok Build 的 Bugbot](https://docs.grok.com/build/agents-window/bugbot)
+- <a href="https://code.claude.com/docs/en/code-review">Claude Code Review</a>　Team 和 Enterprise 方案可用。要檢查什麼，可以寫在 <a href="https://code.claude.com/docs/en/code-review-customize">REVIEW.md</a>。
+- <a href="https://learn.chatgpt.com/docs/third-party/github">Codex</a>　在 PR 留言 `@codex review` 就會開始。
+- <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review">GitHub Copilot</a>　在 Reviewers 選 Copilot。
+- <a href="https://docs.grok.com/build/agents-window/bugbot">Grok Build 的 Bugbot</a>
 
 各家的方案和費用不同，打開之前先看官方文件。要讓它自動執行，先看 [這份風險清單](../tracks/cli/github-lab.md#ai-in-ci)。
 
@@ -264,7 +274,7 @@ git commit -m "Buy food that is not at home"
 
 </details>
 
-**寫下原因**，例如「日期要補零，不然會比錯」，[幫助手判斷新情況](https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions)。
+**寫下原因**，例如「日期要補零，不然會比錯」，<a href="https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions">幫助手判斷新情況</a>。
 
 **路線 C**　第 ②、③ 步用 [C2](06-memory-rag.md#stage6-museum) `my_search.py` 的 `RULES`。每次拿掉一句，重問開放時間和門票。[C4](07-multi-agent-production.md) 會教你用考卷比較。
 
@@ -292,7 +302,7 @@ Claude Code 的 [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#
 
 每次試完確認只改了練習食譜，用 `git restore shopping.py` 還原。若已提交過規則檔，變差時可用 `git restore 規則檔` 還原，換成實際檔名。效果相同且只有規則檔變動，再用 `git commit -am "Trim rules"`。
 
-[Anthropic 的做法](https://www.anthropic.com/research/harness-design-long-running-apps)是模型變強後，一次拿掉一步重測。
+<a href="https://www.anthropic.com/research/harness-design-long-running-apps">Anthropic 的做法</a>是模型變強後，一次拿掉一步重測。
 
 ![重考同一組題。錯誤重現就保留步驟，否則可簡化。保留權限、沙箱、操作紀錄、人工核准和還原方法。](../resources/diagrams/model-harness-fit.png)
 
