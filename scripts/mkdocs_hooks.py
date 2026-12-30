@@ -28,6 +28,8 @@ import unicodedata
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
+from mkdocs.utils import get_relative_url
+
 # The switcher is always the very first element of the README; the
 # banner that follows is <div align="center"> (different), so a
 # non-greedy first-match on align="right" is safe.
@@ -852,6 +854,27 @@ def name_kit_downloads(html: str, *, locale: str) -> str:
     )
 
 
+_LIVE_DEMO = re.compile(
+    r'<a class="aaz-live-demo" href="https://wenyuchiou\.github\.io/awesome-agentic-ai-zh/([^"]+)">'
+    r'\s*<img\b[^>]*?alt="([^"]*)"[^>]*>\s*</a>'
+)
+
+
+def embed_live_demos(html: str, *, url: str) -> str:
+    """Let readers use the finished tool inside the lesson.
+
+    GitHub drops frames, so the Markdown keeps a picture that links to the published
+    page. The site already serves that page, so it can show the real thing instead.
+    """
+    return _LIVE_DEMO.sub(
+        lambda match: (
+            f'<iframe class="aaz-live-demo" src="{get_relative_url(match[1], url)}" '
+            f'title="{match[2]}" loading="lazy"></iframe>'
+        ),
+        html,
+    )
+
+
 _INLINE_CODE = re.compile(r"(<pre\b.*?</pre>)|<code>([^<]+)</code>", re.S)
 # One flag, file name or short path, or a short word on its own, which a narrow column would cut into doc-x.
 # Longer ones, and words with Chinese in them, may still wrap on a phone.
@@ -1122,6 +1145,7 @@ def on_page_content(html: str, *, page, config, files) -> str:
     )
     locale = _locale_for_page(src, page.url)
     html = name_kit_downloads(html, locale=locale)
+    html = embed_live_demos(html, url=page.url)
     if _HOW_TO_USE.fullmatch(src):
         html = _quick_guide(html, locale=locale, page_url=page.url)
     if src.endswith(".md"):

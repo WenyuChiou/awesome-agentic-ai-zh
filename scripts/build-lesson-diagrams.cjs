@@ -90,6 +90,24 @@ const lanes = (b, [who, art, tone], [who2, art2, tone2]) => {
 const paper = b => b.back.push('<rect width="100%" height="100%" fill="#fffcf5"/>');
 
 const layouts = {
+  "dinner-roadmap": (b, t) => {
+    // One dinner planner all the way. Each stop hands the assistant a little more; the check under it grows too.
+    paper(b);
+    const icons = ["edit", "rules", "integrate", "workflow", "bell", "package"];
+    const tones = ["indigo", "sage", "honey", "plum", "rose", "indigo"];
+    t.steps.forEach(([n, label, note], i) => {
+      const x = 96 + 170.6 * i, tone = tones[i];
+      if (i) b.line(`M${x - 113} 232h44`, tone, { width: 3 });
+      b.station(x, 232, icons[i], tone, { size: 104 });
+      b.pill(x, 180, n, tone, { w: /B/.test(n) ? 46 : 60 });
+      b.label(x, 298, 166, label, note, tone, { size: 23.5, small: 19.5 });
+    });
+    b.lane(34, 428, 977, 128, "sage");
+    b.icon("check", 92, 492, 70);
+    b.text(142, 446, 800, t.checkTitle, { align: "left", size: 25, weight: 700, color: T.sage.ink });
+    b.text(142, 488, 850, t.checks, { align: "left", size: 21.5 });
+  },
+
   "ledger-roadmap": (b, t) => {
     // The same example grows from a single control to a tool a colleague can use.
     paper(b);

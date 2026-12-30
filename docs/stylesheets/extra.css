@@ -2537,3 +2537,15 @@ body :is(.md-header, .md-tabs) {
   overflow-wrap: anywhere;
   padding-inline-end: 2.5rem;
 }
+
+/* The finished dinner planner runs inside the lesson. Tall enough to need no second scroll bar. */
+.md-typeset iframe.aaz-live-demo {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: 745px;
+  margin: 1rem 0;
+  border: 1px solid #e4dccb;
+  border-radius: 14px;
+  background: #fbf7ef;
+}
