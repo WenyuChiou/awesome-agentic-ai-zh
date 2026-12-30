@@ -108,6 +108,8 @@ show 0 and disable
 the download button.
 ```
 
+Once it’s done, reopen the page and import `A.csv` and `B.csv` first. Then check both months:
+
 - **January**: net spending is **560**. The downloaded list has only breakfast (80) and lunch (130), a total of **210**.
 - **February**: net spending is **180** and claims are **0**, so there’s nothing to download. If you see just 60, check whether the unsorted 120 was left out.
 
@@ -127,6 +129,8 @@ Keep the old data if
 the file won't load.
 Don't upload anything.
 ```
+
+Once it’s done, reopen the page and import `A.csv` and `B.csv` first. Then try these four things:
 
 1. Import `A.csv` again. February is still **180**.
 2. Import `another.csv`. It’s a second breakfast on the same day, so February becomes **240**.
