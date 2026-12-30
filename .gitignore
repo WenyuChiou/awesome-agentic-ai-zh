@@ -11,6 +11,7 @@ Thumbs.db
 .env
 .cache/
 .stage06-memory/
+examples/trip/C2/my_memory.json
 examples/stage-7/02-eval/reports/
 
 # Generated

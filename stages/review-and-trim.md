@@ -266,7 +266,7 @@ git commit -m "Buy food that is not at home"
 
 **寫下原因**，例如「日期要補零，不然會比錯」，[幫助手判斷新情況](https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions)。
 
-**路線 C**　第 ②、③ 步用 [C2 星光館](06-memory-rag.md#stage6-museum)的 `generate()`。每次少一句提示，重問開館時間和票價。[C4](07-multi-agent-production.md) 會教你用考卷比較。
+**路線 C**　第 ②、③ 步用 [C2](06-memory-rag.md#stage6-museum) `my_search.py` 的 `RULES`。每次拿掉一句，重問開放時間和門票。[C4](07-multi-agent-production.md) 會教你用考卷比較。
 
 **② 回到練習 1 的 `review-practice`。** 沒有規則檔就貼上前面九條，請助手直接看這些規則。
 

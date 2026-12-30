@@ -904,24 +904,24 @@
   "zh-TW": {
    "title": "哪些事每次查，哪些事記起來？",
    "sub": "開館時間會變，每次查；你的偏好，問過才記",
-   "top": [["知識庫：先把公告整理好", [["讀公告", "Load"], ["切小段", "Split"], ["轉成數字", "Embed"], ["存起來", "Store"]]], ["RAG：先查，再回答", [["問題", "Question"], ["找段落", "Retrieve"], ["重新排序", "Rerank"], ["附上出處", "Cite"]]]],
+   "top": [["知識庫：先把公告整理好", [["讀公告", "Load"], ["切小段", "Split"], ["轉成數字", "Embed"], ["存起來", "Store"]]], ["RAG：先查，再回答", [["問題", "Question"], ["找段落", "Retrieve"], ["照著回答", "Answer"], ["附上出處", "Cite"]]]],
    "head": "Memory（記憶）：下次還用得到的事",
-   "steps": [["你說出偏好", "「先說時間，再列出處」"], ["同意才記", "先問你一聲"], ["存下來", "之後能改，也能刪"], ["下次用上", "不用再說一次"]]
+   "steps": [["你說出偏好", "「我都搭捷運」"], ["同意才記", "先問你一聲"], ["存下來", "之後能改，也能刪"], ["下次用上", "不用再說一次"]]
   },
   "en": {
    "title": "What do you look up, and what do you keep?",
    "titleSize": 40,
    "sub": "Opening hours change, so look them up. Save habits only if asked",
-   "top": [["Knowledge base: store it first", [["Load", "The notice"], ["Split", "Small parts"], ["Embed", "To numbers"], ["Store", "For later"]]], ["RAG: look it up, then answer", [["Question", "You ask"], ["Retrieve", "Find parts"], ["Rerank", "Best first"], ["Cite", "Add source"]]]],
+   "top": [["Knowledge base: store it first", [["Load", "The notice"], ["Split", "Small parts"], ["Embed", "To numbers"], ["Store", "For later"]]], ["RAG: look it up, then answer", [["Question", "You ask"], ["Retrieve", "Find parts"], ["Answer", "Use the text"], ["Cite", "Add source"]]]],
    "head": "Memory: things you will need again",
-   "steps": [["You state a habit", "\"Time first, then source\""], ["You agree", "It asks before saving"], ["It saves", "You can edit or delete it"], ["It helps next time", "No need to repeat it"]]
+   "steps": [["You state a habit", "\"I always take the metro\""], ["You agree", "It asks before saving"], ["It saves", "You can edit or delete it"], ["It helps next time", "No need to repeat it"]]
   },
   "zh-Hans": {
    "title": "哪些事每次查，哪些事记下来？",
    "sub": "开馆时间会变，每次查；你的偏好，问过才记",
-   "top": [["知识库：先把公告整理好", [["读公告", "Load"], ["切小段", "Split"], ["转成数字", "Embed"], ["存起来", "Store"]]], ["RAG：先查，再回答", [["问题", "Question"], ["找段落", "Retrieve"], ["重新排序", "Rerank"], ["附上出处", "Cite"]]]],
+   "top": [["知识库：先把公告整理好", [["读公告", "Load"], ["切小段", "Split"], ["转成数字", "Embed"], ["存起来", "Store"]]], ["RAG：先查，再回答", [["问题", "Question"], ["找段落", "Retrieve"], ["照着回答", "Answer"], ["附上出处", "Cite"]]]],
    "head": "Memory（记忆）：下次还用得到的事",
-   "steps": [["你说出偏好", "“先说时间，再列出处”"], ["同意才记", "先问你一声"], ["存下来", "之后能改，也能删"], ["下次用上", "不用再说一次"]]
+   "steps": [["你说出偏好", "“我都坐地铁”"], ["同意才记", "先问你一声"], ["存下来", "之后能改，也能删"], ["下次用上", "不用再说一次"]]
   }
  },
  "rag-pipeline-overview": {
@@ -929,7 +929,7 @@
    "title": "公告怎麼存，答案怎麼找回來？",
    "sub": "上排只做一次，下排每次提問都走一遍",
    "who": ["先整理<br>資料", "有人<br>提問"],
-   "rows": [[["讀入文件", "Load", "開館公告"], ["切成段落", "Split", "一段講一件事"], ["補上館名", "", "可以晚點再加"], ["轉成數字", "Embed", "方便比對意思"], ["存起來", "Store", "連出處一起存"]], [["換個問法", "", "可以晚點再加"], ["找相關段落", "Retrieve", "開館、交通都找"], ["重新排序", "Rerank", "可以晚點再加"], ["照原文回答", "Generate", "沒寫就說查不到"], ["附上出處", "Cite", "回原文再核對"]]],
+   "rows": [[["讀入文件", "Load", "開館公告"], ["切成段落", "Split", "一段講一件事"], ["補上館名", "", "不然會認錯館"], ["轉成數字", "Embed", "方便比對意思"], ["存起來", "Store", "連出處一起存"]], [["換個問法", "", "可以晚點再加"], ["找相關段落", "Retrieve", "開館、交通都找"], ["重新排序", "Rerank", "可以晚點再加"], ["照原文回答", "Generate", "沒寫就說查不到"], ["附上出處", "Cite", "回原文再核對"]]],
    "from": "從這裡找",
    "fromWidth": 116
   },
@@ -937,7 +937,7 @@
    "title": "Store the notice, then find the answer",
    "sub": "Do the top row once. Every question takes the bottom row",
    "who": ["Prepare", "Question"],
-   "rows": [[["Load", "", "Museum notice"], ["Split", "", "One topic per part"], ["Add the name", "", "Optional"], ["Embed", "", "Words to numbers"], ["Store", "", "With its source"]], [["Reword it", "", "Optional"], ["Retrieve", "", "Find related parts"], ["Rerank", "", "Optional"], ["Generate", "", "Missing? Say so"], ["Cite", "", "Check it again"]]],
+   "rows": [[["Load", "", "Museum notice"], ["Split", "", "One topic per part"], ["Add the name", "", "So places don't mix"], ["Embed", "", "Words to numbers"], ["Store", "", "With its source"]], [["Reword it", "", "Optional"], ["Retrieve", "", "Find related parts"], ["Rerank", "", "Optional"], ["Generate", "", "Missing? Say so"], ["Cite", "", "Check it again"]]],
    "from": "Search here",
    "fromWidth": 136
   },
@@ -945,7 +945,7 @@
    "title": "公告怎么存，答案怎么找回来？",
    "sub": "上排只做一次，下排每次提问都走一遍",
    "who": ["先整理<br>资料", "有人<br>提问"],
-   "rows": [[["读入文件", "Load", "开馆公告"], ["切成段落", "Split", "一段讲一件事"], ["补上馆名", "", "可以晚点再加"], ["转成数字", "Embed", "方便比对意思"], ["存起来", "Store", "连出处一起存"]], [["换个问法", "", "可以晚点再加"], ["找相关段落", "Retrieve", "开馆、交通都找"], ["重新排序", "Rerank", "可以晚点再加"], ["照原文回答", "Generate", "没写就说查不到"], ["附上出处", "Cite", "回原文再核对"]]],
+   "rows": [[["读入文件", "Load", "开馆公告"], ["切成段落", "Split", "一段讲一件事"], ["补上馆名", "", "不然会认错馆"], ["转成数字", "Embed", "方便比对意思"], ["存起来", "Store", "连出处一起存"]], [["换个问法", "", "可以晚点再加"], ["找相关段落", "Retrieve", "开馆、交通都找"], ["重新排序", "Rerank", "可以晚点再加"], ["照原文回答", "Generate", "没写就说查不到"], ["附上出处", "Cite", "回原文再核对"]]],
    "from": "从这里找",
    "fromWidth": 116
   }

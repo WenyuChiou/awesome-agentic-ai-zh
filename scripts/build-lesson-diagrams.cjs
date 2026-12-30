@@ -453,7 +453,7 @@ const layouts = {
   },
   // Looked up each time on top, kept for next time below.
   "rag-memory-map": (b, t) => {
-    const y = 212, s = 38, spots = k => [0, 1, 2, 3].map(i => 26 + k * 503 + 62 + i * 122), art = [["reading", "chunks", "vector", "database"], ["ask", "magnifier", "podium", "cite"]], tones = ["blue", "green"];
+    const y = 212, s = 38, spots = k => [0, 1, 2, 3].map(i => 26 + k * 503 + 62 + i * 122), art = [["reading", "chunks", "vector", "database"], ["ask", "magnifier", "answer", "cite"]], tones = ["blue", "green"];
     t.top.forEach(([head, steps], k) => {
       b.lane(26 + k * 503, 122, 490, 212, tones[k]); b.text(26 + k * 503 + 18, 128, 462, head, { size: 23, weight: 700, color: T[tones[k]].ink, align: "left" });
       spots(k).forEach((at, i, all) => { if (i) b.line(`M${all[i - 1] + s} ${y}H${at - s - 11}`, tones[k], { width: 3.2 }); b.station(at, y, art[k][i], tones[k], { size: 76 }); b.label(at, y + 43, 121, steps[i][0], "", tones[k], { size: 21.5 }); b.text(at, y + 73, 121, steps[i][1], { size: 18, color: T.grey.line, lh: 1.25 }); });
@@ -467,7 +467,7 @@ const layouts = {
     const x = [234, 407, 580, 753, 922], s = 41, top = 184, low = 428, tones = ["blue", "green"];
     b.lane(26, 122, 993, 206, "blue"); b.lane(26, 366, 993, 208, "green");
     b.icon("knowledge-worker", 90, 190, 84); b.label(90, 236, 122, t.who[0], "", "blue", { size: 23 }); b.icon("ask", 90, 434, 84); b.label(90, 480, 122, t.who[1], "", "green", { size: 23 });
-    const art = [["reading", "chunks", "tag", "vector", "database"], ["prompt", "magnifier", "podium", "answer", "cite"]], dashed = [[2], [0, 2]];
+    const art = [["reading", "chunks", "tag", "vector", "database"], ["prompt", "magnifier", "podium", "answer", "cite"]], dashed = [[], [0, 2]];
     [top, low].forEach((y, k) => x.forEach((at, i) => {
       b.line(i ? `M${x[i - 1] + s} ${y}H${at - s - 11}` : `M140 ${y}H${at - s - 11}`, tones[k]);
       b.station(at, y, art[k][i], tones[k], { size: 82, dash: dashed[k].includes(i) });
