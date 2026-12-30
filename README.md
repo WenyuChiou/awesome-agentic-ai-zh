@@ -46,7 +46,7 @@
 <tbody>
 <tr><td nowrap><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>用 Personal Agent</strong></td><td>現成的個人助手，例如 <a href="https://muse.ai/"><img src="resources/ui/brands/muse.webp" alt="" width="20" align="absmiddle"> Meta Muse</a> 這類 App。先<a href="branches/for-everyday-users.md#reminder-practice">讀一封改期信</a>，免寫程式。</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>用 Coding Agent</strong></td><td>和 Claude Code、Codex 等助手一起<a href="tracks/cli/A1-cli-intro.md">做一個約飯小網頁</a>，不用先會寫程式。</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>自己做 Agent</strong></td><td>自己寫程式，把步驟接成 <strong>Agentic Workflow</strong>（工作流程）。先到 C1 做一個<a href="stages/03-tool-use-and-hello-agent.md">會回答「台北幾度」的小工具</a>。第一次寫程式，先看<a href="resources/first-python.md#developer-tools">開發前準備</a>。</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>自己做 Agent</strong></td><td>自己寫程式，把步驟接成 <strong>Agentic Workflow</strong>（工作流程）。先到 C1 做一個<a href="stages/03-tool-use-and-hello-agent.md">會自己查天氣的小助手</a>。第一次寫程式，先看<a href="resources/first-python.md#developer-tools">開發前準備</a>。</td></tr>
 </tbody>
 </table>
 </div>
@@ -117,7 +117,7 @@
 
 <a id="track-b從零打造-agent"></a><a id="track-c自己建一套-agentic-workflow"></a><a id="-路線-c自己建一套-agentic-workflow"></a>
 ### <img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> 路線 C：自己做 Agent
-先查氣溫，再寫通知，等你確認後才寄出。這一連串步驟就是**工作流程（Workflow）**。路線 C 會帶你用程式把它們接起來，做出自己的 Agent。
+週末想約朋友出門，先查天氣、翻公告，再寫訊息，等你同意才送出。這一連串步驟就是**工作流程（Workflow）**。路線 C 從頭到尾都在做同一個出遊小助手，一章多一項本事。
 
 <details class="readme-fold" markdown="1">
 <summary>看 C1–C4 各章學什麼</summary>
@@ -128,11 +128,11 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">章節</th><th scope="col">這章學什麼</th></tr></thead>
 <tbody>
-<tr><td><a href="stages/03-tool-use-and-hello-agent.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C1</strong><br>工具與迴圈</a></td><td><strong>助手怎麼查到台北的氣溫？</strong><br>先檢查城市和單位。練習工具固定回傳 26°C，方便核對。</td></tr>
-<tr><td nowrap><a href="stages/06-memory-rag.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>查資料、記偏好</a></td><td><strong>開館時間要重查，我的偏好可以直接記嗎？</strong><br>要先問你。先查再答叫 <strong>RAG</strong>（Retrieval-Augmented Generation）。</td></tr>
-<tr><td><a href="stages/04-agent-frameworks.md"><img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C3</strong><br>排流程</a></td><td><strong>寫簡介前一定要查資料嗎？</strong><br>畫出「先查再寫」和「直接寫」兩條路。兩條路都要等人確認。</td></tr>
-<tr><td><a href="stages/harness-and-loop.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B、C 共用</strong><br>邊界、Harness 與 Loop</a></td><td><strong>助手一直重試，什麼時候該停？</strong><br>這些規則，要你自己寫。</td></tr>
-<tr><td><a href="stages/07-multi-agent-production.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>上線</a></td><td><strong>改了一版，怎麼知道有變好？</strong><br>用評測（<strong>Eval</strong>）找出哪裡錯。中斷後再試，也不會重複寄信。</td></tr>
+<tr><td><a href="stages/03-tool-use-and-hello-agent.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C1</strong><br>工具與迴圈</a></td><td><strong>週末哪天適合出門？</strong><br>寫一個會自己查天氣的助手，查夠了就停。</td></tr>
+<tr><td nowrap><a href="stages/06-memory-rag.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>查資料、記偏好</a></td><td><strong>星光館幾點開門？</strong><br>先翻公告再回答，叫 <strong>RAG</strong>（Retrieval-Augmented Generation）。你的偏好，先問過你才記。</td></tr>
+<tr><td><a href="stages/04-agent-frameworks.md"><img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C3</strong><br>排流程</a></td><td><strong>去看星星，週六還是週日好？</strong><br>先列步驟，再照著查。寫好訊息就停下來，等你同意才送出。</td></tr>
+<tr><td><a href="stages/harness-and-loop.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B、C 共用</strong><br>邊界、Harness 與 Loop</a></td><td><strong>助手一直重試，什麼時候該停？</strong><br>訊息漏了時間就重寫，最多三次。</td></tr>
+<tr><td><a href="stages/07-multi-agent-production.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>上線</a></td><td><strong>朋友也想用，換個問題還準嗎？</strong><br>準備考題（<strong>Eval</strong>），每次改完都重考。斷電再重跑，也不會多寄一則。</td></tr>
 </tbody>
 </table>
 </div>
@@ -156,17 +156,17 @@
 - <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> [進階設計](stages/07.5-advanced-agentic-concepts.md)　適合路線 B、C。多加一道檢查，真的值得嗎？
 
 <details markdown="1">
-<summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> 用「查天氣」看懂各章的名詞</summary>
+<summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> 用「約朋友出門」看懂各章的名詞</summary>
 
 - [Stage 2](stages/02-prompt-engineering.md) · 「查台北氣溫，用攝氏回答」就是工作說明（**Prompt**）。不給範例、給一個、給幾個，分別叫 Zero-Shot、One-Shot、Few-Shot。
 - [C1](stages/03-tool-use-and-hello-agent.md) · 查一次、看結果，再決定要不要繼續。這是 **Agent Loop**。
-- [C2](stages/06-memory-rag.md) · 選出這次要給模型的資料，叫 **Context Engineering**。長期記憶（long-term memory）可以保存你偏好的單位。替文件片段補上地名再建立索引，是情境檢索（contextual retrieval）的一種做法。
-- [C3](stages/04-agent-frameworks.md) · 先畫工作流程圖（**Workflow Graph**），再用框架實作。知道城市就查天氣，沒寫城市就先問。
+- [C2](stages/06-memory-rag.md) · 選出這次要給模型的資料，叫 **Context Engineering**。長期記憶（long-term memory）可以記住你都搭捷運。替公告的每一段補上館名再建立索引，是情境檢索（contextual retrieval）的一種做法。
+- [C3](stages/04-agent-frameworks.md) · 先畫工作流程圖（**Workflow Graph**），再用框架實作。查齊了才寫訊息，送出前先等你確認（Human-in-the-loop）。
 - [B、C 共用](stages/harness-and-loop.md#harness) · 可用的工具和必須遵守的規則，都是執行架構（**Harness**）的一部分。
-- [C4](stages/07-multi-agent-production.md) · 寄出天氣通知前，先等人確認（Human-in-the-loop）。
+- [C4](stages/07-multi-agent-production.md) · 每一步都留下紀錄（**Trace**），出錯時才找得到是哪一步。
 - [進階設計](stages/07.5-advanced-agentic-concepts.md) · 可以先規劃、執行、回看結果（Plan–Act–Reflect，簡稱 PAR loop），也可以請另一個 Agent 按標準評分（agent-as-judge）。
 
-查一次天氣，就能同時用到 Prompt、Context、Harness、Loop 和 Graph。它們各有用途，並不是五層固定的架構。
+約一次朋友，就能同時用到 Prompt、Context、Harness、Loop 和 Graph。它們各有用途，並不是五層固定的架構。
 </details>
 
 <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> **什麼時候能開始做[結業專題（Capstone）](CAPSTONE.md)？**　[記錄學習進度](PROGRESS.md)

@@ -63,7 +63,7 @@
 <thead><tr><th scope="col" nowrap>什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>改完要重考</th><td nowrap><strong>Evaluation／Eval（評測）</strong></td><td>用同一組題目、同一套標準，反覆考它。</td><td>六題考題，每次改完都重考。</td></tr>
-<tr><td nowrap><strong>Outcome（結果）</strong></td><td>最後到底對不對。</td><td>有沒有答出「9 點」。</td></tr>
+<tr><td nowrap><strong>Outcome（結果）</strong></td><td>最後給出的答案，到底對不對。</td><td>有沒有答出「9 點」。</td></tr>
 <tr><td nowrap><strong>Trajectory（過程）</strong></td><td>它是怎麼做到的。</td><td>有沒有翻到對的那一段公告。</td></tr>
 </tbody>
 <tbody>
@@ -194,7 +194,7 @@ exam(RULES)
 
 - **`answer`**　跟 C2 一樣，規則加上找到的公告，再問模型。
 - **`grade`**　先看有沒有翻對，再看答案。**翻錯段**要改找法，**答錯**才改規則。
-- **`replace(" ", "")`**　去掉空格再比，`9點` 和 `9 點` 都算對。
+- **空格不算**　比對前先去掉空格，`9點` 和 `9 點` 都算對。
 
 **④ 只改一句，再考一次。** 導覽那題有翻對，只是沒說幾點。把最後一行 `exam(RULES)` 換成這樣。
 

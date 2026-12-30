@@ -2,11 +2,11 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Core exercise: Put an agent behind FastAPI and Docker
+# Optional exercise: Put an agent behind FastAPI and Docker
 
 The service exposes two HTTP endpoints. Use `/health` to check that the service is running and `/chat` to ask the model a question and get its answer.
 
-Pairs with core exercise 4 in [C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md). Complete Eval, Observability, and Safe Execution first, then make the service available to others.
+An optional exercise in [C4 — Go live](../../../stages/07-multi-agent-production.en.md). Complete Eval, Observability, and Safe Execution first, then make the service available to others.
 
 ## 🎯 Learning goals
 

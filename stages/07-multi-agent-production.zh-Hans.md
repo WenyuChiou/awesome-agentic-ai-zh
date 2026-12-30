@@ -65,7 +65,7 @@
 <thead><tr><th scope="col" nowrap>什么时候用</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>改完要重考</th><td nowrap><strong>Evaluation／Eval（评测）</strong></td><td>用同一组题目、同一套标准，反复考它。</td><td>六题考题，每次改完都重考。</td></tr>
-<tr><td nowrap><strong>Outcome（结果）</strong></td><td>最后到底对不对。</td><td>有没有答出“9 点”。</td></tr>
+<tr><td nowrap><strong>Outcome（结果）</strong></td><td>最后给出的答案，到底对不对。</td><td>有没有答出“9 点”。</td></tr>
 <tr><td nowrap><strong>Trajectory（过程）</strong></td><td>它是怎么做到的。</td><td>有没有翻到对的那一段公告。</td></tr>
 </tbody>
 <tbody>
@@ -196,7 +196,7 @@ exam(RULES)
 
 - **`answer`**　跟 C2 一样，规则加上找到的公告，再问模型。
 - **`grade`**　先看有没有翻对，再看答案。**翻错段**要改找法，**答错**才改规则。
-- **`replace(" ", "")`**　去掉空格再比，`9点` 和 `9 点` 都算对。
+- **空格不算**　比对前先去掉空格，`9点` 和 `9 点` 都算对。
 
 **④ 只改一句，再考一次。** 坐地铁那题有翻对，只是没说在哪里出站。把最后一行 `exam(RULES)` 换成这样。
 

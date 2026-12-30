@@ -6,7 +6,7 @@
 
 > You ask for the temperature in Taipei, but the model answers without checking the weather. Follow the steps below to install the tutor. Then type `/tool-calling-tutor` in Claude Code and describe what you saw.
 
-Use this with [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md). To write your own Skill, see section 5.3 in [B3](../../../stages/05-claude-code-ecosystem.en.md).
+Use this with [C1 — Tools and the loop](../../../stages/03-tool-use-and-hello-agent.en.md). To write your own Skill, see section 5.3 in [B3](../../../stages/05-claude-code-ecosystem.en.md).
 
 ## Why this skill exists
 

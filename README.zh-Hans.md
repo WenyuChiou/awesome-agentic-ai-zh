@@ -46,7 +46,7 @@
 <tbody>
 <tr><td nowrap><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>用 Personal Agent</strong></td><td>现成的个人助手，例如 <a href="https://muse.ai/"><img src="resources/ui/brands/muse.webp" alt="" width="20" align="absmiddle"> Meta Muse</a> 这类 App。先<a href="branches/for-everyday-users.zh-Hans.md#reminder-practice">读一封改期信</a>，不用写代码。</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>用 Coding Agent</strong></td><td>和 Claude Code、Codex 等助手一起<a href="tracks/cli/A1-cli-intro.zh-Hans.md">做一个约饭小网页</a>，不用先会写代码。</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>自己做 Agent</strong></td><td>自己写程序，把步骤接成 <strong>Agentic Workflow</strong>（工作流程）。先到 C1 做一个<a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">会回答“台北几度”的小工具</a>。第一次写程序，先看<a href="resources/first-python.zh-Hans.md#developer-tools">开发前准备</a>。</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>自己做 Agent</strong></td><td>自己写程序，把步骤接成 <strong>Agentic Workflow</strong>（工作流程）。先到 C1 做一个<a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">会自己查天气的小助手</a>。第一次写程序，先看<a href="resources/first-python.zh-Hans.md#developer-tools">开发前准备</a>。</td></tr>
 </tbody>
 </table>
 </div>
@@ -117,7 +117,7 @@
 
 <a id="track-b从零打造-agent"></a><a id="track-c自己建一套-agentic-workflow"></a><a id="-路线-c自己建一套-agentic-workflow"></a>
 ### <img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> 路线 C：自己做 Agent
-先查气温，再写通知，等你确认后才发出。这一连串步骤就是**工作流程（Workflow）**。路线 C 会带你用程序把它们接起来，做出自己的 Agent。
+周末想约朋友出门，先查天气、翻公告，再写消息，等你同意才发出。这一连串步骤就是**工作流程（Workflow）**。路线 C 从头到尾都在做同一个出游小助手，一章多一项本事。
 
 <details class="readme-fold" markdown="1">
 <summary>看 C1–C4 各章学什么</summary>
@@ -128,11 +128,11 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">章节</th><th scope="col">这章学什么</th></tr></thead>
 <tbody>
-<tr><td><a href="stages/03-tool-use-and-hello-agent.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C1</strong><br>工具与循环</a></td><td><strong>助手怎么查到台北的气温？</strong><br>先检查城市和单位。练习工具固定返回 26°C，方便核对。</td></tr>
-<tr><td nowrap><a href="stages/06-memory-rag.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>查资料、记偏好</a></td><td><strong>开馆时间要重查，我的偏好可以直接记吗？</strong><br>要先问你。先查再答叫 <strong>RAG</strong>（Retrieval-Augmented Generation）。</td></tr>
-<tr><td><a href="stages/04-agent-frameworks.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C3</strong><br>排流程</a></td><td><strong>写简介前一定要查资料吗？</strong><br>画出“先查再写”和“直接写”两条路。两条路都要等人确认。</td></tr>
-<tr><td><a href="stages/harness-and-loop.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B、C 共用</strong><br>边界、Harness 与 Loop</a></td><td><strong>助手一直重试，什么时候该停？</strong><br>这些规则，要你自己写。</td></tr>
-<tr><td><a href="stages/07-multi-agent-production.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>上线</a></td><td><strong>改了一版，怎么知道有变好？</strong><br>用评测（<strong>Eval</strong>）找出哪里错。中断后再试，也不会重复发邮件。</td></tr>
+<tr><td><a href="stages/03-tool-use-and-hello-agent.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C1</strong><br>工具与循环</a></td><td><strong>周末哪天适合出门？</strong><br>写一个会自己查天气的助手，查够了就停。</td></tr>
+<tr><td nowrap><a href="stages/06-memory-rag.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>查资料、记偏好</a></td><td><strong>星光馆几点开门？</strong><br>先翻公告再回答，叫 <strong>RAG</strong>（Retrieval-Augmented Generation）。你的偏好，先问过你才记。</td></tr>
+<tr><td><a href="stages/04-agent-frameworks.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C3</strong><br>排流程</a></td><td><strong>去看星星，周六还是周日好？</strong><br>先列步骤，再照着查。写好消息就停下来，等你同意才发出。</td></tr>
+<tr><td><a href="stages/harness-and-loop.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B、C 共用</strong><br>边界、Harness 与 Loop</a></td><td><strong>助手一直重试，什么时候该停？</strong><br>消息漏了时间就重写，最多三次。</td></tr>
+<tr><td><a href="stages/07-multi-agent-production.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>上线</a></td><td><strong>朋友也想用，换个问题还准吗？</strong><br>准备考题（<strong>Eval</strong>），每次改完都重考。断电再重跑，也不会多发一条。</td></tr>
 </tbody>
 </table>
 </div>
@@ -156,17 +156,17 @@
 - <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> [进阶设计](stages/07.5-advanced-agentic-concepts.zh-Hans.md)　适合路线 B、C。多加一道检查，真的值得吗？
 
 <details markdown="1">
-<summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> 用“查天气”看懂各章的名词</summary>
+<summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> 用“约朋友出门”看懂各章的名词</summary>
 
 - [Stage 2](stages/02-prompt-engineering.zh-Hans.md) · “查台北气温，用摄氏度回答”就是任务说明（**Prompt**）。不给示例、给一个、给几个，分别叫 Zero-Shot、One-Shot、Few-Shot。
 - [C1](stages/03-tool-use-and-hello-agent.zh-Hans.md) · 查一次、看结果，再决定要不要继续。这是 **Agent Loop**。
-- [C2](stages/06-memory-rag.zh-Hans.md) · 选出这次要给模型的资料，叫 **Context Engineering**。长期记忆（long-term memory）可以保存你偏好的单位。替文档片段补上地名再建立索引，是情境检索（contextual retrieval）的一种做法。
-- [C3](stages/04-agent-frameworks.zh-Hans.md) · 先画工作流程图（**Workflow Graph**），再用框架实现。知道城市就查天气，没写城市就先问。
+- [C2](stages/06-memory-rag.zh-Hans.md) · 选出这次要给模型的资料，叫 **Context Engineering**。长期记忆（long-term memory）可以记住你都坐地铁。替公告的每一段补上馆名再建立索引，是情境检索（contextual retrieval）的一种做法。
+- [C3](stages/04-agent-frameworks.zh-Hans.md) · 先画工作流程图（**Workflow Graph**），再用框架实现。查齐了才写消息，发出前先等你确认（Human-in-the-loop）。
 - [B、C 共用](stages/harness-and-loop.zh-Hans.md#harness) · 可用的工具和必须遵守的规则，都是执行架构（**Harness**）的一部分。
-- [C4](stages/07-multi-agent-production.zh-Hans.md) · 发出天气通知前，先等人确认（Human-in-the-loop）。
+- [C4](stages/07-multi-agent-production.zh-Hans.md) · 每一步都留下记录（**Trace**），出错时才找得到是哪一步。
 - [进阶设计](stages/07.5-advanced-agentic-concepts.zh-Hans.md) · 可以先规划、执行、回看结果（Plan–Act–Reflect，简称 PAR loop），也可以请另一个 Agent 按标准评分（agent-as-judge）。
 
-查一次天气，就能同时用到 Prompt、Context、Harness、Loop 和 Graph。它们各有用途，并不是五层固定的架构。
+约一次朋友，就能同时用到 Prompt、Context、Harness、Loop 和 Graph。它们各有用途，并不是五层固定的架构。
 </details>
 
 <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> **什么时候能开始做[结业专题（Capstone）](CAPSTONE.zh-Hans.md)？**　[记录学习进度](PROGRESS.zh-Hans.md)

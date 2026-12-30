@@ -4,7 +4,7 @@
 
 # 練習 4：讓它寫程式，還是只准用工具？（Smolagents）
 
-對應 [C3 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 4。
+這是 [C3 — 排流程](../../../stages/04-agent-frameworks.md) 的選做練習。
 > 🎓 在專案的 `examples/stage-4/04-codeact-vs-json-tool` 資料夾開終端機，照下面的指令裝好套件，先執行離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看模型怎麼回答，再啟動本機模型。[怎麼用這份教材](../../../docs/HOW_TO_USE.md)
 
 > 📚 **想學得更深？** 這裡只示範重點。想看分章節的教材，可以接著讀：
@@ -22,7 +22,7 @@
 | **JSON tool** | 回一段 JSON：`{"name": "tool_x", "arguments": {...}}` | OpenAI function calling、LangGraph、CrewAI |
 | **CodeAct** | 直接寫一段 Python，由框架執行 | Hugging Face Smolagents |
 
-還記得 [C1 練習 3](../../stage-3/03-react-from-scratch/README.md) 怎麼算台北和紐約的人口比嗎？當時模型用 JSON 請求程式查人口、做除法。這次用 **CodeAct**，讓模型自己寫 Python 算同一題。執行前先想想，這段程式需要讀到你電腦上的哪些檔案？
+還記得 [C1 的 ReAct 練習](../../stage-3/03-react-from-scratch/README.md) 怎麼算台北和紐約的人口比嗎？當時模型用 JSON 請求程式查人口、做除法。這次用 **CodeAct**，讓模型自己寫 Python 算同一題。執行前先想想，這段程式需要讀到你電腦上的哪些檔案？
 
 <a id="怎麼跑--兩條路徑"></a>
 ## 怎麼跑 — 兩種版本
@@ -48,7 +48,7 @@ docker version
 .\.venv\Scripts\python.exe starter.py
 ```
 
-**C3 的費用**　在本機做這一題或做完全部五題，模型 API 費用都是 **$0**。Docker 也會用到電腦資源。小模型有時得多改幾次，範例把步數上限 `max_steps` 設成 4。
+**C3 的費用**　在本機做這一題或做完五題選做練習，模型 API 費用都是 **$0**。Docker 也會用到電腦資源。小模型有時得多改幾次，範例把步數上限 `max_steps` 設成 4。
 
 <a id="path-banthropic比較雲端結果"></a>
 ### 雲端版（Anthropic、拿來比較）

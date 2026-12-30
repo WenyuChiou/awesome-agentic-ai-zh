@@ -6,7 +6,7 @@
 
 You will make three roles: PRO argues yes, CON argues no, and a Judge reads both sides before choosing one.
 
-This is Option A in [C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md). To try the debate, start with the offline tests below. To compare the results against a single agent, first take that agent through evaluation, observability, approval and recovery, and deployment.
+This is Option A in [C4 — Go live](../../../stages/07-multi-agent-production.en.md). To try the debate, start with the offline tests below. To compare the results against a single agent, first take that agent through evaluation, observability, approval and recovery, and deployment.
 
 ## 🎯 Learning goals
 

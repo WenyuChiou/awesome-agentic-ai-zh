@@ -32,7 +32,7 @@ Waiting for you. To send it, run
   python starter.py y. If not, use n.
 ```
 
-You write it by hand first, then switch to a ready-made framework to see what it saves you. You can [start right away](#stage4-practice).
+You write it by hand first, then switch to LangGraph to see what it saves you. You can [start right away](#stage4-practice).
 
 <a id="-start-with-this-choice-map"></a>
 
@@ -73,7 +73,7 @@ In “Want more practice?”, the cloud versions use Haiku 4.5 at `$1 / $5` per 
 <tr><td nowrap><strong>Workflow</strong></td><td>A series of steps whose order your program decides.</td><td>Plan, look things up, write a draft, wait for you.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>Use a framework</th><td nowrap><strong>Framework</strong></td><td>Code someone else wrote that you can build on.</td><td>LangGraph keeps the order and saves progress.</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>Hand it over</th><td nowrap><strong>Framework</strong></td><td>Code someone else wrote that you can build on.</td><td>LangGraph keeps the order and saves progress.</td></tr>
 <tr><td nowrap><strong>Graph</strong></td><td>Each box does one thing and is called a <strong>node</strong>. Each arrow is an <strong>edge</strong>.</td><td>Four nodes. The one that looks things up repeats.</td></tr>
 <tr><td nowrap><strong>State</strong></td><td>What has been done and what you have so far.</td><td>The plan, the findings and the draft.</td></tr>
 </tbody>

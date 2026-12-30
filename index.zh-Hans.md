@@ -26,7 +26,7 @@ hide:
 
 <a class="aaz-primary" href="branches/for-everyday-users.zh-Hans.md#reminder-practice"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用助手回复改期信，不用写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
 <a class="aaz-coding" href="tracks/cli/A1-cli-intro.zh-Hans.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">做一个约饭小网页，不用会写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
-<a class="aaz-build" href="stages/03-tool-use-and-hello-agent.zh-Hans.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己做 Agent</strong> <span class="aaz-choice-task">从&nbsp;C1&nbsp;开始，写程序让它查气温。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
+<a class="aaz-build" href="stages/03-tool-use-and-hello-agent.zh-Hans.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己做 Agent</strong> <span class="aaz-choice-task">从&nbsp;C1&nbsp;开始，写程序让它查天气。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
 每周学 5–8 小时：A 约 2 周、B 约 8–10 周、C 约 16–22 周。
 
@@ -339,21 +339,21 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想和助手做
     <span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span>
     <span class="aaz-route-label">C1</span>
     <span class="aaz-route-title">工具与循环</span>
-    <span class="aaz-route-result">检查城市和单位，用固定的 26°C 练习核对工具回复。</span>
+    <span class="aaz-route-result">周末哪天适合出门？写一个会自己查天气的助手。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/06-memory-rag.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span>
     <span class="aaz-route-label">C2</span>
     <span class="aaz-route-title">查资料、记偏好</span>
-    <span class="aaz-route-result">从公告找答案。记住偏好前，先取得同意。</span>
+    <span class="aaz-route-result">星光馆几点开门？先翻公告再回答。你的偏好，问过你才记。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/04-agent-frameworks.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--branches" aria-hidden="true"></span>
     <span class="aaz-route-label">C3</span>
     <span class="aaz-route-title">排流程</span>
-    <span class="aaz-route-result">安排查资料、写草稿和等人确认的顺序。</span>
+    <span class="aaz-route-result">先列步骤，再照着查。写好消息，等你同意才发出。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/harness-and-loop.zh-Hans.md" class="aaz-route-link">
@@ -374,7 +374,7 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想和助手做
     <span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span>
     <span class="aaz-route-label">C4</span>
     <span class="aaz-route-title">上线</span>
-    <span class="aaz-route-result">测试结果、追查错误，练习批准和中断后继续。</span>
+    <span class="aaz-route-result">朋友问别的也答得对吗？每次改完都用考题重考。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>

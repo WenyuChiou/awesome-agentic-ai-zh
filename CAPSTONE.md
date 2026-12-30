@@ -244,6 +244,8 @@ E18 確認乙家週五 16:00 前能送到。更新乙家的到貨條件、來源
 - <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> **[知識工作者](branches/for-knowledge-worker.md)**　兩次會議後，還有哪些事沒人接手？
 - <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> **[日常使用者](branches/for-everyday-users.md)**　兩家店的商品加上運費，哪家能準時送到又便宜？
 
+**想把 C1–C4 的出遊小助手做大？** 可以讀 [Hello-Agents 第十三章](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md)（簡中），它做了一個有地圖、有預算、有網頁的旅行助手。
+
 ## 怎麼展示
 
 留一份操作說明，寫下哪個數字差點看錯、你怎麼查出來。想請人給意見，可以在 [GitHub Discussions](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions) 分享練習成果和自評。公司信件、報價和帳號資料留在公司。

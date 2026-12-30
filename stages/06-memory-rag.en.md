@@ -2,7 +2,7 @@
 
 > [繁體中文](./06-memory-rag.md) | [简体中文](./06-memory-rag.zh-Hans.md) | **English**
 
-> [← C1 Tools and loops](03-tool-use-and-hello-agent.en.md) · **Track C · Build your own agent** · [Next: C3 Plan the steps](04-agent-frameworks.en.md)
+> [← C1 Tools and the loop](03-tool-use-and-hello-agent.en.md) · **Track C · Build your own agent** · [Next: C3 Arrange the workflow](04-agent-frameworks.en.md)
 
 <a id="c2--look-things-up-and-remember-preferences"></a>
 <a id="stage-6--context-engineering-rag-and-memory"></a>
@@ -12,9 +12,9 @@
 
 Your C1 assistant can check the weather. Now ask it, “What time does Starlight Hall open on Sunday?”
 
-The answer is in a notice the model never saw, so it can only guess. Pasting them all in is slow and easy to misread.
+The answer is in a notice the model never saw, so it can only guess. Pasting them all in is slow and hard to read.
 
-It works better to **find the right piece first, then answer from it**. This is **Retrieval-Augmented Generation (RAG)**.
+Instead, **find the right piece first, then answer from it**. This is **Retrieval-Augmented Generation (RAG)**.
 
 ```text
 Found in: Starlight Hall

@@ -66,12 +66,12 @@
 
 > 想自己打造助手？先讓它用一個工具，再試著把幾個步驟接成工作流程。
 
-- [ ] [**C1 — 工具使用與第一個 Agent Loop**](stages/03-tool-use-and-hello-agent.md)　我說得出 26°C 從哪裡來，也看過一次請求被擋下。
+- [ ] [**C1 — 工具與迴圈**](stages/03-tool-use-and-hello-agent.md)　我寫的助手會自己查週六和週日的天氣，查完就停。
 - [ ] [**C2 — 查資料、記偏好**](stages/06-memory-rag.md)　我的助手先找公告再回答，也只存我同意的偏好。
-- [ ] [**C3 — 排流程：Workflow Graph 與 Agent 框架**](stages/04-agent-frameworks.md)　我畫得出每一步由誰決定，也跑過五題離線測試。
+- [ ] [**C3 — 排流程**](stages/04-agent-frameworks.md)　我的助手先列步驟再做，沒等到我的 `y` 就不送出。
 - [ ] **[B、C 共用](stages/harness-and-loop.md)** 我能替自己的流程寫好邊界、檢查和停下來的條件。
 - [ ] **[B、C 共用（第二頁）](stages/review-and-trim.md)** 我請另一個助手挑過錯，也試過少寫一句系統提示。
-- [ ] [**C4 — Agent 上線工程：可測、可看、可停、可恢復**](stages/07-multi-agent-production.md)　我查得到每次執行的紀錄。沒核准就不發布，重跑也不會多發一次。
+- [ ] [**C4 — 上線**](stages/07-multi-agent-production.md)　每次改完都用六題重考，也查得到哪一步出錯。斷電重跑，朋友還是只收到一則。
 - [ ] [**B3 — 分工查資料（取自路線 B，在這裡可選做）**](resources/coding-agent-reference.md#track-b-start)　請另一個助手查資料前，我知道要先確認哪三件事。
 - [ ] [**進階設計（選修，B、C 共用）**](stages/07.5-advanced-agentic-concepts.md)　我能說出多加一道檢查值不值得。
 - [ ] [**操作網頁與電腦（選修）**](stages/08-agent-interfaces.md)　我知道哪些網頁操作要先問我，也看得懂執行紀錄。

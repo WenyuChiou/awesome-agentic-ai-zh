@@ -4,7 +4,7 @@
 
 # 练习 4：让它写代码，还是只准用工具？（Smolagents）
 
-对应 [C3 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 4。
+这是 [C3 — 排流程](../../../stages/04-agent-frameworks.zh-Hans.md) 的选做练习。
 > 🎓 在项目的 `examples/stage-4/04-codeact-vs-json-tool` 文件夹打开终端，按下面的命令装好依赖包，先运行离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看模型怎么回答，再启动本地模型。[怎么用这份教材](../../../docs/HOW_TO_USE.zh-Hans.md)
 
 > 📚 **想学得更深？** 这里只示范重点。想看分章节的教材，可以接着读：
@@ -22,7 +22,7 @@
 | **JSON tool** | 回一段 JSON：`{"name": "tool_x", "arguments": {...}}` | OpenAI function calling、LangGraph、CrewAI |
 | **CodeAct** | 直接写一段 Python，由框架执行 | Hugging Face Smolagents |
 
-还记得 [C1 练习 3](../../stage-3/03-react-from-scratch/README.zh-Hans.md) 怎么算台北和纽约的人口比吗？当时模型用 JSON 请求程序查人口、做除法。这次用 **CodeAct**，让模型自己写 Python 算同一道题。运行前先想想，这段程序需要读取你电脑上的哪些文件？
+还记得 [C1 的 ReAct 练习](../../stage-3/03-react-from-scratch/README.zh-Hans.md) 怎么算台北和纽约的人口比吗？当时模型用 JSON 请求程序查人口、做除法。这次用 **CodeAct**，让模型自己写 Python 算同一道题。运行前先想想，这段程序需要读取你电脑上的哪些文件？
 
 <a id="怎么跑--两条路径"></a>
 ## 怎么跑 — 两种版本

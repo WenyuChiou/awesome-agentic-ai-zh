@@ -2,7 +2,7 @@
 
 > **繁體中文** | [简体中文](./schema-design-cheatsheet.zh-Hans.md) | [English](./schema-design-cheatsheet.en.md)
 
-> 做 [C1 — 工具使用與第一個 Agent Loop](../stages/03-tool-use-and-hello-agent.md) 的練習時，怎麼告訴模型一個工具需要哪些資料？這裡用 5 條原則和 5 個常見錯誤，帶你寫工具或函式的規格（Schema）。
+> 做 [C1 — 工具與迴圈](../stages/03-tool-use-and-hello-agent.md) 的練習時，怎麼告訴模型一個工具需要哪些資料？這裡用 5 條原則和 5 個常見錯誤，帶你寫工具或函式的規格（Schema）。
 
 > 模型和程式都會參考這份規格。即使規格寫得清楚，程式仍要檢查輸入，也要用固定案例評測。規格查核於 2026-08-27 UTC。
 
@@ -172,5 +172,5 @@ Tool 失敗只回 `null` 或 `{}`，模型可能把空資料當成功。回傳�
 - [Anthropic — Define Tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) — 官方 schema 與 description 指南
 - [Anthropic — Handle Tool Calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) — Tool Result 與 `is_error`
 - [OpenAI — Function Calling](https://developers.openai.com/api/docs/guides/function-calling) 說明怎麼定義函式的輸入規格，以及嚴格模式（strict mode）會檢查什麼。
-- [C1 — 工具使用與第一個 Agent Loop](../stages/03-tool-use-and-hello-agent.md) — 主要動手練習
+- [C1 — 工具與迴圈](../stages/03-tool-use-and-hello-agent.md) — 主要動手練習
 - [B3 5.2 — MCP 基礎](coding-agent-reference.md#52--mcpmodel-context-protocol-基礎) 也會用到工具規格。換成 MCP 伺服器後，可以比較由哪個應用程式連接、權限怎麼設定，以及資料怎麼傳遞。

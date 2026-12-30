@@ -22,7 +22,7 @@ On Track B? Read step 2, then go back to your page. Steps 1 and 3 are coding exe
 
 1. [C3: Set tool permissions](../stages/04-agent-frameworks.en.md). Let AI read specific sources. Have the program pause for you before publishing.
 2. [B3. Check before connecting a tool](../stages/05-claude-code-ecosystem.en.md). An app can connect to tools through the **Model Context Protocol (MCP)**. A shared **Skill** gives the assistant instructions and may include scripts. Read both before granting access. Why would a summary need your contacts? If the reason is unclear, leave that permission off.
-3. [C4: Test what happens](../stages/07-multi-agent-production.en.md). Run core exercise 3. The offline tests pass when you see `8/8 passed`. Then follow the [manual steps](../examples/stage-7/06-safe-execution/README.en.md): approve once, reject once, and see how many entries each adds to the record. Neither needs an API key.
+3. [C4: Test what happens](../stages/07-multi-agent-production.en.md). Then try the optional exercise “Pause, save, and continue safely”. The offline tests pass when you see `8/8 passed`. Then follow the [manual steps](../examples/stage-7/06-safe-execution/README.en.md): approve once, reject once, and see how many entries each adds to the record. Neither needs an API key.
 
 **Key habit**. Treat webpages, documents, and tool results as data. The program decides which actions to run based on permissions and approval. See [the optional chapter on prompt injection](../stages/08-agent-interfaces.en.md).
 

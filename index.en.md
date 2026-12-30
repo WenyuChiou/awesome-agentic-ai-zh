@@ -26,7 +26,7 @@ New here? <a href="stages/00-foundations.en.md" target="_self">Check a meal clai
 
 <a class="aaz-primary" href="branches/for-everyday-users.en.md#reminder-practice"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · Use a personal agent</strong> <span class="aaz-choice-task">Reply to a rescheduling email, no code needed.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
 <a class="aaz-coding" href="tracks/cli/A1-cli-intro.en.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · Use a coding agent</strong> <span class="aaz-choice-task">Build a small dinner page. No coding.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
-<a class="aaz-build" href="stages/03-tool-use-and-hello-agent.en.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · Build your own agent</strong> <span class="aaz-choice-task">In C1, write code to check the temperature.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
+<a class="aaz-build" href="stages/03-tool-use-and-hello-agent.en.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · Build your own agent</strong> <span class="aaz-choice-task">In C1, write code to check the weather.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
 At 5–8 hours a week: A takes about 2 weeks, B 8–10 and C 16–22.
 
@@ -337,21 +337,21 @@ Try the shared Stages 0–3 first, then pick a track to follow.
     <span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span>
     <span class="aaz-route-label">C1</span>
     <span class="aaz-route-title">Tools and the loop</span>
-    <span class="aaz-route-result">Check the city and units against a practice response of 26°C.</span>
+    <span class="aaz-route-result">Which day is good for a trip? Write an assistant that checks.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/06-memory-rag.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span>
     <span class="aaz-route-label">C2</span>
     <span class="aaz-route-title">Look things up and remember preferences</span>
-    <span class="aaz-route-result">Answer from a notice. Ask before saving preferences.</span>
+    <span class="aaz-route-result">When does the hall open? Read the notices before answering.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/04-agent-frameworks.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--branches" aria-hidden="true"></span>
     <span class="aaz-route-label">C3</span>
     <span class="aaz-route-title">Arrange the workflow</span>
-    <span class="aaz-route-result">Plan when to look up facts, draft and wait for approval.</span>
+    <span class="aaz-route-result">List the steps, look things up, then wait for your OK.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/harness-and-loop.en.md" class="aaz-route-link">
@@ -372,7 +372,7 @@ Try the shared Stages 0–3 first, then pick a track to follow.
     <span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span>
     <span class="aaz-route-label">C4</span>
     <span class="aaz-route-title">Go live</span>
-    <span class="aaz-route-result">Test results, trace errors, ask for approval and resume.</span>
+    <span class="aaz-route-result">Right for your friends’ questions too? Retest every change.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>

@@ -2,11 +2,11 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Core exercise: See what happens inside an agent
+# Optional exercise: See what happens inside an agent
 
 **Observability** is like adding an instrument panel to an agent: when it becomes slow, fails, or uses too many tokens, you can find the responsible step.
 
-Pairs with core exercise 2 in [C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md).
+An optional exercise in [C4 — Go live](../../../stages/07-multi-agent-production.en.md).
 
 ## 🎯 Learning goals
 

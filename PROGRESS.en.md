@@ -69,12 +69,12 @@ Start at B1 and build one dinner page with an assistant. Git is optional.
 
 > Want to build your own assistant? Give it one tool first, then connect several steps into a workflow.
 
-- [ ] [**C1 — Tool Use & Your First Agent Loop**](stages/03-tool-use-and-hello-agent.en.md) I can say where 26°C came from, and I’ve seen a request get blocked.
+- [ ] [**C1 — Tools and the loop**](stages/03-tool-use-and-hello-agent.en.md) My assistant checks Saturday’s and Sunday’s weather by itself, then stops.
 - [ ] [**C2 — Look things up and remember preferences**](stages/06-memory-rag.en.md) My assistant finds the notice before it answers. It saves only the preferences I agree to.
-- [ ] [**C3 — Arrange the workflow: Workflow Graphs & Agent Frameworks**](stages/04-agent-frameworks.en.md) I can draw who decides at each step, and I’ve run the five offline tests.
+- [ ] [**C3 — Arrange the workflow**](stages/04-agent-frameworks.en.md) My assistant lists the steps first. It sends nothing until I type `y`.
 - [ ] **[Shared by B and C](stages/harness-and-loop.en.md)** I can write the boundaries, checks and stop conditions for my own workflow.
 - [ ] **[Shared by B and C, page two](stages/review-and-trim.en.md)** A second assistant looked for mistakes in a change, and I tried my system prompt with one sentence less.
-- [ ] [**C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable**](stages/07-multi-agent-production.en.md) I can look up the record of any run. Nothing is published without approval, and a rerun doesn’t publish twice.
+- [ ] [**C4 — Go live**](stages/07-multi-agent-production.en.md) I rerun six test questions after every change and can find the step that failed. After a power cut, a friend still gets one message.
 - [ ] [**B3 — Split up the research (from Track B, optional here)**](resources/coding-agent-reference.en.md#track-b-start) I can name three things to check before asking another assistant to do research.
 - [ ] [**Advanced design (optional, shared by B and C)**](stages/07.5-advanced-agentic-concepts.en.md) I can say whether one more check is worth adding.
 - [ ] [**Operate web pages and computers (optional)**](stages/08-agent-interfaces.en.md) I know which web actions need my permission, and I can read the run log.

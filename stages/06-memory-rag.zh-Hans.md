@@ -69,8 +69,8 @@ C1 的小助手会查天气了。这次问它：“星光馆周日几点开门�
 <thead><tr><th scope="col" nowrap>什么时候用</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>先整理好</th><td nowrap><strong>Chunk（文本片段）</strong></td><td>从长文档切出来的一小段。</td><td>三份公告切成 12 段。</td></tr>
-<tr><td nowrap><strong>Embedding（嵌入矢量）</strong></td><td>用一串数字表示一段话的意思。意思越像，数字越接近。</td><td>问“盒饭”，也找得到“自己带的午餐”。</td></tr>
-<tr><td nowrap><strong>Vector Database（矢量数据库）</strong></td><td>专门存这些数字，再从里面找。</td><td>12 段用不到，几万段就很需要。</td></tr>
+<tr><td nowrap><strong>Embedding（嵌入向量）</strong></td><td>用一串数字表示一段话的意思。意思越像，数字越接近。</td><td>问“盒饭”，也找得到“自己带的午餐”。</td></tr>
+<tr><td nowrap><strong>Vector Database（向量数据库）</strong></td><td>专门存这些数字，再从里面找。</td><td>12 段用不到，几万段就很需要。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>你问了问题</th><td nowrap><strong>Retrieval（检索）</strong></td><td>找出可能有答案的那几段。</td><td>画面上“翻到”的那两行。</td></tr>
@@ -406,7 +406,7 @@ python starter_anthropic.py
 <thead><tr><th scope="col">你可能会想问</th><th scope="col">练习</th></tr></thead>
 <tbody>
 <tr><th scope="row">100 句话，找得出最像的吗？</th><td><a href="../examples/stage-6/01-embeddings/README.zh-Hans.md">从 100 句找出 5 句</a></td></tr>
-<tr><th scope="row">数据变多，要存在哪里？</th><td><a href="../examples/stage-6/02-vector-db/README.zh-Hans.md">存进矢量数据库 Chroma</a></td></tr>
+<tr><th scope="row">数据变多，要存在哪里？</th><td><a href="../examples/stage-6/02-vector-db/README.zh-Hans.md">存进向量数据库 Chroma</a></td></tr>
 <tr><th scope="row">没有小标题，怎么切？</th><td><a href="../examples/stage-6/03-chunking-comparison/README.zh-Hans.md">同一份文档，三种切法</a></td></tr>
 <tr><th scope="row">用包怎么串起来？</th><td><a href="../examples/stage-6/04-full-rag-pipeline/README.zh-Hans.md">问新人手册，附上出处</a></td></tr>
 <tr><th scope="row">记的事变多，怎么找？</th><td><a href="../examples/stage-6/05-long-term-memory/README.zh-Hans.md">用意思找出记过的事</a></td></tr>
@@ -449,7 +449,7 @@ python starter_anthropic.py
 - **Agentic RAG**　让助手决定要不要查，或换个问法再查一次。
 - **Hybrid RAG**　先照固定步骤查，数据不够才让助手决定下一步。跟下面的 Hybrid Search 是两回事。
 
-负责找数据的部分叫**检索器（Retriever）**。它不一定要用矢量数据库，也可以搜索网站、查表格。
+负责找数据的部分叫**检索器（Retriever）**。它不一定要用向量数据库，也可以搜索网站、查表格。
 
 - **Best Matching 25（BM25）**　按关键字排序，找馆名、型号这种固定写法很准。
 - **Hybrid Search（混合搜索）**　把用字找和用意思找的结果合起来。
@@ -510,7 +510,7 @@ python starter_anthropic.py
     <tr><td><a href="https://github.com/infiniflow/ragflow">RAGFlow</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看完整的网页成品时看，架设较费工。</td><td>Apache-2.0</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">矢量数据库</th><td><a href="https://github.com/chroma-core/chroma">Chroma</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>先在自己电脑上存一段文本，再找回来。</td><td>Apache-2.0</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">向量数据库</th><td><a href="https://github.com/chroma-core/chroma">Chroma</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>先在自己电脑上存一段文本，再找回来。</td><td>Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/qdrant/qdrant">Qdrant</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想合并两种找法时看。</td><td>Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/weaviate/weaviate">Weaviate</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想先定好数据字段时看。</td><td>BSD-3-Clause，<code>wl/</code> 要企业授权</td></tr>
     <tr><td><a href="https://github.com/pgvector/pgvector">pgvector</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>已经在用 PostgreSQL 时看。</td><td>PostgreSQL License</td></tr>

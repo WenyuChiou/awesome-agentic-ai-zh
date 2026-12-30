@@ -1,6 +1,6 @@
 # Shared by B and C — Your model got better. What happens to your rules and checks?
 
-> [繁體中文](./review-and-trim.en.md) | [简体中文](./review-and-trim.zh-Hans.md) | **English**
+> [繁體中文](./review-and-trim.md) | [简体中文](./review-and-trim.zh-Hans.md) | **English**
 
 > [← Boundaries, harness and loop](harness-and-loop.en.md) · **Shared by Tracks B and C** · Next: [B5 Finish it](../tracks/cli/A3-cli-production.en.md) · [C4 Go live](07-multi-agent-production.en.md)
 
@@ -60,7 +60,7 @@ Then do [the Track C part of Exercise 2](#trim-rules-c) and go on to [C4](07-mul
 
 Track B keeps using the message from the previous page. Only the optional shopping list needs Python and Git. No coding agent? Paste the exercise into a chat assistant and ask it to find mistakes.
 
-On Track C, bring `my_loop.py` and `my_search.py` from C2. The terms you need are false positive, false negative and regression.
+On Track C, bring `my_loop.py` and `my_search.py` from C2. The terms you need are **False Positive**, **False Negative** and **Regression**.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>

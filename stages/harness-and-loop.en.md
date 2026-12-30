@@ -1,8 +1,8 @@
 # Shared by B and C — How can you let the assistant work on its own?
 
-> [繁體中文](./harness-and-loop.en.md) | [简体中文](./harness-and-loop.zh-Hans.md) | **English**
+> [繁體中文](./harness-and-loop.md) | [简体中文](./harness-and-loop.zh-Hans.md) | **English**
 
-> [← B4 Build a workflow](../tracks/cli/code-and-test.en.md) · [← C3 Plan the steps](04-agent-frameworks.en.md) · **Shared by Tracks B and C** · [Next page: find mistakes, trim the rules →](review-and-trim.en.md)
+> [← B4 Build a workflow](../tracks/cli/code-and-test.en.md) · [← C3 Arrange the workflow](04-agent-frameworks.en.md) · **Shared by Tracks B and C** · [Next page: find mistakes, trim the rules →](review-and-trim.en.md)
 
 <!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-23; scope=hooks,licenses,project-status; max_age_days=90 -->
 

@@ -6,7 +6,7 @@
 
 **流式输出**（Streaming）让你在回答写完前就能读到前几个字。**提示词缓存**（Prompt caching）则让模型服务有机会复用先前处理过的相同开头，例如一大段重复的指令。
 
-对应 [C4 — Agent 上线工程：可测、可看、可停、可恢复](../../../stages/07-multi-agent-production.zh-Hans.md) 选修 B。Streaming 与 Cache 是体验／成本技巧，不取代 Approval、Checkpoint 或 Recovery。
+这是 [C4 — 上线](../../../stages/07-multi-agent-production.zh-Hans.md) 的选做练习。Streaming 与 Cache 是体验／成本技巧，不取代 Approval、Checkpoint 或 Recovery。
 
 ## 🎯 学习目标
 

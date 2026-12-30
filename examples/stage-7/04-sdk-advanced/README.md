@@ -6,7 +6,7 @@
 
 **串流輸出**（Streaming）讓你在回答寫完前就能讀到前幾個字。**提示詞快取**（Prompt caching）則讓模型服務有機會重用先前處理過的相同開頭，例如一大段重複的指令。
 
-對應 [C4 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 選修 B。Streaming 與 Cache 是體驗／成本技巧，不取代 Approval、Checkpoint 或 Recovery。
+這是 [C4 — 上線](../../../stages/07-multi-agent-production.md) 的選做練習。Streaming 與 Cache 是體驗／成本技巧，不取代 Approval、Checkpoint 或 Recovery。
 
 ## 🎯 學習目標
 
@@ -29,7 +29,7 @@ uv venv --python 3.11 --seed .venv
 
 看到兩份 `🎉`，表示程式能處理模擬的串流和空白回覆，也有把 `cache_control` 放進請求。測試沒有呼叫雲端模型，無法證明快取有沒有命中。
 
-**C4 的費用**　在本機做這一題或做完全部六題，模型 API 費用都是 **$0**。如果也試了雲端版，這一章的費用就是每次呼叫的費用總和，重跑的也算。
+**C4 的費用**　在本機做這一題或做完六題選做練習，模型 API 費用都是 **$0**。如果也試了雲端版，這一章的費用就是每次呼叫的費用總和，重跑的也算。
 
 <details markdown="1">
 <summary>本機版｜看看 Ollama 如何分段回覆</summary>

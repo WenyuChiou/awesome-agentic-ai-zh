@@ -4,7 +4,7 @@
 
 # 練習 1：同一段簡介，用兩個框架各做一次（LangGraph、CrewAI）
 
-對應 [C3 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 1。
+這是 [C3 — 排流程](../../../stages/04-agent-frameworks.md) 的選做練習。
 > 🎓 先執行兩個離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看兩套框架寫的摘要，再啟動本機模型。[怎麼用這份教材](../../../docs/HOW_TO_USE.md)
 
 > 📚 **想學得更深？** 這裡只示範重點。想看分章節的教材，可以接著讀：
@@ -52,7 +52,7 @@ ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter_crewai.py # CrewAI + Ollama（對照）
 ```
 
-**C3 的費用**　在本機做這一題或做完全部五題，模型 API 費用都是 **$0**。下載模型需要一些時間，也會用到電腦的記憶體和電力。
+**C3 的費用**　在本機做這一題或做完五題選做練習，模型 API 費用都是 **$0**。下載模型需要一些時間，也會用到電腦的記憶體和電力。
 
 <a id="path-banthropic比較雲端結果"></a>
 ### 雲端版（Anthropic、拿來比較）

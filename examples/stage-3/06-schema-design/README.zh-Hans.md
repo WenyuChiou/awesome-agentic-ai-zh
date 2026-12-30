@@ -4,7 +4,7 @@
 
 # 练习 6：工具说明写清楚，差多少？
 
-对应 [C1 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 练习 6。
+这是 [C1 — 工具与循环](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 的选做练习。
 > 🎓 在项目最外层打开终端，先[激活 `.venv`](../../../resources/setup-guide.zh-Hans.md#stage-3)，再输入 `cd examples/stage-3/06-schema-design`。按下面的命令装好依赖包，先运行离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看模型怎么回答，再启动本地模型。[怎么用这份教材](../../../docs/HOW_TO_USE.zh-Hans.md)
 
 > 📚 **先比较两份工具说明。** 在 `starter_bad.py` 和 `starter_good.py` 找到 `convert_temperature`。哪一份写清楚了要传入的温度和单位？
@@ -52,7 +52,7 @@ python starter_good.py # 再看传入的温度、单位和换算结果
 
 两个版本各请模型选择 1 次工具。各运行一遍就有 2 次请求，两笔费用加起来，就是这次比较的费用。
 
-C1 第 1–6 题如果只用本地模型，API 费用是 US$0。第 7 题练习连接 MCP 工具，不会调用模型。想知道这一章花了多少钱，可以把各题的云端费用加起来，重试也要算进去。换模型时，记得用新模型的单价。
+C1 的选做练习如果只用本地模型，API 费用是 US$0。把天气工具接成 MCP 那一题，不会调用模型。想知道这一章花了多少钱，可以把各题的云端费用加起来，重试也要算进去。换模型时，记得用新模型的单价。
 
 <small>模型 ID 与标准费率核对 · 2026-12-29 UTC</small>
 

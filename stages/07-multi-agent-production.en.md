@@ -196,7 +196,7 @@ Run `python my_exam.py`. Your score may differ by one. Write down which question
 
 - **`answer`** works as in C2: the rules plus the pieces it found, then the question.
 - **`grade`** first checks whether it found the right piece, then the answer. For **wrong piece**, change how you search. Only for **wrong answer**, change the rules.
-- **`replace(" ", "").lower()`** ignores spaces and capitals, so `9 AM` and `9am` both count.
+- **Spaces and capitals don’t count.** The code removes spaces and ignores case, so `9 AM` and `9am` both pass.
 
 **④ Change one sentence and test again.** For the tours question it found the right piece but did not use it. Replace the last line, `exam(RULES)`, with this.
 

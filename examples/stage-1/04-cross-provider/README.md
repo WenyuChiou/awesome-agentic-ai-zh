@@ -185,4 +185,4 @@ def call_ollama(prompt: str) -> Reply | None:
 
 - **比較費用**　可以參考 [Stage 1 計價練習](../../../stages/01-llm-basics.md#練習-3pricing--latency) 的 `PRICING` 寫法。填入各模型的輸入和輸出單價，再加一欄顯示預估費用（美元）。
 - **多跑幾次再比**：在 `compare()` 裡加一個迴圈，同一題問五次，看等待時間差多少。
-- **請另一個模型打分**：讓第四個模型替每份回答評分。做法在 [C4 核心練習 1](../../stage-7/02-eval/README.md)。
+- **請另一個模型打分**：讓第四個模型替每份回答評分。做法在 [C4 的選做練習](../../stage-7/02-eval/README.md)。

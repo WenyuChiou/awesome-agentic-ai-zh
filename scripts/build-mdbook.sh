@@ -44,10 +44,10 @@ cat > "$SRC_DIR/SUMMARY.md" <<'EOF'
 
 # 路線 C — 自己做 Agent
 
-- [C1 — 工具使用與第一個 Agent Loop](stages/03-tool-use-and-hello-agent.md)
+- [C1 — 工具與迴圈](stages/03-tool-use-and-hello-agent.md)
 - [C2 — 查資料、記偏好](stages/06-memory-rag.md)
-- [C3 — 排流程：Workflow Graph 與 Agent 框架](stages/04-agent-frameworks.md)
-- [C4 — Agent 上線工程：可測、可看、可停、可恢復](stages/07-multi-agent-production.md)
+- [C3 — 排流程](stages/04-agent-frameworks.md)
+- [C4 — 上線](stages/07-multi-agent-production.md)
 - [框架、分工與上線檢查（查閱）](resources/agent-build-reference.md)
 
 # 選修與專題

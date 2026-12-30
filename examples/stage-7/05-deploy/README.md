@@ -2,11 +2,11 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 核心練習：把 Agent 放進 FastAPI 與 Docker
+# 選做練習：把 Agent 放進 FastAPI 與 Docker
 
 這個服務有兩個可以透過 HTTP 呼叫的網址（端點）。用 `/health` 檢查服務有沒有在執行。用 `/chat` 送出問題，取得模型的回答。
 
-對應 [C4 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 核心練習 4。先完成 Eval、Observability 與 Safe Execution，再把服務交給別人使用。
+這是 [C4 — 上線](../../../stages/07-multi-agent-production.md) 的選做練習。先完成 Eval、Observability 與 Safe Execution，再把服務交給別人使用。
 
 ## 🎯 學習目標
 
@@ -29,7 +29,7 @@ uv venv --python 3.11 --seed .venv
 
 看到兩份 `🎉`，代表 200、422、429、502、503 與輸入界線都有離線測試。TestClient 不會開真實網路 port。
 
-**C4 的費用**　在本機做這一題或做完全部六題，模型 API 費用都是 **$0**。如果也試了雲端版，這一章的費用就是每次呼叫的費用總和，重跑的也算。
+**C4 的費用**　在本機做這一題或做完六題選做練習，模型 API 費用都是 **$0**。如果也試了雲端版，這一章的費用就是每次呼叫的費用總和，重跑的也算。
 
 <details markdown="1">
 <summary>本機版｜讓 FastAPI 把問題交給 Ollama</summary>

@@ -1,9 +1,21 @@
 """Outside pages that exist once per language, so each locale may link to its own."""
 from __future__ import annotations
 
+from urllib.parse import quote
+
 
 # (address, the part that names the language, the rest that must follow it)
 _TRANSLATIONS = {"zh-TW": "translations/zh-TW/", "zh-Hans": "translations/zh-CN/", "en": ""}
+# The Hello-Agents book keeps the Chinese and the English file of a chapter side by side.
+_HELLO_AGENTS = {
+    1: ("第一章 初识智能体", "Chapter1-Introduction-to-Agents"),
+    4: ("第四章 智能体经典范式构建", "Chapter4-Building-Classic-Agent-Paradigms"),
+    6: ("第六章 框架开发实践", "Chapter6-Framework-Development-Practice"),
+    8: ("第八章 记忆与检索", "Chapter8-Memory-and-Retrieval"),
+    9: ("第九章 上下文工程", "Chapter9-Context-Engineering"),
+    12: ("第十二章 智能体性能评估", "Chapter12-Agent-Performance-Evaluation"),
+    13: ("第十三章 智能旅行助手", "Chapter13-Intelligent-Travel-Assistant"),
+}
 OWN_LANGUAGE_PAGES = (
     ("https://docs.python.org/", {"zh-TW": "zh-tw/", "zh-Hans": "zh-cn/", "en": ""}, ""),
     ("https://github.com/microsoft/ai-agents-for-beginners/blob/main/", _TRANSLATIONS, ""),
@@ -14,6 +26,14 @@ OWN_LANGUAGE_PAGES = (
         "https://wenyuchiou.github.io/awesome-agentic-ai-zh/",
         {"zh-TW": "", "zh-Hans": "zh-Hans/", "en": "en/"},
         "examples/dinner/",
+    ),
+    *(
+        (
+            f"https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter{number}/",
+            {"zh-TW": quote(chinese), "zh-Hans": quote(chinese), "en": english},
+            ".md",
+        )
+        for number, (chinese, english) in _HELLO_AGENTS.items()
     ),
 )
 

@@ -474,21 +474,21 @@
    "sub": "都是同一個小助手，一站多一項本事",
    "steps": [["C1", "會查天氣", "天氣工具<br>和迴圈"], ["C2", "會翻公告", "找資料<br>記偏好"], ["C3", "照計畫做", "先列步驟<br>送出前問你"], ["共用", "自己檢查", "不對就改<br>最多三次"], ["C4", "交給朋友", "準備考題<br>留下紀錄"]],
    "checkTitle": "每一站都解決一個新麻煩",
-   "checks": "不知道天氣 → 公告太多看不完 → 步驟一多就漏掉 → 通知寫錯了 → 換個問題還準嗎"
+   "checks": "不知道天氣 → 公告太多看不完 → 步驟一多就漏掉 → 草稿漏了時間 → 換個問題還準嗎"
   },
   "en": {
    "title": "From a weather lookup to a shared trip helper",
    "sub": "One helper. It learns more at each station",
    "steps": [["C1", "Check it", "Weather tool<br>and a loop"], ["C2", "Read notices", "Find facts,<br>keep tastes"], ["C3", "Follow a plan", "List the steps,<br>ask you first"], ["B + C", "Check itself", "Fix mistakes,<br>three tries"], ["C4", "Share it", "Test questions<br>and records"]],
    "checkTitle": "Each station fixes a new problem",
-   "checks": "No weather data → Too many notices → Missed steps → Wrong message → New asks"
+   "checks": "No weather data → Too many notices → Missed steps → Missing details → New asks"
   },
   "zh-Hans": {
    "title": "从查天气，到朋友也能用的出游小助手",
    "sub": "都是同一个小助手，一站多一项本事",
    "steps": [["C1", "会查天气", "天气工具<br>和循环"], ["C2", "会翻公告", "找资料<br>记偏好"], ["C3", "照计划做", "先列步骤<br>发送前问你"], ["共用", "自己检查", "不对就改<br>最多三次"], ["C4", "交给朋友", "准备考题<br>留下记录"]],
    "checkTitle": "每一站都解决一个新麻烦",
-   "checks": "不知道天气 → 公告太多看不完 → 步骤一多就漏掉 → 通知写错了 → 换个问题还准吗"
+   "checks": "不知道天气 → 公告太多看不完 → 步骤一多就漏掉 → 草稿漏了时间 → 换个问题还准吗"
   }
  },
  "trip-plan-flow": {

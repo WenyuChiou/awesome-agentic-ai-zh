@@ -2,11 +2,11 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 核心練習：用 Eval 檢查 Agent
+# 選做練習：用 Eval 檢查 Agent
 
 **Eval（評測）** 像一張固定考卷：每次改 Prompt、模型或程式後，都用同一批題目再考一次。
 
-對應 [C4 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 核心練習 1。
+這是 [C4 — 上線](../../../stages/07-multi-agent-production.md) 的選做練習。
 
 ## 🎯 學習目標
 
@@ -30,7 +30,7 @@ uv venv --python 3.11 --seed .venv
 
 兩份測試都出現 `🎉`，表示 8 題的資料格式和 5／3 分組都符合預期。重複評測、基線比較、空白回覆處理和 Judge 格式檢查也都通過了。這一步只用模擬回覆，不需要 API 金鑰。要看模型答對幾題，再跑下面的本機版。
 
-**C4 的費用**　在本機做這一題或做完全部六題，模型 API 費用都是 **$0**。如果也試了雲端版，這一章的費用就是每次呼叫的費用總和，重跑的也算。
+**C4 的費用**　在本機做這一題或做完六題選做練習，模型 API 費用都是 **$0**。如果也試了雲端版，這一章的費用就是每次呼叫的費用總和，重跑的也算。
 
 <details markdown="1">
 <summary>本機版｜用 Ollama 回答測驗題</summary>

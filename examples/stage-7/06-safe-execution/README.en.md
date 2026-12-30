@@ -2,11 +2,11 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Core exercise: Pause, save, and continue safely
+# Optional exercise: Pause, save, and continue safely
 
 If you say no, does the assistant still send the message? This exercise uses no model, sends no email and changes no external data. Check the local JSON log to see which simulated actions ran.
 
-Pairs with core exercise 3 in [C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md).
+An optional exercise in [C4 — Go live](../../../stages/07-multi-agent-production.en.md).
 
 ## 🎯 Learning goals
 
@@ -113,4 +113,4 @@ If the program stops after writing the ledger but before marking the task `compl
 
 </details>
 
-Next: return to [C4’s four-step release route](../../../stages/07-multi-agent-production.en.md#-four-release-steps-eval--observability--approval--recovery--deploy), then do the Deploy exercise.
+Next: [put it in FastAPI and Docker](../05-deploy/README.en.md), or go back to [C4](../../../stages/07-multi-agent-production.en.md).

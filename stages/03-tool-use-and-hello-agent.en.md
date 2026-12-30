@@ -39,19 +39,19 @@ Track C builds one trip assistant all the way through, with one new skill per st
 <a id="-entry-conditions"></a>
 ## 🚪 Entry requirements
 
-Finish the <a href="../README.en.md#shared-foundation-stages-03">shared foundation, Stages 0–3</a>, then get these two things ready.
+Finish the <a href="../README.en.md#shared-foundation-stages-03">shared foundation, Stages 0–3</a>, then get two things ready.
 
 1. Run the examples in <a href="../resources/first-python.en.md">your first Python program</a>, so a function and a dictionary (`dict`) look familiar.
 2. Do <a href="01-llm-basics.en.md#exercise-1-ask-a-model-from-code">coding Exercise 1 in Stage 1</a>, so you have asked a model something from code once.
 
-In Stage 3 you saw tools made by other people. This time you write one.
+In Stage 3 you saw other people’s tools. This time you write one.
 
 No project files yet? On <a href="https://github.com/WenyuChiou/awesome-agentic-ai-zh">GitHub</a>, choose **Code → Download ZIP** and unzip it. First <a href="../resources/setup-guide.en.md#install-python">install uv and Python 3.12</a>, then <a href="../resources/setup-guide.en.md#stage-3">activate the project’s virtual environment</a>.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
 
-**Time**: about 2 hours for Exercises 1–3. Pick any optional exercises you like. Doing all of them takes about 4–6 hours more.
+**Time**: about 2 hours for Exercises 1–3. Doing all the optional ones takes about 4–6 hours more.
 
 **The local version** uses Ollama with `qwen2.5:3b`, a download of about 1.9 GB. **The API cost is `$0`**. It only uses your computer and electricity.
 
@@ -62,7 +62,7 @@ cost = input tokens ÷ 1,000,000 × input price
      + output tokens ÷ 1,000,000 × output price
 ```
 
-The trip assistant uses Claude Haiku 5.5, at `$0.10 / $0.50` per million input and output tokens (for prompts up to 100K tokens). One run asks the model about twice, so setting aside `$0.01` is enough.
+The trip assistant uses Claude Haiku 5.5, at `$0.10 / $0.50` per million input and output tokens (for prompts up to 100K tokens). One run asks the model about twice, so `$0.01` is enough.
 
 The older optional exercises use Haiku 4.5, at `$1 / $5` per million tokens. Set aside `$0.05` to `$0.25` for each one, as noted in each guide. `$1` covers the whole chapter.
 
@@ -520,7 +520,7 @@ There are three classic ways to write an agent by hand. This station uses the fi
 <thead><tr><th scope="col">Way</th><th scope="col">When you need it</th><th scope="col">Where to learn it</th></tr></thead>
 <tbody>
 <tr><th scope="row">ReAct<br>Look, then think</th><td>You don’t know how many look-ups it takes</td><td>This station<br><a href="https://arxiv.org/abs/2210.03629">The paper</a>, just the abstract</td></tr>
-<tr><th scope="row">Plan-and-Solve<br>Plan first</th><td>With many steps, some get skipped</td><td><a href="04-agent-frameworks.en.md">C3 Plan the steps</a></td></tr>
+<tr><th scope="row">Plan-and-Solve<br>Plan first</th><td>With many steps, some get skipped</td><td><a href="04-agent-frameworks.en.md">C3 Arrange the workflow</a></td></tr>
 <tr><th scope="row">Reflection<br>Check afterwards</th><td>The first try is often not good enough</td><td><a href="harness-and-loop.en.md">Shared by B and C</a></td></tr>
 </tbody>
 </table>

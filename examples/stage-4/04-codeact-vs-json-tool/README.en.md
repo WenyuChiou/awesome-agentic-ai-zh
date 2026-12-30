@@ -4,7 +4,7 @@
 
 # Exercise 4: Let it write code, or only use tools? (Smolagents)
 
-Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 4.
+An optional exercise in [C3 — Arrange the workflow](../../../stages/04-agent-frameworks.en.md).
 > 🎓 Open a terminal in the project folder `examples/stage-4/04-codeact-vs-json-tool`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **Want to go deeper?** This folder shows only the main idea. For full chapters, continue with:
@@ -22,7 +22,7 @@ Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-
 | **JSON tool** | Returns a piece of JSON: `{"name": "tool_x", "arguments": {...}}` | OpenAI function calling, LangGraph, CrewAI |
 | **CodeAct** | Writes a piece of Python, and the framework runs it | Hugging Face Smolagents |
 
-In [C1 Exercise 3](../../stage-3/03-react-from-scratch/README.en.md), the model used JSON to request two population figures and divide Taipei’s by New York’s. With **CodeAct**, it writes Python to solve the same problem. Before you run that code, consider which files on your computer it needs to read.
+In [the C1 ReAct exercise](../../stage-3/03-react-from-scratch/README.en.md), the model used JSON to request two population figures and divide Taipei’s by New York’s. With **CodeAct**, it writes Python to solve the same problem. Before you run that code, consider which files on your computer it needs to read.
 
 <a id="how-to-run--two-paths"></a>
 ## How to run — two versions

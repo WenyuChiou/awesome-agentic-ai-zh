@@ -184,4 +184,4 @@ Local runs have no API bill, but they take storage, electricity and time. To fin
 
 - **Compare costs** You can follow the `PRICING` example in [the Stage 1 pricing exercise](../../../stages/01-llm-basics.en.md#exercise-3-pricing--latency). Enter the input and output rates for each model, then add a column for the estimated cost in US dollars.
 - **Run it a few times**: add a loop inside `compare()`, ask the same question five times and see how much the waiting time changes.
-- **Ask another model to score**: let a fourth model grade each answer. [C4 core exercise 1](../../stage-7/02-eval/README.en.md) shows how.
+- **Ask another model to score**: let a fourth model grade each answer. [This optional C4 exercise](../../stage-7/02-eval/README.en.md) shows how.
