@@ -397,7 +397,7 @@ Look for `hello-skill` in the activity log for that request. If the tool shows n
 
 Try another request, such as “Please greet my new colleague.”
 
-For fuller responsibility boundaries, see [B3 5.3 — Skills](../stages/05-claude-code-ecosystem.en.md#53--skills-on-demand-procedure-cards); for more examples, see the [Cookbook](cookbook.en.md).
+For fuller responsibility boundaries, see [B3 5.3 — Skills](coding-agent-reference.en.md#53--skills-on-demand-procedure-cards); for more examples, see the [Cookbook](cookbook.en.md).
 
 </details>
 
@@ -424,7 +424,7 @@ Also confirm:
 |:---|:---|
 | Get to know models, tokens and context windows | [Stage 1 — Language Models](../stages/01-llm-basics.en.md) |
 | Learn prompting | [Stage 2 — Prompt Engineering](../stages/02-prompt-engineering.en.md) |
-| Use an assistant in the terminal | [B1 — Edit the expense tracker](../tracks/cli/A1-cli-intro.en.md) |
+| Use an assistant in the terminal | [B1 — Plan it](../tracks/cli/A1-cli-intro.en.md) |
 | Connect a tool and see what else each assistant can do | [B3 — Connect a tool](../stages/05-claude-code-ecosystem.en.md) |
 | Use a model on your own computer | [Cookbook: local model walkthrough](cookbook.en.md#6-edit-code-with-a-model-on-your-own-computer) |
 | Tell OpenRouter, Ollama, OpenCode and Pi apart | [Glossary: five kinds of tools](glossary.en.md#-separate-five-tool-identities-first) |

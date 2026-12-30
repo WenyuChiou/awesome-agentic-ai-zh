@@ -1,6 +1,6 @@
 # 各家助手還能做什麼？用到再查
 
-> **繁體中文**
+> **繁體中文** | [简体中文](./coding-agent-reference.zh-Hans.md) | [English](./coding-agent-reference.en.md)
 
 > [← 回到 B3 接工具](../stages/05-claude-code-ecosystem.md) · **路線 B 的查閱頁**
 
@@ -473,6 +473,8 @@ SDK 會執行指令，也會保存對話狀態，和只回文字的 API 不一�
 
 ## 離開電腦，用手機接著看
 
+指令看不懂，或在小螢幕上看不清楚差異，就先不要按同意，回到電腦再決定。合併 PR 也一樣。
+
 <a id="from-your-phone"></a>
 <details markdown="1">
 <summary>想離開電腦，用手機接著看？</summary>
@@ -484,8 +486,6 @@ SDK 會執行指令，也會保存對話狀態，和只回文字的 API 不一�
 - **Antigravity**　用桌面版，到 **Settings → Environments → Remote Control** 打開，再用手機 App 掃 QR code。用 CLI，輸入 `/remote-control`，再用手機打開它印出的連結，終端機視窗不要關。手機和電腦要登入同一個 Google 帳號。手機 App 在歐洲經濟區、英國和瑞士還不能用。[設定步驟](https://antigravity.google/docs/remote-control/) · [適用地區](https://antigravity.google/docs/mobile/overview/)
 
 **電腦要開著，也要連網。** 上面三種都是在你的電腦上做事，電腦一睡著就停住。想關掉電腦，就改用它們的雲端版，工作會在廠商的機器上跑。用公司帳號的話，可能要管理員先開啟。
-
-**小螢幕上，看清楚再按同意。** 指令看不懂，或差異沒看完，就先不要同意，回到電腦再決定。合併 PR 也一樣。
 
 <small>官方文件查核 · 2026-12-26 UTC · 未實測</small>
 

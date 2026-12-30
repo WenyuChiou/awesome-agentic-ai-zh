@@ -85,7 +85,7 @@ function bestDays(plan) {
   return most ? plan.days.map((_, d) => d).filter(d => open[d] && counts[d] === most) : [];
 }
 const known = { yes: ["有空", "可以", "yes"], no: ["沒空", "不行", "no"] };
-const toState = word => known.yes.includes(word) ? "yes" : known.no.includes(word) ? "no" : "wait";
+const toState = word => known.yes.includes(word.toLowerCase()) ? "yes" : known.no.includes(word.toLowerCase()) ? "no" : "wait";
 const toRows = text => text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(line => line.trim())
   .map(line => (line.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || []).map(cell => cell.replace(/,$/, "").trim().replace(/^"|"$/g, "").replaceAll('""', '"')));
 

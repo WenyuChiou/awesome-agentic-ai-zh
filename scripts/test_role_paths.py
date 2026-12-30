@@ -1084,7 +1084,7 @@ def test_everyday_user_first_exercise_is_copyable_grounded_and_does_not_act(loca
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
-def test_app_task_stands_alone_and_b1_starts_with_a_real_file(locale: str) -> None:
+def test_app_task_stands_alone_and_b1_plans_before_it_builds(locale: str) -> None:
     page = PAGES["everyday-user"][locale]
     text = _without_details(page.read_text(encoding="utf-8"))
     suffix = "" if locale == "zh-TW" else f".{locale}"
@@ -1107,7 +1107,7 @@ def test_app_task_stands_alone_and_b1_starts_with_a_real_file(locale: str) -> No
 
     intro = visible.split("## 📌", 1)[0]
     assert "```text" not in intro
-    assert "](#practice-copy)" in intro and "](#choose-cli)" in intro
+    assert "](#dinner-ask)" in intro and "](#choose-cli)" in intro
     entry = visible.split('id="choose-cli"', 1)[1].split("## 🧩", 1)[0]
     for tool in ("ChatGPT", "Antigravity", "GitHub Copilot", "Grok Build", "Codex CLI"):
         assert tool in entry
@@ -1117,29 +1117,29 @@ def test_app_task_stands_alone_and_b1_starts_with_a_real_file(locale: str) -> No
     needs = visible.split("## 🚪", 1)[1].split('id="choose-cli"', 1)[0]
     assert f"](../../branches/{page.name})" in needs
 
-    first = _between(cli, "practice-copy", "cli-1")
-    consent = _between(cli, "cli-1", "ledger-b1")
-    ledger = _between(cli, "ledger-b1", "cli-2")
-    build, = re.findall(r"```text\n(.*?)\n```", ledger, re.S)
-    assert "index.html" in build and f"ledger{suffix}.zip" in ledger
-    assert all(str(number) in ledger for number in (80, 130, 150, 210, 360))
-    find, = re.findall(r"```text\n(.*?)\n```", first, re.S)
-    edit, = re.findall(r"```text\n(.*?)\n```", consent, re.S)
-    line, look_only, nothing_else, kit = {
-        "zh-TW": ("第 4 行", "先不要改檔", "其他地方都不要動", "壓縮檔"),
-        "zh-Hans": ("第 4 行", "先不要改文件", "其他地方都不要动", "压缩包"),
-        "en": ("line 4", "Don't edit files yet", "Change nothing else", "zip file"),
+    # B1 plans first, then makes one draft, then finds what is missing without fixing it.
+    plan = _between(cli, "dinner-ask", "dinner-first")
+    draft = _between(cli, "dinner-first", "ledger-b1")
+    missing = _between(cli, "ledger-b1", "permission-modes").split("\n## ", 1)[0]
+    no_code, ask_first, no_install, keep_page, no_reply = {
+        "zh-TW": ("先不要寫程式", "問我三個問題", "不用安裝", "先不要改網頁", "還沒回"),
+        "zh-Hans": ("先不要写代码", "问我三个问题", "不用安装", "先不要改网页", "还没回"),
+        "en": ("Don't write code yet", "Ask me 3 questions", "No installs", "Don't change the page", "no reply"),
     }[locale]
-    # The learner finds the line first. Neither prompt gives the correct name away.
-    assert "README.txt" in find and look_only in find and line not in find
-    assert "shoping.py" not in find + edit and "shopping.py" not in find + edit
-    assert f"**{line}**" in first.split(find, 1)[1]
-    assert "README.txt" in edit and line in " ".join(edit.split()) and nothing_else in edit
-    # Check the real file, then restore it from the copy kept in exercise 1.
-    check = consent.split(edit, 1)[1]
-    assert kit in first and check.index("`python shopping.py`") < check.index(kit) < check.index("`shoping.py`")
-    rules = visible.split('id="cli-2"', 1)[1].split("## 🎯", 1)[0]
-    assert f"](A2-cli-workflow{suffix}.md#cli-5)" in rules
+    ask, save, example = re.findall(r"```text\n(.*?)\n```", plan, re.S)
+    assert no_code in ask and ask_first in ask and "index.html" not in ask + save
+    assert "plan.txt" in save and plan.index(ask) < plan.index(save) < plan.index(example)
+    make, wrong = re.findall(r"```text\n(.*?)\n```", draft, re.S)
+    assert "plan.txt" in make and "index.html" in make and no_install in make
+    # The learner counts first, so the prompt never gives the numbers away.
+    assert not re.search(r"\d", make)
+    counts = {"zh-TW": "**1 人**、週六 **3 人**、週日 **2 人**", "zh-Hans": "**1 人**、周六 **3 人**、周日 **2 人**",
+              "en": "**1**, Saturday **3** and Sunday **2**"}[locale]
+    assert draft.index(make) < draft.index(counts) < draft.index(wrong) and no_reply in draft
+    note, = re.findall(r"```text\n(.*?)\n```", missing, re.S)
+    assert keep_page in note and "plan.txt" in note
+    assert re.findall(r"^(\d)\. ", note, re.M) == ["1", "2", "3"]
+    assert f"](A2-cli-workflow{suffix}.md)" in visible.split("## ✅", 1)[1]
     for name in ("AGENTS.md", "CLAUDE.md", "GEMINI.md"):
         assert name not in cli.read_text(encoding="utf-8").split("## 🎯", 1)[0]
 
@@ -1185,33 +1185,49 @@ def test_b2_saves_the_rules_so_the_request_names_only_the_change(suffix: str) ->
     order = [text.index(mark) for mark in ("## 📌", "## 🚪", "## 🧩", "## 📚", "## 🛠")]
     assert order == sorted(order)
     assert "```text" not in text.split('id="cli-5"')[0]
-    rules = _between(b2, "cli-5", "shopping-skill")
+    rules = _between(b2, "cli-5", "one-change")
     card, = re.findall(r"```markdown\n(.+?)\n```", rules, re.S)
-    request, = re.findall(r"```text\n(.+?)\n```", rules, re.S)
-    assert len(card.splitlines()) >= 2
-    assert not any(token in request for token in ("unittest", "commit", "提交", "AGENTS.md", "CLAUDE.md"))
-    assert re.findall(r"\d+", request) == ["300", "100"]
-    assert re.search(r"\*\*[^*]*560[^*]*210[^*]*\*\*", rules) and "760" in rules and "git " not in rules
-    ledger = _between(b2, "shopping-skill", "cli-8")
-    assert "work/.agents/skills/check-ledger/SKILL.md" in ledger
-    steps = (ROOT / f"examples/ledger/src/check{suffix}.txt").read_text(encoding="utf-8")
-    assert steps.startswith("---\nname: check-ledger\ndescription: ")
-    assert re.findall(r"^(\d)\. ", steps, re.M) == list("123456")
-    question, = re.findall(r"```text\n(.+?)\n```", ledger, re.S)
-    assert "check-ledger" not in question
-    assert "check-ledger" in ledger.split(question)[1]
-    assert all(str(n) in steps for n in (80, 130, 150, 300, -100, 560, 210, 180, 240))
-    # The extra Git exercise stays runnable without becoming a prerequisite.
-    skill = raw.split('id="cli-6"', 1)[1].split('id="cli-8"', 1)[0]
-    card, = re.findall(r"```markdown\n(.+?)\n```", skill, re.S)
+    quiz, = re.findall(r"```text\n(.+?)\n```", rules, re.S)
+    assert len(card.splitlines()) >= 2 and "git " not in rules
+    # The quiz asks what was saved without repeating the answer.
+    assert re.findall(r"^(\d)\. ", quiz, re.M) == ["1", "2", "3"]
+    you_choose = {"": "由我決定", ".zh-Hans": "由我决定", ".en": "let me\nchoose"}[suffix]
+    assert you_choose in card and you_choose not in quiz
+    assert not any(token in quiz for token in ("AGENTS.md", "CLAUDE.md"))
+    changes = _between(b2, "one-change", "shopping-skill")
+    requests = re.findall(r"```text\n(.+?)\n```", changes, re.S)
+    one_thing = {"": "這次只做一件事", ".zh-Hans": "这次只做一件事", ".en": "Do just one thing"}[suffix]
+    assert len(requests) == 3
+    assert all("index.html" in request and one_thing in request for request in requests)
+    assert changes.index("`index-1.html`") < changes.index(requests[0])
+    skill = _between(b2, "shopping-skill", "cli-8")
+    assert "dinner/.agents/skills/check-dinner/SKILL.md" in skill
+    steps, = re.findall(r"```markdown\n(.+?)\n```", skill, re.S)
+    assert steps.startswith("---\nname: check-dinner\ndescription: ")
+    assert re.findall(r"^(\d)\. ", steps, re.M) == list("1234")
+    look_only = {"": "只核對，不改檔", ".zh-Hans": "只核对，不改文件", ".en": "Check only. No edits"}[suffix]
+    assert look_only in steps
+    # The kit holds the same Skill, so a late starter does not need to type it.
+    language = suffix.lstrip(".") or "zh-TW"
+    saved = (ROOT / f"examples/dinner/src/{language}/SKILL.md").read_text(encoding="utf-8")
+    assert saved.strip() == steps.strip()
+    question, = re.findall(r"```text\n(.+?)\n```", skill, re.S)
+    assert "check-dinner" not in question
+    assert "check-dinner" in skill.split(question)[1]
+    # The Git version of the same idea stays runnable without becoming a prerequisite.
+    lab = (ROOT / f"tracks/cli/github-lab{suffix}.md").read_text(encoding="utf-8")
+    share = lab.split('id="share-check"', 1)[1].split("\n## ", 1)[0]
+    assert f"](github-lab{suffix}.md#share-check)" in text
+    card, = re.findall(r"```markdown\n(.+?)\n```", share, re.S)
     read_only = {"": "只讀，不改檔、不上傳", ".zh-Hans": "只读，不改文件、不上传", ".en": "Read only. Don't edit"}[suffix]
     assert card.startswith("---\nname: share-check\ndescription: ")
     assert read_only in card and "README.txt" in card and "git status --short" in card
-    broken, question = re.findall(r"```text\n(.+?)\n```", skill, re.S)
+    broken, question = re.findall(r"```text\n(.+?)\n```", share, re.S)
     assert "menu.txt" in broken and "share-check" not in question and "menu.txt" not in question
-    assert skill.index(broken) < skill.index(question) < skill.index("git restore README.txt")
+    assert share.index(broken) < share.index(question) < share.index("git restore README.txt")
     again = _between(b2, "cli-8", "cli-7")
-    assert "300" in again and "100" in again and "?" in again.replace("？", "?")
+    same_questions = {"": "三個問題", ".zh-Hans": "三个问题", ".en": "three questions"}[suffix]
+    assert same_questions in again and "@AGENTS.md" in raw
     b4 = f"](../../stages/05-claude-code-ecosystem{suffix}.md)"
     assert b4 in text.split("## ✅", 1)[1]
     assert f"](../../stages/harness-and-loop{suffix}.md#harness)" in text.split('id="cli-7"', 1)[1]
@@ -1225,40 +1241,42 @@ def test_track_b_handoff_uses_real_files_and_a_check_that_has_failed(suffix: str
     stage = visible("stages/05-claude-code-ecosystem")
     for target in ("track-a-practice", "track-a-start", "track-a-check"):
         assert stage.count(f'id="{target}"') == 1
-    assert f"../examples/stage-5/tool-calling-tutor/README{suffix}.md" in stage
-    checks = stage.split('id="track-a-check"', 1)[1].split('id="reference"', 1)[0]
-    assert f"](../tracks/cli/code-and-test{suffix}.md)" in checks and "private.txt" in checks
+    assert f"../examples/stage-5/tool-calling-tutor/README{suffix}.md" in visible("resources/coding-agent-reference")
+    checks = stage.split('id="track-a-check"', 1)[1]
+    assert f"](../tracks/cli/code-and-test{suffix}.md)" in checks and "replies.csv" in checks
     assert f"](review-and-trim{suffix}.md)" in visible("stages/harness-and-loop").split("## ✅", 1)[1]
     assert f"](../tracks/cli/A3-cli-production{suffix}.md)" in visible("stages/review-and-trim").split("## ✅", 1)[1]
     # One tool is confined to one folder, and a file outside it proves the limit.
-    files = stage.split('id="connect-recipes"', 1)[1].split('id="before-you-connect"', 1)[0]
-    assert all(item in files for item in ("--read-only", "--confine-roots", "private.txt", "A.csv", "B.csv"))
+    files = stage.split('id="connect-recipes"', 1)[1].split('id="reference"', 1)[0]
+    assert all(item in files for item in ("--read-only", "--confine-roots", "private.txt", "replies.csv"))
     assert "mkdir -p" not in files and "-Force" not in files
 
+    # B5 stays on the dinner page. The GitHub steps moved to a page of their own.
     b5 = visible("tracks/cli/A3-cli-production")
-    overview = b5.split('id="put-online"', 1)[0]
-    assert "GitHub" in overview.split("## 📌", 1)[1].split("## 🚪", 1)[0]
+    assert f"](github-lab{suffix}.md)" in b5 and "```yaml" not in b5
+    assert f"../../CAPSTONE{suffix}.md#track-a-project" in b5.split("## ✅", 1)[1]
+    lab = visible("tracks/cli/github-lab")
+    overview = lab.split('id="put-online"', 1)[0]
     ci_definition = next(
         line for line in overview.splitlines()
         if line.startswith("- **") and "Continuous Integration".casefold() in line.casefold()
     )
     every_change = {"": "自動檢查一次", ".zh-Hans": "自动检查一次", ".en": "every submitted change automatically"}[suffix]
     assert "**GitHub Actions**" in ci_definition and every_change in ci_definition
-    check = b5.split('id="cli-10"', 1)[1].split('id="plan-first"', 1)[0]
+    check = lab.split('id="cli-10"', 1)[1].split('id="plan-first"', 1)[0]
     assert "contents: read" in check and "pull_request_target" not in check
-    assert "id-token: write" not in b5 and "contents: write" not in b5
+    assert "id-token: write" not in lab and "contents: write" not in lab
     # The learner sees the check fail before trusting a pass.
     red, proof = {
         "": ("**紅色叉叉**", "看過它亮紅燈"),
         ".zh-Hans": ("**红色叉叉**", "看过它亮红灯"),
         ".en": ("**red cross**", "turned red"),
     }[suffix]
-    pr = b5.split('id="open-pr"', 1)[1].split('id="you-decide"', 1)[0]
+    pr = lab.split('id="open-pr"', 1)[1].split('id="you-decide"', 1)[0]
     steps = [pr.index(step) for step in ("**Tests**", "`oops`", red, "`NameError`", proof)]
     assert steps == sorted(steps)
-    decide = b5.split('id="you-decide"', 1)[1].split('id="cli-11"', 1)[0]
+    decide = lab.split('id="you-decide"', 1)[1].split('id="cli-11"', 1)[0]
     assert decide.index("**Files changed**") < decide.index("- [ ]") < decide.index("**Merge pull request**")
-    assert f"../../CAPSTONE{suffix}.md#track-a-project" in b5
 
 
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
@@ -2009,7 +2027,7 @@ def test_track_b_project_has_a_fresh_start_and_a_safe_handover(suffix: str) -> N
     recipe, when = {
         "": ("食譜", "需要時"),
         ".zh-Hans": ("食谱", "需要时"),
-        ".en": ("recipe", "when you need it"),
+        ".en": ("recipe", "until you need them"),
     }[suffix]
     card = next(line for line in lesson("tracks/cli/A2-cli-workflow").splitlines()
                 if line.startswith("- **") and "Skill" in line)
@@ -2019,34 +2037,46 @@ def test_track_b_project_has_a_fresh_start_and_a_safe_handover(suffix: str) -> N
     steps = [b2.index(step) for step in (install, "git init\n", "git add .gitignore README.txt shopping.py test_shopping.py\n", 'git commit -m "Start"')]
     assert steps == sorted(steps)
     assert "git --version" in lesson("resources/first-python").split('id="first-local-exercise"', 1)[1]
-    # The hook log is written next to the hook, so keep it out of the shared project.
-    separate = {"": "另開一個空資料夾", ".zh-Hans": "另开一个空文件夹", ".en": "a separate empty folder"}[suffix]
-    hook = next(line for line in lesson("stages/harness-and-loop").splitlines() if "`.claude/hooks/log-tool.py`" in line)
-    assert separate in hook
+    # A reader may already have settings. The lesson adds one part and keeps the rest.
+    keep = {"": "保留其他內容", ".zh-Hans": "保留其他内容", ".en": "keep"}[suffix]
+    hook = next(line for line in lesson("stages/harness-and-loop").splitlines() if "`.claude/settings.json`" in line)
+    assert "`PostToolUse`" in hook and keep in hook.split("`PostToolUse`", 1)[1]
 
-    b4 = lesson("stages/05-claude-code-ecosystem").split('id="reference"', 1)[0]
-    assert "`pwd`" in b4
-    servers = [line for line in b4.splitlines() if "npx -y @modelcontextprotocol" in line]
+    b3 = lesson("stages/05-claude-code-ecosystem")
+    assert "`pwd`" in b3
+    servers = [line for line in b3.splitlines() if "npx -y @modelcontextprotocol" in line]
     assert len(servers) == 2
     assert all("/server-filesystem@2.5.0 --read-only --confine-roots " in line for line in servers)
 
-    b5 = lesson("tracks/cli/A3-cli-production")
-    visible = _without_details(b5)
-    verify, github = visible.split('id="github-practice"', 1)
-    assert "```text" in verify and all(token in verify for token in (
-        "another.csv", "missing.csv", "F01", "F03", "180", "240", "560", "check-ledger"
-    ))
-    recipe_check = b5.split('id="verify-list"', 1)[1].split('id="github-practice"', 1)[0]
+    # B5 finishes the page: one button, one loop with a limit, one guide for a friend.
+    b5 = _without_details(lesson("tracks/cli/A3-cli-production"))
+    button, loop, guide = re.findall(r"```text\n(.*?)\n```", b5.split("## 🛠", 1)[1], re.S)
+    leave, stop = {
+        "": ("不要動到我的回覆", "最多改 3 次"),
+        ".zh-Hans": ("不要动到我的回复", "最多改 3 次"),
+        ".en": ("Leave my replies", "Make 3 edits at most"),
+    }[suffix]
+    assert "cases.csv" in button and leave in " ".join(button.split())
+    assert "cases.csv" in loop and stop in " ".join(loop.split())
+    language = suffix.lstrip(".") or "zh-TW"
+    assert guide.strip() == (ROOT / f"examples/dinner/src/{language}/guide.txt").read_text(encoding="utf-8").strip()
+    # Friends try it with made-up replies. The real file has everyone's names in it.
+    hand_over = b5.split('id="hand-over"', 1)[1].split("\n## ", 1)[0]
+    assert "`replies.csv`" in hand_over.split("```text", 1)[0]
+    upgrade = {"": "助手升級後", ".zh-Hans": "助手升级后", ".en": "After an assistant upgrade"}[suffix]
+    assert upgrade in b5.split("## 🔑", 1)[1].split("\n## ", 1)[0]
+
+    # The GitHub steps are optional, in the same safe order as before.
+    lab = lesson("tracks/cli/github-lab")
+    visible = _without_details(lab)
+    recipe_check = lab.split('id="verify-list"', 1)[1].split('id="projects"', 1)[0]
     assert "```text" in recipe_check and "2026-10-01" in recipe_check
     assert "check_recipe.py" in recipe_check and "shopping.py" in recipe_check
-    assert "```text" not in github.split('id="cli-10"', 1)[0]
     first_step = visible.split('id="cli-10"', 1)[1].split('id="plan-first"', 1)[0]
     assert first_step.index("`.github/workflows/tests.yml`") < first_step.index("```yaml")
     assert "```text" not in first_step
     # A model joins the review only after the plain tests, and only as an option.
-    assert b5.index("```yaml") < b5.index('id="ai-in-ci"') < b5.index("codex-action")
-    upgrade = {"": "助手升級後", ".zh-Hans": "助手升级后", ".en": "After an assistant upgrade"}[suffix]
-    assert upgrade in visible.split('id="cli-12"', 1)[1].split('id="ai-in-ci"', 1)[0]
+    assert lab.index("```yaml") < lab.index('id="ai-in-ci"') < lab.index("codex-action")
     finish = visible.split("## ✅", 1)[1]
     red, green = {"": ("紅燈", "綠燈"), ".zh-Hans": ("红灯", "绿灯"), ".en": ("red", "green")}[suffix]
     assert any(line.startswith("- [ ]") and red in line and green in line for line in finish.splitlines())
@@ -2060,7 +2090,7 @@ def test_track_b_project_has_a_fresh_start_and_a_safe_handover(suffix: str) -> N
 
 
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
-def test_b5_workflow_is_read_only_pinned_and_really_fails(suffix: str, tmp_path: Path) -> None:
+def test_github_lab_workflow_is_read_only_pinned_and_really_fails(suffix: str, tmp_path: Path) -> None:
     import os
     import shutil
     import subprocess
@@ -2072,8 +2102,8 @@ def test_b5_workflow_is_read_only_pinned_and_really_fails(suffix: str, tmp_path:
         block, = re.findall(r"```yaml\n(.*?)```", (ROOT / page).read_text(encoding="utf-8"), re.S)
         return block
 
-    source = embedded(f"tracks/cli/A3-cli-production{suffix}.md")
-    assert source == embedded("tracks/cli/A3-cli-production.md")
+    source = embedded(f"tracks/cli/github-lab{suffix}.md")
+    assert source == embedded("tracks/cli/github-lab.md")
     workflow = yaml.load(source, Loader=yaml.BaseLoader)
     assert workflow["name"] == "Tests" and workflow["on"] == "pull_request"
     assert workflow["permissions"] == {"contents": "read"}
@@ -2118,7 +2148,9 @@ def test_track_role_and_capstone_prompts_fit_a_phone(suffix: str) -> None:
         *prompts("tracks/cli/A1-cli-intro", "## 🎯"),
         *prompts("tracks/cli/A2-cli-workflow", "## 🎯"),
         *prompts("stages/05-claude-code-ecosystem", 'id="reference"'),
+        *prompts("tracks/cli/code-and-test", "## ✅"),
         *prompts("tracks/cli/A3-cli-production", "## 🎯"),
+        *prompts("tracks/cli/github-lab", "## 🎯"),
     ]
     exercises = []
     for role in ("researcher", "developer", "teacher", "knowledge-worker", "everyday-users"):

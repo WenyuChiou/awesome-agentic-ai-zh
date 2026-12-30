@@ -1,0 +1,16 @@
+Dinner planner practice kit
+
+Each station has a finished version. Open index.html in a browser to see it.
+To join halfway, copy the previous station's folder to your desktop and rename it dinner.
+
+B1    What you want, and a first draft
+B2    Saves replies. Adds a rules file and a checking Skill
+      Move check-dinner to where your assistant looks. See the table on the B2 page
+B3    Imports replies.csv
+B4    A workflow, three sets of replies and a draft message
+loop  check.py, plus a message with mistakes left in on purpose
+B5    Six test cases and a guide
+lab   A page with two mistakes left in, for find-the-bug practice
+demo  Only used by the optional read-only connection
+
+The names and replies are made up. Remove phone numbers and addresses before you add real data.

@@ -54,7 +54,7 @@ A weekly check looks at every GitHub project on the list. Has it moved, been arc
 ## ✅ Recently done
 
 - The learning map grew from two tracks to three. The shared foundation gained [Stage 3](stages/tools-and-skills.en.md).
-- Track B starts with the three meals from Stage 0. Use one open-source expense tracker to categorize entries, handle a refund and import a sample statement. In [B4](tracks/cli/code-and-test.en.md), build a monthly report and check its totals against the entries.
+- Track B now uses one dinner page as its example. Start with an idea in [B1](tracks/cli/A1-cli-intro.en.md) and hand the page to a friend in [B5](tracks/cli/A3-cli-production.en.md). The expense tracker stays as an optional practice.
 - Tracks B and C now share two pages: [boundaries, harness, and loop](stages/harness-and-loop.en.md), then [adjusting rules and checks](stages/review-and-trim.en.md).
 - All 22 lesson pictures were redrawn. The example in each picture matches the exercise next to it.
 

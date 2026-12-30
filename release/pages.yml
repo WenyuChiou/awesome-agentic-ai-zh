@@ -45,6 +45,10 @@ pages:
     path: stages/review-and-trim.md
   - id: cli-a3
     path: tracks/cli/A3-cli-production.md
+  - id: cli-github-lab
+    path: tracks/cli/github-lab.md
+  - id: coding-agent-reference
+    path: resources/coding-agent-reference.md
   - id: stage-03
     path: stages/03-tool-use-and-hello-agent.md
   - id: stage-06

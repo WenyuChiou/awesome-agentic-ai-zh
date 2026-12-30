@@ -1,0 +1,32 @@
+{
+  "lang": "en",
+  "fonts": "",
+  "title": "When can we all have dinner?",
+  "wait": "No reply", "yes": "Free", "no": "Busy",
+  "comma": ", ", "open": " “", "close": "”",
+  "days": ["Fri", "Sat", "Sun"],
+  "people": [["Ann", "yes", "yes", "no"], ["Jay", "no", "yes", "yes"], ["Lily", "no", "yes", "yes"], ["Dan", "wait", "wait", "wait"]],
+  "last": ["Dan", "no", "no", "yes"],
+  "friend": "Friend", "people_unit": "free", "pick": "Best",
+  "none": "No day works yet. Ask everyone again", "tie": " tie. You choose", "suggest": "Best day: ",
+  "waiting": "No reply yet: ", "allIn": "Everyone has replied",
+  "addHint": "Add a friend", "addLabel": "Friend’s name", "add": "Add",
+  "must": "Must come", "nobody": "Nobody", "store": "dinner-en",
+  "reset": "Clear and start over", "resetAsk": "Clear the replies you filled in?", "noStore": "If the browser blocks storage, the page still works. It just won't remember the replies.",
+  "labNote": "Find-the-bug practice: this copy has two mistakes left in on purpose. Don’t plan a real dinner with it.",
+  "import": "Import replies", "badFile": "This file can’t be read. Your data hasn’t changed.",
+  "askA": "Found ", "askB": " friends. Replace the replies on the page?", "doneA": "Imported ", "doneB": " friends. ", "unclear": "Unclear, so counted as no reply: ",
+  "colName": "Name", "notDays": ["Timestamp", "Note", "Case", "Must come", "Expected"],
+  "yesWords": ["free", "yes", "can come"], "noWords": ["busy", "no", "can't come"],
+  "cases": "Run the cases", "colCase": "Case", "colWant": "Expected", "colGot": "Page says", "noDay": "No day",
+  "scoreA": "", "scoreB": " cases, ", "scoreC": " correct.",
+  "ruleWait": "No reply never counts as free. Those names are listed separately.",
+  "ruleTie": "On a tie, suggest every tied day and let the person choose. Skip days when a must-come guest is busy.",
+  "ruleSame": "If someone replies twice, use the later one. Unclear replies never count as free and are listed.",
+  "footer": {
+    "1": "Click a cell to change it: No reply → Free → Busy. Reloading brings back the first four friends.",
+    "2": "Click a cell to change it: No reply → Free → Busy. Replies are saved in this browser.",
+    "3": "Click a cell to change it: No reply → Free → Busy. Imported files are not uploaded. Replies stay in this browser.",
+    "5": "Click a cell to change it: No reply → Free → Busy. Running the cases leaves the replies above alone."
+  }
+}

@@ -43,7 +43,7 @@ Rain changed your plans? It can check museum hours and prices. With permission t
 <thead><tr><th scope="col" width="31%">I want to…</th><th scope="col">Start here</th></tr></thead>
 <tbody>
 <tr><td><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>Use a personal agent</strong></td><td>Try an app like <a href="https://muse.ai/"><img src="resources/ui/brands/muse.webp" alt="" width="20" align="absmiddle"> Meta Muse</a>. <a href="branches/for-everyday-users.en.md#reminder-practice">Read a rescheduling email</a> (no code).</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>Use a coding agent</strong></td><td><a href="tracks/cli/A1-cli-intro.en.md">Build an expense tool</a> with Claude Code or Codex. No coding experience needed.</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>Use a coding agent</strong></td><td><a href="tracks/cli/A1-cli-intro.en.md">Build a small dinner page</a> with Claude Code or Codex. No coding experience needed.</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>Build your own agent</strong></td><td>Design an <strong>agentic workflow</strong> in code. In C1, <a href="stages/03-tool-use-and-hello-agent.en.md">build a weather tool</a>. New to code? See <a href="resources/first-python.en.md#developer-tools">coding basics</a>.</td></tr>
 </tbody>
 </table>
@@ -94,7 +94,7 @@ A **personal agent** is a ready-made helper like Meta Muse or <a href="https://g
 
 <a id="track-a-get-work-done-with-a-cli-agent"></a><a id="-track-b-develop-with-a-coding-agent"></a>
 ### <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> Track B: Use a coding agent
-A **coding agent** reads and edits files and runs commands. In [B1](tracks/cli/A1-cli-intro.en.md), turn an open-source tracker into an offline expense tool.
+A **coding agent** reads and edits files and runs commands. Start at [B1](tracks/cli/A1-cli-intro.en.md) with an idea and turn it into a dinner page your friends can use.
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters B1–B5</summary>
@@ -103,12 +103,12 @@ A **coding agent** reads and edits files and runs commands. In [B1](tracks/cli/A
 <table align="center">
 <thead><tr><th scope="col" width="31%">Chapter</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><a href="tracks/cli/A1-cli-intro.en.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>Edit the expense tracker</a></td><td><strong>How much of TWD 360 can I claim?</strong><br>Add checkboxes. The three meals from Stage 0 should give you TWD 210 in claims.</td></tr>
-<tr><td><a href="tracks/cli/A2-cli-workflow.en.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>Rules and Skills</a></td><td><strong>How do I record a TWD 100 refund?</strong><br>Enter -100. Save category rules and a Skill to check entries.</td></tr>
-<tr><td><a href="stages/05-claude-code-ecosystem.en.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>Import statements</a></td><td><strong>Type every entry?</strong><br>Preview and import two CSV statements. Optionally give the agent read-only access via Model Context Protocol (<strong>MCP</strong>).</td></tr>
-<tr><td><a href="tracks/cli/code-and-test.en.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>Build a monthly report</a></td><td><strong>Which expenses can I claim?</strong><br>Download checked items and switch months. A second agent can verify.</td></tr>
-<tr><td><a href="stages/harness-and-loop.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>Shared by B and C</strong><br>Boundaries, harness, and loop</a></td><td><strong>What can it do alone, and when should it ask?</strong><br>Adjust its settings.</td></tr>
-<tr><td><a href="tracks/cli/A3-cli-production.en.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>Verify results</a></td><td><strong>Ready to share?</strong><br>Verify, back up and restore. Share the sample and license. GitHub is optional.</td></tr>
+<tr><td><a href="tracks/cli/A1-cli-intro.en.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>Plan it</a></td><td><strong>Everyone replied. Which day works?</strong><br>Let the assistant ask you first. Turn your answers into a plan and a draft.</td></tr>
+<tr><td><a href="tracks/cli/A2-cli-workflow.en.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>Keep the rules</a></td><td><strong>Why did it forget?</strong><br>Save what you agreed in a rules file. Turn your checks into a <strong>Skill</strong>.</td></tr>
+<tr><td><a href="stages/05-claude-code-ecosystem.en.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>Connect tools</a></td><td><strong>Copy each reply by hand?</strong><br>Import them from Google Forms. Meet connectors, Model Context Protocol (<strong>MCP</strong>) and tools that take action, such as Blender.</td></tr>
+<tr><td><a href="tracks/cli/code-and-test.en.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>Build a workflow</a></td><td><strong>Ask again at every step?</strong><br>Ask once. If two days tie, it stops and asks you. See what a <strong>harness</strong> is.</td></tr>
+<tr><td><a href="stages/harness-and-loop.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>Shared by B and C</strong><br>Boundaries, harness, and loop</a></td><td><strong>Can it check and fix its own work?</strong><br>Set limits, add a check, and let it retry up to three times.</td></tr>
+<tr><td><a href="tracks/cli/A3-cli-production.en.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>Finish it</a></td><td><strong>Will it work for a friend?</strong><br>Pass six test cases, then let a friend try it. GitHub is optional.</td></tr>
 </tbody>
 </table>
 </div>

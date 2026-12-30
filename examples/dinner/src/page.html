@@ -6,7 +6,7 @@
 <title>{{title}}</title>
 <style>
 * { box-sizing: border-box }
-:root { font: 16px/1.6 system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif; color: #3a4243; background: #fbf7ef }
+:root { font: 16px/1.6 system-ui, {{fonts}}sans-serif; color: #3a4243; background: #fbf7ef }
 body { margin: 0 }
 main { max-width: 640px; margin: auto; padding: 20px clamp(12px, 4vw, 28px) 24px }
 h1 { font-size: clamp(1.35rem, 6vw, 1.75rem); line-height: 1.35; margin: 0 0 14px; color: #315774 }
@@ -111,7 +111,7 @@ function bestDays(plan) {
 <!--2]-->
 <!--[3-->
 const known = { yes: {{yesWords}}, no: {{noWords}} };
-const toState = word => known.yes.includes(word) ? "yes" : known.no.includes(word) ? "no" : "wait";
+const toState = word => known.yes.includes(word.toLowerCase()) ? "yes" : known.no.includes(word.toLowerCase()) ? "no" : "wait";
 const toRows = text => text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(line => line.trim())
   .map(line => (line.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || []).map(cell => cell.replace(/,$/, "").trim().replace(/^"|"$/g, "").replaceAll('""', '"')));
 

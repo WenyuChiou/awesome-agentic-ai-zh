@@ -53,7 +53,7 @@
 ## ✅ 最近完成
 
 - 学习地图从两条路线变成三条，共用基础多了 [Stage 3](stages/tools-and-skills.zh-Hans.md)。
-- 路线 B 从 Stage 0 的三笔餐费出发，用同一个开源记账本练习分类、处理退款和导入示例账单。到 [B4 做月报，对总额](tracks/cli/code-and-test.zh-Hans.md)，再用明细核对月报。
+- 路线 B 改用同一个约饭网页当例子。从 [B1](tracks/cli/A1-cli-intro.zh-Hans.md) 的一个想法开始，到 [B5](tracks/cli/A3-cli-production.zh-Hans.md) 交给朋友用。原本的记账本留作选做。
 - B、C 共用多了两页：[边界、Harness 与 Loop](stages/harness-and-loop.zh-Hans.md)，和[挑错与精简规则](stages/review-and-trim.zh-Hans.md)。
 - 教材的 22 张图全部重画，图里的例子和旁边的练习一致。
 

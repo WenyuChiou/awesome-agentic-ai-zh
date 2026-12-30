@@ -1339,10 +1339,6 @@ body :is(.md-header, .md-tabs) {
       outline: 2px solid currentColor;
       outline-offset: 2px;
     }
-    .md-typeset .aaz-diagram__image-link[href*="/diagrams/ledger-"] img { width: 100%; }
-    .md-typeset .aaz-diagram__image-link[href*="/diagrams/ledger-"] + .aaz-diagram__caption .aaz-diagram__swipe {
-      display: none;
-    }
     .md-typeset .aaz-diagram__image-link[href*="/diagrams/dinner-"] img { width: 100%; }
     .md-typeset .aaz-diagram__image-link[href*="/diagrams/dinner-"] + .aaz-diagram__caption .aaz-diagram__swipe {
       display: none;

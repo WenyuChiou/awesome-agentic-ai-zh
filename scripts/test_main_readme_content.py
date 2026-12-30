@@ -775,9 +775,11 @@ def test_track_order_matches_the_canonical_curriculum(locale: str, page: Path) -
         link.format(suffix) for link in SHARED_LINKS
     ]
     # Builders can still start the travel-guide exercise where the old Stage 5 link led.
-    chapter = _text(ROOT / f"stages/05-claude-code-ecosystem{suffix}.md")
-    assert chapter.count('id="track-b-start"') == 1
-    assert f"(stages/05-claude-code-ecosystem{suffix}.md#track-b-start)" in _text(ROOT / f"PROGRESS{suffix}.md")
+    lookup = f"resources/coding-agent-reference{suffix}.md"
+    assert _text(ROOT / lookup).count('id="track-b-start"') == 1
+    assert f"({lookup}#track-b-start)" in _text(ROOT / f"PROGRESS{suffix}.md")
+    # The chapter that used to hold it keeps the address for old bookmarks.
+    assert 'id="track-b-start"' in _text(ROOT / f"stages/05-claude-code-ecosystem{suffix}.md")
 
 
 @pytest.mark.parametrize("page", PAGES.values())

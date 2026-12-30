@@ -304,7 +304,7 @@ def test_b2_terms_read_as_one_list_on_github(suffix):
     text = (ROOT / f"tracks/cli/A2-cli-workflow{suffix}.md").read_text(encoding="utf8")
     terms = text.split("## 🧩", 1)[1].split("\n## ", 1)[0]
     assert "<details" not in terms and not re.search(r"^\|", terms, re.M)
-    assert len(re.findall(r"^- \*\*.+?\*\* .+", terms, re.M)) == 3
+    assert len(re.findall(r"^- \*\*.+?\*\* .+", terms, re.M)) == 4
 
 
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
@@ -312,17 +312,11 @@ def test_b1_groups_the_five_visible_terms(suffix: str) -> None:
     text = (ROOT / f"tracks/cli/A1-cli-intro{suffix}.md").read_text(encoding="utf-8")
     terms = text.split("## 🧩", 1)[1].split("\n## ", 1)[0]
     assert "<details" not in terms and not re.search(r"^\|", terms, re.M)
-    assert terms.count('class="reader-core-terms"') == 1
-    groups = re.findall(r"<tbody>(.*?)</tbody>", terms, re.S)
-    assert len(groups) == 2
-    for group, labels in zip(groups, (("Coding agent" if suffix == ".en" else "Coding Agent", "Workspace", "Read-only"), ("Diff", "Restore")), strict=True):
-        assert f'scope="rowgroup" rowspan="{len(labels)}"' in group
-        rows = re.findall(r"<tr>(.*?)</tr>", group, re.S)
-        for row, label in zip(rows, labels, strict=True):
-            cells = re.findall(r"<td>(.*?)</td>", row, re.S)
-            assert len(cells) == 3
-            assert label in cells[0] and "<strong>" in cells[0]
-            assert all(cell.strip() for cell in cells)
+    rows = re.findall(r"^- \*\*(.+?)\*\* +(.+)$", terms, re.M)
+    labels = ("Coding agent" if suffix == ".en" else "Coding Agent", "Requirement", "Workspace", "Permission", "Prototype")
+    assert len(rows) == len(labels)
+    for (term, meaning), label in zip(rows, labels, strict=True):
+        assert label in term and len(meaning) >= 16
     # The guide linked from B1 now separates the assistant from the model behind it.
     assert f"resources/cli-agents-guide{suffix}.md" in text
     guide = (ROOT / f"resources/cli-agents-guide{suffix}.md").read_text(encoding="utf-8")
@@ -454,19 +448,19 @@ def test_track_b_outcomes_and_copyable_rules(suffix: str) -> None:
 
     # Each B1 exercise shows, outside every fold, what the reader should end up seeing.
     b1 = re.sub(r"<details\b.*?</details>", "", lesson("tracks/cli/A1-cli-intro"), flags=re.S)
-    found = {"": "**第 4 行**", ".zh-Hans": "**第 4 行**", ".en": "**line 4**"}[suffix]
-    outcomes = {"practice-copy": (found, "`shoping.py`", "`shopping.py`"),
-                "cli-1": ("`python shopping.py`", "`shoping.py`")}
+    counts = {"": ("**1 人**", "**3 人**", "**2 人**"), ".zh-Hans": ("**1 人**", "**3 人**", "**2 人**"),
+              ".en": ("**1**", "**3**", "**2**")}[suffix]
+    outcomes = {"dinner-ask": ("`plan.txt`",), "dinner-first": ("`index.html`", *counts), "ledger-b1": (counts[1],)}
     for anchor, results in outcomes.items():
-        exercise = b1.split(f'id="{anchor}"', 1)[1].split("### ", 1)[1].split("\n### ", 1)[0]
+        exercise = b1.split(f'id="{anchor}"', 1)[1].split("### ", 1)[1].split("\n### ", 1)[0].split("\n## ", 1)[0]
         prose = re.sub(r"```.*?```", "", exercise, flags=re.S)
-        assert all(result in prose for result in results)
+        assert all(result in prose for result in results), anchor
     # The optional Git lab must save a correct README, even when starting from a fresh kit.
-    assert prose.index("`shoping.py`") < prose.rindex("`python shopping.py`")
     setup = lesson("tracks/cli/shopping-list-lab").split('id="recipe-run"', 1)[1].split("git init", 1)[0]
     assert "`README.txt`" in setup and "`python shopping.py`" in setup
 
-    # The email Skill borrows tone, never past fees or permission to send. The optional B2 coding rule keeps the project safe.
+    # The email Skill borrows tone, never past fees or permission to send. The Track B requests say what to
+    # leave alone, how many tries are allowed, and that saving or sharing waits for the reader.
     cards = {
         ("branches/for-everyday-users", "make-a-skill", "text"): {
             "": ("空檔", "合約", "請先問我", "只參考稱呼和語氣", "費用和附件", "署名", "不要寄出或改預約"),
@@ -474,10 +468,25 @@ def test_track_b_outcomes_and_copyable_rules(suffix: str) -> None:
             ".en": ("both calendars", "contract", "Ask me", "greeting and tone", "fees and attachments",
                     "Sign as", "Draft only. Don’t send", "or move the booking"),
         },
-        ("tracks/cli/A2-cli-workflow", "test-rules", "markdown"): {
-            "": ("只改我說到的地方", "不要動測試檔", "python -m unittest", "沒有全部通過就停", "不要自己提交"),
-            ".zh-Hans": ("只改我说到的地方", "不要动测试文件", "python -m unittest", "没有全部通过就停", "不要自己提交"),
-            ".en": ("Change only what I", "Leave the test file", "python -m unittest", "If any test fails,\n   stop", "Don't commit"),
+        ("tracks/cli/A2-cli-workflow", "cli-5", "markdown"): {
+            "": ("沒回覆的人不算有空", "由我決定", "一次只改我說的那件事"),
+            ".zh-Hans": ("没回复的人不算有空", "由我决定", "一次只改我说的那件事"),
+            ".en": ("No reply doesn't\ncount as free", "let me\nchoose", "Change only the one\nthing I ask for"),
+        },
+        ("tracks/cli/A3-cli-production", "fix-until-pass", "text"): {
+            "": ("只改 index.html", "不要改考題", "六題全部重跑", "最多改 3 次", "說明卡在哪一題"),
+            ".zh-Hans": ("只改 index.html", "不要改考题", "六题全部重跑", "最多改 3 次", "说明卡在哪一题"),
+            ".en": ("Only edit\n   index.html", "Don't\n   change the cases", "run all six again", "3 edits at\n   most", "say which\ncase is stuck"),
+        },
+        ("tracks/cli/shopping-list-lab", "fix-it", "text"): {
+            "": ("只改 shopping.py", "不要改測試", "python -m unittest"),
+            ".zh-Hans": ("只改 shopping.py", "不要改测试", "python -m unittest"),
+            ".en": ("Edit only shopping.py", "Keep tests unchanged", "python -m unittest"),
+        },
+        ("tracks/cli/github-lab", "run-the-flow", "text"): {
+            "": ("先寫測試", "最多改三次", "分享前檢查", "不要提交或上傳"),
+            ".zh-Hans": ("先写测试", "最多改三次", "分享前检查", "不要提交或上传"),
+            ".en": ("Write the\ntests first", "three edits\nat most", "share check", "Don't commit or push"),
         },
     }
     for (stem, anchor, language), fields in cards.items():
@@ -590,7 +599,7 @@ def test_every_stop_keeps_the_seven_signposts() -> None:
     # Stage 0 shows the same signposts as pictures, so its titles carry no symbols.
     stops = [page for folder in ("stages", "tracks/cli") for page in (ROOT / folder).glob("*.md")
              if not page.name.startswith(("00-", "DESIGN"))]
-    assert len(stops) == 51
+    assert len(stops) == 54
     missing = {}
     for page in stops:
         titles = set(re.findall(r"^## (.)", page.read_text(encoding="utf-8"), re.M))
@@ -645,7 +654,8 @@ def test_a_resource_has_the_same_stars_on_every_page() -> None:
 BRAND_ICON_PAGES = {
     "tracks/cli/A1-cli-intro": 42,
     "tracks/cli/A2-cli-workflow": 23,
-    "stages/05-claude-code-ecosystem": 16,
+    "stages/05-claude-code-ecosystem": 14,
+    "resources/coding-agent-reference": 5,
     "resources/cli-agents-guide": 17,
     "resources/setup-guide": 16,
     "branches/for-developer": 16,

@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOGS = {
     "resources/cli-agents-guide": ((6, 5), ("entry", "audience", "models", "auth", "safety", "status", "sources")),
     "tracks/cli/A2-cli-workflow": ((4, 4, 4, 2, 2), ("entry", "read", "when", "sources")),
-    "tracks/cli/A3-cli-production": ((4, 6, 4, 3, 2), ("entry", "read", "when", "sources")),
+    "tracks/cli/A3-cli-production": ((4, 3, 2), ("entry", "read", "when", "sources")),
+    "tracks/cli/github-lab": ((2, 4, 6), ("entry", "read", "when", "sources")),
 }
 LABELS = {
     "guide": {
@@ -16,12 +17,7 @@ LABELS = {
         ".en": ("Best for:", "Models:", "Sign-in:", "Start safely:", "Status:", "Sources:"),
         ".zh-Hans": ("适合：", "可用模型：", "登录方式：", "先这样用：", "状态：", "来源："),
     },
-    "A2": {
-        "": ("先看：", "適用：", "來源："),
-        ".en": ("Read:", "Use for:", "Source:"),
-        ".zh-Hans": ("先看：", "适用：", "来源："),
-    },
-    "A3": {
+    "lessons": {
         "": ("先看：", "適用：", "來源："),
         ".en": ("Read:", "Use for:", "Source:"),
         ".zh-Hans": ("先看：", "适用：", "来源："),
@@ -42,7 +38,7 @@ def cli_catalog(text, stem, suffix):
     assert table.count('<th scope="col">') == columns
     bodies = re.findall(r"<tbody>(.*?)</tbody>", table, re.S)
     assert len(bodies) == len(groups)
-    expected_labels = LABELS["guide" if guide else "A2" if "A2" in stem else "A3"][suffix]
+    expected_labels = LABELS["guide" if guide else "lessons"][suffix]
     for body, count in zip(bodies, groups):
         assert re.findall(r'<th scope="rowgroup" rowspan="(\d+)" align="center" valign="middle" width="80">', body) == [str(count)]
         rows = re.findall(r"<tr>(.*?)</tr>", body, re.S)

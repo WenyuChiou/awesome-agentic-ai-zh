@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>When can we all have dinner?</title>
+<style>
+* { box-sizing: border-box }
+:root { font: 16px/1.6 system-ui, sans-serif; color: #3a4243; background: #fbf7ef }
+body { margin: 0 }
+main { max-width: 640px; margin: auto; padding: 20px clamp(12px, 4vw, 28px) 24px }
+h1 { font-size: clamp(1.35rem, 6vw, 1.75rem); line-height: 1.35; margin: 0 0 14px; color: #315774 }
+.days { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 8px; margin-bottom: 8px }
+.day { padding: 10px 6px; border: 2px solid #e4dccb; border-radius: 14px; background: #fff; text-align: center }
+.day b { display: block; font-size: 1.7rem; line-height: 1.25; font-variant-numeric: tabular-nums }
+.day small { display: block; min-height: 1.5em; font-size: .84rem; font-weight: 700; color: #2a6255 }
+.day.best { border-color: #5c907f; background: #eaf3ea }
+#answer { margin: 0 0 4px; font-size: 1.08rem; font-weight: 700; color: #2a6255 }
+#waiting { margin: 0 0 14px; font-size: .94rem; color: #8b5524 }
+table { width: 100%; border-collapse: separate; border-spacing: 0 6px; table-layout: fixed }
+th { font-size: .9rem; text-align: left; font-weight: 700; overflow-wrap: anywhere }
+thead th { text-align: center } thead th:first-child { text-align: left }
+td { padding: 0 3px }
+button, input, select { font: inherit; min-height: 44px; border-radius: 10px; border: 1.5px solid #cfd6d2; background: #fff; color: inherit }
+td button { width: 100%; padding: 4px 0; font-size: .92rem; cursor: pointer }
+td button[data-s="yes"] { background: #dcecdf; border-color: #5c907f; color: #214f45; font-weight: 700 }
+td button[data-s="no"] { background: #f3e3dd; border-color: #d8a99c; color: #8b3b30 }
+td button[data-s="wait"] { border-style: dashed; color: #6b7274 }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px }
+.row label { font-weight: 700 }
+.row input { flex: 1 1 130px; min-width: 0; padding: 4px 12px }
+.row select { padding: 4px 10px }
+.row button { padding: 4px 16px; background: #315774; border-color: #315774; color: #fff; font-weight: 700; cursor: pointer }
+.row { position: relative }
+.row input[type="file"] { position: absolute; width: 1px; min-height: 0; height: 1px; padding: 0; opacity: 0 }
+.row label.pick { padding: 8px 16px; border-radius: 10px; background: #2a6255; color: #fff; cursor: pointer }
+input:focus-visible + label.pick { outline: 3px solid #c58e50; outline-offset: 2px }
+.note { margin: 8px 0 0; font-size: .94rem; color: #8b5524 }
+:focus-visible { outline: 3px solid #c58e50; outline-offset: 2px }
+footer { margin-top: 14px; font-size: .86rem; color: #62696a }
+</style>
+<main>
+<h1>When can we all have dinner?</h1>
+<div class="days" id="days"></div>
+<p id="answer" aria-live="polite"></p>
+<p id="waiting"></p>
+<div class="row"><label for="must">Must come</label><select id="must"></select></div>
+<div class="row"><input type="file" id="file" accept=".csv"><label class="pick" for="file">Import replies</label></div>
+<p class="note" id="imported" aria-live="polite"></p>
+<table>
+<thead><tr id="head"></tr></thead>
+<tbody id="people"></tbody>
+</table>
+<form class="row" id="add"><input id="name" maxlength="10" placeholder="Add a friend" aria-label="Friend’s name" required><button>Add</button></form>
+<div class="row"><button type="button" id="reset">Clear and start over</button></div>
+<footer>Click a cell to change it: No reply → Free → Busy. Imported files are not uploaded. Replies stay in this browser.</footer>
+</main>
+<script>
+const words = { wait: "No reply", yes: "Free", no: "Busy" };
+const next = { wait: "yes", yes: "no", no: "wait" };
+const start = {
+  days: ["Fri", "Sat", "Sun"],
+  people: [{"name": "Ann", "replies": ["yes", "yes", "no"]}, {"name": "Jay", "replies": ["no", "yes", "yes"]}, {"name": "Lily", "replies": ["no", "yes", "yes"]}, {"name": "Dan", "replies": ["no", "no", "yes"]}],
+  must: "",
+};
+let plan = structuredClone(start);
+const $ = id => document.getElementById(id);
+const join = names => names.join(", ");
+
+// No reply never counts as free. Those names are listed separately.
+function count({ days, people }) {
+  return days.map((_, d) => people.filter(p => p.replies[d] === "yes").length);
+}
+// On a tie, suggest every tied day and let the person choose. Skip days when a must-come guest is busy.
+function bestDays(plan) {
+  const guest = plan.people.find(p => p.name === plan.must);
+  const open = plan.days.map((_, d) => !guest || guest.replies[d] === "yes");
+  const counts = count(plan), most = Math.max(0, ...counts.filter((_, d) => open[d]));
+  return most ? plan.days.map((_, d) => d).filter(d => open[d] && counts[d] === most) : [];
+}
+const known = { yes: ["free", "yes", "can come"], no: ["busy", "no", "can't come"] };
+const toState = word => known.yes.includes(word.toLowerCase()) ? "yes" : known.no.includes(word.toLowerCase()) ? "no" : "wait";
+const toRows = text => text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(line => line.trim())
+  .map(line => (line.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || []).map(cell => cell.replace(/,$/, "").trim().replace(/^"|"$/g, "").replaceAll('""', '"')));
+
+// If someone replies twice, use the later one. Unclear replies never count as free and are listed.
+function readReplies(rows) {
+  const [head, ...lines] = rows, at = head.indexOf("Name");
+  const dayAt = head.map((_, i) => i).filter(i => i !== at && head[i] && !["Timestamp", "Note", "Case", "Must come", "Expected"].includes(head[i]));
+  if (at < 0 || !dayAt.length) return null;
+  const people = [], unclear = [];
+  for (const line of lines) {
+    const name = line[at];
+    if (!name) continue;
+    const replies = dayAt.map(i => {
+      const word = line[i] || "", state = toState(word);
+      if (state === "wait" && word && word !== words.wait) unclear.push(`${name} ${head[i]} “${word}”`);
+      return state;
+    });
+    const same = people.find(p => p.name === name);
+    if (same) same.replies = replies; else people.push({ name, replies });
+  }
+  return { days: dayAt.map(i => head[i]), people, unclear };
+}
+
+function draw() {
+  const { days, people } = plan, counts = count(plan), best = bestDays(plan);
+  try { localStorage.setItem("dinner-en", JSON.stringify(plan)); } catch { /* If the browser blocks storage, the page still works. It just won't remember the replies. */ }
+  $("days").replaceChildren(...days.map((day, d) => {
+    const box = document.createElement("div"), number = document.createElement("b"), tag = document.createElement("small");
+    box.className = best.includes(d) ? "day best" : "day";
+    number.textContent = `${counts[d]} free`;
+    tag.textContent = best.includes(d) ? "Best" : "";
+    box.append(day, number, tag);
+    return box;
+  }));
+  $("answer").textContent = !best.length ? "No day works yet. Ask everyone again"
+    : best.length > 1 ? `${join(best.map(d => days[d]))} tie. You choose`
+    : `Best day: ${days[best[0]]}`;
+  const waiting = people.filter(p => p.replies.includes("wait")).map(p => p.name);
+  $("waiting").textContent = waiting.length ? `No reply yet: ${join(waiting)}` : "Everyone has replied";
+  $("must").replaceChildren(new Option("Nobody", ""), ...people.map(p => new Option(p.name, p.name, false, p.name === plan.must)));
+  $("head").replaceChildren(...["Friend", ...days].map(text => {
+    const cell = document.createElement("th");
+    cell.scope = "col"; cell.textContent = text; return cell;
+  }));
+  $("people").replaceChildren(...people.map((p, i) => {
+    const row = document.createElement("tr"), head = document.createElement("th");
+    head.scope = "row"; head.textContent = p.name; row.append(head);
+    p.replies.forEach((state, d) => {
+      const cell = document.createElement("td"), button = document.createElement("button");
+      button.type = "button"; button.dataset.s = state; button.textContent = words[state];
+      button.setAttribute("aria-label", `${p.name} ${days[d]} ${words[state]}`);
+      button.onclick = () => { p.replies[d] = next[state]; draw(); $("people").rows[i].cells[d + 1].firstChild.focus(); };
+      cell.append(button); row.append(cell);
+    });
+    return row;
+  }));
+}
+$("add").onsubmit = event => {
+  event.preventDefault();
+  const name = $("name").value.trim();
+  if (!name || plan.people.some(p => p.name === name)) return;
+  plan.people.push({ name, replies: plan.days.map(() => "wait") });
+  $("name").value = ""; draw();
+};
+$("must").onchange = event => { plan.must = event.target.value; draw(); };
+$("reset").onclick = () => { if (confirm("Clear the replies you filled in?")) { plan = structuredClone(start); draw(); } };
+try { plan = JSON.parse(localStorage.getItem("dinner-en")) || plan; } catch { /* If the browser blocks storage, the page still works. It just won't remember the replies. */ }
+$("file").onchange = async event => {
+  const [file] = event.target.files;
+  if (!file) return;
+  const read = readReplies(toRows(await file.text()));
+  event.target.value = "";
+  if (!read) { $("imported").textContent = "This file can’t be read. Your data hasn’t changed."; return; }
+  if (!confirm(`Found ${read.people.length} friends. Replace the replies on the page?`)) return;
+  plan = { days: read.days, people: read.people, must: read.people.some(p => p.name === plan.must) ? plan.must : "" };
+  $("imported").textContent = `Imported ${read.people.length} friends. ` + (read.unclear.length ? `Unclear, so counted as no reply: ${join(read.unclear)}` : "");
+  draw();
+};
+draw();
+// Shown inside a lesson page: let the frame grow with the content.
+if (window.frameElement) new ResizeObserver(() => {
+  frameElement.style.height = Math.ceil(document.body.getBoundingClientRect().height) + 4 + "px";
+}).observe(document.body);
+</script>

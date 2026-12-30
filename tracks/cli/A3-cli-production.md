@@ -2,7 +2,7 @@
 
 > **繁體中文** | [简体中文](./A3-cli-production.zh-Hans.md) | [English](./A3-cli-production.en.md)
 
-<!-- freshness: canonical=tracks/cli/A3-cli-production.md; verified_on=2026-12-30; scope=firefly-iii-license; max_age_days=90 -->
+<!-- freshness: canonical=tracks/cli/A3-cli-production.md; verified_on=2026-12-30; scope=evaluation-resources; max_age_days=90 -->
 
 <a id="b5--從一個需求跑到可以合併"></a><a id="b5--換台電腦記帳本還能接著用嗎"></a>
 <a id="a3--讓-github-自動檢查連結"></a><a id="a3--把-cli-agent-接進安全的團隊流程"></a>
@@ -25,7 +25,7 @@
 
 接著用 [B4](code-and-test.md) 的 `dinner` 資料夾，網頁要能匯入回覆。中途加入的話，可以[下載約飯練習包](../../examples/dinner/dinner.zip)，解壓縮後把裡面的 `B3` 複製到桌面，改名成 `dinner`。
 
-再把練習包 `B5` 的 `cases.csv` 和 `guide.txt` 複製進來。前兩頁開的是 `loop`，記得讓助手換回 `dinner`。
+再把練習包 `B5` 的 `cases.csv` 和 `guide.txt` 複製進來。[前兩頁](../../stages/harness-and-loop.md)開的是 `loop`，記得讓助手換回 `dinner`。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
@@ -38,7 +38,7 @@
 
 - **測試（Testing）** 先寫好題目和答案，再看網頁答得對不對。
 - **評測（Evaluation，簡稱 Eval）** 每改一版，就用同一組題目再考一次，看有沒有退步。
-- **審查（Review）** 請別人看你沒想到的地方。
+- **審查（Review）** 請別人實際用一次，找出你沒想到的地方。
 - **交付（Delivery）** 你不在旁邊，對方也用得起來，才算交出去。
 
 ## 📚 必修閱讀
@@ -54,7 +54,17 @@
 
 一路做到這裡，你已經遇過好幾種麻煩。把它們收成六題。
 
-![六題考題：一天最多人、兩天一樣多、壽星那天沒空、沒有人回覆、同一個人回兩次、看不懂的回覆。](../../resources/diagrams/dinner-cases.png)
+<table align="center">
+<thead><tr><th scope="col">考題</th><th scope="col">網頁應該怎麼做</th></tr></thead>
+<tbody>
+<tr><th scope="row">一天最多人</th><td>推薦那一天</td></tr>
+<tr><th scope="row">兩天一樣多</th><td>兩天都列出來</td></tr>
+<tr><th scope="row">壽星那天沒空</th><td>那天不推薦</td></tr>
+<tr><th scope="row">沒有人回覆</th><td>不要硬選一天</td></tr>
+<tr><th scope="row">同一個人回兩次</th><td>看後面那次</td></tr>
+<tr><th scope="row">看不懂的回覆</th><td>不能當成有空</td></tr>
+</tbody>
+</table>
 
 題目都寫在 `cases.csv` 裡，每一題都有幾個朋友的回覆，還有應該推薦哪一天。先留一份舊的網頁，再請助手加一個按鈕。
 
@@ -122,7 +132,7 @@
 
 </details>
 
-<a id="hand-over"></a>
+<a id="換個人試試看"></a><a id="練習-8交給另一個人試試"></a><a id="hand-over"></a>
 ### 練習 3：請朋友當一次主辦人
 
 **① 準備三個檔案。** 給朋友 `index.html`、`guide.txt`，還有練習包 `B3` 裡的假回覆 `replies.csv`。真的回覆裡有大家的名字，先不要附上。說明可以像這樣，再改成你的話。
@@ -192,7 +202,7 @@
 
 有一題答不出來，就先維持原來的權限。助手升級後，也建議先重跑一次六題，再看看[規則能不能刪短](../../stages/review-and-trim.md#trim)。
 
-<a id="github-practice"></a><a id="put-online"></a><a id="cli-10"></a><a id="plan-first"></a><a id="run-the-flow"></a><a id="open-pr"></a><a id="you-decide"></a><a id="cli-11"></a><a id="cli-12"></a><a id="ai-in-ci"></a><a id="cli-9"></a><a id="verify-list"></a><a id="borrow-accounts"></a><a id="動手練習-cli-11看一次執行的收據"></a><a id="練習-7留一張收據"></a><a id="動手練習-cli-12把-skill-安全交給隊友"></a><a id="動手練習-cli-10讓-pr-多一個只讀檢查員"></a><a id="-playbook-4派遣-subagent-跑獨立任務"></a><a id="動手練習-cli-9只連一個-mcp-server"></a><a id="-先認識三個核心詞"></a><a id="ledger-options"></a>
+<a id="先試試第二份早餐"></a><a id="練習-1把專案放上-github"></a><a id="練習-2請-github-也跑一次測試"></a><a id="練習-3先看計畫再同意動手"></a><a id="練習-4放手讓它做完再交給你"></a><a id="練習-5開-pr確認檢查真的有用"></a><a id="練習-6由你決定要不要合併"></a><a id="練習-7這次請助手幫忙花了多少時間"></a><a id="選做用另一個專案練習程式測試"></a><a id="選做讓-ai-也看一次-pr"></a><a id="選做跟別人一起改程式"></a><a id="github-practice"></a><a id="put-online"></a><a id="cli-10"></a><a id="plan-first"></a><a id="run-the-flow"></a><a id="open-pr"></a><a id="you-decide"></a><a id="cli-11"></a><a id="cli-12"></a><a id="ai-in-ci"></a><a id="cli-9"></a><a id="verify-list"></a><a id="borrow-accounts"></a><a id="動手練習-cli-11看一次執行的收據"></a><a id="練習-7留一張收據"></a><a id="動手練習-cli-12把-skill-安全交給隊友"></a><a id="動手練習-cli-10讓-pr-多一個只讀檢查員"></a><a id="-playbook-4派遣-subagent-跑獨立任務"></a><a id="動手練習-cli-9只連一個-mcp-server"></a><a id="-先認識三個核心詞"></a><a id="ledger-options"></a>
 ### 還想學什麼？
 
 - [用 GitHub 跟別人一起改](github-lab.md)　每次有人送出修改，就自動跑測試，由你決定要不要收。

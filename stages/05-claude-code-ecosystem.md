@@ -8,7 +8,7 @@
 
 > [← B2 守規則](../tracks/cli/A2-cli-workflow.md) · **路線 B · 用 Coding Agent** · [下一站：B4 串流程](../tracks/cli/code-and-test.md)
 
-<!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
+<!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-22; scope=connectors,mcp,security; max_age_days=90 -->
 
 <a id="b4--claude-code-生態系claude-code-ecosystem"></a>
 <a id="handout-check"></a>
@@ -40,7 +40,7 @@
 
 </details>
 
-<a id="-先認識核心詞"></a>
+<a id="-先認識三個核心詞"></a><a id="-先認識核心詞"></a>
 ## 🧩 先看它是哪一種工具
 
 接工具前，可以先問自己：**它是去拿資料，還是會幫我動手？**
@@ -72,7 +72,7 @@
 
 ## 🛠 動手練習
 
-<a id="borrow-import"></a>
+<a id="先看明細確認再匯入"></a><a id="borrow-import"></a>
 ### 練習 1：把朋友的回覆匯進網頁
 
 先用十個人的假回覆把網頁做好，有答案可以對。做好了，再換成你的表單。
@@ -139,7 +139,7 @@
 
 第一次先用假回覆試，才有答案可以對。把練習包的 `B3/replies.csv` 上傳到 Google 雲端硬碟，用試算表開啟，取名「約飯回覆」。
 
-<a id="before-you-connect"></a>
+<a id="練習-2接任何工具前先問五件事"></a><a id="before-you-connect"></a>
 
 **① 接之前，先問五件事。** 不管接什麼都用得到。
 
@@ -220,7 +220,7 @@
 
 <small>Blender 連接器查核 · 2026-12-30 UTC · 只看官方頁面，沒有實測</small>
 
-<a id="一張表先選對零件"></a><a id="練習-1寫一張最小專案守則"></a><a id="choose-extension"></a>
+<a id="一張表先選對零件"></a><a id="練習-1寫一張最小專案守則"></a><a id="練習-3這件事該用哪一種"></a><a id="choose-extension"></a>
 ### 練習 4：這件事，該用哪一種？
 
 先遮住答案，自己想想看。
@@ -244,7 +244,7 @@
 
 <a id="ledger-options"></a>
 <a id="track-a-practice"></a>
-<a id="connect-recipes"></a>
+<a id="選做讓助手只讀指定資料夾"></a><a id="connect-recipes"></a>
 <a id="練習-4接一個受限-mcp-server"></a>
 <a id="練習-1接上家人的食譜只能讀"></a>
 <a id="練習-1先貼食譜再試試唯讀連接"></a><a id="練習-1只讀兩份模擬帳單"></a>
@@ -397,7 +397,7 @@ demo/private.txt
 
 **⑦ 用完就移除。** 照第 ③ 步的表移除 `dinner-replies`，再開新對話，確認它已經不在清單裡。
 
-<a id="reference"></a><a id="-查閱claude-code-的零件用到再看"></a><a id="ecosystems"></a><a id="stage5-terms"></a><a id="claude-code"></a><a id="claudemd"></a><a id="skillskillmd"></a><a id="hook"></a><a id="plugin-與-marketplace"></a><a id="subagent"></a><a id="worktree"></a><a id="claude-agent-sdk"></a><a id="練習-3加一個只記錄不阻擋的-hook"></a><a id="練習-3加一個唯讀-hook"></a><a id="-7-layer-architecture-map先看這張圖再讀-51-57"></a><a id="先看-5157-怎麼接在一起"></a><a id="track-a-start"></a><a id="-claudemd-設計-prompts依-5-原則"></a><a id="52--mcpmodel-context-protocol-基礎"></a><a id="練習-2把重複流程做成-skill"></a><a id="53--skills按需操作卡"></a><a id="53--skillsclaude-code-的行為層-claude-code-生態最關鍵的一層"></a><a id="-skillmd-設計-prompts含-skill-creator-替代"></a><a id="track-b-start"></a><a id="55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能"></a><a id="可派遣的-subagent-有哪些"></a><a id="subagent-preflight-checks"></a><a id="練習-5用一個-subagent-做唯讀檢查"></a><a id="56--dynamic-workflows讓-claude-自己寫出-workflow-opus-48-新機制"></a><a id="57--claude-code-source-解剖reference-harness-implementation-track-b-必看"></a><a id="58--sdk把-claude-code-拆開來自己組-track-b-可選production-才需要"></a>
+<a id="-查閱各家助手的生態系用到再看"></a><a id="以-claude-code-為例看每個零件"></a><a id="51--claude-code-基礎"></a><a id="52--mcpmodel-context-protocol基礎"></a><a id="53--什麼時候會用到-skill"></a><a id="54--plugins-與-marketplaces"></a><a id="55--subagents把大段工作隔離出去"></a><a id="56--平行工作與-worktree"></a><a id="57--agent-loop-解剖"></a><a id="58--claude-agent-sdk選修"></a><a id="你用的那一家還能做什麼"></a><a id="先看-5158-怎麼接在一起"></a><a id="派-subagent-前的三個檢查"></a><a id="選讀讓-ai-幫忙審查修改"></a><a id="reference"></a><a id="-查閱claude-code-的零件用到再看"></a><a id="ecosystems"></a><a id="stage5-terms"></a><a id="claude-code"></a><a id="claudemd"></a><a id="skillskillmd"></a><a id="hook"></a><a id="plugin-與-marketplace"></a><a id="subagent"></a><a id="worktree"></a><a id="claude-agent-sdk"></a><a id="練習-3加一個只記錄不阻擋的-hook"></a><a id="練習-3加一個唯讀-hook"></a><a id="-7-layer-architecture-map先看這張圖再讀-51-57"></a><a id="先看-5157-怎麼接在一起"></a><a id="track-a-start"></a><a id="-claudemd-設計-prompts依-5-原則"></a><a id="52--mcpmodel-context-protocol-基礎"></a><a id="練習-2把重複流程做成-skill"></a><a id="53--skills按需操作卡"></a><a id="53--skillsclaude-code-的行為層-claude-code-生態最關鍵的一層"></a><a id="-skillmd-設計-prompts含-skill-creator-替代"></a><a id="track-b-start"></a><a id="55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能"></a><a id="可派遣的-subagent-有哪些"></a><a id="subagent-preflight-checks"></a><a id="練習-5用一個-subagent-做唯讀檢查"></a><a id="56--dynamic-workflows讓-claude-自己寫出-workflow-opus-48-新機制"></a><a id="57--claude-code-source-解剖reference-harness-implementation-track-b-必看"></a><a id="58--sdk把-claude-code-拆開來自己組-track-b-可選production-才需要"></a>
 ## 🔗 你用的助手還能做什麼？
 
 一次派幾個幫手、自己開瀏覽器、在雲端繼續做。每一家都有不一樣的功能，用到再查就好。
@@ -420,7 +420,7 @@ demo/private.txt
 
 <small>內容查核 · 2026-12-30 UTC</small>
 
-<a id="projects"></a>
+<a id="-精選-projects-與學習資源"></a><a id="projects"></a>
 ## 🎯 精選 Projects
 
 想接別的工具，可以先逛 [MCP／Skills 目錄](../resources/mcp-skills-catalog.md)，再看下面這些。五星代表優先推薦。

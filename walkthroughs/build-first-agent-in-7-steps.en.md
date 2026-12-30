@@ -530,7 +530,7 @@ Try “Summarize `https://arxiv.org/abs/2210.03629`.” Did you get three paragr
 
 **No sign that it ran?** Try `/paper-summary 2210.03629` to request it directly. To adjust when Claude chooses it, edit `description`. Keep longer examples in `references/` so you can replace them later.
 
-**Optional**　If others want to install the Skill, [B3 on plugins and marketplaces](../stages/05-claude-code-ecosystem.en.md#54--plugins--marketplaces) covers another way to share it.
+**Optional**　If others want to install the Skill, [B3 on plugins and marketplaces](../resources/coding-agent-reference.en.md#54--plugins--marketplaces) covers another way to share it.
 
 ---
 

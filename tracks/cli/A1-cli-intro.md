@@ -16,7 +16,7 @@
 
 <a class="aaz-live-demo" href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B1/index.html"><img src="../../examples/dinner/screens/B1.png" alt="約飯網頁的草稿。週五 1 人、週六 3 人、週日 2 人，建議約週六，大勇還沒回覆。" width="560" /></a>
 
-**草稿大概長這樣。** <a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B1/index.html">打開來點點看</a>，再[開始做自己的](#dinner-ask)。
+**草稿大概長這樣。** <a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B1/index.html">打開來點點看</a>，再[開始做自己的](#dinner-ask)。還沒有助手，可以先[挑一個](#choose-cli)。
 
 ## 📌 學習目標
 
@@ -98,7 +98,7 @@
 > **安全提醒**　練習用假名就好。密碼、金鑰和朋友的電話別貼進對話，也別放進資料夾。
 
 <a id="dinner-ask"></a>
-<a id="practice-copy"></a>
+<a id="練習-1先看不改"></a><a id="practice-copy"></a>
 ### 練習 1：先說想要什麼，請它問你
 
 直接說「幫我做一個約飯工具」，助手也會動手，只是很多事得用猜的。建議先聊幾句。
@@ -161,7 +161,7 @@
 「先不做什麼」很有用。少了它，助手可能一次做太多。
 
 <a id="dinner-first"></a>
-<a id="cli-1"></a>
+<a id="練習-2改一行再還原"></a><a id="cli-1"></a>
 <a id="動手練習-cli-1在-demo-repo-內先讀取再做一個可復原的小改動"></a><a id="動手練習-cli-1改一行再還原副本"></a>
 ### 練習 2：做一個草稿，自己數一次
 
@@ -209,7 +209,7 @@
 ```
 
 <a id="dinner-change"></a>
-<a id="ledger-b1"></a>
+<a id="練習-3午餐可以報帳晚餐呢"></a><a id="ledger-b1"></a>
 ### 練習 3：多試幾下，草稿還缺什麼？
 
 這次先找出問題，還不用急著改。
@@ -237,7 +237,7 @@
 
 **為什麼不現在一次改完？** 三件事一起改，哪裡壞了會很難找。下一站會先教你留一份舊的，再一次改一件。
 
-### 做完了，換成自己的事
+## 🌱 換成自己的事
 
 **群組裡也能投票，為什麼還要自己做？** 只想知道哪天最多人，投票就夠了。有「壽星一定要到」這種自己的條件，就適合自己做。
 

@@ -13,8 +13,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 KIT = ROOT / "examples/dinner"
 SRC = KIT / "src"
-# The other languages follow once the Traditional Chinese lessons are approved.
-LOCALES = {"zh-TW": ""}
+LOCALES = {"zh-TW": "", "zh-Hans": ".zh-Hans", "en": ".en"}
 STEPS = (1, 2, 3, 5)
 
 

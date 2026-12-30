@@ -4,11 +4,11 @@
 
 > **Would another assistant help?** Can the tasks be done independently? Can you tell whether the results are right? If you’re unsure, start with [four cases to keep in your main chat](#when-not-to-use-a-subagent).
 >
-> 📋 [B3, section 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) introduces subagents. Each of these **15 scenarios** explains which subagent to use and when to skip it, with a prompt you can copy.
+> 📋 [B3, section 5.5](coding-agent-reference.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) introduces subagents. Each of these **15 scenarios** explains which subagent to use and when to skip it, with a prompt you can copy.
 >
-> ⚠️ **New to subagents?** Start with [Three Checks Before Dispatching a Subagent](../stages/05-claude-code-ecosystem.en.md#subagent-preflight-checks) in B3, section 5.5. Limit the tools and turns before you begin.
+> ⚠️ **New to subagents?** Start with [Three Checks Before Dispatching a Subagent](coding-agent-reference.en.md#subagent-preflight-checks) in B3, section 5.5. Limit the tools and turns before you begin.
 >
-> **Using another assistant?** Codex, Antigravity, Grok Build and Copilot can split up work too. See [the table in B3](../stages/05-claude-code-ecosystem.en.md#ecosystems).
+> **Using another assistant?** Codex, Antigravity, Grok Build and Copilot can split up work too. See [the table in B3](coding-agent-reference.en.md#ecosystems).
 
 ---
 
@@ -55,7 +55,7 @@ suggested fix. Do not edit files.
 
 If Claude can’t find it, restart Claude Code. If you would rather not add a file, ask Claude to use `general-purpose` with the same prompt.
 
-> 📌 The [official list](https://code.claude.com/docs/en/sub-agents) explains each built-in subagent. To decide what is worth handing off, see [B3, section 5.5](../stages/05-claude-code-ecosystem.en.md#which-subagents-can-you-dispatch). To match a task with a subagent, use the index at the end of this page.
+> 📌 The [official list](https://code.claude.com/docs/en/sub-agents) explains each built-in subagent. To decide what is worth handing off, see [B3, section 5.5](coding-agent-reference.en.md#which-subagents-can-you-dispatch). To match a task with a subagent, use the index at the end of this page.
 
 > 💡 **Are the names Claude lists different from this page?** You may have plugins, or another version of Claude Code. Use the closest match. For example, if you don’t have `Explore`, `general-purpose` can find files too.
 
@@ -389,7 +389,7 @@ A subagent uses extra quota, and you have to wait for it. These four kinds of wo
 
 ## Next steps
 
-- **See how subagents, Skills and MCP differ** → [B3, section 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature)
+- **See how subagents, Skills and MCP differ** → [B3, section 5.5](coding-agent-reference.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature)
 - **Write your own, split work between several, or find out what went wrong** → [Advanced subagents](./subagent-advanced.en.md)
 - **Compare subagents with other ways of running agents** → [How to classify Agent tools](./agent-paradigms.en.md#subagent--spawning-an-agent-inside-an-agent-runtime)
 - **Look up a term** → [Subagent in the glossary](./glossary.en.md#subagent)

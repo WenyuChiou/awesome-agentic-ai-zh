@@ -32,6 +32,7 @@
 
 </details>
 
+<a id="-先認識三個核心詞"></a>
 ## 🧩 先認識四個核心詞
 
 <p align="center"><img src="../../resources/ui/course/prompt.webp" width="26" height="26" align="absmiddle" alt=""> 這次說的話 &nbsp; ＋ &nbsp; <img src="../../resources/ui/course/reading.webp" width="26" height="26" align="absmiddle" alt=""> 規則 &nbsp; ＋ &nbsp; <img src="../../resources/ui/course/tools.webp" width="26" height="26" align="absmiddle" alt=""> 核對步驟</p>

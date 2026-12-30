@@ -1,6 +1,6 @@
 # 哪天一起吃飯？約飯練習包 · 路線 B
 
-> **繁體中文**
+> **繁體中文** | [简体中文](./README.zh-Hans.md) | [English](./README.en.md)
 
 **[下載約飯練習包](dinner.zip)** · [從 B1 開始](../../tracks/cli/A1-cli-intro.md)
 
@@ -29,6 +29,6 @@
 
 ## 想改進這個範例？
 
-每一站的網頁都從 `src/page.html` 產生，文字放在 `src/zh-TW.json`，練習資料放在 `src/zh-TW/`。改完執行 `python scripts/build-dinner.py`，會一起更新網頁和練習包。
+每一站的網頁都從 `src/page.html` 產生。三種語言的文字放在 `src/` 的 `zh-TW.json`、`zh-Hans.json`、`en.json`，練習資料放在同名的資料夾。改完執行 `python scripts/build-dinner.py`，會一起更新網頁和練習包。
 
 原始碼使用專案的 [MIT 授權](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/LICENSE)。

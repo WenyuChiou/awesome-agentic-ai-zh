@@ -32,7 +32,7 @@ LOCALES = {
         "optional_heading": "### 選修：",
         "web_pages": "操作網頁",
         "optional": ("建議", "選修"),
-        "stage5_skip": "第一次學可以跳過，不影響下一站",
+        "stage5_skip": "第一次走路線 B 可以先不看",
         "readme_example_label": "可執行範例入口",
         "readme_forbidden": ("illustrative", "1-5", "想 USE", "想 BUILD", "5.5-5.7", "5.5–5.7"),
         "live_model_options": "本機或雲端模型",
@@ -83,7 +83,7 @@ LOCALES = {
         "optional_heading": "### Optional:",
         "web_pages": "operating web pages",
         "optional": ("recommended", "optional"),
-        "stage5_skip": "First time here? Skip it. The next stop doesn’t need it.",
+        "stage5_skip": "You can skip this page on your first time through Track B.",
         "readme_example_label": "Runnable examples",
         "readme_forbidden": ("illustrative", "1-5", "5.5-5.7", "5.5–5.7"),
         "live_model_options": "local or cloud model",
@@ -134,7 +134,7 @@ LOCALES = {
         "optional_heading": "### 选修：",
         "web_pages": "操作网页",
         "optional": ("建议", "选修"),
-        "stage5_skip": "第一次学可以跳过，不影响下一站",
+        "stage5_skip": "第一次走路线 B 可以先不看",
         "readme_example_label": "可运行示例入口",
         "readme_forbidden": ("illustrative", "1-5", "想 USE", "想 BUILD", "5.5-5.7", "5.5–5.7"),
         "live_model_options": "本地或云端模型",
@@ -374,11 +374,11 @@ def test_capstone_entry_lists_each_track_and_keeps_stage8_optional(
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())
-def test_stage5_marks_its_reference_half_as_skippable(
+def test_the_look_up_page_of_b3_says_it_can_be_skipped(
     locale: str, config: dict[str, object]
 ) -> None:
-    text = read(locale_path("stages/05-claude-code-ecosystem", str(config["suffix"])))
-    core, reference = text.split('<a id="reference"></a>', 1)
+    core = read(locale_path("stages/05-claude-code-ecosystem", str(config["suffix"])))
+    reference = read(locale_path("resources/coding-agent-reference", str(config["suffix"])))
     assert "## 🛠" in core and "## ✅" in core
     assert "### 5." not in core
     assert str(config["stage5_skip"]) in reference.split("### 5.", 1)[0]
@@ -1164,14 +1164,15 @@ def test_trip_continues_across_the_shared_foundation(suffix: str, city: str) -> 
         lesson = re.sub(r'<details(?! class="readme-fold")[^>]*>.*?</details>', "", text, flags=re.S)
         assert city in lesson, stem
     entry = read(locale_path("tracks/cli/A1-cli-intro", suffix)).split("## ", 1)[0]
-    # A reversible warm-up leads into one expense tracker across the five lessons.
-    assert {"": "記帳", ".zh-Hans": "记账", ".en": "expense tracker"}[suffix] in entry
-    shopping, old_meeting = {
-        "": ("買菜清單", "答應開會"),
-        ".en": ("shopping list", "about a meeting"),
-        ".zh-Hans": ("买菜清单", "答应开会"),
+    # One dinner with friends runs through B1 to B5. Earlier examples do not come back here.
+    dinner, *earlier = {
+        "": ("吃飯", "答應開會", "記帳", "買菜清單"),
+        ".en": ("dinner", "about a meeting", "expense tracker", "shopping list"),
+        ".zh-Hans": ("吃饭", "答应开会", "记账", "买菜清单"),
     }[suffix]
-    assert shopping in entry and old_meeting not in entry
+    # The old titles stay in hidden link targets, so that bookmarks still work.
+    entry = re.sub(r'<a id="[^"]+"></a>', "", entry)
+    assert dinner in entry and not any(example in entry for example in earlier)
 
 
 @pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])

@@ -1,0 +1,27 @@
+When can we all have
+dinner? How to use it
+
+1. Open index.html in
+   a browser.
+2. Click "Import
+   replies" and pick
+   your CSV file.
+   Its first row needs
+   Name and the days.
+   Fill the cells with
+   "Free" or "Busy".
+3. If someone must
+   come, choose them
+   from the menu.
+
+Before you use it:
+- Data stays in this
+  computer's browser.
+  Nothing is uploaded.
+- Blank or unclear
+  replies don't count
+  as free. They are
+  listed separately.
+- If someone replies
+  twice, the later one
+  counts.

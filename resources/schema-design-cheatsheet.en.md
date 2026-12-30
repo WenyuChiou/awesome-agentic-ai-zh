@@ -173,4 +173,4 @@ This JSON shape is an application convention, not a mandatory format for every A
 - [Anthropic — Handle Tool Calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) — Tool Result and `is_error`
 - [OpenAI — Function Calling](https://developers.openai.com/api/docs/guides/function-calling) covers how to define a function’s inputs and what strict mode checks.
 - [C1 — Tool Use & Your First Agent Loop](../stages/03-tool-use-and-hello-agent.en.md) — main exercises
-- [B3 5.2 — MCP basics](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation) also uses tool schemas. With an MCP server, compare the host application, how permissions work and how data is exchanged.
+- [B3 5.2 — MCP basics](coding-agent-reference.en.md#52--mcp-model-context-protocol--foundation) also uses tool schemas. With an MCP server, compare the host application, how permissions work and how data is exchanged.

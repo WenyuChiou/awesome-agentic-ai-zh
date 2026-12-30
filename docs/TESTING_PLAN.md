@@ -7,8 +7,8 @@
 
 ## Current automated inventory
 
-On 2026-12-24, the repository contained 89 `scripts/test_*.py` modules and
-`python -m pytest scripts --collect-only -q` collected 2,688 tests. This is a dated
+On 2026-12-30, the repository contained 94 `scripts/test_*.py` modules and
+`python -m pytest scripts --collect-only -q` collected 2,860 tests. This is a dated
 inventory, not a permanent badge. The required PR gate and a fresh collection run are
 the source of truth after any later change; historical exercise counts below must not
 be quoted as the current whole-repository total.
@@ -208,23 +208,25 @@ uses fictional text and works on a phone. `scripts/test_role_paths.py` checks th
 prompts, the settings table for six assistants, and the rule that the real-calendar step stays optional
 and read-only.
 
-### Track B — one expense tracker, five checkpoints
+### Track B — one dinner page, five checkpoints
 
 | Stop | File | Exercise |
 |---|---|---|
-| B1 | `tracks/cli/A1-cli-intro.md` | Fix and undo a typo in the shopping list. Add reimbursement choices to the tracker. |
-| B2 | `tracks/cli/A2-cli-workflow.md` | Save rules for refunds and run a checking Skill. |
-| B3 | `stages/05-claude-code-ecosystem.md` | Preview and import two fictional statements. Optionally share only the same two mock statements over a read-only MCP connection. |
-| B4 | `tracks/cli/code-and-test.md` | Compare two months including an unclassified expense. Download checked items by month. Try correcting the deliberate error in `lab/index.html`. |
-| Shared by B and C | `stages/harness-and-loop.md` | Set limits and check the same import twice. |
-| Shared by B and C | `stages/review-and-trim.md` | Recheck after reclassifying a purchase. |
-| B5 | `tracks/cli/A3-cli-production.md` | Distinguish a duplicate from a second purchase. Back up and restore. |
+| B1 | `tracks/cli/A1-cli-intro.md` | Let the assistant ask questions, save `plan.txt`, make a draft page, count the replies by hand, and note what is missing. |
+| B2 | `tracks/cli/A2-cli-workflow.md` | Save rules, change one thing at a time with a copy to go back to, and turn the checks into a Skill. |
+| B3 | `stages/05-claude-code-ecosystem.md` | Import ten made-up replies, let a read-only connector read a sheet, spot a planted instruction, and choose between rules, Skill and tools. |
+| B4 | `tracks/cli/code-and-test.md` | Write the steps into `flow.md`, run three reply files, ask a second helper, and stop before sending. |
+| Shared by B and C | `stages/harness-and-loop.md` | Set a boundary, add `check.py` as an automatic check, and loop with a limit. |
+| Shared by B and C | `stages/review-and-trim.md` | Ask a second assistant to find mistakes, and shorten the rules. |
+| B5 | `tracks/cli/A3-cli-production.md` | Turn six tricky cases into tests, loop until they pass, and let a friend use the page. |
 
-`scripts/test_ledger.py` checks the three offline kits in `examples/ledger/` against their
-sources and the lessons. Run `python scripts/smoke-ledger.py` with Playwright and Chromium
-to exercise the starter and five reference pages at five widths. It also checks the broken copy once per language.
-The shopping-list warm-up
-and optional Git, Python (`tracks/cli/shopping-list-lab.md`) and GitHub exercises still use `scripts/test_shopping_list.py`.
+`scripts/test_dinner.py` runs the check program from each language's kit against right and wrong notices, and
+compares the copyable text in the lessons with the kit. `scripts/build-dinner.py --check` compares the pages and
+the three ZIP files with `examples/dinner/src/`.
+Three pages are optional: the expense tracker (`examples/ledger/`), the shopping list with Git and Python
+(`tracks/cli/shopping-list-lab.md`), and GitHub (`tracks/cli/github-lab.md`). `scripts/test_ledger.py` and
+`scripts/test_shopping_list.py` check their kits. Run `python scripts/smoke-ledger.py` with Playwright and
+Chromium to exercise the ledger pages at five widths.
 B1 lists several coding agents. Readers only need one.
 
 **What is not tested:** no check runs a real coding agent, pushes to GitHub, or opens a PR. Whether each

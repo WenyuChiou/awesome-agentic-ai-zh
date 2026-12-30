@@ -24,7 +24,7 @@
 | 整理会议记录、邮件和周报 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |
 | 连上日历或网盘 | **路线 A** | [A2 连接与权限](./for-everyday-users.zh-Hans.md#agent-permissions) |
 | 每周都做的事，串成一套流程 | **路线 A** | [A3 做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill)，再到 [A4 串成流程](./for-everyday-users.zh-Hans.md#build-a-workflow) |
-| 一次改很多份文件，或改小工具 | **路线 B** | [B1 改记账本](../tracks/cli/A1-cli-intro.zh-Hans.md) |
+| 一次改很多份文件，或改小工具 | **路线 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.zh-Hans.md) |
 | 做一个同事也能用的工具 | **路线 C** | [C1 工具与循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md) |
 
 </div>

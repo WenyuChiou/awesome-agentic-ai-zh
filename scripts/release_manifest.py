@@ -21,6 +21,7 @@ from typing import Any
 import yaml
 
 from md_fences import strip_code_blocks
+from own_language_pages import without_own_language
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -215,7 +216,7 @@ def validate_pages_manifest(*, strict_urls: bool = False) -> dict[str, Any]:
             body_key, candidates = _body_key_and_candidates(text, relative.as_posix())
             body_keys[(page_id, locale)] = body_key
             body_candidates[(page_id, locale)] = candidates
-            url_sets[locale] = _external_urls(text, relative.as_posix())
+            url_sets[locale] = _external_urls(without_own_language(text, locale), relative.as_posix())
         if strict_urls:
             canonical_urls = url_sets["zh-TW"]
             for locale in LOCALES[1:]:

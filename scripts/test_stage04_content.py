@@ -231,9 +231,9 @@ def test_tool_examples_lead_to_the_first_workflow(locale: str) -> None:
     shared = STAGE4[locale].name.replace("04-agent-frameworks", "harness-and-loop")
     assert f"]({shared})" in visible.split("## ✅", 1)[1]
     # Land just above the localized 5.5 heading, not at a legacy alias below it.
-    stage5 = STAGE4[locale].name.replace("04-agent-frameworks", "05-claude-code-ecosystem")
-    assert f"]({stage5}#track-b-start)" in workflow.split("## ✅", 1)[1]
-    handoff = (ROOT / "stages" / stage5).read_text(encoding="utf-8")
+    lookup = STAGE4[locale].name.replace("04-agent-frameworks", "coding-agent-reference")
+    assert f"](../resources/{lookup}#track-b-start)" in workflow.split("## ✅", 1)[1]
+    handoff = (ROOT / "resources" / lookup).read_text(encoding="utf-8")
     landing = re.sub(r'<a id="[^"]+"></a>', "", handoff.split('<a id="track-b-start"></a>', 1)[1])
     assert landing.lstrip().startswith("### 5.5")
 

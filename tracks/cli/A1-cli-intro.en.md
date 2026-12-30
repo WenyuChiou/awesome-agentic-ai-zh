@@ -1,40 +1,45 @@
-# B1 — Build your first expense tracker with a coding agent
+# B1 — You want your own tool. How do you tell an assistant?
 
 > [繁體中文](./A1-cli-intro.md) | [简体中文](./A1-cli-intro.zh-Hans.md) | **English**
 
 <a id="b1--change-one-line-how-do-you-undo-it-if-it-goes-wrong"></a>
 <a id="a1--choose-a-cli-agent-and-safely-complete-your-first-small-task"></a>
-<a id="a1--ask-for-one-edit-and-learn-to-undo-it"></a>
+<a id="a1--ask-for-one-edit-and-learn-to-undo-it"></a><a id="b1--build-your-first-expense-tracker-with-a-coding-agent"></a>
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
 > <a href="../../stages/tools-and-skills.en.md">← Stage 3 Tools and skills</a> · **Track B · Use a coding agent** · [Next: B2](A2-cli-workflow.en.md)
 
-Could you tick a few expenses and download a claim list?
+You ask the group chat, “When can we have dinner?” The replies trickle in, and you end up scrolling back to count which day suits the most people.
 
-[Stage 3](../../stages/tools-and-skills.en.md) covered using tools. On Track B you design an expense page. A **Coding Agent** helps write the code. The page runs without AI. Build an agent on Track C.
+Would a small web page that counts for you help? The hard part is often saying what you want. Here a **coding agent** helps you think it through, then makes a first draft.
 
-[Build the tool](#ledger-b1) · [Pick an agent](#choose-cli) · [Try the shopping list](#practice-copy)
+<a class="aaz-live-demo" href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B1/index.html"><img src="../../examples/dinner/screens/B1.en.png" alt="A draft of the dinner page. 1 friend is free on Friday, 3 on Saturday and 2 on Sunday. It suggests Saturday, and Dan hasn’t replied." width="560" /></a>
+
+**Your draft may look like this.** <a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B1/index.html">Try it</a>, then [start your own](#dinner-ask). No assistant yet? [Pick one](#choose-cli).
 
 ## 📌 Learning goals
 
-- Ask what each file does.
-- Check the proposed fix before allowing one edit.
-- Compare the file before and after.
-- Add reimbursements to a tracker and check both totals.
+- Say what you want so an assistant can follow it.
+- Let it ask first, then write a plan.
+- Make a draft and check its numbers.
+- Note what the draft is missing.
 
-![Add selection, refunds, statement imports and monthly claims, then share the page.](../../resources/diagrams/ledger-roadmap.en.png)
+![B1 plan, B2 rules, B3 tools, B4 workflow, then the shared chapter, and B5 to finish.](../../resources/diagrams/dinner-roadmap.en.png)
 
+Track B builds one dinner page. You make a draft here and hand it to a friend at B5.
+
+<a id="-entry-conditions"></a>
 ## 🚪 Entry requirements
 
-After Stages 0–3, you’ll need a computer and an assistant that opens folders. **With a desktop app, you can skip installing Python and typing commands.** Just a phone or chat app? Try [Track A](../../branches/for-everyday-users.en.md).
+After Stages 0–3, you need a computer and an assistant that opens folders. **No coding needed.** Only a phone? Try [Track A](../../branches/for-everyday-users.en.md).
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
 
-- About 30 minutes the first time, not counting the time to install an assistant.
-- Sign-in and usage limits depend on the assistant you use. This stop takes only a few short chats. If you pay by usage, check your remaining credit first.
-- If both the assistant and the model run on your own computer, there are no cloud fees.
+- About 40 minutes the first time, not counting the time to install an assistant.
+- Sign-in and usage limits depend on the assistant. You’ll have a dozen or so short exchanges, so if you pay by usage, check your balance first.
+- The draft stays on your computer. Opening it in a browser is free and works offline.
 
 </details>
 
@@ -44,44 +49,14 @@ After Stages 0–3, you’ll need a computer and an assistant that opens folders
 <a id="where-do-you-usually-work"></a>
 ## 🧭 Where do you want to use it?
 
-Use any assistant that can open your folder. A chat app’s **code interpreter** can run code but may have no access to files on your computer.
+Start with an assistant you already have, as long as it opens folders and creates files.
 
-<img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="absmiddle" /> **Desktop app or editor.** Try Codex in the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app) or [Google Antigravity](https://antigravity.google/). Already use VS Code? Try [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview). [Grok Build](https://docs.grok.com/build) (formerly Cursor) works too.
-
-An **integrated development environment (IDE)** lets you open files, write code and run it in one place.
+<img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="absmiddle" /> **Desktop app or editor (recommended).** Try Codex in the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app) or [Google Antigravity](https://antigravity.google/). In VS Code, use [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview). [Grok Build](https://docs.grok.com/build) (formerly Cursor) works too.
 
 <img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="absmiddle" /> **Terminal (optional).** Prefer typing commands? Use a **command-line interface (CLI)** such as Claude Code, Codex CLI, OpenCode, Copilot CLI or Antigravity CLI.
 
-## 🧩 Five core terms first
-
-<div class="reader-core-terms">
-<table align="center">
-<thead><tr><th scope="col">When you use it</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">How you use it here</th></tr></thead>
-<tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Before the work</th><td><strong>Coding agent</strong></td><td>An assistant that reads and edits files and runs commands.</td><td>Ask it to explain the program.</td></tr>
-<tr><td><strong>Workspace</strong></td><td>The folder you open for this task.</td><td>Open only <code>shopping-list</code>.</td></tr>
-<tr><td><strong>Read-only</strong></td><td>Allows reading but blocks writes.</td><td>Check the file names first.</td></tr>
-</tbody>
-<tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">After the edit</th><td><strong>Diff</strong></td><td>A comparison of two versions.</td><td>Which line changed?</td></tr>
-<tr><td><strong>Restore</strong></td><td>Put the original file back.</td><td>Use the copy in your zip file.</td></tr>
-</tbody>
-</table>
-</div>
-
-## 📚 Required reading
-
-Does your assistant ask before editing?
-
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code:** [Quickstart](https://code.claude.com/docs/en/quickstart), [permission modes](https://code.claude.com/docs/en/permission-modes)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex:** [CLI quickstart and setup](https://learn.chatgpt.com/docs/codex/cli)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> **Grok Build:** [Agent modes](https://docs.grok.com/build/agents-window/help/ai-features/agent)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> **GitHub Copilot:** [Review edits in VS Code](https://code.visualstudio.com/docs/agents/run/review-code-edits), [Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> **OpenCode:** [Built-in agents](https://opencode.ai/docs/agents/)
-- **Google:** <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> [Antigravity CLI modes](https://antigravity.google/docs/cli/modes/), <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> [Gemini CLI plan mode](https://geminicli.com/docs/cli/plan-mode/)
-
 <details markdown="1">
-<summary>No tool yet, or none of these accounts? Pick by what you have</summary>
+<summary>No tool yet? Pick by what you have</summary>
 
 <table align="center">
 <thead>
@@ -101,97 +76,189 @@ Does your assistant ask before editing?
 <small>[Eligible Google accounts](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) · 2026-12-18 UTC · Helium 2026-12-20 UTC</small>
 </details>
 
+## 🧩 Five core terms first
+
+- **Coding agent** — An assistant that reads and writes files and runs programs on your computer.
+- **Requirement** — Who it’s for, their problem, and what counts as done. You’ll save it in `plan.txt`.
+- **Workspace** — The folder you open for the assistant. Use an empty `dinner` folder, not your whole desktop.
+- **Permission** — What it may do alone, and what it must ask about. Allow edits once you agree on the plan.
+- **Prototype** — The simplest version you can try. Here it’s one web page file.
+
+## 📚 Required reading
+
+Read only your assistant’s part: how to open a folder, and whether it asks before editing.
+
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code:** <a href="https://code.claude.com/docs/en/quickstart">Quickstart</a>, <a href="https://code.claude.com/docs/en/permission-modes">permission modes</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex:** <a href="https://learn.chatgpt.com/docs/codex/cli">CLI quickstart and setup</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> **Grok Build (formerly Cursor):** <a href="https://docs.grok.com/build/agents-window/help/ai-features/agent">Agent modes</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> **GitHub Copilot:** <a href="https://code.visualstudio.com/docs/agents/run/review-code-edits">Review edits in VS Code</a>, <a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli">Copilot CLI</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> **OpenCode:** <a href="https://opencode.ai/docs/agents/">Built-in agents</a>
+- **Google:** <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> <a href="https://antigravity.google/docs/cli/modes/">Antigravity CLI modes</a>, <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> <a href="https://geminicli.com/docs/cli/plan-mode/">Gemini CLI plan mode</a>
+
 ## 🛠 Hands-on exercises
 
-> **Safety tip:** Don’t paste passwords, keys or login details into chats or save them in the project.
+> **Safety tip:** Use made-up names. Keep passwords, keys and phone numbers out.
 
-<a id="practice-copy"></a>
-### Exercise 1: Look, don’t edit
+<a id="dinner-ask"></a>
+<a id="practice-copy"></a><a id="exercise-1-look-dont-edit"></a>
+### Exercise 1: Say what you want, and let it ask you
 
-**① Download [shopping-list.en.zip](../../examples/shopping-list/shopping-list.en.zip).** Unzip it and keep the zip file for later.
+Just say “make me a dinner tool”, and the assistant has to guess a lot. Try talking first.
 
-**② Open `shopping-list`.** Choose “Open Folder” in the app or editor. If you see another folder with the same name, open that one. These files make up a **project**.
+**① Make an empty `dinner` folder on your desktop.** Open it with your assistant, usually with “Open Folder”.
 
-- `README.txt` has the instructions. Start here.
-- `shopping.py` makes the shopping list.
-- `test_shopping.py` checks the results. Leave it for later.
-
-Try **read-only** first. **Plan mode** may allow edits. Decline requests to open other folders. [Permissions](#permission-modes)
-
-**③ Paste this into the chat.**
+**② Paste this.** You’re only talking for now, so set it to [look, don’t edit](#permission-modes).
 
 ```text
-I'm making tomato and
-egg stir-fry. I need
-a shopping list.
-Which file should I
-read first? What does
-each file do?
+I want a small web
+page that finds the
+day when the most
+friends are free
+for dinner.
 
-Do the file names in
-README.txt match the
-ones in this folder?
-If not, quote the line
-and give its number.
-Don't edit files yet.
-Don't run the program.
+Don't write code yet.
+Ask me 3 questions
+first, one at a time.
 ```
 
-Check **line 4** of `README.txt`. `shoping.py` is missing a p. The file is `shopping.py`. No need to run it.
+**③ Answer for your own situation.** Your questions may differ from these.
 
+<table align="center">
+<thead><tr><th scope="col">It might ask</th><th scope="col">You could answer</th></tr></thead>
+<tbody>
+<tr><td>Who will use it?</td><td>Just me. I type in the replies.</td></tr>
+<tr><td>Which days?</td><td>Friday, Saturday and Sunday.</td></tr>
+<tr><td>What if someone hasn’t replied?</td><td>Not free. List them separately.</td></tr>
+<tr><td>Save the data?</td><td>Not this time.</td></tr>
+</tbody>
+</table>
+
+**Be clear about “no reply”.** If those people count as free, the page may pick another day.
+
+**④ Ask it to write a plan.** This creates a file, so [allow edits](#switch-mode) first.
+
+```text
+Save what we agreed
+in plan.txt.
+Use four parts:
+Who it's for
+The problem
+Not yet
+Done when
+Don't make the page
+yet.
+```
+
+Read `plan.txt` and correct anything that’s wrong. It may look like this.
+
+```text
+Who it's for: me
+Problem: I scroll
+through messages and
+count who is free
+Not yet: saving data,
+letting friends
+fill it in
+Done when: I can see
+how many are free
+each day, with
+no-replies listed
+```
+
+Without “not yet”, the assistant may do too much at once.
+
+<a id="dinner-first"></a>
 <a id="cli-1"></a>
-<a id="hands-on-cli-1-read-the-demo-repo-first-then-make-one-reversible-small-change"></a>
-<a id="hands-on-cli-1-edit-one-line-and-restore-the-copy"></a>
-### Exercise 2: Change one line, then undo it
+<a id="hands-on-cli-1-read-the-demo-repo-first-then-make-one-reversible-small-change"></a><a id="hands-on-cli-1-edit-one-line-and-restore-the-copy"></a><a id="exercise-2-change-one-line-then-undo-it"></a>
+### Exercise 2: Make a draft and count it yourself
 
-**① Keep the zip file before you [enable edits](#switch-mode).** Some tools edit immediately.
-
-**② Ask for the fix.**
+**① Ask it to follow the plan.**
 
 ```text
-Fix the file name on
-line 4 of README.txt.
-Change nothing else.
-Show the line before
-and after the edit.
+Follow plan.txt and
+make a draft.
+Use only one file,
+index.html, that opens
+in a browser.
+No installs, and no
+internet needed.
+Say how to open it.
 ```
 
-**③ Check the edits.** Only line 4 of `README.txt` should change, to `python shopping.py`.
+If it wants to install something, say no. You don’t need to understand the code.
 
-**④ Restore** only `README.txt` from the zip file. Check for `shoping.py` again. Restoring a file cannot undo a command. Finally, correct line 4 again to `python shopping.py`.
+**② Double-click `index.html`.** Fill in these replies.
 
-<a id="ledger-b1"></a>
+<table align="center">
+<thead><tr><th scope="col">Friend</th><th scope="col">Fri</th><th scope="col">Sat</th><th scope="col">Sun</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ann</th><td>Free</td><td>Free</td><td>Busy</td></tr>
+<tr><th scope="row">Jay</th><td>Busy</td><td>Free</td><td>Free</td></tr>
+<tr><th scope="row">Lily</th><td>Busy</td><td>Free</td><td>Free</td></tr>
+<tr><th scope="row">Dan</th><td>No reply</td><td>No reply</td><td>No reply</td></tr>
+</tbody>
+</table>
 
-### Exercise 3: Can you claim dinner too?
+**③ Count it yourself first.** Friday has **1**, Saturday **3** and Sunday **2**, so it’s Saturday. Dan belongs under “no reply”. If the numbers match, the page is right, even if it looks different from ours.
 
-[Download Daybook](../../examples/ledger/ledger.en.zip) · [Which version?](../../examples/ledger/README.en.md)
-
-Which [Stage 0 meals](../../stages/00-foundations.en.md#expense-practice) can you claim?
-
-Unzip and open `work/index.html` in a browser. Try adding an entry. Reload to reset. Open only `work` in your agent.
+**Different numbers?** Say what you counted and what you see, not just “it’s wrong”.
 
 ```text
-What would you change?
-Only edit index.html.
-Let me mark expenses
-I can claim. Show both
-spending and claims.
-Keep all features.
+I count 2 people for
+Sunday: Jay and Lily.
+The page says 3.
+First explain why.
+Then fix it.
 ```
 
-Approve the edit. Reopen and tick breakfast (80) and lunch (130), skipping dinner (150). Untick lunch. Spending stays at **360**. Claims drop from **210** to **80**.
+<a id="dinner-change"></a>
+<a id="ledger-b1"></a><a id="exercise-3-can-you-claim-dinner-too"></a>
+### Exercise 3: Try a few things. What’s missing?
 
-![Breakfast and lunch account for 210 of the 360 spent](../../examples/ledger/screens/B1.en.png)
+Only look for problems for now.
 
-Compare with `B1/index.html`. The design can differ, but the totals should match. Use fictional data only. Reloading resets the page. The offline page costs nothing to run.
+**① Dan can only make Sunday.** Change his three cells. Saturday and Sunday now both have **3**. Does the draft mark both?
+
+**② Reload the page.** Are your changes still there?
+
+**③ It’s Ann’s birthday, so she has to come.** Does the draft know?
+
+**④ Write down what you saw.** Your list may differ.
+
+```text
+Don't change the page.
+At the end of plan.txt
+add "Still missing":
+
+1. When two days tie,
+   only one is marked
+2. After a reload,
+   my entries are gone
+3. I can't say who
+   must come
+```
+
+**Why not fix it now?** Change three things at once, and you can’t tell which one broke the page. In B2 you’ll change one at a time.
+
+## 🌱 Try it with your own task
+
+**Why not just run a poll?** Often a poll is enough. Build your own when you have conditions, like “the birthday guest must come”.
+
+What else do you count by hand? Fill in these lines and redo Exercise 1.
+
+```text
+I often have to:
+The annoying part:
+Done when I see:
+```
 
 ## 🔐 What can my assistant read and edit?
 
 <a id="permission-modes"></a>
 <details markdown="1">
-<summary>How do I start by reading files?</summary>
+<summary>How do I get the assistant to look without editing?</summary>
 
-Find your assistant below. In a terminal, type `cd` and a space, drag the practice folder in and press Enter before starting the assistant.
+You only need the row for your assistant. In a terminal, type `cd` and a space, drag the `dinner` folder in, press Enter, then start the assistant.
 
 | Assistant | Settings to try for this exercise |
 |:---|:---|
@@ -202,7 +269,7 @@ Find your assistant below. In a terminal, type `cd` and a space, drag the practi
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot (VS Code) | Choose **Ask** as the agent |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot CLI | `Shift+Tab` to plan mode |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> OpenCode | `Shift+Tab` to **Plan** (`Tab` in 1.x) |
-| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity app | Type `/plan` before the question in ③ |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity app | Type `/plan` before your prompt |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity CLI | `agy --mode=plan` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini CLI | `gemini --approval-mode=plan` |
 
@@ -222,7 +289,7 @@ Find your assistant below. In a terminal, type `cd` and a space, drag the practi
 
 </details>
 
-[Back to Exercise 1](#practice-copy)
+[Back to Exercise 1](#dinner-ask)
 
 <a id="switch-mode"></a>
 <details markdown="1">
@@ -253,7 +320,7 @@ Find your assistant below. In a terminal, type `cd` and a space, drag the practi
 
 </details>
 
-[Back to Exercise 2](#cli-1)
+[Back to writing the plan](#dinner-ask)
 
 <a id="cli-2"></a>
 <a id="hands-on-cli-2-make-sure-the-project-rules-are-read-correctly"></a>
@@ -270,38 +337,55 @@ Find your assistant below. In a terminal, type `cd` and a space, drag the practi
 ## 🙋 Need help?
 
 <details markdown="1">
-<summary>What if the assistant didn’t do what you expected?</summary>
+<summary>Page won’t open, or something odd happened?</summary>
 
+- **You see a lot of code.** You may have opened it in a text editor. Right-click the file, choose “Open with”, then pick your browser.
+- **The page is blank, or a button does nothing.** Tell the assistant what you clicked and what you saw. Ask it to find the cause before it changes anything.
+- **You changed it, but nothing looks different.** Reload the page, then check that you opened the `index.html` inside `dinner`.
+- **You want friends to fill it in themselves.** This version can’t do that. They would open a separate copy, and you wouldn’t see their answers. Type them in yourself for now.
 - **It says you’re not signed in.** Check your account, not the permissions.
-- **It says writing isn’t allowed.** It may still be read-only. Switch as in Exercise 2. Don’t open up everything.
-- **It changed something else too.** Restore the file. Name the file and line, then try again.
-- **It wants to read another folder.** Say no, and check that you opened only `shopping-list`.
+- **It says writing isn’t allowed.** You may still be in a look-only mode. Switch to [a mode that can edit](#switch-mode). There’s no need to allow everything.
+- **It built things you didn’t ask for.** Point it to “not yet” in `plan.txt` and ask it to remove the extras.
+- **It wants to read another folder.** You can say no, then check that you opened only `dinner`.
 
 </details>
 
-- **You have to repeat the rules every time.** Go to [B2](A2-cli-workflow.en.md#cli-5) to save them.
+## 📖 Want to know more? These are all free
+
+Pick one. For the paper, the abstract is enough.
+
+<table align="center">
+<thead><tr><th scope="col">You might wonder</th><th scope="col">Try this</th></tr></thead>
+<tbody>
+<tr><th scope="row">How do I break a big job into small ones?</th><td>Course: <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/07-planning-design/README.md">Microsoft: Planning Design</a><br>With a video. See “Task Decomposition”.</td></tr>
+<tr><th scope="row">How complete can a requirement be?</th><td>GitHub: <a href="https://github.com/github/spec-kit">spec-kit</a><br>Writes the spec before the code. See its steps.</td></tr>
+<tr><th scope="row">What if I leave something out?</th><td>Paper: <a href="https://arxiv.org/abs/2505.13360">What Prompts Don't Say</a><br>Models guessed about 40% of unwritten requirements.</td></tr>
+</tbody>
+</table>
+
+<small>Checked · 2026-12-30 UTC</small>
 
 ## 🎯 Curated projects
 
-The [CLI agents guide](../../resources/cli-agents-guide.en.md) explains [permissions](../../resources/cli-agents-guide.en.md#permission-rules). For an open-source example, follow the Codex link below and read its README.
+To compare the assistants, see the [CLI agents guide](../../resources/cli-agents-guide.en.md).
 
-Stars show what this course recommends. Start with five-star ones that fit you. A **sandbox** limits what an assistant can touch.
+Stars are this course’s ratings. A **sandbox** limits which files an assistant can touch.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Featured coding agents" data-stage-projects="true">
 <table align="center">
 <thead>
-<tr><th scope="col">Category</th><th scope="col">Project</th><th scope="col">Rating</th><th scope="col">Best for</th><th scope="col">Watch first</th></tr>
+<tr><th scope="col">Category</th><th scope="col">Project</th><th scope="col">Rating</th><th scope="col">Good for</th><th scope="col">Know first</th></tr>
 </thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Official tools</th><td><a href="https://github.com/anthropics/claude-code"><img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You use Anthropic</td><td>Turn on approval prompts</td></tr>
-<tr><td><a href="https://github.com/openai/codex"><img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> codex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You have a ChatGPT or OpenAI account</td><td>Check approvals and sandbox</td></tr>
+<tr><td><a href="https://github.com/openai/codex"><img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> codex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You have a ChatGPT or OpenAI account</td><td>See whether it asks before editing</td></tr>
 <tr><td><a href="https://github.com/google-gemini/gemini-cli"><img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> gemini-cli</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You already use Gemini CLI</td><td>Check sign-in and sandbox</td></tr>
 <tr><td><a href="https://github.com/xai-org/grok-build"><img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> grok-build</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>You want Grok Build in a terminal</td><td>Start in a practice folder</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Assistants with a choice of providers</th><td><a href="https://github.com/anomalyco/opencode"><img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> opencode</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You want to switch providers</td><td>Set rules and permissions separately</td></tr>
 <tr><td><a href="https://github.com/aaif-goose/goose"><img class="aaz-brand-icon" src="../../resources/ui/brands/goose.svg" alt="" width="24" height="24" align="absmiddle" /> goose</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want terminal and desktop access</td><td>Enable only extensions you need</td></tr>
-<tr><td><a href="https://github.com/Aider-AI/aider">aider</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You use Git to compare edits</td><td>Auto-commits by default</td></tr>
+<tr><td><a href="https://github.com/Aider-AI/aider">aider</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You use Git to compare edits</td><td>Saves a Git version after every edit</td></tr>
 <tr><td><a href="https://github.com/earendil-works/pi"><img class="aaz-brand-icon" src="../../resources/ui/brands/pi.svg" alt="" width="24" height="24" align="absmiddle" /> pi</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want extensions</td><td>No built-in sandbox</td></tr>
 <tr><td><a href="https://github.com/NousResearch/hermes-agent"><img class="aaz-brand-icon" src="../../resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24" align="absmiddle" /> hermes-agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want AI in a chat app</td><td>Check each tool’s permissions</td></tr>
 </tbody>
@@ -320,10 +404,9 @@ Stars show what this course recommends. Start with five-star ones that fit you. 
 
 ## ✅ Self-check before B2
 
-- [ ] I know which file has the instructions and which is the program.
-- [ ] I checked that only line 4 of the README changed.
-- [ ] I restored the file, then kept the corrected version.
+- [ ] `plan.txt` has all four parts.
+- [ ] I counted all three days, and the draft matched.
+- [ ] People with no reply aren’t counted as free.
+- [ ] I wrote down what’s still missing.
 
-- [ ] Unchecking lunch leaves the spending total unchanged.
-
-If a bookshop refunds 100, will the tracker count it as spending? Add refunds and categories in [B2](A2-cli-workflow.en.md).
+In a new chat tomorrow, will the assistant remember that “no reply” isn’t free? [B2](A2-cli-workflow.en.md) shows how to say it just once.

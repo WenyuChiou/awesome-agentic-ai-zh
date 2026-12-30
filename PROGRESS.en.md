@@ -49,15 +49,15 @@ Once you finish A1, you can [try the quote project](CAPSTONE.en.md#track-a-proje
 <a id="track-b--develop-with-a-coding-agent"></a>
 ## Track B · Use a coding agent
 
-Start at B1 and work with an assistant on one open-source expense tracker that runs offline. Git and Python are optional.
+Start at B1 and build one dinner page with an assistant. Git is optional.
 
-- [ ] **[B1](tracks/cli/A1-cli-intro.en.md)** I can undo a typo fix. My tracker shows TWD 360 spent on three meals and TWD 210 to claim.
-- [ ] **[B2](tracks/cli/A2-cli-workflow.en.md)** I entered the refund as a negative amount and used the `check-ledger` Skill to check categories, net spending and the amount I could claim.
-- [ ] **[B3](stages/05-claude-code-ecosystem.en.md)** I previewed a sample statement before importing the CSV file. Importing it again added no duplicates. The read-only MCP connection is optional.
-- [ ] **[B4](tracks/cli/code-and-test.en.md)** I added up the entries for one month and checked the report against that total. Two assistants can help in parallel.
-- [ ] **[Shared by B and C](stages/harness-and-loop.en.md)** I can explain the file limits, when to ask and when to stop.
+- [ ] **[B1](tracks/cli/A1-cli-intro.en.md)** The assistant asked me its questions, we made a draft of the dinner page, and I noted the three things it’s missing.
+- [ ] **[B2](tracks/cli/A2-cli-workflow.en.md)** In a new chat, it knows that no reply doesn’t count as free. All three gaps in the draft are filled, and I have a Skill for checking.
+- [ ] **[B3](stages/05-claude-code-ecosystem.en.md)** I imported `replies.csv` and saw 4, 7 and 6. When the assistant read the replies, it didn’t follow the instruction hidden in a note. Setting up MCP myself is optional.
+- [ ] **[B4](tracks/cli/code-and-test.en.md)** I asked once, and it turned the replies into a draft message. When two days tied, it stopped and asked me.
+- [ ] **[Shared by B and C](stages/harness-and-loop.en.md)** I know which files the assistant may edit. I’ve seen it check and fix its own work, and stop after three tries.
 - [ ] **[Shared by B and C, page two](stages/review-and-trim.en.md)** I checked a case suggested by a second assistant.
-- [ ] **[B5](tracks/cli/A3-cli-production.en.md)** I checked another sample statement and verified that restoring a backup brought back my entries. I can share the code with its license and leave out personal data. GitHub is optional.
+- [ ] **[B5](tracks/cli/A3-cli-production.en.md)** All six test cases pass. A friend could use the page without asking me. GitHub is optional.
 - [ ] **[Operate web pages](stages/08-agent-interfaces.en.md)** (optional, recommended after B5) I can name the browser actions that need my permission.
 
 ---
@@ -75,7 +75,7 @@ Start at B1 and work with an assistant on one open-source expense tracker that r
 - [ ] **[Shared by B and C](stages/harness-and-loop.en.md)** I can write the boundaries, checks and stop conditions for my own workflow.
 - [ ] **[Shared by B and C, page two](stages/review-and-trim.en.md)** A second assistant looked for mistakes in a change, and I tried my system prompt with one sentence less.
 - [ ] [**C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable**](stages/07-multi-agent-production.en.md) I can look up the record of any run. Nothing is published without approval, and a rerun doesn’t publish twice.
-- [ ] [**B3 — Split up the research (from Track B, optional here)**](stages/05-claude-code-ecosystem.en.md#track-b-start) I can name three things to check before asking another assistant to do research.
+- [ ] [**B3 — Split up the research (from Track B, optional here)**](resources/coding-agent-reference.en.md#track-b-start) I can name three things to check before asking another assistant to do research.
 - [ ] [**Advanced design (optional, shared by B and C)**](stages/07.5-advanced-agentic-concepts.en.md) I can say whether one more check is worth adding.
 - [ ] [**Operate web pages and computers (optional)**](stages/08-agent-interfaces.en.md) I know which web actions need my permission, and I can read the run log.
 

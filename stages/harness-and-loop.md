@@ -94,7 +94,7 @@
 
 </details>
 
-<a id="harness"></a>
+<a id="練習-2調-harness加一道檢查"></a><a id="harness"></a>
 ### 練習 2：加一道自動檢查
 
 你前面已經準備了不少零件，只差最後一列。
@@ -246,7 +246,7 @@ Antigravity 的 `/goal` 沒有次數上限，更要自己寫明。
 - [比較進階設計](07.5-advanced-agentic-concepts.md)
 - [Anthropic 怎麼取捨檢查步驟](https://www.anthropic.com/research/harness-design-long-running-apps)
 
-<a id="for-track-c"></a>
+<a id="-路線-bc-差在哪"></a><a id="for-track-c"></a>
 ## 🧭 走路線 C？換成程式怎麼寫
 
 <div align="center" markdown="1">

@@ -163,10 +163,11 @@ def test_b1_shows_how_to_start_read_only_and_ask_first(suffix: str) -> None:
         "default",
     ]
     # Later lessons send readers back here for both modes instead of repeating the commands.
-    for lesson in ("code-and-test", "A3-cli-production"):
+    for lesson in ("tracks/cli/shopping-list-lab", "tracks/cli/github-lab", "stages/review-and-trim"):
         for anchor in ("permission-modes", "switch-mode"):
-            assert f"A1-cli-intro{suffix}.md#{anchor}" in _page(f"tracks/cli/{lesson}", suffix)
-    assert f"A1-cli-intro{suffix}.md#switch-mode" in _page("tracks/cli/A2-cli-workflow", suffix)
+            assert f"A1-cli-intro{suffix}.md#{anchor}" in _page(lesson, suffix), lesson
+    for lesson in ("tracks/cli/A2-cli-workflow", "stages/harness-and-loop"):
+        assert f"A1-cli-intro{suffix}.md#switch-mode" in _page(lesson, suffix), lesson
 
 
 @pytest.mark.parametrize("suffix", LOCALES)

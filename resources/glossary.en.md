@@ -369,7 +369,7 @@ A **Schedule** runs a task at a set time, such as a grocery reminder every Thurs
 
 Many connectors use **MCP** to link assistants to data and tools. A Server can offer **Prompts**, **Resources** and **Tools**. The Host and Client shape display, consent and transport. See the <a href="https://modelcontextprotocol.io/specification">current specification</a> for fields, transports and security rules.
 
-📍 Start with [Stage 3](../stages/tools-and-skills.en.md). To set it up yourself: [5.2 in B3](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation)
+📍 Start with [Stage 3](../stages/tools-and-skills.en.md). To set it up yourself: [5.2 in B3](coding-agent-reference.en.md#52--mcp-model-context-protocol--foundation)
 
 ### Project Instructions
 
@@ -385,7 +385,7 @@ A **Skill** gives an assistant steps to follow when needed. The [Agent Skills sp
 
 ### One-off Prompt
 
-“Just show me lunch this time” is a **One-off Prompt**. In B2, Project Instructions describe how to handle categories and refunds. Use the `check-ledger` Skill whenever you want to check the entries.
+“Just show me lunch this time” is a **One-off Prompt**. In B2, “no reply doesn’t count as free” goes into the Project Instructions. After each change to the page, the `check-dinner` Skill checks it item by item.
 
 ### Plugin / Marketplace
 
@@ -411,7 +411,7 @@ A **Slash Command** begins with `/` and is supplied by an application. It may op
 
 A **Subagent** is an isolated worker that receives delegated work from a main Agent and usually has its own context. Current Claude Code configuration, inheritance, and permission boundaries are in the <a href="https://code.claude.com/docs/en/sub-agents">official documentation</a>; a Subagent still needs a clear task and verification.
 
-📍 Learn: [B3 §5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) · [Subagent cookbook](./subagent-cookbook.en.md) · [Advanced subagents](./subagent-advanced.en.md)
+📍 Learn: [B3 §5.5](coding-agent-reference.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) · [Subagent cookbook](./subagent-cookbook.en.md) · [Advanced subagents](./subagent-advanced.en.md)
 
 <a id="6-production--eval--cost"></a>
 ## 6. Going live: production, evals, and cost

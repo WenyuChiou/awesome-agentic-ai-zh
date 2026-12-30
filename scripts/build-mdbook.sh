@@ -32,13 +32,15 @@ cat > "$SRC_DIR/SUMMARY.md" <<'EOF'
 
 # 路線 B — 用 Coding Agent
 
-- [B1 — 改記帳本](tracks/cli/A1-cli-intro.md)
-- [B2 — 存規則，做 Skill](tracks/cli/A2-cli-workflow.md)
-- [B3 — 匯入帳單](stages/05-claude-code-ecosystem.md)
-- [B4 — 做月報，對總額](tracks/cli/code-and-test.md)
+- [B1 — 想清楚](tracks/cli/A1-cli-intro.md)
+- [B2 — 守規則](tracks/cli/A2-cli-workflow.md)
+- [B3 — 接工具](stages/05-claude-code-ecosystem.md)
+- [B4 — 串流程](tracks/cli/code-and-test.md)
 - [B、C 共用 — 邊界、Harness 與 Loop](stages/harness-and-loop.md)
 - [B、C 共用 — 挑錯與精簡規則](stages/review-and-trim.md)
-- [B5 — 核對結果](tracks/cli/A3-cli-production.md)
+- [B5 — 做完成](tracks/cli/A3-cli-production.md)
+- [各家助手的功能（查閱）](resources/coding-agent-reference.md)
+- [用 GitHub 一起改（選做）](tracks/cli/github-lab.md)
 
 # 路線 C — 自己做 Agent
 

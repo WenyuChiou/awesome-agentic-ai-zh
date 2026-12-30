@@ -18,7 +18,7 @@ DEFAULT_SITE_URL = "https://wenyuchiou.github.io/awesome-agentic-ai-zh/"
 SHARE_PICTURE = "resources/ui/social/social-preview.png"
 # Finished tools that a lesson shows in a frame. They are offline files, not course pages, so they
 # have no theme, language list or share picture. Their language and every link are still checked.
-LESSON_TOOL_RE = re.compile(r"examples/dinner/B\d/index\.html")
+LESSON_TOOL_RE = re.compile(r"(?:en/|zh-Hans/)?examples/dinner/B\d/index\.html")
 EXPECTED_ALTERNATES = {"zh-TW", "zh-Hans", "en", "x-default"}
 FORBIDDEN_SCHEMES = {"javascript", "vbscript"}
 IGNORED_TEXT_TAGS = {"code", "pre", "script", "style"}

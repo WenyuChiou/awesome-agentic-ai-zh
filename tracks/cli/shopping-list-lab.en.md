@@ -2,7 +2,7 @@
 
 > [繁體中文](./shopping-list-lab.md) | [简体中文](./shopping-list-lab.zh-Hans.md) | **English**
 
-This [B4 extension](code-and-test.en.md#ledger-b4) uses B1’s shopping list. Change one line and see how automated tests catch mistakes elsewhere. If you only want to build the expense tool, [continue to B5](A3-cli-production.en.md#ledger-b5).
+This is an optional practice on Track B. Change one line of code. How do you check automatically that nothing else broke? Here you’ll practice Git and automated tests with a shopping list. If you only want to build the dinner page, [go back to B4](code-and-test.en.md).
 
 ## 📌 Learning goals
 
@@ -17,7 +17,7 @@ You need a computer, Python and Git. Setup instructions appear in the exercises.
 <a id="ledger-options"></a>
 ## Optional · Check the code change yourself
 
-[Unpack a fresh copy](A1-cli-intro.en.md). Keep the original recipe. Fix line 4 of `README.txt` to say `python shopping.py`.
+[Download the shopping list](../../examples/shopping-list/shopping-list.en.zip) and unzip a copy to edit. Keep the original recipe. Fix line 4 of `README.txt` to say `python shopping.py`.
 
 ## 🧩 Five core terms first
 
@@ -254,10 +254,10 @@ When you’re done, run `git restore --staged --worktree -- shopping.py test_sho
 - **The light is green from the start.** The files may already have been changed. Unzip a fresh copy.
 ## 🎯 Curated projects
 
-[B1’s shopping list](A1-cli-intro.en.md#practice-copy) includes the whole program and four tests for your first debugging exercise.
+[The shopping list](../../examples/shopping-list/shopping-list.en.zip) includes the whole program and four tests for your first debugging exercise.
 
 ## ✅ Self-check
 
 - [ ] All four tests pass and I can explain why expired eggs do not count as stock.
 
-[Back to the expense tool](code-and-test.en.md#ledger-b4) · [Add backup and restore](A3-cli-production.en.md#ledger-b5)
+[Back to B4](code-and-test.en.md) · [Next: work together on GitHub](github-lab.en.md)

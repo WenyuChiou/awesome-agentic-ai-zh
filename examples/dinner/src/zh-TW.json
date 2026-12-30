@@ -1,5 +1,6 @@
 {
   "lang": "zh-TW",
+  "fonts": "\"Noto Sans TC\", \"Microsoft JhengHei\", ",
   "title": "哪天一起吃飯？",
   "wait": "還沒回", "yes": "有空", "no": "沒空",
   "comma": "、", "open": "「", "close": "」",

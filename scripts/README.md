@@ -127,7 +127,7 @@ LANG_VARIANT=en bash scripts/build-pdf.sh
 - `dist/awesome-agentic-ai-zh-${RELEASE_VERSION}-zh-Hans.pdf`
 - `dist/awesome-agentic-ai-zh-${RELEASE_VERSION}-en.pdf`
 
-頁面順序只寫在 [`release/pages.yml`](../release/pages.yml) 一次；工具會從同一列推導繁中、簡中、英文檔名，並阻擋缺頁、順序漂移和外部 URL 漂移。共用基礎 Stage 0–3、路線 A、B1–B5、C1–C4、B、C 共用的兩頁、選修、結業專題和四個角色頁都在這份清單裡；後面還有 walkthrough、Setup、Glossary、Resources、進階 RAG、Agent Memory、CLI 指南和模型訓練選修。正文裡預設收合的補充內容會在 PDF 中展開。
+頁面順序只寫在 [`release/pages.yml`](../release/pages.yml) 一次；工具會從同一列推導繁中、簡中、英文檔名，並阻擋缺頁、順序漂移和外部 URL 漂移。共用基礎 Stage 0–3、路線 A、B1–B5、C1–C4、B、C 共用的兩頁、GitHub 選做頁、助手功能對照、選修、結業專題和四個角色頁都在這份清單裡；後面還有 walkthrough、Setup、Glossary、Resources、進階 RAG、Agent Memory、CLI 指南和模型訓練選修。正文裡預設收合的補充內容會在 PDF 中展開。
 
 依賴：Python + PyYAML、Pandoc、WeasyPrint、Poppler、Noto CJK 與 DejaVu 字型。Ubuntu 的安裝方式與正式 workflow 相同：
 
@@ -151,14 +151,14 @@ python scripts/release_manifest.py validate-pdfs \
 
 | 腳本 | 會產生什麼 | 需要什麼 | 怎麼確認 |
 |---|---|---|---|
-| `build-lesson-diagrams.cjs [圖名…]` | 22 張教材圖和首頁角色圖 × 三語（`resources/diagrams/`）。字在 `lesson-diagrams.json`，圖示在 `lesson-art.cjs` | Node、Playwright、Noto Sans CJK、Pillow | 字太小、重疊或超出框線時會直接停下。再逐張看圖，並更新 `test_first_use_acronyms.py` 的圖片指紋 |
+| `build-lesson-diagrams.cjs [圖名…]` | 26 張教材圖和首頁角色圖 × 三語（`resources/diagrams/`）。字在 `lesson-diagrams.json`，圖示在 `lesson-art.cjs` | Node、Playwright、Noto Sans CJK、Pillow | 字太小、重疊或超出框線時會直接停下。再逐張看圖，並更新 `test_first_use_acronyms.py` 的圖片指紋 |
 | `build-banner.py` | 首頁主圖（SVG 動畫和 PNG）。字在 `roadmap-labels.json` | 平常重跑只要 Python；`--png` 要 Pillow；`--import-original` 要 Chromium、Noto Sans CJK 和完整的 git 歷史 | `python scripts/build-banner.py --check` |
 | `build-role-map.py` | 把首頁角色圖的 PNG 做成會動的 SVG。先用上面的 `build-lesson-diagrams.cjs branch-decision-tree` 畫圖 | Python、Pillow | `python scripts/build-role-map.py --check` |
 | `build-dark-roadmap.py` | 網站深色模式的主圖 | Playwright、Chrome | 沒有自動比對，重跑後看圖 |
 | `build-social-card.cjs` | GitHub 和文件站的社群分享圖（`resources/ui/social/`）。字在 `social-card.json` | Node、Playwright、Noto Sans CJK Bold。英文字型 Plus Jakarta Sans 已放在 `fonts/`，用 SIL OFL 1.1 授權，不適用這個 repo 的 MIT | 字重疊、超出框線，或太靠近圖示、邊緣時會直接停下。再跑 `python -m pytest scripts/test_social_card.py -q` 核對週數和讀者，看過圖後手動上傳到 GitHub 的 Social preview |
-| `build-shopping-list.py` | B1 暖身和選做練習用的買菜清單練習包（三個 ZIP） | Python | `python -m pytest scripts/test_shopping_list.py -q` |
-| `build-dinner.py` | 由 `examples/dinner/src/` 產生約飯練習包、各站網頁和 `dinner.zip`；加 `--check` 只比對 | Python | `python -m pytest scripts/test_dinner.py -q` |
-| `build-ledger.py` / `smoke-ledger.py` | 產生三語記帳練習包，用 Chromium 檢查操作與畫面 | Python，瀏覽器測試另需 Playwright | `python -m pytest scripts/test_ledger.py -q` · `python scripts/smoke-ledger.py` |
+| `build-shopping-list.py` | 選做練習用的買菜清單練習包（三個 ZIP） | Python | `python -m pytest scripts/test_shopping_list.py -q` |
+| `build-dinner.py` | 由 `examples/dinner/src/` 產生三語的約飯練習包（三個 ZIP）和各站網頁；加 `--check` 只比對 | Python | `python -m pytest scripts/test_dinner.py -q` |
+| `build-ledger.py` / `smoke-ledger.py` | 產生選做的三語記帳練習包，用 Chromium 檢查操作與畫面 | Python，瀏覽器測試另需 Playwright | `python -m pytest scripts/test_ledger.py -q` · `python scripts/smoke-ledger.py` |
 
 設計規則和每張教材圖的用途，寫在 [`locale-variant-prompts.md`](../resources/diagrams/locale-variant-prompts.md)。
 

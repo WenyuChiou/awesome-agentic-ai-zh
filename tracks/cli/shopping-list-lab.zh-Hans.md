@@ -2,7 +2,7 @@
 
 > [繁體中文](./shopping-list-lab.md) | **简体中文** | [English](./shopping-list-lab.en.md)
 
-这是 [B4](code-and-test.zh-Hans.md#ledger-b4) 的延伸练习。想知道程序改了一行，怎么自动检查其他地方有没有跟着出错？这里用 B1 的买菜清单练习。只想做报销工具，可以直接去 [B5](A3-cli-production.zh-Hans.md#ledger-b5)。
+这是路线 B 的选做练习。想知道程序改了一行，怎么自动检查其他地方有没有跟着出错？这里用一份买菜清单，练习 Git 和自动测试。只想做约饭网页，可以[回到 B4](code-and-test.zh-Hans.md)。
 
 ## 📌 学习目标
 
@@ -17,7 +17,7 @@
 <a id="ledger-options"></a>
 ## 选做｜想自己看懂程序改了哪里？
 
-可以[另解压一份](A1-cli-intro.zh-Hans.md)，保留原食谱。先把 `README.txt` 第 4 行改成 `python shopping.py`。
+可以[下载买菜清单](../../examples/shopping-list/shopping-list.zh-Hans.zip)，解压一份来改，保留原食谱。先把 `README.txt` 第 4 行改成 `python shopping.py`。
 
 ## 🧩 先认识五个核心词
 
@@ -252,10 +252,10 @@ git commit -m "Rebuy expired food"
 - **一开始就是绿灯**　文件可能改过了。重新解压一份。
 ## 🎯 精选 Projects
 
-[B1 的买菜清单](A1-cli-intro.zh-Hans.md#practice-copy) 附上完整程序和四项测试，适合第一次练习调试。
+[买菜清单](../../examples/shopping-list/shopping-list.zh-Hans.zip) 附上完整程序和四项测试，适合第一次练习调试。
 
 ## ✅ 自我检查
 
 - [ ] 四项测试都通过，而且我能说明为什么过期的蛋不能算进库存。
 
-[回到报销工具](code-and-test.zh-Hans.md#ledger-b4) · [接着做备份和还原](A3-cli-production.zh-Hans.md#ledger-b5)
+[回到 B4](code-and-test.zh-Hans.md) · [接着用 GitHub 一起改](github-lab.zh-Hans.md)

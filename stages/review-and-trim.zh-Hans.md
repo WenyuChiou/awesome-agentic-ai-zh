@@ -2,33 +2,36 @@
 
 > [繁體中文](./review-and-trim.md) | **简体中文** | [English](./review-and-trim.en.md)
 
-> [← 边界、Harness 与 Loop](harness-and-loop.zh-Hans.md) · **路线 B、C 共用** · 下一站：[B5 核对结果](../tracks/cli/A3-cli-production.zh-Hans.md) · [C4 上线](07-multi-agent-production.zh-Hans.md)
+> [← 边界、Harness 与 Loop](harness-and-loop.zh-Hans.md) · **路线 B、C 共用** · 下一站：[B5 做完成](../tracks/cli/A3-cli-production.zh-Hans.md) · [C4 上线](07-multi-agent-production.zh-Hans.md)
 
 <!-- freshness: canonical=stages/review-and-trim.md; verified_on=2026-12-22; scope=agent-review,instruction-files,model-upgrades,licenses,pricing; max_age_days=90 -->
 
-**路线 B**　改完分类，再选一次同一张账单，记账本会保留你的选择吗？用 Coding Agent 开新的只读对话。
+**路线 B**　上一页的 `check.py` 只看通知的前三行。写给朋友的那段写错了，它会发现吗？
+
+**先自己试一次。** 打开 `loop` 的 `notice.txt`，看下面那段。还写着周日的话，它已经漏掉一个错了。已经改好的话，自己把那段的“周六”改成“周日”，再跑一次检查。前三行没动，它还是说“全部通过”。
+
+自动检查只查得到你写进去的项目。其他的，可以请另一个助手看。开一个新的只读对话，粘贴这段。
 
 ```text
-只看 work/index.html
-和模拟账单
-bills/B.csv。
-把二月待分类的 120 元
-改成交通，再选 B.csv，
-哪里可能出错？请给我
-一个能核对的例子。
-只查一次就停。
-不要改文件或上传。
-没测过的请说明。
+请只读这两个文件：
+replies.csv
+notice.txt
+寿星是小安。
+假设你是收到通知的人，
+哪里会看错或看不懂？
+每个问题都写出
+是哪一句、为什么。
+不要改文件。
+没找到，就说没找到。
 ```
 
-**自己试一次。** 编辑那笔 120 元，选“交通”并保存，再选 B。应新增 **0 笔**，交通仍是 120，二月净支出仍是 **180**。有出入先回[上一页](harness-and-loop.zh-Hans.md)核对明细。试完改回“待分类”。
+它应该指出前后的日期不一样。改回来以后，在 [B2 的 check-dinner](../tracks/cli/A2-cli-workflow.zh-Hans.md#shopping-skill) 加一句“通知内文的日期要和前三行一样”，下次就会一起看。
 
-这个例子只要留在 [B2 的 check-ledger](../tracks/cli/A2-cli-workflow.zh-Hans.md#shopping-skill)，规则文件就不用再写一遍。
-
-到 [B5](../tracks/cli/A3-cli-production.zh-Hans.md#ledger-b5) 试备份与恢复。
+想多练一次，做下面的买菜清单。不想的话，直接到 [B5](../tracks/cli/A3-cli-production.zh-Hans.md)。
 
 **路线 C** 可从[找漏掉的情况](#review)开始。
 
+<a id="dinner-review"></a>
 ## 📌 学习目标
 
 - 用新对话挑错，再自己验证。
@@ -36,7 +39,7 @@ bills/B.csv。
 
 ## 🚪 进入条件
 
-B 沿用记账本。选做买菜练习才用到 Python 和 Git。没有 Coding Agent，可把练习内容贴给聊天助手挑错。
+B 沿用上一页的通知。选做买菜练习才用到 Python 和 Git。没有 Coding Agent，可把练习内容贴给聊天助手挑错。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
@@ -51,7 +54,7 @@ B 沿用记账本。选做买菜练习才用到 Python 和 Git。没有 Coding A
 <table align="center">
 <thead><tr><th scope="col">先想什么</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">谁来挑错</th><td><strong>Agent Review（请 Agent 审查）</strong></td><td>一个助手做，另一个助手挑错。</td><td>检查重复导入会不会改掉分类。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">谁来挑错</th><td><strong>Agent Review（请 Agent 审查）</strong></td><td>一个助手做，另一个助手挑错。</td><td>看通知里有没有写错日期。</td></tr>
 <tr><td><strong>Diff（差异）</strong></td><td>只列出哪几行改了。</td><td>把这份交给挑错的助手看。</td></tr>
 </tbody>
 <tbody>
@@ -73,12 +76,13 @@ B 沿用记账本。选做买菜练习才用到 Python 和 Git。没有 Coding A
 2. [OpenAI：让 AGENTS.md 精简](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)　哪些规则可以删？
 3. [Claude Code 团队的审查流程](https://claude.dev/blog/solving-code-review-at-anthropic/)　读“Layer by layer”。
 
+<a id="ledger-options"></a>
 ## 🛠 动手练习
 
 <a id="review"></a>
 ### 练习 1：测试都过了，还会哪里错？
 
-**选做｜买菜清单**　先看 [B4 的 Git 练习](../tracks/cli/shopping-list-lab.zh-Hans.md#save-point)。四题都过了，还会漏买吗？
+**选做｜买菜清单**　先看 [Git 练习](../tracks/cli/shopping-list-lab.zh-Hans.md#save-point)。四题都过了，还会漏买吗？
 
 **① [下载买菜清单](../examples/shopping-list/shopping-list.zh-Hans.zip)**，在空文件夹解压缩，把 `shopping-list` 改名为 `review-practice`，在里面打开终端。
 
@@ -206,7 +210,7 @@ git commit -m "Buy food that is not at home"
 - [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review)　在 Reviewers 选 Copilot。
 - [Grok Build 的 Bugbot](https://docs.grok.com/build/agents-window/bugbot)
 
-各家的套餐和费用不同，打开之前先看官方文档。要让它自动执行，先看 [B5 的风险清单](../tracks/cli/A3-cli-production.zh-Hans.md#ai-in-ci)。
+各家的方案和费用不同，打开之前先看官方文档。要让它自动运行，先看 [这份风险清单](../tracks/cli/github-lab.zh-Hans.md#ai-in-ci)。
 
 <small>功能查核 · 2026-12-22 UTC · 读过官方文档，没有逐一实测</small>
 
@@ -255,7 +259,7 @@ git commit -m "Buy food that is not at home"
 
 - **删**　第 1、2、3、4 条。
 - **留**　第 5、6、7 条。第 5 条考题里也有，但这是你家的规矩，别人猜不到，留一句比较保险。第 6 条很容易漏掉：日期少了一个零，这个程序就可能比错。
-- **搬到 Skill**　第 8 条。[B2 的“分享前检查”](../tracks/cli/A2-cli-workflow.zh-Hans.md#cli-6)就是这样做的。
+- **搬到 Skill**　第 8 条。[“分享前检查”](../tracks/cli/github-lab.zh-Hans.md#share-check)就是这样做的。
 - **改成权限或检查**　第 9 条。照[上一页的练习 1](harness-and-loop.zh-Hans.md#boundaries) 设置。
 
 </details>
@@ -350,7 +354,8 @@ Claude Code 的 [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#
 <tr><th scope="col">分类</th><th scope="col">Project</th><th scope="col">推荐度</th><th scope="col">适合谁</th><th scope="col">先注意什么</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">审查</th><td><a href="https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew">claude-quickstarts：PR review crew</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>做完 C4，想自己写一组审查 Agent</td><td>MIT 授权。要 Linux 和 API 密钥，示范跑一次约 US$1</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">审查</th><td><a href="https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew">claude-quickstarts：PR review crew</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>做完 C4，想自己写一组审查 Agent</td><td>MIT 授权。要 Linux 和 API 密钥，示范跑一次约 US$1</td></tr>
+<tr><td><a href="https://github.com/google/elephant-goldfish-model">Elephant–Goldfish</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看两个助手互相挑错</td><td>Apache-2.0。一个写，另一个只看成品</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">规则文件</th><td><a href="https://github.com/agentsmd/agents.md">agents.md</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想用一份规则，给好几家助手读</td><td>MIT 授权。先看<a href="../tracks/cli/A2-cli-workflow.zh-Hans.md#cli-5">你的助手读哪个文件名</a></td></tr>
@@ -368,6 +373,6 @@ Claude Code 的 [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#
 - [ ] 我在新对话里请助手挑错，也自己核对过结果。
 - [ ] 选做程序练习时，我加了第五题，并试过精简规则后的结果。
 
-**路线 B** 到 [B5](../tracks/cli/A3-cli-production.zh-Hans.md) 导入 `another.csv`。另一笔同额早餐的编号不同，恢复备份后二月应为 240。
+**路线 B** 到 [B5](../tracks/cli/A3-cli-production.zh-Hans.md)，用六题考题看看网页还准不准。
 
 **路线 C** 到 [C4](07-multi-agent-production.zh-Hans.md)，测试助手出错或中断后能否安全继续。

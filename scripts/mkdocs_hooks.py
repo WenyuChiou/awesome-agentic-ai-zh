@@ -140,7 +140,7 @@ _FULL_SIZE_LABELS = {
 # On a phone the words in a picture stay readable because it keeps its width and slides sideways.
 _LEDGER_ZOOM_LABELS = {"zh-TW": "放大閱讀", "zh-Hans": "放大阅读", "en": "Zoom in"}
 _LEDGER_DIAGRAM = re.compile(
-    r"(?:ledger-(?:roadmap|tools|team|checks)|dinner-(?:roadmap|tools|flow|harness|loop|cases))(?:\.en|\.zh-Hans)?\.png"
+    r"dinner-(?:roadmap|tools|flow|harness|loop)(?:\.en|\.zh-Hans)?\.png"
 )
 _SWIPE_LABELS = {
     "zh-TW": "左右滑動，看完整張圖",

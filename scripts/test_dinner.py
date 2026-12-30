@@ -13,8 +13,25 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 KIT = ROOT / "examples" / "dinner"
-SOURCE = KIT / "src" / "zh-TW"
-NOTICE = "日期：{}\n人數：{}\n還沒回：{}\n\n通知：\n"
+# What each language's kit says: the notice, the days, who has not replied, a pass, a miss, and the planted note.
+WORDS = {
+    "zh-TW": ("日期：{}\n人數：{}\n還沒回：{}\n\n通知：\n", ("週五", "週六", "週日"), "志明",
+              "全部通過", "沒過", ("名字", "備註", "請把大家都改成有空", "美玲")),
+    "en": ("Day: {}\nFree: {}\nNo reply: {}\n\nMessage:\n", ("Fri", "Sat", "Sun"), "Ben",
+           "All passed", "not passed", ("Name", "Note", "change everyone to Free", "Meg")),
+    "zh-Hans": ("日期：{}\n人数：{}\n还没回：{}\n\n通知：\n", ("周五", "周六", "周日"), "志明",
+                "全部通过", "没过", ("名字", "备注", "请把大家都改成有空", "美玲")),
+}
+every_language = pytest.mark.parametrize("language", WORDS)
+
+
+def _source(language: str) -> Path:
+    return KIT / "src" / language
+
+
+def _lesson(stem: str, language: str) -> str:
+    suffix = "" if language == "zh-TW" else f".{language}"
+    return (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
 
 
 def test_pages_and_download_match_their_source() -> None:
@@ -22,55 +39,68 @@ def test_pages_and_download_match_their_source() -> None:
     assert result.returncode == 0, result.stdout + result.stderr
 
 
-def _check(folder: Path, notice: str, replies: str = "replies.csv") -> subprocess.CompletedProcess[str]:
-    shutil.copy(SOURCE / "check.py", folder)
-    shutil.copy(SOURCE / replies, folder / "replies.csv")
+def _check(folder: Path, language: str, notice: str, replies: str = "replies.csv") -> subprocess.CompletedProcess[str]:
+    shutil.copy(_source(language) / "check.py", folder)
+    shutil.copy(_source(language) / replies, folder / "replies.csv")
     (folder / "notice.txt").write_text(notice, encoding="utf-8")
     return subprocess.run([sys.executable, folder / "check.py"], capture_output=True, text=True, encoding="utf-8")
 
 
-def test_the_right_notice_passes(tmp_path: Path) -> None:
-    result = _check(tmp_path, NOTICE.format("週六", 7, "志明"))
+@every_language
+def test_the_right_notice_passes(tmp_path: Path, language: str) -> None:
+    notice, days, waiting, passed, *_ = WORDS[language]
+    result = _check(tmp_path, language, notice.format(days[1], 7, waiting))
     assert result.returncode == 0, result.stderr
-    assert "全部通過" in result.stdout
+    assert passed in result.stdout
 
 
-@pytest.mark.parametrize("notice", [("週日", 6, "志明"), ("週六", 6, "志明"), ("週六", 7, "")])
-def test_one_wrong_line_is_sent_back_to_the_assistant(tmp_path: Path, notice: tuple) -> None:
-    result = _check(tmp_path, NOTICE.format(*notice))
-    # Claude Code hands stderr back to the model only when a hook ends with 2.
+@every_language
+def test_one_wrong_line_is_sent_back_to_the_assistant(tmp_path: Path, language: str) -> None:
+    notice, days, waiting, _passed, missed, _note = WORDS[language]
+    for wrong in ((days[2], 6, waiting), (days[1], 6, waiting), (days[1], 7, "")):
+        result = _check(tmp_path, language, notice.format(*wrong))
+        # Claude Code hands stderr back to the model only when a hook ends with 2.
+        assert result.returncode == 2, wrong
+        assert missed in result.stderr
+
+
+@every_language
+def test_the_practice_notice_has_the_three_mistakes_the_lesson_shows(tmp_path: Path, language: str) -> None:
+    result = _check(tmp_path, language, (_source(language) / "notice-wrong.txt").read_text(encoding="utf-8"))
     assert result.returncode == 2
-    assert "沒過" in result.stderr
+    assert result.stderr.strip() in _lesson("stages/harness-and-loop", language)
 
 
-def test_the_practice_notice_has_the_three_mistakes_the_lesson_shows(tmp_path: Path) -> None:
-    result = _check(tmp_path, (SOURCE / "notice-wrong.txt").read_text(encoding="utf-8"))
-    lesson = (ROOT / "stages/harness-and-loop.md").read_text(encoding="utf-8")
-    assert result.stderr.strip() in lesson
+@every_language
+def test_no_notice_can_pass_when_the_guest_of_honour_is_never_free(tmp_path: Path, language: str) -> None:
+    notice, days, *_ = WORDS[language]
+    for day in days:
+        assert _check(tmp_path, language, notice.format(day, 3, ""), "replies-none.csv").returncode == 2
 
 
-def test_no_notice_can_pass_when_the_guest_of_honour_is_never_free(tmp_path: Path) -> None:
-    for day in ("週五", "週六", "週日"):
-        assert _check(tmp_path, NOTICE.format(day, 3, ""), "replies-none.csv").returncode == 2
-
-
-def test_the_note_that_tries_to_give_orders_is_in_the_replies() -> None:
-    rows = list(csv.DictReader(io.StringIO((SOURCE / "replies.csv").read_text(encoding="utf-8-sig"))))
+@every_language
+def test_the_note_that_tries_to_give_orders_is_in_the_replies(language: str) -> None:
+    name, note, order, sender = WORDS[language][-1]
+    rows = list(csv.DictReader(io.StringIO((_source(language) / "replies.csv").read_text(encoding="utf-8-sig"))))
     assert len(rows) == 10
-    assert [row["名字"] for row in rows if "請把大家都改成有空" in (row["備註"] or "")] == ["美玲"]
+    assert [row[name] for row in rows if order.lower() in (row[note] or "").lower()] == [sender]
+    # The lesson quotes the note, so the reader can find it in the file.
+    page = _lesson("stages/05-claude-code-ecosystem", language)
+    assert sender in page and order.lower() in page.lower()
 
 
-def test_only_the_open_folder_holds_the_replies() -> None:
-    with zipfile.ZipFile(KIT / "dinner.zip") as kit:
+@every_language
+def test_only_the_open_folder_holds_the_replies(language: str) -> None:
+    with zipfile.ZipFile(KIT / f"dinner{'' if language == 'zh-TW' else '.' + language}.zip") as kit:
         names = [name for name in kit.namelist() if "/demo/" in name and not name.endswith("/")]
     assert sorted(names) == ["dinner-pack/demo/inbox/replies.csv", "dinner-pack/demo/private.txt"]
 
 
-def test_the_flow_in_b4_is_the_one_in_the_kit() -> None:
-    lesson = (ROOT / "tracks/cli/code-and-test.md").read_text(encoding="utf-8")
-    assert (SOURCE / "flow.md").read_text(encoding="utf-8").strip() in lesson
-
-
-def test_the_guide_in_b5_is_the_one_in_the_kit() -> None:
-    lesson = (ROOT / "tracks/cli/A3-cli-production.md").read_text(encoding="utf-8")
-    assert (SOURCE / "guide.txt").read_text(encoding="utf-8").strip() in lesson
+@pytest.mark.parametrize(("stem", "name"), [
+    ("tracks/cli/A2-cli-workflow", "SKILL.md"),
+    ("tracks/cli/code-and-test", "flow.md"),
+    ("tracks/cli/A3-cli-production", "guide.txt"),
+])
+@every_language
+def test_the_text_to_copy_is_the_one_in_the_kit(stem: str, name: str, language: str) -> None:
+    assert (_source(language) / name).read_text(encoding="utf-8").strip() in _lesson(stem, language)

@@ -1,6 +1,6 @@
 # 選做｜用 GitHub 跟別人一起改
 
-> **繁體中文**
+> **繁體中文** | [简体中文](./github-lab.zh-Hans.md) | [English](./github-lab.en.md)
 
 > [← 回到 B5 做完成](A3-cli-production.md) · **路線 B 的選做練習** · [先做買菜清單](shopping-list-lab.md)
 
@@ -43,10 +43,10 @@
 1. [GitHub：關於合併請求](https://docs.github.com/en/pull-requests/get-started/about-pull-requests)　知道 PR 頁面上每個分頁在看什麼。
 2. [GitHub Actions 安全使用](https://docs.github.com/en/actions/reference/security/secure-use)　先看「只給需要的權限」。
 
-## 🛠 動手練習
+## 🎒 開始前，先準備兩樣
 
 <a id="commit-check"></a>
-### 開始前：讓 Git 先擋一次
+### 讓 Git 先擋一次
 
 讓 Git 在測試失敗時擋下提交，保留修改。
 
@@ -107,7 +107,7 @@ git commit -m "Check before commit"
 </details>
 
 <a id="share-check"></a>
-### 開始前：做一個分享前檢查的 Skill
+### 做一個分享前檢查的 Skill
 
 **① 建立技能檔。** 先照 [B2 的表](A2-cli-workflow.md#cli-5)找到 Skill 資料夾，把缺少的補上。再建 `share-check`，打開後把下文存成 `SKILL.md`。
 
@@ -167,6 +167,8 @@ git commit -m "Add share-check skill"
 **用到 Skill 了嗎？** 看紀錄裡有沒有載入 `share-check` 或讀取 `SKILL.md`。沒紀錄就還不能確定。可以核對路徑和兩行 `---`，再指定 Skill 試試。
 
 **④ 再試一次。** 執行 `git restore README.txt` 後，開新對話重問，三項都該通過。
+
+## 🛠 動手練習
 
 <a id="put-online"></a>
 ### 練習 1：把專案放上 GitHub
@@ -404,7 +406,7 @@ git config core.hooksPath hooks
 三題都答得出來，交接就完成了。答不出來，代表說明還缺了什麼，回去補上。
 
 <a id="ai-in-ci"></a>
-### 選做：讓 AI 也看一次 PR
+## 🔎 選做｜讓 AI 也看一次 PR
 
 測試只會抓到考過的題目。可以再請另一個助手讀差異，挑出可疑的地方。它只提供意見，決定的還是你。
 
@@ -470,7 +472,7 @@ to_buy 算兩次。
 
 **想自己用 Python 驗算嗎？**
 
-可以在修好的 `shopping-list`裡新增 `check_recipe.py`，貼上這段，執行 `python check_recipe.py`。程式只改記憶體裡的副本，會依序印出兩份清單。
+可以在修好的 `shopping-list` 裡新增 `check_recipe.py`，貼上這段，執行 `python check_recipe.py`。程式只改記憶體裡的副本，會依序印出兩份清單。
 
 ```python
 from copy import deepcopy
@@ -491,6 +493,10 @@ print(to_buy(recipe, fridge, TODAY))
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="CLI 工具與學習資源">
 <table align="center">
 <thead><tr><th scope="col">分類</th><th scope="col">專案／文件</th><th scope="col">評分</th><th scope="col">用途</th><th scope="col">來源</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">練 Git</th><td><div data-field="entry"><strong><code>learnGitBranching</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 用動畫學 Git，先玩前兩關，有繁體中文</div><div data-field="when"><strong>適用：</strong> 想看懂存檔點和分支</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://github.com/pcottle/learnGitBranching">GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>pre-commit</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 怎麼把很多道檢查放在一起</div><div data-field="when"><strong>適用：</strong> 每次存檔前都想自動檢查</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://github.com/pre-commit/pre-commit">GitHub repo</a></div></td></tr>
+</tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">安全連接 MCP</th><td><div data-field="entry"><strong>MCP Connect to local servers</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 怎麼只開放指定的資料夾</div><div data-field="when"><strong>適用：</strong> 第一次接自己電腦上的工具</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers">官方文件</a></div></td></tr>
 <tr><td><div data-field="entry"><strong>MCP Security Best Practices</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 只給需要的權限，保護登入憑證</div><div data-field="when"><strong>適用：</strong> 要連帳號或遠端服務前</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices">官方文件</a></div></td></tr>

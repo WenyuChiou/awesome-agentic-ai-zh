@@ -376,7 +376,7 @@
 
 许多连接器都用 **MCP** 这套规范，让 AI 助手连接外部数据和工具。服务器（Server）可以提供提示模板（**Prompts**）、数据（**Resources**）和工具（**Tools**）。用户能看到什么、如何授权和传输数据，还要看主程序（Host）和客户端（Client）的设计。字段、传输方式和安全规则可查<a href="https://modelcontextprotocol.io/specification">现行规范</a>。
 
-📍 先看 [Stage 3](../stages/tools-and-skills.zh-Hans.md)，要自己设置再看 [B3 的 5.2](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础)
+📍 先看 [Stage 3](../stages/tools-and-skills.zh-Hans.md)，要自己设置再看 [B3 的 5.2](coding-agent-reference.zh-Hans.md#52--mcpmodel-context-protocol-基础)
 
 ### Project Instructions（项目规则）
 
@@ -392,7 +392,7 @@
 
 ### One-off Prompt（单次提示）
 
-“这次只看午餐”是 **One-off Prompt（单次提示）**。在 B2，分类和退款的处理方式写进项目规则（Project Instructions）。每次要查账时，再用 `check-ledger` 这个 Skill 逐项核对。
+“这次只看午餐”是 **One-off Prompt（单次提示）**。在 B2，“没回复的人不算有空”写进项目规则（Project Instructions）。每次改完网页，再用 `check-dinner` 这个 Skill 逐项核对。
 
 ### Plugin / Marketplace
 
@@ -420,7 +420,7 @@
 
 **Subagent** 是主 Agent 委派出去的隔离工作者，通常有自己的 context，完成后把结果交回。Claude Code 的当前设置、继承和权限边界见<a href="https://code.claude.com/docs/en/sub-agents">官方文档</a>；Subagent 不会自动正确，也要有明确任务和验证。
 
-📍 教学：[B3 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) · [派工示例集](./subagent-cookbook.zh-Hans.md) · [子助手进阶使用](./subagent-advanced.zh-Hans.md)
+📍 教学：[B3 的 5.5](coding-agent-reference.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) · [派工示例集](./subagent-cookbook.zh-Hans.md) · [子助手进阶使用](./subagent-advanced.zh-Hans.md)
 
 <a id="6-production--eval--cost"></a>
 ## 6. 上线、评测与费用（Production、Eval、Cost）

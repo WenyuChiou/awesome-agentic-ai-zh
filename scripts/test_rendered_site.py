@@ -964,12 +964,14 @@ def test_a_long_lesson_opens_with_its_first_section_and_one_line_for_the_others(
 
 
 def test_the_shared_chapters_open_their_core_terms_and_exercises(tmp_path):
-    # B3 also opens the core terms. Its optional filesystem lab stays collapsed.
+    # B3 opens both too. Its last exercise, connecting a server yourself, is optional and stays closed.
     import markdown
     from mkdocs.config import load_config
 
     config = load_config(str(ROOT / "mkdocs.yml"), docs_dir=str(tmp_path))
-    needed = {"": ("核心", "動手練習"), ".zh-Hans": ("核心", "动手练习"), ".en": ("core terms", "hands-on exercises|^practice:")}
+    needed = {"": ("核心|哪一種工具", "動手練習"), ".zh-Hans": ("核心|哪一种工具", "动手练习"),
+              ".en": ("core terms|which kind of tool", "hands-on exercises|^practice:")}
+    optional = {"": "選做", ".zh-Hans": "选做", ".en": "optional"}
     for suffix, words in needed.items():
         for name in ("00-foundations", "01-llm-basics", "02-prompt-engineering", "tools-and-skills", "05-claude-code-ecosystem"):
             src = f"stages/{name}{suffix}.md"
@@ -984,8 +986,9 @@ def test_the_shared_chapters_open_their_core_terms_and_exercises(tmp_path):
             assert any(not opened for _, opened in sections[1:]), src
             for word in words:
                 found = [opened for title, opened in sections if re.search(word, title, re.I)]
-                optional_lab = name == "05-claude-code-ecosystem" and word == words[1]
-                assert found == [not optional_lab], (src, word, sections)
+                assert found == [True], (src, word, sections)
+            if name == "05-claude-code-ecosystem":
+                assert [opened for title, opened in sections if optional[suffix] in title.lower()] == [False], sections
 
 
 @pytest.mark.parametrize("body,opened", [
