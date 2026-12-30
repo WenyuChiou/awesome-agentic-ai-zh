@@ -349,6 +349,13 @@ track_b2_fact_pack:
     antigravity_teamwork: 'https://antigravity.google/docs/teamwork/'
     codex_goals: 'https://developers.openai.com/codex/cli/slash-commands/'
 
+track_b5_fact_pack:
+  canonical: 'tracks/cli/A3-cli-production.md'
+  verified_on: '2026-12-30'
+  scope: ['firefly-iii-license']
+  official_sources:
+    firefly_iii: 'https://github.com/firefly-iii/firefly-iii'
+
 track_a2_fact_pack:
   canonical: 'tracks/cli/A2-cli-workflow.md'
   verified_on: '2026-12-18'
@@ -857,6 +864,9 @@ verified_pages:
     max_age_days: 90
   - canonical: 'tracks/cli/code-and-test.md'
     required_scopes: ['licenses', 'project-status', 'availability']
+    max_age_days: 90
+  - canonical: 'tracks/cli/A3-cli-production.md'
+    required_scopes: ['firefly-iii-license']
     max_age_days: 90
   - canonical: 'stages/tools-and-skills.md'
     required_scopes: ['skills', 'connectors', 'mcp', 'memory', 'availability']

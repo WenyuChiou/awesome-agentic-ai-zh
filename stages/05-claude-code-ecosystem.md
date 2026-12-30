@@ -35,6 +35,8 @@
 
 可以對照 [Actual Budget](https://github.com/actualbudget/actual)（MIT）的[欄位設定](https://actualbudget.org/docs/transactions/importing/)。只有練習資料保證每筆交易都有唯一編號。
 
+<small>Actual Budget 授權查核 · 2026-12-30 UTC</small>
+
 把兩個模擬檔的內容貼給助手，再說說你需要什麼。
 
 ```text

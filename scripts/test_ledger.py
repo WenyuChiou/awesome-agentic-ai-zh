@@ -158,3 +158,22 @@ def test_track_b_copyable_prompts_fit_eleven_full_width_characters(suffix):
             for line in block.splitlines():
                 width = sum(2 if east_asian_width(c) in "WF" else 1 for c in line)
                 assert width <= 22, (path.name, line)
+
+
+@pytest.mark.parametrize("chapter,project,license_id", [
+    (CHAPTERS[2], "Actual Budget", "MIT"),
+    (CHAPTERS[4], "Firefly III", "AGPL-3.0"),
+])
+def test_reference_license_has_a_visible_scoped_date(chapter, project, license_id):
+    dates = set()
+    for suffix in build.LOCALES.values():
+        text = (ROOT / f"{chapter}{suffix}.md").read_text(encoding="utf-8")
+        public = re.sub(r"<details\b.*?</details>", "", text, flags=re.S)
+        after_link = public.split(f"[{project}](", 1)[1].splitlines()
+        assert license_id in after_link[0]
+        date = re.search(r"<small>[^<]*?(\d{4}-\d{2}-\d{2}) UTC</small>", "\n".join(after_link[:3]))
+        assert date, (project, suffix)
+        dates.add(date[1])
+        if project == "Firefly III":
+            assert f"verified_on={date[1]}; scope=firefly-iii-license;" in text
+    assert len(dates) == 1

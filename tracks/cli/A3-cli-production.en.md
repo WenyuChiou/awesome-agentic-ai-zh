@@ -2,6 +2,8 @@
 
 > [繁體中文](./A3-cli-production.md) | [简体中文](./A3-cli-production.zh-Hans.md) | **English**
 
+<!-- freshness: canonical=tracks/cli/A3-cli-production.md; verified_on=2026-12-30; scope=firefly-iii-license; max_age_days=90 -->
+
 <a id="b5--from-one-request-to-a-change-you-can-merge"></a>
 <a id="a3--check-links-with-github"></a>
 <a id="a3--connect-a-cli-agent-to-a-safe-team-workflow"></a>
@@ -41,11 +43,11 @@ Never upload files.
 
 ![Download a backup and confirm before replacing entries in another window](../../examples/ledger/screens/B5.en.png)
 
-1. **Verification.** Reimport `A.csv`. F01 is already there. February stays at **180**.
-2. **Testing.** Import `another.csv`. F03 adds a second breakfast that day for 60. February reaches **240**. Try `missing.csv`. Expect a date warning and no change in totals.
-3. Save a backup. Load it in a new window. Cancel. Nothing should change. Reload the backup and confirm. Expect **240** for February and **560** for January.
+1. **Verification.** Reimport `A.csv`. F01 counts once. February stays at **180**.
+2. **Testing.** Import `another.csv`. F03 adds a second breakfast (60) that day. February reaches **240**. Try `missing.csv`. Expect a date warning and unchanged totals.
+3. Save a backup. Load it in a new window. Cancel. Nothing should change. Load again and confirm. Check February (**240**) and January (**560**).
 
-For a **review**, ask a friend or a new chat what you missed. Reusing the same checks for imports, refunds and restores after each edit is **evaluation (Eval)**.
+A friend or a new chat can **review** your work. For **evaluation (Eval)**, repeat the same import, refund and restore checks after each edit.
 
 ```text
 Use check-ledger.
@@ -60,6 +62,8 @@ anything untested.
 Remove personal data. Share `index.html`, `LICENSE`, sample bills and instructions. No backups. Can a friend import bills, read the report, back up and restore without AI? Try it solo, too.
 
 Try exporting to Excel or see how [Firefly III](https://github.com/firefly-iii/firefly-iii) handles accounts. AGPL-3.0 license (copyleft) — derivative products that ship modifications must follow the terms. [Resources](#b5-resources) · [Finish](#b5-check)
+
+<small>Firefly III license checked · 2026-12-30 UTC</small>
 
 <a id="ledger-options"></a>
 ## Optional · Test a different project

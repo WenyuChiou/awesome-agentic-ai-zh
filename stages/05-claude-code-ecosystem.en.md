@@ -34,6 +34,8 @@ Use the [B2](../tracks/cli/A2-cli-workflow.en.md) tracker and `check-ledger` Ski
 
 Compare [Actual Budget](https://github.com/actualbudget/actual) (MIT) and its [column mapping](https://actualbudget.org/docs/transactions/importing/). Real statements may lack unique IDs.
 
+<small>Actual Budget license checked · 2026-12-30 UTC</small>
+
 Paste the contents of the two fictional files into the chat, then describe the change.
 
 ```text

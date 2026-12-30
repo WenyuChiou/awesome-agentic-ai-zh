@@ -38,6 +38,8 @@
 
 可以对照 [Actual Budget](https://github.com/actualbudget/actual)（MIT）的[列设置](https://actualbudget.org/docs/transactions/importing/)。只有练习数据保证每笔交易都有唯一编号。
 
+<small>Actual Budget 许可核对 · 2026-12-30 UTC</small>
+
 把两个模拟档的内容贴给助手，再说说你需要什么。
 
 ```text

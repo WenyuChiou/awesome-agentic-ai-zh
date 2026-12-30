@@ -2,6 +2,8 @@
 
 > [繁體中文](./A3-cli-production.md) | **简体中文** | [English](./A3-cli-production.en.md)
 
+<!-- freshness: canonical=tracks/cli/A3-cli-production.md; verified_on=2026-12-30; scope=firefly-iii-license; max_age_days=90 -->
+
 <a id="b5--从一个需求跑到可以合并"></a>
 <a id="a3--把-cli-agent-接入安全的团队流程"></a><a id="a3--让-github-自动检查链接"></a><a id="a3--把-cli-agent-接进安全的团队流程"></a>
 
@@ -59,7 +61,9 @@
 
 可以只交给朋友 `index.html`、`LICENSE`、模拟账单和一份自己写的使用说明。先检查网页里没有私人明细，不附备份。朋友能不开助手就导入账单、看月报，再自己备份和还原吗？没有人方便试，可以自己另开空文件夹练一次。
 
-想自己加功能？可以试着导出 Excel，或参考 [Firefly III](https://github.com/firefly-iii/firefly-iii)如何管理多个账户。AGPL-3.0 license（传染性开源）— 修改后散布的衍生产品需遵守条款。做到这里就能看[精选资源](#b5-resources)和[完成条件](#b5-check)。
+想自己加功能？可以试着导出 Excel，或参考 [Firefly III](https://github.com/firefly-iii/firefly-iii) 如何管理多个账户。AGPL-3.0 license（传染性开源）— 修改后散布的衍生产品需遵守条款。做到这里就能看[精选资源](#b5-resources)和[完成条件](#b5-check)。
+
+<small>Firefly III 许可核对 · 2026-12-30 UTC</small>
 
 <a id="ledger-options"></a>
 ## 选做｜用另一个项目练习程序测试
