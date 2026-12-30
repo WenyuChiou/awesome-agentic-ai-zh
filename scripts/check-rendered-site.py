@@ -16,6 +16,9 @@ DEFAULT_BASE_PATH = "/awesome-agentic-ai-zh/"
 DEFAULT_SITE_URL = "https://wenyuchiou.github.io/awesome-agentic-ai-zh/"
 # The build moves each translated picture into the folder of its language and gives all three this name.
 SHARE_PICTURE = "resources/ui/social/social-preview.png"
+# Finished tools that a lesson shows in a frame. They are offline files, not course pages, so they
+# have no theme, language list or share picture. Their language and every link are still checked.
+LESSON_TOOL_RE = re.compile(r"(?:en/|zh-Hans/)?examples/dinner/B\d/index\.html")
 EXPECTED_ALTERNATES = {"zh-TW", "zh-Hans", "en", "x-default"}
 FORBIDDEN_SCHEMES = {"javascript", "vbscript"}
 IGNORED_TEXT_TAGS = {"code", "pre", "script", "style"}
@@ -210,7 +213,8 @@ def audit_site(
         wanted_lang = expected_lang(page.relative_to(site).parts)
         if data.lang != wanted_lang:
             problems.append(f"{relative}: html lang={data.lang!r}, expected {wanted_lang!r}")
-        if search := search_problem(page, wanted_lang):
+        course_page = not LESSON_TOOL_RE.fullmatch(relative.as_posix())
+        if course_page and (search := search_problem(page, wanted_lang)):
             problems.append(f"{relative}: {search}")
         for snippet in data.unparsed_details_markdown:
             problems.append(
@@ -229,7 +233,7 @@ def audit_site(
             problems.append(f"{relative}: duplicate URL attribute on {duplicate}")
         expected = expected_alternates(relative, site_url)
         missing_alternates = EXPECTED_ALTERNATES - data.alternates.keys()
-        if missing_alternates:
+        if course_page and missing_alternates:
             problems.append(
                 f"{relative}: missing hreflang alternates {sorted(missing_alternates)}"
             )
@@ -252,7 +256,9 @@ def audit_site(
                 )
         picture = ("" if wanted_lang == "zh-TW" else wanted_lang + "/") + SHARE_PICTURE
         wanted_picture = site_url.rstrip("/") + "/" + picture
-        if data.share_picture != wanted_picture:
+        if not course_page:
+            pass
+        elif data.share_picture != wanted_picture:
             problems.append(f"{relative}: share picture is {data.share_picture!r}, expected {wanted_picture!r}")
         elif not (site / picture).is_file():
             problems.append(f"{relative}: share picture is not in the site: {picture}")

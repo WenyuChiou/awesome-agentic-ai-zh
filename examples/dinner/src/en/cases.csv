@@ -1,0 +1,19 @@
+Case,Name,Fri,Sat,Sun,Must come,Expected
+1 One clear winner,Ann,Free,Free,Busy,,Sat
+1 One clear winner,Jay,Busy,Free,Free,,
+1 One clear winner,Lily,Busy,Free,Free,,
+2 Two days tie,Ann,Free,Free,Busy,,"Sat, Sun"
+2 Two days tie,Jay,Busy,Free,Free,,
+2 Two days tie,Dan,Busy,Busy,Free,,
+3 Birthday guest is busy,Ann,Free,Busy,Busy,Ann,Fri
+3 Birthday guest is busy,Jay,Busy,Free,Free,,
+3 Birthday guest is busy,Lily,Busy,Free,Free,,
+4 Nobody replied,Ann,,,,,No day
+4 Nobody replied,Jay,,,,,
+5 Someone replied twice,Ann,Free,Busy,Busy,,Fri
+5 Someone replied twice,Jay,Busy,Free,Busy,,
+5 Someone replied twice,Jay,Free,Busy,Busy,,
+5 Someone replied twice,Lily,Busy,Free,Busy,,
+6 Unclear reply,Ann,Free,Busy,Busy,,Fri
+6 Unclear reply,Jay,Busy,I think so,Busy,,
+6 Unclear reply,Lily,Busy,It depends,Busy,,

@@ -1,0 +1,9 @@
+Who it's for: me
+Problem: I scroll through messages and count who is free each day
+Not yet: letting friends fill it in
+Done when: I can see how many are free each day, with no-replies listed by name
+
+Added in B2:
+1. When two days tie, both are marked
+2. After a reload, the replies are still there
+3. I can choose who must come
