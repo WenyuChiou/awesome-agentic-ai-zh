@@ -98,6 +98,7 @@ _PAGE_TITLE_ICONS = {
     "tracks/cli/A3-cli-production": "check",
     "tracks/cli/github-lab": "branches",
     "resources/coding-agent-reference": "reading",
+    "resources/agent-build-reference": "reading",
     "branches/for-researcher": "researcher",
     "branches/for-developer": "developer",
     "branches/for-teacher": "teacher",

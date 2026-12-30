@@ -30,24 +30,24 @@ Start from your own situation. To finish C3, LangGraph is enough.
 
 | Your current situation | Look at first | Why |
 |:---|:---|:---|
-| A simple tool loop is already enough | Raw SDK / the C1 approach | Most transparent and easiest to debug |
+| One tool loop is enough | No framework. Write it as in C1 | Easiest to follow and to debug |
 | You need branches, saved progress and a person’s approval | **LangGraph** | You arrange every step, so control is clear |
 | You want a quick role-based prototype | **CrewAI** | Agents, Tasks, and Crews are easy to start; Flows can also save progress and wait for a person |
-| You already use the OpenAI ecosystem and need handoffs and tracing | **OpenAI Agents SDK** | Look at Sandbox Agents when you need to work with files in a workspace |
-| A Python / .NET Microsoft team | **Microsoft Agent Framework** | Stable, with AutoGen and Semantic Kernel migration guides |
+| You use OpenAI and want assistants to hand work over | **OpenAI Agents SDK** | It has handoffs and tracing. For editing files in a folder, see Sandbox Agents |
+| You use .NET or Microsoft tools | **Microsoft Agent Framework** | A stable release, with guides for moving from AutoGen and Semantic Kernel |
 
 </div>
 
 For the Ollama exercises, start with LangGraph or CrewAI. After adding tools, rerun the same tests. How much more context do the tools take up? Does the model pick the wrong tool more often? How long do you wait for a reply? Use those results to decide whether to switch frameworks.
 
 <details markdown="1">
-<summary>Expand advanced tool patterns</summary>
+<summary>What if there are more and more tools?</summary>
 
-- **Dynamic tool selection**: search or route to a small set of relevant tools first, then give them to the model. See [LlamaIndex tools](https://docs.llamaindex.ai/en/stable/module_guides/deploying/agents/tools/).
-- **Tool composition**: connect A's output directly to B's input, reducing unnecessary intermediate prose.
-- **Tool-augmented retrieval**: treat a retriever as a tool, then let the Agent decide the next step from the result; for the full method, go back to C2.
+- **Pick first, then hand over** (dynamic tool selection). Find the few tools the task needs, then give only those to the model. See [LlamaIndex tools](https://docs.llamaindex.ai/en/stable/module_guides/deploying/agents/tools/).
+- **Connect them directly** (tool composition). Pass A's result straight to B without asking the model in between.
+- **Treat look-up as a tool** (tool-augmented retrieval). The model decides whether to look things up, and how many times. C2 shows how.
 
-These three approaches do not necessarily require a framework. A framework's value is writing less repeated code and retaining state and traces; a raw SDK can implement them too.
+You can write all three without a framework. A framework saves repeated code and keeps progress and records for you.
 
 </details>
 
@@ -67,7 +67,7 @@ The stars are study advice, not GitHub stars. Before real use, check the version
     </tr>
   </thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Production orchestration</th><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Those who need state, checkpoints, HITL, and replayable workflows.</td><td>Maintained; MIT. A low-level runtime that requires more design work from you.</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Run the workflow</th><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Those who need state, checkpoints, HITL, and replayable workflows.</td><td>Maintained; MIT. A low-level runtime that requires more design work from you.</td></tr>
     <tr><td><a href="https://github.com/microsoft/semantic-kernel">Microsoft Semantic Kernel</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Existing .NET / Java / Python Microsoft stacks.</td><td>Maintained; MIT. Microsoft also provides guidance for migrating to Agent Framework.</td></tr>
     <tr><td><a href="https://github.com/agno-agi/agno">Agno</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Those who want to manage Agents, Teams, and Workflows with AgentOS.</td><td>Maintained; Apache-2.0. Its platform scope is broad; confirm you really need the whole stack first.</td></tr>
     <tr><td><a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>New Python / .NET Microsoft Agent projects.</td><td>Python 1.x stable; MIT. Official AutoGen and Semantic Kernel migration paths are available.</td></tr>
@@ -81,13 +81,13 @@ The stars are study advice, not GitHub stars. Before real use, check the version
     <tr><td><a href="https://github.com/strands-agents/harness-sdk">Strands Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>AWS / Bedrock teams, or those needing Python / TypeScript SDKs.</td><td>Maintained; Apache-2.0. The canonical repository moved from the old <code>sdk-python</code> to <code>harness-sdk</code>.</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Special paths</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Those comparing CodeAct and tool calling, or using the Hugging Face ecosystem.</td><td>Maintained; Apache-2.0. Model-generated code must run in isolation.</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Other styles</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Those comparing CodeAct and tool calling, or using the Hugging Face ecosystem.</td><td>Maintained; Apache-2.0. Model-generated code must run in isolation.</td></tr>
     <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>You want typed dependencies and automatic validation of structured output.</td><td>Maintained, MIT. If the city field only requires text, “Kaohsiung” passes schema validation even when you asked about Taipei. Check the content too.</td></tr>
     <tr><td><a href="https://github.com/letta-ai/letta-code">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Long sessions, cross-day memory, and persona-stable assistants.</td><td>Active source in <code>letta-code</code>, Apache-2.0. The V1 API server is retired. See C2 for memory design.</td></tr>
     <tr><td><a href="https://github.com/vercel/eve">Vercel Eve</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>TypeScript / Vercel teams that need durable workflows, sandboxes, and approvals.</td><td>Apache-2.0. Public Preview began in 2026-06. Version 1.0 became generally available on 2026-11-17. Check the upgrade guide for older projects.</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Specialized</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Document-heavy, retrieval, and knowledge workflows.</td><td>Maintained; MIT. Stronger at finding data than at arranging steps, so two stars fewer than in C2.</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Special uses</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Document-heavy, retrieval, and knowledge workflows.</td><td>Maintained; MIT. Stronger at finding data than at arranging steps, so two stars fewer than in C2.</td></tr>
     <tr><td><a href="https://github.com/agentscope-ai/agentscope">AgentScope</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Researching multi-agent systems and needing visualization and studio tools.</td><td>Maintained; Apache-2.0. Check community, deployment, and language needs first.</td></tr>
     <tr><td><a href="https://github.com/langchain-ai/langchain">LangChain</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Those who need high-level building blocks for models, retrieval, tools, and middleware.</td><td>Maintained; MIT. Complex orchestration can move down to LangGraph.</td></tr>
   </tbody>
@@ -107,15 +107,15 @@ First ask whether the work can be split. Then ask who decides the next step.
 
 <div align="center" markdown="1">
 
-| | **Workflow**: the program writes the route first | **Agent**: the model chooses the next step dynamically |
+| | **Your program picks the next step** (Workflow) | **The model picks the next step** (Agent) |
 |:---|:---|:---|
-| **One Agent** | A linear process or fixed branches | The tool loop you wrote in C1 |
-| **Multiple Agents** | Fixed roles and order | Dynamic handoffs, a supervisor, or debate |
+| **One worker** | Look it up, then write | The tool loop from C1 |
+| **Shared work** | Each does one part in a set order | Several assistants hand over as needed |
 
 </div>
 
 <details markdown="1">
-<summary>Expand the evidence and constraints</summary>
+<summary>Is sharing the work really better? What others found</summary>
 
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) recommends starting with the simplest workable approach; a framework can hide prompts and responses, so users still need to understand the underlying layer.
 - [Anthropic — Multi-agent Research System](https://www.anthropic.com/engineering/multi-agent-research-system) explains that multiple Agents suit research that goes in many directions at once. Its `90.2%` is a relative improvement on one set of research tests, not a rule for “90% of use cases.” That system used about `15×` the tokens of an ordinary chat, and this doesn’t apply to every task.
@@ -128,18 +128,18 @@ First ask whether the work can be split. Then ask who decides the next step.
 
 <div align="center" class="reader-table-picker" markdown="1">
 
-| Pattern | One-line shape | Good for | Watch first |
+| Way to share | How it works | Good for | Watch first |
 |:---|:---|:---|:---|
-| **Routing / Handoff** | A decides, then passes work to B | Support triage and expert escalation | Handoff data and permissions |
-| **Sequential** | B starts only after A finishes | Processes with a fixed order | An earlier error propagates forward |
-| **Parallel** | Several pieces run at the same time | Independent searches or checks | The slowest branch and merge rules |
-| **Supervisor–Worker** | One supervisor assigns several workers | Breaking down and consolidating a large task | The supervisor may become a bottleneck |
-| **Debate / Peer Review** | Several roles critique one another | High-risk decisions and double-checking | More roles do not make facts true |
+| **Hand over** (Routing / Handoff) | A looks at it, then passes it to B | Sorting support requests, calling in an expert | Which data and permissions go along |
+| **Relay** (Sequential) | B starts when A is done | Work with a fixed order | An early mistake carries through |
+| **At the same time** (Parallel) | Several pieces run together | Separate searches or checks | You wait for the slowest, and someone must merge |
+| **A lead assigns** (Supervisor–Worker) | One splits the work, several do it | Big tasks to break up and combine | Everything goes through the lead |
+| **Check each other** (Debate / Peer Review) | Roles take turns criticizing | Decisions where a mistake is costly | More roles do not make it true |
 
 </div>
 
 <details markdown="1">
-<summary>Expand patterns, papers, and the Claude Code comparison</summary>
+<summary>Documents and papers for each way</summary>
 
 - Routing / Handoff: [OpenAI Agents SDK handoffs](https://openai.github.io/openai-agents-python/handoffs/) is the current official entry point. [OpenAI Swarm](https://github.com/openai/swarm) remains only for educational source reading; OpenAI recommends migrating production use to the Agents SDK.
 - Sequential / Supervisor–Worker: [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) can make nodes, edges, state, and checkpoints explicit.
@@ -154,19 +154,37 @@ First ask whether the work can be split. Then ask who decides the next step.
 
 With these services, the provider runs the assistant and stores the conversation. You still decide which tools it gets and what needs approval, and you still test it yourself.
 
-- **Optional official docs**: [OpenAI Responses Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) is in Beta for GPT-6.3 Astra, GPT-6.2 Astra and Sol, GPT-6.1 Sol, and all GPT-5.6 models. The model delegates to subagents with separate contexts. They share the request's model and tools; this is not SDK manager / handoff orchestration.
-- `max_concurrent_subagents` defaults to 3 active subagents across the tree and excludes the root. Concurrency settings, total agents, and tree depth have no fixed cap; delegation can add tokens. `max_tool_calls`, `reasoning.summary`, and `/responses/compact` are unsupported; server-side automatic compaction runs independently for each Agent.
-- The API executes hosted collaboration; your application executes custom function calls. Separate contexts do not isolate tool permissions: the application must still approve sensitive tools and enforce budgets and stop conditions.
+<div align="center" markdown="1">
 
-<small>Responses Multi-agent models checked · 2026-12-16 UTC</small>
+| Service | What it does for you | Know first |
+|:---|:---|:---|
+| [OpenAI Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview) | Runs the assistant in the cloud and handles sessions and recovery | Still under `beta` in the SDK, billed at API rates |
+| [OpenAI Responses Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) | The model splits work among subagents | Beta, and splitting can add tokens |
+| [Google Managed Agents](https://aistudio.google.com/docs/antigravity-agent#model-selection) | Works in a Linux sandbox that Google manages | Public Preview, with open network access by default |
 
-- [Google Managed Agents](https://aistudio.google.com/docs/antigravity-agent#model-selection) offers Antigravity in Public Preview. This is the cloud agent you call from code. `antigravity-preview-09-2026` defaults to Gemini 4 Hydrogen. It works in a Google-managed Linux sandbox and can read files from earlier turns. It can run code, call custom functions and connect to remote MCP servers.
-- Outbound network access is unrestricted by default; set an allowlist and minimal tool permissions. Search and URL fetching do not imply GUI browser control; `computer_use` is unsupported. A sandbox still needs this chapter's Evals, approval, and recovery.
-- Google's docs describe referencing secrets by managed credential ID: the egress proxy injects them without exposing them in the sandbox. An Agent can use the full scope of a supplied credential; grant only the minimum scope needed.
-- The [OpenAI Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview) is also a vendor-hosted cloud agent. OpenAI handles sessions, compaction (shortening a long conversation) and recovery after an interruption. You choose the tools and where the work runs. It still sits under `beta` in the SDK, and model use is billed at API rates.
+</div>
+
+**OpenAI Agents API**
+
+- OpenAI handles sessions, compaction (shortening a long conversation) and recovery after an interruption. You choose the tools and where the work runs.
 - To keep going until the work passes, see [Outcomes](https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes). When the main agent finishes, a separate evaluator checks the work against your criteria and sends it back if it falls short. `max_iterations` caps the number of checks, from 1 to 10. Setting it to 1 gives feedback without a redo.
 
-<small>OpenAI Agents API checked · 2026-12-26 UTC · not run</small>
+**OpenAI Responses Multi-agent**
+
+- It supports GPT-6.3 Astra, GPT-6.2 Astra and Sol, GPT-6.1 Sol, and all GPT-5.6 models.
+- Each subagent has its own conversation, but all share one model and one set of tools. Separate conversations do not mean separate permissions. Your program must still stop and ask before a sensitive tool runs.
+- `max_concurrent_subagents` defaults to 3 at a time, not counting the main one. There is no fixed cap on the total or the depth, so set your own stop conditions.
+- `max_tool_calls`, `reasoning.summary` and `/responses/compact` are not supported. Each agent compacts its own long conversation automatically.
+- The API runs the teamwork. Functions you wrote still run in your own program.
+
+**Google Managed Agents**
+
+- This is the cloud agent you call from code. `antigravity-preview-09-2026` defaults to Gemini 4 Hydrogen, and it can read files from earlier turns.
+- It can run code, call custom functions and connect to remote MCP servers. It can search and read URLs, but it does not operate a browser window. `computer_use` is not supported yet.
+- Set which sites it may reach (an allowlist) and give it the fewest tools it needs. A sandbox does not replace tests, approval and recovery.
+- Secrets are referenced by a managed credential ID, so the sandbox never sees them. The agent can still use everything that credential allows, so hand over only the narrowest one.
+
+<small>OpenAI Agents API checked · 2026-12-26 UTC, the others · 2026-12-16 UTC · documents only, not run</small>
 
 <a id="production-checklist"></a>
 ## Checklist before launch
@@ -201,7 +219,7 @@ A model can think, but it cannot read files, send email, or save progress by its
 | **2. Tool / Permission boundary** | Give it only the keys it needs | Which tools may read, write, or delete? Before dispatching a Subagent, see [the three checks in 5.5 of B3](coding-agent-reference.en.md#subagent-preflight-checks). |
 | **3. Context / State / Checkpoint** | Save where it is now | Can it resume from the correct point? |
 | **4. Retry / Recovery / Idempotency** | Try again without charging twice | Could a retry repeat an email, payment, or database write? |
-| **5. Guardrail / Human approval** | Ask an adult before a risky action | Which actions always require approval? |
+| **5. Guardrail / Human approval** | Ask a person before a risky action | Which actions always require approval? |
 | **6. Telemetry / Observability** | Put a clear window on the system | Can we see traces, errors, latency, and tokens? |
 | **7. Eval harness** | Retake the test after every change | Are cases, scoring rules, and failure thresholds fixed? |
 | **8. Cost / Latency budget** | Decide the money and time limit first | Above budget, should it stop, downgrade, or queue? |
@@ -209,7 +227,7 @@ A model can think, but it cannot read files, send email, or save progress by its
 </div>
 
 <details markdown="1">
-<summary>🔧 Expand: feedback, recovery, and cost details</summary>
+<summary>What else to watch when you build it</summary>
 
 - Write tool errors as feedback an Agent can understand, not only a long stack trace.
 - Keep the grader separate from the worker when possible. Do not ask only, “How good was your own work?”
@@ -261,7 +279,7 @@ You will also meet these words when comparing two versions.
 
 <div align="center" markdown="1">
 
-| Term | Plain-language meaning | How this chapter uses it |
+| Term | Plain-language meaning | How to use it |
 |:---|:---|:---|
 | **Trial** | One actual attempt at one case | Run a case more than once when model output can vary |
 | **Baseline** | Measure before changing anything | Gives old and new versions the same starting point |
@@ -295,7 +313,7 @@ Ask five questions before trusting a score:
 **Reward hacking** means “getting the score without achieving the real goal.” It is like a child learning that pressing a bell earns candy, then pressing the bell repeatedly instead of doing the assigned task.
 
 <details markdown="1">
-<summary>📊 Expand: useful Benchmarks and production evaluation</summary>
+<summary>Which benchmarks are there, and what to record before comparing</summary>
 
 - [SWE-bench](https://www.swebench.com/): real software issues.
 - [Terminal-Bench](https://www.tbench.ai/): terminal tasks; use the official entry point to select a dataset and the [Harbor](https://docs.harborframework.com/) execution setup. The [1.x repository](https://github.com/harbor-framework/terminal-bench-1) is a legacy entry point for reproducing older results.
@@ -341,9 +359,7 @@ Do not copy one SOTA score into the page as a permanent fact. Release decisions 
 
 Loop Engineering **is not the next Harness product generation and does not automatically replace a Harness**. Anthropic’s Harness already includes the loop that calls the model and routes tools. IBM’s Loop Engineering is broader and also covers goals, checks, subagents and persistent state. Sources draw the line differently, so remember what each part is responsible for. Sources: [IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering) and [Anthropic — Managed Agents](https://www.anthropic.com/engineering/managed-agents).
 
-- [IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering)
-- [Anthropic — Agent harness and eval](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
-- [Microsoft Agent Framework — graph-based workflows](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution)
+To draw the steps as a graph, see [Microsoft Agent Framework — graph-based workflows](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution).
 
 </details>
 
@@ -353,21 +369,21 @@ Loop Engineering **is not the next Harness product generation and does not autom
 - **Sent without approval?** Trace the missed step in [Google’s Agent Development Kit (ADK) example](https://adk.dev/evaluate/).
 - **Retesting?** Rerun the same cases with [promptfoo](https://github.com/promptfoo/promptfoo).
 
-Ratings differ from GitHub stars. Compare OpenAI Responses Multi-agent and Google Antigravity after a single-Agent baseline. Their ratings reflect documented teaching value and they haven't been run against live APIs.
+Ratings are reading advice, not GitHub stars. OpenAI Responses Multi-agent and Google Antigravity were rated from their documents and not run. Get one assistant working first, then compare them with it.
 
 <table align="center">
   <thead>
     <tr><th scope="col">Category</th><th scope="col">Project / document</th><th scope="col">Teaching fit</th><th scope="col">Best for</th><th scope="col">Know this first</th></tr>
   </thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Orchestration / Workflow</th><td><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic — Building Effective Agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Learn simple workflows before Agents</td><td>A design guide, not a deployable framework</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Workflow</th><td><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic — Building Effective Agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Learn simple workflows before Agents</td><td>A design guide, not a deployable framework</td></tr>
     <tr><td><a href="https://openai.github.io/openai-agents-python/multi_agent/">OpenAI Agents SDK orchestration</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Compare manager and handoff patterns</td><td>Examples center on OpenAI Agents SDK</td></tr>
     <tr><td><a href="https://developers.openai.com/api/docs/guides/responses-multi-agent">OpenAI Responses Multi-agent (official docs)</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Readers with a single-Agent baseline: model-directed independent tasks</td><td>Beta; separate contexts, shared model/tools; differs from SDK manager / handoff</td></tr>
     <tr><td><a href="https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/">Microsoft Agent Framework orchestrations</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Sequence, concurrency, handoff, group chat, and approval</td><td>Confirm current package version and preview status</td></tr>
     <tr><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>State, checkpointing, and human-in-the-loop</td><td>More abstraction than a first Agent needs</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Eval / Observability</th><td><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic — Develop tests and evaluations</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Define success criteria and graders</td><td>You must supply cases that represent real work</td></tr>
+    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Tests and records</th><td><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic — Develop tests and evaluations</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Define success criteria and graders</td><td>You must supply cases that represent real work</td></tr>
     <tr><td><a href="https://github.com/promptfoo/promptfoo">promptfoo</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Put Evals in CI</td><td>A config file cannot replace a good rubric</td></tr>
     <tr><td><a href="https://pypi.org/project/autoevals/">AutoEvals</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Compare a rule that checks text with a model-based grader</td><td>MIT. Some graders call a model; check the cost.</td></tr>
     <tr><td><a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry · Traces</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Follow one request through its individual steps.</td><td>Available fields vary by tool.</td></tr>
@@ -376,7 +392,7 @@ Ratings differ from GitHub stars. Compare OpenAI Responses Multi-agent and Googl
      <tr><td><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic — Demystifying evals for AI agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Check Outcome, Trajectory, and graders together</td><td>Build cases from your own real work and failures</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Harness / Sandbox / Deploy</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK Python</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Read tool loops, permissions, and subagent code</td><td>Centers on the Claude runtime</td></tr>
+    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Release and isolation</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK Python</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Read tool loops, permissions, and subagent code</td><td>Centers on the Claude runtime</td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/antigravity-agent">Google Antigravity (official docs)</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Readers with a single-Agent baseline can see how files persist in a sandbox.</td><td>Public Preview. Limit network and tool access.</td></tr>
     <tr><td><a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Read a plugin-based harness architecture</td><td>Developer preview; breaking changes are possible</td></tr>
      <tr><td><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/">OpenAI Agents SDK — Human-in-the-loop</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Pause sensitive tools, save RunState, and resume</td><td>Saved state may contain context and runtime metadata; manage it as sensitive data</td></tr>
@@ -385,7 +401,7 @@ Ratings differ from GitHub stars. Compare OpenAI Responses Multi-agent and Googl
     <tr><td><a href="https://github.com/bentoml/BentoML">BentoML</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Package an application as a service and container</td><td>A deployment framework does not add Evals or Guardrails for you</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Multi-Agent Cases</th><td><a href="https://github.com/crewAIInc/crewAI">crewAI</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Understand role-based task division</td><td>More roles do not guarantee a better answer</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Teamwork examples</th><td><a href="https://github.com/crewAIInc/crewAI">crewAI</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Understand role-based task division</td><td>More roles do not guarantee a better answer</td></tr>
     <tr><td><a href="https://github.com/stablyai/orca">Orca</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Run coding Agents in isolated worktrees</td><td>A person must still review and select parallel results</td></tr>
     <tr><td><a href="https://github.com/yc-software/qm">QM</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Study team workspaces, permissions, and schedules</td><td>Organization-wide deployment is more complex than a personal CLI</td></tr>
     <tr><td><a href="https://github.com/AMAP-ML/LongHorizon-Harness">LongHorizon-Harness</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>See Manager / Executor / Auditor roles</td><td>Very new, with limited long-term maintenance history</td></tr>

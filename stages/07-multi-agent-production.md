@@ -121,11 +121,13 @@ python demo.py 3
 
 只看總分，會以為沒差。要看**是哪一題變了**。
 
-**② 看看考題長什麼樣。** 打開 `cases.json`，每題寫三件事。
+**② 看看考題長什麼樣。** 打開 `cases.json`，每題有三格。
 
+- **`問題`**　朋友可能會問的話。
 - **`要有`**　答案裡至少要出現其中一個。這是結果（Outcome）。
 - **`翻到`**　該找到哪一段公告。這是過程（Trajectory）。
-- 六題裡有兩題公告沒寫。它說「沒寫」才算對，編一個就不給分。
+
+六題裡有兩題公告沒寫。它說「沒寫」才算對，編一個就不給分。
 
 **③ 自己寫一個考官。** 把 C2 寫的程式和公告複製過來。
 
@@ -436,15 +438,15 @@ python starter_anthropic.py
 <table align="center">
   <thead><tr><th scope="col">分類</th><th scope="col">Project</th><th scope="col">推薦度</th><th scope="col">先做什麼</th><th scope="col">狀態／授權</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">出考題</th><td><a href="https://github.com/promptfoo/promptfoo">promptfoo</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>考題變多時，用它跑同一組題目，直接看比較表。</td><td>MIT</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>出考題</th><td><a href="https://github.com/promptfoo/promptfoo">promptfoo</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>考題變多時，用它跑同一組題目，直接看比較表。</td><td>MIT</td></tr>
     <tr><td><a href="https://adk.dev/evaluate/">Google ADK 的評測說明</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看它怎麼一起檢查答案和用過的工具。</td><td>官方文件，英文</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">看紀錄</th><td><a href="https://github.com/langfuse/langfuse">Langfuse</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想用網頁看每一步時看。</td><td>MIT，<code>ee/</code> 等企業目錄除外</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>看紀錄</th><td><a href="https://github.com/langfuse/langfuse">Langfuse</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想用網頁看每一步時看。</td><td>MIT，<code>ee/</code> 等企業目錄除外</td></tr>
     <tr><td><a href="https://github.com/Arize-ai/phoenix">Arize Phoenix</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想在自己電腦上看紀錄時看。</td><td>ELv2，不能拿來對外提供託管服務</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">接著做</th><td><a href="https://github.com/temporalio/sdk-python">Temporal Python SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>流程要跑好幾天、中斷也要接得回來時看。</td><td>MIT，要另外連上 Temporal 服務</td></tr>
+    <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>接著做</th><td><a href="https://github.com/temporalio/sdk-python">Temporal Python SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>流程要跑好幾天、中斷也要接得回來時看。</td><td>MIT，要另外連上 Temporal 服務</td></tr>
   </tbody>
 </table>
 </div>

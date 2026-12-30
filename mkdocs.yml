@@ -113,6 +113,7 @@ plugins:
             B2 — 守規則: B2 — Keep the rules
             B5 — 做完成: B5 — Finish it
             各家助手的功能（查閱）: What each assistant offers (look-up)
+            框架、分工與上線檢查（查閱）: Frameworks, teamwork and release checks (look-up)
             用 GitHub 一起改（選做）: Work together on GitHub (optional)
             Stage 1 — 語言模型: Stage 1 — Models
             Stage 1 — 認識語言模型: Stage 1 — Language Models
@@ -174,6 +175,7 @@ plugins:
             B2 — 守規則: B2 — 守规则
             B5 — 做完成: B5 — 做完成
             各家助手的功能（查閱）: 各家助手的功能（查阅）
+            框架、分工與上線檢查（查閱）: 框架、分工与上线检查（查阅）
             用 GitHub 一起改（選做）: 用 GitHub 一起改（选做）
             Stage 1 — 語言模型: Stage 1 — 语言模型
             Stage 1 — 認識語言模型: Stage 1 — 认识语言模型
@@ -289,6 +291,7 @@ nav:
           - Agent 記憶（選讀）: resources/agent-memory.md
       - C3 — 排流程: stages/04-agent-frameworks.md
       - C4 — Agent 上線工程：可測、可看、可停、可恢復: stages/07-multi-agent-production.md
+      - 框架、分工與上線檢查（查閱）: resources/agent-build-reference.md
       - 選修 — 操作網頁與電腦: stages/08-agent-interfaces.md
   - B、C 共用:
       - 邊界、Harness 與 Loop: stages/harness-and-loop.md

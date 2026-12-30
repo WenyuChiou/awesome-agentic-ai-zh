@@ -57,6 +57,8 @@ pages:
     path: stages/04-agent-frameworks.md
   - id: stage-07
     path: stages/07-multi-agent-production.md
+  - id: agent-build-reference
+    path: resources/agent-build-reference.md
   - id: stage-08
     path: stages/08-agent-interfaces.md
   - id: stage-07-5

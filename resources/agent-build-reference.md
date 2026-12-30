@@ -30,24 +30,24 @@ C3、C4 只用到最少的幾樣東西。這一頁把其他選擇收在一起，
 
 | 你現在的情況 | 先看什麼 | 為什麼 |
 |:---|:---|:---|
-| 一個簡單工具迴圈已經夠用 | Raw SDK／C1 寫法 | 最透明、最容易除錯 |
+| 一個工具迴圈就夠用 | 不用框架，照 C1 寫 | 最好懂，出錯也最好找 |
 | 要畫出分支、存進度、等人確認 | **LangGraph** | 每一步都由你安排，控制清楚 |
 | 要快速做角色式雛形 | **CrewAI** | Agent、Task、Crew 容易上手；Flows 也能存進度、等人回覆 |
-| 已使用 OpenAI 生態、需要 handoff 與 tracing | **OpenAI Agents SDK** | 需要在工作目錄中操作檔案時，再看 Sandbox Agents |
-| Python／.NET 的 Microsoft 團隊 | **Microsoft Agent Framework** | 已 stable，並有 AutoGen／Semantic Kernel 遷移指南 |
+| 平常用 OpenAI，想讓助手互相交接 | **OpenAI Agents SDK** | 交接和追蹤紀錄都有。要在資料夾裡改檔案，再看 Sandbox Agents |
+| 平常用 .NET 或 Microsoft 工具 | **Microsoft Agent Framework** | 已有正式版，也教你從 AutoGen、Semantic Kernel 搬過來 |
 
 </div>
 
 用 Ollama 練習時，先選 LangGraph 或 CrewAI。工具變多後，用同一組題目再測一次，看看上下文多占了多少空間、模型是不是更常選錯工具、回答要等多久。再根據結果決定要不要換框架。
 
 <details markdown="1">
-<summary>展開進階 tool patterns</summary>
+<summary>工具越來越多，有哪些做法？</summary>
 
-- **Dynamic tool selection**：先搜尋或路由出少量相關工具，再交給模型。可看 [LlamaIndex tools](https://docs.llamaindex.ai/en/stable/module_guides/deploying/agents/tools/)。
-- **Tool composition**：把 A 的輸出直接接到 B 的輸入，減少不必要的中間文字。
-- **Tool-augmented retrieval**：把 retriever 當工具，再讓 Agent 根據結果決定下一步；完整做法回看 C2。
+- **先挑再給**（Dynamic tool selection）　先找出用得到的幾個工具，再交給模型。可看 [LlamaIndex tools](https://docs.llamaindex.ai/en/stable/module_guides/deploying/agents/tools/)。
+- **直接接起來**（Tool composition）　A 的結果直接交給 B，中間不用再問模型。
+- **把查資料當成工具**（Tool-augmented retrieval）　讓模型自己決定要不要查、查幾次。做法回看 C2。
 
-這三種做法不一定要用 framework。Framework 的價值是少寫重複程式、留下 state 與 trace；raw SDK 也能實作。
+這三種不用框架也寫得出來。框架幫你少寫重複的程式，也順便留下進度和紀錄。
 
 </details>
 
@@ -67,7 +67,7 @@ C3、C4 只用到最少的幾樣東西。這一頁把其他選擇收在一起，
     </tr>
   </thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Production orchestration</th><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>要 state、checkpoint、HITL 與可重播流程。</td><td>維護中；MIT。低階 runtime，需要自己做較多設計。</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">排流程</th><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>要 state、checkpoint、HITL 與可重播流程。</td><td>維護中；MIT。低階 runtime，需要自己做較多設計。</td></tr>
     <tr><td><a href="https://github.com/microsoft/semantic-kernel">Microsoft Semantic Kernel</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>既有 .NET／Java／Python Microsoft 技術棧。</td><td>維護中；MIT。Microsoft 另提供遷移到 Agent Framework 的指南。</td></tr>
     <tr><td><a href="https://github.com/agno-agi/agno">Agno</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>要把 Agent、Team、Workflow 接到 AgentOS 管理。</td><td>維護中；Apache-2.0。平台範圍大，先確認是否真的需要整套。</td></tr>
     <tr><td><a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>新建 Python／.NET Microsoft Agent 專案。</td><td>Python 1.x stable；MIT。有 AutoGen／Semantic Kernel 官方遷移路徑。</td></tr>
@@ -81,13 +81,13 @@ C3、C4 只用到最少的幾樣東西。這一頁把其他選擇收在一起，
     <tr><td><a href="https://github.com/strands-agents/harness-sdk">Strands Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>AWS／Bedrock 團隊，或需要 Python／TypeScript SDK。</td><td>維護中；Apache-2.0。canonical repo 已由舊 <code>sdk-python</code> 移到 <code>harness-sdk</code>。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">特殊路線</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想比較 CodeAct 與 tool calling，或使用 Hugging Face 生態。</td><td>維護中；Apache-2.0。模型生成 code 必須隔離執行。</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">其他寫法</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想比較 CodeAct 與 tool calling，或使用 Hugging Face 生態。</td><td>維護中；Apache-2.0。模型生成 code 必須隔離執行。</td></tr>
     <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>需要為相依項目指定型別，並自動驗證結構化輸出。</td><td>維護中，MIT。假設城市欄只要求文字，你問台北，助手填了高雄，仍能通過格式檢查（Schema 驗證）。還要核對內容。</td></tr>
     <tr><td><a href="https://github.com/letta-ai/letta-code">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>長 session、跨日記憶與 persona-stable 助手。</td><td>現行程式碼在 <code>letta-code</code>，採 Apache-2.0。舊版 V1 API 伺服器已退役。記憶設計見 C2。</td></tr>
     <tr><td><a href="https://github.com/vercel/eve">Vercel Eve</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>TypeScript／Vercel 團隊，需要 durable workflow、sandbox 與 approvals。</td><td>Apache-2.0。2026-06 開放 Public Preview，2026-11-17 正式推出 1.0。舊專案先看升級指南。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">特化</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>文件密集、retrieval 與知識工作流程。</td><td>維護中；MIT。強項是查資料，不是排流程，所以比 C2 少兩星。</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">專門用途</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>文件密集、retrieval 與知識工作流程。</td><td>維護中；MIT。強項是查資料，不是排流程，所以比 C2 少兩星。</td></tr>
     <tr><td><a href="https://github.com/agentscope-ai/agentscope">AgentScope</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>研究多 Agent、需要視覺化與 studio 工具。</td><td>維護中；Apache-2.0。先確認社群、部署與語言需求。</td></tr>
     <tr><td><a href="https://github.com/langchain-ai/langchain">LangChain</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>要模型、retrieval、tool 與 middleware 的高階積木。</td><td>維護中；MIT。複雜 orchestration 可下沉到 LangGraph。</td></tr>
   </tbody>
@@ -107,15 +107,15 @@ C3、C4 只用到最少的幾樣東西。這一頁把其他選擇收在一起，
 
 <div align="center" markdown="1">
 
-| | **Workflow**：程式先寫好路線 | **Agent**：模型動態選下一步 |
+| | **程式決定下一步**（Workflow） | **模型決定下一步**（Agent） |
 |:---|:---|:---|
-| **一個 Agent** | 線性流程或固定分支 | C1 寫過的工具迴圈 |
-| **多個 Agent** | 固定角色與順序 | 動態 handoff、supervisor 或辯論 |
+| **一個做** | 先查資料，再寫稿 | C1 寫過的工具迴圈 |
+| **分工做** | 各做一段，先後排好 | 幾個助手，看情況交接 |
 
 </div>
 
 <details markdown="1">
-<summary>展開 Anthropic／Cognition 證據與成本限制</summary>
+<summary>分工真的比較好嗎？別人試過的結果</summary>
 
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) 建議先從最簡單、做得到的方案開始。框架可能遮住你送出的提示詞和收到的回答，所以底下怎麼跑還是要懂。
 - [Anthropic — Multi-agent Research System](https://www.anthropic.com/engineering/multi-agent-research-system) 說明多個 Agent 適合同時查很多方向的研究。文中的 `90.2%` 是某一組研究測試的相對提升，不是「九成情況都適用」。這套系統用掉的 tokens 約是一般聊天的 `15×`，也不能套到所有任務。
@@ -128,18 +128,18 @@ C3、C4 只用到最少的幾樣東西。這一頁把其他選擇收在一起，
 
 <div align="center" class="reader-table-picker" markdown="1">
 
-| Pattern | 一句話形狀 | 適合什麼 | 先注意什麼 |
+| 分工方式 | 怎麼做 | 適合什麼 | 先注意什麼 |
 |:---|:---|:---|:---|
-| **Routing／Handoff** | A 判斷後交給 B | 客服分類、專家轉接 | 交接資料與權限 |
-| **Sequential** | A 做完才輪到 B | 有固定先後的流程 | 前一步錯誤會往後傳 |
-| **Parallel** | 多份工作同時做 | 可獨立搜尋或檢查 | 最慢分支與合併規則 |
-| **Supervisor–Worker** | 一位主管分派多位工作者 | 大任務拆解與彙整 | 主管可能成為瓶頸 |
-| **Debate／Peer Review** | 多個角色互相批評 | 高風險判斷與複查 | 角色多不等於事實正確 |
+| **轉交**（Routing／Handoff） | A 看過後，交給 B | 客服分類、轉給專家 | 交接時要給哪些資料和權限 |
+| **接力**（Sequential） | A 做完，才輪到 B | 有固定先後的事 | 前面錯了，後面跟著錯 |
+| **同時做**（Parallel） | 好幾份一起跑 | 各查各的、各檢查各的 | 要等最慢的那份，最後誰來合併 |
+| **主管分派**（Supervisor–Worker） | 一位分工作，好幾位去做 | 大任務拆開再彙整 | 全都要經過主管，容易塞住 |
+| **互相挑錯**（Debate／Peer Review） | 幾個角色輪流批評 | 錯了代價很高的判斷 | 角色多，不等於講的是真的 |
 
 </div>
 
 <details markdown="1">
-<summary>展開完整 pattern、論文與 Claude Code subagent 對照</summary>
+<summary>想看每一種的文件和論文</summary>
 
 - Routing／Handoff：[OpenAI Agents SDK handoffs](https://openai.github.io/openai-agents-python/handoffs/) 是現行官方入口。[OpenAI Swarm](https://github.com/openai/swarm) 只保留作為教育用 source reading；官方已建議 production 遷移到 Agents SDK。
 - Sequential／Supervisor–Worker：[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) 可以把 node、edge、state 與 checkpoint 明確畫出。
@@ -154,19 +154,37 @@ C3、C4 只用到最少的幾樣東西。這一頁把其他選擇收在一起，
 
 下面這些服務，由廠商幫你跑助手、保存對話。你還是要自己決定給它哪些工具、哪些事要先問人，也要自己測過。
 
-- **選修官方文件**：[OpenAI Responses Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) 仍是 Beta。支援 GPT-6.3 Astra、GPT-6.2 Astra／Sol 與 GPT-6.1 Sol。也支援所有 GPT-5.6 模型。模型自行分派 subagent；它們有各自 context，但共用請求的模型與工具。這不等於 SDK 的 manager／handoff。
-- `max_concurrent_subagents` 預設為 3，計算整棵樹的活躍 subagent，不含 root。並行設定、總數與樹深沒有固定上限；分工可能增加 token。`max_tool_calls` 不支援。`reasoning.summary` 與 `/responses/compact` 也不支援。各 Agent 改用獨立的 server-side 自動 compaction。
-- Hosted collaboration 由 API 執行；自訂 function call 仍由應用程式執行。Context 分開不代表工具權限隔離；應用程式仍須核准敏感工具，並限制成本與停止條件。
+<div align="center" markdown="1">
 
-<small>Responses Multi-agent 支援型號查核 · 2026-12-16 UTC</small>
+| 服務 | 它幫你做什麼 | 先知道 |
+|:---|:---|:---|
+| [OpenAI Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview) | 在雲端跑助手，管對話和中斷後的復原 | SDK 裡還放在 `beta`，照 API 費率計費 |
+| [OpenAI Responses Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) | 模型自己把工作分給子助手 | Beta，分工可能多花 tokens |
+| [Google Managed Agents](https://aistudio.google.com/docs/antigravity-agent#model-selection) | 在 Google 管理的 Linux 隔離環境裡做事 | Public Preview，網路預設沒有限制 |
 
-- [Google Managed Agents](https://aistudio.google.com/docs/antigravity-agent#model-selection) 的 Antigravity 是 Public Preview。這裡說的是透過程式呼叫的雲端助手。`antigravity-preview-09-2026` 預設用 Gemini 4 Hydrogen。助手在 Google 管理的 Linux 隔離環境工作，下一輪還能讀到先前的檔案。它能執行程式、呼叫自訂函式，也能連接遠端 MCP 伺服器。
-- 網路預設不限對外連線；先設 allowlist 與最小工具權限。搜尋與 URL 擷取不代表 GUI 瀏覽器控制；目前 `computer_use` 不支援。Sandbox 也不能取代本章的 Eval、核准與復原。
-- Google 文件說明：以 managed credential ID 引用秘密。Egress proxy 注入秘密，不暴露在 sandbox。Agent 能使用所提供 credential 的完整權限範圍；只授予任務需要的最小範圍。
-- [OpenAI Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview) 也是廠商代管的雲端助手。對話紀錄、太長時的壓縮、中斷後的復原都由 OpenAI 處理，你決定給哪些工具、在哪裡執行。SDK 裡還放在 `beta`，模型照 API 費率計費。
+</div>
+
+**OpenAI Agents API**
+
+- 對話紀錄、太長時的壓縮、中斷後的復原都由 OpenAI 處理。你決定給哪些工具、在哪裡執行。
 - 想讓它做到合格才停，看 [Outcomes](https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes)。主助手做完，另一個評審照你寫的標準檢查，沒過就退回去改。`max_iterations` 設最多檢查幾次，可以填 1 到 10。填 1 只給意見，不會重做。
 
-<small>OpenAI Agents API 查核 · 2026-12-26 UTC · 未實測</small>
+**OpenAI Responses Multi-agent**
+
+- 支援 GPT-6.3 Astra、GPT-6.2 Astra／Sol、GPT-6.1 Sol，以及所有 GPT-5.6 模型。
+- 子助手各有自己的對話，但共用同一個模型和同一組工具。對話分開，不代表權限也分開，敏感的工具還是要由你的程式先擋下來問人。
+- `max_concurrent_subagents` 預設同時跑 3 個，不含主助手。總數和層數沒有固定上限，要自己設停止條件。
+- 不支援 `max_tool_calls`、`reasoning.summary` 和 `/responses/compact`。對話太長時，每個助手會各自自動壓縮。
+- 分工由 API 執行，你自己寫的函式還是在你的程式裡執行。
+
+**Google Managed Agents**
+
+- 這裡說的是用程式呼叫的雲端助手。`antigravity-preview-09-2026` 預設用 Gemini 4 Hydrogen，下一輪還能讀到先前的檔案。
+- 它能執行程式、呼叫自訂函式，也能連接遠端 MCP 伺服器。它會搜尋和讀網址，但不會操作瀏覽器畫面，目前不支援 `computer_use`。
+- 先設好能連哪些網站（allowlist）和最少的工具權限。隔離環境不能取代考題、核准和復原。
+- 密碼用代號（managed credential ID）引用，隔離環境裡看不到內容。不過助手能用到那把金鑰的全部權限，所以只給最小範圍的金鑰。
+
+<small>OpenAI Agents API 查核 · 2026-12-26 UTC，其餘 · 2026-12-16 UTC · 只看文件，沒有實測</small>
 
 <a id="production-checklist"></a>
 ## 上線前的檢查表
@@ -201,7 +219,7 @@ C3、C4 只用到最少的幾樣東西。這一頁把其他選擇收在一起，
 | **2. Tool／Permission boundary** | 只給它需要的鑰匙 | 哪些工具能讀、能寫、能刪？派 Subagent 前見 [B3 5.5 的三個檢查](coding-agent-reference.md#subagent-preflight-checks)。 |
 | **3. Context／State／Checkpoint** | 保存它現在做到哪裡 | 中斷後能不能從正確位置繼續？ |
 | **4. Retry／Recovery／Idempotency** | 跌倒能重來，又不會重複扣款 | 重試會不會重複寄信、付款或寫資料？ |
-| **5. Guardrail／Human approval** | 危險動作先問大人 | 哪些操作一定要人按核准？ |
+| **5. Guardrail／Human approval** | 危險動作先問人 | 哪些操作一定要人按核准？ |
 | **6. Telemetry／Observability** | 裝上透明窗 | 能不能看到 trace、錯誤、延遲與 token？ |
 | **7. Eval harness** | 每次改動都重新考試 | 有固定案例、評分規則和失敗門檻嗎？ |
 | **8. Cost／Latency budget** | 先說可以花多少錢和時間 | 超過預算時要停止、降級還是排隊？ |
@@ -209,7 +227,7 @@ C3、C4 只用到最少的幾樣東西。這一頁把其他選擇收在一起，
 </div>
 
 <details markdown="1">
-<summary>🔧 展開：回饋、復原與成本的實作重點</summary>
+<summary>動手做時，還要注意什麼？</summary>
 
 - 工具錯誤要寫成 Agent 看得懂的回饋，不只丟一大串 stack trace。
 - 評分者最好和執行者分開；不要只問 Agent「你自己做得好不好」。
@@ -261,7 +279,7 @@ C4 的一題只寫了問題、要有的字和該翻到哪一段。要給更多�
 
 <div align="center" markdown="1">
 
-| 名詞 | 白話意思 | 本章怎麼用 |
+| 名詞 | 白話意思 | 怎麼用 |
 |:---|:---|:---|
 | **Trial（試跑）** | 同一題實際做一次 | 模型結果會變動時，同一個 case 要跑多次 |
 | **Baseline（基線）** | 改之前先量一次 | 提供新舊版本的比較起點 |
@@ -295,7 +313,7 @@ Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystif
 **Reward hacking（獎勵鑽漏洞）** 就是「拿到高分，卻沒有真的完成目的」。像小孩發現只要按一下鐘就有糖，於是一直按鐘，卻沒做原本的任務。
 
 <details markdown="1">
-<summary>📊 展開：可參考的 Benchmark 與 production 評測方法</summary>
+<summary>有哪些排行榜？比分數前先記什麼？</summary>
 
 - [SWE-bench](https://www.swebench.com/)：真實軟體問題。
 - [Terminal-Bench](https://www.tbench.ai/)：終端機任務；從官方入口選資料集與 [Harbor](https://docs.harborframework.com/) 執行方式。[1.x repository](https://github.com/harbor-framework/terminal-bench-1) 是舊版入口，重現舊結果時才依該版本操作。
@@ -341,9 +359,7 @@ Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystif
 
 Loop Engineering **不是 Harness 的下一代產品，也不會自動淘汰 Harness**。Anthropic 說的 Harness，本身就包含呼叫模型與路由工具的 loop。IBM 的 Loop Engineering 範圍更大，連目標、檢查、subagent 與持久狀態都算進去。各家劃分的界線不同，記住每一層負責什麼就好。來源：[IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering)、[Anthropic — Managed Agents](https://www.anthropic.com/engineering/managed-agents)。
 
-- [IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering)
-- [Anthropic — Agent harness 與 eval](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
-- [Microsoft Agent Framework — graph-based workflows](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution)
+把步驟畫成圖的做法，看 [Microsoft Agent Framework — graph-based workflows](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution)。
 
 </details>
 
@@ -353,21 +369,21 @@ Loop Engineering **不是 Harness 的下一代產品，也不會自動淘汰 Har
 - **沒等核准就寄了？** 看 [Google Agent Development Kit（ADK）範例](https://adk.dev/evaluate/)，找出漏掉的步驟。
 - **改完要重測？** 用 [promptfoo](https://github.com/promptfoo/promptfoo) 跑同一組題目。
 
-星等不是 GitHub stars。先做單 Agent 基準，再比 OpenAI Responses Multi-agent 和 Google Antigravity。兩者的三星依文件教學價值評定，未實跑 API。
+星等是閱讀建議，和 GitHub 的星數無關。OpenAI Responses Multi-agent 和 Google Antigravity 只看過文件，沒有實跑。先做好一個助手，再拿它們來比。
 
 <table align="center">
   <thead>
     <tr><th scope="col">分類</th><th scope="col">Project／文件</th><th scope="col">教學適合度</th><th scope="col">適合做什麼</th><th scope="col">先知道的限制</th></tr>
   </thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Orchestration／Workflow</th><td><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic — Building Effective Agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>先學簡單 workflow，再理解 Agent</td><td>是設計指南，不是可直接部署的框架</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">排流程</th><td><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic — Building Effective Agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>先學簡單 workflow，再理解 Agent</td><td>是設計指南，不是可直接部署的框架</td></tr>
     <tr><td><a href="https://openai.github.io/openai-agents-python/multi_agent/">OpenAI Agents SDK orchestration</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>比較 manager 與 handoff</td><td>範例以 OpenAI Agents SDK 為主</td></tr>
     <tr><td><a href="https://developers.openai.com/api/docs/guides/responses-multi-agent">OpenAI Responses Multi-agent（官方文件）</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>已完成單 Agent 者選讀：模型分派獨立任務</td><td>Beta；各自 context、共用模型與工具；不同於 SDK manager／handoff</td></tr>
     <tr><td><a href="https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/">Microsoft Agent Framework orchestrations</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>順序、平行、handoff、群聊與人工核准</td><td>先確認套件版本與目前預覽狀態</td></tr>
     <tr><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>需要 state、checkpoint 與 human-in-the-loop</td><td>抽象較多，第一個 Agent 不必從這裡開始</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Eval／Observability</th><td><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic — Develop tests and evaluations</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>建立成功標準與 grader</td><td>需自行準備代表真實工作的案例</td></tr>
+    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">考題和紀錄</th><td><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic — Develop tests and evaluations</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>建立成功標準與 grader</td><td>需自行準備代表真實工作的案例</td></tr>
     <tr><td><a href="https://github.com/promptfoo/promptfoo">promptfoo</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>把 Eval 放進 CI</td><td>設定檔不能代替好的 rubric</td></tr>
     <tr><td><a href="https://pypi.org/project/autoevals/">AutoEvals</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>比較比對文字的規則和模型評分</td><td>MIT。部分評分器會呼叫模型，需查費用。</td></tr>
     <tr><td><a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry · Traces</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>順著一次請求，找出每一步的紀錄。</td><td>各工具支援的欄位不同。</td></tr>
@@ -376,7 +392,7 @@ Loop Engineering **不是 Harness 的下一代產品，也不會自動淘汰 Har
     <tr><td><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic — Demystifying evals for AI agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>一起檢查 Outcome、Trajectory 與 grader</td><td>案例仍要從自己的真實工作與失敗建立</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Harness／Sandbox／Deploy</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK Python</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>閱讀工具迴圈、權限與 subagent 實作</td><td>以 Claude runtime 為中心</td></tr>
+    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">上線和隔離</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK Python</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>閱讀工具迴圈、權限與 subagent 實作</td><td>以 Claude runtime 為中心</td></tr>
     <tr><td><a href="https://aistudio.google.com/docs/antigravity-agent">Google Antigravity（官方文件）</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>已完成單 Agent 者可看隔離環境如何保留檔案。</td><td>Public Preview。仍需限制網路和工具權限。</td></tr>
     <tr><td><a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>閱讀 plugin-based harness 架構</td><td>Developer preview；可能有破壞性變更</td></tr>
     <tr><td><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/">OpenAI Agents SDK — Human-in-the-loop</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>暫停敏感工具、保存 RunState 並 resume</td><td>保存的 state 也可能含 context 與 runtime metadata，要按敏感資料管理</td></tr>
@@ -385,7 +401,7 @@ Loop Engineering **不是 Harness 的下一代產品，也不會自動淘汰 Har
     <tr><td><a href="https://github.com/bentoml/BentoML">BentoML</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>把應用包成服務與容器</td><td>部署框架不會自動補齊 Eval 和 Guardrail</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Multi-Agent 案例</th><td><a href="https://github.com/crewAIInc/crewAI">crewAI</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>理解角色式任務分工</td><td>角色多不等於答案一定更好</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">分工的例子</th><td><a href="https://github.com/crewAIInc/crewAI">crewAI</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>理解角色式任務分工</td><td>角色多不等於答案一定更好</td></tr>
     <tr><td><a href="https://github.com/stablyai/orca">Orca</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>在隔離 worktree 平行跑 coding agents</td><td>平行結果仍需要人審查與選擇</td></tr>
     <tr><td><a href="https://github.com/yc-software/qm">QM</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>觀察團隊 workspace、權限與排程</td><td>組織級部署比個人 CLI 複雜</td></tr>
     <tr><td><a href="https://github.com/AMAP-ML/LongHorizon-Harness">LongHorizon-Harness</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>看 Manager／Executor／Auditor 分工</td><td>專案很新，長期維護紀錄仍有限</td></tr>
