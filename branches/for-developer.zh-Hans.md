@@ -20,7 +20,7 @@
 
 | 你想做的事 | 走哪一条 | 从这里开始 |
 |:---|:---|:---|
-| 请助手改程序、修错、写测试 | **路线 B** | [B1 改记账本](../tracks/cli/A1-cli-intro.zh-Hans.md) |
+| 请助手改程序、修错、写测试 | **路线 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.zh-Hans.md) |
 | 让助手照团队的规则做事 | **路线 B** | [B2 存规则](../tracks/cli/A2-cli-workflow.zh-Hans.md)，再到 [B、C 共用](../stages/harness-and-loop.zh-Hans.md) |
 | 自己写一个 Agent 给别人用 | **路线 C** | [C1 工具与循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md) |
 | 只想先写好消息和文件 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |

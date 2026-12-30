@@ -75,7 +75,7 @@ You’ll find many of the examples on GitHub. [Getting started with GitHub](../r
 
 - Learn the basics in [Stage 0](../stages/00-foundations.en.md).
 - Ask an assistant to find the client’s questions in [A1](../branches/for-everyday-users.en.md#reminder-practice).
-- Start at [B1](../tracks/cli/A1-cli-intro.en.md) to edit an open-source expense tracker with a coding agent.
+- To make a small tool of your own with a coding agent, start at [B1](../tracks/cli/A1-cli-intro.en.md).
 - Connect a tool to your own agent in [C1](../stages/03-tool-use-and-hello-agent.en.md).
 - Read a longer course in Chinese or English: [Hello-Agents](https://github.com/datawhalechina/hello-agents) goes from the fundamentals to hands-on projects.
 - <a href="../index.en.md#course-map">Back to the course map</a>

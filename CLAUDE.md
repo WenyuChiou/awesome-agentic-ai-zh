@@ -25,7 +25,7 @@
 
 - The example READMEs for C1–C4 (`examples/stage-3`, `4`, `6`, `7`) include visible learning resources and a route back to their chapter
 - Main README and both locale mirrors state the roadmap position near the purpose section
-- Track B (`tracks/cli/`, `stages/05`) has no local/cloud SDK starter on purpose: its exercises use the model-free `examples/shopping-list/` kit with any coding agent
+- Track B (`tracks/cli/`, `stages/05`) has no local/cloud SDK starter on purpose: its exercises use the model-free `examples/dinner/` kit with any coding agent. `examples/ledger/` and `examples/shopping-list/` are optional second projects
 
 ## Canonical Ollama models (verified against the user's `ollama list` and the official Ollama library)
 
@@ -108,8 +108,8 @@ If unsure, ask the user to run `ollama list` and verify.
 | Public curriculum | Shared foundation (Stage 0–3), Track A (A1–A4), Track B (B1–B5), Track C (C1–C4), the two pages B and C share (`stages/harness-and-loop`, `stages/review-and-trim`), electives, four role pages, walkthrough, Capstone, Glossary, and core resource pages have Traditional Chinese, Simplified Chinese, and English routes. File names predate the station names; `stages/DESIGN.md` maps them. |
 | Reader path | In the Markdown, enrolled pages keep goals, bold core terms, required reading, rated projects/resources, exercise outcomes, and completion checks outside closed `<details>`; setup, long code, alternatives, and troubleshooting may go inside. The site build then opens the first section and shows one row for each later title, with the names of its first exercises. In Stages 0–3, which every track shares, core terms and hands-on exercises start open too. The README keeps every title, its one-line summary, and the table of shared chapters outside the `readme-fold` rows. |
 | Examples | Model-backed teaching folders keep a free local version (Ollama), an optional cloud version (Anthropic), budget guidance, and offline behavior tests unless the exercise is deliberately model-free. |
-| B4 (`stages/05`) | The chapter contains three exercises on connecting a tool, a comparison of what five mainstream assistants offer, and 5.1–5.8 reference entrances that use Claude Code as the example; the tool-calling tutor remains the installable meta-example. |
+| Track B (`tracks/cli`, `stages/05`) | One dinner page runs through B1–B5: plan, rules, tools, workflow, then the shared chapter and the finish. B3 (`stages/05`) separates tools that read from tools that act. The comparison of five mainstream assistants and the 5.1–5.8 reference entrances moved to `resources/coding-agent-reference`; the tool-calling tutor remains the installable meta-example. Git, pull requests and CI are optional in `tracks/cli/shopping-list-lab` and `tracks/cli/github-lab`. |
 | C2 (`stages/06`) | The reader path, advanced RAG/Memory pages, isolated collections, chunk-overlap guard, persistent memory, and offline behavior tests are present. Live model output quality is not claimed. |
 | C4 (`stages/07`) | The main order is Eval → Observability → Approval/Recovery → Deploy; Multi-Agent remains optional. Six example folders cover the production mechanics. |
-| Automated checks | On 2026-12-24, 89 `scripts/test_*.py` modules collect 2,688 tests. Counts are a dated observation; CI and `pytest --collect-only` are the current source of truth. |
+| Automated checks | On 2026-12-30, 94 `scripts/test_*.py` modules collect 2,912 tests. Counts are a dated observation; CI and `pytest --collect-only` are the current source of truth. |
 | Merge gate | `Required / pr-gate` is the stable required check. A green machine gate does not replace maintainer review. |

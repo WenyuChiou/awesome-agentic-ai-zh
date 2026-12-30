@@ -84,10 +84,10 @@ def test_every_picture_slides_sideways_on_a_phone_with_a_hint_in_its_language() 
     assert "overflow-x: auto" in phone and "width: 34rem" in phone
 
 
-def test_ledger_overviews_fit_on_phones_without_a_misleading_swipe_hint() -> None:
+def test_track_b_overviews_fit_on_phones_without_a_misleading_swipe_hint() -> None:
     for locale, label in (("zh-TW", "放大閱讀"), ("zh-Hans", "放大阅读"), ("en", "Zoom in")):
-        for name in ("roadmap", "tools", "team", "checks"):
-            src = f"../resources/diagrams/ledger-{name}.png"
+        for name in ("roadmap", "tools", "flow", "harness", "loop"):
+            src = f"../resources/diagrams/dinner-{name}.png"
             result = hooks.enhance_diagram_html(f'<p><img alt="example" src="{src}"></p>', locale=locale)
             assert f'<input type="checkbox"> {label}</label>' in result
             assert result.count(f'href="{src}"') == 2 and result.count("<img ") == 1
@@ -95,7 +95,7 @@ def test_ledger_overviews_fit_on_phones_without_a_misleading_swipe_hint() -> Non
         assert "aaz-diagram__zoom" not in hooks.enhance_diagram_html(ordinary, locale=locale)
     css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
     phone = css.split("Phones: keep the words readable", 1)[1].split("\n}\n", 1)[0]
-    selector = '.aaz-diagram__image-link[href*="/diagrams/ledger-"]'
+    selector = '.aaz-diagram__image-link[href*="/diagrams/dinner-"]'
     assert selector + " img { width: 100%; }" in phone
     assert selector + " + .aaz-diagram__caption .aaz-diagram__swipe" in phone
     assert ".aaz-diagram__zoom:has(input:checked) + .aaz-diagram__image-link img" in phone

@@ -47,15 +47,15 @@
 <a id="路線-b--用-coding-agent-開發"></a>
 ## 路線 B · 用 Coding Agent
 
-從 B1 開始，跟助手一起改同一個開源離線記帳本。Git 和 Python 都是選做。
+從 B1 開始，跟助手一起做同一個約飯網頁。Git 是選做。
 
-- [ ] **[B1](tracks/cli/A1-cli-intro.md)** 我能還原助手改的錯字。記帳本裡的三筆餐費合計 360 元，可報帳 210 元。
-- [ ] **[B2](tracks/cli/A2-cli-workflow.md)** 我把退款記成負數，用 `check-ledger` 這個 Skill 核對分類、淨支出和可報帳金額。
-- [ ] **[B3](stages/05-claude-code-ecosystem.md)** 我先預覽模擬帳單，確認後才匯入 CSV 檔。再匯入一次，沒有重複入帳。唯讀 MCP 連接選做。
-- [ ] **[B4](tracks/cli/code-and-test.md)** 我用記帳明細算出當月總額，和月報核對。也可以請兩個助手分頭查。
-- [ ] **[B、C 共用](stages/harness-and-loop.md)** 我知道助手能改哪些檔案、什麼時候要先問我，試幾次該停。
+- [ ] **[B1](tracks/cli/A1-cli-intro.md)** 我請助手問完問題，做出約飯網頁的草稿，也記下還缺哪三樣。
+- [ ] **[B2](tracks/cli/A2-cli-workflow.md)** 開新對話不用重講，它也知道沒回覆不算有空。草稿的三個缺口都補好了，還有一個核對用的 Skill。
+- [ ] **[B3](stages/05-claude-code-ecosystem.md)** 我匯入 `replies.csv`，看到 4、7、6 人。助手讀資料時，沒有照著備註裡的話去改。自己設 MCP 連線選做。
+- [ ] **[B4](tracks/cli/code-and-test.md)** 我交代一次，它就把回覆做成通知草稿。遇到同票，它會停下來問我。
+- [ ] **[B、C 共用](stages/harness-and-loop.md)** 我知道助手能改哪些檔案，也看過它自己檢查、自己改，試滿三次就停。
 - [ ] **[B、C 共用（第二頁）](stages/review-and-trim.md)** 我請另一個助手找出可能漏掉的情況，也自己核對過。
-- [ ] **[B5](tracks/cli/A3-cli-production.md)** 我換一份模擬帳單驗證結果，能備份、還原再核對，也知道分享程式時要附上授權，拿掉私人資料。GitHub 選做。
+- [ ] **[B5](tracks/cli/A3-cli-production.md)** 六題考題全部通過。朋友沒有問我，也用得起來。GitHub 選做。
 - [ ] **[操作網頁](stages/08-agent-interfaces.md)**（選修，建議在 B5 後學）我能說出助手操作瀏覽器時，哪些步驟要先問我。
 
 ---
@@ -72,7 +72,7 @@
 - [ ] **[B、C 共用](stages/harness-and-loop.md)** 我能替自己的流程寫好邊界、檢查和停下來的條件。
 - [ ] **[B、C 共用（第二頁）](stages/review-and-trim.md)** 我請另一個助手挑過錯，也試過少寫一句系統提示。
 - [ ] [**C4 — Agent 上線工程：可測、可看、可停、可恢復**](stages/07-multi-agent-production.md)　我查得到每次執行的紀錄。沒核准就不發布，重跑也不會多發一次。
-- [ ] [**B3 — 分工查資料（取自路線 B，在這裡可選做）**](stages/05-claude-code-ecosystem.md#track-b-start)　請另一個助手查資料前，我知道要先確認哪三件事。
+- [ ] [**B3 — 分工查資料（取自路線 B，在這裡可選做）**](resources/coding-agent-reference.md#track-b-start)　請另一個助手查資料前，我知道要先確認哪三件事。
 - [ ] [**進階設計（選修，B、C 共用）**](stages/07.5-advanced-agentic-concepts.md)　我能說出多加一道檢查值不值得。
 - [ ] [**操作網頁與電腦（選修）**](stages/08-agent-interfaces.md)　我知道哪些網頁操作要先問我，也看得懂執行紀錄。
 

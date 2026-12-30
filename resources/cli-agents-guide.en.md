@@ -2,7 +2,7 @@
 
 # CLI agents guide
 
-> [← Back to the main route](../README.en.md) · [B1: Edit the expense tracker](../tracks/cli/A1-cli-intro.en.md)
+> [← Back to the main route](../README.en.md) · [B1: Plan it](../tracks/cli/A1-cli-intro.en.md)
 
 Compare 11 command-line tools (CLIs) by task. Check the official docs for supported providers, sign-in options and permissions.
 
@@ -130,11 +130,11 @@ A line in a rules file is only a reminder, and the assistant may miss it. To rea
 <a id="return-to-track-a"></a>
 ## Return to Track B
 
-- [B1](../tracks/cli/A1-cli-intro.en.md) Edit the tracker
-- [B2](../tracks/cli/A2-cli-workflow.en.md) Refunds and skills
-- [B3](../stages/05-claude-code-ecosystem.en.md) Import statements
-- [B4](../tracks/cli/code-and-test.en.md) Monthly reports
-- [Shared by B and C](../stages/harness-and-loop.en.md) Permissions and checks
-- [B5](../tracks/cli/A3-cli-production.en.md) Backups and sharing
+- [B1](../tracks/cli/A1-cli-intro.en.md) Plan it and make a draft
+- [B2](../tracks/cli/A2-cli-workflow.en.md) Rules and Skills
+- [B3](../stages/05-claude-code-ecosystem.en.md) Connect tools
+- [B4](../tracks/cli/code-and-test.en.md) Build a workflow
+- [Shared by B and C](../stages/harness-and-loop.en.md) Automatic checks and the loop
+- [B5](../tracks/cli/A3-cli-production.en.md) Test cases and handing it over
 
 > For maintainers: tools, sign-in, prices and providers change. Recheck the official docs and update the checked-on date before editing the table. Keep it factual, with no popularity or personal ratings.

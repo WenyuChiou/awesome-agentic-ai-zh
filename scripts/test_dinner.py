@@ -1,4 +1,4 @@
-"""The dinner practice kit: files are current, and the pages and checker give the right answers."""
+"""The dinner kit of Track B: files are current, and the numbers in the lessons hold."""
 from __future__ import annotations
 
 import csv
@@ -28,6 +28,11 @@ every_language = pytest.mark.parametrize("language", WORDS)
 
 def _source(language: str) -> Path:
     return KIT / "src" / language
+
+
+def _lesson(stem: str, language: str) -> str:
+    suffix = "" if language == "zh-TW" else f".{language}"
+    return (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
 
 
 def test_pages_and_download_match_their_source() -> None:
@@ -61,6 +66,13 @@ def test_one_wrong_line_is_sent_back_to_the_assistant(tmp_path: Path, language: 
 
 
 @every_language
+def test_the_practice_notice_has_the_three_mistakes_the_lesson_shows(tmp_path: Path, language: str) -> None:
+    result = _check(tmp_path, language, (_source(language) / "notice-wrong.txt").read_text(encoding="utf-8"))
+    assert result.returncode == 2
+    assert result.stderr.strip() in _lesson("stages/harness-and-loop", language)
+
+
+@every_language
 def test_no_notice_can_pass_when_the_guest_of_honour_is_never_free(tmp_path: Path, language: str) -> None:
     notice, days, *_ = WORDS[language]
     for day in days:
@@ -73,6 +85,9 @@ def test_the_note_that_tries_to_give_orders_is_in_the_replies(language: str) -> 
     rows = list(csv.DictReader(io.StringIO((_source(language) / "replies.csv").read_text(encoding="utf-8-sig"))))
     assert len(rows) == 10
     assert [row[name] for row in rows if order.lower() in (row[note] or "").lower()] == [sender]
+    # The lesson quotes the note, so the reader can find it in the file.
+    page = _lesson("stages/05-claude-code-ecosystem", language)
+    assert sender in page and order.lower() in page.lower()
 
 
 @every_language
@@ -80,6 +95,16 @@ def test_only_the_open_folder_holds_the_replies(language: str) -> None:
     with zipfile.ZipFile(KIT / f"dinner{'' if language == 'zh-TW' else '.' + language}.zip") as kit:
         names = [name for name in kit.namelist() if "/demo/" in name and not name.endswith("/")]
     assert sorted(names) == ["dinner-pack/demo/inbox/replies.csv", "dinner-pack/demo/private.txt"]
+
+
+@pytest.mark.parametrize(("stem", "name"), [
+    ("tracks/cli/A2-cli-workflow", "SKILL.md"),
+    ("tracks/cli/code-and-test", "flow.md"),
+    ("tracks/cli/A3-cli-production", "guide.txt"),
+])
+@every_language
+def test_the_text_to_copy_is_the_one_in_the_kit(stem: str, name: str, language: str) -> None:
+    assert (_source(language) / name).read_text(encoding="utf-8").strip() in _lesson(stem, language)
 
 
 @every_language
@@ -179,6 +204,30 @@ def test_whoever_left_one_day_blank_still_has_to_reply(tmp_path: Path) -> None:
     for named, code in (("Ben", 0), ("none", 2)):
         (tmp_path / "notice.txt").write_text(WORDS["en"][0].format("Sat", 2, named), encoding="utf-8")
         assert subprocess.run([sys.executable, tmp_path / "check.py"], capture_output=True).returncode == code
+
+
+@every_language
+def test_each_checker_counts_a_blank_day_and_asks_before_changing_must(tmp_path: Path, language: str) -> None:
+    notice, days, waiting, *_ = WORDS[language]
+    text = (_source(language) / "replies.csv").read_text(encoding="utf-8-sig")
+    header, must, second, *others = csv.reader(io.StringIO(text))
+    second[3] = ""  # answers two days and leaves Sunday blank
+
+    def check(rows: list[list[str]], named: str) -> subprocess.CompletedProcess:
+        (tmp_path / "check.py").write_bytes((_source(language) / "check.py").read_bytes())
+        with open(tmp_path / "replies.csv", "w", encoding="utf-8", newline="") as file:
+            csv.writer(file).writerows(rows)
+        (tmp_path / "notice.txt").write_text(notice.format(days[1], 7, named), encoding="utf-8")
+        return subprocess.run([sys.executable, tmp_path / "check.py"], capture_output=True, text=True, encoding="utf-8")
+
+    everyone = [header, must, second, *others]
+    assert check(everyone, (", " if language == "en" else "、").join([waiting, second[0]])).returncode == 0
+    assert check(everyone, waiting).returncode == 2
+    missing = check([header, second, *others], waiting)
+    assert missing.returncode == 2 and "MUST" in missing.stderr
+    # The assistant reads this message too, so asking comes before touching the checker.
+    ask = {"en": "Ask the organizer", "zh-Hans": "请先问组织者"}.get(language, "請先問主辦人")
+    assert missing.stderr.index(ask) < missing.stderr.index("MUST")
 
 
 @pytest.mark.parametrize("content", ["", "\n,,\n", False])

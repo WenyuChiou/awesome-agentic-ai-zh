@@ -46,7 +46,7 @@ def test_models_the_reader_cannot_use_yet_are_not_recommended(locale: str) -> No
 
 @pytest.mark.parametrize("locale", LOCALES)
 def test_phone_section_stays_closed_and_links_each_official_guide(locale: str) -> None:
-    text = read("tracks/cli/A3-cli-production", locale)
+    text = read("resources/coding-agent-reference", locale)
     section = text.split('<a id="from-your-phone"></a>', 1)[1].split("</details>", 1)[0]
     assert section.lstrip().startswith('<details markdown="1">')
     for url in (

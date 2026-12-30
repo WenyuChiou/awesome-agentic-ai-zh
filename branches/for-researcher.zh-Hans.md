@@ -34,7 +34,7 @@
 | 你想做的事 | 走哪一条 | 从这里开始 |
 |:---|:---|:---|
 | 找论文、做笔记 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |
-| 整理资料文件、改分析程序 | **路线 B** | [B1 改记账本](../tracks/cli/A1-cli-intro.zh-Hans.md) |
+| 整理数据文件、改分析程序 | **路线 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.zh-Hans.md) |
 | 对几百篇论文提问 | **路线 C** | [C1 工具与循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md)，再到 [C2](../stages/06-memory-rag.zh-Hans.md) |
 
 </div>

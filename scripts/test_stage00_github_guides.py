@@ -231,12 +231,12 @@ def test_stage0_explains_agents_then_checks_meal_costs(suffix, terms, bank, repo
 def test_cli_lessons_send_development_questions_to_the_right_guides(suffix: str) -> None:
     folder = ROOT / "tracks/cli"
     first = (folder / f"A1-cli-intro{suffix}.md").read_text(encoding="utf-8")
-    last = (folder / f"A3-cli-production{suffix}.md").read_text(encoding="utf-8")
+    lab = (folder / f"github-lab{suffix}.md").read_text(encoding="utf-8")
     # Terminal users must enter the practice folder before they start an assistant.
     step = first.split('<a id="permission-modes"></a>', 1)[1].split("```", 1)[0]
     assert step.index("`cd`") < step.index("`claude --permission-mode plan`")
     link = f"](../../resources/github-guide{suffix}.md)"
-    assert last.index(link) < last.index("git push -u origin main")
+    assert lab.index(link) < lab.index("git push -u origin main")
 
 
 def test_book_and_contributor_list_match_the_stage_zero_title() -> None:

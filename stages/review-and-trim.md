@@ -2,33 +2,36 @@
 
 > **繁體中文** | [简体中文](./review-and-trim.zh-Hans.md) | [English](./review-and-trim.en.md)
 
-> [← 邊界、Harness 與 Loop](harness-and-loop.md) · **路線 B、C 共用** · 下一站：[B5 核對結果](../tracks/cli/A3-cli-production.md) · [C4 上線](07-multi-agent-production.md)
+> [← 邊界、Harness 與 Loop](harness-and-loop.md) · **路線 B、C 共用** · 下一站：[B5 做完成](../tracks/cli/A3-cli-production.md) · [C4 上線](07-multi-agent-production.md)
 
 <!-- freshness: canonical=stages/review-and-trim.md; verified_on=2026-12-22; scope=agent-review,instruction-files,model-upgrades,licenses,pricing; max_age_days=90 -->
 
-**路線 B**　改完分類，再選一次同一張帳單，記帳本會保留你的選擇嗎？用 Coding Agent 開新的唯讀對話。
+**路線 B**　上一頁的 `check.py` 只看通知的前三行。寫給朋友的那段寫錯了，它會發現嗎？
+
+**先自己試一次。** 打開 `loop` 的 `notice.txt`，看下面那段。還寫著週日，它就漏掉一個錯了。已經改好，就把那段的「週六」改成「週日」，再檢查一次。前三行沒動，它還說「全部通過」。
+
+自動檢查只查得到你寫進去的項目。其他的，可以請另一個助手看。開一個新的唯讀對話，貼上這段。
 
 ```text
-只看 work/index.html
-和模擬帳單
-bills/B.csv。
-把二月待分類的 120 元
-改成交通，再選 B.csv，
-哪裡可能出錯？請給我
-一個能核對的例子。
-只查一次就停。
-不要改檔或上傳。
-沒測過的請說明。
+請只讀這兩個檔：
+replies.csv
+notice.txt
+壽星是小安。
+假設你是收到通知的人，
+哪裡會看錯或看不懂？
+每個問題都寫出
+是哪一句、為什麼。
+不要改檔。
+沒找到，就說沒找到。
 ```
 
-**自己試一次。** 編輯那筆 120 元，選「交通」並儲存，再選 B。應新增 **0 筆**，交通仍是 120，二月淨支出仍是 **180**。有出入先回[上一頁](harness-and-loop.md)核對明細。試完改回「待分類」。
+它應該指出前後的日期不一樣。改回來以後，在 [B2 的 check-dinner](../tracks/cli/A2-cli-workflow.md#shopping-skill) 加一句「通知內文的日期要和前三行一樣」，下次就會一起看。
 
-這個例子只要留在 [B2 的 check-ledger](../tracks/cli/A2-cli-workflow.md#shopping-skill)，規則檔就不用再寫一遍。
-
-到 [B5](../tracks/cli/A3-cli-production.md#ledger-b5) 試備份與還原。
+路線 B 做到這裡就可以到 [B5](../tracks/cli/A3-cli-production.md)。下面的買菜清單是選做。只想學怎麼刪規則，看[練習 2](#trim)。
 
 **路線 C** 可從[找漏掉的情況](#review)開始。
 
+<a id="dinner-review"></a>
 ## 📌 學習目標
 
 - 用新對話挑錯，再自己驗證。
@@ -36,7 +39,7 @@ bills/B.csv。
 
 ## 🚪 進入條件
 
-B 沿用記帳本。選做買菜練習才用到 Python 和 Git。沒有 Coding Agent，可把練習內容貼給聊天助手挑錯。
+路線 B 接著用上一頁的通知。選做的買菜練習才用到 Python 和 Git。沒有 Coding Agent，就把練習貼給聊天助手挑錯。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
@@ -47,19 +50,19 @@ B 沿用記帳本。選做買菜練習才用到 Python 和 Git。沒有 Coding A
 
 ## 🧩 先認識六個核心詞
 
-<div class="reader-core-terms">
+<div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">先想什麼</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<thead><tr><th scope="col" nowrap>先想什麼</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰來挑錯</th><td><strong>Agent Review（請 Agent 審查）</strong></td><td>一個助手做，另一個助手挑錯。</td><td>檢查重複匯入會不會改掉分類。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>誰來挑錯</th><td><strong>Agent Review（請 Agent 審查）</strong></td><td>一個助手做，另一個助手挑錯。</td><td>看通知裡有沒有寫錯日期。</td></tr>
 <tr><td><strong>Diff（差異）</strong></td><td>只列出哪幾行改了。</td><td>把這份交給挑錯的助手看。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">它說得準嗎</th><td><strong>誤報（False Positive）</strong></td><td>它說有錯，其實沒有。</td><td>自己試一次，沒錯就不用改。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>它說得準嗎</th><td><strong>誤報（False Positive）</strong></td><td>它說有錯，其實沒有。</td><td>自己試一次，沒錯就不用改。</td></tr>
 <tr><td><strong>漏抓（False Negative）</strong></td><td>真的有錯，它沒看到。</td><td>它說沒問題，測試還是要跑。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">規則還要嗎</th><td><strong>規則檔（AGENTS.md、CLAUDE.md）</strong></td><td>助手每次開工都會先讀的約定。</td><td>只留它自己看不出來的事。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>規則還要嗎</th><td><strong>規則檔（AGENTS.md、CLAUDE.md）</strong></td><td>助手每次開工都會先讀的約定。</td><td>只留它自己看不出來的事。</td></tr>
 <tr><td><strong>退步（Regression）</strong></td><td>改完以後，原本會的變不會了。</td><td>刪掉規則後，重做同一件事。</td></tr>
 </tbody>
 </table>
@@ -73,12 +76,13 @@ B 沿用記帳本。選做買菜練習才用到 Python 和 Git。沒有 Coding A
 2. [OpenAI：讓 AGENTS.md 精簡](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)　哪些規則可以刪？
 3. [Claude Code 團隊的審查流程](https://claude.dev/blog/solving-code-review-at-anthropic/)　讀「Layer by layer」。
 
+<a id="ledger-options"></a>
 ## 🛠 動手練習
 
 <a id="review"></a>
 ### 練習 1：測試都過了，還會哪裡錯？
 
-**選做｜買菜清單**　先看 [B4 的 Git 練習](../tracks/cli/shopping-list-lab.md#save-point)。四題都過了，還會漏買嗎？
+**選做｜買菜清單**　先看 [Git 練習](../tracks/cli/shopping-list-lab.md#save-point)。四題都過了，還會漏買嗎？
 
 **① [下載買菜清單](../examples/shopping-list/shopping-list.zip)**，在空資料夾解壓縮，把 `shopping-list` 改名為 `review-practice`，在裡面開終端機。
 
@@ -133,9 +137,9 @@ python shopping.py
 沒找到，就說沒找到。
 ```
 
-用聊天助手，或它說不能執行指令，就自己跑 `git diff`，把印出來的內容貼在後面。
+用聊天助手，或它說不能執行指令，就自己跑 `git diff`，把結果貼在後面。
 
-新對話較不受先前說法影響。即使沒找到錯，也要自己試。
+新對話比較不受前面的說法影響。沒找到錯，也建議自己試一次。
 
 **④ 自己試一次，再決定信不信。** 它可能會說「冰箱裡沒有的食材會被跳過」。把 `RECIPE` 那一行換成下面這行，加上一顆洋蔥，按儲存，再跑一次 `shopping.py`。
 
@@ -188,7 +192,7 @@ git commit -m "Buy food that is not at home"
 
 </details>
 
-優先處理會算錯的問題。**由你決定是否採用**。測試照跑，三輪還沒修好就停下來換做法。
+會算錯的先處理。**要不要照它說的改，由你決定。** 改完一樣跑測試，三輪還沒好就先停，換個做法。
 
 <details markdown="1">
 <summary>你的助手有現成的審查指令嗎？</summary>
@@ -206,7 +210,7 @@ git commit -m "Buy food that is not at home"
 - [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review)　在 Reviewers 選 Copilot。
 - [Grok Build 的 Bugbot](https://docs.grok.com/build/agents-window/bugbot)
 
-各家的方案和費用不同，打開之前先看官方文件。要讓它自動執行，先看 [B5 的風險清單](../tracks/cli/A3-cli-production.md#ai-in-ci)。
+各家的方案和費用不同，打開之前先看官方文件。要讓它自動執行，先看 [這份風險清單](../tracks/cli/github-lab.md#ai-in-ci)。
 
 <small>功能查核 · 2026-12-22 UTC · 讀過官方文件，沒有逐一實測</small>
 
@@ -255,7 +259,7 @@ git commit -m "Buy food that is not at home"
 
 - **刪**　第 1、2、3、4 條。
 - **留**　第 5、6、7 條。第 5 條考題裡也有，但這是你家的規矩，別人猜不到，留一句比較保險。第 6 條很容易漏掉：日期少了一個零，這支程式就可能比錯。
-- **搬到 Skill**　第 8 條。[B2 的「分享前檢查」](../tracks/cli/A2-cli-workflow.md#cli-6)就是這樣做的。
+- **搬到 Skill**　第 8 條。[「分享前檢查」](../tracks/cli/github-lab.md#share-check)就是這樣做的。
 - **改成權限或檢查**　第 9 條。照[上一頁的練習 1](harness-and-loop.md#boundaries) 設定。
 
 </details>
@@ -264,7 +268,7 @@ git commit -m "Buy food that is not at home"
 
 **路線 C**　第 ②、③ 步用 [C2 星光館](06-memory-rag.md#stage6-museum)的 `generate()`。每次少一句提示，重問開館時間和票價。[C4](07-multi-agent-production.md) 會教你用考卷比較。
 
-**② 回到 `shopping-list` 練習副本。** 沒有規則檔就貼上前面九條，請助手直接看這些規則。
+**② 回到練習 1 的 `review-practice`。** 沒有規則檔就貼上前面九條，請助手直接看這些規則。
 
 ```text
 請讀這個專案的規則檔，
@@ -350,7 +354,8 @@ Claude Code 的 [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#
 <tr><th scope="col">分類</th><th scope="col">Project</th><th scope="col">推薦度</th><th scope="col">適合誰</th><th scope="col">先注意什麼</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">審查</th><td><a href="https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew">claude-quickstarts：PR review crew</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>做完 C4，想自己寫一組審查 Agent</td><td>MIT 授權。要 Linux 和 API 金鑰，示範跑一次約 US$1</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">審查</th><td><a href="https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew">claude-quickstarts：PR review crew</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>做完 C4，想自己寫一組審查 Agent</td><td>MIT 授權。要 Linux 和 API 金鑰，示範跑一次約 US$1</td></tr>
+<tr><td><a href="https://github.com/google/elephant-goldfish-model">Elephant–Goldfish</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看兩個助手互相挑錯</td><td>Apache-2.0。一個寫，另一個只看成品</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">規則檔</th><td><a href="https://github.com/agentsmd/agents.md">agents.md</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想用一份規則，給好幾家助手讀</td><td>MIT 授權。先看<a href="../tracks/cli/A2-cli-workflow.md#cli-5">你的助手讀哪個檔名</a></td></tr>
@@ -368,6 +373,6 @@ Claude Code 的 [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#
 - [ ] 我在新對話請助手挑錯，也自己核對過結果。
 - [ ] 選做程式練習時，我加了第五題，並試過精簡規則後的結果。
 
-**路線 B** 到 [B5](../tracks/cli/A3-cli-production.md) 匯入 `another.csv`。另一筆同額早餐的編號不同，還原備份後二月應為 240。
+**路線 B** 到 [B5](../tracks/cli/A3-cli-production.md)，用六題考題看看網頁還準不準。
 
 **路線 C** 到 [C4](07-multi-agent-production.md)，測試助手出錯或中斷後能否安全繼續。

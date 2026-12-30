@@ -24,7 +24,7 @@ Try the first exercise on this page. To learn more after that, pick a track for 
 | Organize meeting notes, emails and weekly reports | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
 | Connect a calendar or cloud drive | **Track A** | [A2 Connections and permissions](./for-everyday-users.en.md#agent-permissions) |
 | Turn something you do every week into one workflow | **Track A** | [A3 Make a Skill](./for-everyday-users.en.md#make-a-skill), then [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow) |
-| Change many files at once, or edit a small tool | **Track B** | [B1 Edit the expense tracker](../tracks/cli/A1-cli-intro.en.md) |
+| Change many files at once, or edit a small tool | **Track B** | [B1 Plan it](../tracks/cli/A1-cli-intro.en.md) |
 | Build a tool your colleagues can use too | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md) |
 
 </div>

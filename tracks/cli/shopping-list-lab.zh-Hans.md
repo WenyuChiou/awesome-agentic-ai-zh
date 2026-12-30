@@ -2,7 +2,7 @@
 
 > [繁體中文](./shopping-list-lab.md) | **简体中文** | [English](./shopping-list-lab.en.md)
 
-这是 [B4](code-and-test.zh-Hans.md#ledger-b4) 的延伸练习。想知道程序改了一行，怎么自动检查其他地方有没有跟着出错？这里用 B1 的买菜清单练习。只想做报销工具，可以直接去 [B5](A3-cli-production.zh-Hans.md#ledger-b5)。
+这是路线 B 的选做练习。想知道程序改了一行，怎么自动检查其他地方有没有跟着出错？这里用一份买菜清单，练习 Git 和自动测试。只想做约饭网页，可以[回到 B4](code-and-test.zh-Hans.md)。
 
 ## 📌 学习目标
 
@@ -17,20 +17,20 @@
 <a id="ledger-options"></a>
 ## 选做｜想自己看懂程序改了哪里？
 
-可以[另解压一份](A1-cli-intro.zh-Hans.md)，保留原食谱。先把 `README.txt` 第 4 行改成 `python shopping.py`。
+可以[下载买菜清单](../../examples/shopping-list/shopping-list.zh-Hans.zip)，解压一份来改，保留原食谱。先把 `README.txt` 第 4 行改成 `python shopping.py`。
 
 ## 🧩 先认识五个核心词
 
-<div class="reader-core-terms">
+<div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">什么时候用</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
+<thead><tr><th scope="col" nowrap>什么时候用</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">找出哪里错</th><td><strong>Bug（程序错误）</strong></td><td>程序照着写的做，但写的不是你要的。</td><td>只数有几颗蛋，没看到期日。</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>找出哪里错</th><td><strong>Bug（程序错误）</strong></td><td>程序照着写的做，但写的不是你要的。</td><td>只数有几颗蛋，没看到期日。</td></tr>
 <tr><td><strong>测试（Test）</strong></td><td>一张考卷，题目和正确答案都先写好。</td><td>四题买菜情况，跑一行指令就对完答案。</td></tr>
 <tr><td><strong>红灯、绿灯（Fail／Pass）</strong></td><td>有一题答错就是红灯，全对才是绿灯。</td><td>一开始是红灯，修好后变绿灯。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">留一条后路</th><td><strong>Git（版本管理）</strong></td><td>像游戏的存档功能。</td><td>比对改了哪里，也能回到之前的样子。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>留一条后路</th><td><strong>Git（版本管理）</strong></td><td>像游戏的存档功能。</td><td>比对改了哪里，也能回到之前的样子。</td></tr>
 <tr><td><strong>Commit（提交）</strong></td><td>把选好的修改记成一个版本。</td><td>修改前、测试通过后各提交一次。</td></tr>
 </tbody>
 </table>
@@ -152,7 +152,7 @@ python -m unittest
 
 四题都要通过。
 
-它要执行指令时，看清楚是 `python -m unittest` 再同意。
+它要运行命令时，看清楚是 `python -m unittest` 再同意。
 
 <details markdown="1">
 <summary>没通过，怎么重试或还原？</summary>
@@ -252,10 +252,10 @@ git commit -m "Rebuy expired food"
 - **一开始就是绿灯**　文件可能改过了。重新解压一份。
 ## 🎯 精选 Projects
 
-[B1 的买菜清单](A1-cli-intro.zh-Hans.md#practice-copy) 附上完整程序和四项测试，适合第一次练习调试。
+[买菜清单](../../examples/shopping-list/shopping-list.zh-Hans.zip) 附上完整程序和四项测试，适合第一次练习调试。
 
 ## ✅ 自我检查
 
 - [ ] 四项测试都通过，而且我能说明为什么过期的蛋不能算进库存。
 
-[回到报销工具](code-and-test.zh-Hans.md#ledger-b4) · [接着做备份和还原](A3-cli-production.zh-Hans.md#ledger-b5)
+[回到 B4](code-and-test.zh-Hans.md) · [接着用 GitHub 一起改](github-lab.zh-Hans.md)

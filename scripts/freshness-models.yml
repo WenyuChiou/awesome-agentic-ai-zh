@@ -352,8 +352,19 @@ track_b2_fact_pack:
 track_b5_fact_pack:
   canonical: 'tracks/cli/A3-cli-production.md'
   verified_on: '2026-12-30'
-  scope: ['firefly-iii-license']
+  scope: ['evaluation-resources']
   official_sources:
+    demystifying_evals: 'https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents'
+    promptfoo: 'https://github.com/promptfoo/promptfoo'
+    playwright_cli: 'https://github.com/microsoft/playwright-cli'
+
+ledger_fact_pack:
+  canonical: 'examples/ledger/README.md'
+  verified_on: '2026-12-30'
+  scope: ['actual-budget-license', 'firefly-iii-license']
+  official_sources:
+    actual_budget: 'https://github.com/actualbudget/actual'
+    actual_budget_importing: 'https://actualbudget.org/docs/transactions/importing/'
     firefly_iii: 'https://github.com/firefly-iii/firefly-iii'
 
 track_a2_fact_pack:
@@ -470,6 +481,29 @@ stage04_fact_pack:
 
 stage05_fact_pack:
   canonical: 'stages/05-claude-code-ecosystem.md'
+  verified_on: '2026-12-22'
+  scope: ['connectors', 'mcp', 'security']
+  official_sources:
+    google_forms_to_sheets: 'https://support.google.com/docs/answer/2917686'
+    claude_code_mcp: 'https://code.claude.com/docs/en/mcp'
+    chatgpt_connectors: 'https://help.openai.com/en/articles/11487775-connectors-in-chatgpt'
+    codex_mcp: 'https://learn.chatgpt.com/docs/extend/mcp'
+    antigravity_mcp: 'https://antigravity.google/docs/mcp'
+    blender_connector: 'https://claude.com/connectors/blender'
+    filesystem_server: 'https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem'
+
+github_lab_fact_pack:
+  canonical: 'tracks/cli/github-lab.md'
+  verified_on: '2026-12-30'
+  scope: ['github-actions']
+  official_sources:
+    pull_requests: 'https://docs.github.com/en/pull-requests/get-started/about-pull-requests'
+    actions_secure_use: 'https://docs.github.com/en/actions/reference/security/secure-use'
+    claude_code_action: 'https://code.claude.com/docs/en/github-actions'
+    codex_action: 'https://learn.chatgpt.com/docs/github-action'
+
+coding_agent_reference_fact_pack:
+  canonical: 'resources/coding-agent-reference.md'
   verified_on: '2026-12-16'
   scope: ['claude-code', 'mcp', 'skills', 'plugins', 'subagents', 'workflows', 'agent-sdk', 'security']
   official_sources:
@@ -866,7 +900,10 @@ verified_pages:
     required_scopes: ['licenses', 'project-status', 'availability']
     max_age_days: 90
   - canonical: 'tracks/cli/A3-cli-production.md'
-    required_scopes: ['firefly-iii-license']
+    required_scopes: ['evaluation-resources']
+    max_age_days: 90
+  - canonical: 'examples/ledger/README.md'
+    required_scopes: ['actual-budget-license', 'firefly-iii-license']
     max_age_days: 90
   - canonical: 'stages/tools-and-skills.md'
     required_scopes: ['skills', 'connectors', 'mcp', 'memory', 'availability']
@@ -887,7 +924,13 @@ verified_pages:
     required_scopes: ['frameworks', 'releases', 'maintenance', 'licenses', 'security']
     max_age_days: 90
   - canonical: 'stages/05-claude-code-ecosystem.md'
+    required_scopes: ['connectors', 'mcp', 'security']
+    max_age_days: 90
+  - canonical: 'resources/coding-agent-reference.md'
     required_scopes: ['claude-code', 'mcp', 'skills', 'plugins', 'subagents', 'workflows', 'agent-sdk', 'security']
+    max_age_days: 90
+  - canonical: 'tracks/cli/github-lab.md'
+    required_scopes: ['github-actions']
     max_age_days: 90
   - canonical: 'stages/06-memory-rag.md'
     required_scopes: ['rag', 'retrieval', 'embeddings', 'vector-stores', 'memory', 'evaluation', 'project-status']

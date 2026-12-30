@@ -25,12 +25,12 @@ node scripts/build-lesson-diagrams.cjs
 | `model-lifecycle-to-agent` | Stage 1、模型訓練指南 | 模型怎麼學會，又怎麼幫你做事 |
 | `prompt-engineering-map` | Stage 2 | 交代哪四件事，再怎麼一次改一處 |
 | `dinner-workflow` | A4 | 約一次聚餐，助手做哪幾步，你決定哪一步 |
-| `ledger-roadmap` | B1 | 用開發助手逐步完成報帳工具，使用時只需瀏覽器 |
-| `ledger-tools` | B3 | 以模擬帳單區分規則、Skill 和開發時的唯讀 MCP 連線 |
-| `ledger-team` | B4 | 一人改網頁副本，另一人從一月原始明細核對 80 + 130 |
-| `ledger-checks` | B5 | 從單月核對到換月測試、同事審查和跨版本評測 |
-| `coding-agent-parts` | B3 | 什麼時候用到規則檔、Skill、MCP、Hook 等零件 |
-| `guarded-loop` | B、C 共用 | 放手之前，先畫範圍、加檢查、限制次數 |
+| `dinner-roadmap` | B1 | 同一個約飯網頁，從 B1 到 B5 每一站多了什麼 |
+| `dinner-tools` | B3 | 哪些工具拿資料，哪些工具會動手 |
+| `dinner-flow` | B4 | 約一次飯分幾步，哪些事停下來問你 |
+| `dinner-harness` | B4 | 規則、工具、流程和權限合起來是什麼 |
+| `dinner-loop` | B、C 共用 | 放手之前，先畫範圍、加檢查、限制次數 |
+| `coding-agent-parts` | 助手功能對照 | 什麼時候用到規則檔、Skill、MCP、Hook 等零件 |
 | `agent-review-loop` | B、C 共用 | 另一個助手挑錯，誰決定要不要改 |
 | `model-harness-fit` | B、C 共用、進階設計 | 換了模型，這一步還需要嗎 |
 | `tool-use-loop` | C1 | 模型只提出請求，程式才動手 |

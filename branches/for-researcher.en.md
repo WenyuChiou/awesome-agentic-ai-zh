@@ -34,7 +34,7 @@ Try the [first exercise](#first-exercise) to see what 51.5% counts, then choose 
 | What you want to do | Track | Start here |
 |:---|:---|:---|
 | Find papers, take notes | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
-| Organize data files or change analysis code | **Track B** | [B1 Edit the expense tracker](../tracks/cli/A1-cli-intro.en.md) |
+| Organize data files or change analysis code | **Track B** | [B1 Plan it](../tracks/cli/A1-cli-intro.en.md) |
 | Question hundreds of papers | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md), then [C2](../stages/06-memory-rag.en.md) |
 
 </div>

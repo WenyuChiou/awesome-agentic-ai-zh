@@ -1,62 +1,82 @@
-# B2 — 改一次记账本，就要重新交代一次吗？
+# B2 — 开新对话，助手怎么又忘了？
 
 > [繁體中文](./A2-cli-workflow.md) | **简体中文** | [English](./A2-cli-workflow.en.md)
 
+<a id="b2--改一次记账本就要重新交代一次吗"></a>
 <a id="b3--每次都要重讲一次吗"></a>
-<a id="a2--让-cli-agent-每次都按同一套方法做事"></a><a id="a2--换一则通知还要重讲一次吗"></a><a id="a2--让-cli-agent-每次都照同一套方法做事"></a>
+<a id="a2--让-cli-agent-每次都按同一套方法做事"></a>
+<a id="a2--换一则通知还要重讲一次吗"></a>
+<a id="a2--让-cli-agent-每次都照同一套方法做事"></a>
 
-> [← B1 改记账本](A1-cli-intro.zh-Hans.md) · **路线 B · 用 Coding Agent** · [下一站：B3 导入账单](../../stages/05-claude-code-ecosystem.zh-Hans.md)
+> [← B1 想清楚](A1-cli-intro.zh-Hans.md) · **路线 B · 用 Coding Agent** · [下一站：B3 接工具](../../stages/05-claude-code-ecosystem.zh-Hans.md)
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
-上一站，你已经能勾选要报销的费用了。现在买了一本 300 元的书，书店又退了 100 元。要怎么让网页算出你只花了 200 元？下次改版时，还要再跟助手解释一次吗？
+草稿还缺三样东西。隔天你开一个新对话，请助手补上，它却把还没回复的大勇也算成有空。昨天明明说过了。
+
+助手看得到的，只有这次说的话、它打开的文件，还有它会自动读的规则。昨天的对话不在里面，它就不知道。这一站，你会把该记住的事存成文件，再把草稿补好。
 
 ## 📌 学习目标
 
-- 分清楚这次要改的功能和每次都适用的规则。
-- 加入分类和退款，核对净支出。
-- 把检查步骤存成 **Skill**，开新对话试用。
-- 看懂别人的 Skill 会读什么、运行什么。
+- 知道助手这次看得到什么，还要补什么给它。
+- 把每次都适用的约定，存成一份规则。
+- 一次只改一件事，改坏了能回到上一版。
+- 把核对的步骤存成 **Skill**，下次一句话就能用。
 
 ## 🚪 进入条件
 
-沿用 [B1](A1-cli-intro.zh-Hans.md) 的记账本。中途加入的话，把 `B1/index.html` 复制到空文件夹，以下用 `work` 称呼你的副本。开始前，可以先勾回早餐和午餐，确认能报 210 元。
-
-[下载记账练习包](../../examples/ledger/ledger.zh-Hans.zip) · [从哪一版开始？](../../examples/ledger/README.zh-Hans.md)
+接着用 [B1](A1-cli-intro.zh-Hans.md) 的 `dinner` 文件夹，里面要有 `plan.txt` 和 `index.html`。中途加入的话，可以[下载约饭练习包](../../examples/dinner/dinner.zh-Hans.zip)，解压后把里面的 `B1` 复制到桌面，改名成 `dinner`。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
 
-约 45 分钟。存文件不花钱。请助手做事的部分，照你的方案计算额度，用完就停。
+约一小时。请助手做事的部分，照你的套餐计算额度。
 
 </details>
 
-## 🧩 先认识三个核心词
+## 🧩 先认识四个核心词
 
-<p align="center"><img src="../../resources/ui/course/prompt.webp" width="26" height="26" align="absmiddle" alt=""> 今晚的事 &nbsp; → &nbsp; <img src="../../resources/ui/course/reading.webp" width="26" height="26" align="absmiddle" alt=""> 项目规则 &nbsp; → &nbsp; <img src="../../resources/ui/course/tools.webp" width="26" height="26" align="absmiddle" alt=""> 买菜步骤</p>
+<p align="center"><img src="../../resources/ui/course/prompt.webp" width="26" height="26" align="absmiddle" alt=""> 这次说的话 &nbsp; ＋ &nbsp; <img src="../../resources/ui/course/reading.webp" width="26" height="26" align="absmiddle" alt=""> 规则 &nbsp; ＋ &nbsp; <img src="../../resources/ui/course/tools.webp" width="26" height="26" align="absmiddle" alt=""> 核对步骤</p>
 
-- **单次提示（One-off Prompt）** 只说这次想改什么。例如“帮我加上分类”。
-- **项目规则（Project Instructions）** 记下每次修改都适用的约定。像是“退款用负数，示例都用新台币”。
-- **技能（Skill）** 像一份食谱，把步骤留到需要时再用。这次让助手照着核对金额。
+<div class="reader-core-terms reader-terms-list">
+<table align="center">
+<thead><tr><th scope="col" nowrap>什么时候用</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>交代时</th><td><strong>上下文（Context）</strong></td><td>助手这次看得到的所有东西。</td><td>挑出它真正需要的，就是<strong>上下文工程（Context Engineering）</strong>。</td></tr>
+<tr><td><strong>项目规则（Project Instructions）</strong></td><td>每次都适用的约定，开新对话时会自动读。</td><td>像是“没回复的人不算有空”。</td></tr>
+<tr><td><strong>技能（Skill）</strong></td><td>像一份食谱，把步骤留到需要时再用。</td><td>这次用来核对日期和人数。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>改坏时</th><td><strong>还原（Restore）</strong></td><td>改得不满意，就换回之前的版本。</td><td>先用复制文件来练习。</td></tr>
+</tbody>
+</table>
+</div>
+
+**该写在哪里？** 想想你下次还要不要再说一遍。
+
+<table align="center">
+<thead><tr><th scope="col">你想说的事</th><th scope="col">放在哪里</th></tr></thead>
+<tbody>
+<tr><td>这次加上“清空”按钮</td><td>直接说，用一次就好</td></tr>
+<tr><td>没回复的人不算有空</td><td>规则，每次都要记得</td></tr>
+<tr><td>改完要核对哪四件事</td><td>Skill，需要时再拿出来</td></tr>
+</tbody>
+</table>
 
 ## 📚 必读
 
-**想先看别人怎么写？** 可以打开 [Anthropic 的范例](https://github.com/anthropics/skills)，在 `skills` 里选一个文件夹，读 `SKILL.md`。先看 `description` 说什么时候用，再看步骤会读哪些文件、运行哪些程序。遇到要上传数据或取得额外权限的步骤，建议先弄清楚用途。
-
-可以比较 [Superpowers](https://github.com/obra/superpowers) 怎么拆解工作，再看 [Matt Pocock 的 Skills](https://github.com/mattpocock/skills) 怎么引导助手提问。这次只借用“少了数据先问”的做法，自己写进练习 2 就好。想跟着做，Hugging Face 有免费的 [Skills 入门](https://huggingface.co/learn/context-course/en/unit1/introduction) 和[第一个 Skill](https://huggingface.co/learn/context-course/en/unit1/building-skills)。
-
 选你用的助手就好。先找出规则文件的名字，再看它会去哪个文件夹找 Skill。
 
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　[规则](https://code.claude.com/docs/en/memory)、[Skill](https://code.claude.com/docs/en/skills)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex**　[规则](https://learn.chatgpt.com/docs/agent-configuration/agents-md)、[Skill](https://learn.chatgpt.com/docs/build-skills)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> **Grok Build（原 Cursor）**　[规则](https://docs.grok.com/build/agents-window/rules)、[Skill](https://docs.grok.com/build/agents-window/skills)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> **GitHub Copilot**　[VS Code 的规则](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference)、[Copilot CLI 的规则](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> **OpenCode**　[规则](https://opencode.ai/docs/instructions/)、[Skill](https://opencode.ai/docs/skills/)
-- **Google**　<img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> [Antigravity](https://antigravity.google/docs/customization-discovery/)、<img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/)
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　<a href="https://code.claude.com/docs/en/memory">规则</a>、<a href="https://code.claude.com/docs/en/skills">Skill</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex**　<a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">规则</a>、<a href="https://learn.chatgpt.com/docs/build-skills">Skill</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> **Grok Build（原 Cursor）**　<a href="https://docs.grok.com/build/agents-window/rules">规则</a>、<a href="https://docs.grok.com/build/agents-window/skills">Skill</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> **GitHub Copilot**　<a href="https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference">VS Code 的规则</a>、<a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions">Copilot CLI 的规则</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> **OpenCode**　<a href="https://opencode.ai/docs/instructions/">规则</a>、<a href="https://opencode.ai/docs/skills/">Skill</a>
+- **Google**　<img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> <a href="https://antigravity.google/docs/customization-discovery/">Antigravity</a>、<img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> <a href="https://geminicli.com/docs/cli/gemini-md/">Gemini CLI</a>
 
-[Agent Skills 官方入门](https://agentskills.io/home)有一个 Skill 文件夹的示例。
+Hugging Face 也有免费的 <a href="https://huggingface.co/learn/context-course/en/unit1/introduction">Skills 入门</a>和<a href="https://huggingface.co/learn/context-course/en/unit1/building-skills">第一个 Skill</a>，英文，会用到 Python。
 
-<a id="ledger-b2"></a>
+<a id="ledger-b2"></a><a id="-先认识三个核心词"></a>
 
 ## 🛠 动手练习
 
@@ -65,11 +85,11 @@
 <a id="cli-5整理两则通知"></a><a id="cli-5用同一条规则整理两则通知"></a>
 ### 练习 1：存一份规则，开新对话试试
 
-**① 在下表找出你的助手。** 例如用 Codex，可以把规则放在 `work/AGENTS.md`。用 Claude Code 则是 `work/CLAUDE.md`。
+**① 找出你的助手要读哪个文件名。** 用 Codex 是 `dinner/AGENTS.md`，用 Claude Code 是 `dinner/CLAUDE.md`。
 
 <div class="reader-table-picker" align="center" markdown="1">
 
-| 助手 | 规则文件 | Skill 文件夹（练习 2 用） |
+| 助手 | 规则文件 | Skill 文件夹（练习 3 用） |
 |:---|:---|:---|
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Code | `CLAUDE.md` | `.claude/skills/` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> Codex | `AGENTS.md` | `.agents/skills/` |
@@ -84,36 +104,33 @@
 
 <small>文件名和位置核对 · 2026-12-22 UTC · Grok Build 和 Antigravity 读过官方文档，没有实测</small>
 
-**② 把这两行存进规则文件。** 可以自己加，或[让助手帮忙改文件](A1-cli-intro.zh-Hans.md#switch-mode)。如果里面已经有规则，加在最后就好。
+**② 把这几行存进规则文件。** 建议[请助手保存](A1-cli-intro.zh-Hans.md#switch-mode)。用记事本保存，文件名常多出 `.txt`，助手读不到。
 
 ```markdown
-一律使用新台币。
-退款以负数记录，
-不要改动原始账单。
+没回复的人不算有空，
+另外列出名字。
+两天一样多就都列出，
+由我决定。
+一次只改我说的那件事。
 ```
 
-**③ 开新对话，加上退款与分类。**
+**③ 开一个新对话，先考考它。**
 
 ```text
-只改 index.html。
-我想把消费分成餐饮、
-书籍、交通和待分类。
-请让我能输入退款。
-一月买书花了 300，
-后来退了 100，
-两笔都不用报销。
-打开就能看到这五笔，
-缺省只勾早餐和午餐。
+先不要改文件。
+1. 两天一样多人时，
+   谁来决定？
+2. 没回复的人怎么算？
+3. 你从哪个文件
+   知道的？
 ```
 
-试着把买书和退款都归在书籍。书只花了 200 元，加上餐费，**净支出 560 元，可报销 210 元**。如果变成 760 元，看看退款那笔是不是少了一个负号。
-
-![三餐加上买书和退款，明细中的 −100 元抵掉部分书款](../../examples/ledger/screens/B2.zh-Hans.png)
+你没有再提醒，它也该回答“由你决定”，还说得出是规则文件写的。
 
 <details markdown="1">
 <summary>开新对话后没照做，怎么查？</summary>
 
-可以先确认开的是 `work`，再对照上表检查文件名和位置。有些助手需要重新打开项目才会读取规则。
+先确认开的是 `dinner`，再对照上表检查文件名和位置。有些助手要重新打开文件夹才会读规则。也可以直接问它“这次读到了哪些规则文件？”
 
 </details>
 
@@ -128,129 +145,121 @@
 
 </details>
 
-<a id="shopping-skill"></a><a id="练习-2把分享前检查做成-skill"></a><a id="练习-2把列买菜清单的步骤做成-skill"></a>
-### 练习 2：把记账本的检查步骤做成 Skill
+<a id="one-change"></a>
+### 练习 2：把草稿补好，一次改一件
 
-只给助手网页和模拟账单，私人账单留在别处。挑出这次真正用得到的数据，就是**上下文工程（Context Engineering）** 的一种做法。
+**① 先留一份旧的。** 复制 `index.html`，把副本改名成 `index-1.html`。接下来每补好一样，就再留一份，数字往上加。
 
-可以先读练习包里的 `check-ledger/SKILL.md`，再把整个 `check-ledger` 文件夹复制到上表的位置。找不到以点开头的文件夹？可以请助手在 `work` 里创建。以 Codex 为例，最后会有 `work/.agents/skills/check-ledger/SKILL.md`。
-
-可以加上自己的检查，例如“取消午餐报销后，总额不变”。开新对话试试。
+**② 先补上保存。**
 
 ```text
-我刚改了记账本。
-可以用模拟数据，
-核对退款和报销金额吗？
-请列出检查过的项目，
-也告诉我哪些得自己试。
+请只改 index.html，
+这次只做一件事：
+刷新后，
+填好的回复还要在。
+也请加一个
+“清空”按钮。
 ```
 
-在操作纪录找 `check-ledger`。只看到正确的数字，还不能确定它用了 Skill。助手不能加载 Skill 时，可以直接粘贴检查步骤。**网页自己算总额，Skill 则教助手怎么检查。**
+表格空了，先照 [B1 的表](A1-cli-intro.zh-Hans.md#dinner-first)填好。改一格再刷新。还在就改回来，换下一件。
 
-下面两个选做练习沿用 B1 的买菜清单副本，练习用程序检查修改。只想做记账本，可以直接到练习 3。
+**③ 再补同票。** 把大勇改成只有周日有空，周六和周日就都是 **3 人**。
 
-<a id="test-rules"></a>
+```text
+请只改 index.html，
+这次只做一件事：
+两天一样多人时，
+两天都要标出来。
+```
+
+**④ 最后补寿星。**
+
+```text
+请只改 index.html，
+这次只做一件事：
+让我选一位
+“一定要到”的朋友。
+他没空的日子
+就不要推荐。
+```
+
+选小安，应该只剩**周六**，因为他周日没空。取消选择，两天又都会标出来。
+
+<a class="aaz-live-demo" href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/examples/dinner/B2/index.html"><img src="../../examples/dinner/screens/B2.zh-Hans.png" alt="周六和周日都是 3 人，两天都标成推荐，由你决定。下面可以选一位一定要到的朋友。" width="560" /></a>
+
+可以跟<a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/examples/dinner/B2/index.html">补好的网页</a>对照，画面不同没关系。
+
+**改坏了呢？** 把现在的 `index.html` 删掉，复制前一份，改名回 `index.html`，再刷新。建议现在就试一次，之后就不会慌。
+
 <details markdown="1">
-<summary>选做｜改程序时，要怎么请助手自己跑测试？</summary>
+<summary>回复存在哪里？</summary>
 
-做完 B4 的 Git 练习、修好到期日判断后，可以把下面五条加到规则文件。这几条只在请助手改程序时用。
-
-```markdown
-# 项目规则
-
-1. 只改我说到的地方。
-2. 没说要加考题，
-   就不要动测试文件。
-3. 改完执行
-   python -m unittest
-4. 没有全部通过就停，
-   告诉我哪一题没过。
-5. 不要自己提交，
-   留给我看。
-```
-
-可以在练习副本中请它把原食谱改成 4 颗番茄、5 颗蛋。结果应该要买 2 颗番茄、5 颗蛋。看纪录里有没有跑测试，试完把原食谱改回来。
+存在这台电脑的浏览器里。换一台电脑、换一个浏览器，或清除浏览记录，就看不到了。要把回复给别人，会用到 B3 的文件。
 
 </details>
 
-<a id="cli-6"></a>
-<a id="动手练习-cli-6用-skill-检查讲义链接"></a><a id="动手练习-cli-6把重复-review-做成-skill"></a>
+<a id="shopping-skill"></a><a id="练习-2把分享前检查做成-skill"></a><a id="练习-2把列买菜清单的步骤做成-skill"></a><a id="练习-2把记账本的检查步骤做成-skill"></a>
 
-<details markdown="1">
-<summary>选做｜用 Git 存好版本后，也可以做一个分享前检查的 Skill</summary>
+### 练习 3：把核对步骤做成 Skill
 
-做完 [B4 的 Git 练习](shopping-list-lab.zh-Hans.md#save-point)，确认没有其他改动，再试 `share-check`。
+刚才改了三次，每次都要自己数、自己比。写下步骤，下次请助手照着做。
 
-**① 创建技能文件。** 先按表中 Skill 路径建好缺少的文件夹。再建 `share-check`，打开后把下文存为 `SKILL.md`。
+**① 创建文件夹。** 照练习 1 的表，在 Skill 文件夹里新建 `check-dinner`。以 Codex 为例，文件会放在 `dinner/.agents/skills/check-dinner/SKILL.md`。找不到用点开头的文件夹？请助手创建。
+
+**② 把这段存成 `SKILL.md`。**
 
 ```markdown
 ---
-name: share-check
+name: check-dinner
 description: >-
-  要把项目分享给别人前，
-  检查文件齐不齐、
-  有没有个人信息。
+  改完约饭网页，
+  或换了一批回复后，
+  核对日期和人数。
 ---
 
-只读，不改文件、不上传。
+只核对，不改文件。
 
-1. 读 README.txt。
-   里面提到的文件，
-   文件夹里都有吗？
-2. 找找看有没有密码、
-   电话或地址。
-3. 执行
-   git status --short
-   还有哪些修改没提交？
+1. 从原始回复自己数，
+   每天几个人有空？
+2. 哪几天可以推荐？
+   一样多就都列出来。
+3. 谁还没回复？
+4. 跟网页上的比，
+   哪里不一样？
 
-每一项都写出结果，
-附上文件名和行号。
-有一项没过或没查到，
-就不能说可以分享。
+用表格列出
+“我数的”和“网页”。
+看不到网页的话，
+请我把数字贴给你。
 ```
 
-`name` 要和文件夹同名。`description` 说明**什么时候用**。
+`description` 要说明**什么时候用**，助手会靠它决定要不要拿出来。
 
-**② 只提交这份 Skill。** 示例用 `.agents/skills/`，请根据表格换成你的路径。
-
-```bash
-git add .agents/skills/share-check/SKILL.md
-git commit -m "Add share-check skill"
-```
-
-接着试试助手能不能发现缺少的文件。在 `README.txt` 末尾加上这行，保存即可，先别提交。
+**③ 开新对话，用一句话试试。** 先不提 Skill 的名字。
 
 ```text
-换菜单请看 menu.txt。
+我刚改了约饭网页，
+帮我核对一下。
+
+小安：周五、周六有空
+阿哲：周六、周日有空
+小雨：周六、周日有空
+大勇：周日有空
+
+网页显示周五 1、
+周六 3、周日 3。
 ```
 
-**③ 开新对话，问一句话。** 先不提 Skill 的名字，看它会不会自己用。
+往上翻，看它列出的动作里有没有 `check-dinner`。只看到正确的数字，还不能确定它用了 Skill。没出现的话，先核对文件夹名称和两行 `---`，再指名请它用一次。
 
-```text
-这个文件夹
-可以分享给家人了吗？
-```
+<a id="动手练习-cli-8做一张-portable-prompt-对照卡"></a><a id="cli-8"></a><a id="练习-3换一个助手做法带着走"></a>
 
-它应该说**还不行**，而且指出两件事。
+### 练习 4：换一个助手，做法带着走
 
-- `README.txt` 第 5 行提到 `menu.txt`，但找不到这个文件。
-- `README.txt` 有还没提交的修改。
-
-**用到 Skill 了吗？** 看记录里有没有加载 `share-check` 或读取 `SKILL.md`。没记录就还不能确定。可以核对路径和两行 `---`，再指定 Skill 试试。
-
-**④ 再试一次。** 运行 `git restore README.txt` 后，开新对话再问，三项都该通过。
-
-</details>
-
-<a id="动手练习-cli-8做一张-portable-prompt-对照卡"></a><a id="cli-8"></a>
-### 练习 3：换一个助手，做法带着走
-
-同一句话换个助手也能用，就叫**可移植提示词（Portable Prompt）**。
-
-换个助手问问看，买书花 300 元，退了 100 元，书籍支出是多少？它有没有算成 400 元？
+换个助手前，先照练习 1 的表，看它的规则文件和 Skill 要放哪里。位置不同就各复制一份过去。再用它打开同一个 `dinner`，问练习 1 的三个问题，答案应该一样。
 
 <details markdown="1">
-<summary>两个工具要读不同的文件名，怎么只维护一份？</summary>
+<summary>两个助手要读不同的文件名，怎么只维护一份？</summary>
 
 把规则写在 `AGENTS.md`，另一个文件只放一行，指过去就好。以 Claude Code 为例，`CLAUDE.md` 里写这一行：
 
@@ -263,11 +272,29 @@ git commit -m "Add share-check skill"
 </details>
 
 <a id="动手练习-cli-7把大任务拆成看得见的小步骤"></a><a id="动手练习-cli-7把大任务切成看得见的小步骤"></a><a id="选做让提醒更像自己写的"></a><a id="cli-7"></a>
+<a id="test-rules"></a><a id="cli-6"></a>
+<a id="动手练习-cli-6用-skill-检查讲义链接"></a><a id="动手练习-cli-6把重复-review-做成-skill"></a>
 ## 🧭 还想学什么？
 
-- **想先看计划**　[B5 的练习 3](A3-cli-production.zh-Hans.md#plan-first) 会先列计划，你同意了才动手。
-- **想让助手用我的语气写消息**　看[路线 A 的选做题](../../branches/for-everyday-users.zh-Hans.md#learn-from-source)，用聊天 App 就能做。<a id="style-practice"></a>
-- **规则写了，它还是不听**　到 [B、C 共用](../../stages/harness-and-loop.zh-Hans.md#harness)，加一道跑不掉的检查。
+- **复制文件有点麻烦**　可以改用 [Git 记下每一版](shopping-list-lab.zh-Hans.md#save-point)。
+- **想做一个分享前检查的 Skill**　看 [GitHub 选做练习](github-lab.zh-Hans.md#share-check)。
+- **想让助手用我的语气写消息**　看[路线 A 的 A3](../../branches/for-everyday-users.zh-Hans.md#learn-from-source)。<a id="style-practice"></a>
+- **规则写了，它还是不听**　到 [B、C 共用](../../stages/harness-and-loop.zh-Hans.md#harness)，加一道每次都会跑的检查。
+
+## 📖 想多懂一点？这些都免费
+
+先挑一个就好。论文是英文的，看开头的摘要就够。
+
+<table align="center">
+<thead><tr><th scope="col">你可能会想问</th><th scope="col">可以看这个</th></tr></thead>
+<tbody>
+<tr><th scope="row">助手还会看哪些东西？</th><td>课程　<a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/12-context-engineering/README.md">微软：上下文工程</a><br>简体中文，有视频。先看“上下文类型”。</td></tr>
+<tr><th scope="row">别人的 Skill 怎么写？</th><td>GitHub　<a href="https://github.com/anthropics/skills">anthropics/skills</a><br>挑一个，打开它的 <code>SKILL.md</code>。</td></tr>
+<tr><th scope="row">规则写越多越好吗？</th><td>论文　<a href="https://arxiv.org/abs/2602.11988">Evaluating AGENTS.md</a><br>完成率大多没变高，花费多两成以上。</td></tr>
+</tbody>
+</table>
+
+<small>内容核查 · 2026-12-30 UTC</small>
 
 ## 🎯 精选 Projects
 
@@ -298,7 +325,7 @@ git commit -m "Add share-check skill"
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">索引和提示词练习</th><td><div data-field="entry"><strong><code>awesome-claude-code</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 依用途找 Claude Code 资源</div><div data-field="when"><strong>适用：</strong> 想多看几个例子</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/hesreallyhim/awesome-claude-code">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>prompt-eng-interactive-tutorial</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 比较不同提示词的结果</div><div data-field="when"><strong>适用：</strong> 练习 3</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/anthropics/prompt-eng-interactive-tutorial">官方 GitHub repo</a></div></td></tr>
+<tr><td><div data-field="entry"><strong><code>prompt-eng-interactive-tutorial</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 比较不同提示词的结果</div><div data-field="when"><strong>适用：</strong> 想把提示词写得更清楚</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/anthropics/prompt-eng-interactive-tutorial">官方 GitHub repo</a></div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">项目整理工具</th><td><div data-field="entry"><strong><code>repomix</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 把项目整理成一份文件</div><div data-field="when"><strong>适用：</strong> 想让助手一次读几份文档</div></td><td><div data-field="sources"><strong>来源：</strong> <a href="https://github.com/yamadashy/repomix">GitHub repo</a></div></td></tr>
@@ -306,8 +333,6 @@ git commit -m "Add share-check skill"
 </tbody>
 </table>
 </div>
-
-选读 · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-model) ⭐⭐⭐⭐（Apache-2.0）。一个助手写草稿，另一个只看草稿和引用数据，挑出没讲清楚的地方。你再决定怎么改。
 
 <small>工具文档、项目与授权核对 · 2026-12-18 UTC</small>
 
@@ -317,7 +342,9 @@ git commit -m "Add share-check skill"
 <a id="-进-b4-前的自我检查"></a>
 ## ✅ 进 B3 前的自我检查
 
-- [ ] 我知道退款为什么要填 −100，也能核对 560 和 210。
-- [ ] 我能说明规则和 Skill 的差别，知道去哪里找运行纪录。
+- [ ] 开新对话时不用我提醒，助手也知道没回复不算有空。
+- [ ] 刷新后回复还在，一样多的两天都会标出来。
+- [ ] 选小安一定要到，只剩周六。
+- [ ] 我试过回到上一版，也说得出规则和 Skill 差在哪里。
 
-如果一个月有上百笔，还要自己一笔一笔输入吗？到 [B3](../../stages/05-claude-code-ecosystem.zh-Hans.md) 试试看导入账单。
+这次要约十个人，还要自己一格一格填吗？到 [B3](../../stages/05-claude-code-ecosystem.zh-Hans.md) 看看怎么把朋友的回复接进来。

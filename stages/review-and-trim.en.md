@@ -2,44 +2,50 @@
 
 > [繁體中文](./review-and-trim.md) | [简体中文](./review-and-trim.zh-Hans.md) | **English**
 
-> [← Boundaries, harness, and loop](harness-and-loop.en.md) · **Shared by Tracks B and C** · Next: [B5 Verify results](../tracks/cli/A3-cli-production.en.md) · [C4 Go live](07-multi-agent-production.en.md)
+> [← Boundaries, harness and loop](harness-and-loop.en.md) · **Shared by Tracks B and C** · Next: [B5 Finish it](../tracks/cli/A3-cli-production.en.md) · [C4 Go live](07-multi-agent-production.en.md)
 
 <!-- freshness: canonical=stages/review-and-trim.md; verified_on=2026-12-22; scope=agent-review,instruction-files,model-upgrades,licenses,pricing; max_age_days=90 -->
 
-**Track B** · Will the tracker remember your category if you pick the same statement again? Open a new read-only chat with your coding agent.
+**Track B:** `check.py` on the previous page only reads the first three lines of the message. If the part written for your friends is wrong, will it notice?
+
+**Try it yourself first.** Open `notice.txt` in `loop` and read the message under the first three lines. If it still says Sunday, the check has already missed a mistake. If it’s correct, change “Saturday” to “Sunday” there and run the check again. The first three lines haven’t changed, so it still says “All passed”.
+
+An automatic check only finds what you told it to look for. For the rest, ask another assistant. Open a new read-only chat and paste this.
 
 ```text
-Read only the page
-work/index.html and
-the mock statement
-bills/B.csv.
-Say I move February’s
-120 from Unsorted to
-Travel and pick B.csv
-again. What could go
-wrong? Give one case
-I can check.
-Review once and stop.
-No edits or uploads.
-List untested steps.
+Read only these files:
+replies.csv
+notice.txt
+Ann is the birthday
+guest.
+Imagine you received
+this message. What
+would be wrong or
+confusing?
+For each problem,
+quote the sentence
+and say why.
+Don't edit files.
+If you find nothing,
+say so.
 ```
 
-**Try it yourself.** Edit the 120 entry, select Travel, save and pick B again. Expect **0 new entries**. Travel should still show 120 and February’s net spend should stay at **180**. If anything differs, [recheck the entries](harness-and-loop.en.md). Set the category back to Unsorted.
+It should point out that the two days don’t match. After you fix that, add a line to [check-dinner from B2](../tracks/cli/A2-cli-workflow.en.md#shopping-skill): “The day in the message must match the first three lines.” Next time it will check that as well.
 
-Keep this example in [B2’s check-ledger](../tracks/cli/A2-cli-workflow.en.md#shopping-skill) so you don’t need to repeat it in your rules.
-
-Continue to [B5 for backup and restore](../tracks/cli/A3-cli-production.en.md#ledger-b5).
+That’s all for Track B, so go on to [B5](../tracks/cli/A3-cli-production.en.md). The shopping list below is optional. To learn only how to trim rules, see [Exercise 2](#trim).
 
 **Track C** can start with [the missed case](#review).
 
+<a id="dinner-review"></a>
 ## 📌 Learning goals
 
 - Ask for a review in a new chat and verify the findings.
 - Turn a real mistake into a test. Repeat it after trimming the rules.
 
+<a id="-entry-conditions"></a>
 ## 🚪 Entry requirements
 
-B keeps using the tracker. Only the optional shopping exercise needs Python and Git. No coding agent? Paste the practice material into a chat assistant for review.
+Track B keeps using the message from the previous page. Only the optional shopping list needs Python and Git. No coding agent? Paste the exercise into a chat assistant and ask it to find mistakes.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
@@ -50,19 +56,19 @@ Allow about an hour for the shopping exercise. Tests and Git are free. Agent rev
 
 ## 🧩 Six core terms first
 
-<div class="reader-core-terms">
+<div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">Think about</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">How you use it here</th></tr></thead>
+<thead><tr><th scope="col" nowrap>Think about</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Who looks for mistakes?</th><td><strong>Agent Review</strong></td><td>One assistant does the work. Another looks for mistakes.</td><td>Check if a duplicate import resets a category.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Who finds mistakes</th><td><strong>Agent review</strong></td><td>One assistant does the work, another looks for mistakes.</td><td>See whether the message has the wrong day.</td></tr>
 <tr><td><strong>Diff</strong></td><td>Only the lines that changed.</td><td>Give this to the assistant that checks.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Is it right?</th><td><strong>False Positive</strong></td><td>It reports a mistake that isn’t one.</td><td>Try it yourself. If nothing is wrong, leave it.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Is it right?</th><td><strong>False Positive</strong></td><td>It reports a mistake that isn’t one.</td><td>Try it yourself. If nothing is wrong, leave it.</td></tr>
 <tr><td><strong>False Negative</strong></td><td>There is a mistake, and it misses it.</td><td>Even when it finds nothing, run the tests.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Do you still need the rule?</th><td><strong>Rules file (AGENTS.md, CLAUDE.md)</strong></td><td>Notes the assistant reads every time it starts.</td><td>Keep only what it can’t find out by itself.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Do you still need the rule?</th><td><strong>Rules file (AGENTS.md, CLAUDE.md)</strong></td><td>Notes the assistant reads every time it starts.</td><td>Keep only what it can’t find out by itself.</td></tr>
 <tr><td><strong>Regression</strong></td><td>After a change, something that used to work stops working.</td><td>Delete a rule, then repeat the same task.</td></tr>
 </tbody>
 </table>
@@ -76,12 +82,13 @@ Allow about an hour for the shopping exercise. Tests and Git are free. Agent rev
 2. [OpenAI: Keep your AGENTS.md lean](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra). Which rules could you drop?
 3. [How the Claude Code team reviews changes](https://claude.dev/blog/solving-code-review-at-anthropic/). Read “Layer by layer.”
 
+<a id="ledger-options"></a>
 ## 🛠 Hands-on exercises
 
 <a id="review"></a>
 ### Exercise 1: All the tests pass. What could still be wrong?
 
-**Optional shopping list practice** · Start with [B4’s Git exercise](../tracks/cli/shopping-list-lab.en.md#save-point). Could an item be missing even if all four tests pass?
+**Optional: the shopping list.** Start with the [Git practice](../tracks/cli/shopping-list-lab.en.md#save-point). All four tests pass. Could it still miss something you need to buy?
 
 **① [Download the shopping list](../examples/shopping-list/shopping-list.en.zip)** and unzip it in an empty folder. Rename `shopping-list` to `review-practice` and open a terminal there.
 
@@ -217,7 +224,7 @@ Prioritize incorrect results. **You decide what to accept.** Always run the test
 - [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review): choose Copilot under Reviewers.
 - [Bugbot in Grok Build](https://docs.grok.com/build/agents-window/bugbot)
 
-Plans and prices differ, so read the official page before you turn one on. To run reviews automatically, read [the risk list in B5](../tracks/cli/A3-cli-production.en.md#ai-in-ci) first.
+Plans and prices differ, so read the official docs before you turn one on. If it will run automatically, read [this list of risks](../tracks/cli/github-lab.en.md#ai-in-ci) first.
 
 <small>Features checked · 2026-12-22 UTC · From the official docs, not each one tested</small>
 
@@ -269,7 +276,7 @@ The longer the rules file, the easier it is to miss the important lines.
 
 - **Delete** rules 1, 2, 3 and 4.
 - **Keep** rules 5, 6 and 7. A test already covers rule 5, but it’s your family’s own rule and nobody would guess it, so keep one line. Rule 6 is easy to miss: without the zero, this program can compare dates incorrectly.
-- **Move rule 8 to a Skill.** That’s what [“check before sharing” in B2](../tracks/cli/A2-cli-workflow.en.md#cli-6) does.
+- **Move to a Skill:** rule 8. [“Check before sharing”](../tracks/cli/github-lab.en.md#share-check) works this way.
 - **Turn rule 9 into a permission or a check.** Set it up as in [Exercise 1 on the previous page](harness-and-loop.en.md#boundaries).
 
 </details>
@@ -278,7 +285,7 @@ The longer the rules file, the easier it is to miss the important lines.
 
 **Track C** · For steps ② and ③, use `generate()` from [C2’s Starlight Museum](06-memory-rag.en.md#stage6-museum). Remove one sentence at a time and ask about hours and ticket prices again. [C4](07-multi-agent-production.en.md) shows how to compare answers with a test set.
 
-**② Return to your `shopping-list` practice copy.** If you have no rules file, paste the nine rules above and ask the agent to review them directly.
+**② Return to `review-practice` from Exercise 1.** If you have no rules file, paste the nine rules above and ask the agent to review them directly.
 
 ```text
 Read the rules file of
@@ -369,7 +376,8 @@ Most companies tested their own tools, so your results may vary. Borrow the meth
 <tr><th scope="col">Category</th><th scope="col">Project</th><th scope="col">Rating</th><th scope="col">Best for</th><th scope="col">Watch first</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Reviews</th><td><a href="https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew">claude-quickstarts: PR review crew</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You finished C4 and want to build your own review agents</td><td>MIT license. Needs Linux and an API key. One demo run costs about US$1</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Reviews</th><td><a href="https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew">claude-quickstarts: PR review crew</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You finished C4 and want to build your own review agents</td><td>MIT license. Needs Linux and an API key. One demo run costs about US$1</td></tr>
+<tr><td><a href="https://github.com/google/elephant-goldfish-model">Elephant–Goldfish</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want one assistant to check another’s draft</td><td>Apache-2.0. The second one sees only the draft</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Rules files</th><td><a href="https://github.com/agentsmd/agents.md">agents.md</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>You want one rules file for several assistants</td><td>MIT license. First check <a href="../tracks/cli/A2-cli-workflow.en.md#cli-5">which file name your assistant reads</a></td></tr>
@@ -379,7 +387,7 @@ Most companies tested their own tools, so your results may vary. Borrow the meth
 
 Building review agents? Read the <a href="https://platform.claude.com/cookbook/claude-agent-sdk-pr-review-crew-pr-review-crew">official tutorial</a> first. One run costs about US$0.25.
 
-<small>Data checked: 2026-12-22 UTC</small>
+<small>Data verified: 2026-12-22 UTC</small>
 
 <a id="shared-review-check"></a>
 ## ✅ Self-check before you move on
@@ -387,6 +395,6 @@ Building review agents? Read the <a href="https://platform.claude.com/cookbook/c
 - [ ] I asked for a review in a new chat and checked the results myself.
 - [ ] In the optional exercise I added a fifth test and compared results after trimming a rule.
 
-**Track B** · In [B5](../tracks/cli/A3-cli-production.en.md), import `another.csv`. The second breakfast has the same price but a different ID. February should show 240 after you restore the backup.
+**Track B:** Go to [B5](../tracks/cli/A3-cli-production.en.md) and use six test cases to see whether your page still gets it right.
 
 **Track C** · [C4](07-multi-agent-production.en.md). Test recovery after mistakes and interruptions.

@@ -10,7 +10,7 @@
 
 在章节里读过一个观念，来这里动手试一次。先挑一题，从它的 README 开始。只装这题需要的工具就好。
 
-**走路线 B？** 直接打开[开源记账本](ledger/README.zh-Hans.md)，在浏览器里离线试算三笔餐费。Git 和 Python 都是选做。
+**走路线 B？** 先看[约饭练习包](dinner/README.zh-Hans.md)，每一站做好的网页都能直接打开。想再做一个，还有[开源记账本](ledger/README.zh-Hans.md)。
 
 > **云端示例兼容性**：示例保留 Haiku 4.5 兼容性基准。使用云端前先看该题预算；换新模型不能只改型号。离线测试不代表真实模型质量。
 
@@ -148,7 +148,7 @@ python starter_anthropic.py
 | [B3](../stages/05-claude-code-ecosystem.zh-Hans.md) | 接工具、Claude Code 零件与 Skill | `stage-5/`：1 个；其余是章内练习 |
 | [C2](../stages/06-memory-rag.zh-Hans.md) | Embedding、RAG 与 Memory | `stage-6/`：5 个 |
 | [C4](../stages/07-multi-agent-production.zh-Hans.md) | **Agent Production Engineering** | `stage-7/`：6 个；核心顺序是 Eval → Observability → Safe Execution → Deploy |
-| [B1–B5](../tracks/cli/A1-cli-intro.zh-Hans.md) | 用 Coding Agent 改记账本 | [离线记账本](ledger/README.zh-Hans.md)，B1 热身另用[买菜清单](shopping-list/shopping-list.zh-Hans.zip) |
+| [B1–B5](../tracks/cli/A1-cli-intro.zh-Hans.md) | 用 Coding Agent 做约饭网页 | [约饭练习包](dinner/README.zh-Hans.md)。选做：[离线记账本](ledger/README.zh-Hans.md)、[买菜清单](shopping-list/shopping-list.zh-Hans.zip) |
 
 </div>
 

@@ -105,6 +105,13 @@
     "scope": "License wording review; GitHub SPDX metadata remains unchanged."
   },
   {
+    "repository": "humanlayer/12-factor-agents",
+    "reviewed_on": "2026-12-30",
+    "source_url": "https://github.com/humanlayer/12-factor-agents/blob/main/README.md",
+    "source_blob_sha": "bf87693afef770e5da83ab3109b90f734f60b6e6",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
     "repository": "kaixindelele/chatpaper",
     "reviewed_on": "2026-12-23",
     "source_url": "https://github.com/kaixindelele/ChatPaper/blob/main/LICENSE.md",

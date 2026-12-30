@@ -375,7 +375,7 @@
 
 許多連接器都用 **MCP** 這套規格，讓 AI 助手連接外部資料和工具。伺服器（Server）可以提供提示範本（**Prompts**）、資料（**Resources**）和工具（**Tools**）。使用者看到什麼、如何授權和傳輸資料，還要看主程式（Host）和用戶端（Client）的設計。欄位、傳輸方式和安全規則可查<a href="https://modelcontextprotocol.io/specification">現行規格</a>。
 
-📍 先看 [Stage 3](../stages/tools-and-skills.md)，要自己設定再看 [B3 的 5.2](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)
+📍 先看 [Stage 3](../stages/tools-and-skills.md)，要自己設定再看 [B3 的 5.2](coding-agent-reference.md#52--mcpmodel-context-protocol-基礎)
 
 ### Project Instructions（專案規則）
 
@@ -391,7 +391,7 @@
 
 ### One-off Prompt（單次提示）
 
-「這次只看午餐」是 **One-off Prompt（單次提示）**。在 B2，分類和退款的處理方式寫進專案規則（Project Instructions）。每次要查帳時，再用 `check-ledger` 這個 Skill 逐項核對。
+「這次只看午餐」是 **One-off Prompt（單次提示）**。在 B2，「沒回覆的人不算有空」寫進專案規則（Project Instructions）。每次改完網頁，再用 `check-dinner` 這個 Skill 逐項核對。
 
 ### Plugin / Marketplace
 
@@ -419,7 +419,7 @@
 
 **Subagent** 是主 Agent 委派出去的隔離工作者，通常有自己的 context，完成後把結果交回。Claude Code 的現行設定、繼承與權限邊界見<a href="https://code.claude.com/docs/en/sub-agents">官方文件</a>；Subagent 不是自動正確，也要有明確任務與驗證。
 
-📍 教學：[B3 的 5.5](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) · [派工範例集](./subagent-cookbook.md) · [子助手進階使用](./subagent-advanced.md)
+📍 教學：[B3 的 5.5](coding-agent-reference.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) · [派工範例集](./subagent-cookbook.md) · [子助手進階使用](./subagent-advanced.md)
 
 <a id="6-production--eval--cost"></a>
 ## 6. 上線、評測與費用（Production、Eval、Cost）

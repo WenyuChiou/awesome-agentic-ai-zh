@@ -1,322 +1,471 @@
 {
- "ledger-roadmap": {
+ "dinner-roadmap": {
   "zh-TW": {
-   "title": "用 Coding Agent 做自己的工具",
-   "sub": "從勾選報帳項目開始，做出同事也能用的網頁",
+   "title": "從一個想法，到朋友也能用的工具",
+   "sub": "都是同一個約飯網頁，一站多做一點",
    "steps": [
     [
-     "選費用",
-     "勾選能報的項目"
+     "B1",
+     "想清楚",
+     "需求說明<br>和草稿"
     ],
     [
-     "訂規則",
-     "退款怎麼記"
+     "B2",
+     "守規則",
+     "規則檔<br>和 Skill"
     ],
     [
-     "讀帳單",
-     "先預覽再匯入"
+     "B3",
+     "接工具",
+     "連接器<br>和 MCP"
     ],
     [
-     "做明細",
-     "列出當月報帳項目"
+     "B4",
+     "串流程",
+     "流程和<br>Harness"
     ],
     [
-     "交給同事",
-     "試用與還原"
+     "共用",
+     "放手跑",
+     "自動檢查<br>和 Loop"
+    ],
+    [
+     "B5",
+     "做完成",
+     "測過再<br>交給朋友"
     ]
    ],
-   "result": "開發時請助手幫忙，做好後用瀏覽器就能開。"
+   "checkTitle": "每一站都要核對，做法越來越省力",
+   "checks": "自己數 → 寫成 Skill → 換了資料也核對 → 另一個助手查 → 改完自動查 → 每版重跑"
   },
   "en": {
-   "title": "Build your own tool with a coding agent",
-   "sub": "Start with a checkbox. Finish with an app a coworker can use.",
+   "title": "From an idea to a tool your friends can use",
+   "sub": "The same dinner page. You add a little at each station",
    "steps": [
     [
-     "Select",
-     "Pick expenses"
+     "B1",
+     "Plan it",
+     "A short plan<br>and a draft"
     ],
     [
-     "Set rules",
-     "Record refunds"
+     "B2",
+     "Keep rules",
+     "A rules file<br>and a Skill"
     ],
     [
-     "Import",
-     "Preview a file"
+     "B3",
+     "Connect tools",
+     "Connectors<br>and MCP"
     ],
     [
-     "Report",
-     "List claims<br>by month"
+     "B4",
+     "Workflow",
+     "A workflow<br>and harness"
     ],
     [
-     "Share",
-     "Try it and<br>restore data"
+     "B + C",
+     "Let it run",
+     "Automatic check<br>and loop"
+    ],
+    [
+     "B5",
+     "Finish it",
+     "Tested, then<br>handed over"
     ]
    ],
-   "result": "Build with a coding agent. Run it in a browser."
+   "checkTitle": "You check at every station, with less and less effort",
+   "checks": "Count yourself → Write a Skill → Check new data → Second assistant → Automatic check → Every version"
   },
   "zh-Hans": {
-   "title": "用 Coding Agent 做自己的工具",
-   "sub": "从勾选报销项目开始，做出同事也能用的网页",
+   "title": "从一个想法，到朋友也能用的工具",
+   "sub": "都是同一个约饭网页，一站多做一点",
    "steps": [
     [
-     "选费用",
-     "勾选报销项目"
+     "B1",
+     "想清楚",
+     "需求说明<br>和草稿"
     ],
     [
-     "订规则",
-     "退款怎么记"
+     "B2",
+     "守规则",
+     "规则文件<br>和 Skill"
     ],
     [
-     "读账单",
-     "先预览再导入"
+     "B3",
+     "接工具",
+     "连接器<br>和 MCP"
     ],
     [
-     "做明细",
-     "列出当月报销项目"
+     "B4",
+     "串流程",
+     "流程和<br>Harness"
     ],
     [
-     "交给同事",
-     "试用与还原"
+     "共用",
+     "放手跑",
+     "自动检查<br>和 Loop"
+    ],
+    [
+     "B5",
+     "做完成",
+     "测过再<br>交给朋友"
     ]
    ],
-   "result": "开发时请助手帮忙，做好后用浏览器就能开。"
+   "checkTitle": "每一站都要核对，做法越来越省力",
+   "checks": "自己数 → 写成 Skill → 换了数据也核对 → 另一个助手查 → 改完自动查 → 每版重跑"
   }
  },
- "ledger-tools": {
+ "dinner-tools": {
   "zh-TW": {
-   "title": "開發時，助手需要什麼？",
-   "sub": "用一份模擬帳單，分清三種用途",
-   "tools": [
+   "title": "要接工具？先看它是哪一種",
+   "sub": "拿資料的先開唯讀，會動手的先用副本試",
+   "kinds": [
     [
-     "規則",
-     "要遵守什麼？",
-     "退款記成負數"
+     "拿資料",
+     "讀朋友的回覆",
+     "Google 試算表、行事曆"
     ],
     [
-     "Skill",
-     "每次怎麼核對？",
-     "逐筆核對退款和合計"
-    ],
-    [
-     "MCP 連線",
-     "可以讀哪裡？",
-     "只讀指定的模擬帳單"
+     "幫忙動手",
+     "做出或改掉東西",
+     "Blender、瀏覽器、設計軟體"
     ]
    ],
-   "result": "這三項用來協助開發。使用網頁時，可以直接選檔。"
-  },
-  "en": {
-   "title": "What does the coding agent need?",
-   "sub": "Three different jobs, using the same sample statement",
-   "tools": [
+   "waysTitle": "怎麼接？由簡單到難",
+   "ways": [
     [
-     "Rules",
-     "What must hold?",
-     "Refunds are negative."
+     "匯出檔案",
+     "自己下載<br>再放進資料夾"
     ],
     [
-     "Skill",
-     "How do I check?",
-     "Check each refund<br>and the total."
+     "連接器",
+     "按幾下<br>登入就能用"
     ],
     [
-     "MCP connection",
-     "What can it read?",
-     "Only the sample files<br>you shared."
-    ]
-   ],
-   "result": "The finished page can open files without an agent."
-  },
-  "zh-Hans": {
-   "title": "开发时，助手需要什么？",
-   "sub": "用一份模拟账单，分清三种用途",
-   "tools": [
-    [
-     "规则",
-     "要遵守什么？",
-     "退款记成负数"
+     "MCP",
+     "自己設定<br>一條連線"
     ],
     [
-     "Skill",
-     "每次怎么核对？",
-     "逐笔核对退款和合计"
-    ],
-    [
-     "MCP 连接",
-     "可以读哪里？",
-     "只读指定的模拟账单"
-    ]
-   ],
-   "result": "这三项用来协助开发。使用网页时，可以直接选择文件。"
-  }
- },
- "ledger-team": {
-  "zh-TW": {
-   "title": "誰來核對報帳明細？",
-   "sub": "一個助手改網頁副本，另一個只看一月的原始明細",
-   "jobs": [
-    [
-     "開發助手",
-     "修改網頁副本"
-    ],
-    [
-     "核對助手",
-     "只加總勾選的項目"
-    ]
-   ],
-   "results": [
-    [
-     "網頁顯示",
-     "可報 210 元"
-    ],
-    [
-     "核對結果",
-     "80 ＋ 130 元"
-    ]
-   ],
-   "you": [
-    "你來比對",
-    "金額和項目<br>都相同嗎？"
-   ],
-   "result": "兩邊對不起來，就回頭看哪一筆算錯了。"
-  },
-  "en": {
-   "title": "Who checks the claim list?",
-   "sub": "One agent edits a copy. Another checks the original entries.",
-   "jobs": [
-    [
-     "Builder",
-     "Edits a copy<br>of the page"
-    ],
-    [
-     "Checker",
-     "Adds selected<br>items only"
-    ]
-   ],
-   "results": [
-    [
-     "Page total",
-     "210 TWD"
-    ],
-    [
-     "Source entries",
-     "80 + 130 TWD"
-    ]
-   ],
-   "you": [
-    "You compare",
-    "Same items<br>and total?"
-   ],
-   "result": "If the totals differ, find the first item that disagrees."
-  },
-  "zh-Hans": {
-   "title": "谁来核对报销明细？",
-   "sub": "一个助手改网页副本，另一个只看一月的原始明细",
-   "jobs": [
-    [
-     "开发助手",
-     "修改网页副本"
-    ],
-    [
-     "核对助手",
-     "只合计勾选的项目"
-    ]
-   ],
-   "results": [
-    [
-     "网页显示",
-     "可报 210 元"
-    ],
-    [
-     "核对结果",
-     "80 ＋ 130 元"
-    ]
-   ],
-   "you": [
-    "你来比对",
-    "金额和项目<br>都相同吗？"
-   ],
-   "result": "两边对不起来，就回头看哪一笔算错了。"
-  }
- },
- "ledger-checks": {
-  "zh-TW": {
-   "title": "這個工具可以交給別人用了嗎？",
-   "sub": "同一份明細，換四個角度檢查",
-   "checks": [
-    [
-     "核對",
-     "這次算得對嗎？",
-     "一月可報 210 元"
-    ],
-    [
-     "測試",
-     "換個月份呢？",
-     "二月沒勾選，應為 0 元"
-    ],
-    [
-     "審查",
-     "有什麼沒想到？",
-     "請同事試著找出報帳明細"
-    ],
-    [
-     "評測",
-     "改版後還可靠嗎？",
-     "每版重跑同一組案例，比較結果"
+     "外掛",
+     "工具和做法<br>一起裝"
     ]
    ]
   },
   "en": {
-   "title": "Is your tool ready to share?",
-   "sub": "Four questions about the same claim list",
-   "checks": [
+   "title": "Connecting a tool? See which kind it is",
+   "sub": "Fetches data: start read-only. Takes action: try a copy first",
+   "kinds": [
     [
-     "Verification",
-     "Is this total right?",
-     "January claims total 210."
+     "Fetches data",
+     "Reads your friends' replies",
+     "Google Sheets, a calendar"
     ],
     [
-     "Testing",
-     "What if I switch months?",
-     "Nothing selected in February<br>means a total of 0."
+     "Takes action",
+     "Makes or changes something",
+     "Blender, a browser, design apps"
+    ]
+   ],
+   "waysTitle": "How to connect it, from simple to advanced",
+   "ways": [
+    [
+     "Export a file",
+     "Download it into<br>your folder"
     ],
     [
-     "Review",
-     "What did I miss?",
-     "Can a coworker find<br>the claim list?"
+     "Connector",
+     "A few clicks<br>and a sign-in"
     ],
     [
-     "Evaluation",
-     "Did the update help?",
-     "Run the same cases on each<br>version and compare."
+     "MCP",
+     "Set up your own<br>connection"
+    ],
+    [
+     "Plugin",
+     "Tools and steps<br>in one install"
     ]
    ]
   },
   "zh-Hans": {
-   "title": "这个工具可以交给别人用了吗？",
-   "sub": "同一份明细，换四个角度检查",
-   "checks": [
+   "title": "要接工具？先看它是哪一种",
+   "sub": "拿数据的先开只读，会动手的先用副本试",
+   "kinds": [
     [
-     "核对",
-     "这次算得对吗？",
-     "一月可报 210 元"
+     "拿数据",
+     "读朋友的回复",
+     "Google 表格、日历"
     ],
     [
-     "测试",
-     "换个月份呢？",
-     "二月没勾选，应为 0 元"
+     "帮忙动手",
+     "做出或改掉东西",
+     "Blender、浏览器、设计软件"
+    ]
+   ],
+   "waysTitle": "怎么接？由简单到难",
+   "ways": [
+    [
+     "导出文件",
+     "自己下载<br>再放进文件夹"
     ],
     [
-     "审查",
-     "有什么没想到？",
-     "请同事试着找出报销明细"
+     "连接器",
+     "按几下<br>登录就能用"
     ],
     [
-     "评测",
-     "改版后还可靠吗？",
-     "每版重跑同一组案例，比较结果"
+     "MCP",
+     "自己设置<br>一条连接"
+    ],
+    [
+     "插件",
+     "工具和做法<br>一起装"
     ]
    ]
+  }
+ },
+ "dinner-flow": {
+  "zh-TW": {
+   "title": "約一次飯，從回覆到通知",
+   "sub": "助手做三步，遇到三種情況先問你",
+   "helper": "助手",
+   "you": "你",
+   "steps": [
+    [
+     "讀回覆",
+     "從 replies.csv<br>讀進來"
+    ],
+    [
+     "算日期",
+     "壽星沒空的<br>那天先拿掉"
+    ],
+    [
+     "擬通知",
+     "寫進 notice.txt<br>先不傳"
+    ],
+    [
+     "看草稿",
+     "說「可以」<br>才算完成"
+    ]
+   ],
+   "stops": [
+    "兩天一樣多",
+    "你選一天"
+   ],
+   "none": [
+    "沒有一天可以",
+    "換日期再問大家"
+   ]
+  },
+  "en": {
+   "title": "One dinner, from replies to message",
+   "sub": "The assistant does three steps. In three cases it asks you first",
+   "helper": "Assistant",
+   "you": "You",
+   "steps": [
+    [
+     "Read replies",
+     "From<br>replies.csv"
+    ],
+    [
+     "Count",
+     "Skip Ann's<br>busy days"
+    ],
+    [
+     "Write it",
+     "In notice.txt,<br>not sent yet"
+    ],
+    [
+     "Check draft",
+     "Done only after<br>your OK"
+    ]
+   ],
+   "stops": [
+    "Two days tie",
+    "You pick one"
+   ],
+   "none": [
+    "No day works",
+    "Ask about other days"
+   ]
+  },
+  "zh-Hans": {
+   "title": "约一次饭，从回复到通知",
+   "sub": "助手做三步，遇到三种情况先问你",
+   "helper": "助手",
+   "you": "你",
+   "steps": [
+    [
+     "读回复",
+     "从 replies.csv<br>读进来"
+    ],
+    [
+     "算日期",
+     "寿星没空的<br>那天先拿掉"
+    ],
+    [
+     "拟通知",
+     "写进 notice.txt<br>先不传"
+    ],
+    [
+     "看草稿",
+     "说“可以”<br>才算完成"
+    ]
+   ],
+   "stops": [
+    "两天一样多",
+    "你选一天"
+   ],
+   "none": [
+    "没有一天可以",
+    "换日期再问大家"
+   ]
+  }
+ },
+ "dinner-harness": {
+  "zh-TW": {
+   "title": "這些加起來，就叫 Harness",
+   "sub": "模型負責想，其他的事由你先準備好",
+   "model": "模型",
+   "modelNote": "讀懂你的話，<br>決定下一步",
+   "parts": [
+    [
+     "規則和 Skill",
+     "B2",
+     "要守什麼、怎麼核對"
+    ],
+    [
+     "工具",
+     "B3",
+     "能讀哪裡、能做什麼"
+    ],
+    [
+     "流程",
+     "B4",
+     "先做什麼，何時轉彎"
+    ],
+    [
+     "權限和核准",
+     "B1、B4",
+     "哪些事要先問你"
+    ]
+   ],
+   "next": "還差一塊：做錯了，誰來發現？下一站加上自動檢查。"
+  },
+  "en": {
+   "title": "Together, these are the harness",
+   "sub": "The model does the thinking. You prepare the rest",
+   "model": "Model",
+   "modelNote": "Understands you,<br>picks the next step",
+   "parts": [
+    [
+     "Rules and Skills",
+     "B2",
+     "What to follow, how to check"
+    ],
+    [
+     "Tools",
+     "B3",
+     "What it can read and do"
+    ],
+    [
+     "Workflow",
+     "B4",
+     "What comes first, when to turn"
+    ],
+    [
+     "Permissions",
+     "B1, B4",
+     "What it has to ask you first"
+    ]
+   ],
+   "next": "One part is missing: who notices a mistake? Next, add an automatic check."
+  },
+  "zh-Hans": {
+   "title": "这些加起来，就叫 Harness",
+   "sub": "模型负责想，其他的事由你先准备好",
+   "model": "模型",
+   "modelNote": "读懂你的话，<br>决定下一步",
+   "parts": [
+    [
+     "规则和 Skill",
+     "B2",
+     "要守什么、怎么核对"
+    ],
+    [
+     "工具",
+     "B3",
+     "能读哪里、能做什么"
+    ],
+    [
+     "流程",
+     "B4",
+     "先做什么，何时转弯"
+    ],
+    [
+     "权限和批准",
+     "B1、B4",
+     "哪些事要先问你"
+    ]
+   ],
+   "next": "还差一块：做错了，谁来发现？下一站加上自动检查。"
+  }
+ },
+ "dinner-loop": {
+  "zh-TW": {
+   "title": "沒過就再改，最多三次",
+   "sub": "畫好範圍、自動檢查、限制次數",
+   "boundary": "設邊界",
+   "boundaryNote": "只能改 notice.txt",
+   "edit": "助手改一次",
+   "editNote": "看剛才哪一項沒過",
+   "check": "自動檢查",
+   "checkNote": "跑 check.py，看三項",
+   "fail": "沒過，再改一次",
+   "limit": "定上限",
+   "limitNote": "最多改 3 次",
+   "turn": "停下來，輪到你",
+   "turnWidth": 200,
+   "pass": "全部通過",
+   "passNote": "你來看草稿",
+   "full": "試滿 3 次",
+   "fullNote": "它說明卡在哪裡"
+  },
+  "en": {
+   "title": "Not passed? Try again, three times at most",
+   "sub": "Set the limits, check automatically, cap the tries",
+   "boundary": "Boundary",
+   "boundaryNote": "Only edit notice.txt",
+   "edit": "Assistant edits",
+   "editNote": "Looks at what failed",
+   "check": "Automatic check",
+   "checkNote": "Runs check.py: 3 items",
+   "fail": "Failed. Edit again",
+   "limit": "Limit",
+   "limitNote": "3 edits at most",
+   "turn": "It stops. Your turn",
+   "turnWidth": 240,
+   "pass": "All passed",
+   "passNote": "You read the draft",
+   "full": "3 tries used",
+   "fullNote": "It says what is stuck"
+  },
+  "zh-Hans": {
+   "title": "没过就再改，最多三次",
+   "sub": "画好范围、自动检查、限制次数",
+   "boundary": "设边界",
+   "boundaryNote": "只能改 notice.txt",
+   "edit": "助手改一次",
+   "editNote": "看刚才哪一项没过",
+   "check": "自动检查",
+   "checkNote": "跑 check.py，看三项",
+   "fail": "没过，再改一次",
+   "limit": "定上限",
+   "limitNote": "最多改 3 次",
+   "turn": "停下来，轮到你",
+   "turnWidth": 200,
+   "pass": "全部通过",
+   "passNote": "你来看草稿",
+   "full": "试满 3 次",
+   "fullNote": "它说明卡在哪里"
   }
  },
  "branch-decision-tree": {
@@ -417,65 +566,6 @@
    "hub": "你的助手",
    "labelWidth": 98,
    "rows": [["开工前", ["规则文件", "每次都先读的约定"], ["Skill", "需要时才拿的步骤卡"]], ["动手时", ["MCP", "接上外面的工具和数据"], ["Hook", "做到某一步，自动检查"]], ["要分工", ["Subagent", "分出去做，只带回结果"], ["Worktree", "各用一个文件夹来改"]], ["想分享", ["Plugin", "打包 Skill 和 Hook"], ["Agent SDK", "放进你自己写的程序"]]]
-  }
- },
- "guarded-loop": {
-  "zh-TW": {
-   "title": "放手讓它做之前，先安排三件事",
-   "sub": "畫好範圍、自動檢查、限制次數",
-   "boundary": "設邊界",
-   "boundaryNote": "只能改 shopping.py",
-   "edit": "助手改一次",
-   "editNote": "看上次哪裡沒過",
-   "check": "加檢查",
-   "checkNote": "自動跑五題測試",
-   "fail": "沒過，再改一次",
-   "limit": "定上限",
-   "limitNote": "最多改 3 次",
-   "turn": "停下來，輪到你",
-   "turnWidth": 200,
-   "pass": "全部通過",
-   "passNote": "你來看改了什麼",
-   "full": "試滿 3 次",
-   "fullNote": "它說明卡在哪裡"
-  },
-  "en": {
-   "title": "Three things to set before you let it run",
-   "sub": "Draw a boundary, check every try, set a limit",
-   "boundary": "Boundary",
-   "boundaryNote": "It may only edit shopping.py",
-   "edit": "One edit",
-   "editNote": "Fix what failed",
-   "check": "Check",
-   "checkNote": "Five tests run",
-   "fail": "Not yet, try again",
-   "limit": "Limit",
-   "limitNote": "3 tries at most",
-   "turn": "It stops. Your turn",
-   "turnWidth": 236,
-   "pass": "All pass",
-   "passNote": "You review the change",
-   "full": "3 tries used",
-   "fullNote": "It says what blocked it"
-  },
-  "zh-Hans": {
-   "title": "放手让它做之前，先安排三件事",
-   "sub": "划好范围、自动检查、限制次数",
-   "boundary": "设边界",
-   "boundaryNote": "只能改 shopping.py",
-   "edit": "助手改一次",
-   "editNote": "看上次哪里没过",
-   "check": "加检查",
-   "checkNote": "自动跑五题测试",
-   "fail": "没过，再改一次",
-   "limit": "定上限",
-   "limitNote": "最多改 3 次",
-   "turn": "停下来，轮到你",
-   "turnWidth": 200,
-   "pass": "全部通过",
-   "passNote": "你来看改了什么",
-   "full": "试满 3 次",
-   "fullNote": "它说明卡在哪里"
   }
  },
  "agent-framework-choice-map": {

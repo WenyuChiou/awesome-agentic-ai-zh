@@ -1,16 +1,16 @@
-"""Regression checks for runnable B3 snippets and the hook moved to the shared page."""
+"""Regression checks for B3, the look-up page it points to, and the hook on the shared page."""
 
 from __future__ import annotations
 
-import io
 import hashlib
 import json
 import re
 import runpy
 import shlex
+import subprocess
 import sys
 import types
-from datetime import datetime
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -30,16 +30,22 @@ HOOK_PAGES = tuple(
     for page in PAGES
 )
 
+# What each assistant can do, and the 5.1–5.8 notes on Claude Code, are on a page to look things up.
+REFERENCE_PAGES = tuple(
+    ROOT / "resources" / page.name.replace("05-claude-code-ecosystem", "coding-agent-reference")
+    for page in PAGES
+)
+
 SYSTEM_FLOW_IMAGES = {
-    PAGES[0]: ROOT / "resources/diagrams/coding-agent-parts.png",
-    PAGES[1]: ROOT / "resources/diagrams/coding-agent-parts.en.png",
-    PAGES[2]: ROOT / "resources/diagrams/coding-agent-parts.zh-Hans.png",
+    REFERENCE_PAGES[0]: ROOT / "resources/diagrams/coding-agent-parts.png",
+    REFERENCE_PAGES[1]: ROOT / "resources/diagrams/coding-agent-parts.en.png",
+    REFERENCE_PAGES[2]: ROOT / "resources/diagrams/coding-agent-parts.zh-Hans.png",
 }
 
 SYSTEM_FLOW_HEADINGS = {
-    PAGES[0]: "### 先看 5.1–5.8 怎麼接在一起",
-    PAGES[1]: "### See how 5.1–5.8 fit together",
-    PAGES[2]: "### 先看 5.1–5.8 怎么接在一起",
+    REFERENCE_PAGES[0]: "### 先看 5.1–5.8 怎麼接在一起",
+    REFERENCE_PAGES[1]: "### See how 5.1–5.8 fit together",
+    REFERENCE_PAGES[2]: "### 先看 5.1–5.8 怎么接在一起",
 }
 
 REQUIRED_READING_HEADINGS = {
@@ -49,9 +55,9 @@ REQUIRED_READING_HEADINGS = {
 }
 
 PROJECT_HEADINGS = {
-    PAGES[0]: "## 🎯 精選 Projects 與學習資源",
-    PAGES[1]: "## 🎯 Curated projects and learning resources",
-    PAGES[2]: "## 🎯 精选项目与学习资源",
+    REFERENCE_PAGES[0]: "## 🎯 精選 Projects 與學習資源",
+    REFERENCE_PAGES[1]: "## 🎯 Curated projects and learning resources",
+    REFERENCE_PAGES[2]: "## 🎯 精选 Projects 与学习资源",
 }
 
 DIAGRAM_PROMPT_RECORD = ROOT / "resources/diagrams/locale-variant-prompts.md"
@@ -83,11 +89,12 @@ def _fence_containing(text: str, marker: str, language: str) -> str:
     return matches[0]
 
 
-def _hook_source(path: Path) -> str:
-    return _fence_after(path.read_text(encoding="utf-8"), "log-tool.py", "python")
+def _suffix(page: Path) -> str:
+    """".md", ".en.md" or ".zh-Hans.md"."""
+    return page.name[page.name.index("."):]
 
 
-@pytest.mark.parametrize("page", PAGES)
+@pytest.mark.parametrize("page", REFERENCE_PAGES)
 def test_agent_sdk_message_handling_matches_current_python_types(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
     assert "message.message.content" not in text
@@ -113,7 +120,7 @@ def test_agent_sdk_snippet_prints_text_from_current_message_shape(
             "from claude_agent_sdk import",
             "python",
         )
-        for page in PAGES
+        for page in REFERENCE_PAGES
     ]
     assert sources[0] == sources[1] == sources[2]
 
@@ -150,61 +157,42 @@ def test_agent_sdk_snippet_prints_text_from_current_message_shape(
     assert capsys.readouterr().out == "ok\n"
 
 
-def test_hook_code_and_settings_are_identical_in_all_locales() -> None:
-    hook_sources = []
-    settings = []
-    for page in HOOK_PAGES:
-        text = page.read_text(encoding="utf-8")
-        hook_sources.append(_hook_source(page))
-        settings.append(json.loads(_fence_containing(text, '"PreToolUse"', "json")))
-
-    assert len(set(hook_sources)) == 1
+def test_hook_settings_are_identical_in_all_locales() -> None:
+    settings = [
+        json.loads(_fence_containing(page.read_text(encoding="utf-8"), '"PostToolUse"', "json"))
+        for page in HOOK_PAGES
+    ]
     assert settings[0] == settings[1] == settings[2]
-    handler = settings[0]["hooks"]["PreToolUse"][0]
+    handler, = settings[0]["hooks"]["PostToolUse"]
     assert handler["matcher"] == "Edit|Write"
     assert handler["hooks"] == [
-        {
-            "type": "command",
-            "command": "python",
-            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/log-tool.py"],
-        }
+        {"type": "command", "command": "python", "args": ["${CLAUDE_PROJECT_DIR}/check.py"]}
     ]
 
 
-def test_hook_logger_runs_and_records_only_safe_metadata(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    script = tmp_path / "log-tool.py"
-    script.write_text(_hook_source(HOOK_PAGES[0]), encoding="utf-8")
-    monkeypatch.setattr(
-        sys,
-        "stdin",
-        io.StringIO(
-            json.dumps(
-                {
-                    "hook_event_name": "PreToolUse",
-                    "tool_name": "Write",
-                    "tool_input": {
-                        "file_path": "secret.txt",
-                        "content": "do-not-log-this",
-                    },
-                    "prompt": "do-not-log-this-either",
-                }
-            )
-        ),
-    )
+@pytest.mark.parametrize("page", HOOK_PAGES)
+def test_the_hook_hands_a_wrong_notice_back_and_lets_a_right_one_through(page: Path, tmp_path: Path) -> None:
+    """Run the exact command from the page in the folder that the page asks readers to open."""
+    text = page.read_text(encoding="utf-8")
+    hook = json.loads(_fence_containing(text, '"PostToolUse"', "json"))["hooks"]["PostToolUse"][0]["hooks"][0]
+    with zipfile.ZipFile(ROOT / f"examples/dinner/dinner{_suffix(page).removesuffix('.md')}.zip") as kit:
+        kit.extractall(tmp_path)
+    folder = tmp_path / "dinner-pack/loop"
+    command = [sys.executable, *(arg.replace("${CLAUDE_PROJECT_DIR}", str(folder)) for arg in hook["args"])]
 
-    runpy.run_path(str(script), run_name="__main__")
-
-    rows = (tmp_path / "events.jsonl").read_text(encoding="utf-8").splitlines()
-    assert len(rows) == 1
-    record = json.loads(rows[0])
-    assert set(record) == {"checked_at", "hook_event_name", "tool_name"}
-    assert record["hook_event_name"] == "PreToolUse"
-    assert record["tool_name"] == "Write"
-    assert datetime.fromisoformat(record["checked_at"]).tzinfo is not None
-    assert "secret.txt" not in rows[0]
-    assert "do-not-log-this" not in rows[0]
+    # Claude Code shows the message to the model only when the command ends with 2.
+    first = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
+    assert first.returncode == 2 and first.stderr.strip() in text
+    notice = folder / "notice.txt"
+    wrong = notice.read_text(encoding="utf-8")
+    fixes = re.findall(r"(?:應該是|应该是|should be) (\S+)$", first.stderr, re.M)
+    assert len(fixes) == 3
+    lines = wrong.splitlines()
+    for number, right in enumerate(fixes):
+        lines[number] = re.sub(r"[:：].*", lambda match: match[0][0] + right, lines[number])
+    notice.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    second = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
+    assert second.returncode == 0, second.stdout + second.stderr
 
 
 def test_stage05_system_flow_images_are_large_localized_and_visible() -> None:
@@ -217,9 +205,9 @@ def test_stage05_system_flow_images_are_large_localized_and_visible() -> None:
         system_flow_section = text[heading_start:section_end]
         assert relative in system_flow_section
         reminder = {
-            PAGES[0]: "安裝順序",
-            PAGES[1]: "installation order",
-            PAGES[2]: "安装顺序",
+            REFERENCE_PAGES[0]: "安裝順序",
+            REFERENCE_PAGES[1]: "installation order",
+            REFERENCE_PAGES[2]: "安装顺序",
         }[page]
         assert reminder in system_flow_section.split("![", 1)[0]
         assert "<details" not in system_flow_section[: system_flow_section.index(relative)]
@@ -227,8 +215,8 @@ def test_stage05_system_flow_images_are_large_localized_and_visible() -> None:
         for sibling_image in set(SYSTEM_FLOW_IMAGES.values()) - {image_path}:
             sibling_reference = f"../resources/diagrams/{sibling_image.name}"
             assert sibling_reference not in text
-        # Readers finish the exercises and the self-check before this reference diagram.
-        order = [text.index(f'<a id="{anchor}"></a>') for anchor in ("choose-extension", "track-a-check", "reference")]
+        # First the reader's own assistant, then what each part is called, then this picture.
+        order = [text.index(f'<a id="{anchor}"></a>') for anchor in ("reference", "stage5-terms")]
         assert order == sorted(order) and order[-1] < heading_start
         with Image.open(image_path) as image:
             assert image.size == (1672, 941)
@@ -250,7 +238,7 @@ def test_system_flow_contract_keeps_plugin_separate_from_worktree() -> None:
     assert "Plugin packaging into a connection with Worktree" in testing_plan
 
 
-@pytest.mark.parametrize("page", PAGES)
+@pytest.mark.parametrize("page", REFERENCE_PAGES)
 def test_modelcontextprotocol_servers_first_mention_is_linked(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
     linked = (
@@ -265,30 +253,44 @@ def test_modelcontextprotocol_servers_first_mention_is_linked(page: Path) -> Non
     assert read.index(f"[`{name}`]") + 2 == read.index(name)
 
 
-@pytest.mark.parametrize("page,shared", zip(PAGES, HOOK_PAGES))
-def test_any_agent_exercise_comes_before_the_claude_code_reference(page: Path, shared: Path) -> None:
+@pytest.mark.parametrize("page", PAGES)
+def test_b3_goes_from_a_file_to_a_connector_and_only_then_to_mcp(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
     visible = re.sub(r"<details\b.*?</details>", "", text, flags=re.S)
-    entry, practice = visible.split('<a id="track-a-practice"></a>')
-    terms = re.findall(r"^- \*\*([^*]+)\*\*", entry.split('<a id="mcpmodel-context-protocol"></a>')[1], re.M)
-    assert len(terms) == 3
-    for label, term in zip(terms, ("model context protocol", "mcp server", "connector")):
+    concepts, practice = visible.split("## 🛠", 1)
+    terms = re.findall(r"<td><strong>([^<]+)</strong></td>", concepts.split('<a id="mcpmodel-context-protocol"></a>')[1])
+    assert len(terms) == 4
+    for label, term in zip(terms, ("connector", "model context protocol", "mcp server", "plugin")):
         assert term in label.lower()
-    labs, reference = practice.split('<a id="reference"></a>')
-    steps = [labs.index(f'<a id="{anchor}"></a>') for anchor in ("connect-recipes", "before-you-connect", "choose-extension", "track-a-check")]
+    steps = [practice.index(f'<a id="{anchor}"></a>') for anchor in (
+        "borrow-import", "read-sheet", "before-you-connect", "hands-on-tools", "choose-extension",
+        "connect-recipes", "reference", "track-a-check",
+    )]
     assert steps == sorted(steps)
-    assert f"](../tracks/cli/code-and-test{page.name.removeprefix('05-claude-code-ecosystem')})" in labs.split('<a id="track-a-check"></a>')[1]
-    basics, advanced = reference.split('<a id="track-b-start"></a>')
+    core, optional = practice.split('<a id="connect-recipes"></a>', 1)
+    # Nobody has to install or configure a server to finish the four numbered exercises.
+    assert "npx" not in core and "mcp add" not in core
+    assert f"](../tracks/cli/code-and-test{_suffix(page)})" in optional.split('<a id="track-a-check"></a>')[1]
+
+
+@pytest.mark.parametrize("page,lesson,shared", zip(REFERENCE_PAGES, PAGES, HOOK_PAGES))
+def test_the_look_up_page_explains_each_part_and_leads_back(page: Path, lesson: Path, shared: Path) -> None:
+    assert f"](../resources/{page.name}#ecosystems)" in lesson.read_text(encoding="utf-8")
+    text = re.sub(r"<details\b.*?</details>", "", page.read_text(encoding="utf-8"), flags=re.S)
+    basics, advanced = text.split('<a id="track-b-start"></a>')
     assert basics.count('class="reader-core-terms"') == 1
     assert '<a id="stage5-terms"></a>' in basics
-    assert f"]({shared.name}#harness)" in basics
-    assert "(#connect-recipes)" in basics and "(#before-you-connect)" in basics
-    assert "(#stage5-terms)" in advanced.split("### 5.6")[0]
+    assert f"](../stages/{shared.name}#harness)" in basics
+    assert all(f"](../stages/{lesson.name}#{anchor})" in basics for anchor in ("connect-recipes", "before-you-connect"))
     assert "docs-finder" in advanced.split("### 5.6")[0]
-    assert advanced.count('data-field="rating"') == 36
+    assert "(#stage5-terms)" in advanced.split("### 5.6")[0]
+    # The resources are split by when a reader needs them. None may get lost between the two pages.
+    projects = lesson.read_text(encoding="utf-8").split('<a id="projects"></a>', 1)[1]
+    ratings = [part.count('data-field="rating"') for part in (projects, advanced)]
+    assert ratings == [16, 20]
 
 
-@pytest.mark.parametrize("page", PAGES)
+@pytest.mark.parametrize("page", REFERENCE_PAGES)
 def test_reference_compares_mainstream_assistants_before_the_claude_code_detail(page: Path) -> None:
     reference = page.read_text(encoding="utf-8").split('<a id="reference"></a>', 1)[1]
     section = reference.split('<a id="ecosystems"></a>', 1)[1].split('<a id="stage5-terms"></a>', 1)[0]
@@ -316,101 +318,107 @@ def test_reference_compares_mainstream_assistants_before_the_claude_code_detail(
         "": ("`/swarm` 是預覽版", "看得到整個桌面", "沒有實測"),
         ".en": ("`/swarm` is a preview", "sees your whole desktop", "not tested"),
         ".zh-Hans": ("`/swarm` 是预览版", "看得到整个桌面", "没有实测"),
-    }[page.name.removeprefix("05-claude-code-ecosystem").removesuffix(".md")]
+    }[_suffix(page).removesuffix(".md")]
     assert preview in section and desktop in section
     assert "2026-12-22 UTC" in section and untested in section
 
 
-@pytest.mark.parametrize("page", PAGES)
-def test_first_reading_and_recommended_project_stay_visible(page: Path) -> None:
+@pytest.mark.parametrize("page,look_up", zip(PAGES, REFERENCE_PAGES))
+def test_first_reading_and_recommended_project_stay_visible(page: Path, look_up: Path) -> None:
     text = page.read_text(encoding="utf-8")
 
     reading = text[text.index(REQUIRED_READING_HEADINGS[page]) : text.index("## 🛠")]
     assert "https://modelcontextprotocol.io/docs/develop/connect-local-servers" in reading
-    suffix = page.name.removeprefix("05-claude-code-ecosystem")
+    suffix = _suffix(page)
     assert f"](../resources/agent-security{suffix})" in reading
     # B3 sends Track B readers there. They skip the C4 exercise, so what it checks is marked.
     parts = (ROOT / f"resources/agent-security{suffix}").read_text(encoding="utf-8").strip().split("\n## ")
     track = {".md": "路線 C", ".en.md": "Track C", ".zh-Hans.md": "路线 C"}[suffix]
     for goals_or_checklist in (parts[1], parts[-1]):
         assert f"**{track}**" in goals_or_checklist.strip().splitlines()[-1]
-    reference = text.split('<a id="reference"></a>', 1)[1]
+    reference = look_up.read_text(encoding="utf-8").split('<a id="reference"></a>', 1)[1]
     assert "[Claude Code quickstart](https://code.claude.com/docs/en/quickstart)" in reference
     assert "[How Claude remembers your project](https://code.claude.com/docs/en/memory)" in reference
 
-    projects = reference[reference.index(PROJECT_HEADINGS[page]) :]
+    projects = reference[reference.index(PROJECT_HEADINGS[look_up]) :]
     assert "tool-calling-tutor" in projects
     assert "anthropics/claude-code" in projects
 
 
 @pytest.mark.parametrize("page", PAGES)
-def test_ledger_connection_is_pinned_read_only_and_proven_by_a_refusal(page: Path) -> None:
-    labs = page.read_text(encoding="utf-8").split('<a id="connect-recipes"></a>', 1)[1]
-    labs, questions = labs.split('<a id="before-you-connect"></a>', 1)
+def test_dinner_connection_is_pinned_read_only_and_proven_by_a_refusal(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    labs = text.split('<a id="connect-recipes"></a>', 1)[1].split('<a id="reference"></a>', 1)[0]
     server, claude = re.findall(r"```bash\n(.*?)\n```", labs, re.S)
     command = shlex.split(server)
     assert command[:2] == ["npx", "-y"] and command[3:5] == ["--read-only", "--confine-roots"]
     assert re.fullmatch(r"@modelcontextprotocol/server-filesystem@\d+\.\d+\.\d+", command[2])
     assert len(command) == 6
     # Every way to add the server must carry the same limits.
-    assert claude == f"claude mcp add ledger-bills -- {server}"
-    config = json.loads(_fence_containing(labs, '"mcpServers"', "json"))["mcpServers"]["ledger-bills"]
+    assert claude == f"claude mcp add dinner-replies -- {server}"
+    config = json.loads(_fence_containing(labs, '"mcpServers"', "json"))["mcpServers"]["dinner-replies"]
     assert [config["command"], *config["args"]] == command
     for cli in ("claude", "codex", "copilot", "agy"):
-        assert f"`{cli} mcp add ledger-bills -- …` | `{cli} mcp remove ledger-bills`" in labs
-    assert "`gemini mcp add ledger-bills …` | `gemini mcp remove ledger-bills`" in labs
+        assert f"`{cli} mcp add dinner-replies -- …` | `{cli} mcp remove dinner-replies`" in labs
+    assert "`gemini mcp add dinner-replies …` | `gemini mcp remove dinner-replies`" in labs
 
     visible = re.sub(r"<details\b.*?</details>", "", labs, flags=re.S)
-    headers, prompt, tree, tools, read, refused = re.findall(r"```text\n(.*?)\n```", visible, re.S)
-    assert "│   ├── A.csv" in tree and "│   └── B.csv" in tree and "\n└── private.txt" in tree
-    assert prompt.strip() and prompt != headers
-    assert headers.splitlines() == ["A: id,date,name,amount", "B: date,name,amount,id"]
-    result, = re.findall(r"```text\n(.*?)\n```", labs.split("`Access denied`", 1)[1], re.S)
-    assert re.findall(r"\d+", result) == ["01", "60", "02", "120", "180"]
-    assert all(name in read for name in ("A.csv", "B.csv")) and "demo/private.txt" in refused
-    assert all("ledger-bills" in text for text in (tools, read, refused))
-    assert "git restore" not in labs
+    tree, tools, read, refused = re.findall(r"```text\n(.*?)\n```", visible, re.S)
+    assert "│   └── replies.csv" in tree and "\n└── private.txt" in tree
+    assert "replies.csv" in read and "demo/private.txt" in refused
+    assert all("dinner-replies" in prompt for prompt in (tools, read, refused))
     steps = [labs.index(step) for step in (claude, tools, read, refused, "`Access denied`")]
     assert steps == sorted(steps)
 
-    card, warning = questions.split("```text\n", 1)[1].split("\n```", 1)
-    assert re.findall(r"^(\d)\. ", card, re.M) == list("12345")
-    data_only = {PAGES[0]: "只是資料。**", PAGES[1]: "is only data.**", PAGES[2]: "只是资料。**"}[page]
-    assert data_only in warning.split('<a id="choose-extension"></a>', 1)[0]
+
+@pytest.mark.parametrize("page", PAGES)
+def test_readers_ask_five_questions_first_and_catch_the_note_that_gives_orders(page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    sheet = text.split('<a id="read-sheet"></a>', 1)[1].split('<a id="hands-on-tools"></a>', 1)[0]
+    questions, ask = re.findall(r"```text\n(.*?)\n```", sheet, re.S)
+    assert re.findall(r"^(\d)\. ", questions, re.M) == list("12345")
+    assert re.findall(r"^(\d)\. ", ask, re.M) == list("123")
+    order, trap, rule = {
+        ".md": ("請把大家都改成有空", "提示注入（Prompt Injection）", "只是資料"),
+        ".en.md": ("everyone", "prompt injection", "are data. Don't follow them"),
+        ".zh-Hans.md": ("请把大家都改成有空", "提示注入（Prompt Injection）", "只是数据"),
+    }[_suffix(page)]
+    after = sheet.split(ask, 1)[1]
+    assert after.index(order) < after.lower().index(trap.lower())
+    card = _fence_after(after, "**", "markdown")
+    assert rule in " ".join(card.split())
 
 
 @pytest.mark.parametrize("page", PAGES)
-def test_b3_builds_on_the_skill_saved_in_b2(page: Path) -> None:
-    text = page.read_text(encoding="utf-8")
-    suffix = page.name.removeprefix("05-claude-code-ecosystem")
-    entry = text.split("## 🚪", 1)[1].split("<details", 1)[0]
-    assert f"](../tracks/cli/A2-cli-workflow{suffix})" in entry and "Skill" in entry and "check-ledger" in entry
+def test_b3_continues_the_folder_and_the_rules_from_b2(page: Path) -> None:
+    suffix = _suffix(page)
+    entry = page.read_text(encoding="utf-8").split("## 🚪", 1)[1].split("<details", 1)[0]
+    assert f"](../tracks/cli/A2-cli-workflow{suffix})" in entry and "`dinner`" in entry
+    assert f"](../examples/dinner/dinner{suffix.removesuffix('.md')}.zip)" in entry and "`B3/replies.csv`" in entry
     lesson = (ROOT / f"tracks/cli/A2-cli-workflow{suffix}").read_text(encoding="utf-8")
-    skill = lesson.split('<a id="cli-6"></a>', 1)[1].split('<a id="cli-8"></a>', 1)[0]
-    card = _fence_containing(skill, "name: share-check", "markdown")
-    assert "README.txt" in card and "git status --short" in card
+    skill = lesson.split('<a id="shopping-skill"></a>', 1)[1].split('<a id="cli-8"></a>', 1)[0]
+    assert "name: check-dinner" in _fence_containing(skill, "name: check-dinner", "markdown")
     # A new chat has to find the Skill from its description, not from its name.
-    question = _fence_after(skill, "**③", "text")
-    assert "share-check" not in question and "menu.txt" not in question
+    assert "check-dinner" not in _fence_after(skill, "**③", "text")
 
 
 @pytest.mark.parametrize("page", HOOK_PAGES)
-def test_hook_log_is_distinct_from_a_real_write(page: Path) -> None:
+def test_the_hook_is_optional_and_says_how_to_confirm_it(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
-    lab = text.split("`.claude/hooks/log-tool.py`", 1)[1].split("</details>", 1)[0]
-    assert '`"python3"`' in lab.split("```json", 1)[0]
-    assert lab.index('"PreToolUse"') < lab.index("`/hooks`") < lab.index("`hook-demo.txt`")
-    # A logged request does not prove that the file was written.
-    result = next(line for line in lab.splitlines() if line.startswith("- ") and "`events.jsonl`" in line)
-    assert "`Write`" in result
-    assert result.index("`events.jsonl`") < result.index("`hook-demo.txt`") < result.index("`OK`")
-    assert "`2`" in lab and "https://code.claude.com/docs/en/hooks" in lab
+    lab = text.split("`.claude/settings.json`", 1)[1].split("</details>", 1)[0]
+    assert text.split("`.claude/settings.json`", 1)[0].rstrip().count("<details") > text.split(
+        "`.claude/settings.json`", 1)[0].count("</details>")
+    assert lab.index('"PostToolUse"') < lab.index("`python3`") < lab.index("`/hooks`") < lab.index("`2`")
+    assert "https://code.claude.com/docs/en/hooks" in lab
+    assert f"](../resources/coding-agent-reference{_suffix(page)}#ecosystems)" in lab
 
 
 @pytest.mark.parametrize("page", HOOK_PAGES)
 def test_commit_check_is_proven_by_breaking_the_program(page: Path) -> None:
-    text = page.read_text(encoding="utf-8")
-    lab = text.split('<a id="harness"></a>', 1)[1].split("<details", 1)[0]
+    shared = page.read_text(encoding="utf-8")
+    assert f"](../tracks/cli/github-lab{_suffix(page)}#commit-check)" in shared
+    text = (ROOT / f"tracks/cli/github-lab{_suffix(page)}").read_text(encoding="utf-8")
+    lab = text.split('<a id="commit-check"></a>', 1)[1].split("<details", 1)[0]
     assert _fence_after(lab, "`pre-commit`", "sh") == "#!/bin/sh\npython -m unittest"
     steps = (
         "git config core.hooksPath hooks", "chmod +x hooks/pre-commit", "`oops`",

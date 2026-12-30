@@ -2,9 +2,9 @@
 
 > [繁體中文](./subagent-advanced.md) | **简体中文** | [English](./subagent-advanced.en.md)
 
-> 📋 学过 [B3 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 和[派工示例集](./subagent-cookbook.zh-Hans.md)，已经会用内置的子助手（subagent）了吗？接下来，你可以**自己写一个子助手**、**让几个子助手分工**，或**找出运行失败的原因**。
+> 📋 学过 [B3 的 5.5](coding-agent-reference.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 和[派工示例集](./subagent-cookbook.zh-Hans.md)，已经会用内置的子助手（subagent）了吗？接下来，你可以**自己写一个子助手**、**让几个子助手分工**，或**找出运行失败的原因**。
 >
-> ⚠️ **开始前**，先读 B3 5.5 的[派 Subagent 前的三个检查](../stages/05-claude-code-ecosystem.zh-Hans.md#subagent-preflight-checks)，再看示例集的 15 个情境，确认你知道什么时候该用内置的子助手。
+> ⚠️ **开始前**，先读 B3 5.5 的[派 Subagent 前的三个检查](coding-agent-reference.zh-Hans.md#subagent-preflight-checks)，再看示例集的 15 个情境，确认你知道什么时候该用内置的子助手。
 
 ---
 
@@ -211,7 +211,7 @@ description: Use proactively before commits touching auth or payment code. Check
 
 ## §3 子助手没照预期做，从哪里查起
 
-> 📌 派工前，先看 [B3 5.5 的三个检查](../stages/05-claude-code-ecosystem.zh-Hans.md#subagent-preflight-checks)。
+> 📌 派工前，先看 [B3 5.5 的三个检查](coding-agent-reference.zh-Hans.md#subagent-preflight-checks)。
 > 子助手没照预期做，就依序查下面 **5 个地方**。
 
 <a id="切点-1-确认-claude-code-看得到你的-agent"></a>
@@ -333,6 +333,6 @@ issues, error handling gaps. Per-issue: file:line + suggested fix.
 ## 接下来
 
 - **想看更多可以直接复制的提示词** → [派工示例集](./subagent-cookbook.zh-Hans.md)
-- **想弄懂子助手、Skill 和 MCP 差在哪里** → [B3 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)
+- **想弄懂子助手、Skill 和 MCP 差在哪里** → [B3 的 5.5](coding-agent-reference.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)
 - **想让好几个助手接力** → [agent-collab-skills](https://github.com/WenyuChiou/agent-collab-skills)
 - **查名词** → [术语表的 Subagent](./glossary.zh-Hans.md#subagent子助手)

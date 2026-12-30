@@ -96,6 +96,8 @@ _PAGE_TITLE_ICONS = {
     "tracks/cli/code-and-test": "terminal",
     "tracks/cli/A2-cli-workflow": "reading",
     "tracks/cli/A3-cli-production": "check",
+    "tracks/cli/github-lab": "branches",
+    "resources/coding-agent-reference": "reading",
     "branches/for-researcher": "researcher",
     "branches/for-developer": "developer",
     "branches/for-teacher": "teacher",
@@ -135,7 +137,9 @@ _FULL_SIZE_LABELS = {
 }
 # On a phone the words in a picture stay readable because it keeps its width and slides sideways.
 _LEDGER_ZOOM_LABELS = {"zh-TW": "放大閱讀", "zh-Hans": "放大阅读", "en": "Zoom in"}
-_LEDGER_DIAGRAM = re.compile(r"ledger-(?:roadmap|tools|team|checks)(?:\.en|\.zh-Hans)?\.png")
+_LEDGER_DIAGRAM = re.compile(
+    r"dinner-(?:roadmap|tools|flow|harness|loop)(?:\.en|\.zh-Hans)?\.png"
+)
 _SWIPE_LABELS = {
     "zh-TW": "左右滑動，看完整張圖",
     "en": "Swipe sideways to see it all",
@@ -358,7 +362,7 @@ def _resolve_source_target(src_path: str, href_path: str) -> str:
 
 
 _HOW_TO_USE = re.compile(r"docs/HOW_TO_USE(?:\.en|\.zh-Hans)?\.md")
-_LOCALIZED_KIT_DIRS = ("examples/shopping-list/", "examples/ledger/")
+_LOCALIZED_KIT_DIRS = ("examples/shopping-list/", "examples/ledger/", "examples/dinner/")
 
 
 def _is_public_markdown(path: str) -> bool:
@@ -852,6 +856,29 @@ def name_kit_downloads(html: str, *, locale: str) -> str:
     )
 
 
+_LIVE_DEMO = re.compile(
+    r'<a class="aaz-live-demo" href="https://wenyuchiou\.github\.io/awesome-agentic-ai-zh/([^"]+)">'
+    r'\s*<img\b[^>]*?alt="([^"]*)"[^>]*>\s*</a>'
+)
+
+
+def embed_live_demos(html: str, *, url: str) -> str:
+    """Let readers use the finished tool inside the lesson.
+
+    GitHub drops frames, so the Markdown keeps a picture that links to the published
+    page. The site already serves that page, so it can show the real thing instead.
+    """
+    from mkdocs.utils import get_relative_url
+
+    return _LIVE_DEMO.sub(
+        lambda match: (
+            f'<iframe class="aaz-live-demo" src="{get_relative_url(match[1], url)}" '
+            f'title="{match[2]}" loading="lazy"></iframe>'
+        ),
+        html,
+    )
+
+
 _INLINE_CODE = re.compile(r"(<pre\b.*?</pre>)|<code>([^<]+)</code>", re.S)
 # One flag, file name or short path, or a short word on its own, which a narrow column would cut into doc-x.
 # Longer ones, and words with Chinese in them, may still wrap on a phone.
@@ -1110,6 +1137,33 @@ def break_menu_labels_between_phrases(output: str) -> str:
     return _MENU_LABEL.sub(replace, output)
 
 
+_SHORT_TERMS = re.compile(
+    r'<div class="reader-core-terms reader-terms-list">\s*<table\b.*?</table>\s*</div>', re.S
+)
+
+
+def list_short_terms(html: str, *, locale: str) -> str:
+    """Show a table of a few core terms as a list: **Workspace** what it is. How this page uses it.
+
+    The Markdown keeps the table, which reads best on GitHub. On the site four to six short
+    terms fit one phone screen as a list. The column names and the groups stay on GitHub.
+    """
+    english = locale == "en"
+
+    def replace(match: re.Match[str]) -> str:
+        items = []
+        rows = re.findall(r"<tr>(.*?)</tr>", match[0], re.S)
+        # A row this step cannot read would vanish from the site without a word.
+        if len(rows) < 2 or len(rows) != match[0].count("<tr") or "<td" in rows[0]:
+            raise ValueError("reader-terms-list needs a header row, then plain <tr> rows")
+        for row in rows[1:]:
+            term, meaning, use = re.findall(r"<td>(.*?)</td>", row, re.S)
+            items.append(f"<li>{term}{' — ' if english else ' '}{meaning}{' ' if english else ''}{use}</li>")
+        return "<ul>\n" + "\n".join(items) + "\n</ul>"
+
+    return _SHORT_TERMS.sub(replace, html)
+
+
 def on_page_content(html: str, *, page, config, files) -> str:
     from mkdocs.utils import get_relative_url
 
@@ -1122,6 +1176,7 @@ def on_page_content(html: str, *, page, config, files) -> str:
     )
     locale = _locale_for_page(src, page.url)
     html = name_kit_downloads(html, locale=locale)
+    html = list_short_terms(embed_live_demos(html, url=page.url), locale=locale)
     if _HOW_TO_USE.fullmatch(src):
         html = _quick_guide(html, locale=locale, page_url=page.url)
     if src.endswith(".md"):
@@ -1392,16 +1447,16 @@ def fold_sections(content: str, *, locale: str, foundation: bool = False, contin
     )
     # In the learning guide, leave the no-code examples visible up to Track C.
     guide_intro = 'class="aaz-quick-guide"' in opening
-    # The five ledger lessons share a hands-on path. Keep every step on that path
-    # accessible without opening nested boxes. The separate labs retain normal folding.
-    ledger = bool(re.search(r'id="ledger-b[1-5]"', page))
+    # The Track B lessons and the Loop page between them share a hands-on path. Keep every step
+    # on that path accessible without opening nested boxes. The separate labs retain normal folding.
+    ledger = bool(re.search(r'id="(?:ledger-b[1-5]|dinner-loop|dinner-review)"', page))
     on_path = ledger
     folds = []
     for index, (title, body) in enumerate(sections):
         if 'id="ledger-options"' in title:
             on_path = False
         readable = continuous or on_path or (
-            ledger and any(marker in title for marker in ("🎯", "✅", "📚"))
+            ledger and any(marker in title for marker in ("🎯", "✅", "📚", "📖"))
         )
         if guide_intro and f'id="{_GUIDE_FRAGMENTS[locale][-1]}"' in title:
             guide_intro = False

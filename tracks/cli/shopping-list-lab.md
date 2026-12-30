@@ -2,7 +2,7 @@
 
 > **繁體中文** | [简体中文](./shopping-list-lab.zh-Hans.md) | [English](./shopping-list-lab.en.md)
 
-這是 [B4](code-and-test.md#ledger-b4) 的延伸練習。想知道程式改了一行，怎麼自動檢查其他地方有沒有跟著出錯？這裡用 B1 的買菜清單練習。只想做報帳工具，可以直接去 [B5](A3-cli-production.md#ledger-b5)。
+這是路線 B 的選做練習。想知道程式改了一行，怎麼自動檢查其他地方有沒有跟著出錯？這裡用一份買菜清單，練習 Git 和自動測試。只想做約飯網頁，可以[回到 B4](code-and-test.md)。
 
 ## 📌 學習目標
 
@@ -17,20 +17,20 @@
 <a id="ledger-options"></a>
 ## 選做｜想自己看懂程式改了哪裡？
 
-可以[另解壓一份](A1-cli-intro.md)，保留原食譜。先把 `README.txt` 第 4 行改成 `python shopping.py`。
+可以[下載買菜清單](../../examples/shopping-list/shopping-list.zip)，解壓縮一份來改，保留原食譜。先把 `README.txt` 第 4 行改成 `python shopping.py`。
 
 ## 🧩 先認識五個核心詞
 
-<div class="reader-core-terms">
+<div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<thead><tr><th scope="col" nowrap>什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">找出哪裡錯</th><td><strong>Bug（程式錯誤）</strong></td><td>程式照著寫的做，但寫的不是你要的。</td><td>只數有幾顆蛋，沒看到期日。</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>找出哪裡錯</th><td><strong>Bug（程式錯誤）</strong></td><td>程式照著寫的做，但寫的不是你要的。</td><td>只數有幾顆蛋，沒看到期日。</td></tr>
 <tr><td><strong>測試（Test）</strong></td><td>一張考卷，題目和正確答案都先寫好。</td><td>四題買菜情況，跑一行指令就對完答案。</td></tr>
 <tr><td><strong>紅燈、綠燈（Fail／Pass）</strong></td><td>有一題答錯就是紅燈，全對才是綠燈。</td><td>一開始是紅燈，修好後變綠燈。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">留一條後路</th><td><strong>Git（版本管理）</strong></td><td>像遊戲的存檔功能。</td><td>比對改了哪裡，也能回到之前的樣子。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>留一條後路</th><td><strong>Git（版本管理）</strong></td><td>像遊戲的存檔功能。</td><td>比對改了哪裡，也能回到之前的樣子。</td></tr>
 <tr><td><strong>Commit（提交）</strong></td><td>把選好的修改記成一個版本。</td><td>修改前、測試通過後各提交一次。</td></tr>
 </tbody>
 </table>
@@ -251,10 +251,10 @@ git commit -m "Rebuy expired food"
 - **一開始就是綠燈**　檔案改過了，重新解壓一份。
 ## 🎯 精選 Projects
 
-[B1 的買菜清單](A1-cli-intro.md#practice-copy) 附上完整程式和四項測試，適合第一次練習除錯。
+[買菜清單](../../examples/shopping-list/shopping-list.zip) 附上完整程式和四項測試，適合第一次練習除錯。
 
 ## ✅ 自我檢查
 
 - [ ] 四項測試都通過，而且我能說明為什麼過期的蛋不能算進庫存。
 
-[回到報帳工具](code-and-test.md#ledger-b4) · [接著做備份和還原](A3-cli-production.md#ledger-b5)
+[回到 B4](code-and-test.md) · [接著用 GitHub 一起改](github-lab.md)

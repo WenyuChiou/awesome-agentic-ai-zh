@@ -397,7 +397,7 @@ description: 當使用者明確請你打招呼時，用兩種語言回覆。
 
 換個說法再試一次，例如「請向新同事打招呼」。
 
-想多了解，看 [B3 5.3 — Skills](../stages/05-claude-code-ecosystem.md#53--skillsclaude-code-的行為層-claude-code-生態最關鍵的一層)，更多範例看 [Cookbook](cookbook.md)。
+想多了解，看 [B3 5.3 — Skills](coding-agent-reference.md#53--skillsclaude-code-的行為層-claude-code-生態最關鍵的一層)，更多範例看 [Cookbook](cookbook.md)。
 
 </details>
 
@@ -424,7 +424,7 @@ description: 當使用者明確請你打招呼時，用兩種語言回覆。
 |:---|:---|
 | 認識模型、詞元和上下文視窗 | [Stage 1 — 認識語言模型](../stages/01-llm-basics.md) |
 | 直接學怎麼寫提示詞 | [Stage 2 — 提示詞設計](../stages/02-prompt-engineering.md) |
-| 用終端機裡的助手工作 | [B1 — 改記帳本](../tracks/cli/A1-cli-intro.md) |
+| 用終端機裡的助手工作 | [B1 — 想清楚](../tracks/cli/A1-cli-intro.md) |
 | 把工具接給助手，看各家還能做什麼 | [B3 — 接工具](../stages/05-claude-code-ecosystem.md) |
 | 用自己電腦上的模型 | [Cookbook：本機模型教學](cookbook.md#6-用自己電腦上的模型改程式) |
 | 還分不清 OpenRouter、Ollama、OpenCode 或 Pi | [名詞表：先分清五種工具身分](glossary.md#-先分清五種工具身分) |

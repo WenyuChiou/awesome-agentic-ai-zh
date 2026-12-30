@@ -51,7 +51,7 @@ def check(people, notice):
     if not people:
         return [(False, "回覆：找不到任何人，請看第一列有沒有「名字」")]
     if MUST and MUST not in people:
-        return [(False, f"回覆：找不到「{MUST}」，請改 check.py 最上面的 MUST")]
+        return [(False, f"回覆：找不到「{MUST}」，請先問主辦人。一定要到的人換了，才改 check.py 最上面的 MUST")]
     best = best_days(people)
     if not best:
         return [(False, "日期：沒有一天可以約，請先問主辦人")]

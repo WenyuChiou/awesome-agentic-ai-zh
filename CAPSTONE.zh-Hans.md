@@ -36,7 +36,7 @@
 
 **走路线 A？** 做完 A1 就能开始。做过 A1–A4 的话，也可以用查改期费用的方法，一家一家核对报价。
 
-**走路线 B？** 通过 Stage 0–3、B1–B5 和 B、C 共用（[第一页](stages/harness-and-loop.zh-Hans.md)、[第二页](stages/review-and-trim.zh-Hans.md)）的自我检查，就能开始。在 [B5](tracks/cli/A3-cli-production.zh-Hans.md)，你核对过导入前后的金额。这次换成报价表，看看哪笔报价还需要确认。操作网页那章是选修。
+**走路线 B？** 通过 Stage 0–3、B1–B5 和 B、C 共用（[第一页](stages/harness-and-loop.zh-Hans.md)、[第二页](stages/review-and-trim.zh-Hans.md)）的自我检查，就能开始。在 [B5](tracks/cli/A3-cli-production.zh-Hans.md)，你用六题考题核对过网页推荐的日期。这次换成报价表，看看哪笔报价还需要确认。操作网页那章是选修。
 
 ### 1. 早上九点，先读第一批信
 

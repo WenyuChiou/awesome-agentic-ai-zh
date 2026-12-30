@@ -90,66 +90,73 @@ const lanes = (b, [who, art, tone], [who2, art2, tone2]) => {
 const paper = b => b.back.push('<rect width="100%" height="100%" fill="#fffcf5"/>');
 
 const layouts = {
-  "ledger-roadmap": (b, t) => {
-    // The same example grows from a single control to a tool a colleague can use.
+  "dinner-roadmap": (b, t) => {
+    // One dinner planner all the way. Each stop hands the assistant a little more; the check under it grows too.
     paper(b);
-    const icons = ["edit", "rules", "cloud-down", "sheet", "package"];
-    const tones = ["indigo", "sage", "honey", "plum", "rose"];
-    t.steps.forEach(([label, note], i) => {
-      const x = 122 + 200 * i, tone = tones[i];
-      if (i) b.line(`M${x-132} 245h54`, tone, { width: 3 });
-      b.station(x, 245, icons[i], tone, { size: 118, n: "B" + (i + 1) });
-      b.label(x, 324, 180, label, note, tone, { size: 26, small: 21 });
+    const icons = ["edit", "rules", "integrate", "branches", "workflow", "package"];
+    const tones = ["indigo", "sage", "honey", "plum", "rose", "indigo"];
+    t.steps.forEach(([n, label, note], i) => {
+      const x = 96 + 170.6 * i, tone = tones[i];
+      if (i) b.line(`M${x - 113} 232h44`, tone, { width: 3 });
+      b.station(x, 232, icons[i], tone, { size: 104 });
+      b.pill(x, 180, n, tone, { w: /^B\d/.test(n) ? 46 : /C/.test(n) ? 74 : 60 });
+      b.label(x, 298, 166, label, note, tone, { size: 23.5, small: 19.5 });
     });
-    b.lane(45, 456, 955, 98, "sage");
-    b.icon("monitor", 109, 505, 72);
-    b.text(167, 484, 800, t.result, { align: "left", size: 27, weight: 700, color: T.sage.ink });
+    b.lane(34, 428, 977, 128, "sage");
+    b.icon("check", 92, 492, 70);
+    b.text(142, 446, 800, t.checkTitle, { align: "left", size: 25, weight: 700, color: T.sage.ink });
+    b.text(142, 488, 850, t.checks, { align: "left", size: 21.5 });
   },
 
-  "ledger-tools": (b, t) => {
+  "dinner-tools": (b, t) => {
+    // Two kinds of tools on top, four ways to connect them below, easiest first.
     paper(b);
-    const tones = ["indigo", "sage", "honey"];
-    t.tools.forEach(([name, question, example], i) => {
-      const x = 191 + 331 * i, tone = tones[i];
-      b.lane(x - 149, 147, 298, 330, tone, 24);
-      b.icon(["rules", "check", "integrate"][i], x, 226, 114);
-      b.text(x, 294, 270, name, { size: 29, weight: 700, color: T[tone].ink });
-      b.text(x, 352, 270, question, { size: 22, weight: 700 });
-      b.text(x, 399, 270, example, { size: 21 });
+    t.kinds.forEach(([name, what, examples], i) => {
+      const x = 36 + 495 * i, tone = ["indigo", "rose"][i];
+      b.lane(x, 134, 478, 176, tone, 24);
+      b.icon(["sheet", "tools"][i], x + 74, 222, 104);
+      b.text(x + 146, 156, 320, name, { size: 29, align: "left", weight: 700, color: T[tone].ink });
+      b.text(x + 146, 204, 320, what, { size: 22.5, align: "left", weight: 700 });
+      b.text(x + 146, 242, 322, examples, { size: 20.5, align: "left" });
     });
-    b.text(W / 2, 509, 965, t.result, { size: 25, color: T.sage.ink, weight: 700 });
+    b.text(40, 330, 960, t.waysTitle, { size: 25, align: "left", weight: 700, color: T.sage.ink });
+    t.ways.forEach(([name, note], i) => {
+      const x = 36 + 249 * i, tone = ["sage", "sage", "honey", "plum"][i];
+      if (i) b.line(`M${x - 23} 474h9`, "sage", { width: 3 });
+      b.plain(x, 378, 226, 186, tone);
+      b.icon(["package", "integrate", "bolt", "gear"][i], x + 113, 424, 66);
+      b.label(x + 113, 462, 210, name, note, tone, { size: 24, small: 20 });
+    });
   },
 
-  "ledger-team": (b, t) => {
-    paper(b);
-    // Two independent sources of evidence, joined only at the human comparison.
-    const top = 160, dy = 198;
-    [0, 1].forEach(i => {
-      const y = top + i * dy, tone = i ? "sage" : "indigo";
-      b.card(36, y, 334, 148, i ? "magnifier" : "developer", tone, ...t.jobs[i],
-        { art: 87, big: 24, small: 20, fill: false });
-      b.line(`M380 ${y+74}h42`, tone);
-      b.lane(446, y, 227, 148, tone);
-      b.label(560, y + 34, 205, ...t.results[i], tone, { size: 25, small: 22 });
-      b.line(`M684 ${y+74}H724V${i?368:298}H770`, tone);
-    });
-    b.plain(793, 208, 215, 250, "honey", { fill: T.honey.paper });
-    b.icon("you", 901, 273, 95);
-    b.label(901, 327, 193, ...t.you, "honey", { size: 25, small: 21 });
-    b.text(W / 2, 531, 995, t.result, { size: 23, weight: 700, color: T.rose.ink });
+  // The assistant's three steps on top, your two decisions below.
+  "dinner-flow": (b, t) => {
+    const x = [250, 480, 730], s = BOXED / 2;
+    lanes(b, [t.helper, "robot", "blue"], [t.you, "you", "orange"]);
+    [0, 1].forEach(i => b.line(`M${x[i] + s} ${UP}H${x[i + 1] - s - 11}`, "blue"));
+    ["sheet", "calendar", "envelope"].forEach((a, i) => { b.station(x[i], UP, a, "blue", { n: i + 1 }); b.label(x[i], UP + 53, 210, ...t.steps[i], "blue"); });
+    b.line(`M${x[1] + s + 47} ${UP + 3}V${LOW - s - 14}`, "orange", { dash: true });
+    b.station(x[1] + s + 47, LOW, "scales", "orange", { dash: true }); b.label(x[1] + s + 47, LOW + 53, 220, ...t.stops, "orange");
+    b.icon("stop", x[0] + 45, LOW, 82); b.label(x[0] + 45, LOW + 53, 240, ...t.none, "orange");
+    b.line(`M${x[1] + s + 22} ${UP + 3}V352H${x[0] + 45}V${LOW - 53}`, "orange", { dash: true });
+    b.line(`M${x[2] + s} ${UP}H${898 - 18}Q898 ${UP} 898 ${UP + 18}V${LOW - s - 24}`, "orange");
+    b.station(898, LOW, "check", "orange", { n: 4 }); b.label(898, LOW + 53, 200, ...t.steps[3], "orange");
   },
 
-  "ledger-checks": (b, t) => {
+  "dinner-harness": (b, t) => {
     paper(b);
-    t.checks.forEach(([name, question, example], i) => {
-      const x = 40 + (i % 2) * 495, y = 142 + Math.floor(i / 2) * 213;
-      const tone = ["indigo", "sage", "honey", "plum"][i];
-      b.lane(x, y, 470, 188, tone);
-      b.icon(["magnifier", "scales", "you", "compare"][i], x + 70, y + 94, 101);
-      b.text(x + 141, y + 23, 311, name, { size: 25, align: "left", weight: 700, color: T[tone].ink });
-      b.text(x + 141, y + 72, 311, question, { size: 22, align: "left", weight: 700 });
-      b.text(x + 141, y + 115, 311, example, { size: 20, align: "left" });
+    b.lane(36, 134, 973, 358, "sage", 28);
+    b.station(176, 270, "robot", "indigo", { size: 150, art: .84 });
+    b.label(176, 356, 236, t.model, t.modelNote, "indigo", { size: 28, small: 21 });
+    t.parts.forEach(([name, from, note], i) => {
+      const x = 330 + (i % 2) * 336, y = 158 + Math.floor(i / 2) * 160, tone = ["sage", "honey", "plum", "rose"][i];
+      b.plain(x, y, 320, 146, tone);
+      b.icon(["rules", "integrate", "branches", "key"][i], x + 52, y + 73, 74);
+      b.text(x + 100, y + 20, 212, name, { size: 24.5, align: "left", weight: 700, color: T[tone].ink });
+      b.text(x + 100, y + 56, 212, from, { size: 19, align: "left", weight: 700 });
+      b.text(x + 100, y + 84, 214, note, { size: 20.5, align: "left" });
     });
+    b.text(W / 2, 516, 980, t.next, { size: 23.5, weight: 700, color: T.rose.ink });
   },
 
   // What the assistant does on top, what you decide below.
@@ -204,7 +211,7 @@ const layouts = {
     b.icon("robot", cx, cy - 22, 104); b.text(cx, cy + 34, 150, t.hub, { size: 23.5, weight: 700, color: NAVY });
   },
   // The dashed frame is the boundary; you stand outside it.
-  "guarded-loop": (b, t) => {
+  "dinner-loop": (b, t) => {
     const y = 322, s = 52, low = 512;
     b.back.push(`<rect x="26" y="138" width="664" height="434" rx="24" fill="${T.grey.paper}" stroke="${T.grey.line}" stroke-width="3" stroke-dasharray="11 8"/>`);
     b.pill(74, 138, 1, "grey"); b.icon("key", 76, 186, 54);

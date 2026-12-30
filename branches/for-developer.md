@@ -21,7 +21,7 @@
 
 | 你想做的事 | 走哪一條 | 從這裡開始 |
 |:---|:---|:---|
-| 請助手改程式、修錯、寫測試 | **路線 B** | [B1 改記帳本](../tracks/cli/A1-cli-intro.md) |
+| 請助手改程式、修錯、寫測試 | **路線 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.md) |
 | 讓助手照團隊的規則做事 | **路線 B** | [B2 存規則](../tracks/cli/A2-cli-workflow.md)，再到 [B、C 共用](../stages/harness-and-loop.md) |
 | 自己寫一個 Agent 給別人用 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md) |
 | 只想先寫好訊息和文件 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |

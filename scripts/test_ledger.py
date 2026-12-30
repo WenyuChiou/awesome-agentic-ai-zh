@@ -1,4 +1,4 @@
-"""Exercise the exact offline files linked from every edition of Track B."""
+"""Exercise the offline files of the optional second project of Track B, in every edition."""
 import csv
 import importlib.util
 from io import BytesIO, StringIO
@@ -21,7 +21,7 @@ CHAPTERS = (
 
 
 @pytest.mark.parametrize("locale,suffix", build.LOCALES.items())
-def test_shipped_kit_matches_sources_and_the_five_chapters(locale, suffix):
+def test_shipped_kit_matches_sources_and_the_five_steps(locale, suffix):
     path = KIT / f"ledger{suffix}.zip"
     guide = (KIT / f"README{suffix}.md").read_text(encoding="utf-8")
     assert f"]({path.name})" in guide
@@ -51,12 +51,14 @@ def test_shipped_kit_matches_sources_and_the_five_chapters(locale, suffix):
                 assert 'now.filter(r => r.claim)' in page and 'id="labWarning"' not in page
             if not chapter:
                 continue
+            # The guide has every step on one page. Each one names the chapter that taught the method.
             lesson = (ROOT / f"{chapter}{suffix}.md").read_text(encoding="utf-8")
             assert f'id="ledger-b{i}"' in lesson
             assert f"{chapter}{suffix}.md#ledger-b{i}" in guide
-            assert f"examples/ledger/{path.name}" in lesson
+            step = guide.split(f'<a id="step-{i}"></a>', 1)[1].split("\n## ", 2)[1]
+            assert "```text\n" in step
             screen = KIT / "screens" / f"B{i}{suffix}.png"
-            assert screen.read_bytes().startswith(b"\x89PNG") and f"screens/{screen.name}" in lesson
+            assert screen.read_bytes().startswith(b"\x89PNG") and f"](screens/{screen.name})" in step
 
 
 @pytest.mark.parametrize("locale", build.LOCALES)
@@ -83,13 +85,34 @@ def test_statement_identity_and_totals_survive_the_month_boundary(locale):
 
 
 @pytest.mark.parametrize("locale,suffix", build.LOCALES.items())
-def test_b3_navigation_keeps_mcp_on_the_same_sample_bills(locale, suffix):
+def test_the_guide_states_the_amounts_that_the_kit_produces(locale, suffix):
+    guide = (KIT / f"README{suffix}.md").read_text(encoding="utf-8")
+    steps = [part.split("\n## ", 2)[1] for part in re.split(r'<a id="step-\d"></a>', guide)[1:]]
+    _, entries = build.data(locale, 4)
+    january = [r for r in entries if r["date"].startswith("2026-01")]
+    meals = [r["amount"] for r in january[:3]]
+    claimed = sum(r["amount"] for r in january if r["claim"])
+    assert (sum(meals), claimed) == (360, 210)
+    for step, amounts in zip(steps, (
+        (sum(meals), claimed, meals[0]),
+        (sum(r["amount"] for r in january), claimed),
+        (560 + 60, 560 + 180, 180),
+        (560, 210, 180),
+        (180, 240),
+    ), strict=True):
+        assert all(re.search(rf"\*\*[^*]*\b{amount}\b[^*]*\*\*", step) for amount in amounts), (suffix, amounts)
+
+
+@pytest.mark.parametrize("locale,suffix", build.LOCALES.items())
+def test_b3_navigation_explains_mcp_with_the_replies_everyone_uses(locale, suffix):
     home = (ROOT / f"README{suffix}.md").read_text(encoding="utf-8")
     line, = [row for row in home.splitlines() if "<strong>B3</strong>" in row]
     assert f'href="{CHAPTERS[2]}{suffix}.md"' in line and "<strong>MCP</strong>" in line
-    assert "CSV" in line and "Model Context Protocol" in line
-    term, stale = {"zh-TW": ("帳單", "食譜"), "zh-Hans": ("账单", "食谱"), "en": ("statement", "recipe")}[locale]
-    assert term in line.lower() and stale not in line.lower()
+    assert "Google" in line and "Model Context Protocol" in line
+    # One example runs through B1 to B5. The ledger and the recipe are other projects.
+    term, stale = {"zh-TW": ("回覆", ("帳單", "食譜")), "zh-Hans": ("回复", ("账单", "食谱")),
+                   "en": ("reply", ("statement", "recipe"))}[locale]
+    assert term in line.lower() and not any(word in line.lower() for word in stale)
     with ZipFile(KIT / f"ledger{suffix}.zip") as kit:
         for name in ("A.csv", "B.csv"):
             assert kit.read(f"ledger/demo/inbox/{name}") == kit.read(f"ledger/bills/{name}")
@@ -169,36 +192,37 @@ def test_review_skill_covers_before_and_after_restore(suffix):
 @pytest.mark.parametrize("suffix", build.LOCALES.values())
 def test_track_b_copyable_prompts_fit_eleven_full_width_characters(suffix):
     """DESIGN limits prompts to 11 full-width characters (22 ASCII columns)."""
-    for chapter in (*CHAPTERS, "tracks/cli/shopping-list-lab", "stages/harness-and-loop", "stages/review-and-trim"):
+    for chapter in (*CHAPTERS, "tracks/cli/shopping-list-lab", "tracks/cli/github-lab", "examples/ledger/README",
+                    "stages/harness-and-loop", "stages/review-and-trim"):
         path = ROOT / f"{chapter}{suffix}.md"
         blocks = re.findall(r"```(?:text|markdown)\n(.*?)\n```", path.read_text(encoding="utf-8"), re.S)
         assert blocks, path
         for block in blocks:
             # Directory trees, raw test output, run logs and YAML metadata are not prompts.
-            if block.startswith(("my-plugin/", "FAIL:", "---\n", "Try 1:", "第 1 次：", "Test added:", "加考題　", "加考题　")):
+            if block.startswith(("my-plugin/", "FAIL:", "---\n", "Try 1:", "第 1 次：", "Test added:", "加考題　", "加考题　",
+                                 "✗ ", "Start: ")):
                 continue
             for line in block.splitlines():
                 width = sum(2 if east_asian_width(c) in "WF" else 1 for c in line)
                 assert width <= 22, (path.name, line)
 
 
-@pytest.mark.parametrize("chapter,project,license_id", [
-    (CHAPTERS[2], "Actual Budget", "MIT"),
-    (CHAPTERS[4], "Firefly III", "AGPL-3.0"),
-])
-def test_reference_license_has_a_visible_scoped_date(chapter, project, license_id):
+@pytest.mark.parametrize("project,license_id", [("Actual Budget", "MIT"), ("Firefly III", "AGPL-3.0")])
+def test_reference_license_has_a_visible_scoped_date(project, license_id):
     dates = set()
     for suffix in build.LOCALES.values():
-        text = (ROOT / f"{chapter}{suffix}.md").read_text(encoding="utf-8")
+        text = (KIT / f"README{suffix}.md").read_text(encoding="utf-8")
         public = re.sub(r"<details\b.*?</details>", "", text, flags=re.S)
         after_link = public.split(f"[{project}](", 1)[1].splitlines()
         assert license_id in after_link[0]
-        date = re.search(r"<small>[^<]*?(\d{4}-\d{2}-\d{2}) UTC</small>", "\n".join(after_link[:3]))
+        date = re.search(r"<small>[^<]*?(\d{4}-\d{2}-\d{2}) UTC</small>", "\n".join(after_link[:4]))
         assert date, (project, suffix)
         dates.add(date[1])
+        scope = project.lower().replace(" ", "-") + "-license"
+        assert re.search(rf"verified_on={date[1]}; scope=[^;]*\b{scope}\b", text)
         if project == "Firefly III":
-            assert f"verified_on={date[1]}; scope=firefly-iii-license;" in text
-            note = {"": "傳染性開源", ".zh-Hans": "传染性开源", ".en": "copyleft"}[suffix]
+            # Say what the license asks for, not only its name.
+            note = {"": "也要附上原始碼", ".zh-Hans": "也要附上源代码", ".en": "share its source"}[suffix]
             assert note in after_link[0]
     assert len(dates) == 1
 
@@ -206,9 +230,9 @@ def test_reference_license_has_a_visible_scoped_date(chapter, project, license_i
 @pytest.mark.parametrize("suffix", build.LOCALES.values())
 def test_optional_exercises_explain_the_result_before_any_steps_are_folded(suffix):
     for stem, numbers, prompted in (
-        (CHAPTERS[3], range(1, 7), (3, 4)),
+        ("tracks/cli/code-and-test", range(1, 5), (2, 3)),
         ("tracks/cli/shopping-list-lab", range(1, 7), (3, 4)),
-        (CHAPTERS[4], (3, 4, 7), (3, 4)),
+        ("tracks/cli/github-lab", (3, 4, 7), (3, 4)),
     ):
         text = (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
         exercises = text.split("## 🛠", 1)[1].split("\n### ")
@@ -218,8 +242,6 @@ def test_optional_exercises_explain_the_result_before_any_steps_are_folded(suffi
             assert re.search(r"\w", intro), (stem, suffix, number)
             if number in prompted:
                 assert "```text\n" in intro and "```" in intro.split("```text\n", 1)[1]
-            if stem == CHAPTERS[3] and number == 1:
-                assert "1 file changed" in intro
             if stem == "tracks/cli/shopping-list-lab" and number == 1:
                 assert "4 files changed" in intro
 

@@ -47,15 +47,15 @@
 <a id="路线-b--用-coding-agent-开发"></a>
 ## 路线 B · 用 Coding Agent
 
-从 B1 开始，和助手一起改同一个开源离线记账本。Git 和 Python 都是选做。
+从 B1 开始，跟助手一起做同一个约饭网页。Git 是选做。
 
-- [ ] **[B1](tracks/cli/A1-cli-intro.zh-Hans.md)** 我能还原助手改的错字。记账本里的三笔餐费合计 360 元，可报销 210 元。
-- [ ] **[B2](tracks/cli/A2-cli-workflow.zh-Hans.md)** 我把退款记成负数，用 `check-ledger` 这个 Skill 核对分类、净支出和可报销金额。
-- [ ] **[B3](stages/05-claude-code-ecosystem.zh-Hans.md)** 我先预览模拟账单，确认后才导入 CSV 文件。再导入一次，没有重复入账。只读 MCP 连接选做。
-- [ ] **[B4](tracks/cli/code-and-test.zh-Hans.md)** 我用记账明细算出当月总额，和月报核对。也可以请两个助手分头查。
-- [ ] **[B、C 共用](stages/harness-and-loop.zh-Hans.md)** 我知道助手能改哪些文件、什么时候要先问我，试几次该停。
+- [ ] **[B1](tracks/cli/A1-cli-intro.zh-Hans.md)** 我请助手问完问题，做出约饭网页的草稿，也记下还缺哪三样。
+- [ ] **[B2](tracks/cli/A2-cli-workflow.zh-Hans.md)** 开新对话不用重讲，它也知道没回复不算有空。草稿的三个缺口都补好了，还有一个核对用的 Skill。
+- [ ] **[B3](stages/05-claude-code-ecosystem.zh-Hans.md)** 我导入 `replies.csv`，看到 4、7、6 人。助手读数据时，没有照着备注里的话去改。自己设 MCP 连接选做。
+- [ ] **[B4](tracks/cli/code-and-test.zh-Hans.md)** 我交代一次，它就把回复做成通知草稿。遇到同票，它会停下来问我。
+- [ ] **[B、C 共用](stages/harness-and-loop.zh-Hans.md)** 我知道助手能改哪些文件，也看过它自己检查、自己改，试满三次就停。
 - [ ] **[B、C 共用（第二页）](stages/review-and-trim.zh-Hans.md)** 我请另一个助手找出可能漏掉的情况，也自己核对过。
-- [ ] **[B5](tracks/cli/A3-cli-production.zh-Hans.md)** 我换一份模拟账单验证结果，能备份、还原再核对，也知道分享程序时要附上许可证，去掉个人数据。GitHub 选做。
+- [ ] **[B5](tracks/cli/A3-cli-production.zh-Hans.md)** 六题考题全部通过。朋友没有问我，也用得起来。GitHub 选做。
 - [ ] **[操作网页](stages/08-agent-interfaces.zh-Hans.md)**（选修，建议在 B5 后学）我能说出助手操作浏览器时，哪些步骤要先问我。
 
 ---
@@ -72,7 +72,7 @@
 - [ ] **[B、C 共用](stages/harness-and-loop.zh-Hans.md)** 我能替自己的流程写好边界、检查和停下来的条件。
 - [ ] **[B、C 共用（第二页）](stages/review-and-trim.zh-Hans.md)** 我请另一个助手挑过错，也试过少写一句系统提示。
 - [ ] [**C4 — Agent 上线工程：可测、可看、可停、可恢复**](stages/07-multi-agent-production.zh-Hans.md)　我查得到每次执行的记录。没批准就不发布，重跑也不会多发一次。
-- [ ] [**B3 — 分工查资料（选自路线 B，在这里可选做）**](stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start)　请另一个助手查资料前，我知道要先确认哪三件事。
+- [ ] [**B3 — 分工查资料（选自路线 B，在这里可选做）**](resources/coding-agent-reference.zh-Hans.md#track-b-start)　请另一个助手查资料前，我知道要先确认哪三件事。
 - [ ] [**进阶设计（选修，B、C 共用）**](stages/07.5-advanced-agentic-concepts.zh-Hans.md)　我能说出多加一道检查值不值得。
 - [ ] [**操作网页与电脑（选修）**](stages/08-agent-interfaces.zh-Hans.md)　我知道哪些网页操作要先问我，也看得懂执行记录。
 
