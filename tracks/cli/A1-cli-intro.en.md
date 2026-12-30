@@ -49,7 +49,7 @@ You need Stages 0–3, a computer and an assistant that opens folders. **No codi
 <a id="where-do-you-usually-work"></a>
 ## 🧭 Where do you want to use it?
 
-Start with one you already have, as long as it opens folders and creates files.
+Use an assistant you already have if it opens folders and creates files.
 
 <img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="absmiddle" /> **Desktop app or editor (recommended).** Try Codex in the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app) or [Google Antigravity](https://antigravity.google/). In VS Code, use [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview). [Grok Build](https://docs.grok.com/build) (formerly Cursor) works too.
 
