@@ -31,6 +31,7 @@ notice.txt
 
 **路線 C** 可從[找漏掉的情況](#review)開始。
 
+<a id="dinner-review"></a>
 ## 📌 學習目標
 
 - 用新對話挑錯，再自己驗證。
@@ -75,6 +76,7 @@ B 沿用上一頁的通知。選做買菜練習才用到 Python 和 Git。沒有
 2. [OpenAI：讓 AGENTS.md 精簡](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)　哪些規則可以刪？
 3. [Claude Code 團隊的審查流程](https://claude.dev/blog/solving-code-review-at-anthropic/)　讀「Layer by layer」。
 
+<a id="ledger-options"></a>
 ## 🛠 動手練習
 
 <a id="review"></a>

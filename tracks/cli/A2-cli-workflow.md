@@ -6,7 +6,7 @@
 <a id="a2--換一則通知還要重講一次嗎"></a><a id="a2--讓-cli-agent-每次都照同一套方法做事"></a>
 <a id="b2--改一次記帳本就要重新交代一次嗎"></a>
 
-> [← B1 做草稿](A1-cli-intro.md) · **路線 B · 用 Coding Agent** · [下一站：B3 接工具](../../stages/05-claude-code-ecosystem.md)
+> [← B1 想清楚](A1-cli-intro.md) · **路線 B · 用 Coding Agent** · [下一站：B3 接工具](../../stages/05-claude-code-ecosystem.md)
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 

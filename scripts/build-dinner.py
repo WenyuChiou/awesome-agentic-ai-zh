@@ -65,7 +65,7 @@ def files(locale):
         # Whoever joins halfway copies one folder, so each one also holds what came before.
         **{f"B{step}/{name}": body for step in (2, 3) for name, body in {
             "index.html": page(locale, step),
-            "plan.txt": src("plan.txt"),
+            "plan.txt": src("plan-done.txt"),
             "AGENTS.md": src("rules.md"),
             "CLAUDE.md": "@AGENTS.md\n",
             "check-dinner/SKILL.md": src("SKILL.md"),

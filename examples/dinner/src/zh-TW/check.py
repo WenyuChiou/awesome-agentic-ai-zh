@@ -13,7 +13,7 @@ for stream in (sys.stdout, sys.stderr):
 
 MUST = "小安"  # 這次一定要到的人，沒有就留空
 HERE = Path(__file__).parent
-DAYS = ("週五", "週六", "週日")
+ANSWERS = ("有空", "沒空")
 
 
 def read_replies(path):
@@ -21,8 +21,14 @@ def read_replies(path):
         return {row["名字"]: row for row in csv.DictReader(file) if row["名字"]}
 
 
+def days_of(people):
+    """有人填過有空或沒空的欄位，就是日期。換了日期也不用改程式。"""
+    names = next(iter(people.values()), {})
+    return [name for name in names if any(row[name] in ANSWERS for row in people.values())]
+
+
 def best_days(people):
-    counts = {day: sum(row[day] == "有空" for row in people.values()) for day in DAYS}
+    counts = {day: sum(row[day] == "有空" for row in people.values()) for day in days_of(people)}
     if MUST in people:
         counts = {day: n for day, n in counts.items() if people[MUST][day] == "有空"}
     most = max(counts.values(), default=0)
@@ -40,7 +46,7 @@ def check(people, notice):
     if not best:
         return [(False, "日期：沒有一天可以約，請先問主辦人")]
     day = notice.get("日期", "")
-    waiting = {name for name, row in people.items() if not any(row[d] in ("有空", "沒空") for d in DAYS)}
+    waiting = {name for name, row in people.items() if not any(row[day] in ANSWERS for day in days_of(people))}
     listed = {name for name in notice.get("還沒回", "").split("、") if name and name != "無"}
     people_count = str(best.get(day, max(best.values())))
     wanted = (

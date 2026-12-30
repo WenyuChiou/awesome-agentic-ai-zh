@@ -1422,7 +1422,7 @@ def fold_sections(content: str, *, locale: str, foundation: bool = False, contin
     guide_intro = 'class="aaz-quick-guide"' in opening
     # The Track B lessons and the Loop page between them share a hands-on path. Keep every step
     # on that path accessible without opening nested boxes. The separate labs retain normal folding.
-    ledger = bool(re.search(r'id="(?:ledger-b[1-5]|dinner-loop)"', page))
+    ledger = bool(re.search(r'id="(?:ledger-b[1-5]|dinner-loop|dinner-review)"', page))
     on_path = ledger
     folds = []
     for index, (title, body) in enumerate(sections):

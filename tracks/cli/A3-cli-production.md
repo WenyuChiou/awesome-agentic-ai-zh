@@ -106,7 +106,7 @@
 <details markdown="1">
 <summary>你的網頁一次就全過？來練習找錯</summary>
 
-練習包的 `lab/index.html` 故意留了兩個錯，看起來卻很正常。先讓助手改開 `lab` 資料夾，做完再換回 `dinner`。用它跑 `cases.csv`，只會對四題。
+練習包的 `lab/index.html` 故意留了兩個錯，看起來卻很正常。用這個檔跑 `cases.csv`，只會對四題。先讓助手改開 `lab` 資料夾，做完再換回 `dinner`。
 
 先自己猜猜看哪裡算錯，再請助手找。
 

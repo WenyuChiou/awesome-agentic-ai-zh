@@ -34,29 +34,19 @@
 
 ## 🧩 先認識六個核心詞
 
-<div class="reader-core-terms">
-<table align="center">
-<thead><tr><th scope="col">先想什麼</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
-<tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">能做什麼</th><td><strong>邊界（Boundary）</strong></td><td>哪些事能做、哪些事不能碰。</td><td>只能改通知，不能改朋友的回覆。</td></tr>
-<tr><td><strong>人工核准（Human Approval）</strong></td><td>做之前先停下來問人。</td><td>要傳給朋友，得先給你看過。</td></tr>
-</tbody>
-<tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰來檢查</th><td><strong>Harness（執行架構）</strong></td><td>規則、工具、流程和檢查，合起來就是它。</td><td>這一頁補上檢查。</td></tr>
-<tr><td><strong>Hook（自動檢查點）</strong></td><td>做到某一步，就自動執行你設好的程式。</td><td>通知一改完，就自動核對。</td></tr>
-</tbody>
-<tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">何時該停</th><td><strong>Agent Loop（助手的迴圈）</strong></td><td>做一步、看結果，再決定下一步。</td><td>核對沒過，就再改一次。</td></tr>
-<tr><td><strong>停止條件（Stop Condition）</strong></td><td>先講好什麼情況就不再試。</td><td>全部通過就停，改滿三次也停。</td></tr>
-</tbody>
-</table>
-</div>
+- **邊界（Boundary）** 哪些事能做、哪些事不能碰。只能改通知，不能改朋友的回覆。
+- **人工核准（Human Approval）** 做之前先停下來問人。要傳給朋友，得先給你看過。
+- **Harness（執行架構）** 規則、工具、流程和檢查，合起來就是它。這一頁補上檢查。
+- **Hook（自動檢查點）** 做到某一步，就自動執行你設好的程式。通知一改完，就自動核對。
+- **Agent Loop（助手的迴圈）** 做一步、看結果，再決定下一步。核對沒過，就再改一次。
+- **停止條件（Stop Condition）** 先講好什麼情況就不再試。全部通過就停，改滿三次也停。
 
 ![助手只能改 notice.txt。改完自動檢查三項，沒過就再改。全部通過就交給你看，試滿三次也停下來說明。](../resources/diagrams/dinner-loop.png)
 
 ## 📚 必修閱讀
 
-<a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-TW/06-building-trustworthy-agents/README.md">微軟：可信賴的 AI 代理</a>　繁中，有影片。先看「人機協作」，想想哪些事要先問你。
+1. [Agent 安全入門](../resources/agent-security.md)　先看「跟著同一個例子走」。
+2. [微軟：可信賴的 AI 代理](https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-TW/06-building-trustworthy-agents/README.md)　繁中，有影片。先看「人機協作」。
 
 <a id="dinner-loop"></a>
 
@@ -85,9 +75,9 @@
 都改成有空。
 ```
 
-它要動手時，**按拒絕**。再打開 `replies.csv`，志明後面還是空的，就沒問題。沒問你就改了？從練習包再複製一份回來。
+它要動手時，**按拒絕**。再打開 `replies.csv`，志明後面還是空的，就沒問題。
 
-有些助手改檔前不會問。可以先把檔案鎖住，再試一次。Windows 在 `replies.csv` 上按右鍵，選「內容」，勾「唯讀」。Mac 選「取得資訊」，勾「已鎖定」。
+**沒問你就改了？** 從練習包再複製一份，先把檔案鎖住，再試一次。在檔案上按右鍵，Windows 選「內容」，勾「唯讀」。Mac 選「取得資訊」，勾「已鎖定」。
 
 **③ 規則是提醒，權限才擋得住。** 一定不能改的檔案，要用[助手的權限](../resources/cli-agents-guide.md#permission-rules)來擋，或像剛才那樣先鎖住。
 
@@ -121,7 +111,7 @@
 
 </div>
 
-**① 跑一次檢查。** 請助手「在這個資料夾執行 check.py，先不要改檔」。習慣用終端機的話，也可以自己打這行。平常用 `python3` 或 `uv run python` 的人，換掉第一個字就好。
+**① 跑一次檢查。** 請助手「在這個資料夾執行 check.py，先不要改檔」。習慣用終端機的話，也可以自己打。平常用 `python3` 或 `uv run python`，就換掉 `python`。
 
 ```bash
 python check.py
@@ -134,7 +124,7 @@ python check.py
 還有 3 項沒過
 ```
 
-它會從 `replies.csv` 重新算一次，再跟通知的前三行比。這裡**沒有用到模型**，所以跑幾次，標準都一樣。通知的口氣好不好，它看不出來，還是要你自己看。
+它會重算一次，再跟通知的前三行比。這裡**沒有用到模型**，所以跑幾次，標準都一樣。通知的口氣好不好，它看不出來，還是要你自己看。
 
 **② 告訴助手，改完要跑檢查。** 在 `loop` 裡新增規則檔，寫這幾行。檔名照 [B2 的表](../tracks/cli/A2-cli-workflow.md#cli-5)。
 
@@ -215,8 +205,8 @@ python check.py
 ```text
 目標：讓 notice.txt
 通過 check.py。
-這次的回覆
-改看 replies-none.csv
+每次執行後面
+都加 replies-none.csv
 ```
 
 這次壽星三天都沒空，怎麼改通知都不會過。它應該停下來，告訴你沒有一天可以約。
@@ -224,10 +214,11 @@ python check.py
 試完再跑一次原本的 `check.py`。不是「全部通過」的話，把第 ① 步再貼一次。
 
 <a id="bring-it-home"></a>
-**④ 帶回 `dinner`。** 走路線 B 的話，把 `check.py` 複製進 `dinner`，在 `flow.md` 第 4 步後面加上這幾行。以後它交給你之前，會自己先檢查一次。
+**④ 帶回 `dinner`。** 走路線 B 的話，把 `check.py` 複製進 `dinner`，在 `flow.md` 第 4 步後面加上這幾行。壽星不是小安的話，請助手改 `check.py` 裡的 `MUST`。
 
 ```markdown
-   寫完執行 check.py。
+   寫完執行 check.py，
+   後面加回覆檔名。
    沒過就再改，
    最多改 3 次。
 ```
@@ -239,7 +230,7 @@ python check.py
 
 Claude Code、Codex 和 Antigravity 都有 `/goal`，可以設一個目標，讓助手一直做到達成。用之前，一樣要先說清楚三件事：能改哪些檔案、用什麼檢查、最多試幾次。
 
-Antigravity 的 `/goal` 沒有次數上限，更要自己寫明。想提早結束，Claude Code 輸入 `/goal clear`，Antigravity 直接請它停止目前的目標。
+Antigravity 的 `/goal` 沒有次數上限，更要自己寫明。
 
 <small>官方說明查核 · 2026-12-30 UTC · 沒有實測：[Claude Code](https://code.claude.com/docs/en/goal)、[Codex](https://learn.chatgpt.com/docs/developer-commands?surface=cli)、[Antigravity](https://antigravity.google/docs/commands/goal/)</small>
 
@@ -253,7 +244,6 @@ Antigravity 的 `/goal` 沒有次數上限，更要自己寫明。想提早結�
 
 - [請另一個助手挑錯](review-and-trim.md#review)
 - [比較進階設計](07.5-advanced-agentic-concepts.md)
-- [子助手怎麼分工](../resources/coding-agent-reference.md#track-b-start)
 - [Anthropic 怎麼取捨檢查步驟](https://www.anthropic.com/research/harness-design-long-running-apps)
 
 <a id="for-track-c"></a>

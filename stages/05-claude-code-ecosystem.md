@@ -45,8 +45,6 @@
 
 接工具前，可以先問自己：**它是去拿資料，還是會幫我動手？**
 
-![拿資料的工具有 Google 試算表和行事曆，先開唯讀。幫忙動手的有 Blender、瀏覽器和設計軟體，先用副本試。接法由簡到難是匯出檔案、連接器、MCP、外掛。](../resources/diagrams/dinner-tools.png)
-
 - **拿資料的**，像 Google 試算表、行事曆、雲端硬碟。先只讓它**讀**。
 - **幫忙動手的**，像用 Blender 畫 3D、操作瀏覽器、改設計稿。它會真的改到東西，先拿**副本**試。
 
@@ -59,14 +57,16 @@
 - **MCP 伺服器（MCP Server）** 照這套規格提供工具的程式。沒有現成的連接器時，可以自己設定一個。
 - **外掛（Plugin）** 把工具和 Skill 打包，一次裝好。
 
+![拿資料的工具有 Google 試算表和行事曆，先開唯讀。幫忙動手的有 Blender、瀏覽器和設計軟體，先用副本試。接法由簡到難是匯出檔案、連接器、MCP、外掛。](../resources/diagrams/dinner-tools.png)
+
 不用先學會 MCP，也能用連接器。遇到沒有現成選項的時候，再回來看它就好。
 
 ## 📚 必修閱讀
 
 1. <a href="https://support.google.com/docs/answer/2917686?hl=zh-Hant">Google：把表單回覆存進試算表</a>　練習 1 會用到。
 2. [Agent 安全入門](../resources/agent-security.md)　先看前面三個詞：最小權限、人工核准、執行紀錄。
-3. <a href="https://github.com/microsoft/mcp-for-beginners/blob/main/translations/zh-TW/00-Introduction/README.md">微軟：MCP 介紹</a>　繁中，免費。先看「什麼是模型語境協議」，後面的程式可以跳過。
-4. <a href="https://modelcontextprotocol.io/docs/develop/connect-local-servers">MCP 官方：連接本機伺服器</a>　英文。做選做練習時再看「允許的資料夾」怎麼設。
+3. <a href="https://github.com/microsoft/mcp-for-beginners/blob/main/translations/zh-TW/00-Introduction/README.md">微軟：MCP 介紹</a>　選讀，繁中。先看「什麼是模型語境協議」，後面的程式可以跳過。
+4. <a href="https://modelcontextprotocol.io/docs/develop/connect-local-servers">MCP 官方：連接本機伺服器</a>　選讀，英文。做選做練習時再看「允許的資料夾」怎麼設。
 
 <a id="ledger-b3"></a><a id="dinner-b3"></a>
 
@@ -130,7 +130,7 @@
 
 有人回覆後，在表單頂端按「回覆」，照[官方說明](https://support.google.com/docs/answer/2917686?hl=zh-Hant)建立試算表。打開試算表，按「檔案 → 下載」選 CSV，存進 `dinner`，改名成 `my-replies.csv`。
 
-**誰還沒回，表單不會告訴你。** 沒填的人不會出現在試算表裡。下載前，自己在最下面補上他的名字，後面留空，網頁就會列出來。
+**誰還沒回，表單不會告訴你。** 沒填的人不會出現在試算表裡。下載前，自己在最下面補上他的名字，後面留空，網頁就會列出來。他後來回了，再把補的那列刪掉。
 
 <a id="read-sheet"></a>
 ### 練習 2：讓助手自己去讀
