@@ -86,27 +86,38 @@ function bestDays(plan) {
 }
 const known = { yes: ["有空", "可以", "yes"], no: ["沒空", "不行", "no"] };
 const toState = word => known.yes.includes(word.toLowerCase()) ? "yes" : known.no.includes(word.toLowerCase()) ? "no" : "wait";
-const toRows = text => text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(line => line.trim())
-  .map(line => (line.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || []).map(cell => cell.replace(/,$/, "").trim().replace(/^"|"$/g, "").replaceAll('""', '"')));
+// 加了引號的格子，裡面可以有逗號和換行。
+function toRows(text) {
+  const rows = [[""]];
+  let quoted = false;
+  text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], row = rows.at(-1), last = row.length - 1;
+    if (quoted && c === '"' && text[i + 1] === '"') row[last] += text[++i];
+    else if (c === '"' && (quoted || !row[last].trim())) quoted = !quoted;
+    else if (quoted || !",\n".includes(c)) row[last] += c;
+    else if (c === ",") row.push("");
+    else rows.push([""]);
+  }
+  return rows.map(row => row.map(cell => cell.trim())).filter(row => row.some(cell => cell));
+}
 
 // 同一個人回兩次，看後面那次。看不懂的回覆不算有空，另外列出來。
 function readReplies(rows) {
   const [head, ...lines] = rows, at = head.indexOf("名字");
-  const dayAt = head.map((_, i) => i).filter(i => i !== at && head[i] && !["時間戳記", "備註", "題目", "一定要到", "應該推薦"].includes(head[i]));
+  const dayAt = head.map((_, i) => i).filter(i => i !== at && head[i] && !["時間戳記", "電子郵件地址", "電子郵件", "備註", "題目", "一定要到", "應該推薦"].includes(head[i]));
   if (at < 0 || !dayAt.length) return null;
-  const people = [], unclear = [];
+  const people = [], unclear = new Map();
   for (const line of lines) {
     const name = line[at];
     if (!name) continue;
-    const replies = dayAt.map(i => {
-      const word = line[i] || "", state = toState(word);
-      if (state === "wait" && word && word !== words.wait) unclear.push(`${name} ${head[i]}「${word}」`);
-      return state;
-    });
+    const replies = dayAt.map(i => toState(line[i] || ""));
+    unclear.set(name, dayAt.filter((i, d) => replies[d] === "wait" && line[i] && line[i] !== words.wait)
+      .map(i => `${name} ${head[i]}「${line[i]}」`));
     const same = people.find(p => p.name === name);
     if (same) same.replies = replies; else people.push({ name, replies });
   }
-  return { days: dayAt.map(i => head[i]), people, unclear };
+  return { days: dayAt.map(i => head[i]), people, unclear: [...unclear.values()].flat() };
 }
 
 function draw() {
@@ -169,7 +180,7 @@ $("cases").onchange = async event => {
   if (!file) return;
   const [head, ...lines] = toRows(await file.text()), col = name => head.indexOf(name);
   event.target.value = "";
-  if (col("題目") < 0) { $("score").textContent = "讀不懂這個檔案，原本的資料沒有動。"; return; }
+  if (col("題目") < 0 || !readReplies([head, ...lines])) { $("score").textContent = "讀不懂這個檔案，原本的資料沒有動。"; return; }
   const groups = new Map();
   for (const line of lines) groups.set(line[col("題目")], [...(groups.get(line[col("題目")]) || []), line]);
   let passed = 0;
@@ -178,7 +189,8 @@ $("cases").onchange = async event => {
     let cells = entry;
     if (i) {
       const [title, group] = entry, test = readReplies([head, ...group]);
-      const want = group[0][col("應該推薦")], must = group[0][col("一定要到")] || "";
+      const first = name => group.map(line => line[col(name)]).find(cell => cell) || "";
+      const want = first("應該推薦").split(/[,，、]/).map(day => day.trim()).join("、"), must = first("一定要到");
       const got = bestDays({ ...test, must }).map(d => test.days[d]).join("、") || "選不出來";
       const good = got === want;
       passed += good;

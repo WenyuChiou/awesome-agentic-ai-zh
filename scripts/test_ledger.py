@@ -230,6 +230,7 @@ def test_reference_license_has_a_visible_scoped_date(project, license_id):
 @pytest.mark.parametrize("suffix", build.LOCALES.values())
 def test_optional_exercises_explain_the_result_before_any_steps_are_folded(suffix):
     for stem, numbers, prompted in (
+        ("tracks/cli/code-and-test", range(1, 5), (2, 3)),
         ("tracks/cli/shopping-list-lab", range(1, 7), (3, 4)),
         ("tracks/cli/github-lab", (3, 4, 7), (3, 4)),
     ):

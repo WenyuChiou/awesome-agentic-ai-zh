@@ -6,11 +6,11 @@
 
 <!-- freshness: canonical=stages/review-and-trim.md; verified_on=2026-12-22; scope=agent-review,instruction-files,model-upgrades,licenses,pricing; max_age_days=90 -->
 
-**路线 B**　上一页的 `check.py` 只看通知的前三行。写给朋友的那段写错了，它会发现吗？
+**路线 B**　上一页的 `check.py` 只看通知的前三行。给朋友的那段写错了，它会发现吗？
 
-**先自己试一次。** 打开 `loop` 的 `notice.txt`，看下面那段。还写着周日的话，它已经漏掉一个错了。已经改好的话，自己把那段的“周六”改成“周日”，再跑一次检查。前三行没动，它还是说“全部通过”。
+**先自己试一次。** 打开 `loop` 的 `notice.txt`，看下面那段。还写着周日，它就漏掉一个错了。已经改好，就把那段的“周六”改成“周日”，再检查一次。前三行没动，它还说“全部通过”。
 
-自动检查只查得到你写进去的项目。其他的，可以请另一个助手看。开一个新的只读对话，粘贴这段。
+自动检查只查得到你写进去的项目。其他的，请另一个助手看。开新的只读对话，粘贴这段。
 
 ```text
 请只读这两个文件：
@@ -25,9 +25,9 @@ notice.txt
 没找到，就说没找到。
 ```
 
-它应该指出前后的日期不一样。改回来以后，在 [B2 的 check-dinner](../tracks/cli/A2-cli-workflow.zh-Hans.md#shopping-skill) 加一句“通知内文的日期要和前三行一样”，下次就会一起看。
+它应该指出前后日期不同。改回来以后，在 [B2 的 check-dinner](../tracks/cli/A2-cli-workflow.zh-Hans.md#shopping-skill) 加一句“通知内文的日期要和前三行一样”，下次就会一起看。
 
-想多练一次，做下面的买菜清单。不想的话，直接到 [B5](../tracks/cli/A3-cli-production.zh-Hans.md)。
+路线 B 做到这里就可以到 [B5](../tracks/cli/A3-cli-production.zh-Hans.md)。下面的买菜清单是选做。只想学怎么删规则，看[练习 2](#trim)。
 
 **路线 C** 可从[找漏掉的情况](#review)开始。
 
@@ -39,7 +39,7 @@ notice.txt
 
 ## 🚪 进入条件
 
-B 沿用上一页的通知。选做买菜练习才用到 Python 和 Git。没有 Coding Agent，可把练习内容贴给聊天助手挑错。
+路线 B 接着用上一页的通知。选做的买菜练习才用到 Python 和 Git。没有 Coding Agent，就把练习粘贴给聊天助手。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
@@ -59,7 +59,7 @@ B 沿用上一页的通知。选做买菜练习才用到 Python 和 Git。没有
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">它说得准吗</th><td><strong>误报（False Positive）</strong></td><td>它说有错，其实没有。</td><td>自己试一次，没错就不用改。</td></tr>
-<tr><td><strong>漏抓（False Negative）</strong></td><td>真的有错，它没看到。</td><td>它说没问题，测试还是要跑。</td></tr>
+<tr><td><strong>漏报（False Negative）</strong></td><td>真的有错，它没看到。</td><td>它说没问题，测试还是要跑。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">规则还要吗</th><td><strong>规则文件（AGENTS.md、CLAUDE.md）</strong></td><td>助手每次开工都会先读的约定。</td><td>只留它自己看不出来的事。</td></tr>
@@ -137,19 +137,19 @@ python shopping.py
 没找到，就说没找到。
 ```
 
-用聊天助手，或它说不能执行指令，就自己跑 `git diff`，把输出的内容贴在后面。
+用聊天助手，或它不能运行命令，就自己跑 `git diff`，把结果贴在后面。
 
-新对话较少受先前说法影响。即使没找到错，也要自己试。
+新对话较不受前面的说法影响。没找到错，也建议自己试一次。
 
-**④ 自己试一次，再决定信不信。** 它可能会说“冰箱里没有的食材会被跳过”。把 `RECIPE` 那一行换成下面这行，加上一颗洋葱，保存，再跑一次 `shopping.py`。
+**④ 自己试一次，再决定信不信。** 它可能会说“冰箱没有的食材会被跳过”。把 `RECIPE` 那一行换成下面这行，加一颗洋葱，保存，再跑 `shopping.py`。
 
 ```python
 RECIPE = {"番茄": 2, "蛋": 3, "洋葱": 1}
 ```
 
-家里没有洋葱，清单却没叫你买。**这次它说对了。** 如果照它的例子试，结果是对的，就是误报，不用改。
+家里没有洋葱，清单却没叫你买。**这次它说对了。** 照它的例子试，结果没错，就是误报，不用改。
 
-**⑤ 把这个错变成考题。** 下次再犯，测试会先拦下来。另开一个<a href="../tracks/cli/A1-cli-intro.zh-Hans.md#switch-mode">可以改文件</a>的对话，粘贴这段。
+**⑤ 把这个错变成考题。** 下次测试会先拦下来。另开一个<a href="../tracks/cli/A1-cli-intro.zh-Hans.md#switch-mode">可以改文件</a>的对话，粘贴这段。
 
 ```text
 冰箱没有的食材会被
@@ -163,7 +163,7 @@ RECIPE = {"番茄": 2, "蛋": 3, "洋葱": 1}
    五道都过就停。
 ```
 
-再跑两行命令。看到 `Ran 5 tests`、`OK`，清单也列出了洋葱，就能提交。
+再跑两行命令。看到 `Ran 5 tests`、`OK`，清单也有洋葱，就能提交。
 
 ```bash
 git add .
@@ -173,7 +173,7 @@ git commit -m "Buy food that is not at home"
 <details markdown="1">
 <summary>它没找到错，或是没有 Coding Agent 可以修？</summary>
 
-**没找到**　这就是漏抓。把提示词的“再找会算错的地方”换成“用冰箱是空的、过期、刚好到期三种情况各算一次”，再试一次。换一个模型也可以。
+**没找到**　这就是漏报。把提示词的“再找会算错的地方”换成“用冰箱是空的、过期、刚好到期三种情况各算一次”，再试一次。换个模型也可以。
 
 **自己修**　打开 `test_shopping.py`，在 `if __name__` 上面加这一道。`def` 前面留四个空格，跟其他题一样。
 
@@ -192,10 +192,10 @@ git commit -m "Buy food that is not at home"
 
 </details>
 
-优先处理会算错的问题。**由你决定是否采用**。测试照跑，三轮还没修好就停下来换做法。
+会算错的先处理。**要不要照它说的改，由你决定。** 改完一样跑测试，三轮还没好就先停，换个做法。
 
 <details markdown="1">
-<summary>你的助手有现成的审查指令吗？</summary>
+<summary>你的助手有现成的审查命令吗？</summary>
 
 **在自己的电脑上**
 
@@ -210,9 +210,9 @@ git commit -m "Buy food that is not at home"
 - [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review)　在 Reviewers 选 Copilot。
 - [Grok Build 的 Bugbot](https://docs.grok.com/build/agents-window/bugbot)
 
-各家的方案和费用不同，打开之前先看官方文档。要让它自动运行，先看 [这份风险清单](../tracks/cli/github-lab.zh-Hans.md#ai-in-ci)。
+各家的套餐和费用不同，打开之前先看官方文档。要让它自动运行，先看 [这份风险清单](../tracks/cli/github-lab.zh-Hans.md#ai-in-ci)。
 
-<small>功能查核 · 2026-12-22 UTC · 读过官方文档，没有逐一实测</small>
+<small>功能核查 · 2026-12-22 UTC · 读过官方文档，没有逐一实测</small>
 
 </details>
 
@@ -268,7 +268,7 @@ git commit -m "Buy food that is not at home"
 
 **路线 C**　第 ②、③ 步用 [C2 星光馆](06-memory-rag.zh-Hans.md#stage6-museum)的 `generate()`。每次少一句提示，重问开馆时间和票价。[C4](07-multi-agent-production.zh-Hans.md) 会教你用考卷比较。
 
-**② 回到 `shopping-list` 练习副本。** 没有规则文件就贴上前面九条，请助手直接看这些规则。
+**② 回到练习 1 的 `review-practice`。** 没有规则文件就贴上前面九条，请助手直接看这些规则。
 
 ```text
 请读项目的规则文件，

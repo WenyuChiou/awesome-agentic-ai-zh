@@ -152,7 +152,7 @@ python -m unittest
 
 四题都要通过。
 
-它要执行指令时，看清楚是 `python -m unittest` 再同意。
+它要运行命令时，看清楚是 `python -m unittest` 再同意。
 
 <details markdown="1">
 <summary>没通过，怎么重试或还原？</summary>

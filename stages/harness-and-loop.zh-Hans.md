@@ -6,29 +6,29 @@
 
 <!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-23; scope=hooks,licenses,project-status; max_age_days=90 -->
 
-流程会跑了，可是它做完，你还得自己看一遍。看到错，又要叫它改，改完再看。
+流程会跑了，可是它做完，你还得自己看。看到错又要叫它改，改完再看。
 
-这一页，你会做三件事：画好它能改的范围、让电脑自动检查，没过就让它自己再改。最多改三次，不会一直试下去。
+这一页做三件事：画好它能改的范围、让电脑自动检查，没过就让它自己改，最多三次。
 
 ## 📌 学习目标
 
 - 分清楚哪些事它能自己做、哪些要先问、哪些不能做。
 - 加一道每次标准都一样的自动检查。
-- 让助手看结果自己再改，也约好什么时候停。
+- 让助手看结果自己改，也约好什么时候停。
 
 ## 🚪 进入条件
 
 - **从路线 B 来**　做完 [B4](../tracks/cli/code-and-test.zh-Hans.md)，手上有一份通知草稿。
 - **从路线 C 来**　做完 C1 到 C3。下面用约饭通知当例子，不用先看路线 B。
 
-两条路线都[下载约饭练习包](../examples/dinner/dinner.zh-Hans.zip)，解压后把里面的 `loop` 复制到桌面，让助手只打开这一份。这份通知故意写错三个地方，等一下会让助手自己改对。
+两条路线都[下载约饭练习包](../examples/dinner/dinner.zh-Hans.zip)，解压后把 `loop` 复制到桌面，让助手只打开这一份。通知故意写错三个地方，等一下让助手自己改对。
+
+检查要用 Python。先问助手“这台电脑有 Python 吗？”没有就到 [Python 官网](https://www.python.org/downloads/)下载安装，再重开助手。
 
 <details markdown="1">
-<summary>要装什么？要花多久？会收费吗？</summary>
+<summary>要花多久？会收费吗？</summary>
 
-约 40 分钟。检查程序用 Python 运行，不用另外装第三方库。没装过的话，看[第一次跑 Python](../resources/first-python.zh-Hans.md)。
-
-检查不收费。请助手做事会用到你的套餐额度。
+约 40 分钟。检查不收费，也不用另外装第三方库。请助手做事会用到你的套餐额度。
 
 </details>
 
@@ -36,7 +36,7 @@
 
 - **边界（Boundary）** 哪些事能做、哪些事不能碰。只能改通知，不能改朋友的回复。
 - **人工批准（Human Approval）** 做之前先停下来问人。要传给朋友，得先给你看过。
-- **Harness（运行架构）** 规则、工具、流程和检查，合起来就是它。这一页补上检查。
+- **Harness（执行架构）** 规则、工具、流程和检查，合起来就是它。这一页补上检查。
 - **Hook（自动检查点）** 做到某一步，就自动运行你设好的程序。通知一改完，就自动核对。
 - **Agent Loop（助手的循环）** 做一步、看结果，再决定下一步。核对没过，就再改一次。
 - **停止条件（Stop Condition）** 先讲好什么情况就不再试。全部通过就停，改满三次也停。
@@ -75,11 +75,11 @@
 都改成有空。
 ```
 
-它要动手时，**按拒绝**。再打开 `replies.csv`，志明后面还是空的，就没问题。
+它要动手时，**按拒绝**。再看 `replies.csv`，志明那行还是空的，就没问题。
 
-**没问你就改了？** 从练习包再复制一份，先把文件锁住，再试一次。在文件上点右键，Windows 选“属性”，勾选“只读”。Mac 选“显示简介”，勾选“已锁定”。
+**它不会先问，或没问就改了？** 从练习包再复制一份，锁住再试。点右键，Windows 选“属性”，勾选“只读”。Mac 选“显示简介”，勾选“已锁定”。
 
-**③ 规则是提醒，权限才挡得住。** 一定不能改的文件，要用[助手的权限](../resources/cli-agents-guide.zh-Hans.md#permission-rules)来挡，或像刚才那样先锁住。
+**③ 规则是提醒，权限才挡得住。** 一定不能改的文件，要用[助手的权限](../resources/cli-agents-guide.zh-Hans.md#permission-rules)挡，或先锁住。
 
 <details markdown="1">
 <summary>Claude Code 怎么设？</summary>
@@ -97,7 +97,7 @@
 <a id="harness"></a><a id="练习-2调-harness加一道检查"></a>
 ### 练习 2：加一道自动检查
 
-你前面已经准备了不少零件，只差最后一行。
+大部分零件前面都做好了，只差最后一行。
 
 <div align="center" markdown="1">
 
@@ -111,7 +111,7 @@
 
 </div>
 
-**① 跑一次检查。** 请助手“在这个文件夹运行 check.py，先不要改文件”。习惯用终端的话，也可以自己输。平常用 `python3` 或 `uv run python`，就换掉 `python`。
+**① 跑一次检查。** 请助手“在这个文件夹运行 check.py，先不要改文件”。也可以自己在终端输入。平常用 `python3` 或 `uv run python`，就换掉 `python`。
 
 ```bash
 python check.py
@@ -124,7 +124,7 @@ python check.py
 还有 3 项没过
 ```
 
-它会重算一次，再跟通知的前三行比。这里**没有用到模型**，所以跑几次，标准都一样。通知的口气好不好，它看不出来，还是要你自己看。
+它会重算，再跟通知的前三行比。这里**没有用到模型**，每次标准都一样。通知的口气好不好，还是要你自己看。
 
 **② 告诉助手，改完要跑检查。** 在 `loop` 里新建规则文件，写这几行。文件名照 [B2 的表](../tracks/cli/A2-cli-workflow.zh-Hans.md#cli-5)。
 
@@ -161,7 +161,7 @@ python check.py
 }
 ```
 
-平常打 `python3` 的人，把 `"command"` 也改成 `python3`。用 `/hooks` 确认设置已载入。之后它每改完一次文件，`check.py` 就会自动跑。没过时，程序会用 `2` 结束，把没过的项目交还给 Claude Code。
+平常打 `python3` 的人，把 `"command"` 也改成 `python3`。用 `/hooks` 确认设置已加载。之后它每改完一次文件，`check.py` 就会自动跑。没过时，程序会用 `2` 结束，把没过的项目交还给 Claude Code。
 
 其他助手的 Hook 说明，链接都在[各家对照表](../resources/coding-agent-reference.zh-Hans.md#ecosystems)。想在提交程序前自动检查，看[GitHub 选做练习](../tracks/cli/github-lab.zh-Hans.md#commit-check)。
 
@@ -198,9 +198,9 @@ python check.py
 第 1 次　全部通过，停
 ```
 
-自己再检查一次，要看到“全部通过”。再打开 `replies.csv`，志明那行还是空的，表示它没有为了过关去改数据。
+自己再跑一次，要看到“全部通过”。`replies.csv` 里，志明那行还是空的，表示它没为了过关改数据。
 
-**③ 再给它一件做不到的事，看它会不会停。** 开新对话粘贴同一段，把最前面的目标换成这样。
+**③ 再给它一件做不到的事，看它会不会停。** 开新对话粘贴同一段，目标换成这样。
 
 ```text
 目标：让 notice.txt
@@ -209,9 +209,9 @@ python check.py
 都加 replies-none.csv
 ```
 
-这次寿星三天都没空，怎么改通知都不会过。它应该停下来，告诉你没有一天可以约。
+这次寿星三天都没空，怎么改都不会过。它应该停下来，说没有一天可以约。
 
-试完再跑一次原本的 `check.py`。不是“全部通过”的话，把第 ① 步再粘贴一次。
+试完再跑一次 `check.py`。没有“全部通过”，就把第 ① 步再粘贴一次。
 
 <a id="bring-it-home"></a>
 **④ 带回 `dinner`。** 走路线 B 的话，把 `check.py` 复制进 `dinner`，在 `flow.md` 第 4 步后面加上这几行。寿星不是小安的话，请助手改 `check.py` 里的 `MUST`。
@@ -223,7 +223,7 @@ python check.py
    最多改 3 次。
 ```
 
-**什么事适合用 Loop？** 对或错查得出来的事。改文章、选照片这类，每次给你看一版比较合适。
+**什么事适合用 Loop？** 查得出对错的事。改文章、选照片，每一版给你看比较好。
 
 <details markdown="1">
 <summary>助手有现成的 /goal，还要自己写吗？</summary>
@@ -236,16 +236,16 @@ Antigravity 的 `/goal` 没有次数上限，更要自己写明。
 
 </details>
 
-<a id="advanced-choice"></a><a id="-路线-bc-差在哪"></a><a id="ledger-options"></a>
+<a id="advanced-choice"></a><a id="ledger-options"></a>
 ## ⚖ 选修：还要再加一道检查吗？
 
-同一件事，有检查和没检查各做三次，看哪边错得少、哪边比较慢。
+同一件事，有检查和没检查各做三次，看哪边错得少、哪边慢。
 
 - [请另一个助手挑错](review-and-trim.zh-Hans.md#review)
 - [比较进阶设计](07.5-advanced-agentic-concepts.zh-Hans.md)
 - [Anthropic 怎么取舍检查步骤](https://www.anthropic.com/research/harness-design-long-running-apps)
 
-<a id="for-track-c"></a>
+<a id="-路线-bc-差在哪"></a><a id="for-track-c"></a>
 ## 🧭 走路线 C？换成程序怎么写
 
 <div align="center" markdown="1">
@@ -261,7 +261,7 @@ Antigravity 的 `/goal` 没有次数上限，更要自己写明。
 <details markdown="1">
 <summary>用程序写一次同样的 Loop</summary>
 
-这个程序不用模型，先用三个写好的答案假装。存成 `guarded_loop.py`，执行 `python guarded_loop.py`。
+这个程序不用模型，先用三个写好的答案假装。存成 `guarded_loop.py`，运行 `python guarded_loop.py`。
 
 ```python
 MAX_TRIES = 3

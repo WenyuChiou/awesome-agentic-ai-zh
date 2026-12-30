@@ -139,7 +139,7 @@ Your **workflow** checks the temperature and drafts an alert. It sends only afte
 
 <a id="bc-shared"></a>
 ### Shared by B and C: boundaries, harness, and loop
-After B4 or C3, **B adjusts settings. C writes its own.**
+After B4 or C3, **B adjusts settings. C writes code.**
 
 <details class="readme-fold" markdown="1">
 <summary>See the four steps</summary>

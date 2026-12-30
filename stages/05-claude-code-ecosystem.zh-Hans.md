@@ -151,19 +151,19 @@
    只给必要的权限吗？
 3. 发出或删除前，
    谁会先拦下来问我？
-4. 资料会传到哪里？
+4. 数据会传到哪里？
 5. 怎么关掉或移除？
 ```
 
 有一题查不到答案，就先不要接。
 
-**② 打开连接器。** 找 Google 云端硬盘或电子表格，登录后只给读取。能不能用，要看方案和地区。
+**② 打开连接器。** 找 Google 云端硬盘或电子表格。登录时先看授权页面，它通常看得到整个云端硬盘，不只这一份。有“只读”或“每次都问”就选。不想给它看，就不要连，把 `replies.csv` 留在 `dinner` 一样能做。
 
 - <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　用 claude.ai 账号登录时，在 [claude.ai 的连接器](https://claude.ai/customize/connectors)加好的，这里会自动出现。输入 `/mcp` 可以查看。
 - <img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **ChatGPT 桌面版的 Codex**　在 **Settings → Plugins** 安装 Google Drive，再按 **Connect**。权限先选 **Always ask**，每次都问你。
 - <img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> **Antigravity**　从 Marketplace 装 Google Drive 插件，再到 **Plugins → Installed** 登录。
 
-你的助手没有这个选项？把 `replies.csv` 留在 `dinner` 也可以，下面的练习一样能做。
+能不能用，要看套餐和地区。你的助手没有这个选项，也可以用文件做。
 
 <small>各家做法核查 · 2026-12-30 UTC · 只看官方说明，没有实测：[Claude Code](https://code.claude.com/docs/en/mcp)、[ChatGPT](https://help.openai.com/en/articles/11487775-connectors-in-chatgpt)、[Antigravity](https://antigravity.google/docs/mcp)</small>
 
@@ -270,7 +270,7 @@ demo/
 <details markdown="1">
 <summary>选做｜用终端设置只读和文件夹范围（步骤 ②、③）</summary>
 
-**② 看懂这行设置。** 这是等一下要交给助手的指令，选项照[官方说明](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)。
+**② 看懂这行设置。** 这是等一下要交给助手的命令，选项照[官方说明](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)。
 
 ```bash
 npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots "inbox 文件夹的完整路径"
@@ -356,7 +356,7 @@ Grok Build 用它的工具前，会先问你。VS Code 在你信任过的文件�
 
 </details>
 
-<small>指令核对 · 2026-12-22 UTC · Claude Code 和 OpenCode 实际连上过。Codex、Copilot CLI、Gemini CLI 只确认写得进设置。其他的只看官方文档，没有实测。</small>
+<small>命令核对 · 2026-12-22 UTC · Claude Code 和 OpenCode 实际连上过。Codex、Copilot CLI、Gemini CLI 只确认写得进设置。其他的只看官方文档，没有实测。</small>
 
 **④ 开新对话，确认工具。** 看到写入或删除功能，先停下来查设置。
 
@@ -391,7 +391,7 @@ demo/private.txt
 <details markdown="1">
 <summary>助手没调用工具，怎么办？</summary>
 
-可以先看连接状态。即使你选了唯读，助手也可能看完要求就拒绝。这时还无法判断工具本身会不会挡下来，不必为了测试多开权限。
+可以先看连接状态。即使你选了只读，助手也可能看完要求就拒绝。这时还无法判断工具本身会不会挡下来，不必为了测试多开权限。
 
 </details>
 

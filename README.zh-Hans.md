@@ -100,7 +100,7 @@
 <details class="readme-fold" markdown="1">
 <summary>看 B1–B5 各章学什么</summary>
 
-你也可以在终端打指令，这种操作方式叫命令行界面（Command-Line Interface，CLI）。
+你也可以在终端输入命令，这种操作方式叫命令行界面（Command-Line Interface，CLI）。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="路线 B 各章">
 <table align="center">

@@ -7,7 +7,7 @@
 Your friends all replied in the group chat. Which day can most of them make? Track B starts with this question. You add a little at each station, and end up with a page your friends can use too.
 
 1. Follow [B1](../../tracks/cli/A1-cli-intro.en.md): create an empty folder called `dinner`, open it in your assistant and start from scratch.
-2. Joining halfway? The kit unzips to a folder called `dinner-pack`. Copy the previous station’s folder to your desktop and rename it `dinner`.
+2. Joining halfway? The kit unzips to a folder called `dinner-pack`. Copy the previous station’s folder to your desktop and rename it `dinner`. For B5, copy `B3`.
 3. After each station, open the finished page here and compare. Yours can look different. Only the numbers need to match.
 
 **All names and replies are made up.** The pages work offline, and the data stays in your browser. The kit is free. What you ask the assistant to do counts toward your plan’s usage.
@@ -17,7 +17,7 @@ Your friends all replied in the group chat. Which day can most of them make? Tra
 | [B1 Plan it](../../tracks/cli/A1-cli-intro.en.md) | `plan.txt`, a draft | Friday 1, Saturday 3, Sunday 2. Dan hasn’t replied |
 | [B2 Keep the rules](../../tracks/cli/A2-cli-workflow.en.md) | A rules file, `check-dinner`, the finished page | Set Dan to free on Sunday, and Saturday and Sunday both show 3. Choose Ann as “Must come”, and only Saturday is left |
 | [B3 Connect tools](../../stages/05-claude-code-ecosystem.en.md) | `replies.csv`, a page that can import | Friday 4, Saturday 7, Sunday 6. Ben hasn’t replied |
-| [B4 Build a workflow](../../tracks/cli/code-and-test.en.md) | `flow.md`, three sets of replies, `notice.txt` | The usual one gets done. For a tie or no possible day, it stops and asks you |
+| [B4 Build a workflow](../../tracks/cli/code-and-test.en.md) | `flow.md`, three sets of replies, `notice.txt` | The ordinary case finishes. For a tie or no possible day, it stops and asks you |
 | [Shared by B and C](../../stages/harness-and-loop.en.md) | `loop`: `check.py`, a message with mistakes | Three items fail. Fix them until all pass |
 | [B5 Finish it](../../tracks/cli/A3-cli-production.en.md) | Six test cases, `guide.txt`, the final page | All six are correct |
 

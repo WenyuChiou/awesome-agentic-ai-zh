@@ -126,7 +126,7 @@ No reply: Ben
 
 Once it stops and asks, it worked. You don’t need to answer.
 
-**It picked a day without asking?** Make that step in `flow.md` clearer and try again. Finish by running `replies.csv` once more, so `notice.txt` goes back to Saturday.
+**It picked a day without asking?** Make that step in `flow.md` clearer and try again. Finish with `replies.csv` once more, so `notice.txt` goes back to Saturday.
 
 <a id="second-helper"></a>
 ### Exercise 3: Ask a second assistant to count
@@ -162,7 +162,7 @@ Yes. Many assistants have **subagents**. Say “ask a subagent to read only repl
 Read the draft and check four things.
 
 - Do the day and the count match what the second assistant found?
-- Are the names right, and is anyone who hasn’t replied missing?
+- Are the names right? Is everyone who hasn’t replied listed?
 - Does it mention anything the group shouldn’t know?
 - Does it sound like you?
 

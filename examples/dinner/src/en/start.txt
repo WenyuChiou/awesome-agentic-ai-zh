@@ -2,6 +2,7 @@ Dinner planner practice kit
 
 Each station has a finished version. Open index.html in a browser to see it.
 To join halfway, copy the previous station's folder to your desktop and rename it dinner.
+For B5, copy B3.
 
 B1    What you want, and a first draft
 B2    Saves replies. Adds a rules file and a checking Skill

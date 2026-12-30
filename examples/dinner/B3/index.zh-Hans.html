@@ -80,27 +80,38 @@ function bestDays(plan) {
 }
 const known = { yes: ["有空", "可以", "yes"], no: ["没空", "不行", "no"] };
 const toState = word => known.yes.includes(word.toLowerCase()) ? "yes" : known.no.includes(word.toLowerCase()) ? "no" : "wait";
-const toRows = text => text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(line => line.trim())
-  .map(line => (line.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || []).map(cell => cell.replace(/,$/, "").trim().replace(/^"|"$/g, "").replaceAll('""', '"')));
+// 加了引号的格子，里面可以有逗号和换行。
+function toRows(text) {
+  const rows = [[""]];
+  let quoted = false;
+  text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], row = rows.at(-1), last = row.length - 1;
+    if (quoted && c === '"' && text[i + 1] === '"') row[last] += text[++i];
+    else if (c === '"' && (quoted || !row[last].trim())) quoted = !quoted;
+    else if (quoted || !",\n".includes(c)) row[last] += c;
+    else if (c === ",") row.push("");
+    else rows.push([""]);
+  }
+  return rows.map(row => row.map(cell => cell.trim())).filter(row => row.some(cell => cell));
+}
 
 // 同一个人回两次，看后面那次。看不懂的回复不算有空，另外列出来。
 function readReplies(rows) {
   const [head, ...lines] = rows, at = head.indexOf("名字");
-  const dayAt = head.map((_, i) => i).filter(i => i !== at && head[i] && !["时间戳记", "备注", "题目", "一定要到", "应该推荐"].includes(head[i]));
+  const dayAt = head.map((_, i) => i).filter(i => i !== at && head[i] && !["时间戳记", "电子邮件地址", "电子邮件", "备注", "题目", "一定要到", "应该推荐"].includes(head[i]));
   if (at < 0 || !dayAt.length) return null;
-  const people = [], unclear = [];
+  const people = [], unclear = new Map();
   for (const line of lines) {
     const name = line[at];
     if (!name) continue;
-    const replies = dayAt.map(i => {
-      const word = line[i] || "", state = toState(word);
-      if (state === "wait" && word && word !== words.wait) unclear.push(`${name} ${head[i]}“${word}”`);
-      return state;
-    });
+    const replies = dayAt.map(i => toState(line[i] || ""));
+    unclear.set(name, dayAt.filter((i, d) => replies[d] === "wait" && line[i] && line[i] !== words.wait)
+      .map(i => `${name} ${head[i]}“${line[i]}”`));
     const same = people.find(p => p.name === name);
     if (same) same.replies = replies; else people.push({ name, replies });
   }
-  return { days: dayAt.map(i => head[i]), people, unclear };
+  return { days: dayAt.map(i => head[i]), people, unclear: [...unclear.values()].flat() };
 }
 
 function draw() {

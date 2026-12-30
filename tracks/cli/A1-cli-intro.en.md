@@ -32,7 +32,7 @@ Track B builds one dinner page. You make a draft here and hand it to a friend at
 <a id="-entry-conditions"></a>
 ## 🚪 Entry requirements
 
-After Stages 0–3, you need a computer and an assistant that opens folders. **No coding needed.** Only a phone? Try [Track A](../../branches/for-everyday-users.en.md).
+You need Stages 0–3, a computer and an assistant that opens folders. **No coding, no commands.** Only a phone? Try [Track A](../../branches/for-everyday-users.en.md).
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
@@ -97,7 +97,7 @@ Read only your assistant’s part: how to open a folder, and whether it asks bef
 
 ## 🛠 Hands-on exercises
 
-> **Safety tip:** Use made-up names. Keep passwords, keys and phone numbers out.
+> **Safety tip:** Use made-up names. No passwords, keys or phone numbers anywhere.
 
 <a id="dinner-ask"></a>
 <a id="practice-copy"></a><a id="exercise-1-look-dont-edit"></a>

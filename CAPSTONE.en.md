@@ -37,7 +37,7 @@ Have the assistant read the emails and product pages. Keep public prices and sup
 
 **On Track A?** You can start after A1. After A1–A4, try checking each quote the same way you checked the rescheduling fee.
 
-**On Track B?** Start once you pass the self-checks for Stages 0–3, B1–B5, and Shared by B and C ([page one](stages/harness-and-loop.en.md), [page two](stages/review-and-trim.en.md)). In [B5](tracks/cli/A3-cli-production.en.md), you checked the totals before and after importing statements. Now look for quotes that need a second look. The chapter on operating web pages is optional.
+**On Track B?** Start once you pass the self-checks for Stages 0–3, B1–B5, and Shared by B and C ([page one](stages/harness-and-loop.en.md), [page two](stages/review-and-trim.en.md)). In [B5](tracks/cli/A3-cli-production.en.md), you checked the days your page suggests against six test cases. Now look for quotes that need a second look. The chapter on operating web pages is optional.
 
 ### 1. Start with the 9 am emails
 

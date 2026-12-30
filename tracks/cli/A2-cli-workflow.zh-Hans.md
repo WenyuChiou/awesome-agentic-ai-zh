@@ -95,7 +95,7 @@ Hugging Face 也有免费的 <a href="https://huggingface.co/learn/context-cours
 
 <small>文件名和位置核对 · 2026-12-22 UTC · Grok Build 和 Antigravity 读过官方文档，没有实测</small>
 
-**② 把这几行存进规则文件。** 可以自己加，或[让助手帮忙创建](A1-cli-intro.zh-Hans.md#switch-mode)。
+**② 把这几行存进规则文件。** 建议[请助手保存](A1-cli-intro.zh-Hans.md#switch-mode)。用记事本保存，文件名常多出 `.txt`，助手读不到。
 
 ```markdown
 没回复的人不算有空，
@@ -141,7 +141,7 @@ Hugging Face 也有免费的 <a href="https://huggingface.co/learn/context-cours
 
 **① 先留一份旧的。** 复制 `index.html`，把副本改名成 `index-1.html`。接下来每补好一样，就再留一份，数字往上加。
 
-**② 先补保存。**
+**② 先补上保存。**
 
 ```text
 请只改 index.html，
@@ -152,7 +152,7 @@ Hugging Face 也有免费的 <a href="https://huggingface.co/learn/context-cours
 “清空”按钮。
 ```
 
-改一格，再刷新。回复还在，就换下一件。
+改一格再刷新。回复还在，就换下一件。表格空了，就照 [B1 的表](A1-cli-intro.zh-Hans.md#dinner-first)填回去。
 
 **③ 再补同票。** 把大勇改成只有周日有空，周六和周日就都是 **3 人**。
 
@@ -180,7 +180,7 @@ Hugging Face 也有免费的 <a href="https://huggingface.co/learn/context-cours
 
 可以跟<a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/examples/dinner/B2/index.html">补好的网页</a>对照，画面不同没关系。
 
-**改坏了呢？** 把现在的 `index.html` 删掉，复制前一份，改名回 `index.html`，再刷新。建议现在就试一次，真的改坏时比较不会慌。
+**改坏了呢？** 把现在的 `index.html` 删掉，复制前一份，改名回 `index.html`，再刷新。建议现在就试一次，之后就不会慌。
 
 <details markdown="1">
 <summary>回复存在哪里？</summary>
@@ -193,9 +193,9 @@ Hugging Face 也有免费的 <a href="https://huggingface.co/learn/context-cours
 
 ### 练习 3：把核对步骤做成 Skill
 
-刚才改了三次，每次都要自己数、自己比。把这些步骤写下来，下次就能请助手照着做。
+刚才改了三次，每次都要自己数、自己比。写下步骤，下次请助手照着做。
 
-**① 创建文件夹。** 照练习 1 的表，在 Skill 文件夹里新建 `check-dinner`。以 Codex 为例，文件会放在 `dinner/.agents/skills/check-dinner/SKILL.md`。找不到用点开头的文件夹？可以请助手帮你创建。
+**① 创建文件夹。** 照练习 1 的表，在 Skill 文件夹里新建 `check-dinner`。以 Codex 为例，文件会放在 `dinner/.agents/skills/check-dinner/SKILL.md`。找不到用点开头的文件夹？请助手创建。
 
 **② 把这段存成 `SKILL.md`。**
 

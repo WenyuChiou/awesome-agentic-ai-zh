@@ -6,7 +6,7 @@
 
 <!-- freshness: canonical=stages/review-and-trim.md; verified_on=2026-12-22; scope=agent-review,instruction-files,model-upgrades,licenses,pricing; max_age_days=90 -->
 
-**Track B:** `check.py` on the last page only reads the first three lines of the message. If the part written for your friends is wrong, will it notice?
+**Track B:** `check.py` on the previous page only reads the first three lines of the message. If the part written for your friends is wrong, will it notice?
 
 **Try it yourself first.** Open `notice.txt` in `loop` and read the message under the first three lines. If it still says Sunday, the check has already missed a mistake. If it’s correct, change “Saturday” to “Sunday” there and run the check again. The first three lines haven’t changed, so it still says “All passed”.
 
@@ -32,7 +32,7 @@ say so.
 
 It should point out that the two days don’t match. After you fix that, add a line to [check-dinner from B2](../tracks/cli/A2-cli-workflow.en.md#shopping-skill): “The day in the message must match the first three lines.” Next time it will check that as well.
 
-For more practice, do the shopping list below. Otherwise, go straight to [B5](../tracks/cli/A3-cli-production.en.md).
+That’s all for Track B, so go on to [B5](../tracks/cli/A3-cli-production.en.md). The shopping list below is optional. To learn only how to trim rules, see [Exercise 2](#trim).
 
 **Track C** can start with [the missed case](#review).
 
@@ -45,7 +45,7 @@ For more practice, do the shopping list below. Otherwise, go straight to [B5](..
 <a id="-entry-conditions"></a>
 ## 🚪 Entry requirements
 
-Track B keeps using the message from the last page. Only the optional shopping list needs Python and Git. No coding agent? Paste the exercise into a chat assistant and ask it to find mistakes.
+Track B keeps using the message from the previous page. Only the optional shopping list needs Python and Git. No coding agent? Paste the exercise into a chat assistant and ask it to find mistakes.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
@@ -285,7 +285,7 @@ The longer the rules file, the easier it is to miss the important lines.
 
 **Track C** · For steps ② and ③, use `generate()` from [C2’s Starlight Museum](06-memory-rag.en.md#stage6-museum). Remove one sentence at a time and ask about hours and ticket prices again. [C4](07-multi-agent-production.en.md) shows how to compare answers with a test set.
 
-**② Return to your `shopping-list` practice copy.** If you have no rules file, paste the nine rules above and ask the agent to review them directly.
+**② Return to `review-practice` from Exercise 1.** If you have no rules file, paste the nine rules above and ask the agent to review them directly.
 
 ```text
 Read the rules file of

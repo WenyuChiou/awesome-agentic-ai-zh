@@ -8,7 +8,7 @@
 
 Your workflow runs now, but when it finishes you still have to check the result. If something is wrong, you ask for a fix, then check again.
 
-On this page you’ll do three things: set what it may change, let the computer check the result, and let it fix its own work when a check fails. It gets three tries at most, so it won’t go on forever.
+On this page you’ll do three things: set what it may change, let the computer check the result, and let it fix its own work when a check fails. It gets three tries at most.
 
 ## 📌 Learning goals
 
@@ -24,12 +24,12 @@ On this page you’ll do three things: set what it may change, let the computer 
 
 On either track, [download the dinner practice kit](../examples/dinner/dinner.en.zip), unzip it, copy its `loop` folder to your desktop and open only that copy in your assistant. The message inside has three mistakes on purpose. Later, the assistant will fix them itself.
 
+The check needs Python. Ask the assistant, “Does this computer have Python?” If not, [install it](https://www.python.org/downloads/) and restart the assistant.
+
 <details markdown="1">
-<summary>What do I install? How long does it take? Does it cost anything?</summary>
+<summary>How long does it take? Does it cost anything?</summary>
 
-About 40 minutes. The check is a Python program and needs no extra packages. Never installed Python? See [Run Python for the first time](../resources/first-python.en.md).
-
-The check is free. What you ask the assistant to do counts toward your plan’s usage.
+About 40 minutes. The check is free and needs no extra packages. What you ask the assistant to do counts toward your plan’s usage.
 
 </details>
 
@@ -78,7 +78,7 @@ to Free for Ben.
 
 When it’s about to edit, **say no**. Then open `replies.csv`. If Ben’s row is still empty, you’re fine.
 
-**It edited without asking?** Copy the folder from the kit again, lock the file, then try once more. Right-click the file. On Windows, choose “Properties” and tick “Read-only”. On a Mac, choose “Get Info” and tick “Locked”.
+**It doesn’t ask, or edited anyway?** Copy the folder from the kit again, lock the file and retry. Right-click the file. On Windows, choose “Properties” and tick “Read-only”. On a Mac, choose “Get Info” and tick “Locked”.
 
 **③ Rules remind. Permissions block.** If a file must never change, block it with [the assistant’s permissions](../resources/cli-agents-guide.en.md#permission-rules), or lock it as you just did.
 
@@ -98,7 +98,7 @@ For other assistants, follow the official pages in the link above.
 <a id="harness"></a><a id="exercise-2-tune-the-harness-by-adding-a-check"></a>
 ### Exercise 2: Add an automatic check
 
-You’ve already prepared most of the parts. Only the last row is missing.
+You already have most of the parts. Only the last row is missing.
 
 <div align="center" markdown="1">
 
@@ -112,7 +112,7 @@ You’ve already prepared most of the parts. Only the last row is missing.
 
 </div>
 
-**① Run the check once.** Ask the assistant, “Run check.py in this folder. Don’t edit files yet.” If you’re used to a terminal, you can type it yourself. If you normally use `python3` or `uv run python`, use that in place of `python`.
+**① Run the check once.** Ask the assistant, “Run check.py in this folder. Don’t edit files yet.” You can also type it in a terminal. If you normally use `python3` or `uv run python`, use that in place of `python`.
 
 ```bash
 python check.py
@@ -210,9 +210,9 @@ Run the check once more yourself and look for “All passed”. Then open `repli
 
 ```text
 Goal: make notice.txt
-pass check.py.
-Add replies-none.csv
-every time you run it.
+pass check.py. Always
+run it with
+replies-none.csv.
 ```
 
 This time the birthday guest is busy all three days, so no message can pass. It should stop and tell you that no day works.
@@ -231,7 +231,7 @@ Afterwards, run the plain `check.py` again. If you don’t see “All passed”,
    edits at most.
 ```
 
-**What suits a loop?** Jobs where you can check right from wrong. For things like editing an essay or choosing photos, it’s better to look at each version yourself.
+**What suits a loop?** Jobs where you can check right from wrong. For editing an essay or choosing photos, look at each version yourself.
 
 <details markdown="1">
 <summary>My assistant has /goal. Do I still need to write this?</summary>
@@ -244,7 +244,7 @@ In Antigravity, `/goal` has no limit on tries, so it matters even more to write 
 
 </details>
 
-<a id="advanced-choice"></a><a id="-how-do-tracks-b-and-c-differ"></a><a id="ledger-options"></a>
+<a id="advanced-choice"></a><a id="ledger-options"></a>
 ## ⚖ Optional: Should you add another check?
 
 Do the same job three times with the check and three times without. See which makes fewer mistakes and which is slower.
@@ -253,7 +253,7 @@ Do the same job three times with the check and three times without. See which ma
 - [Compare advanced designs](07.5-advanced-agentic-concepts.en.md)
 - [How Anthropic decides which checks to keep](https://www.anthropic.com/research/harness-design-long-running-apps)
 
-<a id="for-track-c"></a>
+<a id="-how-do-tracks-b-and-c-differ"></a><a id="for-track-c"></a>
 ## 🧭 On Track C? Here it is in code
 
 <div align="center" markdown="1">

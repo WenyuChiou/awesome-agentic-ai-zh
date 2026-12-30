@@ -18,7 +18,8 @@ ANSWERS = ("有空", "没空")
 
 def read_replies(path):
     with open(path, encoding="utf-8-sig", newline="") as file:
-        return {row["名字"]: row for row in csv.DictReader(file) if row["名字"]}
+        rows = [{key.strip(): (value or "").strip() for key, value in row.items() if key} for row in csv.DictReader(file)]
+    return {row["名字"]: row for row in rows if row.get("名字")}
 
 
 def days_of(people):
@@ -29,19 +30,26 @@ def days_of(people):
 
 def best_days(people):
     counts = {day: sum(row[day] == "有空" for row in people.values()) for day in days_of(people)}
-    if MUST in people:
-        counts = {day: n for day, n in counts.items() if people[MUST][day] == "有空"}
+    if MUST:
+        counts = {day: n for day, n in counts.items() if people.get(MUST, {}).get(day) == "有空"}
     most = max(counts.values(), default=0)
     return {day: n for day, n in counts.items() if n == most and n > 0}
 
 
 def read_notice(path):
-    lines = (line.split("：", 1) for line in path.read_text(encoding="utf-8-sig").splitlines() if "：" in line)
-    return {key.strip(): value.strip() for key, value in lines}
+    """同一项写了两次，只看第一次。后面多写一行，也盖不过前面。"""
+    items = {}
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        key, found, value = line.partition("：")
+        if found:
+            items.setdefault(key.strip(), value.strip())
+    return items
 
 
 def check(people, notice):
     """返回每一项的结果：(有没有通过, 说明)。"""
+    if not people:
+        return [(False, "回复：找不到任何人，请看第一行有没有“名字”")]
     best = best_days(people)
     if not best:
         return [(False, "日期：没有一天可以约，请先问组织者")]
@@ -60,9 +68,12 @@ def check(people, notice):
 
 if __name__ == "__main__":
     replies = HERE / (sys.argv[1] if len(sys.argv) > 1 else "replies.csv")
-    results = check(read_replies(replies), read_notice(HERE / "notice.txt"))
+    try:
+        results = check(read_replies(replies), read_notice(HERE / "notice.txt"))
+    except (OSError, ValueError, csv.Error) as problem:
+        results = [(False, f"文件读不出来：{problem}")]
     failed = sum(not passed for passed, _ in results)
-    # 没过就用 2 结束，助手的 Hook 才会把消息交还给助手
+    # 没过或读不出来就用 2 结束，助手的 Hook 才会把消息交还给助手
     out = sys.stderr if failed else sys.stdout
     for passed, message in results:
         print("✓" if passed else "✗", message, file=out)

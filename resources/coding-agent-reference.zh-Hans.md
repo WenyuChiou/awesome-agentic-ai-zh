@@ -176,7 +176,7 @@
 1. description 有没有
    写清楚什么时候用、
    什么时候不用？
-2. 关键步骤放主文件，
+2. 主文件只留必要步骤，
    细节移到
    references/ 了吗？
 3. 每一步做完后，
@@ -397,7 +397,7 @@ maxTurns: 10
 
 用 Subagent 或团队分工时，先说好谁负责哪些文件。如果几个助手都要改同一份文件，可以用 Worktree 让它们各改一份副本。Agent teams 不会自动为每位成员创建 Worktree。
 
-**Dynamic workflows** 把“下一步做什么”写进 JavaScript 脚本，不限定用哪个 Claude 模型。用 `/workflows` 看进度。付费方案、Anthropic API、Amazon Bedrock、Google Cloud Agent Platform 和 Microsoft Foundry 都能用。Pro 方案要先在 `/config` 打开。
+**Dynamic workflows** 把“下一步做什么”写进 JavaScript 脚本，不限定用哪个 Claude 模型。用 `/workflows` 看进度。付费套餐、Anthropic API、Amazon Bedrock、Google Cloud Agent Platform 和 Microsoft Foundry 都能用。Pro 方案要先在 `/config` 打开。
 
 </details>
 
@@ -482,7 +482,7 @@ SDK 会执行指令，也会保存对话状态，和只返回文字的 API 不�
 
 助手还在做，你可以先离开座位。用手机就能看进度、补一句话，或决定要不要让它执行。
 
-- **Claude Code**　在 Claude Code 的对话里输入 `/remote-control`，用手机的 Claude App 扫 QR code。要有付费方案，只有 API 密钥不能用。[官方说明](https://code.claude.com/docs/en/remote-control)
+- **Claude Code**　在 Claude Code 的对话里输入 `/remote-control`，用手机的 Claude App 扫 QR code。要有付费套餐，只有 API 密钥不能用。[官方说明](https://code.claude.com/docs/en/remote-control)
 - **Codex**　打开 ChatGPT 桌面版的 **Settings → Connections → Control this Mac or PC**，用手机扫 QR code。官方步骤写的是 iOS 版 ChatGPT。[官方说明](https://learn.chatgpt.com/docs/mobile)
 - **Antigravity**　用桌面版，到 **Settings → Environments → Remote Control** 打开，再用手机 App 扫 QR code。用 CLI，输入 `/remote-control`，再用手机打开它打印出的链接，终端窗口不要关。手机和电脑要登录同一个 Google 账号。手机 App 在欧洲经济区、英国和瑞士还不能用。[设置步骤](https://antigravity.google/docs/remote-control/) · [适用地区](https://antigravity.google/docs/mobile/overview/)
 

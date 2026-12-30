@@ -13,7 +13,7 @@
 
 ## 开始前
 
-1. **[下载离线练习包](ledger.zh-Hans.zip)**，解压后用浏览器打开 `work/index.html`。可以试着新建、编辑、删除一笔。
+1. **[下载离线练习包](ledger.zh-Hans.zip)**，解压后用浏览器打开 `work/index.html`。可以试着添加、编辑、删除一笔。
 2. 用助手打开 `work` 文件夹。还没用过助手的话，先看 [B1 怎么开始](../../tracks/cli/A1-cli-intro.zh-Hans.md)。
 3. 想从中途开始？练习包的 `B1` 到 `B5` 是每一步的完成版。把上一步的 `index.html` 复制到空文件夹，改这份副本就好。
 

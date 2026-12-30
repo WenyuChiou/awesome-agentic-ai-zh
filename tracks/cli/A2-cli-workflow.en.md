@@ -56,7 +56,7 @@ About an hour. What you ask the assistant to do counts toward your plan’s usag
 
 ## 📚 Required reading
 
-Pick the assistant you use. Look up the name of its instructions file and where it looks for Skills.
+Pick the assistant you use. Look up the name of its rules file and where it looks for Skills.
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code:** <a href="https://code.claude.com/docs/en/memory">rules</a>, <a href="https://code.claude.com/docs/en/skills">Skills</a>
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex:** <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">rules</a>, <a href="https://learn.chatgpt.com/docs/build-skills">Skills</a>
@@ -96,7 +96,7 @@ Hugging Face also has a free <a href="https://huggingface.co/learn/context-cours
 
 <small>File names and locations checked · 2026-12-22 UTC · Grok Build and Antigravity: official docs read, not tested</small>
 
-**② Save these lines in the rules file.** Add them yourself, or [let the assistant create the file](A1-cli-intro.en.md#switch-mode).
+**② Save these lines in the rules file.** It’s best to [ask the assistant](A1-cli-intro.en.md#switch-mode). Notepad often adds `.txt`, and then the file isn’t found.
 
 ```markdown
 No reply doesn't
@@ -159,7 +159,7 @@ Also add a "Clear"
 button.
 ```
 
-Change one cell and reload. If the reply is still there, move on.
+Change one cell and reload. If the reply is still there, move on. Table empty? Fill in [B1’s replies](A1-cli-intro.en.md#dinner-first) again.
 
 **③ Next, handle ties.** Set Dan to free on Sunday only. Saturday and Sunday now both have **3**.
 
@@ -187,7 +187,7 @@ Pick Ann, and only **Saturday** should be left, because she’s busy on Sunday. 
 
 Compare it with <a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B2/index.html">the finished page</a>. It doesn’t have to look the same.
 
-**What if a change breaks it?** Delete the current `index.html`, copy the version before it, rename the copy `index.html` and reload. Try this once now, so it feels familiar when something really breaks.
+**What if a change breaks it?** Delete the current `index.html`, copy the version before it, rename the copy `index.html` and reload. Try it once now, so it feels familiar later.
 
 <details markdown="1">
 <summary>Where are the replies saved?</summary>
@@ -199,9 +199,9 @@ In the browser on this computer. You won’t see them on another computer or in 
 <a id="shopping-skill"></a><a id="exercise-2-turn-check-before-sharing-into-a-skill"></a><a id="exercise-2-turn-the-shopping-routine-into-a-skill"></a>
 ### Exercise 3: Turn your checks into a Skill
 
-You just made three changes, and each time you counted and compared by hand. Write those steps down, and next time the assistant can follow them.
+You just checked three changes by hand. Write the steps down, and next time the assistant can follow them.
 
-**① Make a folder.** Using the table in Exercise 1, add `check-dinner` inside your Skills folder. For Codex, the file goes in `dinner/.agents/skills/check-dinner/SKILL.md`. Can’t see folders that start with a dot? Ask the assistant to make it for you.
+**① Make a folder.** Using the table in Exercise 1, add `check-dinner` inside your Skills folder. For Codex, the file goes in `dinner/.agents/skills/check-dinner/SKILL.md`. Can’t see folders that start with a dot? Ask the assistant to make it.
 
 **② Save this as `SKILL.md`.**
 

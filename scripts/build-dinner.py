@@ -26,6 +26,8 @@ def page(locale, step, *, lab=False):
     rows = [*words["people"][:3], words["last"]] if step >= 2 else words["people"]
     words["people"] = [{"name": name, "replies": replies} for name, *replies in rows]
     words["footer"] = words["footer"][str(step)]
+    if lab:
+        words["store"] += "-lab"  # the broken copy must not feed its replies to the good page
 
     # Each station only contains the features its readers have built so far.
     def keep(mark):
@@ -96,6 +98,7 @@ def outputs(locale):
         for name, body in content.items():
             entry = ZipInfo(f"dinner-pack/{name}", (2026, 1, 1, 0, 0, 0))
             entry.compress_type, entry.external_attr = ZIP_DEFLATED, 0o644 << 16
+            entry.create_system = 3  # the same bytes on Windows as on Linux and macOS
             # Excel only reads Chinese correctly when a CSV starts with a byte order mark.
             archive.writestr(entry, body.encode("utf-8-sig" if name.endswith(".csv") else "utf-8"))
     pages = {f"B{step}/index{suffix}.html": content[f"B{step}/index.html"].encode() for step in STEPS}

@@ -94,7 +94,7 @@ Hugging Face 也有免費的 <a href="https://huggingface.co/learn/context-cours
 
 <small>檔名和位置查核 · 2026-12-22 UTC · Grok Build 和 Antigravity 讀過官方文件，沒有實測</small>
 
-**② 把這幾行存進規則檔。** 可以自己加，或[讓助手幫忙建立](A1-cli-intro.md#switch-mode)。
+**② 把這幾行存進規則檔。** 建議[請助手存](A1-cli-intro.md#switch-mode)。用記事本存，檔名常會多出 `.txt`，助手讀不到。
 
 ```markdown
 沒回覆的人不算有空，
@@ -151,7 +151,7 @@ Hugging Face 也有免費的 <a href="https://huggingface.co/learn/context-cours
 「清空」按鈕。
 ```
 
-改一格，再重新整理。回覆還在，就換下一件。
+改一格，再重新整理。回覆還在，就換下一件。表格空了，就照 [B1 的表](A1-cli-intro.md#dinner-first)填回去。
 
 **③ 再補同票。** 把大勇改成只有週日有空，週六和週日就都是 **3 人**。
 
@@ -179,7 +179,7 @@ Hugging Face 也有免費的 <a href="https://huggingface.co/learn/context-cours
 
 可以跟<a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B2/index.html">補好的網頁</a>對照，畫面不同沒關係。
 
-**改壞了呢？** 把現在的 `index.html` 刪掉，複製前一份，改名回 `index.html`，再重新整理。建議現在就試一次，真的改壞時比較不會慌。
+**改壞了呢？** 把現在的 `index.html` 刪掉，複製前一份，改名回 `index.html`，再重新整理。建議現在就試一次，之後就不會慌。
 
 <details markdown="1">
 <summary>回覆存在哪裡？</summary>
@@ -192,9 +192,9 @@ Hugging Face 也有免費的 <a href="https://huggingface.co/learn/context-cours
 <a id="練習-2把記帳本的檢查步驟做成-skill"></a>
 ### 練習 3：把核對步驟做成 Skill
 
-剛才改了三次，每次都要自己數、自己比。把這些步驟寫下來，下次就能請助手照著做。
+剛才改了三次，每次都要自己數、自己比。寫下步驟，下次請助手照著做。
 
-**① 建立資料夾。** 照練習 1 的表，在 Skill 資料夾裡新增 `check-dinner`。以 Codex 為例，檔案會放在 `dinner/.agents/skills/check-dinner/SKILL.md`。找不到用點開頭的資料夾？可以請助手幫你建立。
+**① 建立資料夾。** 照練習 1 的表，在 Skill 資料夾裡新增 `check-dinner`。以 Codex 為例，檔案會放在 `dinner/.agents/skills/check-dinner/SKILL.md`。找不到用點開頭的資料夾？請助手建立。
 
 **② 把這段存成 `SKILL.md`。**
 

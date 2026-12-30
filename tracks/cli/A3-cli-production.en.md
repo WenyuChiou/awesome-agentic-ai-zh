@@ -11,7 +11,7 @@
 
 > [← Shared by B and C](../../stages/review-and-trim.en.md) · **Track B · Use a coding agent** · Next: [Capstone](../../CAPSTONE.en.md#track-a-project)
 
-The page works well for you. Now a friend wants to use it. Their friends are different, and so are their days. Will it still get the answer right?
+The page works well for you. Now a friend wants to use it, with other people and other days. Will it still get the answer right?
 
 Here you’ll prepare six test cases and use a [loop](../../stages/harness-and-loop.en.md#loop) to fix the page until all of them pass. Then a friend tries being the organizer. After that, the idea you started with in B1 is a tool other people can use.
 
@@ -46,7 +46,7 @@ About an hour, plus the time your friend needs to try it. Nothing to install. Wh
 ## 📚 Required reading
 
 1. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/10-ai-agents-production/README.md">Microsoft: AI Agents in Production</a>. Includes a video. Start with “Offline Evaluation”, which is what the six cases do here.
-2. [The last page: ask another assistant to find mistakes](../../stages/review-and-trim.en.md). Read the Track B part at the top. A review catches what the test cases don’t cover.
+2. [Previous page: ask another assistant to find mistakes](../../stages/review-and-trim.en.md). Read the Track B part at the top. A review catches what the test cases don’t cover.
 
 <a id="ledger-b5"></a><a id="try-a-second-breakfast"></a><a id="dinner-b5"></a>
 
@@ -61,9 +61,9 @@ You’ve now met several kinds of trouble. Turn them into six cases.
 <tbody>
 <tr><th scope="row">One clear winner</th><td>Suggest that day</td></tr>
 <tr><th scope="row">Two days tie</th><td>List both days</td></tr>
-<tr><th scope="row">Birthday guest busy</th><td>Don’t suggest that day</td></tr>
+<tr><th scope="row">Birthday guest is busy</th><td>Don’t suggest that day</td></tr>
 <tr><th scope="row">Nobody replied</th><td>Don’t force a day</td></tr>
-<tr><th scope="row">Replied twice</th><td>Use the later one</td></tr>
+<tr><th scope="row">Someone replied twice</th><td>Use the later one</td></tr>
 <tr><th scope="row">Unclear reply</th><td>Don’t count it as free</td></tr>
 </tbody>
 </table>
@@ -87,7 +87,7 @@ Leave my replies
 alone.
 ```
 
-Click it and see how many are correct. It’s fine if some are wrong. That’s what test cases are for.
+Click it and see how many are correct. Some may be wrong. That’s what test cases are for.
 
 <a id="fix-until-pass"></a>
 ### Exercise 2: Use a loop until all six pass
@@ -145,7 +145,9 @@ In case 5, Jay replied twice and the page counted both. In case 6, “It depends
 <a id="hand-over"></a>
 ### Exercise 3: Let a friend be the organizer
 
-**① Get three files ready.** Give your friend `index.html`, `guide.txt` and the made-up `replies.csv` from the kit’s `B3` folder. Your real replies contain people’s names, so leave those out for now. The guide can look like this. Put it in your own words.
+**① Get three files ready.** Give your friend `index.html`, `guide.txt` and the made-up `replies.csv` from the kit’s `B3` folder. Your real replies contain names, so leave those out for now. Send them as one zip file, to open on a computer.
+
+The guide can look like this. Put it in your own words.
 
 ```text
 When can we all have
@@ -183,7 +185,7 @@ Before you use it:
 2. Pick a friend who must come.
 3. Tell you which day to choose.
 
-**③ Note where they stop.** Write down any button they couldn’t find and any word they didn’t understand. Test cases can’t show you this.
+**③ Note where they stop.** Write down buttons they couldn’t find or words that confused them. Test cases can’t show you this.
 
 **④ Improve the page, then run all six cases again.** When they pass, give your friend the new version.
 

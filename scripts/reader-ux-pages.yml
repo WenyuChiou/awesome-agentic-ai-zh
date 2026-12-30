@@ -1617,7 +1617,7 @@ pages:
         - id: harness
           zh-TW: {term: "Harness", label: "Harness（執行架構）"}
           en: {term: "Harness", label: "Harness"}
-          zh-Hans: {term: "Harness", label: "Harness（运行架构）"}
+          zh-Hans: {term: "Harness", label: "Harness（执行架构）"}
         - id: hook
           zh-TW: {term: "Hook", label: "Hook（自動檢查點）"}
           en: {term: "Hook", label: "Hook"}
@@ -1715,7 +1715,7 @@ pages:
         - id: false-negative
           zh-TW: {term: "False Negative", label: "漏抓（False Negative）"}
           en: {term: "False Negative", label: "False Negative"}
-          zh-Hans: {term: "False Negative", label: "漏抓（False Negative）"}
+          zh-Hans: {term: "False Negative", label: "漏报（False Negative）"}
         - id: rules-file
           zh-TW: {term: "AGENTS.md", label: "規則檔（AGENTS.md、CLAUDE.md）"}
           en: {term: "AGENTS.md", label: "Rules file (AGENTS.md, CLAUDE.md)"}

@@ -283,6 +283,7 @@ def test_the_look_up_page_explains_each_part_and_leads_back(page: Path, lesson: 
     assert f"](../stages/{shared.name}#harness)" in basics
     assert all(f"](../stages/{lesson.name}#{anchor})" in basics for anchor in ("connect-recipes", "before-you-connect"))
     assert "docs-finder" in advanced.split("### 5.6")[0]
+    assert "(#stage5-terms)" in advanced.split("### 5.6")[0]
     # The resources are split by when a reader needs them. None may get lost between the two pages.
     projects = lesson.read_text(encoding="utf-8").split('<a id="projects"></a>', 1)[1]
     ratings = [part.count('data-field="rating"') for part in (projects, advanced)]
