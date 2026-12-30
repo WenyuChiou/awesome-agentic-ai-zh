@@ -1526,6 +1526,7 @@ pages:
       en: 8070
       zh-Hans: 4100
     max_open_details: 0
+    # Exact, not a minimum. 6 before: the Git setup and failed-commit ones belong to github-lab and shopping-list-lab.
     required_details_count: 5
     visible_section_order:
       - learning-goals
@@ -1743,6 +1744,7 @@ pages:
       en: 13450
       zh-Hans: 6920
     max_open_details: 0
+    # Exact, not a minimum. 15 before: sections 5.1-5.8 and their folds are in coding-agent-reference, which has 11.
     required_details_count: 4
     visible_section_order:
       - learning-goals
@@ -1962,7 +1964,9 @@ pages:
         en: {heading: "🎯 Curated projects and learning resources", anchor: "-curated-projects-and-learning-resources"}
         zh-Hans: {heading: "🎯 精选 Projects 与学习资源", anchor: "-精选-projects-与学习资源"}
     visible_section_minimums:
+      # stage-05 asked its "reference" section for 29 links. It is these two sections now: 21 + 11.
       ecosystems: {min_links: 21}
+      claude-code-parts: {min_links: 11}
       projects: {min_links: 23, min_ratings: 21}
     resource_group_rowspans: [4, 8, 4, 4]
 
@@ -2880,6 +2884,7 @@ pages:
       en: 6400
       zh-Hans: 3250
     max_open_details: 0
+    # Exact, not a minimum. 8 before: seven walked through the old Git exercise, which this page no longer has.
     required_details_count: 2
     visible_section_order:
       - learning-goals
@@ -3102,6 +3107,7 @@ pages:
       en: 7760
       zh-Hans: 4090
     max_open_details: 0
+    # Exact, not a minimum. 10 before: the GitHub ones moved to github-lab, the phone one to coding-agent-reference.
     required_details_count: 3
     visible_section_order:
       - learning-goals
