@@ -100,18 +100,16 @@
 <details class="readme-fold" markdown="1">
 <summary>看 B1–B5 各章學什麼</summary>
 
-你也可以在終端機打指令，這種操作方式叫命令列介面（Command-Line Interface，CLI）。
-
 <div class="reader-route-table" role="region" tabindex="0" aria-label="路線 B 各章">
 <table align="center">
 <thead><tr><th scope="col" width="31%">章節</th><th scope="col">這章學什麼</th></tr></thead>
 <tbody>
-<tr><td nowrap><a href="tracks/cli/A1-cli-intro.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>想清楚</a></td><td><strong>朋友在群組回了一堆，怎麼找出哪天能約？</strong><br>請助手先問你問題，整理成一份說明，再做一個能打開的草稿。</td></tr>
-<tr><td><a href="tracks/cli/A2-cli-workflow.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>守規則</a></td><td><strong>昨天說過的，它怎麼又忘了？</strong><br>把約定存成規則檔，把核對步驟做成 <strong>Skill</strong>，一次補好一個功能。</td></tr>
-<tr><td><a href="stages/05-claude-code-ecosystem.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>接工具</a></td><td><strong>回覆都在試算表裡，要一筆一筆抄嗎？</strong><br>把 Google 表單的回覆匯進網頁，再讓助手自己去讀。認識連接器和模型上下文協定（Model Context Protocol，<strong>MCP</strong>），也看看 Blender 這類會幫你動手的工具。</td></tr>
-<tr><td nowrap><a href="tracks/cli/code-and-test.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>串流程</a></td><td><strong>每次約飯都要叫好幾次嗎？</strong><br>從讀回覆到寫通知，一次交代完。遇到同票，它會停下來問你。做完就懂什麼是 <strong>Harness</strong>。</td></tr>
+<tr><td nowrap><a href="tracks/cli/A1-cli-intro.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>想清楚</a></td><td><strong>朋友在群組回了一堆，怎麼找出哪天能約？</strong><br>請助手先問你問題，整理成說明，再做一個草稿。</td></tr>
+<tr><td><a href="tracks/cli/A2-cli-workflow.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>守規則</a></td><td><strong>昨天說過的，它怎麼又忘了？</strong><br>把約定存成規則檔，把核對步驟做成 <strong>Skill</strong>。</td></tr>
+<tr><td><a href="stages/05-claude-code-ecosystem.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>接工具</a></td><td><strong>回覆都在試算表裡，要一筆一筆抄嗎？</strong><br>讓助手讀 Google 表單，認識 <strong>MCP</strong>（Model Context Protocol）。</td></tr>
+<tr><td nowrap><a href="tracks/cli/code-and-test.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>串流程</a></td><td><strong>每次約飯都要叫好幾次嗎？</strong><br>從讀回覆到寫通知，一次交代完。這套安排叫 <strong>Harness</strong>。</td></tr>
 <tr><td><a href="stages/harness-and-loop.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B、C 共用</strong><br>邊界、Harness 與 Loop</a></td><td><strong>可以讓它自己查、自己改嗎？</strong><br>畫好範圍，加一道自動檢查，沒過就再改，最多三次。</td></tr>
-<tr><td nowrap><a href="tracks/cli/A3-cli-production.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>做完成</a></td><td><strong>交給朋友，還會準嗎？</strong><br>用六題考題修到全部通過，再請朋友當一次主辦人。GitHub 選做。</td></tr>
+<tr><td nowrap><a href="tracks/cli/A3-cli-production.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>做完成</a></td><td><strong>交給朋友，還會準嗎？</strong><br>用六題考題修到全部通過，再請朋友當一次主辦人。</td></tr>
 </tbody>
 </table>
 </div>
@@ -130,11 +128,11 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">章節</th><th scope="col">這章學什麼</th></tr></thead>
 <tbody>
-<tr><td><a href="stages/03-tool-use-and-hello-agent.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C1</strong><br>工具與迴圈</a></td><td><strong>助手怎麼查到台北的氣溫？</strong><br>先檢查城市和單位。練習工具固定回傳 26°C，方便核對，查即時氣溫才需要接天氣資料。</td></tr>
-<tr><td nowrap><a href="stages/06-memory-rag.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>查資料、記偏好</a></td><td><strong>開館時間和我的偏好，哪個要重新查？</strong><br>先查公告再回答，這叫檢索增強生成 <strong>RAG</strong>（Retrieval-Augmented Generation）。偏好經同意後才記住。</td></tr>
+<tr><td><a href="stages/03-tool-use-and-hello-agent.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C1</strong><br>工具與迴圈</a></td><td><strong>助手怎麼查到台北的氣溫？</strong><br>先檢查城市和單位。練習工具固定回傳 26°C，方便核對。</td></tr>
+<tr><td nowrap><a href="stages/06-memory-rag.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>查資料、記偏好</a></td><td><strong>開館時間和我的偏好，哪個要重新查？</strong><br>先查公告再回答，叫 <strong>RAG</strong>（Retrieval-Augmented Generation）。</td></tr>
 <tr><td><a href="stages/04-agent-frameworks.md"><img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C3</strong><br>排流程</a></td><td><strong>寫簡介前一定要查資料嗎？</strong><br>畫出「先查再寫」和「直接寫」兩條路。兩條路都要等人確認。</td></tr>
 <tr><td><a href="stages/harness-and-loop.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B、C 共用</strong><br>邊界、Harness 與 Loop</a></td><td><strong>助手一直重試，什麼時候該停？</strong><br>路線 C 自己寫這些規則。</td></tr>
-<tr><td><a href="stages/07-multi-agent-production.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>上線</a></td><td><strong>改了一版，怎麼知道有變好？</strong><br>用評測（Evaluation，<strong>Eval</strong>）找出哪裡錯。中斷後再試，也不會重複寄信。</td></tr>
+<tr><td><a href="stages/07-multi-agent-production.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>上線</a></td><td><strong>改了一版，怎麼知道有變好？</strong><br>用評測（<strong>Eval</strong>）找出哪裡錯。中斷後再試，也不會重複寄信。</td></tr>
 </tbody>
 </table>
 </div>

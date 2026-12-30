@@ -100,18 +100,16 @@
 <details class="readme-fold" markdown="1">
 <summary>看 B1–B5 各章学什么</summary>
 
-你也可以在终端输入命令，这种操作方式叫命令行界面（Command-Line Interface，CLI）。
-
 <div class="reader-route-table" role="region" tabindex="0" aria-label="路线 B 各章">
 <table align="center">
 <thead><tr><th scope="col" width="31%">章节</th><th scope="col">这章学什么</th></tr></thead>
 <tbody>
-<tr><td nowrap><a href="tracks/cli/A1-cli-intro.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>想清楚</a></td><td><strong>朋友在群里回了一堆，怎么找出哪天能约？</strong><br>请助手先问你问题，整理成一份说明，再做一个能打开的草稿。</td></tr>
-<tr><td><a href="tracks/cli/A2-cli-workflow.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>守规则</a></td><td><strong>昨天说过的，它怎么又忘了？</strong><br>把约定存成规则文件，把核对步骤做成 <strong>Skill</strong>，一次补好一个功能。</td></tr>
-<tr><td><a href="stages/05-claude-code-ecosystem.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>接工具</a></td><td><strong>回复都在电子表格里，要一笔一笔抄吗？</strong><br>把 Google 表单的回复导入网页，再让助手自己去读。认识连接器和模型上下文协议（Model Context Protocol，<strong>MCP</strong>），也看看 Blender 这类会帮你动手的工具。</td></tr>
-<tr><td nowrap><a href="tracks/cli/code-and-test.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>串流程</a></td><td><strong>每次约饭都要叫好几次吗？</strong><br>从读回复到写通知，一次交代完。遇到同票，它会停下来问你。做完就懂什么是 <strong>Harness</strong>。</td></tr>
+<tr><td nowrap><a href="tracks/cli/A1-cli-intro.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>想清楚</a></td><td><strong>朋友在群里回了一堆，怎么找出哪天能约？</strong><br>请助手先问你问题，整理成说明，再做一个草稿。</td></tr>
+<tr><td><a href="tracks/cli/A2-cli-workflow.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>守规则</a></td><td><strong>昨天说过的，它怎么又忘了？</strong><br>把约定存成规则文件，把核对步骤做成 <strong>Skill</strong>。</td></tr>
+<tr><td><a href="stages/05-claude-code-ecosystem.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>接工具</a></td><td><strong>回复都在电子表格里，要一笔一笔抄吗？</strong><br>让助手读 Google 表单，认识 <strong>MCP</strong>（Model Context Protocol）。</td></tr>
+<tr><td nowrap><a href="tracks/cli/code-and-test.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>串流程</a></td><td><strong>每次约饭都要叫好几次吗？</strong><br>从读回复到写通知，一次交代完。这套安排叫 <strong>Harness</strong>。</td></tr>
 <tr><td><a href="stages/harness-and-loop.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B、C 共用</strong><br>边界、Harness 与 Loop</a></td><td><strong>可以让它自己查、自己改吗？</strong><br>画好范围，加一道自动检查，没过就再改，最多三次。</td></tr>
-<tr><td nowrap><a href="tracks/cli/A3-cli-production.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>做完成</a></td><td><strong>交给朋友，还会准吗？</strong><br>用六题考题修到全部通过，再请朋友当一次组织者。GitHub 选做。</td></tr>
+<tr><td nowrap><a href="tracks/cli/A3-cli-production.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>做完成</a></td><td><strong>交给朋友，还会准吗？</strong><br>用六题考题修到全部通过，再请朋友当一次组织者。</td></tr>
 </tbody>
 </table>
 </div>
@@ -130,11 +128,11 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">章节</th><th scope="col">这章学什么</th></tr></thead>
 <tbody>
-<tr><td><a href="stages/03-tool-use-and-hello-agent.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C1</strong><br>工具与循环</a></td><td><strong>助手怎么查到台北的气温？</strong><br>先检查城市和单位。练习工具固定返回 26°C，方便核对，查实时气温才需要接天气数据。</td></tr>
-<tr><td nowrap><a href="stages/06-memory-rag.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>查资料、记偏好</a></td><td><strong>开馆时间和我的偏好，哪个要重新查？</strong><br>先查公告再回答，这叫检索增强生成 <strong>RAG</strong>（Retrieval-Augmented Generation）。偏好经同意后才记住。</td></tr>
+<tr><td><a href="stages/03-tool-use-and-hello-agent.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C1</strong><br>工具与循环</a></td><td><strong>助手怎么查到台北的气温？</strong><br>先检查城市和单位。练习工具固定返回 26°C，方便核对。</td></tr>
+<tr><td nowrap><a href="stages/06-memory-rag.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>查资料、记偏好</a></td><td><strong>开馆时间和我的偏好，哪个要重新查？</strong><br>先查公告再回答，叫 <strong>RAG</strong>（Retrieval-Augmented Generation）。</td></tr>
 <tr><td><a href="stages/04-agent-frameworks.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C3</strong><br>排流程</a></td><td><strong>写简介前一定要查资料吗？</strong><br>画出“先查再写”和“直接写”两条路。两条路都要等人确认。</td></tr>
 <tr><td><a href="stages/harness-and-loop.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B、C 共用</strong><br>边界、Harness 与 Loop</a></td><td><strong>助手一直重试，什么时候该停？</strong><br>路线 C 自己写这些规则。</td></tr>
-<tr><td><a href="stages/07-multi-agent-production.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>上线</a></td><td><strong>改了一版，怎么知道有变好？</strong><br>用评测（Evaluation，<strong>Eval</strong>）找出哪里错。中断后再试，也不会重复发邮件。</td></tr>
+<tr><td><a href="stages/07-multi-agent-production.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>上线</a></td><td><strong>改了一版，怎么知道有变好？</strong><br>用评测（<strong>Eval</strong>）找出哪里错。中断后再试，也不会重复发邮件。</td></tr>
 </tbody>
 </table>
 </div>
