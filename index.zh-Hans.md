@@ -25,7 +25,7 @@ hide:
 <div class="aaz-start-actions" markdown="1">
 
 <a class="aaz-primary" href="branches/for-everyday-users.zh-Hans.md#reminder-practice"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用助手回复改期信，不用写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
-<a class="aaz-coding" href="tracks/cli/A1-cli-intro.zh-Hans.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">请助手改文件里的一行文字。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
+<a class="aaz-coding" href="tracks/cli/A1-cli-intro.zh-Hans.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">请助手给记账本加上可报销总额。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
 <a class="aaz-build" href="stages/03-tool-use-and-hello-agent.zh-Hans.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己做 Agent</strong> <span class="aaz-choice-task">从&nbsp;C1&nbsp;开始，写程序让它查气温。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
 每周学 5–8 小时：A 约 2 周、B 约 8–10 周、C 约 16–22 周。
@@ -80,12 +80,12 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="tracks/cli/A1-cli-intro.zh-Hans.md"><span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span><span><span class="aaz-map-number">B1</span> 改一行，再还原</span></a></li>
-<li><a href="tracks/cli/code-and-test.zh-Hans.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span><span class="aaz-map-number">B2</span> 改程序，跑测试</span></a></li>
-<li><a href="tracks/cli/A2-cli-workflow.zh-Hans.md"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">B3</span> 存规则，做 Skill</span></a></li>
-<li><a href="stages/05-claude-code-ecosystem.zh-Hans.md"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span><span class="aaz-map-number">B4</span> 接工具</span></a></li>
+<li><a href="tracks/cli/A1-cli-intro.zh-Hans.md"><span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span><span><span class="aaz-map-number">B1</span> 改记账本</span></a></li>
+<li><a href="tracks/cli/A2-cli-workflow.zh-Hans.md"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">B2</span> 存规则，做 Skill</span></a></li>
+<li><a href="stages/05-claude-code-ecosystem.zh-Hans.md"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span><span class="aaz-map-number">B3</span> 导入账单</span></a></li>
+<li><a href="tracks/cli/code-and-test.zh-Hans.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span><span class="aaz-map-number">B4</span> 做月报</span></a></li>
 <li><a href="stages/harness-and-loop.zh-Hans.md"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">共用</span> B、C 都要</span></a></li>
-<li><a href="tracks/cli/A3-cli-production.zh-Hans.md"><span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span><span><span class="aaz-map-number">B5</span> 从需求<wbr>跑到合并</span></a></li>
+<li><a href="tracks/cli/A3-cli-production.zh-Hans.md"><span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span><span><span class="aaz-map-number">B5</span> 核对结果</span></a></li>
 <li><a href="stages/08-agent-interfaces.zh-Hans.md" class="aaz-map-reading"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span><span class="aaz-map-number">选修</span> 操作网页</span></a></li>
 </ol>
 </div>
@@ -141,7 +141,7 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
 
 <div class="aaz-next-b" markdown="1">
 
-**想让助手改文件？** [到 B1 修好买菜清单的说明文件](tracks/cli/A1-cli-intro.zh-Hans.md)，试着改一行再还原。桌面程序、编辑器或终端都可以。
+**想让助手改文件？** 到 [B1](tracks/cli/A1-cli-intro.zh-Hans.md)，先把买菜清单说明文件里的错字改好再还原。接着打开现成的开源离线记账本，用 Stage 0 的三笔餐费试算。桌面程序、编辑器或终端都可以。
 
 [路线 B · 用助手比价](CAPSTONE.zh-Hans.md#track-a-project)　通过 Stage 0–3、B1–B5 和路线 B、C 共用章节的自我检查，就可以开始比价。“操作网页与电脑”是选修。
 
@@ -283,29 +283,29 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
 <li><a href="tracks/cli/A1-cli-intro.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span>
     <span class="aaz-route-label">B1</span>
-    <span class="aaz-route-title">改一行，再还原</span>
-    <span class="aaz-route-result">让助手进文件夹找出打错的文件名，只改一行，再放回原样。</span>
-    <span class="aaz-route-arrow" aria-hidden="true">→</span>
-  </a></li>
-<li><a href="tracks/cli/code-and-test.zh-Hans.md" class="aaz-route-link">
-    <span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span>
-    <span class="aaz-route-label">B2</span>
-    <span class="aaz-route-title">改程序，跑测试</span>
-    <span class="aaz-route-result">买菜清单漏了过期的蛋。请助手修好，用测试和 Git 自己验收。</span>
+    <span class="aaz-route-title">改记账本</span>
+    <span class="aaz-route-result">先改一个错字再还原。请助手给记账本加上可报销总额，核对 Stage 0 的三笔餐费，共花 360 元，能报销 210 元。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="tracks/cli/A2-cli-workflow.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span>
-    <span class="aaz-route-label">B3</span>
+    <span class="aaz-route-label">B2</span>
     <span class="aaz-route-title">存规则，做 Skill</span>
-    <span class="aaz-route-result">把“改完跑测试”存起来，开新对话也不用重讲。</span>
+    <span class="aaz-route-result">退款记成负数。保存分类规则，把查账步骤做成 Skill。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/05-claude-code-ecosystem.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span>
+    <span class="aaz-route-label">B3</span>
+    <span class="aaz-route-title">导入账单</span>
+    <span class="aaz-route-result">先预览示例账单，再导入 CSV 文件。</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="tracks/cli/code-and-test.zh-Hans.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span>
     <span class="aaz-route-label">B4</span>
-    <span class="aaz-route-title">接工具</span>
-    <span class="aaz-route-result">只让这条连接读食谱。试着用它读日记，确认请求会被拒绝。</span>
+    <span class="aaz-route-title">做月报，对总额</span>
+    <span class="aaz-route-result">请助手加上月报，自己用明细核对总额。也可以请两个助手分头查。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/harness-and-loop.zh-Hans.md" class="aaz-route-link">
@@ -325,8 +325,8 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想请助手改
 <li><a href="tracks/cli/A3-cli-production.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span>
     <span class="aaz-route-label">B5</span>
-    <span class="aaz-route-title">从需求跑到合并</span>
-    <span class="aaz-route-result">先看计划，再让助手改。GitHub 测过后，由你决定要不要合并。</span>
+    <span class="aaz-route-title">核对结果</span>
+    <span class="aaz-route-result">换一份模拟账单核对，备份后试着还原。只分享示例和许可证文件。GitHub 选做。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>

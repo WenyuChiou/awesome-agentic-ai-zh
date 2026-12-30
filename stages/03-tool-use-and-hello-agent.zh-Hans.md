@@ -613,7 +613,7 @@ python -c "import os, sys; print(sys.executable); print(os.path.abspath('weather
 claude mcp add weather -- "第一行的路径" "第二行的路径"
 ```
 
-用别家助手，照 [B4 的设置表](05-claude-code-ecosystem.zh-Hans.md#connect-recipes)换掉前半段，名称改成 `weather`。
+用别家助手，照 [B3 的设置表](05-claude-code-ecosystem.zh-Hans.md#connect-recipes)换掉前半段，名称改成 `weather`。
 
 表上写“新增”文件的助手（例如 VS Code），要把两行分开填。第一行放 `command`，第二行放 `args` 的方括号里。
 

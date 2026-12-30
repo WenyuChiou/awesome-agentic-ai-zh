@@ -1,29 +1,30 @@
-# B3 — Do you have to say it again every time?
+# B2 — Do I have to explain my tracker every time?
 
 > [繁體中文](./A2-cli-workflow.md) | [简体中文](./A2-cli-workflow.zh-Hans.md) | **English**
 
+<a id="b3--do-you-have-to-say-it-again-every-time"></a>
 <a id="a2--make-cli-agents-follow-the-same-method-every-time"></a>
 <a id="a2--do-i-have-to-repeat-the-rule-for-every-notice"></a>
 
-> [← B2 Change code, run tests](code-and-test.en.md) · **Track B · Use a coding agent** · [Next: B4 Connect a tool](../../stages/05-claude-code-ecosystem.en.md)
+> [← B1 Edit the tracker](A1-cli-intro.en.md) · **Track B · Use a coding agent** · [Next: B3 Import statements](../../stages/05-claude-code-ecosystem.en.md)
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
-In B2, you said “Don’t edit the tests. Run them after each change.” Will you have to repeat that in a new chat?
-
-You can keep both instructions in a file in your project.
+You spent 300 on a book and got 100 back. You want categories and refunds. Will you need to explain how refunds work every time you change the tracker?
 
 ## 📌 Learning goals
 
-- Tell which instructions to say once and which to save.
-- Start a new chat and check whether the assistant runs the tests as instructed.
-- Turn “check before sharing” into a **Skill** that comes out only when you need it.
-- Keep the same way of working when you switch to another assistant.
+- Separate today’s request from ongoing rules.
+- Add categories and refunds and check net spending.
+- Save the checks as a **Skill** and try it in a new chat.
+- Find out what a shared skill reads and runs.
 
 <a id="-entry-conditions"></a>
 ## 🚪 Entry requirements
 
-You’re ready when all 4 tests in `shopping-list` from [B2](code-and-test.en.md) pass and you’ve committed your changes with Git.
+Use your [B1](A1-cli-intro.en.md) tracker. Joining here? Copy `B1/index.html` into an empty folder. We call your working copy `work`. Check breakfast and lunch again for a claim of 210.
+
+[Download Daybook](../../examples/ledger/ledger.en.zip) · [Which version?](../../examples/ledger/README.en.md)
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
@@ -34,13 +35,19 @@ About 45 minutes. Saving files is free. When you ask the assistant to do the wor
 
 ## 🧩 Three core terms first
 
-- **One-off prompt** applies to this task, like “make it dinner for three tonight.”
-- **Project instructions** are like kitchen rules. You can put “Run the tests after each code change” in the project’s rules file.
-- **Skill** is another word for a reusable routine. Like a recipe, it’s there when you need it. One Skill could check for missing files before sharing.
+<p align="center"><img src="../../resources/ui/course/prompt.webp" width="26" height="26" align="absmiddle" alt=""> One request &nbsp; → &nbsp; <img src="../../resources/ui/course/reading.webp" width="26" height="26" align="absmiddle" alt=""> Rules &nbsp; → &nbsp; <img src="../../resources/ui/course/tools.webp" width="26" height="26" align="absmiddle" alt=""> Steps</p>
+
+- **One-off Prompt** for a single change, such as adding categories.
+- **Project Instructions** give ongoing rules. Use negative amounts for refunds and Taiwan dollars for examples.
+- **Skill** works like a recipe. Save the steps and use it when you need it.
 
 ## 📚 Required reading
 
-For Exercise 1, look up the rules file for your assistant. For Exercise 2, find its Skills folder.
+**Want to see an example first?** Open [Anthropic’s examples](https://github.com/anthropics/skills), pick a folder under `skills` and read `SKILL.md`. Look at `description` to see when it applies. Check which files it reads and which scripts it runs. Before installing, find out why it needs any uploads or extra permissions.
+
+Compare how [Superpowers](https://github.com/obra/superpowers) breaks up work and how [Matt Pocock’s Skills](https://github.com/mattpocock/skills) guide the assistant to ask questions. Borrow one idea for Exercise 2. Ask when information is missing. Hugging Face offers a free [Skills introduction](https://huggingface.co/learn/context-course/en/unit1/introduction) and a [first Skill walkthrough](https://huggingface.co/learn/context-course/en/unit1/building-skills).
+
+Pick the assistant you use. Look up the name of its instructions file and where it looks for Skills.
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code:** [Rules](https://code.claude.com/docs/en/memory), [Skills](https://code.claude.com/docs/en/skills)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex:** [Rules](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Skills](https://learn.chatgpt.com/docs/build-skills)
@@ -51,6 +58,8 @@ For Exercise 1, look up the rules file for your assistant. For Exercise 2, find 
 
 See an example Skill folder in the [Agent Skills overview](https://agentskills.io/home).
 
+<a id="ledger-b2"></a>
+
 ## 🛠 Hands-on exercises
 
 <a id="cli-5"></a>
@@ -59,7 +68,7 @@ See an example Skill folder in the [Agent Skills overview](https://agentskills.i
 <a id="cli-5-two-notices"></a>
 ### Exercise 1: Save the rules, then try a new chat
 
-**① Find your assistant in the table.**
+**① Find your assistant below.** For example, Codex looks for `work/AGENTS.md`. For Claude Code, use `work/CLAUDE.md`.
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -78,67 +87,41 @@ See an example Skill folder in the [Agent Skills overview](https://agentskills.i
 
 <small>File names and locations checked · 2026-12-22 UTC · Grok Build and Antigravity: official docs read, not tested</small>
 
-**② Create the rules file in `shopping-list`.** If it exists, you can append the rules.
+**② Save these two lines in the instructions file.** You can add them yourself or [let the assistant edit the file](A1-cli-intro.en.md#switch-mode). Keep any existing instructions.
 
 ```markdown
-# Project rules
-
-1. Change only what I
-   mention.
-2. Leave the test file
-   alone unless I ask
-   for a new question.
-3. After a change, run
-   `python -m unittest`
-4. If any test fails,
-   stop and tell me
-   which one.
-5. Don't commit. Leave
-   it for me to review.
+Use Taiwan dollars.
+Record refunds as
+negative amounts.
+Keep the bills intact.
 ```
 
-In rule 3, use your usual command for `python`. Anyone who gets the project may see its rules and Skills. Leave out passwords and private information.
-
-**③ Close the chat and open a new one.** [Switch to a mode that can edit files](A1-cli-intro.en.md#switch-mode). Say only what you want today, and don’t repeat the rules.
+**③ Ask for refunds and categories in a new chat.**
 
 ```text
-Make it dinner for
-three tonight: use
-4 tomatoes and 5 eggs.
+Only edit index.html.
+Add food, books,
+travel and unsorted
+categories.
+Allow refunds. Load
+five January entries:
+the meals, a book
+(300) and a refund
+(100).
+Mark only breakfast
+and lunch as claims.
 ```
 
-**④ Compare the result.** Run `python shopping.py` yourself.
+Put both entries under Books. The book cost 200 after the refund. With meals, **net spending is 560 and claims are 210**. Got 760? Check the sign on the refund.
 
-```text
-Buy: tomato x 2
-Buy: egg x 5
-```
-
-You have two tomatoes, so you need two more. The eggs have expired, so you need five new ones.
-
-**⑤ The right numbers aren’t enough.** Find the commands it ran in the chat, then run `git status --short`.
-
-- [ ] It ran the tests on its own, without a reminder from you.
-- [ ] The assistant only changed `shopping.py`. Your rules file shows `??` if it’s untracked or ` M` if Git already tracks it.
-- [ ] It didn’t commit anything.
-
-Missed a step? Ask “Which project instructions did you read?” Then check the file name and path.
+![A negative refund offsets part of the book purchase alongside three meals](../../examples/ledger/screens/B2.en.png)
 
 <details markdown="1">
-<summary>Still not following them?</summary>
+<summary>What if the new chat ignores the rule?</summary>
 
-- **It didn’t read the rules.** Check the file name, then see whether you opened the assistant in the `shopping-list` folder itself. After a fix, open a new chat.
-- **It read them but didn’t follow them.** Are there too many rules, or do two of them conflict? Cut them down to five and try again.
+Check that you opened `work`. Compare the file name and location with the table. Some assistants need you to reopen the project before they pick up a change.
 
 </details>
-
-**⑥ Undo the recipe edit and commit only the rules.** Replace `AGENTS.md` with the file name from the table if it differs.
-
-```bash
-git restore shopping.py
-git add AGENTS.md
-git commit -m "Add project rules"
-```
 
 <details markdown="1">
 <summary>How long should the rules be?</summary>
@@ -151,14 +134,63 @@ When the assistant makes the same mistake again, add a rule. When a rule hasn’
 
 </details>
 
+<a id="shopping-skill"></a><a id="exercise-2-turn-check-before-sharing-into-a-skill"></a><a id="exercise-2-turn-the-shopping-routine-into-a-skill"></a>
+### Exercise 2: Turn the ledger checks into a Skill
+
+Give the assistant the page and sample statements. Keep real statements elsewhere. Choosing the right information for a task is part of **Context Engineering**.
+
+Read `check-ledger/SKILL.md` in the kit. Copy the whole `check-ledger` folder to the location above. Folders starting with a dot may be hidden. If missing, ask the agent to create them under `work`. For Codex, look for `work/.agents/skills/check-ledger/SKILL.md`.
+
+Add a check of your own, such as “Unchecking lunch must leave spending unchanged.” Then try a new chat.
+
+```text
+I changed the tracker.
+Check the refunds and
+claims in the sample.
+Which checks did you
+run? What do I still
+need to try myself?
+```
+
+Look for `check-ledger` in the activity log. A correct total alone does not prove the skill ran. If your tool cannot load skills, paste the steps. **The page calculates totals. The skill tells the assistant how to check them.**
+
+The next two optional exercises use a separate B1 shopping-list copy to check code changes. For the ledger, continue to exercise 3.
+
+<a id="test-rules"></a>
+<details markdown="1">
+<summary>Optional · How can the assistant run tests after a code change?</summary>
+
+After the Git exercise and the expiry fix in B4, add these five rules to the instructions file. They apply when you ask for a code change.
+
+```markdown
+# Project rules
+
+1. Change only what I
+   mention.
+2. Leave the test file
+   alone unless I ask
+   for a new question.
+3. After a change, run
+   python -m unittest
+4. If any test fails,
+   stop and tell me
+   which one.
+5. Don't commit. Leave
+   it for my review.
+```
+
+In a practice copy, ask it to change the built-in recipe to 4 tomatoes and 5 eggs. Expect 2 tomatoes and 5 eggs on the list. Check the log for a test run, then put the original quantities back.
+
+</details>
+
 <a id="cli-6"></a>
 <a id="hands-on-exercise-cli-6-turn-a-repeated-review-into-a-skill"></a>
 <a id="hands-on-exercise-cli-6-check-a-handout-link-with-a-skill"></a>
-### Exercise 2: Turn “check before sharing” into a Skill
 
-Before sharing `shopping-list`, check for missing files, private information and uncommitted changes.
+<details markdown="1">
+<summary>Optional · Once you use Git, try a Skill that checks a folder before you share it</summary>
 
-You can save these checks as a **Skill**.
+After [the Git exercise in B4](code-and-test.en.md#save-point), start with a clean working tree and try `share-check`.
 
 **① Create `share-check/SKILL.md`.** Find your assistant’s Skills path in the table. Create any missing folders, then add a `share-check` folder. Open it and save the text below as `SKILL.md`.
 
@@ -207,14 +239,14 @@ git commit -m "Add share-check skill"
 Can the assistant spot a missing file? Save this line at the end of `README.txt` without committing it.
 
 ```text
-New menu? See menu.txt.
+Menus are in menu.txt.
 ```
 
 **③ Open a new chat and ask one question.** Don’t name the Skill yet. See whether the assistant uses it on its own.
 
 ```text
-Can I share this folder
-with my family now?
+Can I share this
+folder with my family?
 ```
 
 It should say **not yet**, and point out two things.
@@ -226,7 +258,7 @@ It should say **not yet**, and point out two things.
 
 **④ Try again.** After `git restore README.txt`, ask the same question in a new chat. All three checks should pass.
 
-**⑤ Ask “Why do I need three eggs?”** Expect a direct answer. You’re not sharing files, so the assistant can skip this Skill.
+</details>
 
 <a id="cli-8"></a>
 <a id="hands-on-exercise-cli-8-make-a-portable-prompt-comparison-card"></a>
@@ -234,13 +266,7 @@ It should say **not yet**, and point out two things.
 
 A **portable prompt** works across assistants. File names and locations may differ.
 
-Optional. If the second assistant uses different paths, copy the rules and Skill there. Review and commit any new rule or Skill files. Once `git status --short` shows nothing, add the `menu.txt` line back to `README.txt`, save it and repeat steps ③ and ④ of Exercise 2.
-
-- Did both notice `menu.txt` was missing?
-- Do both leave the files alone?
-- Which one needs more reminders from you?
-
-Open one assistant at a time, so you can tell which one changed a file.
+Try the same request with another assistant. What happens to the 300 book purchase after a refund of 100? Does it wrongly report 400?
 
 <details markdown="1">
 <summary>Two tools read different file names. How do you keep just one copy?</summary>
@@ -308,11 +334,10 @@ Optional · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-mo
 <a id="-self-check-before-a3"></a>
 <a id="a2-check"></a>
 <a id="-self-check-before-stage-5"></a>
-## ✅ Self-check before B4
+<a id="-self-check-before-b4"></a>
+## ✅ Self-check before B3
 
-- [ ] I can find tonight’s headcount in the chat, the test command in the project rules and the checks to run before sharing in the Skill.
-- [ ] In a new chat, the assistant ran the tests on its own without me repeating the rules.
-- [ ] `share-check` found that `menu.txt` doesn’t exist, and it didn’t change any files.
-- [ ] The rules file and the Skill are both saved in Git.
+- [ ] I know why the refund is −100 and can verify 560 and 210.
+- [ ] I can tell rules from a skill and know where to look for evidence.
 
-What if the recipe is in another folder? Can the assistant read it? Can you let it read only that one? Go to [B4](../../stages/05-claude-code-ecosystem.en.md) to connect it.
+What if you have a hundred entries? [B3](../../stages/05-claude-code-ecosystem.en.md) adds statement imports.

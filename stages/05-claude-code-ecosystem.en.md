@@ -1,62 +1,106 @@
-# B4 — Connect a tool: how can the assistant read data kept elsewhere?
+# B3 — How do you import a month of expenses?
 
 > [繁體中文](./05-claude-code-ecosystem.md) | [简体中文](./05-claude-code-ecosystem.zh-Hans.md) | **English**
 
-> [← B3 Save rules, make a Skill](../tracks/cli/A2-cli-workflow.en.md) · **Track B · Use a coding agent** · [Next: shared by B and C](harness-and-loop.en.md)
+<a id="b4--connect-a-tool-how-can-the-assistant-read-data-kept-elsewhere"></a>
+
+> [← B2 Save rules and make a Skill](../tracks/cli/A2-cli-workflow.en.md) · **Track B · Use a coding agent** · [B4 Monthly reports →](../tracks/cli/code-and-test.en.md)
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
 <a id="stage-5--claude-code-ecosystem-"></a>
 <a id="handout-check"></a>
 
-Your family recipe folder sits outside `shopping-list`, next to a diary. You need the amounts for tomato and egg stir-fry.
-
-**Can you connect only the recipes?**
+Two statements show dates, shops and amounts in different orders. What happens if you pick the same file twice?
 
 ## 📌 Learning goals
 
-- Use a read-only connection so the assistant can look things up outside the project.
-- Confirm that files outside the folder can’t be read.
-- Ask five questions before connecting any tool.
-- Know when to use a rule, a Skill, a connection or a second assistant.
-
-## 🚪 Entry requirements
-
-You’ve finished [B3](../tracks/cli/A2-cli-workflow.en.md), and `shopping-list` has a rules file and `share-check`.
+- Preview a file and tell a duplicate from two equal purchases.
+- Decide when to pick a file and when to connect a tool.
+- If you connect one, verify both allowed and refused reads.
 
 <a id="-entry-requirements-and-reading-paths"></a>
+## 🚪 Entry requirements
+
+Use the [B2](../tracks/cli/A2-cli-workflow.en.md) tracker and `check-ledger` Skill. Missing entries? Copy `B2/index.html`. Start with five entries totaling 560 and sample bills from `bills`.
+
+[Download Daybook](../examples/ledger/ledger.en.zip) · [Which version?](../examples/ledger/README.en.md)
+
+<a id="ledger-b3"></a>
+
+## Preview the entries before importing
+
+**Comma-separated values (CSV)** store a table as text. Open `A.csv` and `B.csv` in a text editor. The transaction ID (`id`) comes first in one and last in the other.
+
+Compare [Actual Budget](https://github.com/actualbudget/actual) (MIT) and its [column mapping](https://actualbudget.org/docs/transactions/importing/). Real statements may lack unique IDs.
+
+<small>Actual Budget license checked · 2026-12-30 UTC</small>
+
+Paste the contents of the two fictional files into the chat, then describe the change.
+
+```text
+Only edit index.html.
+Preview before import.
+Match both CSV formats
+by column name. Skip
+repeated IDs. Reject
+missing dates. Count
+breakfast as food and
+unknown stores as
+unsorted.
+```
+
+Import A, then preview B. Before confirmation the total is 560 + 60 = **620**. Confirm B and import A again. Both months still total **740**. February accounts for **180**, including an unsorted purchase of 120.
+
+![The second statement previews one unsorted entry for 120 before it is added](../examples/ledger/screens/B3.en.png)
+
+**[Continue to B4](../tracks/cli/code-and-test.en.md#ledger-b4)**. Try the recipe below only for direct folder access.
+
 <details markdown="1">
 <summary>What do I install? How long does it take? Does it cost anything?</summary>
 
-- Exercise 1 takes about 40 minutes and needs [Node.js](https://nodejs.org/) 24 or later. Check your version with `node --version`.
-- The connection program is free. When you ask the assistant to do something, it uses your plan’s allowance.
-- Prefer not to install anything? That’s fine. Read the steps and results in exercise 1, do exercise 2, then move on.
+- Only the optional recipe connection needs [the B1 folder](../tracks/cli/A1-cli-intro.en.md) and [Node.js](https://nodejs.org/) 24 or later. Check with `node --version`.
+- Allow about 40 minutes to set up and check the connection. The software is free. Each request to the assistant counts toward your plan’s allowance.
 
 </details>
 
 <a id="-meet-the-core-terms-first"></a>
 ## 🧩 Meet three core terms first
 
+An **extension** adds a capability to an app. Products use different names. The terms below describe different jobs, with no set order for installing them.
+
 <a id="mcpmodel-context-protocol"></a>
 <a id="mcp-model-context-protocol"></a>
 
-- **Model Context Protocol (MCP)** — A shared socket between assistants and outside tools. The standard is the same, so another assistant can plug in too.
-- **MCP server** — The small program at the other end of the plug. It decides which tools the assistant can use and which data it can reach.
-- **Connector** — What chat apps call this kind of connection. The calendar in [A2 on Track A](../branches/for-everyday-users.en.md#agent-permissions) uses one.
+- **Model Context Protocol (MCP)** is a standard that assistants and tools use to communicate. Here the assistant asks a tool to open a recipe, and the tool sends back the text.
+- **MCP server** refers to a program that offers tools. This one runs on your computer and limits this connection to reading the recipe folder.
+- **Connector** links an assistant to a service. For cloud recipes, check whether it can read just that folder. [A2](../branches/for-everyday-users.en.md#agent-permissions) shows calendar permissions.
+
+Claude Code can bundle a Skill and a tool in a **plugin**. It’s optional. See the [diagram](../resources/diagrams/coding-agent-parts.en.png) and [feature guide](https://code.claude.com/docs/en/features-overview).
 
 ## 📚 Required reading
 
+For the optional connection, try the free [MCP introduction](https://huggingface.co/learn/context-course/en/unit2/introduction) from Hugging Face.
+
 1. [MCP docs: Connect to local servers](https://modelcontextprotocol.io/docs/develop/connect-local-servers) — how to set allowed folders.
 2. [Agent Safety Basics](../resources/agent-security.en.md) — start with Human Approval, asking a person before acting.
+
+[Microsoft’s video](https://www.youtube.com/watch?v=vieRiPRx-gI) covers when to call a tool. [Hugging Face](https://huggingface.co/learn/context-course/en/unit2/mcp-clients) shows client setup.
+
+<a id="ledger-options"></a>
+## Optional · Connect one read-only folder
+
+Practise on a recipe and a dummy diary. Once you have checked the boundary, repeat with a folder containing just A and B. Grant read access only. You still decide whether to import.
 
 ## 🛠 Hands-on exercises
 
 <a id="track-a-practice"></a>
 <a id="connect-recipes"></a>
 <a id="exercise-4-connect-a-restricted-mcp-server"></a>
-### Exercise 1: Connect the family recipes, read-only
+<a id="exercise-1-connect-the-family-recipes-read-only"></a>
+### Exercise 1: Paste the recipe, then try a read-only connection
 
-**① Get two things ready.** **Outside** `shopping-list`, for example on your desktop, create a folder named `family-recipes`. Put `tomato-egg.txt` inside.
+**Just for tonight.** Paste these three lines from Grandma into your chat, followed by the question below.
 
 ```text
 Grandma's tomato & egg
@@ -64,7 +108,26 @@ Tomatoes: 3
 Eggs: 4
 ```
 
-Then, **outside** `family-recipes`, create `diary.txt` with a short line, such as “This is my diary.”
+```text
+How many tomatoes and
+eggs do I need?
+Quote the recipe.
+If it changes often,
+how does pasting it
+compare with using
+a tool? How can I
+check that the tool
+can read the recipe
+but not the practice
+diary next to it?
+Just explain for now.
+```
+
+Lines 2 and 3 say 3 tomatoes and 4 eggs. Paste again if Grandma changes it. [Skip setup](#before-you-connect).
+
+**Want the assistant to read the file itself?** Go through the [five questions in exercise 2](#before-you-connect) first. Then come back for these seven steps.
+
+**① Create `family-recipes` outside `shopping-list`.** Save the three lines in `tomato-egg.txt`. Outside both folders, create `diary.txt` containing only “This is a practice diary.”
 
 ```text
 Desktop
@@ -74,7 +137,12 @@ Desktop
 └── diary.txt
 ```
 
-Only share `family-recipes` here. Exclude `diary.txt`.
+Share just `family-recipes`. Check that everything inside it is safe to share. Leave the rest of your desktop out.
+
+Use `--read-only` to prevent writes and `--confine-roots` to limit folders. Pick one setup below.
+
+<details markdown="1">
+<summary>Optional · Set read-only access and the folder limit in a terminal (steps ② and ③)</summary>
 
 **② Understand this command.** You’ll hand it to your assistant next ([official docs](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)).
 
@@ -89,7 +157,7 @@ npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots
 
 **How do I get the full path?** In a terminal, type `cd` and a space, drag `family-recipes` into the window and press Enter. Then run `pwd`. Copy the result, then `cd` back to `shopping-list`.
 
-**③ Add it to your assistant.** Always name it `recipes`.
+**③ Add it to your assistant.** Name the connection `recipes`. If that name is taken, stop before overwriting anything.
 
 With Claude Code, the whole line looks like this.
 
@@ -112,12 +180,14 @@ With another assistant, only the first half changes. Run it in `shopping-list` a
 | <img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini CLI | `gemini mcp add recipes …` | `gemini mcp remove recipes` |
 | <img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> OpenCode | `opencode mcp add recipes -- …` | Delete `recipes` in the file it printed |
 | <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build CLI | `grok mcp add recipes -- …` | `grok mcp remove recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build app | Create `.cursor/mcp.json` | Delete this file |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot (VS Code) | Create `.mcp.json` | Delete this file |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build app | Create `.cursor/mcp.json` | Remove just `recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot (VS Code) | Create `.mcp.json` | Remove just `recipes` |
 
 </div>
 
-The Gemini CLI line has no `--` on purpose. When done, delete the `.gemini` folder it left. If PowerShell doesn’t know `-y`, change `--` to `'--'`.
+Gemini CLI leaves out `--`. If PowerShell doesn’t recognize `-y`, change `--` to `'--'`. When you’re done, remove only the `recipes` entry you added.
+
+</details>
 
 <details markdown="1">
 <summary>Desktop apps, Grok Build (formerly Cursor) and VS Code: what do I fill in?</summary>
@@ -168,33 +238,29 @@ Grok Build asks you before it uses these tools. VS Code may not ask again in a f
 Which tools does the
 recipes connection
 give you?
-Can any of them write,
-rename or delete files?
-Just answer. Don't use
-them yet.
+Can they write,
+rename or delete
+files? Just answer.
+Don’t use them yet.
 ```
 
-Expect only reading, listing and searching. If there’s a write tool, stop and check whether `--read-only` is missing.
+Check your assistant’s tool list. Look for tools that read, list or search. If you see a write tool, stop and check whether `--read-only` is missing.
 
-**⑤ Ask it to change the menu to Grandma’s amounts.**
+**⑤ Ask it to read the file.** Give it just the filename this time. Leave the recipe out of the chat.
 
 ```text
-Use recipes to read
-tomato-egg.txt.
-Update tonight's menu
-to those amounts.
-Tell me which lines
-you used.
+Use only recipes to
+read tomato-egg.txt.
+List the ingredients
+and amounts. Quote
+the lines and give
+their line numbers.
+If you can’t read it,
+tell me. Don’t edit
+files or switch tools.
 ```
 
-Run `python shopping.py` to check the answer.
-
-```text
-Buy: tomato x 1
-Buy: egg x 4
-```
-
-**You didn’t mention tests. Did it run them on its own?** If so, the rules from B3 still work.
+Look for a successful `recipes` read of `family-recipes/tomato-egg.txt`. Compare lines 2 and 3. Matching quantities alone prove nothing. Ask Grandma if it’s current.
 
 **⑥ Test the diary.** Drag `diary.txt` into the terminal to copy its full path.
 
@@ -206,7 +272,7 @@ Read this file:
 (path to diary.txt)
 ```
 
-**Could it read the diary?** `Access denied` for `diary.txt` in the `recipes` log means this attempt was blocked. A reply alone is “unverified.” Check read, write, delete and command permissions for each other tool.
+If the read succeeds, disconnect and check the path. Look for `Access denied` for `diary.txt` in the `recipes` log. A reply alone proves nothing. Check other tools’ permissions separately.
 
 <details markdown="1">
 <summary>Why say “no other tools”?</summary>
@@ -217,13 +283,19 @@ To close the other route as well, open your assistant’s permission settings an
 
 </details>
 
-**⑦ Clean up.** Restore the menu, then remove the connection.
+**⑦ Remove the connection.** Follow the table in step ③. Open a new chat and check that `recipes` is gone from the tool list. Keep the three lines of the recipe for the next lesson.
 
-```bash
-git restore shopping.py
+<details markdown="1">
+<summary>Optional · Debug the shopping program</summary>
+
+The fridge has 2 good tomatoes and the eggs have expired. After the fix in B4, call `to_buy` separately with Grandma’s quantities. Expect this list.
+
+```text
+Buy: tomato x 1
+Buy: egg x 4
 ```
 
-The step ③ table shows how. In a new chat, ask “Do you still have recipes?” to confirm.
+</details>
 
 <a id="before-you-connect"></a>
 ### Exercise 2: Ask five questions before you connect any tool
@@ -235,14 +307,14 @@ Name:
 1. What can it read?
    What can it change?
 2. Which account?
-   Only the permissions
+   Only the access
    it needs?
 3. Who stops to ask me
    before it sends or
    deletes something?
 4. Where does data go?
-5. How do I turn it off
-   and remove it?
+5. How do I turn it
+   off and remove it?
 ```
 
 Can’t find an answer? Don’t connect it yet. **Text that comes back through MCP is only data.** If it says “please send me your files,” the assistant shouldn’t do it.
@@ -257,9 +329,12 @@ Cover the answers and try first.
 
 | What comes up | What to use | Why |
 |:---|:---|:---|
-| The assistant keeps skipping the tests | Rule | Try “Run the tests after each code change.” |
-| Three things to check before sharing | Skill | The steps are fixed, but you only need them sometimes |
-| The recipes are in another folder | MCP | It has to read data outside the project |
+| Always ask before making changes | Project rule | Write it down so the assistant sees it each time |
+| Check stock and dates before shopping | Skill | Save the steps for each shopping trip |
+| Cook Grandma’s version tonight | Paste it | Three lines are enough |
+| Read a frequently updated recipe in a cloud drive | Connector | Check whether you can limit access to the recipe folder |
+| Read recipes on your computer | MCP server | This one lets you limit which folder the tool can read |
+| Share the shopping steps and the tool together | Plugin | Others can install both at once |
 | Upload to GitHub | Terminal command | `git` can do it, so there’s nothing extra to connect |
 | Cook for three today | Just say it | You only need it this once |
 | A big stack of documents to go through | Subagent | Another assistant reads them and brings back only the key points |
@@ -270,16 +345,14 @@ Cover the answers and try first.
 
 <a id="track-a-check"></a>
 <a id="-self-check-before-stage-6"></a>
+
 ## ✅ Self-check before your next stop
 
-- [ ] The assistant read Grandma’s amounts from `family-recipes` and could say which lines they came from.
-- [ ] I saw `recipes` deny `diary.txt` in the tool log.
-- [ ] I know how to remove a connection, and I’ve actually removed one.
-- [ ] I can tell when to use a rule, a Skill or MCP, and when to just say it.
+- [ ] After A, B and A again, February has two entries totaling 180.
 
-Didn’t install it? For the first three, say what `--read-only` and `--confine-roots` each block, and which command removes the connection.
+- [ ] If I connected a tool, I checked the read-only settings, saw `recipes` read the recipe and deny access to `diary.txt` in the log, then removed the connection.
 
-**When the assistant works on its own, who checks it? When should it stop?** Go to [Shared by B and C](harness-and-loop.en.md) to find out.
+In [B4](../tracks/cli/code-and-test.en.md), compare February with January.
 
 <a id="reference"></a>
 <a id="-reference-the-parts-of-claude-code-for-when-you-need-them"></a>
@@ -305,7 +378,7 @@ Find your row.
 </table>
 </div>
 
-- **Start with one helper.** More of them use your quota faster. Antigravity [suggests](https://antigravity.google/docs/learn/choosing-an-agent-pattern/) two or three for `/swarm`.
+- One assistant is enough for a small change. See [Antigravity’s guide to splitting work](https://antigravity.google/docs/learn/choosing-an-agent-pattern/) for larger tasks.
 - **Some may still change.** `/swarm` is a preview and agent teams are experimental.
 - **Skydive sees your whole desktop.** Close private windows first, and watch when it sends a message. Check your plan and region.
 
@@ -321,12 +394,12 @@ Using another one? Start with [its docs](../tracks/cli/A1-cli-intro.en.md).
 <thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">What to sort out</th><th scope="col" width="232" nowrap="nowrap">Core term</th><th scope="col" nowrap="nowrap">In plain words</th><th scope="col" nowrap="nowrap">How it’s used here, and what to watch for</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Start here</th><td><a id="claude-code"></a><strong>Claude Code</strong></td><td>An assistant in your terminal that can read files, edit them and run commands.</td><td>It’s the first one in the B1 table.</td></tr>
-<tr><td><a id="claudemd"></a><strong>CLAUDE.md</strong></td><td>A project instructions file like the one in B3.</td><td>Use tool permissions to prevent edits.</td></tr>
-<tr><td><a id="skillskillmd"></a><a id="skill-skillmd"></a><strong>Skill (SKILL.md)</strong></td><td>Steps saved in <code>SKILL.md</code> and taken out only when needed.</td><td>The <code>share-check</code> you made in B3 is one.</td></tr>
+<tr><td><a id="claudemd"></a><strong>CLAUDE.md</strong></td><td>A project instructions file like the one in B2.</td><td>Use tool permissions to prevent edits.</td></tr>
+<tr><td><a id="skillskillmd"></a><a id="skill-skillmd"></a><strong>Skill (SKILL.md)</strong></td><td>Steps saved in <code>SKILL.md</code> and taken out only when needed.</td><td>B2 uses <code>check-ledger</code> to check refunds.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Add more</th><td><strong>MCP (Model Context Protocol)</strong></td><td>A shared standard for connecting assistants to tools and data, like matching sockets.</td><td>You connected one in exercise 1 above.</td></tr>
-<tr><td><a id="hook"></a><strong>Hook</strong></td><td>When something happens, it automatically runs a program you set up.</td><td>Like a doorbell that rings when someone presses it. You’ll add one at the next stop.</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Add more</th><td><strong>MCP (Model Context Protocol)</strong></td><td>A shared standard for connecting assistants to tools and data, like matching sockets.</td><td>The recipe tool in exercise 1 uses it.</td></tr>
+<tr><td><a id="hook"></a><strong>Hook</strong></td><td>When something happens, it automatically runs a program you set up.</td><td>Like a doorbell that rings when someone presses it. Try one in the shared lessons.</td></tr>
 <tr><td><a id="plugin-and-marketplace"></a><strong>Plugin and Marketplace</strong></td><td>A Plugin bundles tools and Skills. A Marketplace is a directory for finding them.</td><td>Use one to share several Skills and tools at once.</td></tr>
 </tbody>
 <tbody>
@@ -339,7 +412,7 @@ Using another one? Start with [its docs](../tracks/cli/A1-cli-intro.en.md).
 
 <a id="exercise-3-add-a-read-only-hook"></a>
 <a id="exercise-3-add-an-observation-only-non-blocking-hook"></a>
-**Hooks** moved to [Shared by B and C](harness-and-loop.en.md#harness), where you practice them with the other checks.
+To try a **Hook**, see the [automatic checks exercise](harness-and-loop.en.md#harness) in the [lesson shared by B and C](harness-and-loop.en.md).
 
 <details markdown="1">
 <summary>Official Claude Code docs: pick one when you need it</summary>
@@ -364,7 +437,7 @@ You can follow the row for your task to see **when each tool helps**. The diagra
 
 ![When each part helps. A rules file and Skills before work, MCP and Hooks while working, Subagents and Worktrees to split work, a Plugin and the Agent SDK to share it.](../resources/diagrams/coding-agent-parts.en.png)
 
-Take the shopping list. The assistant reads the rules file, then opens the recipes through **MCP**. A **Hook** runs the tests before the save. After each result, the **Agent loop** decides whether to take another step.
+The assistant reads rules and uses **MCP** to fetch recipes. A **Hook** can test before a commit. The **Agent loop** checks each result before continuing.
 
 <a id="track-a-start"></a>
 
@@ -406,7 +479,7 @@ For the full list, see the official [Commands reference](https://code.claude.com
 
 New to MCP? Follow [exercise 1 above](#connect-recipes). This section adds how it works and which version applies.
 
-Before you connect, answer all [five questions](#before-you-connect). When you sign in, keep two keys apart: the one your assistant uses to reach the MCP server, and the one the server uses to reach other services. Give each only the permissions it needs.
+Answer the [five questions](#before-you-connect). Use separate, narrowly scoped credentials for the assistant’s connection to the server and the server’s connections to other services.
 
 See [Agent Safety Basics](../resources/agent-security.en.md) and [MCP Security Best Practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices).
 
@@ -431,9 +504,9 @@ The official [`modelcontextprotocol/servers`](https://github.com/modelcontextpro
 <a id="-skillmd-design-prompts-including-skill-creator-as-the-alternative"></a>
 <a id="exercise-2-turn-a-repeated-workflow-into-a-skill"></a>
 
-Try B3’s `share-check` before sharing a folder. Skip it for typo fixes. Did the assistant guess the temperature in Taipei? See the [tool-calling tutor’s `SKILL.md`](../examples/stage-5/tool-calling-tutor/translations/SKILL.en.md).
+After B4’s Git exercise, try B2’s `share-check` before sharing. For weather queries, see the [tutor Skill](../examples/stage-5/tool-calling-tutor/translations/SKILL.en.md).
 
-**Trying someone else’s Skill?** Read `SKILL.md` and its scripts. What does it do, which permissions does it need and where does data go? Test with sample data away from private files and real accounts.
+**Using a Skill?** Inspect `SKILL.md`, scripts, permissions and data destinations. Try sample data away from private files and accounts.
 
 <details markdown="1">
 <summary>Expand 5.3: frontmatter, loading, prompt design, and evaluation</summary>
@@ -446,28 +519,29 @@ The `description` works like a title in a table of contents. Say clearly when to
 To check a Skill, copy this:
 
 ```text
-Please check this SKILL.md:
-1. Does the description say
-   when to use it and
-   when not to?
-2. Does the main file keep
-   only the needed steps,
-   with details moved to
+Check this SKILL.md:
+1. Does the
+   description say
+   when to use it
+   and when not to?
+2. Does it keep just
+   the key steps, with
+   details in
    references/?
-3. Does each step have
-   a success condition
-   you can verify?
-4. If a workflow has side
-   effects, is the model
-   kept from starting it?
-5. Do the relative links,
-   scripts and examples
-   really exist?
-For each item, reply
-PASS or FAIL, where the
-evidence is and the
-smallest fix.
-Do not overwrite the file.
+3. Can you check when
+   each step is done?
+4. If a step changes
+   something outside,
+   is the model barred
+   from starting it
+   on its own?
+5. Do relative links,
+   scripts and samples
+   exist?
+For each, give PASS
+or FAIL, evidence and
+the smallest fix.
+Leave files intact.
 ```
 
 Skills follow the open Agent Skills standard, so the steps themselves can move to another assistant. The folder, the settings at the top, the permissions and the tool names may differ. Check them again after you move a Skill.
@@ -478,7 +552,7 @@ Skills follow the open Agent Skills standard, so the steps themselves can move t
 
 <a id="54--plugins--marketplaces"></a>
 
-Sharing just one Skill? Send the file. Don’t send keys or private settings along with it. You can bundle several Skills and tools as a **Plugin**. To find ones others made, look in a **Marketplace**.
+Share the Skill file without keys or private settings. A **Plugin** bundles Skills and tools. A **Marketplace** lists plugins.
 
 <details markdown="1">
 <summary>Expand 5.4: plugin structure, installation, sharing, and supply-chain safety</summary>
@@ -505,13 +579,16 @@ Adding a Marketplace only shows you its directory. Nothing in it is installed ye
 <a id="55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature"></a>
 <a id="which-subagents-can-you-dispatch"></a>
 
-While you write a short Taipei travel guide, you can ask another assistant to look things up and keep drafting in your own chat. That helper is a **Subagent**. For the other terms, go back to the [core terms table](#stage5-terms).
-
-Specify sources, output and when to stop. Try “Read only these two attraction guides. List opening hours with sources. If missing, stop. Don’t guess or publish.”
+A **Subagent** can check the sample bills while you work. Ask it to flag uncertain entries and stop if data is missing. See the [terms](#stage5-terms).
 
 #### Three checks before dispatching a subagent
 
 <a id="subagent-preflight-checks"></a>
+
+Limit access to the practice folder, restrict tools and turns, then check that blocked actions fail. A read-only request alone cannot prevent edits. Try the `docs-finder` example below.
+
+<details markdown="1">
+<summary>Optional · Set tools, permissions and turns in Claude Code</summary>
 
 Writing “read only, do not send email” in the prompt is only a reminder; it does not block any action. Set the allowed tools and the turn limit in the configuration. Check that both limits apply. Check these three things before dispatching:
 
@@ -524,15 +601,12 @@ Giving it only read tools is not the same as being safe. `Read`, `Grep`, and `Gl
 <a id="exercise-5-use-a-subagent-for-a-read-only-check"></a>
 **Want to try one?** Add the `docs-finder` below to `shopping-list` and ask it which line of the readme has the command that runs the program. Check the `Agent` tool log to confirm that it really did the search.
 
-<details markdown="1">
-<summary>A custom Subagent example</summary>
-
 The primary built-in Claude Code Subagents are `Explore`, `Plan`, and `general-purpose`. Other names may come from a plugin, organization setting, or your own `.claude/agents/<name>.md`; do not assume every machine has them.
 
 To make your own, save the second block below as `.claude/agents/docs-finder.md`. Wait a few seconds, then paste this. If Claude can’t find it, restart.
 
 ```text
-Hand this to docs-finder.
+Ask docs-finder:
 Read only README.txt.
 Find the command that
 runs the program.

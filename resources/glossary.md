@@ -375,23 +375,23 @@
 
 許多連接器都用 **MCP** 這套規格，讓 AI 助手連接外部資料和工具。伺服器（Server）可以提供提示範本（**Prompts**）、資料（**Resources**）和工具（**Tools**）。使用者看到什麼、如何授權和傳輸資料，還要看主程式（Host）和用戶端（Client）的設計。欄位、傳輸方式和安全規則可查<a href="https://modelcontextprotocol.io/specification">現行規格</a>。
 
-📍 先看 [Stage 3](../stages/tools-and-skills.md)，要自己設定再看 [B4 的 5.2](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)
+📍 先看 [Stage 3](../stages/tools-and-skills.md)，要自己設定再看 [B3 的 5.2](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)
 
 ### Project Instructions（專案規則）
 
 **Project Instructions** 是工具在專案中讀取的共同守則，適合放用途、禁止事項、驗證指令與交付格式。各工具的檔名和載入順序不同。
 
-📍 入門：[B3](../tracks/cli/A2-cli-workflow.md)
+📍 入門：[B2](../tracks/cli/A2-cli-workflow.md)
 
 ### Skills / SKILL.md
 
 **Skill**（技能）把一件事的做法寫成步驟，助手需要時才讀取。依 [Agent Skills 規格](https://agentskills.io/specification)，技能資料夾的 `SKILL.md` 開頭須有 `name` 和 `description`。安裝前先查權限、腳本與附件。
 
-📍 看 [A3 怎麼回覆改期信](../branches/for-everyday-users.md#make-a-skill)，或看 [Stage 3 的例子](../stages/tools-and-skills.md#step-card)。想自己寫 `SKILL.md`，請看 [B3](../tracks/cli/A2-cli-workflow.md)。
+📍 看 [A3 怎麼回覆改期信](../branches/for-everyday-users.md#make-a-skill)，或看 [Stage 3 的例子](../stages/tools-and-skills.md#step-card)。想自己寫 `SKILL.md`，請看 [B2](../tracks/cli/A2-cli-workflow.md)。
 
 ### One-off Prompt（單次提示）
 
-「今晚改成三人份」只適用今天這一餐，這就是 **One-off Prompt（單次提示）**。在 B3 的購物清單程式裡，「每次改食譜都要重跑測試」就適合寫進專案規則（Project Instructions）。想重複用一整套步驟，可以整理成 Skill。
+「這次只看午餐」是 **One-off Prompt（單次提示）**。在 B2，分類和退款的處理方式寫進專案規則（Project Instructions）。每次要查帳時，再用 `check-ledger` 這個 Skill 逐項核對。
 
 ### Plugin / Marketplace
 
@@ -419,7 +419,7 @@
 
 **Subagent** 是主 Agent 委派出去的隔離工作者，通常有自己的 context，完成後把結果交回。Claude Code 的現行設定、繼承與權限邊界見<a href="https://code.claude.com/docs/en/sub-agents">官方文件</a>；Subagent 不是自動正確，也要有明確任務與驗證。
 
-📍 教學：[B4 的 5.5](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) · [派工範例集](./subagent-cookbook.md) · [子助手進階使用](./subagent-advanced.md)
+📍 教學：[B3 的 5.5](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) · [派工範例集](./subagent-cookbook.md) · [子助手進階使用](./subagent-advanced.md)
 
 <a id="6-production--eval--cost"></a>
 ## 6. 上線、評測與費用（Production、Eval、Cost）

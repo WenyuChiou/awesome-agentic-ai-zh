@@ -165,7 +165,7 @@ If you’re unsure what you’d gain by splitting up the work, give one Agent th
 - Sequential / Supervisor–Worker: [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) can make nodes, edges, state, and checkpoints explicit.
 - Parallel: suitable for independent research directions; if tasks share substantial context or depend closely on one another, separating them can instead lose information.
 - Debate / Society: further reading includes the [AutoGen paper](https://arxiv.org/abs/2308.08155), [CAMEL](https://arxiv.org/abs/2303.17760), [ChatDev](https://arxiv.org/abs/2307.07924), and [Generative Agents](https://arxiv.org/abs/2304.03442). A paper shows that one design can be studied; it does not make that design your production default.
-- Want another assistant to check opening hours? A Claude Code subagent can look them up in its own conversation. Set its tools in a configuration file and let Claude Code assign the work. No Python needed. See [5.5 in B4](05-claude-code-ecosystem.en.md#track-b-start).
+- Want another assistant to check opening hours? A Claude Code subagent can look them up in its own conversation. Set its tools in a configuration file and let Claude Code assign the work. No Python needed. See [5.5 in B3](05-claude-code-ecosystem.en.md#track-b-start).
 
 </details>
 
@@ -374,7 +374,7 @@ Who checks the workflow? When should it stop retrying? Before C4, take both shar
 <details markdown="1">
 <summary>💡 Want to go another way?</summary>
 
-- To split up research with a ready-made assistant (optional), see [5.5 in B4](05-claude-code-ecosystem.en.md#track-b-start).
+- To split up research with a ready-made assistant (optional), see [5.5 in B3](05-claude-code-ecosystem.en.md#track-b-start).
 - To learn about long-term memory, go back to [C2](06-memory-rag.en.md).
 - To put multi-agent systems into production and add evals and observability, go to [C4](07-multi-agent-production.en.md).
 - To see more frontier harnesses, dynamic workflows, and failure research, read the optional [Advanced design](07.5-advanced-agentic-concepts.en.md) page.

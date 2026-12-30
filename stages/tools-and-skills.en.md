@@ -275,7 +275,7 @@ All optional. Handy when you write a Skill or connect an account.
 Would you like to get something done on your phone, have an assistant edit files, or write the code yourself? Pick one.
 
 - **[Track A · Use a personal agent](../branches/for-everyday-users.en.md)** A phone is enough. Allow about 2 weeks. A client wants to reschedule. You can check availability and fees, then save the steps for replying as a Skill.
-- **[Track B · Use a coding agent](../tracks/cli/A1-cli-intro.en.md)** You need a computer, but you don’t have to know how to code. About 8–10 weeks. Have an assistant change files, run tests and connect tools. At the end, you’ll take one request all the way to a merge.
+- **[Track B · Use a coding agent](../tracks/cli/A1-cli-intro.en.md)** Use a computer for 8–10 weeks. Fix a typo in the shopping list, then build an expense tracker with monthly reports. No coding experience needed.
 - **[Track C · Build your own agent](03-tool-use-and-hello-agent.en.md)** You need a computer, and you’ll write Python. About 16–22 weeks. You decide when each step runs and when it stops. New to code? Start with [the setup page for beginners](../resources/first-python.en.md#developer-tools).
 
 The weeks assume 5–8 hours a week and include the four shared chapters. Not sure yet? Try A first. There’s nothing to install.

@@ -71,7 +71,7 @@
 
 1. [CLI 助手指南](cli-agents-guide.zh-Hans.md)：比较登录、Provider、Sandbox、项目规则和权限。
 2. [C3：Workflow Graph 与 Agent 框架](../stages/04-agent-frameworks.zh-Hans.md)：学 Framework 与 Workflow Graph。
-3. [B4：接工具](../stages/05-claude-code-ecosystem.zh-Hans.md)：学 Skills、MCP、Hooks 与 Subagents。
+3. [B3：接工具](../stages/05-claude-code-ecosystem.zh-Hans.md)：学 Skills、MCP、Hooks 与 Subagents。
 4. [C4：Agent 上线工程](../stages/07-multi-agent-production.zh-Hans.md)：学 Harness、Loop、Graph、跨系统 Eval 与上线边界。
 
 ## 🪜 三步选择法
@@ -118,7 +118,7 @@ Hermes Agent 这类工具可通过消息网关（Messaging Gateway）连接聊�
 
 不论哪条路径，都要给子助手明确范围、输出格式、预算、停止条件和验证方式。主助手仍要读取结果；“使用了多个 Agent”不是正确性的证明。
 
-延伸：[B4 的 Subagents](../stages/05-claude-code-ecosystem.zh-Hans.md) 与[派工示例集](subagent-cookbook.zh-Hans.md)。
+延伸：[B3 的 Subagents](../stages/05-claude-code-ecosystem.zh-Hans.md) 与[派工示例集](subagent-cookbook.zh-Hans.md)。
 
 ## 🎯 精选 Projects 与学习资源
 

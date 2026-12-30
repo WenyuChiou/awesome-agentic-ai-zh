@@ -174,4 +174,4 @@ Tool 失败只回 `null` 或 `{}`，模型可能把空数据当成功。返回�
 - [Anthropic — Handle Tool Calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) — Tool Result 与 `is_error`
 - [OpenAI — Function Calling](https://developers.openai.com/api/docs/guides/function-calling) 说明怎么定义函数的输入规范，以及严格模式（strict mode）会检查什么。
 - [C1 — 工具使用与第一个 Agent Loop](../stages/03-tool-use-and-hello-agent.zh-Hans.md) — 主要动手练习
-- [B4 5.2 — MCP 基础](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础) 也会用到工具规范。换成 MCP 服务器后，可以比较由哪个应用连接、权限怎么设置，以及数据怎么传递。
+- [B3 5.2 — MCP 基础](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础) 也会用到工具规范。换成 MCP 服务器后，可以比较由哪个应用连接、权限怎么设置，以及数据怎么传递。

@@ -1118,7 +1118,11 @@ def test_app_task_stands_alone_and_b1_starts_with_a_real_file(locale: str) -> No
     assert f"](../../branches/{page.name})" in needs
 
     first = _between(cli, "practice-copy", "cli-1")
-    consent = _between(cli, "cli-1", "cli-2")
+    consent = _between(cli, "cli-1", "ledger-b1")
+    ledger = _between(cli, "ledger-b1", "cli-2")
+    build, = re.findall(r"```text\n(.*?)\n```", ledger, re.S)
+    assert "index.html" in build and f"ledger{suffix}.zip" in ledger
+    assert all(str(number) in ledger for number in (80, 130, 150, 210, 360))
     find, = re.findall(r"```text\n(.*?)\n```", first, re.S)
     edit, = re.findall(r"```text\n(.*?)\n```", consent, re.S)
     line, look_only, nothing_else, kit = {
@@ -1174,31 +1178,31 @@ def test_app_learner_can_practice_and_return_without_a_cli(locale: str) -> None:
 
 
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
-def test_b3_saves_the_rules_so_the_request_names_only_the_change(suffix: str) -> None:
-    b3 = ROOT / f"tracks/cli/A2-cli-workflow{suffix}.md"
-    text = _without_details(b3.read_text(encoding="utf-8"))
+def test_b2_saves_the_rules_so_the_request_names_only_the_change(suffix: str) -> None:
+    b2 = ROOT / f"tracks/cli/A2-cli-workflow{suffix}.md"
+    raw = b2.read_text(encoding="utf-8")
+    text = _without_details(raw)
     order = [text.index(mark) for mark in ("## 📌", "## 🚪", "## 🧩", "## 📚", "## 🛠")]
     assert order == sorted(order)
     assert "```text" not in text.split('id="cli-5"')[0]
-
-    rules = _between(b3, "cli-5", "cli-6")
+    rules = _between(b2, "cli-5", "shopping-skill")
     card, = re.findall(r"```markdown\n(.+?)\n```", rules, re.S)
-    request, output = re.findall(r"```text\n(.+?)\n```", rules, re.S)
-    tests, commit = {
-        "": ("測試", "不要自己提交"),
-        ".zh-Hans": ("测试", "不要自己提交"),
-        ".en": ("test", "Don't commit"),
-    }[suffix]
-    assert re.findall(r"^(\d)\. ", card, re.M) == list("12345")
-    assert "`python -m unittest`" in card and tests in card and commit in card
-    # The saved rules do their job only if the request does not repeat them.
-    assert not any(token in request for token in ("unittest", tests, commit, "commit", "提交"))
-    assert re.findall(r"\d+", request) == ["4", "5"]
-    # Two good tomatoes are at home. All the eggs have expired.
-    assert re.findall(r"\d+", output) == ["2", "5"]
-    assert "git status --short" in rules and "git restore shopping.py" in rules
-
-    skill = _between(b3, "cli-6", "cli-8")
+    request, = re.findall(r"```text\n(.+?)\n```", rules, re.S)
+    assert len(card.splitlines()) >= 2
+    assert not any(token in request for token in ("unittest", "commit", "提交", "AGENTS.md", "CLAUDE.md"))
+    assert re.findall(r"\d+", request) == ["300", "100"]
+    assert re.search(r"\*\*[^*]*560[^*]*210[^*]*\*\*", rules) and "760" in rules and "git " not in rules
+    ledger = _between(b2, "shopping-skill", "cli-8")
+    assert "work/.agents/skills/check-ledger/SKILL.md" in ledger
+    steps = (ROOT / f"examples/ledger/src/check{suffix}.txt").read_text(encoding="utf-8")
+    assert steps.startswith("---\nname: check-ledger\ndescription: ")
+    assert re.findall(r"^(\d)\. ", steps, re.M) == list("123456")
+    question, = re.findall(r"```text\n(.+?)\n```", ledger, re.S)
+    assert "check-ledger" not in question
+    assert "check-ledger" in ledger.split(question)[1]
+    assert all(str(n) in steps for n in (80, 130, 150, 300, -100, 560, 210, 180, 240))
+    # The extra Git exercise stays runnable without becoming a prerequisite.
+    skill = raw.split('id="cli-6"', 1)[1].split('id="cli-8"', 1)[0]
     card, = re.findall(r"```markdown\n(.+?)\n```", skill, re.S)
     read_only = {"": "只讀，不改檔、不上傳", ".zh-Hans": "只读，不改文件、不上传", ".en": "Read only. Don't edit"}[suffix]
     assert card.startswith("---\nname: share-check\ndescription: ")
@@ -1206,8 +1210,8 @@ def test_b3_saves_the_rules_so_the_request_names_only_the_change(suffix: str) ->
     broken, question = re.findall(r"```text\n(.+?)\n```", skill, re.S)
     assert "menu.txt" in broken and "share-check" not in question and "menu.txt" not in question
     assert skill.index(broken) < skill.index(question) < skill.index("git restore README.txt")
-    again = _between(b3, "cli-8", "cli-7")
-    assert "`menu.txt`" in again
+    again = _between(b2, "cli-8", "cli-7")
+    assert "300" in again and "100" in again and "?" in again.replace("？", "?")
     b4 = f"](../../stages/05-claude-code-ecosystem{suffix}.md)"
     assert b4 in text.split("## ✅", 1)[1]
     assert f"](../../stages/harness-and-loop{suffix}.md#harness)" in text.split('id="cli-7"', 1)[1]
@@ -1223,7 +1227,7 @@ def test_track_b_handoff_uses_real_files_and_a_check_that_has_failed(suffix: str
         assert stage.count(f'id="{target}"') == 1
     assert f"../examples/stage-5/tool-calling-tutor/README{suffix}.md" in stage
     checks = stage.split('id="track-a-check"', 1)[1].split('id="reference"', 1)[0]
-    assert f"](harness-and-loop{suffix}.md)" in checks and "diary.txt" in checks
+    assert f"](../tracks/cli/code-and-test{suffix}.md)" in checks and "diary.txt" in checks
     assert f"](review-and-trim{suffix}.md)" in visible("stages/harness-and-loop").split("## ✅", 1)[1]
     assert f"](../tracks/cli/A3-cli-production{suffix}.md)" in visible("stages/review-and-trim").split("## ✅", 1)[1]
     # One tool is confined to one folder, and a file outside it proves the limit.
@@ -2012,7 +2016,7 @@ def test_track_b_project_has_a_fresh_start_and_a_safe_handover(suffix: str) -> N
     assert recipe in card and when in card
     b2 = lesson("tracks/cli/code-and-test")
     install = f"](../../resources/first-python{suffix}.md#first-local-exercise)"
-    steps = [b2.index(step) for step in (install, "git init\n", "git add .\n", 'git commit -m "Start"')]
+    steps = [b2.index(step) for step in (install, "git init\n", "git add .gitignore README.txt shopping.py test_shopping.py\n", 'git commit -m "Start"')]
     assert steps == sorted(steps)
     assert "git --version" in lesson("resources/first-python").split('id="first-local-exercise"', 1)[1]
     # The hook log is written next to the hook, so keep it out of the shared project.
@@ -2028,7 +2032,14 @@ def test_track_b_project_has_a_fresh_start_and_a_safe_handover(suffix: str) -> N
 
     b5 = lesson("tracks/cli/A3-cli-production")
     visible = _without_details(b5)
-    assert "```text" not in visible.split('id="cli-10"', 1)[0]
+    verify, github = visible.split('id="github-practice"', 1)
+    assert "```text" in verify and all(token in verify for token in (
+        "another.csv", "missing.csv", "F01", "F03", "180", "240", "560", "check-ledger"
+    ))
+    recipe_check = b5.split('id="verify-list"', 1)[1].split('id="github-practice"', 1)[0]
+    assert "```text" in recipe_check and "2026-10-01" in recipe_check
+    assert "check_recipe.py" in recipe_check and "shopping.py" in recipe_check
+    assert "```text" not in github.split('id="cli-10"', 1)[0]
     first_step = visible.split('id="cli-10"', 1)[1].split('id="plan-first"', 1)[0]
     assert first_step.index("`.github/workflows/tests.yml`") < first_step.index("```yaml")
     assert "```text" not in first_step

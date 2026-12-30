@@ -24,7 +24,7 @@
 | 整理会议记录、邮件和周报 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |
 | 连上日历或网盘 | **路线 A** | [A2 连接与权限](./for-everyday-users.zh-Hans.md#agent-permissions) |
 | 每周都做的事，串成一套流程 | **路线 A** | [A3 做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill)，再到 [A4 串成流程](./for-everyday-users.zh-Hans.md#build-a-workflow) |
-| 一次改很多份文件，或改小工具 | **路线 B** | [B1 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md) |
+| 一次改很多份文件，或改小工具 | **路线 B** | [B1 改记账本](../tracks/cli/A1-cli-intro.zh-Hans.md) |
 | 做一个同事也能用的工具 | **路线 C** | [C1 工具与循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md) |
 
 </div>
@@ -120,7 +120,7 @@
 </table>
 </div>
 
-不要因为看见 MCP 就先装 MCP。先问：“现有服务内的 App／Connector 能不能安全完成？”只有需要自定义工具，或要换助手也能用时，才走路线 B，在 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md) 练习接 MCP。
+不要因为看见 MCP 就先装 MCP。先问：“现有服务内的 App／Connector 能不能安全完成？”只有需要自定义工具，或要换助手也能用时，才走路线 B，在 [B3](../stages/05-claude-code-ecosystem.zh-Hans.md) 练习接 MCP。
 
 <a id="阅读"></a>
 ## 📖 必读
@@ -201,5 +201,5 @@
 
 - 每周会议都要整理一次：把步骤[做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill)。
 - 想从邮件一路做到日历：先做 A3，再看 [A4 串成流程](./for-everyday-users.zh-Hans.md#build-a-workflow)。发出前会先停下来问你。
-- 想接公司的资料：先问[五个问题](../stages/05-claude-code-ecosystem.zh-Hans.md#before-you-connect)。要自己动手接，得先做完路线 B 的 B1–B3，再到 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md) 练只读的连接。
+- 想接公司的资料：先问[五个问题](../stages/05-claude-code-ecosystem.zh-Hans.md#before-you-connect)。要自己动手接，得先做完路线 B 的 B1–B2，再到 [B3](../stages/05-claude-code-ecosystem.zh-Hans.md) 练只读的连接。
 - 想做成同事也能用的工具：走路线 C，从 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 开始。

@@ -1737,7 +1737,7 @@ pages:
       en: 17585
       zh-Hans: 10383
     max_open_details: 0
-    required_details_count: 13
+    required_details_count: 15
     visible_section_order:
       - learning-goals
       - entry-requirements
@@ -1801,9 +1801,9 @@ pages:
         en: {heading: "🛠 Hands-on exercises", anchor: -hands-on-exercises}
         zh-Hans: {heading: "🛠 动手练习", anchor: -动手练习}
       exercise-1:
-        zh-TW: {heading: "練習 1：接上家人的食譜，只能讀", anchor: 練習-1接上家人的食譜只能讀}
-        en: {heading: "Exercise 1: Connect the family recipes, read-only", anchor: exercise-1-connect-the-family-recipes-read-only}
-        zh-Hans: {heading: "练习 1：接上家人的食谱，只能读", anchor: 练习-1接上家人的食谱只能读}
+        zh-TW: {heading: "練習 1：先貼食譜，再試試唯讀連接", anchor: 練習-1先貼食譜再試試唯讀連接}
+        en: {heading: "Exercise 1: Paste the recipe, then try a read-only connection", anchor: exercise-1-paste-the-recipe-then-try-a-read-only-connection}
+        zh-Hans: {heading: "练习 1：先贴食谱，再试试只读连接", anchor: 练习-1先贴食谱再试试只读连接}
       exercise-2:
         zh-TW: {heading: "練習 2：接任何工具前，先問五件事", anchor: 練習-2接任何工具前先問五件事}
         en: {heading: "Exercise 2: Ask five questions before you connect any tool", anchor: exercise-2-ask-five-questions-before-you-connect-any-tool}
@@ -2765,7 +2765,7 @@ pages:
       en: 6400
       zh-Hans: 3250
     max_open_details: 0
-    required_details_count: 2
+    required_details_count: 8
     visible_section_order:
       - learning-goals
       - entry-requirements
@@ -2835,9 +2835,9 @@ pages:
         en: {heading: "🎯 Curated projects", anchor: -curated-projects}
         zh-Hans: {heading: "🎯 精选 Projects", anchor: -精选-projects}
       completion:
-        zh-TW: {heading: "✅ 進 B3 前的自我檢查", anchor: -進-b3-前的自我檢查}
-        en: {heading: "✅ Self-check before B3", anchor: -self-check-before-b3}
-        zh-Hans: {heading: "✅ 进 B3 前的自我检查", anchor: -进-b3-前的自我检查}
+        zh-TW: {heading: "✅ B4 自我檢查", anchor: -b4-自我檢查}
+        en: {heading: "✅ B4 self-check", anchor: -b4-self-check}
+        zh-Hans: {heading: "✅ B4 自我检查", anchor: -b4-自我检查}
     core_terms:
       section_id: core-terms
       first_exercise_section_id: exercise-1
@@ -2904,9 +2904,9 @@ pages:
         en: {heading: "Exercise 1: Save the rules, then try a new chat", anchor: exercise-1-save-the-rules-then-try-a-new-chat}
         zh-Hans: {heading: "练习 1：存一份规则，开新对话试试", anchor: 练习-1存一份规则开新对话试试}
       exercise-2:
-        zh-TW: {heading: "練習 2：把「分享前檢查」做成 Skill", anchor: 練習-2把分享前檢查做成-skill}
-        en: {heading: "Exercise 2: Turn “check before sharing” into a Skill", anchor: exercise-2-turn-check-before-sharing-into-a-skill}
-        zh-Hans: {heading: "练习 2：把“分享前检查”做成 Skill", anchor: 练习-2把分享前检查做成-skill}
+        zh-TW: {heading: "練習 2：把記帳本的檢查步驟做成 Skill", anchor: 練習-2把記帳本的檢查步驟做成-skill}
+        en: {heading: "Exercise 2: Turn the ledger checks into a Skill", anchor: exercise-2-turn-the-ledger-checks-into-a-skill}
+        zh-Hans: {heading: "练习 2：把记账本的检查步骤做成 Skill", anchor: 练习-2把记账本的检查步骤做成-skill}
       exercise-3:
         zh-TW: {heading: "練習 3：換一個助手，做法帶著走", anchor: 練習-3換一個助手做法帶著走}
         en: {heading: "Exercise 3: Switch assistants, keep your way of working", anchor: exercise-3-switch-assistants-keep-your-way-of-working}
@@ -2916,9 +2916,9 @@ pages:
         en: {heading: "🎯 Curated projects", anchor: -curated-projects}
         zh-Hans: {heading: "🎯 精选 Projects", anchor: -精选-projects}
       completion:
-        zh-TW: {heading: "✅ 進 B4 前的自我檢查", anchor: -進-b4-前的自我檢查}
-        en: {heading: "✅ Self-check before B4", anchor: -self-check-before-b4}
-        zh-Hans: {heading: "✅ 进 B4 前的自我检查", anchor: -进-b4-前的自我检查}
+        zh-TW: {heading: "✅ 進 B3 前的自我檢查", anchor: -進-b3-前的自我檢查}
+        en: {heading: "✅ Self-check before B3", anchor: -self-check-before-b3}
+        zh-Hans: {heading: "✅ 进 B3 前的自我检查", anchor: -进-b3-前的自我检查}
     core_terms:
       section_id: core-terms
       first_exercise_section_id: exercise-1
@@ -2954,7 +2954,7 @@ pages:
       en: 11263
       zh-Hans: 7017
     max_open_details: 0
-    required_details_count: 6
+    required_details_count: 10
     visible_section_order: [learning-goals, core-terms, required-reading, hands-on, exercise-1, exercise-2, exercise-3, exercise-4, exercise-5, exercise-6, exercise-7, exercise-8, three-questions, ai-review, projects, completion]
     forbidden_terms:
       zh-TW: [plan.yml, max_cost_usd, CLAUDE.zh-Hans.md, ★, 1-2 分鐘, 1–2 分鐘]

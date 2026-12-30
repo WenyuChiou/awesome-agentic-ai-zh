@@ -1,35 +1,91 @@
-# B2 — You changed the code. How do you know nothing broke?
+# B4 — Build a monthly report to compare spending
 
 > [繁體中文](./code-and-test.md) | [简体中文](./code-and-test.zh-Hans.md) | **English**
 
-> [← B1 Change one line, then undo it](A1-cli-intro.en.md) · **Track B · Use a coding agent** · [Next: B3](A2-cli-workflow.en.md)
+<a id="b2--you-changed-the-code-how-do-you-know-nothing-broke"></a>
 
-<!-- freshness: canonical=tracks/cli/code-and-test.md; verified_on=2026-12-22; scope=licenses,project-status; max_age_days=90 -->
+> [← B3 Import statements](../../stages/05-claude-code-ecosystem.en.md) · **Track B · Use a coding agent** · [Next: Shared by B and C](../../stages/harness-and-loop.en.md)
 
-There are 6 eggs at home, but they expired on October 5. Today is October 8, and the shopping list still says “You have enough. Nothing to buy.”
+<!-- freshness: canonical=tracks/cli/code-and-test.md; verified_on=2026-12-30; scope=licenses,project-status,availability; max_age_days=90 -->
 
-Ask the assistant to fix it. **No coding experience needed** to check its work.
+You spent 740 over two months. Did you spend less this month? Where did the money go?
 
 ## 📌 Learning goals
 
-- Run the tests and spot the failure.
-- Ask for the cause first, then let the assistant edit.
-- Check that the tests haven’t changed.
-- Keep the original version with **Git**.
+- Connect imports, categories and calculations in a reusable workflow.
+- Find items on the chart that need your input.
+- Decide when the assistant should stop.
+- Check the chart against the entries.
 
 <a id="-entry-conditions"></a>
 ## 🚪 Entry requirements
 
-You finished [B1](A1-cli-intro.en.md), and the `shopping-list` folder is on your desktop.
+Continue with [B3](../../stages/05-claude-code-ecosystem.en.md#ledger-b3). Reloading resets the entries. If February is empty, import A and B once each. The page is free. Agent charges depend on your plan.
+
+[Download Daybook](../../examples/ledger/ledger.en.zip) · [Which version?](../../examples/ledger/README.en.md)
+
+<a id="ledger-b4"></a>
+
+## Build a repeatable monthly report
+
+A **workflow** sets the order. Preview a statement, confirm the import, then add up the entries. Recognize a shop? Categorize it. Otherwise count the amount and flag it. Draw these two paths and you have a **workflow graph**.
+
+```text
+Only edit index.html.
+Let me pick a month.
+Chart net spending by
+category. Compare it
+with last month.
+Include spending at
+unknown shops and
+flag those entries.
+Say when the previous
+month is missing.
+```
+
+![Food 60 plus unsorted 120 makes 180 in February, down 380 from January](../../examples/ledger/screens/B4.en.png)
+
+January was **560**, February **180**, a drop of **380**. If the report says 60, look for the missing 120. Change its category. The total should stay the same.
+
+### Would another assistant help?
+
+One agent is enough. For a second opinion, give a read-only agent the five entries and both sample bills. Only the first agent edits the page.
+
+```text
+Use the five January
+entries and the two
+February bills, A and
+B. Show the math and
+compare with the page.
+Say if you cannot see
+it. Do not edit files.
+```
+
+The **harness** limits access. Set the checker to read-only. Edit, check and decide whether to retry. That is a **loop**. Stop after three attempts. A **hook** can run an automatic check on an event such as saving a version.
 
 <details markdown="1">
-<summary>What do I install? How long does it take? Does it cost anything?</summary>
+<summary>Optional · How different tools divide the work</summary>
 
-- Python runs the tests. Git shows what changed. See [how to install them](../../resources/first-python.en.md#first-local-exercise).
-- About 40 minutes, not counting the installation.
-- The tests and Git are free. When you ask an assistant to do the work, it counts toward your plan’s usage.
+**Want to split the work?** See [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), [Claude Code workflows](https://code.claude.com/docs/en/workflows), [Copilot CLI /fleet](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion) or the [B3 comparison](../../stages/05-claude-code-ecosystem.en.md#ecosystems).
+
+Antigravity’s [/goal](https://antigravity.google/docs/commands/goal/) works toward an outcome without a built-in iteration cap. [/swarm](https://antigravity.google/docs/swarm/) adds a shared board. It is in preview and uses quota faster. Paid [/teamwork](https://antigravity.google/docs/teamwork/) suits multi-day projects.
+
+In the [Codex CLI](https://developers.openai.com/codex/cli/slash-commands/), `/goal` lets you set, pause or resume a goal. A regular chat is enough for this report.
+
+<small>Features and plan availability checked · 2026-12-30 UTC</small>
 
 </details>
+
+If the assistant tries to edit the source statements, should you let it? Continue to the [shared B and C lesson](../../stages/harness-and-loop.en.md).
+
+[See resources](#ledger-reading) or try the optional **Git** and Python lab.
+
+<a id="recipe-run"></a>
+
+<a id="ledger-options"></a>
+## Optional · Check the code change yourself
+
+[Unpack a fresh copy](A1-cli-intro.en.md). Keep the original recipe. Fix line 4 of `README.txt` to say `python shopping.py`.
 
 ## 🧩 Five core terms first
 
@@ -50,7 +106,9 @@ You finished [B1](A1-cli-intro.en.md), and the `shopping-list` folder is on your
 
 ## 📚 Required reading
 
-1. [Commit and compare versions in Git](../../resources/github-guide.en.md#share-changes)
+For the optional lab.
+
+1. [Commit and compare versions in Git](../../resources/github-guide.en.md#share-changes). Find an earlier version.
 2. [Claude Code: let the assistant check its own work](https://code.claude.com/docs/en/best-practices). See why it helps to give any assistant tests.
 3. [Python: unittest](https://docs.python.org/3/library/unittest.html). Just look at the first example.
 
@@ -58,7 +116,12 @@ You finished [B1](A1-cli-intro.en.md), and the `shopping-list` folder is on your
 
 Open your editor’s terminal, PowerShell on Windows or Terminal on macOS. Type `cd` and a space, drag in `shopping-list` and press Enter.
 
+<details markdown="1">
+<summary>Need Python or Git?</summary>
+
 No Python or Git yet? See [how to install them](../../resources/first-python.en.md#first-local-exercise). If your computer only has `python3`, use it in place of `python`. Installed it with `uv`? Type `uv run python` instead.
+
+</details>
 
 Run `ls` first. You should see `shopping.py`.
 
@@ -66,17 +129,25 @@ Run `ls` first. You should see `shopping.py`.
 <a id="exercise-1-save-first-then-edit"></a>
 ### Exercise 1: Record the first version in Git
 
-Saving updates a file. A **commit** records a version in Git.
+Run this in your practice copy, then follow the steps below. Look for `4 files changed` after you commit.
 
 ```bash
 git init
-git add .
+```
+
+<details markdown="1">
+<summary>Stage and commit the four files</summary>
+
+Saving updates a file. A **commit** records a version in Git.
+
+```bash
+git add .gitignore README.txt shopping.py test_shopping.py
 git commit -m "Start"
 ```
 
-Look for `4 files changed` in your first commit.
-
 If you see `Author identity unknown`, follow [these steps](../../resources/first-python.en.md#first-commit-author) to fill in your name, then run the last line again.
+
+</details>
 
 <a id="red-light"></a>
 ### Exercise 2: Run the tests and see a red light
@@ -93,6 +164,11 @@ It says “You have enough. Nothing to buy.” Now let the tests check the answe
 python -m unittest
 ```
 
+Only the expired food test should fail.
+
+<details markdown="1">
+<summary>How do I read the failure?</summary>
+
 The output is long. Look for these lines first.
 
 ```text
@@ -103,6 +179,8 @@ FAILED (failures=1)
 ```
 
 After `-` is the program’s answer. `{}` means buy nothing. After `+` is the correct answer: buy 3 eggs. One of the four questions is wrong, so the light is red.
+
+</details>
 
 <a id="ask-why"></a>
 ### Exercise 3: Ask for the cause first, and don’t change anything yet
@@ -116,14 +194,14 @@ python -m unittest
 Then read shopping.py
 and test_shopping.py.
 Give the cause in one
-sentence. Then say what
-you plan to change.
+sentence. Then tell me
+your plan.
 Don't edit files yet.
 ```
 
-It should say: **the program looks only at how many there are, not at the expiry date.** If it wants to change the tests, don’t agree yet. The exam is right. The program is wrong.
+The code counts items but ignores expiry dates.
 
-**Does it say it can’t run commands in read-only mode?** Paste the red-light message from Exercise 2 and ask again.
+If read-only mode blocks commands, paste the failure from exercise 2.
 
 <a id="fix-it"></a>
 ### Exercise 4: Let it fix the program
@@ -131,9 +209,9 @@ It should say: **the program looks only at how many there are, not at the expiry
 [Switch back to a mode that can edit files](A1-cli-intro.en.md#switch-mode), and paste this in the **same chat**. If switching starts a new chat, copy its last answer first and paste that in too.
 
 ```text
-Go ahead with that fix.
+Please apply the fix.
 Edit only shopping.py.
-Don't change the tests.
+Keep tests unchanged.
 It must work for any
 food, not just "egg".
 Food is still fine on
@@ -142,7 +220,12 @@ When you finish, run
 python -m unittest
 ```
 
+All four tests should pass.
+
 When it wants to run a command, check that it is `python -m unittest` before you approve.
+
+<details markdown="1">
+<summary>How do I retry or undo a change?</summary>
 
 **Still failing?** Share the error. Try up to three times. `HEAD` points to the last commit. Check `git diff HEAD -- shopping.py`. Run this only to discard all changes to that file, including staged edits.
 
@@ -150,10 +233,17 @@ When it wants to run a command, check that it is `python -m unittest` before you
 git restore --staged --worktree -- shopping.py
 ```
 
+</details>
+
 <a id="check-it"></a>
 ### Exercise 5: Check four things yourself
 
-**① Is the light really green?** Run `python -m unittest` yourself. The last line should be `OK`.
+**①** Run `python -m unittest`. Look for `OK`.
+
+Only `shopping.py` should change. The list should call for just 3 eggs.
+
+<details markdown="1">
+<summary>Check files and output before committing</summary>
 
 **② Did it change only the right file?**
 
@@ -186,10 +276,10 @@ git add shopping.py
 git commit -m "Rebuy expired food"
 ```
 
+</details>
+
 <a id="try-another"></a>
 ### Exercise 6: Try another food, then undo it
-
-A green light covers only the questions on the exam. Try one that wasn’t on it.
 
 Open `shopping.py`, change the tomato’s expiry date to `2026-10-01`, save the file and run it again.
 
@@ -198,9 +288,16 @@ Buy: tomato x 2
 Buy: egg x 3
 ```
 
+Undo the change. The list should show just 3 eggs.
+
+<details markdown="1">
+<summary>Undo the change or check why only eggs appeared</summary>
+
 **Only eggs?** The fix may work for “egg” and nothing else. Undo your date change with `git restore shopping.py`. Ask for a fix that works for any expired food, not just “egg.” Then repeat Exercise 5.
 
 When you’re done, undo the change with `git restore shopping.py`. Run the program again, and only `Buy: egg x 3` is left. Your fix is still there.
+
+</details>
 
 <details markdown="1">
 <summary>Optional | Add a question first, then change the program</summary>
@@ -224,6 +321,8 @@ When you’re done, run `git restore --staged --worktree -- shopping.py test_sho
 - **`git` isn’t found.** After you install it, close the terminal and open it again.
 - **The light is green from the start.** The files may already have been changed. Unzip a fresh copy.
 
+<a id="ledger-reading"></a>
+
 ## 🎯 Curated projects
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Practice resources for tests and version control" data-stage-projects="true">
@@ -240,14 +339,14 @@ When you’re done, run `git restore --staged --worktree -- shopping.py test_sho
 </table>
 </div>
 
-<small>Data checked: 2026-12-22 UTC</small>
+<small>Data checked: 2026-12-30 UTC</small>
 
 <a id="b2-check"></a>
-## ✅ Self-check before B3
 
-- [ ] I saw the red light, and I can say which question failed and why.
-- [ ] I ran the tests myself and checked that the test file wasn’t changed.
-- [ ] I changed the tomato’s expiry date, and the list changed with it.
-- [ ] I undid that change once, and the fixed version is still there.
+<a id="-self-check-before-b3"></a>
+## ✅ B4 self-check
 
-“Don’t change the tests.” “Run the tests when you finish.” Do you have to say it every time? Go to [B3](A2-cli-workflow.en.md) to save the rules.
+- [ ] I can explain the monthly difference and where unsorted spending went.
+- [ ] I know who may edit, who only reads and when to stop.
+
+[Next: Who can edit a statement?](../../stages/harness-and-loop.en.md)

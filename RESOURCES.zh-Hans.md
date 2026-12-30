@@ -32,7 +32,7 @@
 
 有些助手可以安装 **Plugin**（插件），一次添加多项功能。插件可以包含技能、命令、遇到特定事件就执行的动作（hook）或 MCP 设置。MCP 规范没有规定插件格式，换个助手可能就得换一套插件。
 
-想让助手按照你的习惯回复客户的改期邮件，先试 [A3](branches/for-everyday-users.zh-Hans.md#make-a-skill)。想接入工具，跟着 [B4](stages/05-claude-code-ecosystem.zh-Hans.md) 做一次。想比较 App／Connector、CLI Agent 和 MCP Server，请看 [CLI 助手指南](resources/cli-agents-guide.zh-Hans.md)。
+想让助手按照你的习惯回复客户的改期邮件，先试 [A3](branches/for-everyday-users.zh-Hans.md#make-a-skill)。想让记账本读取示例账单，跟着 [B3](stages/05-claude-code-ecosystem.zh-Hans.md) 做一次。想比较 App／Connector、CLI Agent 和 MCP Server，请看 [CLI 助手指南](resources/cli-agents-guide.zh-Hans.md)。
 
 ## 📚 五个安全起点
 

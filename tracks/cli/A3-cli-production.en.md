@@ -1,29 +1,139 @@
-# B5 — From one request to a change you can merge
+# B5 — Can you take your tracker to another computer?
 
 > [繁體中文](./A3-cli-production.md) | [简体中文](./A3-cli-production.zh-Hans.md) | **English**
 
+<!-- freshness: canonical=tracks/cli/A3-cli-production.md; verified_on=2026-12-30; scope=firefly-iii-license; max_age_days=90 -->
+
+<a id="b5--from-one-request-to-a-change-you-can-merge"></a>
 <a id="a3--check-links-with-github"></a>
 <a id="a3--connect-a-cli-agent-to-a-safe-team-workflow"></a>
 
 > [← Shared by B and C](../../stages/review-and-trim.en.md) · **Track B · Use a coding agent** · Next: [Capstone](../../CAPSTONE.en.md#track-a-project)
 
-“The tomatoes expire tomorrow. Can the list remind us to use them first?”
-
-A GitHub **pull request (PR)** lets your family see the changes before you merge.
-
-**Request → plan → edit → test → check before sharing → open a PR → GitHub checks → you decide**
+What survives a reload? Add backups, then check for double counting.
 
 ## 📌 Learning goals
 
-- Turn a one-sentence request into a plan you can read and check.
-- Have GitHub test every change.
-- Read the results, then decide whether to merge.
-- Share the project with the same rules and checks.
+- Save a backup and restore it in another window.
+- Tell a duplicate from another purchase at the same price.
+- Compare the agent’s claims with what you saw.
+- Share a clean copy.
+- Optional · Collaborate on GitHub.
 
 ## 🚪 Entry requirements
 
-- You’ve finished [Shared by B and C](../../stages/harness-and-loop.en.md), and `shopping-list` has a rules file, a Skill and a pre-commit check.
-- You have a GitHub account. New to it? Read [Getting started with GitHub](../../resources/github-guide.en.md).
+Use [B4](code-and-test.en.md#ledger-b4). February missing after reload? Import A and B for 180. The app is free. Check plan costs and [permissions](../../stages/harness-and-loop.en.md).
+
+[Download Daybook](../../examples/ledger/ledger.en.zip) · [Which version?](../../examples/ledger/README.en.md)
+
+<a id="ledger-b5"></a>
+
+## Try a second breakfast
+
+A **backup** saves your entries. **Restore** reads them back. See the [samples](../../examples/ledger/README.en.md).
+
+```text
+Edit only index.html.
+Add backup and restore
+across windows. Ask
+before replacing data.
+Keep entries on error.
+Never upload files.
+```
+
+![Download a backup and confirm before replacing entries in another window](../../examples/ledger/screens/B5.en.png)
+
+1. **Verification.** Reimport `A.csv`. F01 counts once. February stays at **180**.
+2. **Testing.** Import `another.csv`. F03 adds a second breakfast (60) that day. February reaches **240**. Try `missing.csv`. Expect a date warning and unchanged totals.
+3. Save a backup. Load it in a new window. Cancel. Nothing should change. Load again and confirm. Check February (**240**) and January (**560**).
+
+A friend or a new chat can **review** your work. For **evaluation (Eval)**, repeat the same import, refund and restore checks after each edit.
+
+```text
+Use check-ledger.
+Check for F03 first.
+Compare expected and
+actual results. Flag
+anything untested.
+```
+
+## Hand it to someone else
+
+Remove personal data. Share `index.html`, `LICENSE`, sample bills and instructions. No backups. Can a friend import bills, read the report, back up and restore without AI? Try it solo, too.
+
+Try exporting to Excel or see how [Firefly III](https://github.com/firefly-iii/firefly-iii) handles accounts. AGPL-3.0 license (copyleft) — derivative products that ship modifications must follow the terms. [Resources](#b5-resources) · [Finish](#b5-check)
+
+<small>Firefly III license checked · 2026-12-30 UTC</small>
+
+<a id="ledger-options"></a>
+## Optional · Test a different project
+
+Use the repaired `shopping-list` from [the B4 optional exercise](code-and-test.en.md#save-point). Keep it separate from your tracker.
+
+<details markdown="1">
+<summary>Optional · What changes if the tomatoes expire earlier?</summary>
+
+<a id="verify-list"></a>
+
+<p align="center"><img src="../../resources/ui/course/goal.webp" width="26" height="26" align="absmiddle" alt=""> Predict &nbsp; → &nbsp; <img src="../../resources/ui/course/terminal.webp" width="26" height="26" align="absmiddle" alt=""> Run &nbsp; → &nbsp; <img src="../../resources/ui/course/check.webp" width="26" height="26" align="absmiddle" alt=""> Compare</p>
+
+**Try a different date**
+
+**① Work out your answer first.** Grandma needs 3 tomatoes and 4 eggs. It’s October 8. The eggs are still expired. What if the tomatoes expired on October 1 instead of October 12?
+
+**② Ask for a second run.** Start a new chat in the B4 folder.
+
+```text
+Run to_buy twice
+from shopping.py.
+Use 3 tomatoes and
+4 eggs for the recipe.
+Use the fridge as is,
+then change just the
+tomato expiry date to
+2026-10-01 in memory.
+Show both commands
+and their results.
+Don’t edit files.
+Tell me if you can’t
+run the code.
+```
+
+| Tomatoes expire | Tomatoes to buy | Eggs to buy |
+|:---|:---|:---|
+| October 12 | 1 | 4 |
+| October 1 | 3 | 4 |
+
+**③ Check the activity log.** The second list needs 2 more tomatoes because the 2 in the fridge expired. If you see 2 tomatoes and 3 eggs, check whether it used the built-in recipe.
+
+Only an explanation and no record of a run? You can confirm the arithmetic. [B4’s commands](code-and-test.en.md#red-light) check the original recipe. Grandma’s recipe still needs a separate run.
+
+**Want to run both checks yourself in Python?**
+
+Save this as `check_recipe.py` in the folder you fixed in B4. Run `python check_recipe.py`. It changes a copy in memory and prints both lists.
+
+```python
+from copy import deepcopy
+from shopping import FRIDGE, TODAY, to_buy
+
+recipe = {"tomato": 3, "egg": 4}
+fridge = deepcopy(FRIDGE)
+print(to_buy(recipe, fridge, TODAY))
+fridge["tomato"]["expires"] = "2026-10-01"
+print(to_buy(recipe, fridge, TODAY))
+```
+
+
+</details>
+
+<a id="github-practice"></a>
+## Optional · Work on the code together
+
+“Those tomatoes expire tomorrow. Can the list remind us to use them first?” Try reviewing this change together on GitHub.
+
+Use the built-in recipe after [B4’s Git lab](code-and-test.en.md#save-point) and [the pre-commit check](../../stages/harness-and-loop.en.md#harness). Verify all 4 tests. Inspect and commit only instructions and Skills you intend to share.
+
+Need an account? [Start with GitHub](../../resources/github-guide.en.md).
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
@@ -42,15 +152,22 @@ About an hour. The example is small, so each check usually takes less than a min
 
 ## 📚 Required reading
 
-1. [GitHub: About pull requests](https://docs.github.com/en/pull-requests/get-started/about-pull-requests) — see what each tab on a PR page is for.
-2. [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use) — start with granting only the permissions needed.
+For the optional lab.
+
+1. [GitHub: About pull requests](https://docs.github.com/en/pull-requests/get-started/about-pull-requests) — PR tabs.
+2. [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use) — permissions.
 
 ## 🛠 Hands-on exercises
 
 <a id="put-online"></a>
 ### Exercise 1: Put the project on GitHub
 
-**① Look at what you’re about to upload.** The folder should hold only the example. No passwords, phone numbers or addresses. You can also ask “Is this project ready to share?” and let the Skill from B3 check.
+**① Check what you’ll upload.** Share only practice files. Look for passwords, phone numbers and addresses. You can also try [B2’s pre-sharing check](A2-cli-workflow.en.md#cli-6).
+
+Create a **Private** repository. Look for `shopping.py` after the upload.
+
+<details markdown="1">
+<summary>Set up the repository and upload your copy</summary>
 
 **② Create a GitHub repository.** Name it `shopping-list`, choose **Private** and leave the rest blank. Copy the **HTTPS** URL ending in `.git`.
 
@@ -62,7 +179,7 @@ git remote add origin YOUR_URL
 git push -u origin main
 ```
 
-Refresh the page. If you see `shopping.py`, it worked.
+</details>
 
 <details markdown="1">
 <summary>Asked to sign in? Do this</summary>
@@ -78,9 +195,9 @@ Don’t paste passwords or keys to your assistant.
 <a id="hands-on-exercise-cli-10-give-a-pr-one-more-read-only-checker"></a>
 ### Exercise 2: Ask GitHub to run the tests too
 
-The check from the last stop runs only on your computer. It misses edits made on another computer or on the web page.
+Local checks miss edits made elsewhere, including on GitHub.
 
-**① Add the check file.** On the project page, choose **Add file → Create new file**. Name it `.github/workflows/tests.yml` and paste this.
+**①** Choose **Add file → Create new file**. Name it `.github/workflows/tests.yml` and paste this.
 
 ```yaml
 name: Tests
@@ -98,11 +215,11 @@ jobs:
       - run: python3 -m unittest
 ```
 
-Each PR runs the tests on a clean computer. `contents: read` lets it only read files. `timeout-minutes` gives it five minutes at most.
+Every PR runs the tests. `contents: read` limits access to reading. `timeout-minutes` sets a five-minute limit.
 
 **② Click Commit changes** and save it straight to `main`.
 
-**③ Bring it to your own computer.**
+**③ Sync your copy.**
 
 ```bash
 git pull
@@ -111,58 +228,42 @@ git pull
 <a id="plan-first"></a>
 ### Exercise 3: Read the plan before you say yes
 
-[Set your assistant to read-only](A1-cli-intro.en.md#permission-modes) and paste the request.
+[Use read-only mode](A1-cli-intro.en.md#permission-modes) to get a plan.
 
 ```text
-My family wants this:
-if food expires today
-or tomorrow, the list
-says "Use soon".
-No reminder if it lasts
-longer than that.
-None if it has already
-expired.
-
-Plan first:
-1. Which tests to add
-2. Which files
-   to change
-3. How to tell
-   it's done
-Don't edit files yet.
+Only flag food that
+expires today or
+tomorrow as
+"Use soon".
+List tests, files and
+how to check the fix.
+Don't edit yet.
 ```
 
-Ask yourself three things as you read.
-
-- **Do the tests tell four kinds of dates apart?** Expired, today, tomorrow and the day after each have their own answer.
-- **Does it touch only the files it should?** Just `shopping.py` and `test_shopping.py`.
-- **Do you understand it?** If not, ask for plain words before you say yes.
+Check all four cases (expired, today, tomorrow, later). Only `shopping.py` and `test_shopping.py` should change. Ask about any unclear steps.
 
 <a id="run-the-flow"></a>
 ### Exercise 4: Let it finish, then take over
 
-Happy with the plan? [Switch back to a mode that can edit files](A1-cli-intro.en.md#switch-mode) and paste this in **the same chat**. If switching starts a new chat, copy the plan first and paste it in too.
+Ready? [Allow edits](A1-cli-intro.en.md#switch-mode). In a new chat, paste the plan again.
 
 ```text
+New branch: use-soon
+Add a failing test.
 Follow the plan.
-1. Create a branch
-   named use-soon.
-2. Add the tests first
-   and see them fail.
-3. Edit the code and
-   run the tests.
-   If they fail, change
-   it 3 times at most.
-4. Once they pass,
-   check if it's ready
-   to share.
-5. List the files you
-   changed, how many
-   tries it took and
-   anything you're
-   unsure about.
-Don't commit or push.
+Test after each fix.
+Try up to 3 fixes.
+On success run the
+pre-sharing check.
+List changes, tries
+and open questions.
+No commit or push.
 ```
+
+Expect passing tests and two files to review.
+
+<details markdown="1">
+<summary>Check the reminder, reset the date, then commit and push</summary>
 
 The two uncommitted files are expected. You asked to review them first.
 
@@ -187,21 +288,23 @@ git commit -m "Remind me to use food soon"
 git push -u origin use-soon
 ```
 
+</details>
+
 <details markdown="1">
 <summary>Did the assistant already commit?</summary>
 
-Then `git diff` is empty. Use `git diff origin/main` to see what it changed. If it’s all correct, run only the last line. Afterwards, go back to the rules in [B3](A2-cli-workflow.en.md#cli-5) and make it ask you before it commits.
+Then `git diff` is empty. Use `git diff origin/main` to see what it changed. If it’s all correct, run only the last line. Afterwards, go back to the rules in [B2](A2-cli-workflow.en.md#cli-5) and make it ask you before it commits.
 
 </details>
 
 <a id="open-pr"></a>
 ### Exercise 5: Open a PR and confirm the check really works
 
-**① Open the PR.** On GitHub, click **Compare & pull request**. Write three things in the description, then click **Create pull request**.
+**①** Choose **Compare & pull request**. Describe the change, then click **Create pull request**.
 
 ```text
 What changed:
-Food that expires today
+Food expiring today
 or tomorrow now gets a
 "Use soon" reminder.
 How I checked:
@@ -221,13 +324,13 @@ Scroll down until **Tests** shows a green check mark.
 
 </details>
 
-**② Break it once on purpose.** On the PR page, click `use-soon` under the title and edit `shopping.py` right there. Add `oops` as the last line, with no spaces before it. Save to the same branch.
+**② Test the check.** Click `use-soon` under the PR title. Edit `shopping.py` online. Add `oops` on a new line at the end, with no indentation. Save on that branch.
 
-The check on your computer doesn’t cover the web page, so it saves. Soon the PR gets a **red cross**. Click it to find `NameError`.
+Local checks miss web edits. Click the **red cross** on the PR to find `NameError`.
 
-**③ Change it back.** Edit the file again and delete `oops`. Wait for it to turn green.
+**③** Remove `oops` and wait for the check to pass.
 
-**Seeing only green doesn’t prove the check works.** Once it has turned red, you can trust it.
+It turned red when you added the error.
 
 <a id="you-decide"></a>
 ### Exercise 6: You decide whether to merge
@@ -255,10 +358,13 @@ git pull
 
 Did you spend more time waiting or reviewing? Record both to compare next time.
 
+<details markdown="1">
+<summary>Log time and usage</summary>
+
 ```text
 Request:
 Use-soon reminder
-Tries before it passed:
+Tries until it passed:
 Minutes waiting:
 Minutes reviewing:
 Usage:
@@ -266,6 +372,8 @@ Problems I found:
 ```
 
 Mark unknowns. To estimate time saved, time yourself doing a similar task alone.
+
+</details>
 
 <a id="cli-12"></a>
 <a id="hands-on-exercise-cli-12-safely-hand-a-skill-to-a-teammate"></a>
@@ -349,9 +457,9 @@ Claude Code and Codex both have official GitHub Actions that can comment on a PR
 <a id="hands-on-exercise-cli-9-connect-only-one-mcp-server"></a>
 ### What else would you like to learn?
 
-- **Connect outside data** — Go back to [B4](../../stages/05-claude-code-ecosystem.en.md#connect-recipes) and practice reading just one folder.
-- **Split work between two assistants** — One looks things up while the other edits files. See [5.5 in B4](../../stages/05-claude-code-ecosystem.en.md#track-b-start) and the [Subagent cookbook](../../resources/subagent-cookbook.en.md).
-- **Compare results from many runs** — Start with [evaluation and records in C4](../../stages/07-multi-agent-production.en.md), then pick a tool below.
+- [Read one folder](../../stages/05-claude-code-ecosystem.en.md#connect-recipes)
+- [Split work between two assistants](../../stages/05-claude-code-ecosystem.en.md#track-b-start) · [Examples](../../resources/subagent-cookbook.en.md)
+- [Compare multiple runs](../../stages/07-multi-agent-production.en.md)
 - **Follow along by phone** — Steps are below. Don’t approve a command you can’t follow.
 
 <a id="from-your-phone"></a>
@@ -372,6 +480,7 @@ You can leave your desk while the assistant works. From your phone, check its pr
 
 </details>
 
+<a id="b5-resources"></a>
 ## 🎯 Curated projects
 
 Stars show this course’s recommendations. Start with five-star entries.
@@ -416,14 +525,15 @@ Before you install a tool, check its source, permissions, recent updates and how
 <a id="a3-check"></a>
 
 <a id="-track-a-completion-check"></a>
+
+<a id="b5-check"></a>
+
 ## ✅ Track B completion check
 
-- [ ] I read the plan before I agreed to changes, and the final differences match it.
-- [ ] I saw the PR turn red, and I saw it turn green again.
-- [ ] I clicked merge myself. The assistant didn’t.
-- [ ] In a different folder, a new chat could tell me the project rules and how to check a change.
+- [ ] I can explain why both breakfasts count and a duplicate import does not.
+- [ ] I restored a backup, verified February at 240 and prepared a clean copy.
 
-If you did all four, you’ve finished Track B.
+- [ ] For the optional GitHub exercise, I saw tests go from red to green and reviewed the changes before deciding whether to merge.
 
 - To use the whole flow at work, do the [Capstone](../../CAPSTONE.en.md#track-a-project), with quotes and a weekly report.
 - To have an assistant operate web pages, see [Operate web pages (optional)](../../stages/08-agent-interfaces.en.md).

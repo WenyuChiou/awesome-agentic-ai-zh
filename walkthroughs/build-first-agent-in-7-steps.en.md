@@ -10,7 +10,7 @@
 
 **Want to spend nothing?** Do the local version in [C1](../stages/03-tool-use-and-hello-agent.en.md), [C2](../stages/06-memory-rag.en.md), [C3](../stages/04-agent-frameworks.en.md) and [C4](../stages/07-multi-agent-production.en.md). It runs on your own computer with Ollama. You can also read this page without running anything.
 
-**When should you read this?** After C4, as a review. Track C goes C1 → C2 → C3 → [pages shared by B and C](../stages/harness-and-loop.en.md) → C4. This page goes C1 → C3 → B3 → C2 → C4, because its C2 step uses a file you write in the C3 step.
+**When should you read this?** After C4, as a review. Track C goes C1 → C2 → C3 → [pages shared by B and C](../stages/harness-and-loop.en.md) → C4. This page goes C1 → C3 → B2 → C2 → C4, because its C2 step uses a file you write in the C3 step.
 
 > 📌 On **Track C**, you’ll build an agent that helps you read papers.
 > On [Track B](../tracks/cli/A1-cli-intro.en.md), this guide is **optional**. You can follow the assistant from reading a paper to deployment without running the code.
@@ -40,7 +40,7 @@ Next, you’ll help the assistant remember relevant information, check the summa
 | 2 · Stage 2 | Write a professional prompt | Small |
 | 3 · C1 | Tool use: auto-fetch arXiv | Medium |
 | 4 · C3 | Switch to a framework and add a self-check (Reflection) | Medium; the framework wraps some details |
-| 5 · B3 | Package as a Claude Code Skill | One `SKILL.md` file |
+| 5 · B2 | Package as a Claude Code Skill | One `SKILL.md` file |
 | 6 · C2 | Add RAG and Memory: retrieve old papers, then compare | Medium |
 | 7 · C4 | Evaluate summaries, inspect traces and deploy a service. Practice approval and recovery in a separate local exercise | Larger |
 | 8 · Optional | Choose the smallest interface and a safe exit | Choose an interface; no more code |
@@ -125,7 +125,7 @@ $env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic 
 - `langfuse`: records which steps the assistant took (C4).
 - `fastapi`, `uvicorn`, `pydantic`: turn the assistant into a service other programs can call (C4).
 
-**Three more tools come up later.** The B3 step uses a coding agent. If you don’t have one, [B1](../tracks/cli/A1-cli-intro.en.md#choose-cli) helps you pick. Not on Claude Code? Take your Skill folder from the [B3 table](../tracks/cli/A2-cli-workflow.en.md#cli-5). The eval tool in 7.1 runs with `npx`, which comes with [Node.js](https://nodejs.org/). Step 7.4 uses Docker. Without them, you can read those three parts and skip running them.
+**Three more tools come up later.** The B2 step uses a coding agent. If you don’t have one, [B1](../tracks/cli/A1-cli-intro.en.md#choose-cli) helps you pick. Not on Claude Code? Take your Skill folder from the [B2 table](../tracks/cli/A2-cli-workflow.en.md#cli-5). The eval tool in 7.1 runs with `npx`, which comes with [Node.js](https://nodejs.org/). Step 7.4 uses Docker. Without them, you can read those three parts and skip running them.
 
 **How much will it cost?** The [official prices](https://platform.claude.com/docs/en/about-claude/pricing) on 2026-12-22 list `claude-sonnet-5` at `$2 / $10` per million input and output tokens.
 
@@ -472,9 +472,10 @@ For the next step, you can set aside LangGraph’s internal state. Focus on whic
 
 <a id="stage-5--claude-code-project-skill"></a>
 <a id="-b3--claude-code-project-skill"></a>
-## 📖 B3 — Package it as a Claude Code Skill
+<a id="-b3--package-it-as-a-claude-code-skill"></a>
+## 📖 B2 — Package it as a Claude Code Skill
 
-> Want to use the same approach in Claude Code? Write the steps from Stages 1 and 2, C1 and C3 as a **project Skill**. You can describe the steps in words without writing more Python. If this is your first Skill, [B3](../tracks/cli/A2-cli-workflow.en.md#cli-6) walks you through one.
+> Want to use the same approach in Claude Code? Write the steps from Stages 1 and 2, C1 and C3 as a **project Skill**. You can describe the steps in words without writing more Python. If this is your first Skill, [B2](../tracks/cli/A2-cli-workflow.en.md#cli-6) walks you through one.
 
 You’ll need two files in your project.
 
@@ -529,7 +530,7 @@ Try “Summarize `https://arxiv.org/abs/2210.03629`.” Did you get three paragr
 
 **No sign that it ran?** Try `/paper-summary 2210.03629` to request it directly. To adjust when Claude chooses it, edit `description`. Keep longer examples in `references/` so you can replace them later.
 
-**Optional**　If others want to install the Skill, [B4 on plugins and marketplaces](../stages/05-claude-code-ecosystem.en.md#54--plugins--marketplaces) covers another way to share it.
+**Optional**　If others want to install the Skill, [B3 on plugins and marketplaces](../stages/05-claude-code-ecosystem.en.md#54--plugins--marketplaces) covers another way to share it.
 
 ---
 
@@ -1139,7 +1140,7 @@ Paper Summary Bot can use the **API or Web Fetch** to read public arXiv data and
 
 - [ ] I can point to the tool call and explain how its result guides the next step (ReAct, C1).
 - [ ] I can find the summary check in the framework and point to the line that limits revisions (C3).
-- [ ] I can call `paper-summary` in Claude Code and check the Skill’s output (B3).
+- [ ] I can call `paper-summary` in Claude Code and check the Skill’s output (B2).
 - [ ] I can save one summary, retrieve it using the next summary and compare the two (RAG and Memory, C2).
 - [ ] I can use the 20 Eval cases in C4 to check the result (Outcome) and the steps taken (Trajectory) separately.
 - [ ] I’ve checked which model and tool inputs and outputs `CallbackHandler` logs. I can redact private data or turn off content logging first (C4).

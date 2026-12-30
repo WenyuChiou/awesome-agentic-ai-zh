@@ -45,7 +45,7 @@
 <thead><tr><th scope="col" width="31%">我想…</th><th scope="col">從這裡開始</th></tr></thead>
 <tbody>
 <tr><td nowrap><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>用 Personal Agent</strong></td><td>現成的個人助手，例如 <a href="https://muse.ai/"><img src="resources/ui/brands/muse.webp" alt="" width="20" align="absmiddle"> Meta Muse</a> 這類 App。先<a href="branches/for-everyday-users.md#reminder-practice">讀一封改期信</a>，免寫程式。</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>用 Coding Agent</strong></td><td>會在你的資料夾裡改檔案的助手，例如 Claude Code、Codex。先<a href="tracks/cli/A1-cli-intro.md">改一行，再還原</a>，不用先會寫程式。</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>用 Coding Agent</strong></td><td>請 Claude Code、Codex 這類助手<a href="tracks/cli/A1-cli-intro.md">替記帳本加上可報帳總額</a>，不用先會寫程式。</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>自己做 Agent</strong></td><td>自己寫程式，把步驟接成 <strong>Agentic Workflow</strong>（工作流程）。先到 C1 做一個<a href="stages/03-tool-use-and-hello-agent.md">會回答「台北幾度」的小工具</a>。第一次寫程式，先看<a href="resources/first-python.md#developer-tools">開發前準備</a>。</td></tr>
 </tbody>
 </table>
@@ -95,7 +95,7 @@
 
 <a id="track-a使用-cli-agent-把工作做完"></a><a id="track-b用-coding-agent-開發"></a><a id="-路線-b用-coding-agent-開發"></a>
 ### <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> 路線 B：用 Coding Agent
-**Coding Agent** 是能讀檔、改檔、執行指令的助手。需要一台電腦。到 [B1](tracks/cli/A1-cli-intro.md) 試改一行，桌面程式或編輯器都能練。
+**Coding Agent** 是能讀檔、改檔、執行指令的助手。從 [B1](tracks/cli/A1-cli-intro.md) 開始，在電腦上用桌面程式或編輯器，和助手一起改一個現成的開源離線記帳本。
 
 <details class="readme-fold" markdown="1">
 <summary>看 B1–B5 各章學什麼</summary>
@@ -106,12 +106,12 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">章節</th><th scope="col">這章學什麼</th></tr></thead>
 <tbody>
-<tr><td nowrap><a href="tracks/cli/A1-cli-intro.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>改一行，再還原</a></td><td><strong>照著說明打指令，怎麼找不到檔案？</strong><br>讓助手進資料夾找原因，只改一行，再練習還原。</td></tr>
-<tr><td nowrap><a href="tracks/cli/code-and-test.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>改程式，跑測試</a></td><td><strong>改完程式，怎麼知道沒弄壞？</strong><br>買菜清單漏了過期的蛋。請助手修好，用測試和 Git 自己驗收。</td></tr>
-<tr><td><a href="tracks/cli/A2-cli-workflow.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>存規則，做 Skill</a></td><td><strong>每次都要重講一次嗎？</strong><br>把「改完跑測試」存成規則，開新對話它還記得。再把分享前檢查做成<strong>技能（Skill）</strong>。</td></tr>
-<tr><td><a href="stages/05-claude-code-ecosystem.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>接工具</a></td><td><strong>食譜放在別的資料夾，助手讀得到嗎？</strong><br>用模型上下文協定（Model Context Protocol，<strong>MCP</strong>）接上食譜，只准讀取。日記要在這條連線的範圍外。</td></tr>
+<tr><td nowrap><a href="tracks/cli/A1-cli-intro.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>改記帳本</a></td><td><strong>花了 360 元，能報帳多少？</strong><br>先改一個錯字再還原。請助手替記帳本加上可報帳總額，確認 Stage 0 的三筆餐費能報 210 元。</td></tr>
+<tr><td><a href="tracks/cli/A2-cli-workflow.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>存規則，做 Skill</a></td><td><strong>書店退了 100 元，怎麼記？</strong><br>退款記成負數。存下分類規則，把查帳步驟做成 Skill。</td></tr>
+<tr><td><a href="stages/05-claude-code-ecosystem.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>匯入帳單</a></td><td><strong>整份帳單都要重打嗎？</strong><br>先預覽範例帳單，再匯入 CSV 檔。選做的食譜練習用模型上下文協定（Model Context Protocol，<strong>MCP</strong>）設定唯讀連接。</td></tr>
+<tr><td nowrap><a href="tracks/cli/code-and-test.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>做月報，對總額</a></td><td><strong>二月的數字對嗎？</strong><br>請助手加上月報，自己用明細核對總額。也可以請兩個助手分頭查。</td></tr>
 <tr><td><a href="stages/harness-and-loop.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B、C 共用</strong><br>邊界、Harness 與 Loop</a></td><td><strong>哪些事它可以自己做，哪些要先問我？</strong><br>路線 B 改助手現成的設定。</td></tr>
-<tr><td nowrap><a href="tracks/cli/A3-cli-production.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>從需求跑到合併</a></td><td><strong>從一句話的需求，怎麼走到新版本？</strong><br>先看計畫，再讓助手改。上傳後由 GitHub 再測一次，最後由你決定要不要合併。</td></tr>
+<tr><td nowrap><a href="tracks/cli/A3-cli-production.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>核對結果</a></td><td><strong>怎麼讓朋友也能試？</strong><br>換一份模擬帳單核對，備份後試著還原。只分享範例和授權檔。GitHub 選做。</td></tr>
 </tbody>
 </table>
 </div>

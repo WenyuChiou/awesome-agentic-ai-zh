@@ -47,15 +47,15 @@
 <a id="路線-b--用-coding-agent-開發"></a>
 ## 路線 B · 用 Coding Agent
 
-想讓助手讀檔、改檔，從 B1 開始。
+從 B1 開始，跟助手一起改同一個開源離線記帳本。Git 和 Python 都是選做。
 
-- [ ] **[B1](tracks/cli/A1-cli-intro.md)** 我能讓助手只改一行，再把檔案還原。
-- [ ] **[B2](tracks/cli/code-and-test.md)** 我能用測試確認程式修好了，也能回到存檔點。
-- [ ] **[B3](tracks/cli/A2-cli-workflow.md)** 我開新對話沒重講規則，助手還是會自己跑測試。我也做了一個分享前檢查的 Skill。
-- [ ] **[B4](stages/05-claude-code-ecosystem.md)** 我用 `recipes` 讀到食譜，從工具紀錄確認讀日記被拒絕，再移除連線。只有助手回話，先不勾。沒安裝？改為說明「只能讀」「只限指定資料夾」和移除方法。
-- [ ] **[B、C 共用](stages/harness-and-loop.md)** 我說得出哪些動作要先問我，看過檢查擋下錯誤，也設好試幾次該停。
-- [ ] **[B、C 共用（第二頁）](stages/review-and-trim.md)** 我請另一個助手挑過錯，也刪掉了一種用不到的規則。
-- [ ] **[B5](tracks/cli/A3-cli-production.md)** 我能先看計畫、再驗收，最後看過差異和綠燈才合併。
+- [ ] **[B1](tracks/cli/A1-cli-intro.md)** 我能還原助手改的錯字。記帳本裡的三筆餐費合計 360 元，可報帳 210 元。
+- [ ] **[B2](tracks/cli/A2-cli-workflow.md)** 我把退款記成負數，用 `check-ledger` 這個 Skill 核對分類、淨支出和可報帳金額。
+- [ ] **[B3](stages/05-claude-code-ecosystem.md)** 我先預覽模擬帳單，確認後才匯入 CSV 檔。再匯入一次，沒有重複入帳。唯讀 MCP 連接選做。
+- [ ] **[B4](tracks/cli/code-and-test.md)** 我用記帳明細算出當月總額，和月報核對。也可以請兩個助手分頭查。
+- [ ] **[B、C 共用](stages/harness-and-loop.md)** 我知道助手能改哪些檔案、什麼時候要先問我，試幾次該停。
+- [ ] **[B、C 共用（第二頁）](stages/review-and-trim.md)** 我請另一個助手找出可能漏掉的情況，也自己核對過。
+- [ ] **[B5](tracks/cli/A3-cli-production.md)** 我換一份模擬帳單驗證結果，能備份、還原再核對，也知道分享程式時要附上授權，拿掉私人資料。GitHub 選做。
 - [ ] **[操作網頁](stages/08-agent-interfaces.md)**（選修，建議在 B5 後學）我能說出助手操作瀏覽器時，哪些步驟要先問我。
 
 ---
@@ -72,7 +72,7 @@
 - [ ] **[B、C 共用](stages/harness-and-loop.md)** 我能替自己的流程寫好邊界、檢查和停下來的條件。
 - [ ] **[B、C 共用（第二頁）](stages/review-and-trim.md)** 我請另一個助手挑過錯，也試過少寫一句系統提示。
 - [ ] [**C4 — Agent 上線工程：可測、可看、可停、可恢復**](stages/07-multi-agent-production.md)　我查得到每次執行的紀錄。沒核准就不發布，重跑也不會多發一次。
-- [ ] [**B4 — 分工查資料（取自路線 B，在這裡可選做）**](stages/05-claude-code-ecosystem.md#track-b-start)　請另一個助手查資料前，我知道要先確認哪三件事。
+- [ ] [**B3 — 分工查資料（取自路線 B，在這裡可選做）**](stages/05-claude-code-ecosystem.md#track-b-start)　請另一個助手查資料前，我知道要先確認哪三件事。
 - [ ] [**進階設計（選修，B、C 共用）**](stages/07.5-advanced-agentic-concepts.md)　我能說出多加一道檢查值不值得。
 - [ ] [**操作網頁與電腦（選修）**](stages/08-agent-interfaces.md)　我知道哪些網頁操作要先問我，也看得懂執行紀錄。
 

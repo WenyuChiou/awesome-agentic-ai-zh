@@ -20,8 +20,8 @@ Try the first exercise on this page. To learn more after that, pick a track for 
 
 | What you want to do | Track | Start here |
 |:---|:---|:---|
-| Have an assistant change code, fix bugs or write tests | **Track B** | [B1 Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md) |
-| Have an assistant follow your team’s rules | **Track B** | [B3 Save rules](../tracks/cli/A2-cli-workflow.en.md), then [Shared by B and C](../stages/harness-and-loop.en.md) |
+| Have an assistant change code, fix bugs or write tests | **Track B** | [B1 Edit the expense tracker](../tracks/cli/A1-cli-intro.en.md) |
+| Have an assistant follow your team’s rules | **Track B** | [B2 Save rules](../tracks/cli/A2-cli-workflow.en.md), then [Shared by B and C](../stages/harness-and-loop.en.md) |
 | Write your own agent for other people to use | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md) |
 | Just get messages and documents right first | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
 
@@ -29,7 +29,7 @@ Try the first exercise on this page. To learn more after that, pick a track for 
 
 New to AI assistants? Whichever track you pick, try the [shared foundation, Stages 0–3](../README.en.md#shared-foundation-stages-03) first. It takes about a week.
 
-Already use a coding agent every day? Go straight to [adding a check](../stages/harness-and-loop.en.md#harness) and [the full flow in B5](../tracks/cli/A3-cli-production.en.md).
+Already use a coding agent every day? Go straight to [adding a check](../stages/harness-and-loop.en.md#harness) and [how to verify results in B5](../tracks/cli/A3-cli-production.en.md).
 
 ## 🎯 Learning goals
 
@@ -260,8 +260,8 @@ Before undoing changes, check `git status` and review the Diff. Undo only your o
 
 **Next stop: pick one.**
 
-- You explain the same rules every time. Go to [B3](../tracks/cli/A2-cli-workflow.en.md) to save them and make a Skill.
-- You want to connect a database or documents. Go to [B4](../stages/05-claude-code-ecosystem.en.md) and practice with a read-only connection first.
+- You explain the same rules every time. Go to [B2](../tracks/cli/A2-cli-workflow.en.md) to save them and make a Skill.
+- You want to connect a database or documents. Go to [B3](../stages/05-claude-code-ecosystem.en.md) and practice with a read-only connection first.
 - You worry it could break something and nobody would notice. Go to [Shared by B and C](../stages/harness-and-loop.en.md#harness) and add a check before each commit. Then [ask a second assistant to find mistakes](../stages/review-and-trim.en.md#review).
 - You want other people to use the agent you built. Go to [C4](../stages/07-multi-agent-production.en.md) for evaluation, logs and recovery.
 - You’re still choosing a tool. See the [CLI agents guide](../resources/cli-agents-guide.en.md).

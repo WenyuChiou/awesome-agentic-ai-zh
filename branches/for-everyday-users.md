@@ -498,6 +498,6 @@
 
 - 看助手操作網頁：[只想查上課時間，它該按「立即報名」嗎？](../stages/08-agent-interfaces.md)（選修，手機就能試）
 - 想整理信件和週報？先看[知識工作者的練習](./for-knowledge-worker.md)。想從信件裡找出廠商報價，可以做[比價專題](../CAPSTONE.md#track-a-project)。
-- 請助手改電腦裡的檔案：[路線 B 從改一行開始](../tracks/cli/A1-cli-intro.md)。
+- 想請助手改電腦裡的檔案？[到路線 B 改記帳本](../tracks/cli/A1-cli-intro.md)。
 - 自己寫程式做一套流程：[路線 C 從天氣工具開始](../stages/03-tool-use-and-hello-agent.md)。
 - 想協助改善這條路：看 [CONTRIBUTING.md](../CONTRIBUTING.md)。

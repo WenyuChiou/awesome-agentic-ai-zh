@@ -164,7 +164,7 @@ C1 的一次来回是 `model → tool call → execute → tool result → model
 - Sequential／Supervisor–Worker：[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) 可以把 node、edge、state 与 checkpoint 明确画出。
 - Parallel：适合彼此独立的研究方向；若工作共享大量 context 或紧密依赖，分开反而会丢失信息。
 - Debate／Society：可延伸阅读 [AutoGen paper](https://arxiv.org/abs/2308.08155)、[CAMEL](https://arxiv.org/abs/2303.17760)、[ChatDev](https://arxiv.org/abs/2307.07924) 与 [Generative Agents](https://arxiv.org/abs/2304.03442)。论文证明一种设计能被研究，不代表它是你的 production 默认方案。
-- 如果只想请另一个助手查开放时间，可以用 Claude Code 的子智能体（Subagent）。用设置文件指定它能用的工具，让它在自己的对话里查资料，省下自己写 Python 分派工作的步骤。见 [B4 的 5.5](05-claude-code-ecosystem.zh-Hans.md#track-b-start)。
+- 如果只想请另一个助手查开放时间，可以用 Claude Code 的子智能体（Subagent）。用设置文件指定它能用的工具，让它在自己的对话里查资料，省下自己写 Python 分派工作的步骤。见 [B3 的 5.5](05-claude-code-ecosystem.zh-Hans.md#track-b-start)。
 
 </details>
 
@@ -373,7 +373,7 @@ cd ../../..
 <details markdown="1">
 <summary>💡 想往别的方向走？</summary>
 
-- 想用现成的助手分工查资料（选读）：看 [B4 的 5.5](05-claude-code-ecosystem.zh-Hans.md#track-b-start)。
+- 想用现成的助手分工查资料（选读）：看 [B3 的 5.5](05-claude-code-ecosystem.zh-Hans.md#track-b-start)。
 - 想了解长期记忆：回看 [C2](06-memory-rag.zh-Hans.md)。
 - 想把 multi-agent 上线、做 eval 与 observability：到 [C4](07-multi-agent-production.zh-Hans.md)。
 - 想看更前沿的 harness、dynamic workflow 与失败研究：看选修的[进阶设计](07.5-advanced-agentic-concepts.zh-Hans.md)。

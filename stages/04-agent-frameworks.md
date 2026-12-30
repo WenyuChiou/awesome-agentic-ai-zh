@@ -164,7 +164,7 @@ C1 的一次來回是 `model → tool call → execute → tool result → model
 - Sequential／Supervisor–Worker：[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) 可以把 node、edge、state 與 checkpoint 明確畫出。
 - Parallel：適合彼此獨立的研究方向；若工作共享大量 context 或緊密相依，分開反而會遺失資訊。
 - Debate／Society：可延伸閱讀 [AutoGen paper](https://arxiv.org/abs/2308.08155)、[CAMEL](https://arxiv.org/abs/2303.17760)、[ChatDev](https://arxiv.org/abs/2307.07924) 與 [Generative Agents](https://arxiv.org/abs/2304.03442)。論文證明一種設計能被研究，不代表它是你的 production 預設。
-- 如果只想請另一個助手查開放時間，可以用 Claude Code 的子助手（Subagent）。用設定檔指定它能用的工具，讓它在自己的對話裡查資料，省下自己寫 Python 分派工作的步驟。見 [B4 的 5.5](05-claude-code-ecosystem.md#track-b-start)。
+- 如果只想請另一個助手查開放時間，可以用 Claude Code 的子助手（Subagent）。用設定檔指定它能用的工具，讓它在自己的對話裡查資料，省下自己寫 Python 分派工作的步驟。見 [B3 的 5.5](05-claude-code-ecosystem.md#track-b-start)。
 
 </details>
 
@@ -373,7 +373,7 @@ cd ../../..
 <details markdown="1">
 <summary>💡 想往別的方向走？</summary>
 
-- 想用現成的助手分工查資料（選讀）：看 [B4 的 5.5](05-claude-code-ecosystem.md#track-b-start)。
+- 想用現成的助手分工查資料（選讀）：看 [B3 的 5.5](05-claude-code-ecosystem.md#track-b-start)。
 - 想了解長期記憶：回看 [C2](06-memory-rag.md)。
 - 想把 multi-agent 上線、做 eval 與 observability：到 [C4](07-multi-agent-production.md)。
 - 想看更前沿的 harness、dynamic workflow 與失敗研究：看選修的[進階設計](07.5-advanced-agentic-concepts.md)。

@@ -45,7 +45,7 @@
 <thead><tr><th scope="col" width="31%">我想…</th><th scope="col">从这里开始</th></tr></thead>
 <tbody>
 <tr><td nowrap><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>用 Personal Agent</strong></td><td>现成的个人助手，例如 <a href="https://muse.ai/"><img src="resources/ui/brands/muse.webp" alt="" width="20" align="absmiddle"> Meta Muse</a> 这类 App。先<a href="branches/for-everyday-users.zh-Hans.md#reminder-practice">读一封改期信</a>，不用写代码。</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>用 Coding Agent</strong></td><td>会在你的文件夹里改文件的助手，例如 Claude Code、Codex。先<a href="tracks/cli/A1-cli-intro.zh-Hans.md">改一行，再还原</a>，不用先会写代码。</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>用 Coding Agent</strong></td><td>请 Claude Code、Codex 这样的助手<a href="tracks/cli/A1-cli-intro.zh-Hans.md">给记账本加上可报销总额</a>，不用先会写代码。</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>自己做 Agent</strong></td><td>自己写程序，把步骤接成 <strong>Agentic Workflow</strong>（工作流程）。先到 C1 做一个<a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">会回答“台北几度”的小工具</a>。第一次写程序，先看<a href="resources/first-python.zh-Hans.md#developer-tools">开发前准备</a>。</td></tr>
 </tbody>
 </table>
@@ -95,7 +95,7 @@
 
 <a id="track-a使用-cli-agent-把工作做完"></a><a id="track-b用-coding-agent-开发"></a><a id="-路线-b用-coding-agent-开发"></a>
 ### <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> 路线 B：用 Coding Agent
-**Coding Agent** 是能读文件、改文件、执行指令的助手。需要一台电脑。到 [B1](tracks/cli/A1-cli-intro.zh-Hans.md) 试改一行，桌面程序或编辑器都能练。
+**Coding Agent** 是能读文件、改文件、执行指令的助手。从 [B1](tracks/cli/A1-cli-intro.zh-Hans.md) 开始，在电脑上用桌面程序或编辑器，和助手一起改一个现成的开源离线记账本。
 
 <details class="readme-fold" markdown="1">
 <summary>看 B1–B5 各章学什么</summary>
@@ -106,12 +106,12 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">章节</th><th scope="col">这章学什么</th></tr></thead>
 <tbody>
-<tr><td nowrap><a href="tracks/cli/A1-cli-intro.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>改一行，再还原</a></td><td><strong>照着说明打指令，怎么找不到文件？</strong><br>让助手进文件夹找原因，只改一行，再练习还原。</td></tr>
-<tr><td nowrap><a href="tracks/cli/code-and-test.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>改程序，跑测试</a></td><td><strong>改完程序，怎么知道没弄坏？</strong><br>买菜清单漏了过期的蛋。请助手修好，用测试和 Git 自己验收。</td></tr>
-<tr><td><a href="tracks/cli/A2-cli-workflow.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>存规则，做 Skill</a></td><td><strong>每次都要重讲一次吗？</strong><br>把“改完跑测试”存成规则，开新对话它还记得。再把分享前检查做成<strong>技能（Skill）</strong>。</td></tr>
-<tr><td><a href="stages/05-claude-code-ecosystem.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>接工具</a></td><td><strong>食谱放在别的文件夹，助手读得到吗？</strong><br>用模型上下文协议（Model Context Protocol，<strong>MCP</strong>）接上食谱，只允许读取。日记要在这条连接的范围外。</td></tr>
+<tr><td nowrap><a href="tracks/cli/A1-cli-intro.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>改记账本</a></td><td><strong>花了 360 元，能报销多少？</strong><br>先改一个错字再还原。请助手给记账本加上可报销总额，确认 Stage 0 的三笔餐费能报销 210 元。</td></tr>
+<tr><td><a href="tracks/cli/A2-cli-workflow.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>存规则，做 Skill</a></td><td><strong>书店退了 100 元，怎么记？</strong><br>退款记成负数。保存分类规则，把查账步骤做成 Skill。</td></tr>
+<tr><td><a href="stages/05-claude-code-ecosystem.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>导入账单</a></td><td><strong>整份账单都要重新输入吗？</strong><br>先预览示例账单，再导入 CSV 文件。选做的食谱练习用模型上下文协议（Model Context Protocol，<strong>MCP</strong>）设置只读连接。</td></tr>
+<tr><td nowrap><a href="tracks/cli/code-and-test.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>做月报，对总额</a></td><td><strong>二月的数字对吗？</strong><br>请助手加上月报，自己用明细核对总额。也可以请两个助手分头查。</td></tr>
 <tr><td><a href="stages/harness-and-loop.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B、C 共用</strong><br>边界、Harness 与 Loop</a></td><td><strong>哪些事它可以自己做，哪些要先问我？</strong><br>路线 B 改助手现成的设置。</td></tr>
-<tr><td nowrap><a href="tracks/cli/A3-cli-production.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>从需求跑到合并</a></td><td><strong>从一句话的需求，怎么走到新版本？</strong><br>先看计划，再让助手改。上传后由 GitHub 再测一次，最后由你决定要不要合并。</td></tr>
+<tr><td nowrap><a href="tracks/cli/A3-cli-production.zh-Hans.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>核对结果</a></td><td><strong>怎么让朋友也能试？</strong><br>换一份模拟账单核对，备份后试着还原。只分享示例和许可证文件。GitHub 选做。</td></tr>
 </tbody>
 </table>
 </div>

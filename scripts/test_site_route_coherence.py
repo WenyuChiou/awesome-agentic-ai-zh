@@ -182,9 +182,9 @@ LOCALES = {
 TRACK_A_ANCHORS = ("reminder-practice", "agent-permissions", "make-a-skill", "build-a-workflow")
 TRACK_B_PAGES = (
     "tracks/cli/A1-cli-intro",
-    "tracks/cli/code-and-test",
     "tracks/cli/A2-cli-workflow",
     "stages/05-claude-code-ecosystem",
+    "tracks/cli/code-and-test",
     "stages/harness-and-loop",
     "tracks/cli/A3-cli-production",
 )
@@ -300,7 +300,7 @@ def test_a2_sends_reader_to_stage5_not_directly_to_a3(
     header = text.split("\n## ", 1)[0]
     self_check = text[text.index("## ✅") :]
     target = "../../stages/05-claude-code-ecosystem"
-    assert f"](code-and-test{suffix}.md)" in header
+    assert f"](A1-cli-intro{suffix}.md)" in header
     assert target in header
     assert target in self_check
     assert "A3-cli-production" not in header
@@ -325,7 +325,7 @@ def test_tracks_b_and_c_meet_on_the_shared_page_then_split(
     assert f"](../tracks/cli/A2-cli-workflow{suffix}.md)" in entry
 
     next_stops = {
-        "05-claude-code-ecosystem": ("harness-and-loop",),
+        "05-claude-code-ecosystem": ("../tracks/cli/code-and-test",),
         "03-tool-use-and-hello-agent": ("06-memory-rag",),
         "06-memory-rag": ("04-agent-frameworks",),
         "04-agent-frameworks": ("harness-and-loop",),
@@ -923,9 +923,9 @@ def test_landing_page_shows_every_stop_in_track_order(
         (f"{page}{suffix}.md", label)
         for page, label in (
             ("tracks/cli/A1-cli-intro", "B1"),
-            ("tracks/cli/code-and-test", "B2"),
-            ("tracks/cli/A2-cli-workflow", "B3"),
-            ("stages/05-claude-code-ecosystem", "B4"),
+            ("tracks/cli/A2-cli-workflow", "B2"),
+            ("stages/05-claude-code-ecosystem", "B3"),
+            ("tracks/cli/code-and-test", "B4"),
             ("stages/harness-and-loop", config["shared"]),
             ("stages/review-and-trim", config["shared"]),
             ("tracks/cli/A3-cli-production", "B5"),
@@ -1164,7 +1164,8 @@ def test_trip_continues_across_the_shared_foundation(suffix: str, city: str) -> 
         lesson = re.sub(r'<details(?! class="readme-fold")[^>]*>.*?</details>', "", text, flags=re.S)
         assert city in lesson, stem
     entry = read(locale_path("tracks/cli/A1-cli-intro", suffix)).split("## ", 1)[0]
-    # Track B keeps one shopping list from B1 on, not a new story per page.
+    # A reversible warm-up leads into one expense tracker across the five lessons.
+    assert {"": "記帳", ".zh-Hans": "记账", ".en": "expense tracker"}[suffix] in entry
     shopping, old_meeting = {
         "": ("買菜清單", "答應開會"),
         ".en": ("shopping list", "about a meeting"),

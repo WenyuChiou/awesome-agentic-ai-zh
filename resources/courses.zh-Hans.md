@@ -24,7 +24,7 @@
 | 读完整中文教材 | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)<br />路线 C · 会一点 Python 就能跟着写自己的智能体。 |
 | 自己设计步骤 | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)<br />路线 C · 用 Python 拆解任务，逐步检查结果。 |
 | 已选好工具 | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)<br />Claude 适合路线 A、B、C，可先看操作。LangGraph 适合路线 C，要能读 Python。 |
-| 让助手找到规则 | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />路线 B · 先备好 Python、终端和程序开发助手，再试着让助手找规则。 |
+| 让助手找到规则 | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />路线 B 选修 · 这门课用 Python、终端和编程助手练习找规则。 |
 | 分工处理大任务 | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph)<br />路线 C · 建议先会用 Python 调用模型，再练习分工。 |
 | 想学系列课程 | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents)<br />路线 C · 两套都用 Python。IBM 还需要网页开发和 AI 基础。 |
 

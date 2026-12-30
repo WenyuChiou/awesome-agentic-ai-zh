@@ -67,7 +67,7 @@ def test_book_links_the_practice_download_to_the_repository(tmp_path: Path, suff
     )
     book_links.finish_book(tmp_path, repo)
     rendered = page.read_text(encoding="utf-8")
-    # The book carries images only, so any other file has to open from the repository.
+    # The warm-up project and repository config still open on GitHub.
     for relative in (kit, "mkdocs.yml"):
         assert not (tmp_path / relative).exists()
         assert f'href="{book_links._GITHUB_BLOB_ROOT}{relative}"' in rendered
@@ -247,3 +247,29 @@ def test_illustrated_notes_preserve_code_status_and_ratings() -> None:
     assert 'aaz-glyph--goal"' in result
     assert result.endswith(status)
     assert illustrate_sections(result) == result
+
+
+def test_book_and_contributor_list_follow_the_same_track_b_as_the_site() -> None:
+    root = Path(__file__).resolve().parents[1]
+    source = (root / "scripts/build-mdbook.sh").read_text(encoding="utf-8")
+    book = source.split("# 路線 B", 1)[1].split("# 路線 C", 1)[0]
+    site = (root / "mkdocs.yml").read_text(encoding="utf-8")
+    expected = re.findall(r"^      - (B[1-5] — .+?): (.+?\.md)$", site, re.M)
+    assert len(expected) == 5
+    assert re.findall(r"^- \[(B[1-5] — [^]]+)\]\(([^)]+)\)", book, re.M) == expected
+    contributors = (root / "CONTRIBUTORS.md").read_text(encoding="utf-8")
+    assert re.findall(r"^\| (B[1-5] — [^|]+) \|", contributors, re.M) == [k for k, _ in expected]
+    assert book.index("B4 —") < book.index("harness-and-loop.md") < book.index("review-and-trim.md") < book.index("B5 —")
+
+
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+def test_book_serves_the_ledger_kit_and_images_as_files(tmp_path: Path, suffix: str) -> None:
+    repo = Path(__file__).resolve().parents[1]
+    assets = [f"ledger{suffix}.zip", *(f"screens/B{i}{suffix}.png" for i in range(1, 6))]
+    for item in assets:
+        url = f"../../examples/ledger/{item}"
+        result = book_links.resolve_url(
+            url, page="tracks/cli/A1-cli-intro.html", output=tmp_path, repo=repo, ids={})
+        assert result == url
+        asset = Path("examples/ledger") / item
+        assert (tmp_path / asset).read_bytes() == (repo / asset).read_bytes()

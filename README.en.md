@@ -43,7 +43,7 @@ Rain changed your plans? It can check museum hours and prices. With permission t
 <thead><tr><th scope="col" width="31%">I want to…</th><th scope="col">Start here</th></tr></thead>
 <tbody>
 <tr><td><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>Use a personal agent</strong></td><td>Try an app like <a href="https://muse.ai/"><img src="resources/ui/brands/muse.webp" alt="" width="20" align="absmiddle"> Meta Muse</a>. <a href="branches/for-everyday-users.en.md#reminder-practice">Read a rescheduling email</a> (no code).</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>Use a coding agent</strong></td><td>Claude Code or Codex can edit your files. <a href="tracks/cli/A1-cli-intro.en.md">Change one line, then undo it</a> (no coding skills needed).</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>Use a coding agent</strong></td><td>Ask Claude Code or Codex to <a href="tracks/cli/A1-cli-intro.en.md">edit an expense tracker</a>. No coding experience needed.</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>Build your own agent</strong></td><td>Design an <strong>agentic workflow</strong> in code. In C1, <a href="stages/03-tool-use-and-hello-agent.en.md">build a weather tool</a>. New to code? See <a href="resources/first-python.en.md#developer-tools">coding basics</a>.</td></tr>
 </tbody>
 </table>
@@ -94,7 +94,7 @@ A **personal agent** is a ready-made helper like Meta Muse or <a href="https://g
 
 <a id="track-a-get-work-done-with-a-cli-agent"></a><a id="-track-b-develop-with-a-coding-agent"></a>
 ### <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> Track B: Use a coding agent
-A **coding agent** reads and edits files and runs commands. Try [B1](tracks/cli/A1-cli-intro.en.md) on a computer in an app, editor or terminal (command-line interface, CLI).
+A **coding agent** reads and edits files and runs commands. In [B1](tracks/cli/A1-cli-intro.en.md), edit an offline, open-source expense tracker on your computer.
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters B1–B5</summary>
@@ -103,12 +103,12 @@ A **coding agent** reads and edits files and runs commands. Try [B1](tracks/cli/
 <table align="center">
 <thead><tr><th scope="col" width="31%">Chapter</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><a href="tracks/cli/A1-cli-intro.en.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>Change one line, then undo it</a></td><td><strong>Why can’t the command find the file?</strong><br>Let the assistant find the cause and fix that line.</td></tr>
-<tr><td><a href="tracks/cli/code-and-test.en.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>Change code, run tests</a></td><td><strong>Did the change break anything?</strong><br>The shopping list missed expired eggs. Fix it. Prove it with tests and Git.</td></tr>
-<tr><td><a href="tracks/cli/A2-cli-workflow.en.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>Save rules, make a Skill</a></td><td><strong>Do you have to repeat yourself?</strong><br>Save “run the tests” as a rule and your final check as a <strong>Skill</strong>.</td></tr>
-<tr><td><a href="stages/05-claude-code-ecosystem.en.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>Connect a tool</a></td><td><strong>Can it read recipes in another folder?</strong><br>Use a read-only <strong>MCP</strong> connection. Keep the diary out of its scope.</td></tr>
+<tr><td><a href="tracks/cli/A1-cli-intro.en.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>Edit the expense tracker</a></td><td><strong>How much of TWD 360 can I claim?</strong><br>Fix a typo and undo the edit. Add a claim total. Expect TWD 210 for the Stage 0 meals.</td></tr>
+<tr><td><a href="tracks/cli/A2-cli-workflow.en.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>Rules and Skills</a></td><td><strong>How do I record a TWD 100 refund?</strong><br>Enter -100. Save category rules and a Skill to check entries.</td></tr>
+<tr><td><a href="stages/05-claude-code-ecosystem.en.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>Import statements</a></td><td><strong>Type every entry?</strong><br>Preview and import a sample CSV statement. Optionally, read recipes via the Model Context Protocol (<strong>MCP</strong>) in read-only mode.</td></tr>
+<tr><td><a href="tracks/cli/code-and-test.en.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>Build a monthly report</a></td><td><strong>Does February add up?</strong><br>Check the report against the entries. Two assistants can split the work.</td></tr>
 <tr><td><a href="stages/harness-and-loop.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>Shared by B and C</strong><br>Boundaries, harness, and loop</a></td><td><strong>What can it do alone, and when should it ask?</strong><br>Adjust its settings.</td></tr>
-<tr><td><a href="tracks/cli/A3-cli-production.en.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>From request to merge</a></td><td><strong>How does a one-sentence request become a new version?</strong><br>Approve a plan, let GitHub test it, then decide whether to merge.</td></tr>
+<tr><td><a href="tracks/cli/A3-cli-production.en.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>Verify results</a></td><td><strong>Ready to share?</strong><br>Verify, back up and restore. Share the sample and license. GitHub is optional.</td></tr>
 </tbody>
 </table>
 </div>

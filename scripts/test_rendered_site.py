@@ -519,7 +519,7 @@ def test_diagram_caption_uses_rendered_fallback_locale(page_url: str, label: str
         ("stages/08-agent-interfaces", ".en", "Optional chapter — Agent Interfaces: Browser Use", "Browser Use"),
         ("stages/review-and-trim", ".en", "Shared by B and C — Your model got better", None),
         ("stages/02-prompt-engineering", "", "Stage 2 — 提示詞設計", None),
-        ("tracks/cli/A2-cli-workflow", ".en", "B3 — Reuse a rule", None),
+        ("tracks/cli/A2-cli-workflow", ".en", "B2 — Reuse a rule", None),
     ],
 )
 def test_chapter_heading_keeps_words_and_permalink(stem, suffix, title, subtitle):
@@ -591,15 +591,18 @@ def test_track_tabs_are_short_and_keep_the_full_name_as_a_tooltip():
     ("locale", "name"),
     [("zh-TW", None), ("en", "shopping-list.en.zip"), ("zh-Hans", "shopping-list.zh-Hans.zip")],
 )
-def test_translated_practice_kits_keep_their_source_name_when_saved(locale, name):
-    # The multilingual build serves every translated kit as shopping-list.zip.
-    link = '<a href="../../../examples/shopping-list/shopping-list.zip">kit</a>'
+@pytest.mark.parametrize("kit", ("shopping-list", "ledger"))
+def test_translated_practice_kits_keep_their_source_name_when_saved(locale, name, kit):
+    if name:
+        name = name.replace("shopping-list", kit)
+    # The multilingual build strips the locale suffix from the URL.
+    link = f'<a href="../../../examples/{kit}/{kit}.zip">kit</a>'
     other = '<a href="../examples/capstone/quotation-review/materials/en.zip">kit</a>'
     saved = hooks.name_kit_downloads(link + other, locale=locale)
     assert saved.endswith(other)
     assert (f'.zip" download="{name}">' in saved) if name else saved == link + other
     if name:
-        assert (ROOT / "examples/shopping-list" / name).is_file()
+        assert (ROOT / "examples" / kit / name).is_file()
 
 
 @pytest.mark.parametrize(
@@ -961,7 +964,7 @@ def test_a_long_lesson_opens_with_its_first_section_and_one_line_for_the_others(
 
 
 def test_the_shared_chapters_open_their_core_terms_and_exercises(tmp_path):
-    # All three tracks start with these four chapters. Everything else still waits for a tap.
+    # B3 also opens the core terms. Its optional filesystem lab stays collapsed.
     import markdown
     from mkdocs.config import load_config
 
@@ -981,7 +984,8 @@ def test_the_shared_chapters_open_their_core_terms_and_exercises(tmp_path):
             assert any(not opened for _, opened in sections[1:]), src
             for word in words:
                 found = [opened for title, opened in sections if re.search(word, title, re.I)]
-                assert found == [name != "05-claude-code-ecosystem"], (src, word, sections)
+                optional_lab = name == "05-claude-code-ecosystem" and word == words[1]
+                assert found == [not optional_lab], (src, word, sections)
 
 
 @pytest.mark.parametrize("body,opened", [
@@ -1170,7 +1174,7 @@ def test_the_back_link_on_the_examples_page_stays_on_the_home_page(src, url):
     ("練習 1：從 100 句話找出意思最接近的 5 句", "[練習 1]：<wbr>從 100~句話找出<wbr>意思最接近的 5~句"),
     ("練習 2：Few-Shot（給例子）", "[練習 2]：<wbr>[Few-Shot]<wbr>（給例子）"),
     ("Exercise 2 (Track C): Check first", "[Exercise 2] ([Track C]): Check first"),
-    ("B4 — 接工具", "B4~— 接工具"),
+    ("B3 — 接工具", "B3~— 接工具"),
     ("路線 A — 用 Personal Agent", "[路線 A]~— [用 Personal Agent]"),
     ("路線 A：用 Personal Agent", "[路線 A]：<wbr>[用 Personal Agent]"),
     ("反思（Reflexion / Self-Refine）", "反思<wbr>（Reflexion~/ [Self-Refine]）"),
@@ -1306,7 +1310,7 @@ def test_tracks_b_and_c_pass_through_the_shared_pages(prefix: str) -> None:
                                previous_page=None, next_page=None)
 
     b3, b4, b5 = (page(path) for path in (
-        "tracks/cli/A2-cli-workflow", "stages/05-claude-code-ecosystem", "tracks/cli/A3-cli-production"))
+        "stages/05-claude-code-ecosystem", "tracks/cli/code-and-test", "tracks/cli/A3-cli-production"))
     c3, c4 = page("stages/04-agent-frameworks"), page("stages/07-multi-agent-production")
     shared, second, security, project = (page(path) for path in (
         "stages/harness-and-loop", "stages/review-and-trim", "resources/agent-security", "CAPSTONE"))
@@ -1399,3 +1403,28 @@ def test_every_page_tells_the_search_its_language(tmp_path: Path, folder: str, l
     assert "settings of the theme are missing" in problems(good.replace('id="__config"', 'id="other"'))
     (site / "assets/javascripts/workers" / THEME_SEARCH).unlink()
     assert "search cannot start" in problems(good)
+
+
+@pytest.mark.parametrize("locale", ["en", "zh-Hans"])
+def test_ledger_guide_download_keeps_the_locale_on_the_readers_computer(locale):
+    link = '<a href="ledger.zip">Download</a>'
+    html = hooks.rewrite_local_html_links(
+        link, src_path=f"examples/ledger/README.{locale}.md",
+        page_url=f"{locale}/examples/ledger/")
+    assert 'href="ledger.zip"' in html
+    assert f'download="ledger.{locale}.zip"' in hooks.name_kit_downloads(html, locale=locale)
+
+
+@pytest.mark.parametrize("locale", ["zh-TW", "zh-Hans", "en"])
+def test_ledger_opens_the_project_not_the_optional_programming_labs(locale):
+    blocks = "<p>Instructions.</p>" * 14
+    html = (
+        "<h2>Goals</h2><p>Start here.</p><h2>Open a folder</h2>" + blocks
+        + '<h3>Warm-up</h3>' + blocks + '<a id="ledger-b1"></a><h3>Build</h3>' + blocks
+        + '<a id="ledger-options"></a><h2>Other project</h2>' + blocks
+        + '<h2>🎯 Projects</h2>' + blocks + '<h2>✅ Check</h2>' + blocks
+    )
+    result = hooks.fold_sections(html, locale=locale)
+    assert 'class="aaz-fold aaz-fold--3"' not in result
+    states = re.findall(r'<details class="aaz-fold aaz-fold--2"( open)?>', result)
+    assert states == [" open", " open", "", " open", " open"]

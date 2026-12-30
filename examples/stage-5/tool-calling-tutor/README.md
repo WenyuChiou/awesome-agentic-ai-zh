@@ -6,7 +6,7 @@
 
 > 你問台北幾度，模型卻沒查天氣就回答了？先照下方步驟安裝助教，再到 Claude Code 輸入 `/tool-calling-tutor`，告訴它你看到了什麼。
 
-對應 [C1 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md)，也可以在 [B4](../../../stages/05-claude-code-ecosystem.md) 的 5.3 節學怎麼寫自己的 Skill。
+對應 [C1 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md)，也可以在 [B3](../../../stages/05-claude-code-ecosystem.md) 的 5.3 節學怎麼寫自己的 Skill。
 
 ## 為什麼這個 skill 存在
 
@@ -144,7 +144,7 @@ python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 
 - **換成你習慣的說法**：在 SKILL.md 最上面的 `description` 加上你常用的句子，它會比較容易被叫出來。
 - **記下你碰到的怪狀況**：在 `references/` 的 debug-flowchart 裡新增一節。
-- **改成你的版本**：這個 Skill 就是 B4 5.3 的示範，歡迎複製一份來改。
+- **改成你的版本**：這個 Skill 就是 B3 5.3 的示範，歡迎複製一份來改。
 
 <details markdown="1">
 <summary>目前來源</summary>

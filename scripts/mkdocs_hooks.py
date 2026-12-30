@@ -356,6 +356,7 @@ def _resolve_source_target(src_path: str, href_path: str) -> str:
 
 
 _HOW_TO_USE = re.compile(r"docs/HOW_TO_USE(?:\.en|\.zh-Hans)?\.md")
+_LOCALIZED_KIT_DIRS = ("examples/shopping-list/", "examples/ledger/")
 
 
 def _is_public_markdown(path: str) -> bool:
@@ -456,7 +457,7 @@ def rewrite_local_html_links(
         elif (
             source_locale != "zh-TW"
             and repo_target.is_file()
-            and target.startswith("examples/shopping-list/")
+            and target.startswith(_LOCALIZED_KIT_DIRS)
             and repo_target.suffix == ".zip"
         ):
             # Each language has its own kit, and MkDocs already points this link at it.
@@ -464,7 +465,7 @@ def rewrite_local_html_links(
             return match.group(0)
         elif (
             repo_target.is_file()
-            and target.startswith(("examples/capstone/quotation-review/", "examples/shopping-list/"))
+            and target.startswith(("examples/capstone/quotation-review/", *_LOCALIZED_KIT_DIRS))
             and repo_target.suffix in {".zip", ".txt"}
         ):
             # These lesson downloads ship once at the root of the multilingual
@@ -733,7 +734,7 @@ def on_nav(nav, *, config, files):
         for page, titles in zip(shared, _SHARED_BC_TITLES.values(), strict=True)
     ]
     for before, after in (
-        ("05-claude-code-ecosystem", "A3-cli-production"),
+        ("code-and-test", "A3-cli-production"),
         ("04-agent-frameworks", "07-multi-agent-production"),
     ):
         if before not in pages or after not in pages:
@@ -832,13 +833,14 @@ def _role_title(match: re.Match) -> str:
 def name_kit_downloads(html: str, *, locale: str) -> str:
     """Save a translated practice kit under the name its lesson tells readers to keep.
 
-    The multilingual build serves shopping-list.en.zip as en/…/shopping-list.zip.
+    MkDocs serves translated ZIPs under a locale prefix and drops the locale
+    from the file name. A kit linked from its own README has no directory prefix.
     """
     if locale == "zh-TW":
         return html
     return re.sub(
-        r'(<a href="(?:[^"]*/)?shopping-list/shopping-list\.zip")',
-        rf'\1 download="shopping-list.{locale}.zip"',
+        r'(<a href="(?:[^":]*/)?(shopping-list|ledger)\.zip")',
+        rf'\1 download="\2.{locale}.zip"',
         html,
     )
 
@@ -1132,9 +1134,9 @@ def on_page_content(html: str, *, page, config, files) -> str:
             )
         if stem in {
             "tracks/cli/A1-cli-intro",
-            "tracks/cli/code-and-test",
             "tracks/cli/A2-cli-workflow",
             "stages/05-claude-code-ecosystem",
+            "tracks/cli/code-and-test",
             "stages/harness-and-loop",
             "stages/review-and-trim",
             "tracks/cli/A3-cli-production",
@@ -1383,16 +1385,25 @@ def fold_sections(content: str, *, locale: str, foundation: bool = False, contin
     )
     # In the learning guide, leave the no-code examples visible up to Track C.
     guide_intro = 'class="aaz-quick-guide"' in opening
+    # The five ledger lessons share a hands-on path. Keep every step on that path
+    # accessible without opening nested boxes. The separate labs retain normal folding.
+    ledger = bool(re.search(r'id="ledger-b[1-5]"', page))
+    on_path = ledger
     folds = []
     for index, (title, body) in enumerate(sections):
+        if 'id="ledger-options"' in title:
+            on_path = False
+        readable = continuous or on_path or (
+            ledger and any(marker in title for marker in ("🎯", "✅", "📚"))
+        )
         if guide_intro and f'id="{_GUIDE_FRAGMENTS[locale][-1]}"' in title:
             guide_intro = False
         opened = (
-            continuous or guide_intro or index == 0 or bool(_SAFETY_HEADING.search(title)) or _holds_little(body)
+            readable or guide_intro or index == 0 or bool(_SAFETY_HEADING.search(title)) or _holds_little(body)
             or _everyone_needs(title, foundation=foundation)
         )
         folds.append(_folded(
-            title, body if continuous else _fold_steps(body), level=2, opened=opened, hinted=bool(landing),
+            title, body if readable else _fold_steps(body), level=2, opened=opened, hinted=bool(landing),
             # A list of core terms is not a list of exercises, and its title already says what it holds.
             steps="" if opened or landing or _TERMS_HEADING.search(title) else _preview(body, locale=locale),
         ))

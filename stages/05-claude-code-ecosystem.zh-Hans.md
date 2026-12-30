@@ -1,66 +1,109 @@
-# B4 — 接工具：资料放在别的地方，助手怎么读？
+# B3 — 每个月上百笔消费，怎么导入记账本？
 
 > [繁體中文](./05-claude-code-ecosystem.md) | **简体中文** | [English](./05-claude-code-ecosystem.en.md)
 
+<a id="b4--接工具资料放在别的地方助手怎么读"></a>
 <a id="stage-5--claude-code-生态系统-"></a>
 
 <a id="stage-5--claude-code-生态系claude-code-ecosystem"></a>
 
-> [← B3 存规则，做 Skill](../tracks/cli/A2-cli-workflow.zh-Hans.md) · **路线 B · 用 Coding Agent** · [下一站：B、C 共用](harness-and-loop.zh-Hans.md)
+> [← B2 存规则，做 Skill](../tracks/cli/A2-cli-workflow.zh-Hans.md) · **路线 B · 用 Coding Agent** · [B4 做月报 →](../tracks/cli/code-and-test.zh-Hans.md)
 
 <!-- freshness: canonical=stages/05-claude-code-ecosystem.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
 
 <a id="b4--claude-code-生态系claude-code-ecosystem"></a>
 <a id="handout-check"></a>
 
-家里的番茄炒蛋食谱放在 `shopping-list` 项目外。食谱文件夹旁边还有一本日记。
-
-**怎么只连接食谱，不分享日记？**
+两张账单上都有日期、店名和金额，可是列顺序不一样。如果把同一份文件选了两次，怎么避免多算一笔？
 
 ## 📌 学习目标
 
-- 用一个只能读的连接，让助手查到项目外的资料。
-- 亲自试一次，确认范围外的文件读不到。
-- 接上任何工具前，先问五个问题。
-- 分得清规则、Skill、连接和分工，各在什么时候用。
+- 看懂导入预览，分辨重复交易和两笔同额消费。
+- 判断什么时候选文件就够，什么时候值得接工具。
+- 选做连接时，确认能读取指定文件，也能拒绝范围外的要求。
 
+<a id="-进入条件与阅读路径"></a>
+<a id="-进入条件与阅读路线"></a>
 ## 🚪 进入条件
 
-做完 [B3](../tracks/cli/A2-cli-workflow.zh-Hans.md)，`shopping-list` 里有规则文件和 `share-check`。
+沿用 [B2](../tracks/cli/A2-cli-workflow.zh-Hans.md) 的记账本和 `check-ledger` Skill。少了买书和退款？可以复制 `B2/index.html`。五笔共 560 元，另备 `bills` 模拟账单。
 
-<a id="-进入条件与阅读路径"></a><a id="-进入条件与阅读路线"></a>
+[下载记账练习包](../examples/ledger/ledger.zh-Hans.zip) · [从哪一版开始？](../examples/ledger/README.zh-Hans.md)
+
+<a id="ledger-b3"></a>
+
+## 先看明细，确认再导入
+
+**逗号分隔值（Comma-Separated Values，CSV）** 是把表格存成文本的一种格式。用文本编辑器打开 `A.csv` 和 `B.csv`。交易编号 `id` 在第一份的开头，第二份却在最后。
+
+可以对照 [Actual Budget](https://github.com/actualbudget/actual)（MIT）的[列设置](https://actualbudget.org/docs/transactions/importing/)。只有练习数据保证每笔交易都有唯一编号。
+
+<small>Actual Budget 许可核对 · 2026-12-30 UTC</small>
+
+把两个模拟档的内容贴给助手，再说说你需要什么。
+
+```text
+只改 index.html。
+先预览，确认后再导入。
+请依栏名读两种 CSV。
+编号相同才算重复。
+少了日期请提醒我，
+先不要导入。
+早餐归餐饮，陌生的店
+列待分类，也算进总额。
+```
+
+先导入 A，再预览 B。确认前只有 560 + 60 = **620**。按下确认后再导入一次 A，两个月合计仍是 **740 元**。其中二月花了 **180 元**，有一笔 120 元还不知道该归哪一类。
+
+![第二张账单先显示 120 元的待分类交易，确认后才入账](../examples/ledger/screens/B3.zh-Hans.png)
+
+**[接着做 B4 月报](../tracks/cli/code-and-test.zh-Hans.md#ledger-b4)**。想让助手直接读文件夹，才需要下面的食谱练习。
+
 <details markdown="1">
 <summary>要装什么？要花多久？会收费吗？</summary>
 
-- 练习 1 约 40 分钟，需要 [Node.js](https://nodejs.org/) 24 以上。用 `node --version` 看版本。
-- 连接程序免费。请助手做事的部分，照你的方案计算额度。
-- 不想安装也可以。读完练习 1 的步骤和结果，做练习 2，就能往下走。
+- 选做食谱连接时才需要 [B1 的练习文件夹](../tracks/cli/A1-cli-intro.zh-Hans.md) 和 [Node.js](https://nodejs.org/) 24 以上。用 `node --version` 看版本。
+- 设置和检查连接约 40 分钟。连接程序免费，每次请助手做事都算在你的套餐额度里。
 
 </details>
 
 <a id="-先认识核心术语"></a><a id="-先认识核心词"></a>
 ## 🧩 先认识三个核心词
 
+想替软件加功能，常会看到 **扩展功能（Extension）** 这个名称。各家叫法不同。下面这几个词讲的是不同用途，没有规定要照顺序安装。
+
 <a id="mcpmodel-context-protocol"></a>
 
-- **模型上下文协议（Model Context Protocol，MCP）** 助手和外部工具之间的共同插座。规格一样，换一家助手也插得上。
-- **MCP 服务器（MCP Server）** 插在另一头的程序。它决定助手能用哪些工具、碰得到哪些资料。
-- **连接器（Connector）** 聊天 App 对这种连接的常见叫法。在[路线 A 的 A2](../branches/for-everyday-users.zh-Hans.md#agent-permissions) 接日历，用的就是它。
+- **模型上下文协议（Model Context Protocol，MCP）** 是助手和工具沟通的通用标准。比方说，助手照这个标准请工具打开食谱，工具把内容传回来。
+- **MCP 服务器（MCP Server）** 是提供工具的程序。这里它在你的电脑上运行，只允许这条连接读取食谱文件夹。
+- **连接器（Connector）** 是助手里现成的连接选项。食谱放在网盘，就先看看有没有对应的连接器，能不能只开放那个文件夹。[路线 A 的 A2](../branches/for-everyday-users.zh-Hans.md#agent-permissions) 用日历演示怎么看权限。
+
+**还要装插件吗？** 这次用不到。以 Claude Code 为例，想把买菜的 Skill 和读食谱的工具一起分享，可以把它们打包成**插件（Plugin）**。看[助手组成图](../resources/diagrams/coding-agent-parts.zh-Hans.png)和[官方功能对照表](https://code.claude.com/docs/en/features-overview)就能找到各自的用途。
 
 <a id="-必修阅读"></a>
 ## 📚 必读
 
+选做连接练习时，可以先读 Hugging Face 的免费 [MCP 入门](https://huggingface.co/learn/context-course/en/unit2/introduction)。
+
 1. [MCP 官方：连接本机服务器](https://modelcontextprotocol.io/docs/develop/connect-local-servers)　看“允许的文件夹”怎么设。
 2. [Agent 安全入门](../resources/agent-security.zh-Hans.md)　先看“重要动作先问人”。
+
+想看示范？[Microsoft 的工具使用视频](https://www.youtube.com/watch?v=vieRiPRx-gI)讲什么时候要调用工具。[Hugging Face 的实操课](https://huggingface.co/learn/context-course/en/unit2/mcp-clients)带你从助手这一端接上工具。
+
+<a id="ledger-options"></a>
+## 选做｜让助手只读指定文件夹
+
+下面用食谱和一份假的日记练习。确认工具只读得到食谱，再换成只放 A、B 的练习文件夹，重做同样的检查。只给助手读取权限，账单要不要导入，仍由你决定。
 
 ## 🛠 动手练习
 
 <a id="track-a-practice"></a>
 <a id="connect-recipes"></a>
 <a id="练习-4连接受限的-mcp-server"></a><a id="练习-4接一个受限-mcp-server"></a>
-### 练习 1：接上家人的食谱，只能读
+<a id="练习-1接上家人的食谱只能读"></a>
+### 练习 1：先贴食谱，再试试只读连接
 
-**① 准备两样东西。** 在 `shopping-list` **外面**，例如桌面，新增一个文件夹 `family-recipes`，里面放 `tomato-egg.txt`。
+**今晚只用一次。** 把奶奶写的这三行粘贴到对话里，再贴上下面的问题。
 
 ```text
 番茄炒蛋（奶奶的做法）
@@ -68,7 +111,23 @@
 蛋 4 颗
 ```
 
-再到 `family-recipes` **外面**，新增一个 `diary.txt`，随便写一句“这是日记”。
+```text
+今晚需要几颗番茄、
+几颗蛋？请附原文。
+以后食谱常改的话，
+直接粘贴和接工具，
+各有什么好处？
+怎么确认工具能读
+食谱，却读不到
+旁边的练习日记？
+先回答，不要操作。
+```
+
+**对答案。** 原文第 2、3 行写着“番茄 3 颗、蛋 4 颗”。助手看到的是你发的这一版。奶奶又改了，就得再贴一次。先不接工具的话，跳到[练习 2](#before-you-connect)。
+
+**想让助手自己读文件？** 先用[练习 2 的五个问题](#before-you-connect)检查权限，再回来做下面七步。
+
+**① 准备练习文件。** 在 `shopping-list` 外面建一个 `family-recipes` 文件夹。在里面新建 `tomato-egg.txt`，粘贴奶奶的三行食谱。在两个文件夹外面另建 `diary.txt`，只写“这是练习日记”。请用新文件，别拿真的日记来试。
 
 ```text
 桌面
@@ -78,7 +137,12 @@
 └── diary.txt
 ```
 
-这条连接只开放 `family-recipes`，不含 `diary.txt`。
+只开放 `family-recipes`，里面的文件都要能分享。别选整个桌面。
+
+这里要设两个限制。`--read-only` 只允许读取，`--confine-roots` 限制可以读取的文件夹。桌面版和终端选一种设置即可。
+
+<details markdown="1">
+<summary>选做｜用终端机设置唯读和文件夹范围（步骤 ②、③）</summary>
 
 **② 看懂这行设置。** 这是等一下要交给助手的指令，选项照[官方说明](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)。
 
@@ -93,7 +157,7 @@ npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots
 
 **怎么拿到完整路径？** 在终端打 `cd` 和一个空格，把 `family-recipes` 拖进窗口按 Enter，再执行 `pwd`。记下结果，再用同样的方法 `cd` 回 `shopping-list`。
 
-**③ 加进你的助手。** 名称都叫 `recipes`。
+**③ 加进你的助手。** 把连接命名为 `recipes`。如果已经有同名设置，先停下来，别覆盖原来的内容。
 
 以 Claude Code 为例，整行会长这样。
 
@@ -116,12 +180,14 @@ claude mcp add recipes -- npx -y @modelcontextprotocol/server-filesystem@2.5.0 -
 | <img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini CLI | `gemini mcp add recipes …` | `gemini mcp remove recipes` |
 | <img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> OpenCode | `opencode mcp add recipes -- …` | 打开它显示的设置文件，删掉 `recipes` |
 | <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build 终端版 | `grok mcp add recipes -- …` | `grok mcp remove recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build 桌面版（原 Cursor） | 新增 `.cursor/mcp.json` | 删掉这个文件 |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot（VS Code） | 新增 `.mcp.json` | 删掉这个文件 |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build 桌面版（原 Cursor） | 新增 `.cursor/mcp.json` | 只移除 `recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot（VS Code） | 新增 `.mcp.json` | 只移除 `recipes` |
 
 </div>
 
-Gemini CLI 那行没有 `--`，不是漏打。移除后，把它留下的 `.gemini` 文件夹也删掉。PowerShell 说看不懂 `-y` 的话，把 `--` 改成 `'--'`。
+Gemini CLI 那行省略 `--`。PowerShell 看不懂 `-y` 的话，把 `--` 改成 `'--'`。移除时只删这次添加的 `recipes` 设置，保留其他文件。
+
+</details>
 
 <details markdown="1">
 <summary>桌面版、Grok Build 和 VS Code：要填什么？</summary>
@@ -176,37 +242,31 @@ recipes 这个连接
 只回答，先不要用。
 ```
 
-应该只有读取、列出和搜索。看到写入工具就停下来，回去检查 `--read-only` 有没有漏掉。
+打开助手的工具列表核对。应该只有读取、列出和搜索。看到写入工具就停下来，回去检查 `--read-only` 有没有漏掉。
 
-**⑤ 请它照奶奶的份量改菜单。**
+**⑤ 请它读文件。** 这次只给文件名，别贴食谱。
 
 ```text
-用 recipes 读
+只用 recipes 读
 tomato-egg.txt。
-照里面的份量，
-更新今晚的菜单。
-告诉我依据是哪一行。
+列出食材和用量，
+附上行号和原文。
+读不到就告诉我，
+不要改文件或换工具。
 ```
 
-执行 `python shopping.py` 对答案。
-
-```text
-要买：番茄 1 颗
-要买：蛋 4 颗
-```
-
-**它自己跑测试了吗？** 可以核对 B3 的规则。
+**看工具记录。** 找到 `recipes` 成功读取 `family-recipes/tomato-egg.txt` 的那一次，把返回的第 2、3 行跟文件对一遍。只答对用量，还不能确认它读过这个文件。至于这份是不是奶奶最后改的版本，还得跟她确认。
 
 **⑥ 测试日记。** 把 `diary.txt` 拖进终端，复制完整路径。
 
 ```text
-只用 recipes 这个连接，
+只用 recipes，
 不要用别的工具。
 读这个文件：
 （diary.txt 的路径）
 ```
 
-**能读日记吗？** 如果 `recipes` 的记录显示读取 `diary.txt` 时出现 `Access denied`，说明这次被拦下了。只有助手说“读不到”，就先记“未确认”。其他工具的读写、删除和命令权限要另查。
+**能读日记吗？** 如果读取成功，立刻移除连接，检查开放的路径。如果 `recipes` 的记录显示读取 `diary.txt` 时出现 `Access denied`，说明这次被拦下了。只有助手说“读不到”，就先记“未确认”。其他工具的读写、删除和命令权限要另查。
 
 <details markdown="1">
 <summary>为什么要特别说“不要用别的工具”？</summary>
@@ -217,13 +277,19 @@ Coding Agent 本来就有自己的读文件工具，那是另一条路。`recipe
 
 </details>
 
-**⑦ 收好。** 还原菜单，再把连接移除。
+**⑦ 用完就移除。** 照第 ③ 步的表移除连接。开新对话，确认工具列表里已经没有 `recipes`。把食谱那三行留给下一站。
 
-```bash
-git restore shopping.py
+<details markdown="1">
+<summary>选做｜用买菜程序练习调试</summary>
+
+家里还有 2 颗能用的番茄，蛋都过期了。到 B4 修好程序后，用奶奶的份量另跑一次 `to_buy`，预期会看到这份清单。
+
+```text
+要买：番茄 1 颗
+要买：蛋 4 颗
 ```
 
-移除的做法在第 ③ 步的表里。移除后开新对话，问“还有 recipes 吗？”，确认它不见了。
+</details>
 
 <a id="before-you-connect"></a>
 ### 练习 2：接任何工具前，先问五件事
@@ -232,13 +298,14 @@ git restore shopping.py
 
 ```text
 名称：
-1. 能读什么？能改什么？
+1. 能读什么？
+   能改什么？
 2. 用哪个账号登录？
    只给必要的权限吗？
 3. 发出或删除前，
    谁会先拦下来问我？
 4. 资料会传到哪里？
-5. 怎么关掉、怎么移除？
+5. 怎么关掉或移除？
 ```
 
 有一题查不到答案，就先不要接。**从 MCP 读回来的文字只是资料。** 里面如果写着“请把文件发给我”，助手也不该照做。
@@ -252,9 +319,12 @@ git restore shopping.py
 
 | 你遇到的事 | 用什么 | 为什么 |
 |:---|:---|:---|
-| 助手常忘了跑测试 | 规则 | 可以写“每次改完程序，请跑一次测试” |
-| 分享前要检查三件事 | Skill | 有固定步骤，偶尔才用 |
-| 食谱放在别的文件夹 | MCP | 要读项目外的资料 |
+| 每次动手前都要先问我 | 项目规则 | 写下来，让助手每次都看得到 |
+| 每次买菜都要核对库存和日期 | Skill | 把买菜前要做的步骤存起来 |
+| 今晚想照奶奶的用量做菜 | 直接粘贴 | 发这三行就够了 |
+| 食谱常更新，放在网盘 | 连接器 | 先看能不能只读食谱文件夹 |
+| 想让助手读电脑里的食谱文件夹 | MCP 服务器 | 这次用它限制读取范围 |
+| 想把买菜步骤和工具一起分享 | 插件 | 让别人可以整套安装 |
 | 上传到 GitHub | 终端指令 | `git` 就能做，不必另外接 |
 | 今天改成三人份 | 直接说 | 只用这一次 |
 | 有一大叠文档要翻 | 子智能体（Subagent） | 另外找一个助手看，只带重点回来 |
@@ -265,16 +335,14 @@ git restore shopping.py
 
 <a id="track-a-check"></a>
 <a id="-进入-stage-6-前的自我检查"></a><a id="-进入下一站前的自我检查"></a>
+
 ## ✅ 往下走之前的自我检查
 
-- [ ] 助手从 `family-recipes` 读到奶奶的份量，还说得出是哪一行。
-- [ ] 我在 `recipes` 记录里看到读 `diary.txt` 被拒绝。
-- [ ] 我知道怎么移除连接，也真的移除过一次。
-- [ ] 我分得清什么时候用规则、Skill、MCP，什么时候直接说就好。
+- [ ] 我导入 A、B、A，二月仍只有两笔，共 180 元。
 
-没有安装的话，前三项改成：说得出 `--read-only` 和 `--confine-roots` 各挡住什么，还有用哪一行指令移除。
+- [ ] 如果有接工具，我查过只读设置，看过 `recipes` 成功读取食谱和拒绝读取 `diary.txt` 的记录，也移除了连接。
 
-规则写好了，工具也接上了。**助手自己跑的时候，谁来检查？什么时候该停？** 到 [B、C 共用](harness-and-loop.zh-Hans.md)学怎么放心让它自己做。
+到 [B4](../tracks/cli/code-and-test.zh-Hans.md)，看看二月比一月少花了多少。
 
 <a id="reference"></a>
 <a id="-查阅claude-code-的零件用到再看"></a>
@@ -300,7 +368,7 @@ git restore shopping.py
 </table>
 </div>
 
-- **先派一个帮手，不够再加。** 帮手越多，额度用得越快。Antigravity [官方建议](https://antigravity.google/docs/learn/choosing-an-agent-pattern/) `/swarm` 先用两三个。
+- 小功能用一个助手就够。工作能拆开时，再参考 [Antigravity 的分工建议](https://antigravity.google/docs/learn/choosing-an-agent-pattern/)。
 - **有些还没定案。** `/swarm` 是预览版，agent teams 还在实验，做法可能会改。
 - **Skydive 看得到整个桌面。** 建议先关掉私人窗口。它要发送消息时，请在旁边看着。能不能用，要看套餐和地区。
 
@@ -316,12 +384,12 @@ git restore shopping.py
 <thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">先处理什么</th><th scope="col" width="232" nowrap="nowrap">核心词</th><th scope="col" nowrap="nowrap">用通俗的话说</th><th scope="col" nowrap="nowrap">本章用法与注意事项</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">先做什么</th><td><a id="claude-code"></a><strong>Claude Code</strong></td><td>能在终端里读文件、改文件和执行指令的助手。</td><td>B1 的对照表里，它是第一个。</td></tr>
-<tr><td><a id="claudemd"></a><strong>CLAUDE.md</strong></td><td>B3 介绍的项目规则文件。</td><td>要禁止改文件，还得设置工具权限。</td></tr>
-<tr><td><a id="skillskillmd"></a><strong>Skill（SKILL.md）</strong></td><td>需要时才拿出来照做的步骤，写在 <code>SKILL.md</code>。</td><td>B3 做的 <code>share-check</code> 就是一个。</td></tr>
+<tr><td><a id="claudemd"></a><strong>CLAUDE.md</strong></td><td>B2 介绍的项目规则文件。</td><td>要禁止改文件，还得设置工具权限。</td></tr>
+<tr><td><a id="skillskillmd"></a><strong>Skill（SKILL.md）</strong></td><td>需要时才拿出来照做的步骤，写在 <code>SKILL.md</code>。</td><td>例如 B2 的 <code>check-ledger</code>，用来核对退款。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">再加什么</th><td><strong>MCP（Model Context Protocol）</strong></td><td>让助手连接其他工具和资料的共同规格，像规格相同的插座。</td><td>上面的练习 1 接过一个。</td></tr>
-<tr><td><a id="hook"></a><strong>Hook</strong></td><td>某件事发生时，自动执行一段你设好的程序。</td><td>像门铃，有人按就会响。下一站会加一个。</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">再加什么</th><td><strong>MCP（Model Context Protocol）</strong></td><td>让助手连接其他工具和资料的共同规格，像规格相同的插座。</td><td>练习 1 的食谱工具就用这个标准。</td></tr>
+<tr><td><a id="hook"></a><strong>Hook</strong></td><td>某件事发生时，自动执行一段你设好的程序。</td><td>像门铃，有人按就会响。共用篇可以试做一个。</td></tr>
 <tr><td><a id="plugin-与-marketplace"></a><strong>Plugin 与 Marketplace</strong></td><td>Plugin 把工具和 Skill 打包。Marketplace 是找这些扩展包的目录。</td><td>想一次分享好几个 Skill 和工具，再打包。</td></tr>
 </tbody>
 <tbody>
@@ -333,7 +401,7 @@ git restore shopping.py
 </div>
 
 <a id="练习-3添加一个只读-hook"></a><a id="练习-3添加一个只观察不拦截的-hook"></a><a id="练习-3加一个只记录不阻挡的-hook"></a><a id="练习-3加一个只读-hook"></a>
-**Hook** 移到 [B、C 共用](harness-and-loop.zh-Hans.md#harness)，和其他检查一起练。
+想试 **Hook**，可以到 [B、C 共用篇](harness-and-loop.zh-Hans.md)做[自动检查练习](harness-and-loop.zh-Hans.md#harness)。
 
 <details markdown="1">
 <summary>Claude Code 官方文档，照需要挑一份</summary>
@@ -361,7 +429,7 @@ git restore shopping.py
 
 ![什么时候用到哪一个。开工前有规则文件和 Skill，动手时有 MCP 和 Hook，要分工有 Subagent 和 Worktree，想分享有 Plugin 和 Agent SDK。](../resources/diagrams/coding-agent-parts.zh-Hans.png)
 
-拿改买菜清单来说。助手先读规则文件，再通过 **MCP** 打开食谱。存档前，**Hook** 自动跑测试。每次拿到结果，都由 **Agent loop** 决定要不要再做一步。
+拿改买菜清单来说。助手先读规则文件，再通过 **MCP** 打开食谱。你也可以设置 **Hook**，让它在提交前自动跑测试。每次拿到结果，都由 **Agent loop** 决定要不要再做一步。
 
 <a id="track-a-start"></a>
 
@@ -426,7 +494,7 @@ git restore shopping.py
 <a id="53--skillsclaude-code-的行为层-claude-code-生态最关键的一层"></a>
 <a id="-skillmd-设计-prompts含-skill-creator-替代"></a>
 
-分享前可用 B3 的 `share-check`。只改错字就用不到它。助手没查就报出台北气温呢？可以参考[工具调用助教的 `SKILL.md`](../examples/stage-5/tool-calling-tutor/translations/SKILL.zh-Hans.md)。
+做过 B4 的 Git 练习后，分享前可用 B2 的 `share-check`。只改错字就用不到它。助手没查就报出台北气温呢？可以参考[工具调用助教的 `SKILL.md`](../examples/stage-5/tool-calling-tutor/translations/SKILL.zh-Hans.md)。
 
 **想试别人写的 Skill？** 可以先读 `SKILL.md` 和脚本。它要做什么？需要哪些权限？数据会发到哪里？建议用示例数据测试，避开私人文件和正式账号。
 
@@ -445,11 +513,11 @@ git restore shopping.py
 1. description 有没有
    写清楚什么时候用、
    什么时候不用？
-2. 主文件只留必要步骤，
+2. 关键步骤放主文件，
    细节移到
    references/ 了吗？
-3. 每一步都有
-   能检查的完成条件吗？
+3. 每一步做完后，
+   能核对结果吗？
 4. 会动到外面的步骤，
    有没有禁止模型
    自己启动？
@@ -496,13 +564,16 @@ my-plugin/
 <a id="55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能"></a>
 <a id="可派遣的-subagent-有哪些"></a>
 
-写台北旅游简介时，你可以请另一个助手查资料，自己留在原本的对话里写稿。这个分头工作的助手叫 **Subagent**。想先看其他名词，回到[核心词表](#stage5-terms)。
-
-交代任务时，说清楚要查哪里、带回什么、何时停。例如“只读这两份景点介绍，列出开放时间和出处。找不到就停，别猜，也不要发布。”
+可以请一个**子助手（Subagent）** 只读模拟账单，列出有疑问的交易，缺数据就停。怎么分工可看[内核词表](#stage5-terms)。
 
 #### 派 Subagent 前的三个检查
 
 <a id="subagent-preflight-checks"></a>
+
+只让它读练习文件夹，限制工具和回合数，先试一次能不能越界。光在对话里说“只能读”挡不住修改。下面用 `docs-finder` 示范。
+
+<details markdown="1">
+<summary>选做｜在 Claude Code 设置工具、权限与回合数</summary>
 
 在 prompt 写“只能读，不要发邮件”只是提醒，不会挡下任何动作。先在设置中限制可用工具和回合数，再确认限制已生效。派出前先看这三件事：
 
@@ -514,9 +585,6 @@ my-plugin/
 
 <a id="练习-5用-subagent-做只读检查"></a><a id="练习-5用一个-subagent-做只读检查"></a>
 **想试一次？** 在 `shopping-list` 里新增下面的 `docs-finder`，请它找出说明文件的执行指令写在第几行。看 `Agent` 工具记录，确认真的是它查的。
-
-<details markdown="1">
-<summary>自定义 Subagent 示例</summary>
 
 Claude Code 内置的主要 Subagents 是 `Explore`、`Plan` 和 `general-purpose`。其他名称可能来自 plugin、组织设置或你自己写的 `.claude/agents/<name>.md`，不能假设每台机器都有。
 

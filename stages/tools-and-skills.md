@@ -247,7 +247,7 @@ description: >-
 想用手機辦事、請助手改檔案，還是自己寫程式？選一件你想做的事就好。
 
 - **[路線 A · 用 Personal Agent](../branches/for-everyday-users.md)**　用手機就能練，約 2 週。客戶想改期，你可以查空檔、核對費用，再把回信的步驟存成 Skill。
-- **[路線 B · 用 Coding Agent](../tracks/cli/A1-cli-intro.md)**　要用電腦，不用先會寫程式，約 8–10 週。請助手改檔、跑測試、接工具。最後把一個需求做到可以合併。
+- **[路線 B · 用 Coding Agent](../tracks/cli/A1-cli-intro.md)** 電腦練習，約 8–10 週。從改買菜清單的錯字到做記帳月報，不用先會寫程式。
 - **[路線 C · 自己做 Agent](03-tool-use-and-hello-agent.md)**　要用電腦，也要寫 Python，約 16–22 週。自己決定每一步何時跑、何時停。第一次寫程式，建議先看[開發前準備](../resources/first-python.md#developer-tools)。
 
 週數以每週 5–8 小時計算，包含前面四章。還沒想好的話，建議先走 A，不用安裝任何東西。

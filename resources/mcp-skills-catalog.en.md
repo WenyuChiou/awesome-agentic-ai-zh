@@ -10,7 +10,7 @@
 2. Start with an officially hosted service or reference implementation. Check who maintains it, what the license allows and which permissions it needs.
 3. Use test data and grant only the read-only access you need. Require human approval before writing, sending or deleting data.
 
-See how an assistant follows a Skill to draft a rescheduling email in [A3](../branches/for-everyday-users.en.md#make-a-skill). To practice connecting a tool, follow the [B4 example](../stages/05-claude-code-ecosystem.en.md). For installation and testing, use the instructions for the project you choose.
+See how an assistant follows a Skill to draft a rescheduling email in [A3](../branches/for-everyday-users.en.md#make-a-skill). To practice connecting a tool, follow the [B3 example](../stages/05-claude-code-ecosystem.en.md). For installation and testing, use the instructions for the project you choose.
 
 ## 🧩 Five terms to separate first
 
@@ -427,7 +427,7 @@ Collaboration tools may create issues, update PRs, or send messages; keep human 
 
 **What it does**: GitHub's official MCP — issues / PRs / repos / Actions / Codespaces.
 **Audience**: GitHub users who need to look up repositories, organize issues, or assist with PR review.
-**Notes**: prefer OAuth or a least-privilege token. Keep human approval before creating an issue, changing a PR, or triggering a workflow. To practice connecting an MCP server first, start with [B4 on Track B](../stages/05-claude-code-ecosystem.en.md).
+**Notes**: prefer OAuth or a least-privilege token. Keep human approval before creating an issue, changing a PR, or triggering a workflow. To practice connecting an MCP server first, start with [B3 on Track B](../stages/05-claude-code-ecosystem.en.md).
 
 ### [sooperset/mcp-atlassian](https://github.com/sooperset/mcp-atlassian) ⭐⭐⭐⭐⭐
 
@@ -1327,7 +1327,7 @@ Research Skills can organize literature and writing workflows; the researcher re
 
 **What it does**: Uses a set of research Skills to cover literature triage, research design, project context, manuscript writing, and multi-AI delegation, distributed through a marketplace.
 **Audience**: grad students / postdocs wanting a complete "research workflow" skill set in one drop.
-**Notes**: marketplace format, aligns with the plugin/marketplace concept taught in 5.4 of B4.
+**Notes**: marketplace format, aligns with the plugin/marketplace concept taught in 5.4 of B3.
 
 ### [WenyuChiou/academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills) ⭐⭐⭐
 

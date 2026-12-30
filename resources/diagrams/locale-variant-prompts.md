@@ -25,7 +25,7 @@ node scripts/build-lesson-diagrams.cjs
 | `model-lifecycle-to-agent` | Stage 1、模型訓練指南 | 模型怎麼學會，又怎麼幫你做事 |
 | `prompt-engineering-map` | Stage 2 | 交代哪四件事，再怎麼一次改一處 |
 | `dinner-workflow` | A4 | 約一次聚餐，助手做哪幾步，你決定哪一步 |
-| `coding-agent-parts` | B4 | 什麼時候用到規則檔、Skill、MCP、Hook 等零件 |
+| `coding-agent-parts` | B3 | 什麼時候用到規則檔、Skill、MCP、Hook 等零件 |
 | `guarded-loop` | B、C 共用 | 放手之前，先畫範圍、加檢查、限制次數 |
 | `agent-review-loop` | B、C 共用 | 另一個助手挑錯，誰決定要不要改 |
 | `model-harness-fit` | B、C 共用、進階設計 | 換了模型，這一步還需要嗎 |

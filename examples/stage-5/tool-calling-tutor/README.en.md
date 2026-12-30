@@ -6,7 +6,7 @@
 
 > You ask for the temperature in Taipei, but the model answers without checking the weather. Follow the steps below to install the tutor. Then type `/tool-calling-tutor` in Claude Code and describe what you saw.
 
-Use this with [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md). To write your own Skill, see section 5.3 in [B4](../../../stages/05-claude-code-ecosystem.en.md).
+Use this with [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md). To write your own Skill, see section 5.3 in [B3](../../../stages/05-claude-code-ecosystem.en.md).
 
 ## Why this skill exists
 
@@ -142,7 +142,7 @@ To check what data a tool can accept, use the [schema design cheatsheet](../../.
 
 - **Use your own words**: add phrases you often use to the `description` at the top of SKILL.md, so it gets picked up more easily.
 - **Note the odd cases you hit**: add a section to debug-flowchart in `references/`.
-- **Make it yours**: this Skill is the example for B4, section 5.3. Copy it and change it.
+- **Make it yours**: this Skill is the example for B3, section 5.3. Copy it and change it.
 
 <details markdown="1">
 <summary>Current sources</summary>

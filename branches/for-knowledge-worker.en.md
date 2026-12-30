@@ -24,7 +24,7 @@ Try the first exercise on this page. To learn more after that, pick a track for 
 | Organize meeting notes, emails and weekly reports | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
 | Connect a calendar or cloud drive | **Track A** | [A2 Connections and permissions](./for-everyday-users.en.md#agent-permissions) |
 | Turn something you do every week into one workflow | **Track A** | [A3 Make a Skill](./for-everyday-users.en.md#make-a-skill), then [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow) |
-| Change many files at once, or edit a small tool | **Track B** | [B1 Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md) |
+| Change many files at once, or edit a small tool | **Track B** | [B1 Edit the expense tracker](../tracks/cli/A1-cli-intro.en.md) |
 | Build a tool your colleagues can use too | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md) |
 
 </div>
@@ -132,7 +132,7 @@ to email all customers.
 </table>
 </div>
 
-Do not install MCP just because you see it. First ask whether an in-service App/Connector is safe enough. Need a custom tool, or the same tool in another assistant? Then take Track B and practice connecting MCP in [B4](../stages/05-claude-code-ecosystem.en.md).
+Do not install MCP just because you see it. First ask whether an in-service App/Connector is safe enough. Need a custom tool, or the same tool in another assistant? Then take Track B and practice connecting MCP in [B3](../stages/05-claude-code-ecosystem.en.md).
 
 <a id="reading"></a>
 ## 📖 Required reading
@@ -213,5 +213,5 @@ Stars rate how useful each one is for learning. They aren’t GitHub stars. Ask 
 
 - You tidy up notes after every weekly meeting. [Turn the steps into a Skill](./for-everyday-users.en.md#make-a-skill).
 - You want to go all the way from an email to the calendar. Do A3 first, then see [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow). It stops to ask you before sending anything.
-- You want to connect company data. Ask [five questions](../stages/05-claude-code-ecosystem.en.md#before-you-connect) first. To connect it yourself, finish B1–B3 on Track B. Then practice a read-only connection in [B4](../stages/05-claude-code-ecosystem.en.md).
+- You want to connect company data. Ask [five questions](../stages/05-claude-code-ecosystem.en.md#before-you-connect) first. To connect it yourself, finish B1–B2 on Track B. Then practice a read-only connection in [B3](../stages/05-claude-code-ecosystem.en.md).
 - You want to build a tool your colleagues can use too. Take Track C, starting with [C1](../stages/03-tool-use-and-hello-agent.en.md).

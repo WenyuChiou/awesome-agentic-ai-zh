@@ -1,27 +1,28 @@
-# B3 — 每次都要重講一次嗎？
+# B2 — 改一次記帳本，就要重新交代一次嗎？
 
 > **繁體中文** | [简体中文](./A2-cli-workflow.zh-Hans.md) | [English](./A2-cli-workflow.en.md)
 
+<a id="b3--每次都要重講一次嗎"></a>
 <a id="a2--換一則通知還要重講一次嗎"></a><a id="a2--讓-cli-agent-每次都照同一套方法做事"></a>
 
-> [← B2 改程式，跑測試](code-and-test.md) · **路線 B · 用 Coding Agent** · [下一站：B4 接工具](../../stages/05-claude-code-ecosystem.md)
+> [← B1 改記帳本](A1-cli-intro.md) · **路線 B · 用 Coding Agent** · [下一站：B3 匯入帳單](../../stages/05-claude-code-ecosystem.md)
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
-你在 B2 交代過「不要改測試檔」「改完跑一次測試」。下次開新對話，還要再說一次嗎？
-
-你可以把這兩個要求寫進專案的規則檔。
+買了一本 300 元的書，書店又退了 100 元。這次想加上退款和分類。下次改版時，還得提醒助手別把退款算成支出嗎？
 
 ## 📌 學習目標
 
-- 分清楚哪些話只講一次，哪些值得存下來。
-- 開新對話，確認助手有沒有照規則跑測試。
-- 把「分享前檢查」做成 **Skill**，需要時才拿出來用。
-- 換另一家助手，也能沿用同一套做法。
+- 分清楚這次要改的功能和每次都適用的規則。
+- 加入分類和退款，核對淨支出。
+- 把檢查步驟存成 **Skill**，開新對話試用。
+- 看懂別人的 Skill 會讀什麼、執行什麼。
 
 ## 🚪 進入條件
 
-[B2](code-and-test.md) 的 `shopping-list` 有 4 項測試。建議等它們都通過，並用 Git 提交改動後再開始。
+沿用 [B1](A1-cli-intro.md) 的記帳本。中途加入的話，把 `B1/index.html` 複製到空資料夾，以下用 `work` 稱呼你的副本。開始前，可以先勾回早餐和午餐，確認能報 210 元。
+
+[下載記帳練習包](../../examples/ledger/ledger.zip) · [從哪一版開始？](../../examples/ledger/README.md)
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
@@ -32,13 +33,19 @@
 
 ## 🧩 先認識三個核心詞
 
-- **單次提示（One-off Prompt）** 只交代這次的事，例如「今晚改三人份」。
-- **專案規則（Project Instructions）** 像廚房守則。可以在規則檔寫「改完程式就跑測試」。
-- **技能（Skill）** 像食譜，需要時才用。例如分享前可以照著步驟檢查有沒有漏檔案。
+<p align="center"><img src="../../resources/ui/course/prompt.webp" width="26" height="26" align="absmiddle" alt=""> 今晚的事 &nbsp; → &nbsp; <img src="../../resources/ui/course/reading.webp" width="26" height="26" align="absmiddle" alt=""> 專案規則 &nbsp; → &nbsp; <img src="../../resources/ui/course/tools.webp" width="26" height="26" align="absmiddle" alt=""> 買菜步驟</p>
+
+- **單次提示（One-off Prompt）** 只說這次想改什麼。例如「幫我加上分類」。
+- **專案規則（Project Instructions）** 記下每次修改都適用的約定。像是「退款用負數，範例都用新台幣」。
+- **技能（Skill）** 像一份食譜，把步驟留到需要時再用。這次讓助手照著核對金額。
 
 ## 📚 必修閱讀
 
-練習 1 可以先查助手要讀哪個規則檔。練習 2 再查 Skill 的位置。
+**想先看別人怎麼寫？** 可以打開 [Anthropic 的範例](https://github.com/anthropics/skills)，在 `skills` 裡選一個資料夾，讀 `SKILL.md`。先看 `description` 說什麼時候用，再看步驟會讀哪些檔案、執行哪些程式。遇到要上傳資料或取得額外權限的步驟，建議先弄清楚用途。
+
+可以比較 [Superpowers](https://github.com/obra/superpowers) 怎麼拆解工作，再看 [Matt Pocock 的 Skills](https://github.com/mattpocock/skills) 怎麼引導助手提問。這次只借用「少了資料先問」的做法，自己寫進練習 2 就好。想跟著做，Hugging Face 有免費的 [Skills 入門](https://huggingface.co/learn/context-course/en/unit1/introduction) 和[第一個 Skill](https://huggingface.co/learn/context-course/en/unit1/building-skills)。
+
+選你用的助手就好。先找出規則檔的名字，再看它會去哪個資料夾找 Skill。
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　[規則](https://code.claude.com/docs/en/memory)、[Skill](https://code.claude.com/docs/en/skills)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex**　[規則](https://learn.chatgpt.com/docs/agent-configuration/agents-md)、[Skill](https://learn.chatgpt.com/docs/build-skills)
@@ -49,6 +56,8 @@
 
 [Agent Skills 官方入門](https://agentskills.io/home)有一個 Skill 資料夾的範例。
 
+<a id="ledger-b2"></a>
+
 ## 🛠 動手練習
 
 <a id="cli-5"></a>
@@ -56,7 +65,7 @@
 <a id="cli-5整理兩則通知"></a><a id="cli-5用同一條規則整理兩則通知"></a>
 ### 練習 1：存一份規則，開新對話試試
 
-**① 在表裡找出你用的助手。**
+**① 在下表找出你的助手。** 例如用 Codex，可以把規則放在 `work/AGENTS.md`。用 Claude Code 則是 `work/CLAUDE.md`。
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -75,63 +84,38 @@
 
 <small>檔名和位置查核 · 2026-12-22 UTC · Grok Build 和 Antigravity 讀過官方文件，沒有實測</small>
 
-**② 在 `shopping-list` 建立對應的規則檔。** 已有檔案的話，可以加在最後。
+**② 把這兩行存進規則檔。** 可以自己加，或[讓助手幫忙改檔](A1-cli-intro.md#switch-mode)。如果裡面已經有規則，加在最後就好。
 
 ```markdown
-# 專案規則
-
-1. 只改我說到的地方。
-2. 沒說要加考題，
-   就不要動測試檔。
-3. 改完執行
-   `python -m unittest`
-4. 沒有全部通過就停，
-   告訴我哪一題沒過。
-5. 不要自己提交，
-   留給我看。
+一律使用新台幣。
+退款以負數記錄，
+不要改動原始帳單。
 ```
 
-第 3 條的 `python` 可換成你慣用的指令。分享專案時，別人也看得到規則和 Skill，別寫入密碼或個資。
-
-**③ 關掉對話，再開一個新的。** [切到可以改檔的模式](A1-cli-intro.md#switch-mode)，只說今天的事，不要重講規則。
+**③ 開新對話，加上退款與分類。**
 
 ```text
-今晚改成三人份：
-番茄要 4 顆，蛋要 5 顆。
+只改 index.html。
+我想把消費分成餐飲、
+書籍、交通和待分類。
+請讓我能輸入退款。
+一月買書花了 300，
+後來退了 100，
+兩筆都不用報帳。
+打開就能看到這五筆，
+預設只勾早餐和午餐。
 ```
 
-**④ 對照結果。** 自己執行 `python shopping.py`。
+試著把買書和退款都歸在書籍。書只花了 200 元，加上餐費，**淨支出 560 元，可報帳 210 元**。如果變成 760 元，看看退款那筆是不是少了一個負號。
 
-```text
-要買：番茄 2 顆
-要買：蛋 5 顆
-```
-
-家裡已有兩顆番茄，還缺兩顆。蛋都過期了，得買五顆。
-
-**⑤ 數字對，還不夠。** 先在對話裡找它跑過哪些指令，再執行 `git status --short`。
-
-- [ ] 它自己跑過測試，你沒有提醒。
-- [ ] 助手只改了 `shopping.py`。你新增的規則檔顯示 `??`，修改 Git 已追蹤的檔案則顯示 ` M`。
-- [ ] 它沒有自己提交。
-
-少了哪一項？可以問「你讀到哪些專案規則？」再核對檔名和路徑。
+![三餐加上買書和退款，明細中的 −100 元抵掉部分書款](../../examples/ledger/screens/B2.png)
 
 <details markdown="1">
-<summary>還是沒照做？</summary>
+<summary>開新對話後沒照做，怎麼查？</summary>
 
-- **沒讀到規則**　檢查檔名，再看是不是從 `shopping-list` 這一層開啟助手。改完要重開對話。
-- **讀到了卻沒照做**　規則是不是太多，或兩條互相打架？先刪到五條再試。
+可以先確認開的是 `work`，再對照上表檢查檔名和位置。有些助手需要重新開啟專案才會讀取規則。
 
 </details>
-
-**⑥ 還原這次的食譜改動，只提交規則。** 以下用 `AGENTS.md` 示範，檔名請對照表格。
-
-```bash
-git restore shopping.py
-git add AGENTS.md
-git commit -m "Add project rules"
-```
 
 <details markdown="1">
 <summary>規則要寫多長？</summary>
@@ -144,13 +128,58 @@ git commit -m "Add project rules"
 
 </details>
 
+<a id="shopping-skill"></a><a id="練習-2把分享前檢查做成-skill"></a><a id="練習-2把列買菜清單的步驟做成-skill"></a>
+### 練習 2：把記帳本的檢查步驟做成 Skill
+
+只給助手網頁和模擬帳單，私人帳單留在別處。挑出這次真正用得到的資料，就是**上下文工程（Context Engineering）** 的一種做法。
+
+可以先讀練習包裡的 `check-ledger/SKILL.md`，再把整個 `check-ledger` 資料夾複製到上表的位置。找不到以點開頭的資料夾？可以請助手在 `work` 裡建立。以 Codex 為例，最後會有 `work/.agents/skills/check-ledger/SKILL.md`。
+
+可以加上自己的檢查，例如「取消午餐報帳後，總額不變」。開新對話試試。
+
+```text
+我剛改了記帳本。
+可以用模擬資料，
+核對退款和報帳金額嗎？
+請列出檢查過的項目，
+也告訴我哪些得自己試。
+```
+
+在操作紀錄找 `check-ledger`。只看到正確的數字，還不能確定它用了 Skill。助手不能載入 Skill 時，可以直接貼上檢查步驟。**網頁自己算總額，Skill 則教助手怎麼檢查。**
+
+下面兩個選做練習沿用 B1 的買菜清單副本，練習用程式檢查修改。只想做記帳本，可以直接到練習 3。
+
+<a id="test-rules"></a>
+<details markdown="1">
+<summary>選做｜改程式時，要怎麼請助手自己跑測試？</summary>
+
+做完 B4 的 Git 練習、修好到期日判斷後，可以把下面五條加到規則檔。這幾條只在請助手改程式時用。
+
+```markdown
+# 專案規則
+
+1. 只改我說到的地方。
+2. 沒說要加考題，
+   就不要動測試檔。
+3. 改完執行
+   python -m unittest
+4. 沒有全部通過就停，
+   告訴我哪一題沒過。
+5. 不要自己提交，
+   留給我看。
+```
+
+可以在練習副本中請它把原食譜改成 4 顆番茄、5 顆蛋。結果應該要買 2 顆番茄、5 顆蛋。看紀錄裡有沒有跑測試，試完把原食譜改回來。
+
+</details>
+
 <a id="cli-6"></a>
 <a id="動手練習-cli-6用-skill-檢查講義連結"></a><a id="動手練習-cli-6把重複-review-做成-skill"></a>
-### 練習 2：把「分享前檢查」做成 Skill
 
-分享 `shopping-list` 前，先看檔案齊不齊、有沒有私人資料、修改是否都已提交。
+<details markdown="1">
+<summary>選做｜用 Git 存好版本後，也可以做一個分享前檢查的 Skill</summary>
 
-這些步驟可以存成 **Skill**。
+做完 [B4 的 Git 練習](code-and-test.md#save-point)，確認沒有其他改動，再試 `share-check`。
 
 **① 建立技能檔。** 先照表中的 Skill 路徑建好缺少的資料夾。再建 `share-check`，打開後把下文存成 `SKILL.md`。
 
@@ -192,7 +221,7 @@ git commit -m "Add share-check skill"
 接著試試助手能不能找出漏掉的檔案。在 `README.txt` 最後加這一行，存檔就好，先別提交。
 
 ```text
-想換菜單，看 menu.txt。
+換菜單請看 menu.txt。
 ```
 
 **③ 開新對話，問一句話。** 先不提 Skill 的名字，看它會不會自己用。
@@ -211,20 +240,14 @@ git commit -m "Add share-check skill"
 
 **④ 再試一次。** 執行 `git restore README.txt` 後，開新對話重問，三項都該通過。
 
-**⑤ 問「蛋為什麼要買三顆？」** 助手應該直接回答。這次沒有要分享檔案，用不到這個 Skill。
+</details>
 
 <a id="動手練習-cli-8做一張-portable-prompt-對照卡"></a><a id="cli-8"></a>
 ### 練習 3：換一個助手，做法帶著走
 
 同一句話能換個助手再用，就叫**可攜式提示詞（Portable Prompt）**。
 
-選做。路徑不同才複製規則和 Skill。確認新檔後再提交。`git status --short` 沒有列出檔案時，把 `menu.txt` 那行加回 `README.txt`，儲存後重做練習 2 的 ③、④。
-
-- 兩邊都發現少了 `menu.txt` 嗎？
-- 都沒有動到檔案嗎？
-- 哪一個比較需要你提醒？
-
-一次只開一個助手，才分得清是誰改的。
+換個助手問問看，買書花 300 元，退了 100 元，書籍支出是多少？它有沒有算成 400 元？
 
 <details markdown="1">
 <summary>兩個工具要讀不同的檔名，怎麼只維護一份？</summary>
@@ -291,11 +314,10 @@ git commit -m "Add share-check skill"
 <a id="-進-a3-前的自我檢查"></a>
 <a id="a2-check"></a>
 <a id="-進-stage-5-前的自我檢查"></a>
-## ✅ 進 B4 前的自我檢查
+<a id="-進-b4-前的自我檢查"></a>
+## ✅ 進 B3 前的自我檢查
 
-- [ ] 我能從對話找出今晚的人數，從規則檔找出測試指令，從 Skill 找出分享前要檢查的項目。
-- [ ] 開新對話後，我沒重講規則，助手還是自己跑了測試。
-- [ ] `share-check` 找出了不存在的 `menu.txt`，也沒有改到檔案。
-- [ ] 規則檔和 Skill 都用 Git 存好了。
+- [ ] 我知道退款為什麼要填 −100，也能核對 560 和 210。
+- [ ] 我能說明規則和 Skill 的差別，知道去哪裡找執行紀錄。
 
-食譜檔放在別的資料夾，助手讀得到嗎？能不能只讓它讀那一個？到 [B4](../../stages/05-claude-code-ecosystem.md) 接上去。
+如果一個月有上百筆，還要自己一筆一筆輸入嗎？到 [B3](../../stages/05-claude-code-ecosystem.md) 試試看匯入帳單。

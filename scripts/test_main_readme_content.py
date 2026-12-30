@@ -94,9 +94,9 @@ TRACK_A_LINKS = (
 )
 TRACK_B_LINKS = (
     "tracks/cli/A1-cli-intro{}.md",
-    "tracks/cli/code-and-test{}.md",
     "tracks/cli/A2-cli-workflow{}.md",
     "stages/05-claude-code-ecosystem{}.md",
+    "tracks/cli/code-and-test{}.md",
     "stages/harness-and-loop{}.md",
     "tracks/cli/A3-cli-production{}.md",
 )

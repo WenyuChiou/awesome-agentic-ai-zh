@@ -47,15 +47,15 @@
 <a id="路线-b--用-coding-agent-开发"></a>
 ## 路线 B · 用 Coding Agent
 
-想让助手读文件、改文件，从 B1 开始。
+从 B1 开始，和助手一起改同一个开源离线记账本。Git 和 Python 都是选做。
 
-- [ ] **[B1](tracks/cli/A1-cli-intro.zh-Hans.md)** 我能让助手只改一行，再把文件还原。
-- [ ] **[B2](tracks/cli/code-and-test.zh-Hans.md)** 我能用测试确认程序修好了，也能回到存档点。
-- [ ] **[B3](tracks/cli/A2-cli-workflow.zh-Hans.md)** 我开新对话没重讲规则，助手还是会自己跑测试。我也做了一个分享前检查的 Skill。
-- [ ] **[B4](stages/05-claude-code-ecosystem.zh-Hans.md)** 我用 `recipes` 读到食谱，从工具记录确认读日记被拒绝，再移除连接。只有助手回复，先不勾。没安装？改为说明“只能读”“仅限指定文件夹”和移除方法。
-- [ ] **[B、C 共用](stages/harness-and-loop.zh-Hans.md)** 我说得出哪些动作要先问我，看过检查挡下错误，也设好试几次该停。
-- [ ] **[B、C 共用（第二页）](stages/review-and-trim.zh-Hans.md)** 我请另一个助手挑过错，也删掉了一种用不到的规则。
-- [ ] **[B5](tracks/cli/A3-cli-production.zh-Hans.md)** 我能先看计划、再验收，最后看过差异和绿灯才合并。
+- [ ] **[B1](tracks/cli/A1-cli-intro.zh-Hans.md)** 我能还原助手改的错字。记账本里的三笔餐费合计 360 元，可报销 210 元。
+- [ ] **[B2](tracks/cli/A2-cli-workflow.zh-Hans.md)** 我把退款记成负数，用 `check-ledger` 这个 Skill 核对分类、净支出和可报销金额。
+- [ ] **[B3](stages/05-claude-code-ecosystem.zh-Hans.md)** 我先预览模拟账单，确认后才导入 CSV 文件。再导入一次，没有重复入账。只读 MCP 连接选做。
+- [ ] **[B4](tracks/cli/code-and-test.zh-Hans.md)** 我用记账明细算出当月总额，和月报核对。也可以请两个助手分头查。
+- [ ] **[B、C 共用](stages/harness-and-loop.zh-Hans.md)** 我知道助手能改哪些文件、什么时候要先问我，试几次该停。
+- [ ] **[B、C 共用（第二页）](stages/review-and-trim.zh-Hans.md)** 我请另一个助手找出可能漏掉的情况，也自己核对过。
+- [ ] **[B5](tracks/cli/A3-cli-production.zh-Hans.md)** 我换一份模拟账单验证结果，能备份、还原再核对，也知道分享程序时要附上许可证，去掉个人数据。GitHub 选做。
 - [ ] **[操作网页](stages/08-agent-interfaces.zh-Hans.md)**（选修，建议在 B5 后学）我能说出助手操作浏览器时，哪些步骤要先问我。
 
 ---
@@ -72,7 +72,7 @@
 - [ ] **[B、C 共用](stages/harness-and-loop.zh-Hans.md)** 我能替自己的流程写好边界、检查和停下来的条件。
 - [ ] **[B、C 共用（第二页）](stages/review-and-trim.zh-Hans.md)** 我请另一个助手挑过错，也试过少写一句系统提示。
 - [ ] [**C4 — Agent 上线工程：可测、可看、可停、可恢复**](stages/07-multi-agent-production.zh-Hans.md)　我查得到每次执行的记录。没批准就不发布，重跑也不会多发一次。
-- [ ] [**B4 — 分工查资料（选自路线 B，在这里可选做）**](stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start)　请另一个助手查资料前，我知道要先确认哪三件事。
+- [ ] [**B3 — 分工查资料（选自路线 B，在这里可选做）**](stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start)　请另一个助手查资料前，我知道要先确认哪三件事。
 - [ ] [**进阶设计（选修，B、C 共用）**](stages/07.5-advanced-agentic-concepts.zh-Hans.md)　我能说出多加一道检查值不值得。
 - [ ] [**操作网页与电脑（选修）**](stages/08-agent-interfaces.zh-Hans.md)　我知道哪些网页操作要先问我，也看得懂执行记录。
 

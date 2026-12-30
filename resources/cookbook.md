@@ -6,7 +6,7 @@
 
 想先試試筆記裡的步驟管不管用？在聊天視窗貼給助手就可以了。[A3](../branches/for-everyday-users.md#make-a-skill) 用回覆客戶改期信做示範。想把步驟存在專案裡，讓助手下次也能照著做，就從下方第一個範例開始。
 
-想接上工具，先看 [B4 的示範](../stages/05-claude-code-ecosystem.md)。想比較 OpenRouter、Pi、OpenCode 和 Ollama，請看 [CLI 助手指南](cli-agents-guide.md)。
+想接上工具，先看 [B3 的示範](../stages/05-claude-code-ecosystem.md)。想比較 OpenRouter、Pi、OpenCode 和 Ollama，請看 [CLI 助手指南](cli-agents-guide.md)。
 
 ## 📌 這份 Cookbook 幫你做什麼
 
@@ -501,4 +501,4 @@ aider --model ollama_chat/gemma4:e4b
 - [ ] 我知道使用的是官方功能還是 Community Integration。
 - [ ] 任何寫入或大量改動都有 preview、diff 或人工核准。
 
-接著回 [B4](../stages/05-claude-code-ecosystem.md) 選下一個能力；要找更多工具，進入 [MCP／Skills 目錄](mcp-skills-catalog.md)。
+接著回 [B3](../stages/05-claude-code-ecosystem.md) 選下一個能力；要找更多工具，進入 [MCP／Skills 目錄](mcp-skills-catalog.md)。

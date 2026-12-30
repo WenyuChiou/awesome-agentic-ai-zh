@@ -1,29 +1,137 @@
-# B5 — 从一个需求，跑到可以合并
+# B5 — 换台电脑，记账本还能接着用吗？
 
 > [繁體中文](./A3-cli-production.md) | **简体中文** | [English](./A3-cli-production.en.md)
 
+<!-- freshness: canonical=tracks/cli/A3-cli-production.md; verified_on=2026-12-30; scope=firefly-iii-license; max_age_days=90 -->
+
+<a id="b5--从一个需求跑到可以合并"></a>
 <a id="a3--把-cli-agent-接入安全的团队流程"></a><a id="a3--让-github-自动检查链接"></a><a id="a3--把-cli-agent-接进安全的团队流程"></a>
 
 > [← B、C 共用](../../stages/review-and-trim.zh-Hans.md) · **路线 B · 用 Coding Agent** · 下一站：[结业专题](../../CAPSTONE.zh-Hans.md#track-a-project)
 
-家人说：“番茄明天就到期了，清单能不能提醒先用掉？”
-
-改好了，怎么让家人先看看？在 GitHub 发起**合并请求（Pull Request，PR）**，大家就能一起看改了哪里，再决定要不要合并。
-
-**需求 → 先列计划 → 改 → 测试 → 分享前检查 → 开 PR → GitHub 再检查 → 你决定**
+下个月打开记账本，最怕上个月的明细不见了。这次加上备份和还原，再看看它分不分得出“重复导入”和“真的买了两次”。
 
 ## 📌 学习目标
 
-- 把一句话的需求，变成看得懂、查得到的计划。
-- 让 GitHub 每次都自动跑测试，在自己电脑上漏掉也不怕。
-- 看完差异和检查结果，再由你决定要不要合并。
-- 让另一个人拿到项目，就能用同一套规则和检查。
+- 导出备份，在另一个窗口还原。
+- 核对同一份账单和另一笔同额消费。
+- 分辨助手说它做了什么，和你实际看到的结果。
+- 把不含私人数据的副本交给别人试用。
+- 选做：用 GitHub 一起改程序。
 
 <a id="开始前助手可以读哪些文件"></a>
 ## 🚪 进入条件
 
-- 做完 [B、C 共用](../../stages/harness-and-loop.zh-Hans.md)，`shopping-list` 里有规则文件、Skill 和提交前检查。
-- 有 GitHub 账号。第一次用？先看[开源项目入门](../../resources/github-guide.zh-Hans.md)。
+沿用 [B4](code-and-test.zh-Hans.md#ledger-b4) 的网页，先确认二月是 180 元。改完重开网页若少了二月，就把 A 和 B 各导入一次。网页免费，助手按方案计费。可以先看[权限设置](../../stages/harness-and-loop.zh-Hans.md)。
+
+[下载记账练习包](../../examples/ledger/ledger.zh-Hans.zip) · [从哪一版开始？](../../examples/ledger/README.zh-Hans.md)
+
+<a id="ledger-b5"></a>
+
+## 先试试第二份早餐
+
+**备份**会把明细另存为一个文件。**还原**时，你可以从这个文件找回明细。先看[练习包的数据说明](../../examples/ledger/README.zh-Hans.md)，再请助手加这两个功能。
+
+```text
+只改 index.html。
+我想下载一份完整备份，
+在另一个窗口加载。
+取代明细前请先问我。
+读不到时保留原数据。
+请不要上传任何文件。
+```
+
+![下载完整备份，在新窗口加载，确认后才取代明细](../../examples/ledger/screens/B5.zh-Hans.png)
+
+1. **核对（Verification）**　再选一次 `A.csv`。编号 F01 已经有了，二月还是 **180 元**。
+2. **测试（Testing）**　再导入 `another.csv`。这次是 F03，同一天又买了一份 60 元的早餐，二月变成 **240 元**。选缺日期的 `missing.csv`，应有提示，金额不变。
+3. 下载备份。在另一个窗口打开同一份网页，加载备份。先取消，确认原本的数据还在。再加载并确认，二月应回到 **240 元**，一月仍是 **560 元**。
+
+**审查（Review）** 可以找另一个人或开新对话，看看自己漏了什么。把重复导入、退款、还原这几个例子留下来，每次改版都用同一组标准评估助手的成果，就是**评测（Evaluation，简称 Eval）**。
+
+```text
+请照 check-ledger
+先看有没有 F03。
+用模拟账单检查记账本。
+列出预期和实际结果。
+没测过的也请写清楚。
+```
+
+## 换个人试试看
+
+可以只交给朋友 `index.html`、`LICENSE`、模拟账单和一份自己写的使用说明。先检查网页里没有私人明细，不附备份。朋友能不开助手就导入账单、看月报，再自己备份和还原吗？没有人方便试，可以自己另开空文件夹练一次。
+
+想自己加功能？可以试着导出 Excel，或参考 [Firefly III](https://github.com/firefly-iii/firefly-iii) 如何管理多个账户。AGPL-3.0 license（传染性开源）— 修改后散布的衍生产品需遵守条款。做到这里就能看[精选资源](#b5-resources)和[完成条件](#b5-check)。
+
+<small>Firefly III 许可核对 · 2026-12-30 UTC</small>
+
+<a id="ledger-options"></a>
+## 选做｜用另一个项目练习程序测试
+
+以下使用 [B4 选做练习](code-and-test.zh-Hans.md#save-point) 修好的 `shopping-list`，不用动记账本。
+
+<details markdown="1">
+<summary>选做｜改一下食材的到期日，清单会跟着变吗？</summary>
+
+<a id="verify-list"></a>
+
+<p align="center"><img src="../../resources/ui/course/goal.webp" width="26" height="26" align="absmiddle" alt=""> 先算一次 &nbsp; → &nbsp; <img src="../../resources/ui/course/terminal.webp" width="26" height="26" align="absmiddle" alt=""> 请助手跑 &nbsp; → &nbsp; <img src="../../resources/ui/course/check.webp" width="26" height="26" align="absmiddle" alt=""> 对照结果</p>
+
+**换一个日期试试**
+
+**① 先算给自己看。** 奶奶要 3 颗番茄、4 颗蛋。假设今天是 10 月 8 日，蛋一样过期了。这次把番茄的到期日从 12 日改成 1 日。你觉得要买几颗？
+
+**② 再让助手算一次。** 可以在 B4 的文件夹开个新对话，粘贴这段。
+
+```text
+请用 shopping.py 的
+to_buy 算两次。
+食谱要 3 颗番茄和
+4 颗蛋。
+第一次用原本的库存，
+第二次只在试算时把
+番茄到期日改成
+2026-10-01。
+请列出指令和两次结果，
+不要改文件。
+不能运行的话请告诉我。
+```
+
+| 番茄到期日 | 要买的番茄 | 要买的蛋 |
+|:---|:---|:---|
+| 10 月 12 日 | 1 颗 | 4 颗 |
+| 10 月 1 日 | 3 颗 | 4 颗 |
+
+**③ 对照运行记录。** 第二次多买 2 颗番茄，因为原本那 2 颗也过期了。若答案是 2 颗番茄、3 颗蛋，先看它是不是用了程序内置的食谱。
+
+只看到一段解释，找不到运行记录？目前只能说数字算对了。可以用 [B4 的指令](code-and-test.zh-Hans.md#red-light) 另查原食谱，奶奶这份仍要分开试。
+
+**想自己用 Python 验算吗？**
+
+可以在 B4 修好的文件夹里添加 `check_recipe.py`，粘贴这段，运行 `python check_recipe.py`。程序只改内存里的副本，会依序打印两份清单。
+
+```python
+from copy import deepcopy
+from shopping import FRIDGE, TODAY, to_buy
+
+recipe = {"番茄": 3, "蛋": 4}
+fridge = deepcopy(FRIDGE)
+print(to_buy(recipe, fridge, TODAY))
+fridge["番茄"]["expires"] = "2026-10-01"
+print(to_buy(recipe, fridge, TODAY))
+```
+
+
+</details>
+
+<a id="github-practice"></a>
+## 选做｜跟别人一起改程序
+
+家人问“番茄明天就到期了，清单能不能提醒先用掉？”这次就拿这个需求，练习在 GitHub 一起看修改。
+
+这里改用程序内置的食谱。先完成 [B4 的 Git 练习](code-and-test.zh-Hans.md#save-point)和[提交前检查](../../stages/harness-and-loop.zh-Hans.md#harness)。确认 4 项测试通过，把要分享的规则文件和 Skill 逐一检查、提交，再往下做。
+
+有 GitHub 账号。第一次用？先看[开源项目入门](../../resources/github-guide.zh-Hans.md)。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
@@ -42,6 +150,8 @@
 
 ## 📚 必读
 
+这份书单搭配选做练习。
+
 1. [GitHub：关于合并请求](https://docs.github.com/en/pull-requests/get-started/about-pull-requests)　知道 PR 页面上每个标签页在看什么。
 2. [GitHub Actions 安全使用](https://docs.github.com/en/actions/reference/security/secure-use)　先看“只给需要的权限”。
 
@@ -50,7 +160,12 @@
 <a id="put-online"></a>
 ### 练习 1：把项目放上 GitHub
 
-**① 先看一眼要上传什么。** 文件夹里只能有示例，不能有密码、电话或地址。你也可以问助手“这个项目能分享了吗？”，让 B3 的 Skill 检查一次。
+**① 先看一眼要上传什么。** 请只分享练习文件，确认没有密码、电话或地址。也可以用 [B2 的分享前检查](A2-cli-workflow.zh-Hans.md#cli-6) 再看一次。
+
+可以先建一个 **Private** 仓库。上传后，页面会出现 `shopping.py`。
+
+<details markdown="1">
+<summary>创建仓库并上传副本</summary>
 
 **② 创建 GitHub 仓库。** 名称填 `shopping-list`，选 **Private**，其余留空。创建后选 **HTTPS**，复制以 `.git` 结尾的网址。
 
@@ -62,7 +177,7 @@ git remote add origin 你的网址
 git push -u origin main
 ```
 
-刷新页面，看到 `shopping.py` 就成功了。
+</details>
 
 <details markdown="1">
 <summary>要你登录？照这样做</summary>
@@ -77,9 +192,9 @@ git push -u origin main
 <a id="cli-10"></a>
 ### 练习 2：请 GitHub 也跑一次测试
 
-上一站的检查只装在你的电脑上。换一台电脑，或在网页上直接改，它就管不到。
+本地检查无法覆盖在其他电脑或网页上的修改。
 
-**① 新增检查文件。** 在 GitHub 项目页选 **Add file → Create new file**，文件名填 `.github/workflows/tests.yml`，粘贴这段。
+**①** 在 GitHub 选 **Add file → Create new file**，填 `.github/workflows/tests.yml`，粘贴以下设置。
 
 ```yaml
 name: Tests
@@ -97,11 +212,11 @@ jobs:
       - run: python3 -m unittest
 ```
 
-意思是：有人开 PR，就在一台干净的电脑上跑测试。`contents: read` 只让它读文件，`timeout-minutes` 让它最多跑五分钟。
+每个 PR 都会跑测试。`contents: read` 只允许读取，`timeout-minutes` 限时五分钟。
 
 **② 按 Commit changes**，直接存到 `main`。
 
-**③ 抓回自己的电脑。**
+**③ 同步到电脑。**
 
 ```bash
 git pull
@@ -110,46 +225,37 @@ git pull
 <a id="plan-first"></a>
 ### 练习 3：先看计划，再同意动手
 
-把助手[设成只读](A1-cli-intro.zh-Hans.md#permission-modes)，粘贴家人的需求。
+可以[设成只读](A1-cli-intro.zh-Hans.md#permission-modes)，先看计划。
 
 ```text
-家人想要这个功能：
 食材今天或明天到期，
-清单就提醒“先用掉”。
-后天以后的不用提醒，
-已经过期的也不用。
-
-先列计划：
-1. 要加哪些考题
-2. 要改哪些文件
-3. 怎样算做完
-先不要改文件。
+才在清单上提醒
+“先用掉”。不改文件。
+请列出测试、要改的文件
+和验收方法。
 ```
 
-看计划时，问自己三件事。
-
-- **考题有没有分清楚四种日子？** 过期、今天、明天、后天，各有不同答案。
-- **只动了该动的文件吗？** 应该只有 `shopping.py` 和 `test_shopping.py`。
-- **看得懂吗？** 看不懂就请它用白话再说一次，别急着同意。
+计划要涵盖已过期、今天、明天和后天，只改 `shopping.py` 和 `test_shopping.py`。看不懂的地方可以先问。
 
 <a id="run-the-flow"></a>
 ### 练习 4：放手让它做完，再交给你
 
-计划没问题，就[切回可以改文件的模式](A1-cli-intro.zh-Hans.md#switch-mode)，在**同一个对话**粘贴这段。换模式会重开对话的话，先复制计划，再一起粘贴。
+计划没问题，再[允许编辑](A1-cli-intro.zh-Hans.md#switch-mode)。换了对话的话，记得粘贴计划。
 
 ```text
-照计划做。
-1. 开新分支 use-soon。
-2. 先加考题，看到红灯。
-3. 改程序，跑测试。
-   没过最多改 3 次。
-4. 绿灯后，做一次
-   分享前检查。
-5. 列出改了哪些文件、
-   改了几次、还有什么
-   不确定的地方。
-不要提交，也不要上传。
+请开分支 use-soon。
+先写测试，确认没通过
+再按计划改。每改一次
+就重测，最多改三次。
+全通过后做分享前检查。
+列出修改、次数和疑问。
+不要提交或上传。
 ```
+
+测试应该全过，两个文件等你确认。
+
+<details markdown="1">
+<summary>核对提醒、还原日期，再提交和上传</summary>
 
 分享前检查可能会列出两个尚未提交的文件。刚才请助手把修改留给你看，所以这很正常。
 
@@ -174,17 +280,19 @@ git commit -m "Remind me to use food soon"
 git push -u origin use-soon
 ```
 
+</details>
+
 <details markdown="1">
 <summary>助手已经自己提交了？</summary>
 
-这时 `git diff` 是空的，改用 `git diff origin/main` 看它改了什么。没问题就直接执行最后一行。之后回 [B3](A2-cli-workflow.zh-Hans.md#cli-5) 看规则，把提交改成要先问你。
+这时 `git diff` 是空的，改用 `git diff origin/main` 看它改了什么。没问题就直接执行最后一行。之后回 [B2](A2-cli-workflow.zh-Hans.md#cli-5) 看规则，把提交改成要先问你。
 
 </details>
 
 <a id="open-pr"></a>
 ### 练习 5：开 PR，确认检查真的有用
 
-**① 开 PR。** 回到 GitHub 页面，按 **Compare & pull request**。说明栏写清楚三件事，再按 **Create pull request**。
+**①** 按 **Compare & pull request**，写好说明，再按 **Create pull request**。
 
 ```text
 改了什么：
@@ -206,13 +314,13 @@ git push -u origin use-soon
 
 </details>
 
-**② 故意弄坏一次。** 在 PR 页点标题下方的 `use-soon`，直接用网页编辑 `shopping.py`，最后加一行 `oops`，前面不要有空格，存到同一个分支。
+**②** 点 PR 标题下的 `use-soon`。在网页编辑 `shopping.py`，最后另起一行写 `oops`，不要缩进，存回同一分支。
 
-你电脑上的检查管不到网页，所以存得进去。但是过一会儿，PR 会变成**红色叉叉**。点进去看，能找到 `NameError`。
+本地检查不会拦下网页修改。点 PR 的**红色叉叉**，找 `NameError`。
 
-**③ 改回来。** 再编辑一次，删掉 `oops`。等它变回绿灯。
+**③** 删掉 `oops`，等检查变回绿灯。
 
-**只看过绿灯，还不知道检查有没有用。** 看过它亮红灯，才能放心。
+看过它亮红灯，才知道它能发现这个错误。
 
 <a id="you-decide"></a>
 ### 练习 6：由你决定要不要合并
@@ -239,8 +347,11 @@ git pull
 
 等助手更久，还是自己检查更久？把两段时间都记下来，下次就能比较。
 
+<details markdown="1">
+<summary>记录时间和额度</summary>
+
 ```text
-需求：提醒先用掉快到期的
+需求：提醒先用快到期的
 改了几次才过：
 等助手处理了几分钟：
 我花了几分钟检查：
@@ -249,6 +360,8 @@ git pull
 ```
 
 查不到的可以写“未确认”。想知道省了多少时间，可以自己做一次类似的事，比较两次各花了多久。
+
+</details>
 
 <a id="动手练习-cli-12安全地把-skill-交给队友"></a><a id="动手练习-cli-12把-skill-安全交给队友"></a><a id="cli-12"></a>
 ### 练习 8：交给另一个人试试
@@ -269,7 +382,7 @@ git config core.hooksPath hooks
 
 ```text
 我第一次用这个项目。
-请读项目规则和说明文件，
+请读项目规则和说明，
 告诉我：
 1. 这个项目做什么
 2. 改文件要遵守什么
@@ -322,9 +435,9 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 <a id="动手练习-cli-9只连接一个-mcp-server"></a><a id="动手练习-cli-9只连一个-mcp-server"></a><a id="cli-9"></a>
 ### 还想学什么？
 
-- **接外部资料**　回到 [B4](../../stages/05-claude-code-ecosystem.zh-Hans.md#connect-recipes)，练习只读一个文件夹。
-- **请两个助手分工**　一个查资料、一个改文件，看 [B4 的 5.5](../../stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start) 和[派工示例集](../../resources/subagent-cookbook.zh-Hans.md)。
-- **比较很多次的结果**　先看 [C4 的评测和记录](../../stages/07-multi-agent-production.zh-Hans.md)，再挑下面的工具。
+- [只读一个文件夹](../../stages/05-claude-code-ecosystem.zh-Hans.md#connect-recipes)
+- [两个助手怎么分工](../../stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start) · [分工示例](../../resources/subagent-cookbook.zh-Hans.md)
+- [比较多次运行的结果](../../stages/07-multi-agent-production.zh-Hans.md)
 - **用手机接着看**　做法收在下面。小屏幕上看不懂的指令，先不要按同意。
 
 <a id="from-your-phone"></a>
@@ -345,6 +458,7 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 
 </details>
 
+<a id="b5-resources"></a>
 ## 🎯 精选 Projects
 
 星号代表本教材的推荐度。五星是优先阅读的入口。安装前先确认来源和权限。
@@ -389,14 +503,15 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 <a id="a3-check"></a>
 
 <a id="-track-a-完成检查"></a>
+
+<a id="b5-check"></a>
+
 ## ✅ 路线 B 完成检查
 
-- [ ] 我先看过计划才同意动手，最后的差异也跟计划一样。
-- [ ] 我看过 PR 亮红灯，也看过它变回绿灯。
-- [ ] 合并是我按的，不是助手按的。
-- [ ] 换一个文件夹，新的对话说得出项目规则和检查方法。
+- [ ] 我能说明两份同额早餐为什么都该算，重复导入同一笔却不能算。
+- [ ] 我还原过备份，核对二月 240 元，也知道怎么交给别人用。
 
-四项都做到，路线 B 就走完了。
+- [ ] 选做 GitHub 练习时，我看过测试从红灯变绿灯，也看过修改才决定是否合并。
 
 - 想把整套流程用在工作上，就做[结业专题](../../CAPSTONE.zh-Hans.md#track-a-project)“用助手比价”。
 - 想让助手操作网页，看[选修：操作网页](../../stages/08-agent-interfaces.zh-Hans.md)。

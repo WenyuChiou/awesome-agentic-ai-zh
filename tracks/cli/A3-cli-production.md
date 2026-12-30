@@ -1,29 +1,137 @@
-# B5 — 從一個需求，跑到可以合併
+# B5 — 換台電腦，記帳本還能接著用嗎？
 
 > **繁體中文** | [简体中文](./A3-cli-production.zh-Hans.md) | [English](./A3-cli-production.en.md)
 
+<!-- freshness: canonical=tracks/cli/A3-cli-production.md; verified_on=2026-12-30; scope=firefly-iii-license; max_age_days=90 -->
+
+<a id="b5--從一個需求跑到可以合併"></a>
 <a id="a3--讓-github-自動檢查連結"></a><a id="a3--把-cli-agent-接進安全的團隊流程"></a>
 
 > [← B、C 共用](../../stages/review-and-trim.md) · **路線 B · 用 Coding Agent** · 下一站：[結業專題](../../CAPSTONE.md#track-a-project)
 
-家人說：「番茄明天就到期了，清單能不能提醒先用掉？」
-
-改好了，怎麼讓家人先看看？在 GitHub 開一份**合併請求（Pull Request，PR）**，大家就能一起看改了哪裡，再決定要不要合併。
-
-**需求 → 先列計畫 → 改 → 測試 → 分享前檢查 → 開 PR → GitHub 再檢查 → 你決定**
+下個月打開記帳本，最怕上個月的明細不見了。這次加上備份和還原，再看看它分不分得出「重複匯入」和「真的買了兩次」。
 
 ## 📌 學習目標
 
-- 把一句話的需求，變成看得懂、查得到的計畫。
-- 讓 GitHub 每次都自動跑測試，在自己電腦上漏掉也不怕。
-- 看完差異和檢查結果，再由你決定要不要合併。
-- 讓另一個人拿到專案，就能用同一套規則和檢查。
+- 匯出備份，在另一個視窗還原。
+- 核對同一份帳單和另一筆同額消費。
+- 分辨助手說它做了什麼，和你實際看到的結果。
+- 把不含私人資料的副本交給別人試用。
+- 選做：用 GitHub 一起改程式。
 
 <a id="開始前助手可以讀哪些檔案"></a>
 ## 🚪 進入條件
 
-- 做完 [B、C 共用](../../stages/harness-and-loop.md)，`shopping-list` 裡有規則檔、Skill 和提交前檢查。
-- 有 GitHub 帳號。第一次用？先看[開源專案入門](../../resources/github-guide.md)。
+沿用 [B4](code-and-test.md#ledger-b4) 的網頁，先確認二月是 180 元。改完重開網頁若少了二月，就把 A 和 B 各匯入一次。網頁免費，助手按方案計費。可以先看[權限設定](../../stages/harness-and-loop.md)。
+
+[下載記帳練習包](../../examples/ledger/ledger.zip) · [從哪一版開始？](../../examples/ledger/README.md)
+
+<a id="ledger-b5"></a>
+
+## 先試試第二份早餐
+
+**備份**會把明細另存成一個檔案。**還原**時，你可以從這個檔案把明細找回來。先看[練習包的資料說明](../../examples/ledger/README.md)，再請助手加這兩個功能。
+
+```text
+只改 index.html。
+我想下載一份完整備份，
+在另一個視窗載入。
+取代明細前請先問我。
+讀不到時保留原資料。
+請不要上傳任何檔案。
+```
+
+![下載完整備份，在新視窗載入，確認後才取代明細](../../examples/ledger/screens/B5.png)
+
+1. **核對（Verification）**　再選一次 `A.csv`。編號 F01 已經有了，二月還是 **180 元**。
+2. **測試（Testing）**　再匯入 `another.csv`。這次是 F03，同一天又買了一份 60 元的早餐，二月變成 **240 元**。選缺日期的 `missing.csv`，應有提示，金額不變。
+3. 下載備份。在另一個視窗打開同一份網頁，載入備份。先取消，確認原本的資料還在。再載入並確認，二月應回到 **240 元**，一月仍是 **560 元**。
+
+**審查（Review）** 可以找另一個人或開新對話，看看自己漏了什麼。把重複匯入、退款、還原這幾個例子留下來，每次改版都用同一組標準評估助手的成果，就是**評測（Evaluation，簡稱 Eval）**。
+
+```text
+請照 check-ledger
+先看有沒有 F03。
+用模擬帳單檢查記帳本。
+列出預期和實際結果。
+沒測過的也請寫清楚。
+```
+
+## 換個人試試看
+
+可以只交給朋友 `index.html`、`LICENSE`、模擬帳單和一份自己寫的使用說明。先檢查網頁裡沒有私人明細，不附備份。朋友能不開助手就匯入帳單、看月報，再自己備份和還原嗎？沒有人方便試，可以自己另開空資料夾練一次。
+
+想自己加功能？可以試著匯出 Excel，或參考 [Firefly III](https://github.com/firefly-iii/firefly-iii) 如何管理多個帳戶。AGPL-3.0 license（傳染性開源）— 修改後散布的衍生產品需遵守條款。做到這裡就能看[精選資源](#b5-resources)和[完成條件](#b5-check)。
+
+<small>Firefly III 授權查核 · 2026-12-30 UTC</small>
+
+<a id="ledger-options"></a>
+## 選做｜用另一個專案練習程式測試
+
+以下使用 [B4 選做練習](code-and-test.md#save-point) 修好的 `shopping-list`，不用動記帳本。
+
+<details markdown="1">
+<summary>選做｜改一下食材的到期日，清單會跟著變嗎？</summary>
+
+<a id="verify-list"></a>
+
+<p align="center"><img src="../../resources/ui/course/goal.webp" width="26" height="26" align="absmiddle" alt=""> 先算一次 &nbsp; → &nbsp; <img src="../../resources/ui/course/terminal.webp" width="26" height="26" align="absmiddle" alt=""> 請助手跑 &nbsp; → &nbsp; <img src="../../resources/ui/course/check.webp" width="26" height="26" align="absmiddle" alt=""> 對照結果</p>
+
+**換一個日期試試**
+
+**① 先算給自己看。** 奶奶要 3 顆番茄、4 顆蛋。假設今天是 10 月 8 日，蛋一樣過期了。這次把番茄的到期日從 12 日改成 1 日。你覺得要買幾顆？
+
+**② 再讓助手算一次。** 可以在 B4 的資料夾開個新對話，貼上這段。
+
+```text
+請用 shopping.py 的
+to_buy 算兩次。
+食譜要 3 顆番茄和
+4 顆蛋。
+第一次用原本的庫存，
+第二次只在試算時把
+番茄到期日改成
+2026-10-01。
+請列出指令和兩次結果，
+不要改檔案。
+不能執行的話請告訴我。
+```
+
+| 番茄到期日 | 要買的番茄 | 要買的蛋 |
+|:---|:---|:---|
+| 10 月 12 日 | 1 顆 | 4 顆 |
+| 10 月 1 日 | 3 顆 | 4 顆 |
+
+**③ 對照執行紀錄。** 第二次多買 2 顆番茄，因為原本那 2 顆也過期了。若答案是 2 顆番茄、3 顆蛋，先看它是不是用了程式內建的食譜。
+
+只看到一段解釋，找不到執行紀錄？目前只能說數字算對了。可以用 [B4 的指令](code-and-test.md#red-light) 另查原食譜，奶奶這份仍要分開試。
+
+**想自己用 Python 驗算嗎？**
+
+可以在 B4 修好的資料夾裡新增 `check_recipe.py`，貼上這段，執行 `python check_recipe.py`。程式只改記憶體裡的副本，會依序印出兩份清單。
+
+```python
+from copy import deepcopy
+from shopping import FRIDGE, TODAY, to_buy
+
+recipe = {"番茄": 3, "蛋": 4}
+fridge = deepcopy(FRIDGE)
+print(to_buy(recipe, fridge, TODAY))
+fridge["番茄"]["expires"] = "2026-10-01"
+print(to_buy(recipe, fridge, TODAY))
+```
+
+
+</details>
+
+<a id="github-practice"></a>
+## 選做｜跟別人一起改程式
+
+家人問「番茄明天就到期了，清單能不能提醒先用掉？」這次就拿這個需求，練習在 GitHub 一起看修改。
+
+這裡改用程式內建的食譜。先完成 [B4 的 Git 練習](code-and-test.md#save-point)和[提交前檢查](../../stages/harness-and-loop.md#harness)。確認 4 項測試通過，把要分享的規則檔和 Skill 逐一檢查、提交，再往下做。
+
+有 GitHub 帳號。第一次用？先看[開源專案入門](../../resources/github-guide.md)。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
@@ -42,6 +150,8 @@
 
 ## 📚 必修閱讀
 
+這份書單搭配選做練習。
+
 1. [GitHub：關於合併請求](https://docs.github.com/en/pull-requests/get-started/about-pull-requests)　知道 PR 頁面上每個分頁在看什麼。
 2. [GitHub Actions 安全使用](https://docs.github.com/en/actions/reference/security/secure-use)　先看「只給需要的權限」。
 
@@ -50,7 +160,12 @@
 <a id="put-online"></a>
 ### 練習 1：把專案放上 GitHub
 
-**① 先看一眼要上傳什麼。** 資料夾裡只能有範例，不能有密碼、電話或地址。你也可以問助手「這個專案能分享了嗎？」，讓 B3 的 Skill 檢查一次。
+**① 先看一眼要上傳什麼。** 請只分享練習檔，確認沒有密碼、電話或地址。也可以用 [B2 的分享前檢查](A2-cli-workflow.md#cli-6) 再看一次。
+
+可以先建一個 **Private** 儲存庫。上傳後，頁面會出現 `shopping.py`。
+
+<details markdown="1">
+<summary>建立儲存庫並上傳副本</summary>
 
 **② 建立 GitHub 儲存庫。** 名稱填 `shopping-list`，選 **Private**，其餘留空。建立後選 **HTTPS**，複製結尾是 `.git` 的網址。
 
@@ -62,7 +177,7 @@ git remote add origin 你的網址
 git push -u origin main
 ```
 
-重新整理頁面，看到 `shopping.py` 就成功了。
+</details>
 
 <details markdown="1">
 <summary>要你登入？照這樣做</summary>
@@ -77,9 +192,9 @@ git push -u origin main
 <a id="cli-10"></a>
 ### 練習 2：請 GitHub 也跑一次測試
 
-上一站的檢查只裝在你的電腦上。換一台電腦，或在網頁上直接改，它就管不到。
+本機檢查管不到別台電腦或網頁上的修改。
 
-**① 新增檢查檔。** 在 GitHub 專案頁選 **Add file → Create new file**，檔名填 `.github/workflows/tests.yml`，貼上這段。
+**①** 在 GitHub 選 **Add file → Create new file**，填 `.github/workflows/tests.yml`，貼上以下設定。
 
 ```yaml
 name: Tests
@@ -97,11 +212,11 @@ jobs:
       - run: python3 -m unittest
 ```
 
-意思是：有人開 PR，就在一台乾淨的電腦上跑測試。`contents: read` 只讓它讀檔案，`timeout-minutes` 讓它最多跑五分鐘。
+每個 PR 都會跑測試。`contents: read` 只允許讀取，`timeout-minutes` 限時五分鐘。
 
 **② 按 Commit changes**，直接存到 `main`。
 
-**③ 抓回自己的電腦。**
+**③ 同步到電腦。**
 
 ```bash
 git pull
@@ -110,46 +225,37 @@ git pull
 <a id="plan-first"></a>
 ### 練習 3：先看計畫，再同意動手
 
-把助手[設成唯讀](A1-cli-intro.md#permission-modes)，貼上家人的需求。
+可以[設成唯讀](A1-cli-intro.md#permission-modes)，先看計畫。
 
 ```text
-家人想要這個功能：
 食材今天或明天到期，
-清單就提醒「先用掉」。
-後天以後的不用提醒，
-已經過期的也不用。
-
-先列計畫：
-1. 要加哪些考題
-2. 要改哪些檔案
-3. 怎樣算做完
-先不要改檔。
+才在清單上提醒
+「先用掉」。不改檔。
+請列出測試、要改的檔案
+和驗收方法。
 ```
 
-看計畫時，問自己三件事。
-
-- **考題有沒有分清楚四種日子？** 過期、今天、明天、後天，各有不同答案。
-- **只動了該動的檔案嗎？** 應該只有 `shopping.py` 和 `test_shopping.py`。
-- **看得懂嗎？** 看不懂就請它用白話再說一次，別急著同意。
+計畫要涵蓋已過期、今天、明天和後天，只改 `shopping.py` 和 `test_shopping.py`。看不懂的地方可以先問。
 
 <a id="run-the-flow"></a>
 ### 練習 4：放手讓它做完，再交給你
 
-計畫沒問題，就[切回可以改檔的模式](A1-cli-intro.md#switch-mode)，在**同一個對話**貼上這段。換模式會重開對話的話，先複製計畫，再一起貼上。
+計畫沒問題，再[開放修改](A1-cli-intro.md#switch-mode)。換了對話的話，記得貼上計畫。
 
 ```text
-照計畫做。
-1. 開新分支 use-soon。
-2. 先加考題，看到紅燈。
-3. 改程式，跑測試。
-   沒過最多改 3 次。
-4. 綠燈後，做一次
-   分享前檢查。
-5. 列出改了哪些檔案、
-   改了幾次、還有什麼
-   不確定的地方。
-不要提交，也不要上傳。
+請開分支 use-soon。
+先寫測試，確認沒通過
+再照計畫改。每改一次
+就重測，最多改三次。
+全過後做分享前檢查。
+列出修改、次數和疑問。
+不要提交或上傳。
 ```
+
+測試應該全過，兩個檔案等你確認。
+
+<details markdown="1">
+<summary>核對提醒、還原日期，再提交和上傳</summary>
 
 分享前檢查可能會列出兩個尚未提交的檔案。剛才請助手把修改留給你看，所以這很正常。
 
@@ -174,17 +280,19 @@ git commit -m "Remind me to use food soon"
 git push -u origin use-soon
 ```
 
+</details>
+
 <details markdown="1">
 <summary>助手已經自己提交了？</summary>
 
-這時 `git diff` 是空的，改用 `git diff origin/main` 看它改了什麼。沒問題就直接執行最後一行。之後回 [B3](A2-cli-workflow.md#cli-5) 看規則，把提交改成要先問你。
+這時 `git diff` 是空的，改用 `git diff origin/main` 看它改了什麼。沒問題就直接執行最後一行。之後回 [B2](A2-cli-workflow.md#cli-5) 看規則，把提交改成要先問你。
 
 </details>
 
 <a id="open-pr"></a>
 ### 練習 5：開 PR，確認檢查真的有用
 
-**① 開 PR。** 回到 GitHub 頁面，按 **Compare & pull request**。說明欄寫清楚三件事，再按 **Create pull request**。
+**①** 按 **Compare & pull request**，寫好說明，再按 **Create pull request**。
 
 ```text
 改了什麼：
@@ -206,13 +314,13 @@ git push -u origin use-soon
 
 </details>
 
-**② 故意弄壞一次。** 在 PR 頁點標題下方的 `use-soon`，直接用網頁編輯 `shopping.py`，最後加一行 `oops`，前面不要有空格，存到同一個分支。
+**②** 點 PR 標題下的 `use-soon`。在網頁編輯 `shopping.py`，最後另起一行寫 `oops`，不要縮排，存回同一分支。
 
-你電腦上的檢查管不到網頁，所以存得進去。但是過一會兒，PR 會變成**紅色叉叉**。點進去看，能找到 `NameError`。
+本機檢查不會攔下網頁修改。點 PR 的**紅色叉叉**，找 `NameError`。
 
-**③ 改回來。** 再編輯一次，刪掉 `oops`。等它變回綠燈。
+**③** 刪掉 `oops`，等檢查變回綠燈。
 
-**只看過綠燈，還不知道檢查有沒有用。** 看過它亮紅燈，才能放心。
+看過它亮紅燈，才知道它抓得到這個錯誤。
 
 <a id="you-decide"></a>
 ### 練習 6：由你決定要不要合併
@@ -239,8 +347,11 @@ git pull
 
 等助手比較久，還是自己檢查比較久？把兩段時間都記下來，下次就能比較。
 
+<details markdown="1">
+<summary>記錄時間和額度</summary>
+
 ```text
-需求：提醒先用掉快到期的
+需求：提醒先用快到期的
 改了幾次才過：
 等助手處理了幾分鐘：
 我花了幾分鐘檢查：
@@ -249,6 +360,8 @@ git pull
 ```
 
 查不到的可以寫「未確認」。想知道省了多少時間，可以自己做一次類似的事，比較兩次各花了多久。
+
+</details>
 
 <a id="動手練習-cli-12把-skill-安全交給隊友"></a><a id="cli-12"></a>
 ### 練習 8：交給另一個人試試
@@ -322,9 +435,9 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 <a id="動手練習-cli-9只連一個-mcp-server"></a><a id="cli-9"></a>
 ### 還想學什麼？
 
-- **接外部資料**　回到 [B4](../../stages/05-claude-code-ecosystem.md#connect-recipes)，練習只讀一個資料夾。
-- **請兩個助手分工**　一個查資料、一個改檔案，看 [B4 的 5.5](../../stages/05-claude-code-ecosystem.md#track-b-start) 和[派工範例集](../../resources/subagent-cookbook.md)。
-- **比較很多次的結果**　先看 [C4 的評測和紀錄](../../stages/07-multi-agent-production.md)，再挑下面的工具。
+- [只讀一個資料夾](../../stages/05-claude-code-ecosystem.md#connect-recipes)
+- [兩個助手怎麼分工](../../stages/05-claude-code-ecosystem.md#track-b-start) · [派工範例集](../../resources/subagent-cookbook.md)
+- [比較多次執行的結果](../../stages/07-multi-agent-production.md)
 - **用手機接著看**　做法收在下面。小螢幕上看不懂的指令，先不要按同意。
 
 <a id="from-your-phone"></a>
@@ -345,6 +458,7 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 
 </details>
 
+<a id="b5-resources"></a>
 ## 🎯 精選 Projects
 
 星號代表本教材的推薦度。五星是優先閱讀的入口。安裝前先確認來源和權限。
@@ -389,14 +503,15 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 <a id="a3-check"></a>
 
 <a id="-track-a-完成檢查"></a>
+
+<a id="b5-check"></a>
+
 ## ✅ 路線 B 完成檢查
 
-- [ ] 我先看過計畫才同意動手，最後的差異也跟計畫一樣。
-- [ ] 我看過 PR 亮紅燈，也看過它變回綠燈。
-- [ ] 合併是我按的，不是助手按的。
-- [ ] 換一個資料夾，新的對話說得出專案規則和檢查方法。
+- [ ] 我能說明兩份同額早餐為什麼都該算，重複匯入同一筆卻不能算。
+- [ ] 我還原過備份，核對二月 240 元，也知道怎麼交給別人用。
 
-四項都做到，路線 B 就走完了。
+- [ ] 選做 GitHub 練習時，我看過測試從紅燈變綠燈，也看過修改才決定是否合併。
 
 - 想把整套流程用在工作上，就做[結業專題](../../CAPSTONE.md#track-a-project)「用助手比價」。
 - 想讓助手操作網頁，看[選修：操作網頁](../../stages/08-agent-interfaces.md)。

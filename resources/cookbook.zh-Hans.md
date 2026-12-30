@@ -6,7 +6,7 @@
 
 想先试试笔记里的步骤管不管用？在聊天窗口粘贴给助手就可以了。[A3](../branches/for-everyday-users.zh-Hans.md#make-a-skill) 用回复客户改期邮件做示范。想把步骤存在项目里，让助手下次也能照着做，就从下面第一个示例开始。
 
-想接入工具，先看 [B4 的示范](../stages/05-claude-code-ecosystem.zh-Hans.md)。想比较 OpenRouter、Pi、OpenCode 和 Ollama，请看 [CLI 助手指南](cli-agents-guide.zh-Hans.md)。
+想接入工具，先看 [B3 的示范](../stages/05-claude-code-ecosystem.zh-Hans.md)。想比较 OpenRouter、Pi、OpenCode 和 Ollama，请看 [CLI 助手指南](cli-agents-guide.zh-Hans.md)。
 
 ## 📌 这份 Cookbook 帮你做什么
 
@@ -501,4 +501,4 @@ aider --model ollama_chat/gemma4:e4b
 - [ ] 我知道使用的是官方功能还是 Community Integration。
 - [ ] 任何写入或大量改动都有 preview、diff 或人工批准。
 
-接着回 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md) 选下一个能力；要找更多工具，进入 [MCP／Skills 目录](mcp-skills-catalog.zh-Hans.md)。
+接着回 [B3](../stages/05-claude-code-ecosystem.zh-Hans.md) 选下一个能力；要找更多工具，进入 [MCP／Skills 目录](mcp-skills-catalog.zh-Hans.md)。

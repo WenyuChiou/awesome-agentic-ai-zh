@@ -25,7 +25,7 @@ Try the first exercise on this page. To learn more after that, pick a track for 
 |:---|:---|:---|
 | Plan lessons, write questions or reword instructions | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
 | Turn a worksheet you make every week into fixed steps | **Track A** | [A3 Make a Skill](./for-everyday-users.en.md#make-a-skill) |
-| Organize many files at once | **Track B** | [B1 Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md) |
+| Organize many files at once | **Track B** | [B1 Edit the expense tracker](../tracks/cli/A1-cli-intro.en.md) |
 | Let students ask questions about your materials | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md), then [C2](../stages/06-memory-rag.en.md) |
 
 </div>

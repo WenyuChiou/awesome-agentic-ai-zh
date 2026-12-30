@@ -49,15 +49,15 @@ Once you finish A1, you can [try the quote project](CAPSTONE.en.md#track-a-proje
 <a id="track-b--develop-with-a-coding-agent"></a>
 ## Track B · Use a coding agent
 
-Want an assistant to read and edit files? Start at B1.
+Start at B1 and work with an assistant on one open-source expense tracker that runs offline. Git and Python are optional.
 
-- [ ] **[B1](tracks/cli/A1-cli-intro.en.md)** I can have the assistant change just one line, then restore the file.
-- [ ] **[B2](tracks/cli/code-and-test.en.md)** I can use tests to confirm the code is fixed, and I can go back to a save point.
-- [ ] **[B3](tracks/cli/A2-cli-workflow.en.md)** I opened a new chat without repeating the rules, and the assistant still ran the tests. I also made a Skill that checks work before I share it.
-- [ ] **[B4](stages/05-claude-code-ecosystem.en.md)** I read the recipe through `recipes`, verified the diary denial in the tool log and removed the connection. A chat reply alone doesn’t count. Skipped setup? Explain read-only access, the folder limit and how to disconnect instead.
-- [ ] **[Shared by B and C](stages/harness-and-loop.en.md)** I can say which actions need my approval first. I’ve seen a check block a mistake, and I’ve set how many tries to allow before it stops.
-- [ ] **[Shared by B and C, page two](stages/review-and-trim.en.md)** A second assistant looked for mistakes in a change, and I deleted one kind of rule I no longer need.
-- [ ] **[B5](tracks/cli/A3-cli-production.en.md)** I can review the plan first, then check the result. I merge only after I’ve seen the changes and the checks are green.
+- [ ] **[B1](tracks/cli/A1-cli-intro.en.md)** I can undo a typo fix. My tracker shows TWD 360 spent on three meals and TWD 210 to claim.
+- [ ] **[B2](tracks/cli/A2-cli-workflow.en.md)** I entered the refund as a negative amount and used the `check-ledger` Skill to check categories, net spending and the amount I could claim.
+- [ ] **[B3](stages/05-claude-code-ecosystem.en.md)** I previewed a sample statement before importing the CSV file. Importing it again added no duplicates. The read-only MCP connection is optional.
+- [ ] **[B4](tracks/cli/code-and-test.en.md)** I added up the entries for one month and checked the report against that total. Two assistants can help in parallel.
+- [ ] **[Shared by B and C](stages/harness-and-loop.en.md)** I can explain the file limits, when to ask and when to stop.
+- [ ] **[Shared by B and C, page two](stages/review-and-trim.en.md)** I checked a case suggested by a second assistant.
+- [ ] **[B5](tracks/cli/A3-cli-production.en.md)** I checked another sample statement and verified that restoring a backup brought back my entries. I can share the code with its license and leave out personal data. GitHub is optional.
 - [ ] **[Operate web pages](stages/08-agent-interfaces.en.md)** (optional, recommended after B5) I can name the browser actions that need my permission.
 
 ---
@@ -75,7 +75,7 @@ Want an assistant to read and edit files? Start at B1.
 - [ ] **[Shared by B and C](stages/harness-and-loop.en.md)** I can write the boundaries, checks and stop conditions for my own workflow.
 - [ ] **[Shared by B and C, page two](stages/review-and-trim.en.md)** A second assistant looked for mistakes in a change, and I tried my system prompt with one sentence less.
 - [ ] [**C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable**](stages/07-multi-agent-production.en.md) I can look up the record of any run. Nothing is published without approval, and a rerun doesn’t publish twice.
-- [ ] [**B4 — Split up the research (from Track B, optional here)**](stages/05-claude-code-ecosystem.en.md#track-b-start) I can name three things to check before asking another assistant to do research.
+- [ ] [**B3 — Split up the research (from Track B, optional here)**](stages/05-claude-code-ecosystem.en.md#track-b-start) I can name three things to check before asking another assistant to do research.
 - [ ] [**Advanced design (optional, shared by B and C)**](stages/07.5-advanced-agentic-concepts.en.md) I can say whether one more check is worth adding.
 - [ ] [**Operate web pages and computers (optional)**](stages/08-agent-interfaces.en.md) I know which web actions need my permission, and I can read the run log.
 

@@ -24,7 +24,7 @@
 |:---|:---|:---|
 | 備課、出題、改寫說明 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
 | 每週都要出的作業單，做成固定步驟 | **路線 A** | [A3 做成 Skill](./for-everyday-users.md#make-a-skill) |
-| 一次整理很多份檔案 | **路線 B** | [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
+| 一次整理很多份檔案 | **路線 B** | [B1 改記帳本](../tracks/cli/A1-cli-intro.md) |
 | 讓學生對著教材提問 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md)，再到 [C2](../stages/06-memory-rag.md) |
 
 </div>
