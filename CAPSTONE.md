@@ -36,7 +36,7 @@
 
 **走路線 A？** 做完 A1 就能開始。做過 A1–A4 的話，也可以用查改期費用的方法，一家一家核對報價。
 
-**走路線 B？** 通過 Stage 0–3、B1–B5 和 B、C 共用（[第一頁](stages/harness-and-loop.md)、[第二頁](stages/review-and-trim.md)）的自我檢查，就能開始。在 [B5](tracks/cli/A3-cli-production.md)，你先看計畫、再驗收、最後才決定合併。今天把買菜清單換成報價表，順序一樣。操作網頁那章是選修。
+**走路線 B？** 通過 Stage 0–3、B1–B5 和 B、C 共用（[第一頁](stages/harness-and-loop.md)、[第二頁](stages/review-and-trim.md)）的自我檢查，就能開始。在 [B5](tracks/cli/A3-cli-production.md)，你核對過匯入前後的金額。這次換成報價表，看看哪筆報價還需要確認。操作網頁那章是選修。
 
 ### 1. 早上九點，先讀第一批信
 

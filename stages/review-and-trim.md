@@ -2,29 +2,45 @@
 
 > **繁體中文** | [简体中文](./review-and-trim.zh-Hans.md) | [English](./review-and-trim.en.md)
 
-> [← 邊界、Harness 與 Loop](harness-and-loop.md) · **路線 B、C 共用** · 下一站：[B5 從需求跑到合併](../tracks/cli/A3-cli-production.md) · [C4 上線](07-multi-agent-production.md)
+> [← 邊界、Harness 與 Loop](harness-and-loop.md) · **路線 B、C 共用** · 下一站：[B5 核對結果](../tracks/cli/A3-cli-production.md) · [C4 上線](07-multi-agent-production.md)
 
 <!-- freshness: canonical=stages/review-and-trim.md; verified_on=2026-12-22; scope=agent-review,instruction-files,model-upgrades,licenses,pricing; max_age_days=90 -->
 
-換了新模型，助手一次能改好幾個檔案，你看不完了。規則檔裡還留著半年前寫的「一步一步想，不要偷懶」。
+**路線 B**　改完分類，再選一次同一張帳單，記帳本會保留你的選擇嗎？用 Coding Agent 開新的唯讀對話。
 
-這一頁做兩件事：**請另一個助手挑錯，再把過時的規則刪掉。** 助手越會做事，做法就可以少講一點，結果要多檢查一次。
+```text
+只看 work/index.html
+和模擬帳單 bills/B.csv。
+把二月待分類的 120 元
+改成交通後，再選 B.csv，
+哪裡可能出錯？請給我
+一個能核對的例子。
+只查一次就停。
+不要改檔或上傳。
+沒測過的請說明。
+```
+
+**自己試一次。** 編輯那筆 120 元，選「交通」並儲存，再選 B。應新增 **0 筆**，交通仍是 120，二月淨支出仍是 **180**。有出入先回[上一頁](harness-and-loop.md)核對明細。試完改回「待分類」。
+
+這個例子只要留在 [B2 的 check-ledger](../tracks/cli/A2-cli-workflow.md#shopping-skill)，規則檔就不用再寫一遍。
+
+到 [B5](../tracks/cli/A3-cli-production.md#ledger-b5) 試備份與還原。
+
+**路線 C** 可從[找漏掉的情況](#review)開始。
 
 ## 📌 學習目標
 
-- 請一個沒看過對話的助手挑錯，再自己試一次，確認是不是真的錯。
-- 把找到的錯寫成考題，下次自動擋下來。
-- 替規則檔瘦身，再用同一件事比比看有沒有變差。
+- 用新對話挑錯，再自己驗證。
+- 把錯誤寫成考題。精簡規則後重考。
 
 ## 🚪 進入條件
 
-- [上一頁](harness-and-loop.md)練過看測試結果、用 Git 提交和還原。
-- 沒有 Coding Agent？把內容貼到任何聊天助手，請它挑錯。
+B 沿用記帳本。選做買菜練習才用到 Python 和 Git。沒有 Coding Agent，可把練習內容貼給聊天助手挑錯。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
 
-大約一小時。測試和 Git 不收費。請助手看修改的部分，照你的方案計算額度。
+買菜練習約一小時。測試和 Git 不收費。請助手挑錯會用到你的方案額度。
 
 </details>
 
@@ -34,7 +50,7 @@
 <table align="center">
 <thead><tr><th scope="col">先想什麼</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰來挑錯</th><td><strong>Agent Review（請 Agent 審查）</strong></td><td>一個助手做，另一個助手挑錯。</td><td>看看買菜清單哪裡會算錯。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰來挑錯</th><td><strong>Agent Review（請 Agent 審查）</strong></td><td>一個助手做，另一個助手挑錯。</td><td>檢查重複匯入會不會改掉分類。</td></tr>
 <tr><td><strong>Diff（差異）</strong></td><td>只列出哪幾行改了。</td><td>把這份交給挑錯的助手看。</td></tr>
 </tbody>
 <tbody>
@@ -48,24 +64,22 @@
 </table>
 </div>
 
-![請另一個助手挑錯，你來決定。做事的助手改好程式，測試全過。挑錯的助手開新對話，只看修改，再舉一個會錯的例子。你自己試一次，真的錯了就補一題考題，再請它修；沒有錯就不用改。](../resources/diagrams/agent-review-loop.png)
-
-練習 1 照著圖走一遍。
+![開新對話請助手檢查修改。自己能重現錯誤，就加一道會失敗的測試，再請它修正。](../resources/diagrams/agent-review-loop.png)
 
 ## 📚 必修閱讀
 
-1. [Claude Code：哪些事可以不用做了](https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing)　看那張表，對照自己的規則檔有沒有同樣的句子。
-2. [OpenAI：讓 AGENTS.md 精簡](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)　看「Keep your AGENTS.md lean」那一段。
-3. [Claude Code 團隊的審查流程](https://claude.dev/blog/solving-code-review-at-anthropic/)　讀「Layer by layer」。測試通過後，哪些事還得人來判斷？其餘選讀。
+1. [Claude Code：哪些事可以不用做了](https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing)　對照自己的規則檔。
+2. [OpenAI：讓 AGENTS.md 精簡](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)
+3. [Claude Code 團隊的審查流程](https://claude.dev/blog/solving-code-review-at-anthropic/)　讀「Layer by layer」。
 
 ## 🛠 動手練習
 
 <a id="review"></a>
 ### 練習 1：測試都過了，還會哪裡錯？
 
-「過期的蛋會重買，四題都過了。」另一個助手看得出哪裡還會算錯嗎？
+**選做｜買菜清單**　先看 [B4 的 Git 練習](../tracks/cli/code-and-test.md#save-point)。四題都過了，還會漏買嗎？
 
-**① 準備一份練習。** [下載買菜清單](../examples/shopping-list/shopping-list.zip)，找個空資料夾解壓縮，再把 `shopping-list` 改名成 `review-practice`，在裡面開終端機。
+**① [下載買菜清單](../examples/shopping-list/shopping-list.zip)**，在空資料夾解壓縮，把 `shopping-list` 改名為 `review-practice`，在裡面開終端機。
 
 ```bash
 git init
@@ -73,7 +87,7 @@ git add .
 git commit -m "Start"
 ```
 
-又出現 `Author identity unknown`？這是新資料夾，照<a href="../resources/first-python.md#first-commit-author">這裡</a>再填一次名字。
+看到 `Author identity unknown`？<a href="../resources/first-python.md#first-commit-author">設定作者名稱</a>。
 
 假設助手改了 `shopping.py`。把 `def to_buy` 到 `return result` 換成下面這段，再儲存。
 
@@ -120,7 +134,7 @@ python shopping.py
 
 用聊天助手，或它說不能執行指令，就自己跑 `git diff`，把印出來的內容貼在後面。
 
-**新對話就能看出錯嗎？** 換個對話能少受原本說法影響。就算沒找到問題，也建議自己試一次。
+新對話較不受先前說法影響。即使沒找到錯，也要自己試。
 
 **④ 自己試一次，再決定信不信。** 它可能會說「冰箱裡沒有的食材會被跳過」。把 `RECIPE` 那一行換成下面這行，加上一顆洋蔥，按儲存，再跑一次 `shopping.py`。
 
@@ -173,12 +187,7 @@ git commit -m "Buy food that is not at home"
 
 </details>
 
-**挑錯時記住四件事。**
-
-- 你叫它找錯，它幾乎一定會找到一些。先修會讓結果算錯的，其他可以不理。
-- 它說沒問題，不代表沒有錯。測試照樣要跑。
-- 來回改了三輪還沒好，就停下來，換個做法。
-- 要不要採用，由你決定。
+優先處理會算錯的問題。**由你決定是否採用**。測試照跑，三輪還沒修好就停下來換做法。
 
 <details markdown="1">
 <summary>你的助手有現成的審查指令嗎？</summary>
@@ -205,7 +214,7 @@ git commit -m "Buy food that is not at home"
 <a id="trim"></a>
 ### 練習 2：換了新模型，先把規則變短
 
-規則檔每次開工都會整份讀一遍。寫得太長，真正重要的那幾條反而容易被忽略。以前要一直提醒的事，新模型多半會自己做。
+規則越長，重點越容易被忽略。
 
 **① 先拿這九條練習。** 哪些可以刪？哪些要留？
 
@@ -245,16 +254,16 @@ git commit -m "Buy food that is not at home"
 
 - **刪**　第 1、2、3、4 條。
 - **留**　第 5、6、7 條。第 5 條考題裡也有，但這是你家的規矩，別人猜不到，留一句比較保險。第 6 條很容易漏掉：日期少了一個零，這支程式就可能比錯。
-- **搬到 Skill**　第 8 條。[B3 的「分享前檢查」](../tracks/cli/A2-cli-workflow.md#cli-6)就是這樣做的。
+- **搬到 Skill**　第 8 條。[B2 的「分享前檢查」](../tracks/cli/A2-cli-workflow.md#cli-6)就是這樣做的。
 - **改成權限或檢查**　第 9 條。照[上一頁的練習 1](harness-and-loop.md#boundaries) 設定。
 
 </details>
 
-**留下來的規則，加一句原因。** 例如「日期要補零，不然會比錯」。遇到沒寫到的情況，助手[比較知道怎麼判斷](https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions)。
+**寫下原因**，例如「日期要補零，不然會比錯」，[幫助手判斷新情況](https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions)。
 
-**路線 C** 第 ②、③ 步改用你程式裡的提示，例如 [C2 星光館小專案](06-memory-rag.md#stage6-museum)的 `generate()`。一次拿掉一句，重問開館時間和票價，看答案有沒有變差。到了 [C4](07-multi-agent-production.md) 會做一份考卷，那時比得更準。
+**路線 C**　第 ②、③ 步用 [C2 星光館](06-memory-rag.md#stage6-museum)的 `generate()`。每次少一句提示，重問開館時間和票價。[C4](07-multi-agent-production.md) 會教你用考卷比較。
 
-**② 換你自己的規則檔。** 先回到 `shopping-list`，再請助手列清單，先別讓它改。
+**② 回到 `shopping-list` 練習副本。** 沒有規則檔就貼上前面九條，請助手直接看這些規則。
 
 ```text
 請讀這個專案的規則檔，
@@ -268,27 +277,21 @@ git commit -m "Buy food that is not at home"
 每條用一句話說原因。
 ```
 
-用 Claude Code 的人，可以直接輸入 [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#audit-your-instruction-files)。它會找出替舊模型寫的、互相矛盾的、檔案已經不存在的規則，你同意了才改。
+Claude Code 的 [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#audit-your-instruction-files) 能找出過時或矛盾的規則，你同意後才改。
 
-**③ 一次刪一種，做同一件事比比看。** 刪之前和刪之後，各開一個新對話，請它做同一件小事，例如 B3 的「今晚改成三人份」。
+**③ 一次試一條。** 用九條規則請助手把食譜改成 4 顆蛋。拿掉第 2 條「不要偷懶」，另開對話用剩下八條重試。若用自己的規則檔，就試著拿掉重複的一句。
 
 - 它有沒有自己跑測試？
-- 有沒有改到不該改的檔案？
+- 有沒有改到其他檔案？
 - 你糾正了幾次？
 
-**一條都沒標「刪」？** B3 那五條本來就精簡。就拿第 1 條試：刪掉它，看助手會不會多改別的檔案。
+每次試完確認只改了練習食譜，用 `git restore shopping.py` 還原。若已提交過規則檔，變差時可用 `git restore 規則檔` 還原，換成實際檔名。效果相同且只有規則檔變動，再用 `git commit -am "Trim rules"`。
 
-每試完一次，先執行 `git restore shopping.py`，把食譜還原，再試下一次。
+[Anthropic 的做法](https://www.anthropic.com/research/harness-design-long-running-apps)是模型變強後，一次拿掉一步重測。
 
-一樣好，就執行 `git commit -am "Trim rules"` 存起來。變差了，就用 `git restore 規則檔` 還原。`規則檔` 換成你的檔名。
+![重考同一組題。錯誤重現就保留步驟，否則可簡化。保留權限、沙箱、操作紀錄、人工核准和還原方法。](../resources/diagrams/model-harness-fit.png)
 
-Anthropic 的工程師發現，每多加一道步驟，都是在<a href="https://www.anthropic.com/research/harness-design-long-running-apps">補模型當時做不到的事</a>。模型變強了，就一次拿掉一道，再比比看。
-
-![換了模型，這一步還需要嗎？挑一個步驟，拿掉或改簡單，再重考同一組題目。錯又回來就保留，少幾步也過關就簡化，沒變差就移除。權限、沙箱、操作紀錄、人工核准和還原方法一直留著。](../resources/diagrams/model-harness-fit.png)
-
-**有些東西不能因為模型變強就拿掉。** 權限、人工核准、還原的方法，都要一直留著。
-
-**什麼時候再檢查一次？** 換了新模型，或同一條規則寫了它還是不聽，就回來看一次。
+**保留權限、人工核准和還原方法。** 換模型或規則失效時再檢查。
 
 <a id="reports"></a>
 ## 📊 公開的報告怎麼說？
@@ -361,11 +364,9 @@ Anthropic 的工程師發現，每多加一道步驟，都是在<a href="https:/
 <a id="shared-review-check"></a>
 ## ✅ 往下走之前的自我檢查
 
-- [ ] 我開新對話請助手挑錯，也自己試過它舉的例子。
-- [ ] 我把找到的錯寫成第五題考題，五題都過。
-- [ ] 我說得出三種不用寫進規則檔的話。
-- [ ] 我刪掉一種規則，用同一件事比過前後的差別。
+- [ ] 我在新對話請助手挑錯，也自己核對過結果。
+- [ ] 選做程式練習時，我加了第五題，並試過精簡規則後的結果。
 
-**路線 B** 到 [B5](../tracks/cli/A3-cli-production.md)，和家人一起看修改，再決定要不要合併。
+**路線 B** 到 [B5](../tracks/cli/A3-cli-production.md) 匯入 `another.csv`。另一筆同額早餐的編號不同，還原備份後二月應為 240。
 
 **路線 C** 到 [C4](07-multi-agent-production.md)，測試助手出錯或中斷後能否安全繼續。

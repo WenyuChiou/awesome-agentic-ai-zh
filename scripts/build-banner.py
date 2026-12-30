@@ -23,9 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_COMMIT = "46f80af72075f8eb9d2344879385a0792fe63800"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 LOCALES = {
-    "zh-TW": dict(suffix="", title="AI Agent 學習路徑", desc="先讀共用基礎 Stage 0–3：認識 Agent、語言模型、提示詞、工具與技能。再選一條路線。路線 A 用 Personal Agent，在手機或網頁就能做，A1 到 A4 是交代事情、連接與權限、做成 Skill、串成流程。路線 B 用 Coding Agent，B1 到 B4 是改檔案、改程式、存規則、接工具。路線 C 自己做 Agent，C1 到 C3 是工具與迴圈、記憶與 RAG、排流程。B 和 C 接著走同一段路：設邊界、調 Harness、跑 Loop。之後 B5 跑流程，C4 上線。三條路線最後匯集到共用選修：操作網頁、結業專題。也可直接選角色。"),
-    "en": dict(suffix=".en", title="AI Agent Learning Paths", desc="Start with the shared Stages 0–3: agents, language models, prompts, tools and skills. Then pick a track. Track A uses a personal agent on your phone or the web, from A1 to A4: hand over a task, connections and permissions, make a Skill, build a workflow. Track B uses a coding agent, from B1 to B4: edit a file, edit code, save rules, connect a tool. Track C builds your own agent, from C1 to C3: tools and the loop, memory and RAG, arrange the workflow. B and C then share one stretch: set boundaries, tune the harness, run the loop. After that, B5 runs the full flow and C4 goes live. All three tracks end at the shared optional stops: operate web pages and the capstone. You can also start by role."),
-    "zh-Hans": dict(suffix=".zh-Hans", title="AI Agent 学习路径", desc="先读共用基础 Stage 0–3：认识 Agent、语言模型、提示词、工具与技能。再选一条路线。路线 A 用 Personal Agent，在手机或网页就能做，A1 到 A4 是交代事情、连接与权限、做成 Skill、串成流程。路线 B 用 Coding Agent，B1 到 B4 是改文件、改程序、存规则、接工具。路线 C 自己做 Agent，C1 到 C3 是工具与循环、记忆与 RAG、排流程。B 和 C 接着走同一段路：设边界、调 Harness、跑 Loop。之后 B5 跑流程，C4 上线。三条路线最后汇集到共用选修：操作网页、结业专题。也可直接选角色。"),
+    "zh-TW": dict(suffix="", title="AI Agent 學習路徑", desc="先讀共用基礎 Stage 0–3：認識 Agent、語言模型、提示詞、工具與技能。再選一條路線。路線 A 用 Personal Agent，在手機或網頁就能做，A1 到 A4 是交代事情、連接與權限、做成 Skill、串成流程。路線 B 用 Coding Agent，B1 到 B4 是改檔案、存規則、接工具、改程式。路線 C 自己做 Agent，C1 到 C3 是工具與迴圈、記憶與 RAG、排流程。B 和 C 接著走同一段路：設邊界、調 Harness、跑 Loop。之後 B5 驗結果，C4 上線。三條路線最後匯集到共用選修：操作網頁、結業專題。也可直接選角色。"),
+    "en": dict(suffix=".en", title="AI Agent Learning Paths", desc="Start with the shared Stages 0–3: agents, language models, prompts, tools and skills. Then pick a track. Track A uses a personal agent on your phone or the web, from A1 to A4: hand over a task, connections and permissions, make a Skill, build a workflow. Track B uses a coding agent, from B1 to B4: edit a file, save rules, add a tool, edit code. Track C builds your own agent, from C1 to C3: tools and the loop, memory and RAG, arrange the workflow. B and C then share one stretch: set boundaries, tune the harness, run the loop. After that, B5 verifies the result and C4 goes live. All three tracks end at the shared optional stops: operate web pages and the capstone. You can also start by role."),
+    "zh-Hans": dict(suffix=".zh-Hans", title="AI Agent 学习路径", desc="先读共用基础 Stage 0–3：认识 Agent、语言模型、提示词、工具与技能。再选一条路线。路线 A 用 Personal Agent，在手机或网页就能做，A1 到 A4 是交代事情、连接与权限、做成 Skill、串成流程。路线 B 用 Coding Agent，B1 到 B4 是改文件、存规则、接工具、改程序。路线 C 自己做 Agent，C1 到 C3 是工具与循环、记忆与 RAG、排流程。B 和 C 接着走同一段路：设边界、调 Harness、跑 Loop。之后 B5 验结果，C4 上线。三条路线最后汇集到共用选修：操作网页、结业专题。也可直接选角色。"),
 }
 COLORS = {"common": "#626b79", "a": "#0668ff", "b": "#00965a", "c": "#ff8500", "hub": "#5820bd"}
 # B and C walk the same stretch in the middle: limits, the harness and the loop.
@@ -178,7 +178,7 @@ CIRCLES = {
 }
 STATIONS = {
     "a1": "prompt", "a2": "key", "a3": "reading", "a4": "workflow",
-    "b1": "knowledge-worker", "b2": "terminal", "b3": "reading", "b4": "integrate", "b5": "check",
+    "b1": "knowledge-worker", "b2": "reading", "b3": "integrate", "b4": "terminal", "b5": "check",
     "c1": "tools", "c2": "memory", "c3": "branches", "c4": "launch",
 }
 
@@ -205,9 +205,9 @@ BADGE, BADGE_X = 45, 65  # Round route icons in the strip: radius, and centre fr
 # Pin the compressed artwork payloads independently of overlay generation.
 ART_QUALITY = 92
 ART_HASHES = {
-    "zh-TW": "3f806def83c4852cf48fbad2e0cee8da1c1b65f5ebfe2c1b9fa0e7c44cab80c2",
-    "en": "cec75c554bdd458b014c03af04feb351d9bb715743f6b09b101e1fda9e88c7f9",
-    "zh-Hans": "ccee821a4ec801e34605d33b8b26b599cbfcca9691f54cdfabafbe61ac76bef5",
+    "zh-TW": "16a55578dd44dde6ac14a208650e42f2d23fa66e223f4254f2f3fcf2ba0cd052",
+    "en": "484972b6074246f4614886af1f38a8c6add80607f4cec798d729a8819b7b1b2f",
+    "zh-Hans": "eeeab72968eacd337752be0a27448acdd0d0a0f0507697388bc2dbb523716f36",
 }
 
 

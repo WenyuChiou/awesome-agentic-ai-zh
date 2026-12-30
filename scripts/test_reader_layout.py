@@ -300,7 +300,7 @@ def test_stage07_explanations_are_left_aligned_and_deploy_is_bold(suffix: str) -
 
 
 @pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
-def test_b3_terms_read_as_one_list_on_github(suffix):
+def test_b2_terms_read_as_one_list_on_github(suffix):
     text = (ROOT / f"tracks/cli/A2-cli-workflow{suffix}.md").read_text(encoding="utf8")
     terms = text.split("## 🧩", 1)[1].split("\n## ", 1)[0]
     assert "<details" not in terms and not re.search(r"^\|", terms, re.M)
@@ -461,8 +461,12 @@ def test_track_b_outcomes_and_copyable_rules(suffix: str) -> None:
         exercise = b1.split(f'id="{anchor}"', 1)[1].split("### ", 1)[1].split("\n### ", 1)[0]
         prose = re.sub(r"```.*?```", "", exercise, flags=re.S)
         assert all(result in prose for result in results)
+    # The optional Git lab must save a correct README, even when starting from a fresh kit.
+    assert prose.index("`shoping.py`") < prose.rindex("`python shopping.py`")
+    setup = lesson("tracks/cli/code-and-test").split('id="recipe-run"', 1)[1].split("git init", 1)[0]
+    assert "`README.txt`" in setup and "`python shopping.py`" in setup
 
-    # The email Skill borrows tone, never past fees or permission to send. The B3 rules file keeps the project safe.
+    # The email Skill borrows tone, never past fees or permission to send. The optional B2 coding rule keeps the project safe.
     cards = {
         ("branches/for-everyday-users", "make-a-skill", "text"): {
             "": ("空檔", "合約", "請先問我", "只參考稱呼和語氣", "費用和附件", "署名", "不要寄出或改預約"),
@@ -470,7 +474,7 @@ def test_track_b_outcomes_and_copyable_rules(suffix: str) -> None:
             ".en": ("both calendars", "contract", "Ask me", "greeting and tone", "fees and attachments",
                     "Sign as", "Draft only. Don’t send", "or move the booking"),
         },
-        ("tracks/cli/A2-cli-workflow", "cli-5", "markdown"): {
+        ("tracks/cli/A2-cli-workflow", "test-rules", "markdown"): {
             "": ("只改我說到的地方", "不要動測試檔", "python -m unittest", "沒有全部通過就停", "不要自己提交"),
             ".zh-Hans": ("只改我说到的地方", "不要动测试文件", "python -m unittest", "没有全部通过就停", "不要自己提交"),
             ".en": ("Change only what I", "Leave the test file", "python -m unittest", "If any test fails,\n   stop", "Don't commit"),

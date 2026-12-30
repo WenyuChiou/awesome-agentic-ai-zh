@@ -376,23 +376,23 @@
 
 许多连接器都用 **MCP** 这套规范，让 AI 助手连接外部数据和工具。服务器（Server）可以提供提示模板（**Prompts**）、数据（**Resources**）和工具（**Tools**）。用户能看到什么、如何授权和传输数据，还要看主程序（Host）和客户端（Client）的设计。字段、传输方式和安全规则可查<a href="https://modelcontextprotocol.io/specification">现行规范</a>。
 
-📍 先看 [Stage 3](../stages/tools-and-skills.zh-Hans.md)，要自己设置再看 [B4 的 5.2](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础)
+📍 先看 [Stage 3](../stages/tools-and-skills.zh-Hans.md)，要自己设置再看 [B3 的 5.2](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础)
 
 ### Project Instructions（项目规则）
 
 **Project Instructions** 是工具在项目中读取的共同规则，适合放用途、禁止事项、验证命令和交付格式。不同工具的文件名和加载顺序不同。
 
-📍 入门：[B3](../tracks/cli/A2-cli-workflow.zh-Hans.md)
+📍 入门：[B2](../tracks/cli/A2-cli-workflow.zh-Hans.md)
 
 ### Skills / SKILL.md
 
 **Skill**（技能）把一件事的做法写成步骤，助手需要时才读取。按 [Agent Skills 规范](https://agentskills.io/specification)，技能文件夹的 `SKILL.md` 开头须有 `name` 和 `description`。安装前先查权限、脚本和附件。
 
-📍 看 [A3 怎么回复改期邮件](../branches/for-everyday-users.zh-Hans.md#make-a-skill)，或看 [Stage 3 的例子](../stages/tools-and-skills.zh-Hans.md#step-card)。想自己写 `SKILL.md`，请看 [B3](../tracks/cli/A2-cli-workflow.zh-Hans.md)。
+📍 看 [A3 怎么回复改期邮件](../branches/for-everyday-users.zh-Hans.md#make-a-skill)，或看 [Stage 3 的例子](../stages/tools-and-skills.zh-Hans.md#step-card)。想自己写 `SKILL.md`，请看 [B2](../tracks/cli/A2-cli-workflow.zh-Hans.md)。
 
 ### One-off Prompt（单次提示）
 
-“今晚改成三人份”只适用今天这顿饭，这就是 **One-off Prompt（单次提示）**。在 B3 的购物清单程序里，“每次改食谱都要重新运行测试”就适合写进项目规则（Project Instructions）。想反复用一整套步骤，可以整理成 Skill。
+“这次只看午餐”是 **One-off Prompt（单次提示）**。在 B2，分类和退款的处理方式写进项目规则（Project Instructions）。每次要查账时，再用 `check-ledger` 这个 Skill 逐项核对。
 
 ### Plugin / Marketplace
 
@@ -420,7 +420,7 @@
 
 **Subagent** 是主 Agent 委派出去的隔离工作者，通常有自己的 context，完成后把结果交回。Claude Code 的当前设置、继承和权限边界见<a href="https://code.claude.com/docs/en/sub-agents">官方文档</a>；Subagent 不会自动正确，也要有明确任务和验证。
 
-📍 教学：[B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) · [派工示例集](./subagent-cookbook.zh-Hans.md) · [子助手进阶使用](./subagent-advanced.zh-Hans.md)
+📍 教学：[B3 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) · [派工示例集](./subagent-cookbook.zh-Hans.md) · [子助手进阶使用](./subagent-advanced.zh-Hans.md)
 
 <a id="6-production--eval--cost"></a>
 ## 6. 上线、评测与费用（Production、Eval、Cost）

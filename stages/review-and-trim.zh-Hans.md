@@ -2,29 +2,45 @@
 
 > [繁體中文](./review-and-trim.md) | **简体中文** | [English](./review-and-trim.en.md)
 
-> [← 边界、Harness 与 Loop](harness-and-loop.zh-Hans.md) · **路线 B、C 共用** · 下一站：[B5 从需求跑到合并](../tracks/cli/A3-cli-production.zh-Hans.md) · [C4 上线](07-multi-agent-production.zh-Hans.md)
+> [← 边界、Harness 与 Loop](harness-and-loop.zh-Hans.md) · **路线 B、C 共用** · 下一站：[B5 核对结果](../tracks/cli/A3-cli-production.zh-Hans.md) · [C4 上线](07-multi-agent-production.zh-Hans.md)
 
 <!-- freshness: canonical=stages/review-and-trim.md; verified_on=2026-12-22; scope=agent-review,instruction-files,model-upgrades,licenses,pricing; max_age_days=90 -->
 
-换了新模型，助手一次能改好几个文件，你看不完了。规则文件里还留着半年前写的“一步一步想，不要偷懒”。
+**路线 B**　改完分类，再选一次同一张账单，记账本会保留你的选择吗？用 Coding Agent 开新的只读对话。
 
-这一页做两件事：**请另一个助手挑错，再把过时的规则删掉。** 助手越会做事，做法就可以少讲一点，结果要多检查一次。
+```text
+只看 work/index.html
+和模拟账单 bills/B.csv。
+把二月待分类的 120 元
+改成交通后，再选 B.csv，
+哪里可能出错？请给我
+一个能核对的例子。
+只查一次就停。
+不要改文件或上传。
+没测过的请说明。
+```
+
+**自己试一次。** 编辑那笔 120 元，选“交通”并保存，再选 B。应新增 **0 笔**，交通仍是 120，二月净支出仍是 **180**。有出入先回[上一页](harness-and-loop.zh-Hans.md)核对明细。试完改回“待分类”。
+
+这个例子只要留在 [B2 的 check-ledger](../tracks/cli/A2-cli-workflow.zh-Hans.md#shopping-skill)，规则文件就不用再写一遍。
+
+到 [B5](../tracks/cli/A3-cli-production.zh-Hans.md#ledger-b5) 试备份与恢复。
+
+**路线 C** 可从[找漏掉的情况](#review)开始。
 
 ## 📌 学习目标
 
-- 请一个没看过对话的助手挑错，再自己试一次，确认是不是真的错。
-- 把找到的错写成考题，下次自动拦下来。
-- 替规则文件瘦身，再用同一件事比比看有没有变差。
+- 用新对话挑错，再自己验证。
+- 把错误写成考题。精简规则后重考。
 
 ## 🚪 进入条件
 
-- [上一页](harness-and-loop.zh-Hans.md)练过看测试结果、用 Git 提交和恢复。
-- 没有 Coding Agent？把内容粘贴到任何聊天助手，请它挑错。
+B 沿用记账本。选做买菜练习才用到 Python 和 Git。没有 Coding Agent，可把练习内容贴给聊天助手挑错。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
 
-大约一小时。测试和 Git 不收费。请助手看修改的部分，照你的方案计算额度。
+买菜练习约一小时。测试和 Git 不收费。请助手挑错会用到你的套餐额度。
 
 </details>
 
@@ -34,7 +50,7 @@
 <table align="center">
 <thead><tr><th scope="col">先想什么</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">谁来挑错</th><td><strong>Agent Review（请 Agent 审查）</strong></td><td>一个助手做，另一个助手挑错。</td><td>看看买菜清单哪里会算错。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">谁来挑错</th><td><strong>Agent Review（请 Agent 审查）</strong></td><td>一个助手做，另一个助手挑错。</td><td>检查重复导入会不会改掉分类。</td></tr>
 <tr><td><strong>Diff（差异）</strong></td><td>只列出哪几行改了。</td><td>把这份交给挑错的助手看。</td></tr>
 </tbody>
 <tbody>
@@ -48,24 +64,22 @@
 </table>
 </div>
 
-![请另一个助手挑错，你来决定。做事的助手改好程序，测试全过。挑错的助手开新对话，只看修改，再举一个会错的例子。你自己试一次，真的错了就补一道考题，再请它修；没有错就不用改。](../resources/diagrams/agent-review-loop.zh-Hans.png)
-
-练习 1 照着图走一遍。
+![开新对话请助手检查修改。自己能重现错误，就加一道会失败的测试，再请它修正。](../resources/diagrams/agent-review-loop.zh-Hans.png)
 
 ## 📚 必读
 
-1. [Claude Code：哪些事可以不用做了](https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing)　看那张表，对照自己的规则文件有没有同样的句子。
-2. [OpenAI：让 AGENTS.md 精简](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)　看“Keep your AGENTS.md lean”那一段。
-3. [Claude Code 团队的审查流程](https://claude.dev/blog/solving-code-review-at-anthropic/)　读“Layer by layer”。测试通过后，哪些事还需要人判断？其余选读。
+1. [Claude Code：哪些事可以不用做了](https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing)　对照自己的规则文件。
+2. [OpenAI：让 AGENTS.md 精简](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)
+3. [Claude Code 团队的审查流程](https://claude.dev/blog/solving-code-review-at-anthropic/)　读“Layer by layer”。
 
 ## 🛠 动手练习
 
 <a id="review"></a>
 ### 练习 1：测试都过了，还会哪里错？
 
-“过期的蛋会重新买，四题都过了。”另一个助手看得出哪里还会算错吗？
+**选做｜买菜清单**　先看 [B4 的 Git 练习](../tracks/cli/code-and-test.zh-Hans.md#save-point)。四题都过了，还会漏买吗？
 
-**① 准备一份练习。** [下载买菜清单](../examples/shopping-list/shopping-list.zh-Hans.zip)，找个空文件夹解压缩，再把 `shopping-list` 改名成 `review-practice`，在里面打开终端。
+**① [下载买菜清单](../examples/shopping-list/shopping-list.zh-Hans.zip)**，在空文件夹解压缩，把 `shopping-list` 改名为 `review-practice`，在里面打开终端。
 
 ```bash
 git init
@@ -73,7 +87,7 @@ git add .
 git commit -m "Start"
 ```
 
-又出现 `Author identity unknown`？这是新文件夹，照<a href="../resources/first-python.zh-Hans.md#first-commit-author">这里</a>再填一次名字。
+看到 `Author identity unknown`？<a href="../resources/first-python.zh-Hans.md#first-commit-author">设置作者名称</a>。
 
 假设助手改了 `shopping.py`。把 `def to_buy` 到 `return result` 换成下面这段，再保存。
 
@@ -120,7 +134,7 @@ python shopping.py
 
 用聊天助手，或它说不能执行指令，就自己跑 `git diff`，把输出的内容贴在后面。
 
-**新对话就能看出错误吗？** 换个对话能少受原来说法影响。就算没找到问题，也建议自己试一次。
+新对话较少受先前说法影响。即使没找到错，也要自己试。
 
 **④ 自己试一次，再决定信不信。** 它可能会说“冰箱里没有的食材会被跳过”。把 `RECIPE` 那一行换成下面这行，加上一颗洋葱，保存，再跑一次 `shopping.py`。
 
@@ -173,12 +187,7 @@ git commit -m "Buy food that is not at home"
 
 </details>
 
-**挑错时记住四件事。**
-
-- 你叫它找错，它几乎一定会找到一些。先修会让结果算错的，其他可以不管。
-- 它说没问题，不代表没有错。测试照样要跑。
-- 来回改了三轮还没好，就停下来，换个做法。
-- 要不要采用，由你决定。
+优先处理会算错的问题。**由你决定是否采用**。测试照跑，三轮还没修好就停下来换做法。
 
 <details markdown="1">
 <summary>你的助手有现成的审查指令吗？</summary>
@@ -205,7 +214,7 @@ git commit -m "Buy food that is not at home"
 <a id="trim"></a>
 ### 练习 2：换了新模型，先把规则变短
 
-规则文件每次开工都会整份读一遍。写得太长，真正重要的那几条反而容易被忽略。以前要一直提醒的事，新模型多半会自己做。
+规则越长，重点越容易被忽略。
 
 **① 先拿这九条练习。** 哪些可以删？哪些要留？
 
@@ -245,16 +254,16 @@ git commit -m "Buy food that is not at home"
 
 - **删**　第 1、2、3、4 条。
 - **留**　第 5、6、7 条。第 5 条考题里也有，但这是你家的规矩，别人猜不到，留一句比较保险。第 6 条很容易漏掉：日期少了一个零，这个程序就可能比错。
-- **搬到 Skill**　第 8 条。[B3 的“分享前检查”](../tracks/cli/A2-cli-workflow.zh-Hans.md#cli-6)就是这样做的。
+- **搬到 Skill**　第 8 条。[B2 的“分享前检查”](../tracks/cli/A2-cli-workflow.zh-Hans.md#cli-6)就是这样做的。
 - **改成权限或检查**　第 9 条。照[上一页的练习 1](harness-and-loop.zh-Hans.md#boundaries) 设置。
 
 </details>
 
-**留下来的规则，加一句原因。** 例如“日期要补零，不然会比错”。遇到没写到的情况，助手[比较知道怎么判断](https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions)。
+**写下原因**，例如“日期要补零，不然会比错”，[帮助手判断新情况](https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions)。
 
-**路线 C** 第 ②、③ 步改用你程序里的提示，例如 [C2 星光馆小项目](06-memory-rag.zh-Hans.md#stage6-museum)的 `generate()`。一次拿掉一句，重问开馆时间和票价，看答案有没有变差。到了 [C4](07-multi-agent-production.zh-Hans.md) 会做一份考卷，那时比得更准。
+**路线 C**　第 ②、③ 步用 [C2 星光馆](06-memory-rag.zh-Hans.md#stage6-museum)的 `generate()`。每次少一句提示，重问开馆时间和票价。[C4](07-multi-agent-production.zh-Hans.md) 会教你用考卷比较。
 
-**② 换你自己的规则文件。** 先回到 `shopping-list`，再请助手列清单，先别让它改。
+**② 回到 `shopping-list` 练习副本。** 没有规则文件就贴上前面九条，请助手直接看这些规则。
 
 ```text
 请读项目的规则文件，
@@ -268,27 +277,21 @@ git commit -m "Buy food that is not at home"
 每条用一句话说原因。
 ```
 
-用 Claude Code 的人，可以直接输入 [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#audit-your-instruction-files)。它会找出替旧模型写的、互相矛盾的、文件已经不存在的规则，你同意了才改。
+Claude Code 的 [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#audit-your-instruction-files) 能找出过时或矛盾的规则，你同意后才改。
 
-**③ 一次删一种，做同一件事比比看。** 删之前和删之后，各开一个新对话，请它做同一件小事，例如 B3 的“今晚改成三人份”。
+**③ 一次试一条。** 用九条规则请助手把食谱改成 4 颗蛋。拿掉第 2 条“不要偷懒”，另开对话用剩下八条重试。若用自己的规则文件，就试着拿掉重复的一句。
 
 - 它有没有自己跑测试？
-- 有没有改了不该改的文件？
+- 有没有改到其他文件？
 - 你纠正了几次？
 
-**一条都没标“删”？** B3 那五条本来就精简。就拿第 1 条试：删掉它，看助手会不会多改别的文件。
+每次试完确认只改了练习食谱，用 `git restore shopping.py` 还原。若已提交过规则文件，变差时可用 `git restore 规则文件` 还原，换成实际文件名。效果相同且只有规则文件变动，再用 `git commit -am "Trim rules"`。
 
-每试完一次，先执行 `git restore shopping.py`，把食谱还原，再试下一次。
+[Anthropic 的做法](https://www.anthropic.com/research/harness-design-long-running-apps)是模型变强后，一次拿掉一步重测。
 
-一样好，就执行 `git commit -am "Trim rules"` 存起来。变差了，就用 `git restore 规则文件` 还原。`规则文件` 换成你的文件名。
+![重考同一组题。错误重现就保留步骤，否则可简化。保留权限、沙箱、操作记录、人工批准和还原方法。](../resources/diagrams/model-harness-fit.zh-Hans.png)
 
-Anthropic 的工程师发现，每多加一道步骤，都是在<a href="https://www.anthropic.com/research/harness-design-long-running-apps">补模型当时做不到的事</a>。模型变强了，就一次拿掉一道，再比比看。
-
-![换了模型，这一步还需要吗？挑一个步骤，拿掉或改简单，再重考同一组题目。错又回来就保留，少几步也过关就简化，没变差就移除。权限、沙箱、操作记录、人工批准和还原方法一直留着。](../resources/diagrams/model-harness-fit.zh-Hans.png)
-
-**有些东西不能因为模型变强就拿掉。** 权限、人工批准、还原的方法，都要一直留着。
-
-**什么时候再检查一次？** 换了新模型，或同一条规则写了它还是不听，就回来看一次。
+**保留权限、人工批准和还原方法。** 换模型或规则失效时再检查。
 
 <a id="reports"></a>
 ## 📊 公开的报告怎么说？
@@ -361,11 +364,9 @@ Anthropic 的工程师发现，每多加一道步骤，都是在<a href="https:/
 <a id="shared-review-check"></a>
 ## ✅ 往下走之前的自我检查
 
-- [ ] 我开新对话请助手挑错，也自己试过它举的例子。
-- [ ] 我把找到的错写成第五道考题，五道都过。
-- [ ] 我说得出三种不用写进规则文件的话。
-- [ ] 我删掉一种规则，用同一件事比过前后的差别。
+- [ ] 我在新对话里请助手挑错，也自己核对过结果。
+- [ ] 选做程序练习时，我加了第五题，并试过精简规则后的结果。
 
-**路线 B** 到 [B5](../tracks/cli/A3-cli-production.zh-Hans.md)，和家人看过修改再决定是否合并。
+**路线 B** 到 [B5](../tracks/cli/A3-cli-production.zh-Hans.md) 导入 `another.csv`。另一笔同额早餐的编号不同，恢复备份后二月应为 240。
 
 **路线 C** 到 [C4](07-multi-agent-production.zh-Hans.md)，测试助手出错或中断后能否安全继续。

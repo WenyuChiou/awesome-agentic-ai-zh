@@ -522,6 +522,6 @@ Common problems:
 
 - [Watch an assistant use a web page](../stages/08-agent-interfaces.en.md) (optional, works on a phone)
 - For email and weekly reports, try the [knowledge worker exercises](./for-knowledge-worker.en.md). For supplier quotes buried in email, try the [comparison project](../CAPSTONE.en.md#track-a-project).
-- [Track B: change one line in a file](../tracks/cli/A1-cli-intro.en.md)
+- Want an assistant to edit files on your computer? [Try the expense tracker on Track B](../tracks/cli/A1-cli-intro.en.md).
 - [Track C: start with a weather tool](../stages/03-tool-use-and-hello-agent.en.md)
 - [Help improve this path](../CONTRIBUTING.en.md)

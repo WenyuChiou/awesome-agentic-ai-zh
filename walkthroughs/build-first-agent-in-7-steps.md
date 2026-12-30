@@ -10,7 +10,7 @@
 
 **想不花錢？** 可以做 [C1](../stages/03-tool-use-and-hello-agent.md)、[C2](../stages/06-memory-rag.md)、[C3](../stages/04-agent-frameworks.md) 和 [C4](../stages/07-multi-agent-production.md) 的本機版，用 Ollama 在自己的電腦上跑。這篇只讀不跑也可以。
 
-**什麼時候讀？** 建議做完 C4 再來，當作總複習。路線 C 的順序是 C1 → C2 → C3 → [B、C 共用](../stages/harness-and-loop.md) → C4。這篇改成 C1 → C3 → B3 → C2 → C4，因為 C2 那一步要用到 C3 寫好的檔案。
+**什麼時候讀？** 建議做完 C4 再來，當作總複習。路線 C 的順序是 C1 → C2 → C3 → [B、C 共用](../stages/harness-and-loop.md) → C4。這篇改成 C1 → C3 → B2 → C2 → C4，因為 C2 那一步要用到 C3 寫好的檔案。
 
 > 📌 走 **路線 C**，你會從零寫一個幫你讀論文的 Agent。
 > 走[路線 B](../tracks/cli/A1-cli-intro.md)，這篇可以**選讀**。你可以只看助手從讀取論文到上線的過程，不用執行程式。
@@ -40,7 +40,7 @@
 | 2 · Stage 2 | 寫一個專業的 prompt | 小 |
 | 3 · C1 | Tool use：自動抓取 arXiv 論文 | 中 |
 | 4 · C3 | 改用框架，加上自我檢查（Reflection） | 中；framework 會包住部分細節 |
-| 5 · B3 | 包成 Claude Code Skill | 一份 `SKILL.md` |
+| 5 · B2 | 包成 Claude Code Skill | 一份 `SKILL.md` |
 | 6 · C2 | 加 RAG 與 Memory：找回舊論文，再做比較 | 中 |
 | 7 · C4 | 評測摘要、查看執行紀錄、部署服務。另用本機練習了解怎麼核准和復原 | 較大 |
 | 8 · 選修 | 選最小操作介面與安全出口 | 只選介面，不用再寫程式 |
@@ -124,7 +124,7 @@ $env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic 
 - `langfuse`：記下助手做了哪些步驟（C4）。
 - `fastapi`、`uvicorn`、`pydantic`：把助手變成別的程式能呼叫的服務（C4）。
 
-**後面還會用到三樣。** B3 那一步要用 Coding Agent，還沒有的話，照 [B1](../tracks/cli/A1-cli-intro.md#choose-cli) 選一個。用的不是 Claude Code？Skill 資料夾照 [B3 的表](../tracks/cli/A2-cli-workflow.md#cli-5)換。7.1 的評測工具要用 `npx`，裝好 [Node.js](https://nodejs.org/) 就有。7.4 要用 Docker。沒裝也沒關係，這三段可以先讀過，不用跑。
+**後面還會用到三樣。** B2 那一步要用 Coding Agent，還沒有的話，照 [B1](../tracks/cli/A1-cli-intro.md#choose-cli) 選一個。用的不是 Claude Code？Skill 資料夾照 [B2 的表](../tracks/cli/A2-cli-workflow.md#cli-5)換。7.1 的評測工具要用 `npx`，裝好 [Node.js](https://nodejs.org/) 就有。7.4 要用 Docker。沒裝也沒關係，這三段可以先讀過，不用跑。
 
 **大概花多少？** 依 2026-12-22 的[官方價目](https://platform.claude.com/docs/en/about-claude/pricing)，`claude-sonnet-5` 每百萬 tokens 的輸入和輸出費用是 `$2 / $10`。
 
@@ -467,9 +467,10 @@ if __name__ == "__main__":
 
 <a id="stage-5--包成-claude-code-project-skill"></a>
 <a id="-b3--包成-claude-code-project-skill"></a>
-## 📖 B3 — 包成 Claude Code 的 Skill
+<a id="-b3--包成-claude-code-的-skill"></a>
+## 📖 B2 — 包成 Claude Code 的 Skill
 
-> 想在 Claude Code 裡沿用剛才的摘要方法嗎？可以把 Stage 1、2 和 C1、C3 的做法寫成這個專案專用的 **Skill（技能）**。這裡用文字說明步驟，不必再寫 Python。第一次做 Skill，可以先看 [B3](../tracks/cli/A2-cli-workflow.md#cli-6)。
+> 想在 Claude Code 裡沿用剛才的摘要方法嗎？可以把 Stage 1、2 和 C1、C3 的做法寫成這個專案專用的 **Skill（技能）**。這裡用文字說明步驟，不必再寫 Python。第一次做 Skill，可以先看 [B2](../tracks/cli/A2-cli-workflow.md#cli-6)。
 
 可以照這個目錄，在專案裡建兩個檔案。
 
@@ -524,7 +525,7 @@ description: 使用者提供 arXiv 論文網址、編號（如 2210.03629）或�
 
 **沒看到使用紀錄？** 可以直接輸入 `/paper-summary 2210.03629` 再試一次。想調整使用時機，可以改 `description`。較長的範例放在 `references/`，方便日後更換。
 
-**選讀**　想讓別人也能安裝這個 Skill？[B4 的外掛與市集](../stages/05-claude-code-ecosystem.md#54--plugins-與-marketplaces)介紹了另一種分享方式。
+**選讀**　想讓別人也能安裝這個 Skill？[B3 的外掛與市集](../stages/05-claude-code-ecosystem.md#54--plugins-與-marketplaces)介紹了另一種分享方式。
 
 ---
 
@@ -1132,7 +1133,7 @@ Paper Summary Bot 只需要用 **API 或 Web Fetch** 讀取 arXiv 的公開資�
 
 - [ ] 我能指出程式在哪裡呼叫工具，拿到結果後怎麼決定下一步（ReAct，C1）。
 - [ ] 我能在框架裡找到摘要的檢查步驟，指出哪一行限制了修改次數（C3）。
-- [ ] 我能在 Claude Code 裡呼叫 `paper-summary`，核對這個 Skill 產生的摘要（B3）。
+- [ ] 我能在 Claude Code 裡呼叫 `paper-summary`，核對這個 Skill 產生的摘要（B2）。
 - [ ] 我能存下第一篇的摘要，再用第二篇的摘要找回它，看看兩篇有什麼不同（RAG 與 Memory，C2）。
 - [ ] 我能用 C4 的 20 題評測（Eval）分別檢查結果（Outcome）和過程（Trajectory）。
 - [ ] 我查過 `CallbackHandler` 會記錄哪些模型和工具的輸入與輸出。遇到私人資料，我會先遮掉內容或關閉內容記錄（C4）。

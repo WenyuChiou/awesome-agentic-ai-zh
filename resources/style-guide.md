@@ -224,8 +224,8 @@ PR 之前請先讀完本文。專案維護者也會用這份指南做 review。
 
 > 同一個模板適用於兩個位置：
 >
-> - `stages/` — 共用基礎（`00`–`02`、`tools-and-skills`）、B4（`05`）、路線 C（`03`、`04`、`06`、`07`）、B、C 共用（`harness-and-loop`、`review-and-trim`）和選修（`07.5`、`08`）
-> - `tracks/cli/` — 路線 B 的 B1、B2、B3、B5，也照同一模板。檔名還是舊的 `A1`–`A3`，頁面標題以 B1–B5 為準
+> - `stages/` — 共用基礎（`00`–`02`、`tools-and-skills`）、B3（`05`）、路線 C（`03`、`04`、`06`、`07`）、B、C 共用（`harness-and-loop`、`review-and-trim`）和選修（`07.5`、`08`）
+> - `tracks/cli/` — 路線 B 的 B1、B2、B4、B5 也照同一模板。B4 的檔名是 `code-and-test.md`，其餘沿用舊的 `A1`–`A3`，站名以頁面標題為準
 
 每個 stage（Stage 0 除外）都應該有：
 

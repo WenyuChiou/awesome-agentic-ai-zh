@@ -10,6 +10,8 @@
 
 在章节里读过一个观念，来这里动手试一次。先挑一题，从它的 README 开始。只装这题需要的工具就好。
 
+**走路线 B？** 直接打开[开源记账本](ledger/README.zh-Hans.md)，在浏览器里离线试算三笔餐费。Git 和 Python 都是选做。
+
 > **云端示例兼容性**：示例保留 Haiku 4.5 兼容性基准。使用云端前先看该题预算；换新模型不能只改型号。离线测试不代表真实模型质量。
 
 <details markdown="1">
@@ -143,10 +145,10 @@ python starter_anthropic.py
 | [Stage 2](../stages/02-prompt-engineering.zh-Hans.md) | 提示词设计和小型评测循环 | `stage-2/`：1 个 |
 | [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) | **工具使用与第一个 Agent Loop** | `stage-3/`：6 个 |
 | [C3](../stages/04-agent-frameworks.zh-Hans.md) | **Workflow Graph 与 Agent 框架** | `stage-4/`：5 个；各用自己的 Python 3.11 环境 |
-| [B4](../stages/05-claude-code-ecosystem.zh-Hans.md) | 接工具、Claude Code 零件与 Skill | `stage-5/`：1 个；其余是章内练习 |
+| [B3](../stages/05-claude-code-ecosystem.zh-Hans.md) | 接工具、Claude Code 零件与 Skill | `stage-5/`：1 个；其余是章内练习 |
 | [C2](../stages/06-memory-rag.zh-Hans.md) | Embedding、RAG 与 Memory | `stage-6/`：5 个 |
 | [C4](../stages/07-multi-agent-production.zh-Hans.md) | **Agent Production Engineering** | `stage-7/`：6 个；核心顺序是 Eval → Observability → Safe Execution → Deploy |
-| [B1–B5](../tracks/cli/A1-cli-intro.zh-Hans.md) | CLI 工作流 | 章内练习，用同一份[买菜清单](shopping-list/shopping-list.zh-Hans.zip) |
+| [B1–B5](../tracks/cli/A1-cli-intro.zh-Hans.md) | 用 Coding Agent 改记账本 | [离线记账本](ledger/README.zh-Hans.md)，B1 热身另用[买菜清单](shopping-list/shopping-list.zh-Hans.zip) |
 
 </div>
 

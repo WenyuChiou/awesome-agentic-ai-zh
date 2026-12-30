@@ -2,31 +2,50 @@
 
 > [繁體中文](./harness-and-loop.md) | [简体中文](./harness-and-loop.zh-Hans.md) | **English**
 
-> [← B4 Connect a tool](05-claude-code-ecosystem.en.md) · [← C3 Arrange the workflow](04-agent-frameworks.en.md) · **Shared by Tracks B and C** · [Next: Reviews and shorter rules →](review-and-trim.en.md)
+> [← B4 Monthly report](../tracks/cli/code-and-test.en.md#ledger-b4) · [← C3 Arrange the workflow](04-agent-frameworks.en.md) · **Shared by Tracks B and C** · [Next: Reviews and shorter rules →](review-and-trim.en.md)
 
 <!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-23; scope=hooks,licenses,project-status; max_age_days=90 -->
 
-Both tracks use the shopping list.
+**Track B** · What if your coding agent wants to edit a statement to make the report add up? Decline the edit, [switch to read-only](../tracks/cli/A1-cli-intro.en.md#permission-modes) and paste this.
 
-You ask the assistant to change the shopping list and go to wash the dishes. When you come back, it has deleted the tests and says, “All passed.”
+```text
+Use only the page
+work/index.html and
+two mock statements,
+bills/A.csv and
+bills/B.csv.
+Work offline. Choose A,
+then B, then A again.
+Confirm new entries
+only. Report the number
+added each time.
+Stop after one round.
+No edits or uploads.
+If blocked, stop and say
+what you couldn’t test.
+```
 
-**What can the assistant do? Who checks? When should it stop?** On B, adjust the settings. On C, write the code.
+If the agent can’t do this, keep the same permissions. Try it yourself in the browser. The last A should add **0 entries**.
+
+Check January’s net spend of 560 (meals 360, book 300, refund −100). You can claim 210. February stays at **180** (breakfast 60, Unsorted 120), down 380. If the numbers differ, stop and check the entries. If they match, [ask for a review](review-and-trim.en.md).
+
+**Track C** · See how to [set boundaries](#boundaries) and [limit retries in code](#loop).
 
 ## 📌 Learning goals
 
-- Sort the assistant’s work into three groups: do it, ask me first, and never do it.
-- Add a check that blocks commits when tests fail.
-- Let the assistant try, read the result, and stop at a limit.
+- Decide what the agent can do, when it must ask and what’s off limits.
+- Check the result and agree when to stop.
+- Optionally, let Git block a commit if tests fail.
 
 ## 🚪 Entry requirements
 
-- You have Python and <a href="https://git-scm.com/install/">Git</a> installed. When you run the tests, `OK` is a green light and `FAILED` is a red light.
-- **Track B** has finished B4. **Track C** has finished C1 to C3.
+- B uses the B4 tracker and a browser. C builds on C1 to C3.
+- Only the optional shopping exercise needs Python and <a href="https://git-scm.com/install/">Git</a>.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
 
-About an hour. The tests and Git are free. When you ask an assistant to do the work, it counts toward your plan’s usage.
+Allow about an hour for the shopping exercise. Tests and Git are free. Agent use counts toward your plan.
 
 </details>
 
@@ -36,7 +55,7 @@ About an hour. The tests and Git are free. When you ask an assistant to do the w
 <table align="center">
 <thead><tr><th scope="col">Think about</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">How you use it here</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">What may it do?</th><td><strong>Boundary</strong></td><td>What it may do and what it must not touch.</td><td>It may change the list. It may not delete files.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">What may it do?</th><td><strong>Boundary</strong></td><td>What it may do and what it must not touch.</td><td>It may read mock statements but can’t change them.</td></tr>
 <tr><td><strong>Human Approval</strong></td><td>Stop and ask a person before acting.</td><td>You read the list before it goes to your family.</td></tr>
 </tbody>
 <tbody>
@@ -50,21 +69,23 @@ About an hour. The tests and Git are free. When you ask an assistant to do the w
 </table>
 </div>
 
-![Three things to set before you let it run. A boundary, so it may only edit shopping.py. A check that runs five tests and sends it back if one fails. A limit of 3 tries. It stops when all pass or when the tries run out.](../resources/diagrams/guarded-loop.en.png)
+![Edit only shopping.py. Stop when all five tests pass or after three tries.](../resources/diagrams/guarded-loop.en.png)
 
-The picture shows five tests. Start with four. Exercise 3 adds the fifth. How many eggs do both dishes need in total?
+The shopping exercise starts with four tests. Exercise 3 adds the fifth shown here.
 
 ## 📚 Required reading
 
-1. [Agent Safety Basics](../resources/agent-security.en.md) — start with the idea of asking a person before important actions.
-2. [Claude Code’s agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop). Act, check the result and decide what to do next.
+1. [Agent Safety Basics](../resources/agent-security.en.md)
+2. [Claude Code’s agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop)
 
 ## 🛠 Hands-on exercises
 
-Work in the `shopping-list` folder. Track B keeps the one from B4. Track C gets it ready with the steps below.
+**Optional shopping list practice** · Use [B4’s practice copy](../tracks/cli/code-and-test.en.md#save-point) or the setup below. Check that all four tests pass first.
 
 <details markdown="1">
-<summary>Track C: get the practice folder ready in five minutes</summary>
+<summary>Optional · Set up the shopping project with a Git history</summary>
+
+The tests are in `test_shopping.py`. `OK` is a green light and `FAILED` is a red light.
 
 1. [Download the shopping list](../examples/shopping-list/shopping-list.en.zip), unzip it, and open a terminal in the folder.
 2. Run `python -m unittest`. It runs four tests, and you will see `FAILED (failures=1)`. That is a red light: the eggs in the fridge have expired, but the program does not tell you to buy more.
@@ -90,11 +111,7 @@ git commit -m "Start"
 
 **No coding agent at hand?** You can still finish this page. In Exercise 1, do the sorting in step ①. Do all of Exercise 2 yourself. For Exercise 3, do “Track C: how does this look in code?” instead.
 
-For items 1, 3, and 4 of the self-check, look at what `guarded_loop.py` prints:
-
-- Item 1: `blocked` means the boundary works.
-- Item 3: `green, stop` means it stopped once the work was done.
-- Item 4: change `MAX_TRIES` to `2`, and you will see `Out of tries. Stop and ask a person.`
+Check the output of `guarded_loop.py`. `blocked` means the boundary held. `green, stop` means it stopped on success. Set `MAX_TRIES` to `2` to see `Out of tries. Stop and ask a person.`
 
 </details>
 
@@ -142,23 +159,21 @@ For other assistants, follow the official pages in the link above.
 <a id="harness"></a>
 ### Exercise 2: Tune the harness by adding a check
 
-Which parts have you used already?
-
 <div align="center" markdown="1">
 
-| What is in the kitchen | Where Track B built it | Where Track C built it |
+| Setting | Track B | Track C |
 |:---|:---|:---|
-| Rules | The rules file in B3 | The system prompt in Stage 2 |
-| Steps and tools | The Skill in B3, the connection in B4 | The tools in C1 |
-| Information to look up | The recipe folder in B4 | The documents and preferences in C2 |
-| Order of work | B5, later on | The workflow graph in C3 |
-| **Checks** | **Add now** | **Add now** |
+| Rules | The rules file in B2 | The system prompt in Stage 2 |
+| Steps and tools | [B2’s check-ledger](../tracks/cli/A2-cli-workflow.en.md#shopping-skill) | C1 tools |
+| Data | Mock statements in B3 | C2 documents and preferences |
+| Sequence | B4 monthly report | C3 workflow graph |
+| **Checks** | Compare monthly totals | Validate results |
 
 </div>
 
-This time Git will block the commit if tests fail. Your edits stay.
+Git blocks the commit when tests fail. Your edits stay.
 
-**① Create a check file.** In `shopping-list`, add a folder named `hooks`. Inside it, add a file named `pre-commit` with no file extension. It has only two lines.
+**① Create a `hooks` folder in `shopping-list`.** In it, create `pre-commit` with no file extension.
 
 ```sh
 #!/bin/sh
@@ -197,7 +212,7 @@ git add hooks
 git commit -m "Check before commit"
 ```
 
-Look for `OK` before the commit. You’ve added an automatic check to the **harness**.
+Look for `OK` before the commit goes through.
 
 <details markdown="1">
 <summary>Why did the commit go through even though the tests failed?</summary>
@@ -208,7 +223,7 @@ Look for `OK` before the commit. You’ve added an automatic check to the **harn
 - On macOS and Linux, `hook was ignored` means you still need to run `chmod`.
 - If you see `python: not found`, change `python` in the file to `python3`. If you installed Python with `uv`, use `uv run python` instead.
 
-Adding `--no-verify` skips this check. Do not let the assistant auto-approve commands that contain it. In B5 on Track B, GitHub runs the tests again on every PR. If something slips past your computer, you still see a red light there.
+Adding `--no-verify` skips this check. Do not let the assistant auto-approve commands that contain it. In B5’s optional GitHub exercise, GitHub runs the tests again on every PR. If something slips past your computer, you still see a red light there.
 
 To switch the check off, run `git config --unset core.hooksPath`. To switch it on again, rerun the first line from step ②.
 
@@ -217,7 +232,7 @@ To switch the check off, run `git config --unset core.hooksPath`. To switch it o
 <details markdown="1">
 <summary>Optional | Use the assistant’s own hook to log which tools it wants to use</summary>
 
-The Git check runs only when you commit. Some assistants also have their own hooks, which can run a program before or after each action. This example uses Claude Code. For other assistants, follow the hook links in [B4’s table](05-claude-code-ecosystem.en.md#ecosystems).
+The Git check runs only when you commit. Some assistants also have their own hooks, which can run a program before or after each action. This example uses Claude Code. For other assistants, follow the hook links in [B3’s table](05-claude-code-ecosystem.en.md#ecosystems).
 
 Practice in a separate empty folder. Save this as `.claude/hooks/log-tool.py`.
 
@@ -273,9 +288,7 @@ Use `/hooks` to confirm the settings loaded. Then ask the assistant to create `h
 <a id="loop"></a>
 ### Exercise 3: Run the loop and stop after three tries
 
-You want to cook two dishes tonight. The tomato and egg stir-fry needs 3 eggs, and the egg drop soup needs 2. The list should add them up and tell you to buy 5.
-
-**① Paste this and let it try on its own.**
+**① Ask for the total number of eggs for both dishes.**
 
 ```text
 Goal: cook two dishes
@@ -395,22 +408,22 @@ To connect a real model, replace `answers[attempt]` with the [model call from C1
 | Ask yourself | How Track B sets it | How Track C writes it |
 |:---|:---|:---|
 | **What can it touch?** | The permission mode and which folder you open | Give the model only the functions it needs |
-| **Who checks?** | Tests and Git’s `pre-commit` | Check every result before using it |
+| **Who checks?** | Check the monthly report yourself | Validate each result before using it |
 | **When does it stop?** | Write it in the prompt and read the log yourself | A limit on the `for` loop |
 
 </div>
 
-A loop suits work that repeats and can be checked. With “make this article better,” it is hard to say when it is done. Try one revision at a time and read it yourself.
+Use loops for repeatable work with a clear test. For writing, review one draft at a time.
 
 <a id="advanced-choice"></a>
 ## ⚖ Optional: Should you add another check?
 
-Every extra check costs time and usage. Try the same task three times before you add it and three times after. Compare the mistakes and the time. If nothing improved, take it out.
+Try the task three times before and after adding a check. Compare mistakes and time spent.
 
-- To have a second assistant look for mistakes, see [the next page](review-and-trim.en.md#review).
-- To compare more approaches, see [Advanced design](07.5-advanced-agentic-concepts.en.md).
-- To split up research, see [Subagents in B4](05-claude-code-ecosystem.en.md#track-b-start).
-- Which steps can you skip with a stronger model? [Anthropic’s example of a long-running task](https://www.anthropic.com/research/harness-design-long-running-apps) shows how the team decided.
+- [Ask another assistant for a review](review-and-trim.en.md#review)
+- [Compare advanced designs](07.5-advanced-agentic-concepts.en.md)
+- [Divide the work with B3 subagents](05-claude-code-ecosystem.en.md#track-b-start)
+- [How Anthropic decides which checks to keep](https://www.anthropic.com/research/harness-design-long-running-apps)
 
 ## 🎯 Curated projects
 
@@ -433,9 +446,7 @@ Every extra check costs time and usage. Try the same task three times before you
 <a id="shared-check"></a>
 ## ✅ Self-check before you move on
 
-- [ ] I listed the three groups and tried one action that got blocked.
-- [ ] I broke the program on purpose, and Git did not let me commit it.
-- [ ] The assistant kept trying until it reached a green light, and its log matches what I saw when I ran the tests.
-- [ ] When it met something it could not do, it stopped and told me why.
+- [ ] I know which files the agent can use and when it must stop.
+- [ ] In the optional shopping exercise, I saw the check block an error and verified the retry limit.
 
-**Both tracks go to [the next page](review-and-trim.en.md).** Ask a second assistant to find mistakes, then shorten your rules.
+Both tracks continue to [the review](review-and-trim.en.md).

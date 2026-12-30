@@ -227,8 +227,8 @@ In each chapter, pick one assumption a beginner could miss. Use the example at h
 
 > The same template applies to two locations:
 >
-> - `stages/0X-*.md` — shared foundation (`00`–`02`, `tools-and-skills`), B4 (`05`), Track C (`03`, `04`, `06`, `07`), the two pages shared by B and C (`harness-and-loop`, `review-and-trim`) and the optional chapters (`07.5`, `08`)
-> - `tracks/cli/AX-*.md` — Track B pages (B1, B3 and B5) also follow this template, with a higher proportion of cross-links (most entries reference existing B4 / C4 / cli-agents-guide content)
+> - `stages/` — shared foundation (`00`–`02`, `tools-and-skills`), B3 (`05`), Track C (`03`, `04`, `06`, `07`), the two pages shared by B and C (`harness-and-loop`, `review-and-trim`) and the optional chapters (`07.5`, `08`)
+> - `tracks/cli/` — B1, B2, B4 and B5 follow the same template. B4 uses `code-and-test.md`. The other files keep their old `A1`–`A3` prefixes. Use the page titles for chapter numbers.
 
 Every stage (except Stage 0) should have:
 

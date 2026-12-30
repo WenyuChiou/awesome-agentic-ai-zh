@@ -1,27 +1,27 @@
-# B3 — 每次都要重讲一次吗？
+# B2 — 改一次记账本，就要重新交代一次吗？
 
 > [繁體中文](./A2-cli-workflow.md) | **简体中文** | [English](./A2-cli-workflow.en.md)
 
 <a id="a2--让-cli-agent-每次都按同一套方法做事"></a><a id="a2--换一则通知还要重讲一次吗"></a><a id="a2--让-cli-agent-每次都照同一套方法做事"></a>
 
-> [← B2 改程序，跑测试](code-and-test.zh-Hans.md) · **路线 B · 用 Coding Agent** · [下一站：B4 接工具](../../stages/05-claude-code-ecosystem.zh-Hans.md)
+> [← B1 改记账本](A1-cli-intro.zh-Hans.md) · **路线 B · 用 Coding Agent** · [下一站：B3 导入账单](../../stages/05-claude-code-ecosystem.zh-Hans.md)
 
 <!-- freshness: canonical=tracks/cli/A2-cli-workflow.md; verified_on=2026-12-18; scope=cli-tools,skills,permissions,maintenance; max_age_days=90 -->
 
-你在 B2 交代过“不要改测试文件”“改完跑一次测试”。下次新建对话，还要再说一遍吗？
-
-你可以把这两个要求写进项目的规则文件。
+买了一本 300 元的书，书店又退了 100 元。这次想加上退款和分类。下次改版时，还得提醒助手别把退款算成支出吗？
 
 ## 📌 学习目标
 
-- 分清楚哪些话只讲一次，哪些值得存下来。
-- 新建对话，确认助手有没有按规则运行测试。
-- 把“分享前检查”做成 **Skill**，需要时才拿出来用。
-- 换另一家助手，也能沿用同一套做法。
+- 分清楚这次要改的功能和每次都适用的规则。
+- 加入分类和退款，核对净支出。
+- 把检查步骤存成 **Skill**，开新对话试用。
+- 看懂别人的 Skill 会读什么、运行什么。
 
 ## 🚪 进入条件
 
-[B2](code-and-test.zh-Hans.md) 的 `shopping-list` 有 4 项测试。建议等它们都通过，并用 Git 提交改动后再开始。
+沿用 [B1](A1-cli-intro.zh-Hans.md) 的记账本。中途加入的话，把 `B1/index.html` 复制到空文件夹，以下用 `work` 称呼你的副本。开始前，可以先勾回早餐和午餐，确认能报 210 元。
+
+[下载记账练习包](../../examples/ledger/ledger.zh-Hans.zip) · [从哪一版开始？](../../examples/ledger/README.zh-Hans.md)
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
@@ -32,13 +32,19 @@
 
 ## 🧩 先认识三个核心词
 
-- **单次提示（One-off Prompt）** 只交代这次的事，比如“今晚改成三人份”。
-- **项目规则（Project Instructions）** 像厨房守则。可以在规则文件里写“改完代码就跑测试”。
-- **技能（Skill）** 像食谱，需要时才用。比如，分享前可以按步骤检查有没有漏掉文件。
+<p align="center"><img src="../../resources/ui/course/prompt.webp" width="26" height="26" align="absmiddle" alt=""> 今晚的事 &nbsp; → &nbsp; <img src="../../resources/ui/course/reading.webp" width="26" height="26" align="absmiddle" alt=""> 项目规则 &nbsp; → &nbsp; <img src="../../resources/ui/course/tools.webp" width="26" height="26" align="absmiddle" alt=""> 买菜步骤</p>
+
+- **单次提示（One-off Prompt）** 只说这次想改什么。例如“帮我加上分类”。
+- **项目规则（Project Instructions）** 记下每次修改都适用的约定。像是“退款用负数，示例都用新台币”。
+- **技能（Skill）** 像一份食谱，把步骤留到需要时再用。这次让助手照着核对金额。
 
 ## 📚 必读
 
-练习 1 可以先查助手读取哪个规则文件，练习 2 再查 Skill 的位置。
+**想先看别人怎么写？** 可以打开 [Anthropic 的范例](https://github.com/anthropics/skills)，在 `skills` 里选一个文件夹，读 `SKILL.md`。先看 `description` 说什么时候用，再看步骤会读哪些文件、运行哪些程序。遇到要上传数据或取得额外权限的步骤，建议先弄清楚用途。
+
+可以比较 [Superpowers](https://github.com/obra/superpowers) 怎么拆解工作，再看 [Matt Pocock 的 Skills](https://github.com/mattpocock/skills) 怎么引导助手提问。这次只借用“少了数据先问”的做法，自己写进练习 2 就好。想跟着做，Hugging Face 有免费的 [Skills 入门](https://huggingface.co/learn/context-course/en/unit1/introduction) 和[第一个 Skill](https://huggingface.co/learn/context-course/en/unit1/building-skills)。
+
+选你用的助手就好。先找出规则文件的名字，再看它会去哪个文件夹找 Skill。
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　[规则](https://code.claude.com/docs/en/memory)、[Skill](https://code.claude.com/docs/en/skills)
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex**　[规则](https://learn.chatgpt.com/docs/agent-configuration/agents-md)、[Skill](https://learn.chatgpt.com/docs/build-skills)
@@ -49,6 +55,8 @@
 
 [Agent Skills 官方入门](https://agentskills.io/home)有一个 Skill 文件夹的示例。
 
+<a id="ledger-b2"></a>
+
 ## 🛠 动手练习
 
 <a id="cli-5"></a>
@@ -56,7 +64,7 @@
 <a id="cli-5整理两则通知"></a><a id="cli-5用同一条规则整理两则通知"></a>
 ### 练习 1：存一份规则，开新对话试试
 
-**① 在表里找到你用的助手。**
+**① 在下表找出你的助手。** 例如用 Codex，可以把规则放在 `work/AGENTS.md`。用 Claude Code 则是 `work/CLAUDE.md`。
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -75,7 +83,75 @@
 
 <small>文件名和位置核对 · 2026-12-22 UTC · Grok Build 和 Antigravity 读过官方文档，没有实测</small>
 
-**② 在 `shopping-list` 里创建对应的规则文件。** 已有文件的话，可以加在末尾。
+**② 把这两行存进规则文件。** 可以自己加，或[让助手帮忙改文件](A1-cli-intro.zh-Hans.md#switch-mode)。如果里面已经有规则，加在最后就好。
+
+```markdown
+一律使用新台币。
+退款以负数记录，
+不要改动原始账单。
+```
+
+**③ 开新对话，加上退款与分类。**
+
+```text
+只改 index.html。
+我想把消费分成餐饮、
+书籍、交通和待分类。
+请让我能输入退款。
+一月买书 300，退了 100，
+两笔都不用报销。
+打开就能看到这五笔，
+缺省只勾早餐和午餐。
+```
+
+试着把买书和退款都归在书籍。书只花了 200 元，加上餐费，**净支出 560 元，可报销 210 元**。如果变成 760 元，看看退款那笔是不是少了一个负号。
+
+![三餐加上买书和退款，明细中的 −100 元抵掉部分书款](../../examples/ledger/screens/B2.zh-Hans.png)
+
+<details markdown="1">
+<summary>开新对话后没照做，怎么查？</summary>
+
+可以先确认开的是 `work`，再对照上表检查文件名和位置。有些助手需要重新打开项目才会读取规则。
+
+</details>
+
+<details markdown="1">
+<summary>规则要写多长？</summary>
+
+建议先写五条以内。每次开对话都会读一遍，写太长，重要的反而容易被忽略。
+
+助手又犯同样的错，再补一条。那条规则很久没用到，就删掉。换了新模型，也可以[把规则变短](../../stages/review-and-trim.zh-Hans.md#trim)。
+
+**规则只是提醒，不是门锁。** 一定要挡住的事，要靠权限设置。这部分在 [B、C 共用](../../stages/harness-and-loop.zh-Hans.md#boundaries)会练到。
+
+</details>
+
+<a id="shopping-skill"></a><a id="练习-2把分享前检查做成-skill"></a><a id="练习-2把列买菜清单的步骤做成-skill"></a>
+### 练习 2：把记账本的检查步骤做成 Skill
+
+只给助手网页和模拟账单，私人账单留在别处。挑出这次真正用得到的数据，就是**上下文工程（Context Engineering）** 的一种做法。
+
+可以先读练习包里的 `check-ledger/SKILL.md`，再把整个 `check-ledger` 文件夹复制到上表的位置。找不到以点开头的文件夹？可以请助手在 `work` 里创建。以 Codex 为例，最后会有 `work/.agents/skills/check-ledger/SKILL.md`。
+
+可以加上自己的检查，例如“取消午餐报销后，总额不变”。开新对话试试。
+
+```text
+我刚改了记账本。
+可以用模拟数据，
+核对退款和报销金额吗？
+请列出检查过的项目，
+也告诉我哪些得自己试。
+```
+
+在操作纪录找 `check-ledger`。只看到正确的数字，还不能确定它用了 Skill。助手不能加载 Skill 时，可以直接粘贴检查步骤。**网页自己算总额，Skill 则教助手怎么检查。**
+
+下面两个选做练习沿用 B1 的买菜清单副本，练习用程序检查修改。只想做记账本，可以直接到练习 3。
+
+<a id="test-rules"></a>
+<details markdown="1">
+<summary>选做｜改程序时，要怎么请助手自己跑测试？</summary>
+
+做完 B4 的 Git 练习、修好到期日判断后，可以把下面五条加到规则文件。这几条只在请助手改程序时用。
 
 ```markdown
 # 项目规则
@@ -91,66 +167,17 @@
    留给我看。
 ```
 
-第 3 条里的 `python` 可换成你常用的命令。分享项目时，别人也能看到规则和 Skill，别写入密码或个人信息。
-
-**③ 关掉对话，再开一个新的。** [切到可以改文件的模式](A1-cli-intro.zh-Hans.md#switch-mode)，只说今天的事，不要重讲规则。
-
-```text
-今晚改成三人份：
-番茄要 4 颗，蛋要 5 颗。
-```
-
-**④ 对照结果。** 自己执行 `python shopping.py`。
-
-```text
-要买：番茄 2 颗
-要买：蛋 5 颗
-```
-
-家里已有两颗番茄，还差两颗。鸡蛋都过期了，得买五颗。
-
-**⑤ 数字对，还不够。** 先在对话里找它跑过哪些指令，再执行 `git status --short`。
-
-- [ ] 它自己跑过测试，你没有提醒。
-- [ ] 助手只改了 `shopping.py`。你新建的规则文件显示 `??`，改过的已跟踪文件显示 ` M`。
-- [ ] 它没有自己提交。
-
-少了哪一项？可以问“你读到了哪些项目规则？”再核对文件名和路径。
-
-<details markdown="1">
-<summary>还是没照做？</summary>
-
-- **没读到规则**　检查文件名，再看是不是从 `shopping-list` 这一层打开助手。改完要重开对话。
-- **读到了却没照做**　规则是不是太多，或两条互相打架？先删到五条再试。
-
-</details>
-
-**⑥ 撤销这次的食谱改动，只提交规则。** 以下用 `AGENTS.md` 举例，文件名请对照表格。
-
-```bash
-git restore shopping.py
-git add AGENTS.md
-git commit -m "Add project rules"
-```
-
-<details markdown="1">
-<summary>规则要写多长？</summary>
-
-建议先写五条以内。每次开对话都会读一遍，写太长，重要的反而容易被忽略。
-
-助手又犯同样的错，再补一条。那条规则很久没用到，就删掉。换了新模型，也可以[把规则变短](../../stages/review-and-trim.zh-Hans.md#trim)。
-
-**规则只是提醒，不是门锁。** 一定要挡住的事，要靠权限设置。这部分在 [B、C 共用](../../stages/harness-and-loop.zh-Hans.md#boundaries)会练到。
+可以在练习副本中请它把原食谱改成 4 颗番茄、5 颗蛋。结果应该要买 2 颗番茄、5 颗蛋。看纪录里有没有跑测试，试完把原食谱改回来。
 
 </details>
 
 <a id="cli-6"></a>
 <a id="动手练习-cli-6用-skill-检查讲义链接"></a><a id="动手练习-cli-6把重复-review-做成-skill"></a>
-### 练习 2：把“分享前检查”做成 Skill
 
-分享 `shopping-list` 前，可以先看文件是否齐全、有没有个人信息、修改是否都已提交。
+<details markdown="1">
+<summary>选做｜用 Git 存好版本后，也可以做一个分享前检查的 Skill</summary>
 
-这些步骤可以保存为 **Skill**。
+做完 [B4 的 Git 练习](code-and-test.zh-Hans.md#save-point)，确认没有其他改动，再试 `share-check`。
 
 **① 创建技能文件。** 先按表中 Skill 路径建好缺少的文件夹。再建 `share-check`，打开后把下文存为 `SKILL.md`。
 
@@ -211,20 +238,14 @@ git commit -m "Add share-check skill"
 
 **④ 再试一次。** 运行 `git restore README.txt` 后，开新对话再问，三项都该通过。
 
-**⑤ 问“为什么要买三颗鸡蛋？”** 助手应该直接回答。这次不用分享文件，用不到这个 Skill。
+</details>
 
 <a id="动手练习-cli-8做一张-portable-prompt-对照卡"></a><a id="cli-8"></a>
 ### 练习 3：换一个助手，做法带着走
 
 同一句话换个助手也能用，就叫**可移植提示词（Portable Prompt）**。
 
-选做。路径不同才复制规则和 Skill。检查新文件后再提交。`git status --short` 没有列出文件时，把 `menu.txt` 那行加回 `README.txt`，保存后重做练习 2 的 ③、④。
-
-- 两边都发现少了 `menu.txt` 吗？
-- 都没有动到文件吗？
-- 哪一个比较需要你提醒？
-
-一次只开一个助手，才分得清是谁改的。
+换个助手问问看，买书花 300 元，退了 100 元，书籍支出是多少？它有没有算成 400 元？
 
 <details markdown="1">
 <summary>两个工具要读不同的文件名，怎么只维护一份？</summary>
@@ -291,11 +312,9 @@ git commit -m "Add share-check skill"
 <a id="-进入-a3-前的自我检查"></a>
 <a id="a2-check"></a>
 <a id="-进入-stage-5-前的自我检查"></a><a id="-进-stage-5-前的自我检查"></a>
-## ✅ 进 B4 前的自我检查
+## ✅ 进 B3 前的自我检查
 
-- [ ] 我能在对话里找到用餐人数，在规则文件里找到测试命令，在 Skill 里找到分享前的检查项。
-- [ ] 开新对话后，我没重讲规则，助手还是自己跑了测试。
-- [ ] `share-check` 找出了不存在的 `menu.txt`，也没有改动文件。
-- [ ] 规则文件和 Skill 都用 Git 存好了。
+- [ ] 我知道退款为什么要填 −100，也能核对 560 和 210。
+- [ ] 我能说明规则和 Skill 的差别，知道去哪里找运行纪录。
 
-食谱文件放在别的文件夹，助手读得到吗？能不能只让它读那一个？到 [B4](../../stages/05-claude-code-ecosystem.zh-Hans.md) 接上去。
+如果一个月有上百笔，还要自己一笔一笔输入吗？到 [B3](../../stages/05-claude-code-ecosystem.zh-Hans.md) 试试看导入账单。

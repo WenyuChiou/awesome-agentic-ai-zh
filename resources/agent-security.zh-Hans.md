@@ -21,7 +21,7 @@
 走路线 B？读第 2 步就好，再回到原本那一页。第 1、3 步是路线 C 的程序练习。
 
 1. [C3：设计工具权限](../stages/04-agent-frameworks.zh-Hans.md)。让 AI 读指定资料，发布前由程序停下来等你。
-2. [B4：连接工具前先检查](../stages/05-claude-code-ecosystem.zh-Hans.md)。程序可以通过**模型上下文协议（Model Context Protocol，MCP）** 连接工具。别人分享的**技能（Skill）** 会告诉助手怎么做，也可能附带程序。可以先读说明和程序，看看需要哪些权限。只想整理摘要，为什么要读通讯录？想不出理由，就先别授权。
+2. [B3：连接工具前先检查](../stages/05-claude-code-ecosystem.zh-Hans.md)。程序可以通过**模型上下文协议（Model Context Protocol，MCP）** 连接工具。别人分享的**技能（Skill）** 会告诉助手怎么做，也可能附带程序。可以先读说明和程序，看看需要哪些权限。只想整理摘要，为什么要读通讯录？想不出理由，就先别授权。
 3. [C4：动手验证](../stages/07-multi-agent-production.zh-Hans.md)。执行核心练习 3，看到 `8/8 passed` 就表示离线测试通过。再照[手动步骤](../examples/stage-7/06-safe-execution/README.zh-Hans.md)批准一次、拒绝一次，看记录里各多了几条。都不用密钥。
 
 **关键习惯**：网页、文件和工具传回的内容都当成资料。要执行什么，仍由程序依权限和批准结果决定。参考[选修章：提示注入](../stages/08-agent-interfaces.zh-Hans.md)。

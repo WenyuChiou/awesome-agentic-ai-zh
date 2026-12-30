@@ -21,8 +21,8 @@
 
 | 你想做的事 | 走哪一條 | 從這裡開始 |
 |:---|:---|:---|
-| 請助手改程式、修錯、寫測試 | **路線 B** | [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
-| 讓助手照團隊的規則做事 | **路線 B** | [B3 存規則](../tracks/cli/A2-cli-workflow.md)，再到 [B、C 共用](../stages/harness-and-loop.md) |
+| 請助手改程式、修錯、寫測試 | **路線 B** | [B1 改記帳本](../tracks/cli/A1-cli-intro.md) |
+| 讓助手照團隊的規則做事 | **路線 B** | [B2 存規則](../tracks/cli/A2-cli-workflow.md)，再到 [B、C 共用](../stages/harness-and-loop.md) |
 | 自己寫一個 Agent 給別人用 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md) |
 | 只想先寫好訊息和文件 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
 
@@ -30,7 +30,7 @@
 
 第一次用 AI 助手？三條路都建議先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
 
-已經天天在用 Coding Agent？直接看[加一道檢查](../stages/harness-and-loop.md#harness)和 [B5 的完整流程](../tracks/cli/A3-cli-production.md)。
+已經天天在用 Coding Agent？直接看[加一道檢查](../stages/harness-and-loop.md#harness)和 [B5 的結果核對方法](../tracks/cli/A3-cli-production.md)。
 
 ## 🎯 學習目標
 
@@ -277,8 +277,8 @@ git diff --check
 
 **下一站，挑一個。**
 
-- 每次都要重講規則：到 [B3](../tracks/cli/A2-cli-workflow.md) 存規則、做 Skill。
-- 想接資料庫或文件：到 [B4](../stages/05-claude-code-ecosystem.md)，先練只讀的連接。
+- 每次都要重講規則：到 [B2](../tracks/cli/A2-cli-workflow.md) 存規則、做 Skill。
+- 想接資料庫或文件：到 [B3](../stages/05-claude-code-ecosystem.md)，先練只讀的連接。
 - 怕它改壞卻沒人發現：到 [B、C 共用](../stages/harness-and-loop.md#harness)，加存檔前檢查，再[請另一個助手挑錯](../stages/review-and-trim.md#review)。
 - 自己做的 Agent 要給別人用：到 [C4](../stages/07-multi-agent-production.md) 做評測、紀錄和復原。
 - 還在挑工具：看 [CLI 助手指南](../resources/cli-agents-guide.md)。

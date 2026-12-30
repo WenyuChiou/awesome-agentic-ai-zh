@@ -2,7 +2,7 @@
 
 # CLI agents guide
 
-> [← Back to the main route](../README.en.md) · [B1: Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md)
+> [← Back to the main route](../README.en.md) · [B1: Edit the expense tracker](../tracks/cli/A1-cli-intro.en.md)
 
 Compare 11 command-line tools (CLIs) by task. Check the official docs for supported providers, sign-in options and permissions.
 
@@ -130,10 +130,11 @@ A line in a rules file is only a reminder, and the assistant may miss it. To rea
 <a id="return-to-track-a"></a>
 ## Return to Track B
 
-- For your first safe try, go to [B1](../tracks/cli/A1-cli-intro.en.md).
-- To change code and run tests, go to [B2](../tracks/cli/code-and-test.en.md).
-- To save rules, go to [B3](../tracks/cli/A2-cli-workflow.en.md).
-- To connect an MCP tool, go to [B4](../stages/05-claude-code-ecosystem.en.md).
-- To have GitHub run checks and see your usage, go to [B5](../tracks/cli/A3-cli-production.en.md).
+- [B1](../tracks/cli/A1-cli-intro.en.md) Edit the tracker
+- [B2](../tracks/cli/A2-cli-workflow.en.md) Refunds and skills
+- [B3](../stages/05-claude-code-ecosystem.en.md) Import statements
+- [B4](../tracks/cli/code-and-test.en.md) Monthly reports
+- [Shared by B and C](../stages/harness-and-loop.en.md) Permissions and checks
+- [B5](../tracks/cli/A3-cli-production.en.md) Backups and sharing
 
 > For maintainers: tools, sign-in, prices and providers change. Recheck the official docs and update the checked-on date before editing the table. Keep it factual, with no popularity or personal ratings.

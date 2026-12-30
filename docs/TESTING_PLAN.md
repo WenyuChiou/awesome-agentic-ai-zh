@@ -208,21 +208,23 @@ uses fictional text and works on a phone. `scripts/test_role_paths.py` checks th
 prompts, the settings table for six assistants, and the rule that the real-calendar step stays optional
 and read-only.
 
-### Track B — five stops, no `examples/track-b/` answer key by design
+### Track B — one expense tracker, five checkpoints
 
-| Stop | File | Exercises |
+| Stop | File | Exercise |
 |---|---|---|
-| B1 | `tracks/cli/A1-cli-intro.md` | Read a folder without changing it, change one line, undo it |
-| B2 | `tracks/cli/code-and-test.md` | Commit first, read a failing test, ask why, let the agent fix it, check four things, undo |
-| B3 | `tracks/cli/A2-cli-workflow.md` | Save a rules file, turn a check into a Skill, try the same steps with another agent |
-| B4 | `stages/05-claude-code-ecosystem.md` | Connect a read-only recipe folder, ask five questions before connecting, choose the right extension |
-| Shared by B and C | `stages/harness-and-loop.md` | Set boundaries, adjust the harness, run a loop that stops after three tries |
-| Shared by B and C | `stages/review-and-trim.md` | Ask a second assistant to find a planted mistake; keep, shorten or delete nine old rules |
-| B5 | `tracks/cli/A3-cli-production.md` | Put the project on GitHub, run tests on every change, plan, hand over, review the PR, decide on the merge, keep a receipt |
+| B1 | `tracks/cli/A1-cli-intro.md` | Fix and undo a typo in the shopping list. Add reimbursement choices to the tracker. |
+| B2 | `tracks/cli/A2-cli-workflow.md` | Save rules for refunds and run a checking Skill. |
+| B3 | `stages/05-claude-code-ecosystem.md` | Preview and import two fictional statements. Optionally connect a read-only recipe folder. |
+| B4 | `tracks/cli/code-and-test.md` | Compare two months, including an unclassified expense. |
+| Shared by B and C | `stages/harness-and-loop.md` | Set limits and check the same import twice. |
+| Shared by B and C | `stages/review-and-trim.md` | Recheck after reclassifying a purchase. |
+| B5 | `tracks/cli/A3-cli-production.md` | Distinguish a duplicate from a second purchase. Back up and restore. |
 
-All five use the small shopping-list project in `examples/shopping-list/`, which readers download as a ZIP.
-Its tests are run by `scripts/test_shopping_list.py`. The lessons name no single vendor as the
-default: B1 lists several coding agents, and the settings for each stay in one table.
+`scripts/test_ledger.py` checks the three offline kits in `examples/ledger/` against their
+sources and the lessons. Run `python scripts/smoke-ledger.py` with Playwright and Chromium
+to exercise the starter and five reference pages at five widths. The shopping-list warm-up
+and optional Git, Python and GitHub exercises still use `scripts/test_shopping_list.py`.
+B1 lists several coding agents. Readers only need one.
 
 **What is not tested:** no check runs a real coding agent, pushes to GitHub, or opens a PR. Whether each
 agent follows the prompts still needs a person to try it.
@@ -238,16 +240,16 @@ C3 is titled “Arrange the workflow” and teaches **Workflow Graphs** before *
 
 `scripts/test_stage04_content.py` locks the three localized H1s, the exact visible loop sequence in both stages, the five-row bridge, old and new framework-heading anchors, Agent-framework boundary, required-reading URLs, 21／18 resource counts and ratings, mdBook summary labels, and the localized Stage 3／4 return labels in the directly affected example READMEs. `scripts/test_agent_engineering_route.py` locks the C1 → C3 → C4 terminology route. `scripts/test_site_route_coherence.py` additionally locks the same localized titles in README, index, PROGRESS, the examples overview and the example folders, and scans non-historical Markdown for legacy full-title strings. `scripts/check-reader-ux.py` requires exactly `13／6` closed disclosures, zero default-open disclosures, the visible resource minimums, and the localized section order. These title changes do not alter executable behavior, filenames, or legacy anchors.
 
-### B4 (file `05`) and the part shared by B and C
+### B3 (file `05`) and the part shared by B and C
 
-B4 has three exercises about connecting a tool, then a clearly marked “look it up when you need it” section
-with the eight references (5.1–5.8). All 36 rated learning resources stay visible. Thirteen disclosures hold
+B3 adds three optional exercises about connecting a tool, then a clearly marked “look it up when you need it” section
+with the eight references (5.1–5.8). All 36 rated learning resources stay visible. Expandable sections hold
 syntax, optional depth, and troubleshooting. The Hook example moved to `stages/harness-and-loop*`, where it is
 optional and follows a Git check that works with any agent.
 
 | Area | Current evidence |
 |---|---|
-| B4 exercises | Read-only, confined recipe folder with an explicit inside/outside success condition; five questions before connecting; a table for choosing an extension |
+| B3 exercises | Read-only, confined recipe folder with an explicit inside/outside success condition; five questions before connecting; a table for choosing an extension |
 | 5.1–5.8 references | `CLAUDE.md`, MCP, Skills, Plugins, Subagents, Worktree, Agent loop, and Agent SDK, with current official links |
 | 5.3 Skills | [`examples/stage-5/tool-calling-tutor/`](../examples/stage-5/tool-calling-tutor/); the example keeps its own 05B hardening layer |
 | Commit check (shared page) | A two-line Git `pre-commit` file runs the tests; the reader breaks the program on purpose to see the commit refused |

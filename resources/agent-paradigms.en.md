@@ -70,7 +70,7 @@ Read the examples along the bottom. OpenCode or Pi can edit files. You can route
 
 1. [CLI agents guide](cli-agents-guide.en.md): compare sign-in, Providers, Sandboxes, project rules, and permissions.
 2. [C3: Workflow Graphs & Agent Frameworks](../stages/04-agent-frameworks.en.md): learn Frameworks and Workflow Graphs.
-3. [B4: Connect a tool](../stages/05-claude-code-ecosystem.en.md): learn Skills, MCP, Hooks, and Subagents.
+3. [B3: Connect a tool](../stages/05-claude-code-ecosystem.en.md): learn Skills, MCP, Hooks, and Subagents.
 4. [C4: Agent Production Engineering](../stages/07-multi-agent-production.en.md): learn Harnesses, Loops, Graphs, system-wide Eval, and production boundaries.
 
 ## 🪜 A three-step choice
@@ -117,7 +117,7 @@ A **Subagent** is an isolated worker that receives one small part of a task from
 
 For either path, give the Subagent a precise scope, output format, budget, stop condition, and verification method. The main Agent must still read the result. “Used multiple Agents” is not evidence of correctness.
 
-Continue with [B4 Subagents](../stages/05-claude-code-ecosystem.en.md) and the [Subagent cookbook](subagent-cookbook.en.md).
+Continue with [B3 Subagents](../stages/05-claude-code-ecosystem.en.md) and the [Subagent cookbook](subagent-cookbook.en.md).
 
 ## 🎯 Curated projects and learning resources
 

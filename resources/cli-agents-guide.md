@@ -2,7 +2,7 @@
 
 # CLI 助手指南（CLI Agents）
 
-> [← 回主路線](../README.md) · [B1：改一行，再還原](../tracks/cli/A1-cli-intro.md)
+> [← 回主路線](../README.md) · [B1：改記帳本](../tracks/cli/A1-cli-intro.md)
 
 想在終端機裡寫程式？這裡依用途比較 11 款命令列工具（CLI）。可以查官方文件，看看支援哪些模型、怎麼登入、哪些操作能限制。
 
@@ -129,10 +129,11 @@ OpenRouter 是 Router，不列入上表的 11 個 coding CLI；它提供統一 A
 <a id="回到-track-a"></a>
 ## 回到路線 B
 
-- 要第一次安全操作：回到 [B1](../tracks/cli/A1-cli-intro.md)。
-- 要改程式、跑測試：進入 [B2](../tracks/cli/code-and-test.md)。
-- 要把規則檔與重複流程固定下來：進入 [B3](../tracks/cli/A2-cli-workflow.md)。
-- 要接 MCP 工具：進入 [B4](../stages/05-claude-code-ecosystem.md)。
-- 要讓 GitHub 自動檢查、看懂用量：進入 [B5](../tracks/cli/A3-cli-production.md)。
+- [B1](../tracks/cli/A1-cli-intro.md) 改記帳本
+- [B2](../tracks/cli/A2-cli-workflow.md) 退款與 Skill
+- [B3](../stages/05-claude-code-ecosystem.md) 匯入帳單
+- [B4](../tracks/cli/code-and-test.md) 月報
+- [B、C 共用](../stages/harness-and-loop.md) 權限與核對
+- [B5](../tracks/cli/A3-cli-production.md) 備份與分享
 
 > 維護原則：工具、登入、價格、sandbox 與 provider 都會變動；每次改表前重查官方文件，並更新查核日。這份表保持事實欄位，不維護熱門度或主觀評分。

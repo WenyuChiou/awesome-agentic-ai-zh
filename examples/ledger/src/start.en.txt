@@ -1,0 +1,10 @@
+Daybook · Track B
+
+Extract the ZIP. Open work/index.html in a browser. To change a feature, open work in a coding agent and ask it to explain its plan. Edit only this copy.
+
+Each folder from B1 to B5 contains a working example. To start at B3, copy B2/index.html into an empty folder and work on that copy. Each page runs on its own.
+The bills folder contains four fictional statements. Try A.csv and B.csv in B3, then another.csv and missing.csv in B5.
+check-ledger gives your assistant a checklist. The page works offline and does not run the skill.
+
+Use fictional data only. Closing or reloading the page resets the example. In B5 you can save a backup and load it next time.
+Include LICENSE when sharing the code. Leave out personal statements and backups.

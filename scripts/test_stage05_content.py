@@ -1,4 +1,4 @@
-"""Regression checks for runnable B4 snippets and the hook moved to the shared page."""
+"""Regression checks for runnable B3 snippets and the hook moved to the shared page."""
 
 from __future__ import annotations
 
@@ -277,7 +277,7 @@ def test_any_agent_exercise_comes_before_the_claude_code_reference(page: Path, s
     labs, reference = practice.split('<a id="reference"></a>')
     steps = [labs.index(f'<a id="{anchor}"></a>') for anchor in ("connect-recipes", "before-you-connect", "choose-extension", "track-a-check")]
     assert steps == sorted(steps)
-    assert f"]({shared.name})" in labs.split('<a id="track-a-check"></a>')[1]
+    assert f"](../tracks/cli/code-and-test{page.name.removeprefix('05-claude-code-ecosystem')})" in labs.split('<a id="track-a-check"></a>')[1]
     basics, advanced = reference.split('<a id="track-b-start"></a>')
     assert basics.count('class="reader-core-terms"') == 1
     assert '<a id="stage5-terms"></a>' in basics
@@ -329,7 +329,7 @@ def test_first_reading_and_recommended_project_stay_visible(page: Path) -> None:
     assert "https://modelcontextprotocol.io/docs/develop/connect-local-servers" in reading
     suffix = page.name.removeprefix("05-claude-code-ecosystem")
     assert f"](../resources/agent-security{suffix})" in reading
-    # B4 sends Track B readers there. They skip the C4 exercise, so what it checks is marked.
+    # B3 sends Track B readers there. They skip the C4 exercise, so what it checks is marked.
     parts = (ROOT / f"resources/agent-security{suffix}").read_text(encoding="utf-8").strip().split("\n## ")
     track = {".md": "路線 C", ".en.md": "Track C", ".zh-Hans.md": "路线 C"}[suffix]
     for goals_or_checklist in (parts[1], parts[-1]):
@@ -347,7 +347,7 @@ def test_first_reading_and_recommended_project_stay_visible(page: Path) -> None:
 def test_recipe_connection_is_pinned_read_only_and_proven_by_a_refusal(page: Path) -> None:
     labs = page.read_text(encoding="utf-8").split('<a id="connect-recipes"></a>', 1)[1]
     labs, questions = labs.split('<a id="before-you-connect"></a>', 1)
-    server, claude, restore = re.findall(r"```bash\n(.*?)\n```", labs, re.S)
+    server, claude = re.findall(r"```bash\n(.*?)\n```", labs, re.S)
     command = shlex.split(server)
     assert command[:2] == ["npx", "-y"] and command[3:5] == ["--read-only", "--confine-roots"]
     assert re.fullmatch(r"@modelcontextprotocol/server-filesystem@\d+\.\d+\.\d+", command[2])
@@ -361,13 +361,15 @@ def test_recipe_connection_is_pinned_read_only_and_proven_by_a_refusal(page: Pat
     assert "`gemini mcp add recipes …` | `gemini mcp remove recipes`" in labs
 
     visible = re.sub(r"<details\b.*?</details>", "", labs, flags=re.S)
-    recipe, tree, tools, read, shopping, refused = re.findall(r"```text\n(.*?)\n```", visible, re.S)
+    recipe, prompt, tree, tools, read, refused = re.findall(r"```text\n(.*?)\n```", visible, re.S)
     assert "│   └── tomato-egg.txt" in tree and "\n└── diary.txt" in tree
+    assert prompt.strip() and prompt != recipe
+    shopping, = re.findall(r"```text\n(.*?)\n```", labs.split("`Access denied`", 1)[1], re.S)
     # The fridge has two good tomatoes. All the eggs have expired.
     assert re.findall(r"\d+", recipe) == ["3", "4"] and re.findall(r"\d+", shopping) == ["1", "4"]
     assert "tomato-egg.txt" in read and "diary.txt" in refused
-    assert restore == "git restore shopping.py"
-    steps = [visible.index(step) for step in (claude, tools, read, refused, "`Access denied`", restore)]
+    assert "git restore" not in labs
+    steps = [labs.index(step) for step in (claude, tools, read, refused, "`Access denied`")]
     assert steps == sorted(steps)
 
     card, warning = questions.split("```text\n", 1)[1].split("\n```", 1)
@@ -377,11 +379,11 @@ def test_recipe_connection_is_pinned_read_only_and_proven_by_a_refusal(page: Pat
 
 
 @pytest.mark.parametrize("page", PAGES)
-def test_b4_builds_on_the_skill_saved_in_b3(page: Path) -> None:
+def test_b3_builds_on_the_skill_saved_in_b2(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
     suffix = page.name.removeprefix("05-claude-code-ecosystem")
     entry = text.split("## 🚪", 1)[1].split("<details", 1)[0]
-    assert f"](../tracks/cli/A2-cli-workflow{suffix})" in entry and "`share-check`" in entry
+    assert f"](../tracks/cli/A2-cli-workflow{suffix})" in entry and "Skill" in entry and "check-ledger" in entry
     lesson = (ROOT / f"tracks/cli/A2-cli-workflow{suffix}").read_text(encoding="utf-8")
     skill = lesson.split('<a id="cli-6"></a>', 1)[1].split('<a id="cli-8"></a>', 1)[0]
     card = _fence_containing(skill, "name: share-check", "markdown")

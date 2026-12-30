@@ -397,7 +397,7 @@ description: 当用户明确请你打招呼时，用两种语言回复。
 
 换个说法再试一次，比如“请向新同事打招呼”。
 
-想多了解，看 [B4 5.3 — Skills](../stages/05-claude-code-ecosystem.zh-Hans.md#53--skillsclaude-code-的行为层-claude-code-生态最关键的一层)，更多示例看 [Cookbook](cookbook.zh-Hans.md)。
+想多了解，看 [B3 5.3 — Skills](../stages/05-claude-code-ecosystem.zh-Hans.md#53--skillsclaude-code-的行为层-claude-code-生态最关键的一层)，更多示例看 [Cookbook](cookbook.zh-Hans.md)。
 
 </details>
 
@@ -424,8 +424,8 @@ description: 当用户明确请你打招呼时，用两种语言回复。
 |:---|:---|
 | 认识模型、词元和上下文窗口 | [Stage 1 — 认识语言模型](../stages/01-llm-basics.zh-Hans.md) |
 | 直接学怎么写提示词 | [Stage 2 — 提示词设计](../stages/02-prompt-engineering.zh-Hans.md) |
-| 用终端里的助手工作 | [B1 — 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md) |
-| 把工具接给助手，看各家还能做什么 | [B4 — 接工具](../stages/05-claude-code-ecosystem.zh-Hans.md) |
+| 用终端里的助手工作 | [B1 — 改记账本](../tracks/cli/A1-cli-intro.zh-Hans.md) |
+| 把工具接给助手，看各家还能做什么 | [B3 — 接工具](../stages/05-claude-code-ecosystem.zh-Hans.md) |
 | 用自己电脑上的模型 | [Cookbook：本地模型教程](cookbook.zh-Hans.md#6-用自己电脑上的模型改代码) |
 | 还分不清 OpenRouter、Ollama、OpenCode 或 Pi | [术语表：先分清五种工具身份](glossary.zh-Hans.md#-先分清五种工具身份) |
 

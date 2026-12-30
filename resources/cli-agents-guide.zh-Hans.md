@@ -2,7 +2,7 @@
 
 # CLI 助手指南（CLI Agents）
 
-> [← 回到主路线](../README.zh-Hans.md) · [B1：改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md)
+> [← 回到主路线](../README.zh-Hans.md) · [B1：改记账本](../tracks/cli/A1-cli-intro.zh-Hans.md)
 
 想在终端里写程序？这里按用途比较 11 款命令行工具（CLI）。可以查官方文档，看看支持哪些模型、怎么登录、哪些操作能限制。
 
@@ -129,10 +129,11 @@ OpenRouter 是 Router，不列入上面的 11 个 coding CLI；它提供统一 A
 <a id="回到-track-a"></a>
 ## 回到路线 B
 
-- 要第一次安全操作：回到 [B1](../tracks/cli/A1-cli-intro.zh-Hans.md)。
-- 要改代码、跑测试：进入 [B2](../tracks/cli/code-and-test.zh-Hans.md)。
-- 要把规则文件与重复流程固定下来：进入 [B3](../tracks/cli/A2-cli-workflow.zh-Hans.md)。
-- 要接 MCP 工具：进入 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md)。
-- 要让 GitHub 自动检查、看懂用量：进入 [B5](../tracks/cli/A3-cli-production.zh-Hans.md)。
+- [B1](../tracks/cli/A1-cli-intro.zh-Hans.md) 改记账本
+- [B2](../tracks/cli/A2-cli-workflow.zh-Hans.md) 退款与 Skill
+- [B3](../stages/05-claude-code-ecosystem.zh-Hans.md) 导入账单
+- [B4](../tracks/cli/code-and-test.zh-Hans.md) 月报
+- [B、C 共用](../stages/harness-and-loop.zh-Hans.md) 权限与核对
+- [B5](../tracks/cli/A3-cli-production.zh-Hans.md) 备份与分享
 
 > 维护原则：工具、登录、价格、sandbox 和 provider 都会变化；每次改表前重新查看官方文档，并更新查核日。这份表保持事实字段，不维护热门度或主观评分。

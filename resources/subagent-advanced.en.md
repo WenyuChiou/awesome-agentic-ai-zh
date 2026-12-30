@@ -2,9 +2,9 @@
 
 > [繁體中文](./subagent-advanced.md) | [简体中文](./subagent-advanced.zh-Hans.md) | **English**
 
-> 📋 Have you tried the built-in subagents in [B4, section 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) and the [Subagent cookbook](./subagent-cookbook.en.md)? Here you’ll learn to **write a subagent**, **split work across several subagents** and **debug a failed run**.
+> 📋 Have you tried the built-in subagents in [B3, section 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) and the [Subagent cookbook](./subagent-cookbook.en.md)? Here you’ll learn to **write a subagent**, **split work across several subagents** and **debug a failed run**.
 >
-> ⚠️ **Before you start**, read [Three Checks Before Dispatching a Subagent](../stages/05-claude-code-ecosystem.en.md#subagent-preflight-checks) in B4, section 5.5, and the 15 cookbook scenarios. Check that you know when to use a built-in subagent.
+> ⚠️ **Before you start**, read [Three Checks Before Dispatching a Subagent](../stages/05-claude-code-ecosystem.en.md#subagent-preflight-checks) in B3, section 5.5, and the 15 cookbook scenarios. Check that you know when to use a built-in subagent.
 
 ---
 
@@ -211,7 +211,7 @@ Your main assistant → a subagent it starts (first level) → another helper th
 
 ## §3 When a subagent goes off track, where to look first
 
-> 📌 Before you hand off work, go through the [three checks in B4, section 5.5](../stages/05-claude-code-ecosystem.en.md#subagent-preflight-checks).
+> 📌 Before you hand off work, go through the [three checks in B3, section 5.5](../stages/05-claude-code-ecosystem.en.md#subagent-preflight-checks).
 > If a subagent doesn’t do what you expected, check these **5 places** in order.
 
 <a id="debug-entry-point-1-confirm-claude-code-can-see-your-agent"></a>
@@ -333,6 +333,6 @@ This one says it all: where to look, what to look for and how to report back.
 ## Next steps
 
 - **More prompts you can copy** → [Subagent cookbook](./subagent-cookbook.en.md)
-- **How subagents, Skills and MCP differ** → [B4, section 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature)
+- **How subagents, Skills and MCP differ** → [B3, section 5.5](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature)
 - **Several assistants, one after another** → [agent-collab-skills](https://github.com/WenyuChiou/agent-collab-skills)
 - **Look up a term** → [Subagent in the glossary](./glossary.en.md#subagent)

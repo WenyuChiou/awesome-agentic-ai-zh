@@ -10,7 +10,7 @@
 2. 先看官方代管的服务或参考示例，再查谁在维护、授权怎么规定，以及工具需要哪些权限。
 3. 先用测试数据，只开放必要的读取权限（read-only）。要写入、发送或删除数据时，必须先让人批准。
 
-想看助手如何按照技能回复改期邮件，请看 [A3](../branches/for-everyday-users.zh-Hans.md#make-a-skill)。想练习接入工具，请看 [B4 的示范](../stages/05-claude-code-ecosystem.zh-Hans.md)。选好项目后，请按照该项目的说明安装和测试。
+想看助手如何按照技能回复改期邮件，请看 [A3](../branches/for-everyday-users.zh-Hans.md#make-a-skill)。想练习接入工具，请看 [B3 的示范](../stages/05-claude-code-ecosystem.zh-Hans.md)。选好项目后，请按照该项目的说明安装和测试。
 
 ## 🧩 先分清五个词
 
@@ -425,7 +425,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 **教什么**：GitHub 官方 MCP——issue / PR / repo / Actions / Codespaces 操作。
 **适合谁**：需要查 repository、整理 issue 或协助 PR review 的 GitHub 用户。
-**备注**：优先使用 OAuth 或最小权限 token；建立 issue、修改 PR 与触发 workflow 前保留人工批准。想先练习接 MCP，可以从[路线 B 的 B4](../stages/05-claude-code-ecosystem.zh-Hans.md) 开始。
+**备注**：优先使用 OAuth 或最小权限 token；建立 issue、修改 PR 与触发 workflow 前保留人工批准。想先练习接 MCP，可以从[路线 B 的 B3](../stages/05-claude-code-ecosystem.zh-Hans.md) 开始。
 
 ### [sooperset/mcp-atlassian](https://github.com/sooperset/mcp-atlassian) ⭐⭐⭐⭐⭐
 
@@ -1325,7 +1325,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 **教什么**：用一组研究 Skills 涵盖文献分流、研究设计、project context、论文写作与 multi-AI delegation，并以 marketplace 方式提供。
 **适合谁**：研究生 / 博后想一次获取“研究全流程”skill set。
-**备注**：marketplace 形式，跟 B4 的 5.4 教的 plugin/marketplace 概念对位。
+**备注**：marketplace 形式，跟 B3 的 5.4 教的 plugin/marketplace 概念对位。
 
 ### [WenyuChiou/academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills) ⭐⭐⭐
 

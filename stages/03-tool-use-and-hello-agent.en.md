@@ -615,7 +615,7 @@ Fill in the two lines. With Claude Code, it looks like this:
 claude mcp add weather -- "path from line 1" "path from line 2"
 ```
 
-For another assistant, change the first half using the [setup table in B4](05-claude-code-ecosystem.en.md#connect-recipes), and use the name `weather`.
+For another assistant, change the first half using the [setup table in B3](05-claude-code-ecosystem.en.md#connect-recipes), and use the name `weather`.
 
 If the table says to create a file, as it does for VS Code, split the two lines. Line 1 goes in `command`. Line 2 goes inside the brackets of `args`.
 

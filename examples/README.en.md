@@ -10,6 +10,8 @@
 
 Once you’ve read about a concept, try it here. Pick one exercise, open its README and install only what it needs. Comments and some printed lines in the programs are in Chinese. The English README in each folder explains them.
 
+**On Track B?** Open the [open-source expense tracker](ledger/README.en.md) and try the three meals offline in your browser. Git and Python are optional.
+
 > **Cloud example compatibility**: Examples keep the Haiku 4.5 compatibility baseline. Check the exercise budget before using the cloud; a model upgrade needs more than a new ID. Offline tests do not validate live model quality.
 
 <details markdown="1">
@@ -140,10 +142,10 @@ Find your chapter in the left column, then look up its folder on the right. The 
 | [Stage 2](../stages/02-prompt-engineering.en.md) | Prompt design and a small evaluation loop | `stage-2/`: 1 |
 | [C1](../stages/03-tool-use-and-hello-agent.en.md) | **Tool Use & Your First Agent Loop** | `stage-3/`: 6 |
 | [C3](../stages/04-agent-frameworks.en.md) | **Workflow Graphs & Agent Frameworks** | `stage-4/`: 5; use a separate Python 3.11 environment for each |
-| [B4](../stages/05-claude-code-ecosystem.en.md) | Connecting tools, Claude Code parts and Skills | `stage-5/`: 1; the others stay in the Stage page |
+| [B3](../stages/05-claude-code-ecosystem.en.md) | Connecting tools, Claude Code parts and Skills | `stage-5/`: 1; the others stay in the Stage page |
 | [C2](../stages/06-memory-rag.en.md) | Embeddings, RAG, and Memory | `stage-6/`: 5 |
 | [C4](../stages/07-multi-agent-production.en.md) | **Agent Production Engineering** | `stage-7/`: 6; core order is Eval → Observability → Safe Execution → Deploy |
-| [B1–B5](../tracks/cli/A1-cli-intro.en.md) | CLI workflows | Inline exercises that share one [shopping list](shopping-list/shopping-list.en.zip) |
+| [B1–B5](../tracks/cli/A1-cli-intro.en.md) | Edit an expense tracker with a coding agent | [Offline expense tracker](ledger/README.en.md) and a [shopping list](shopping-list/shopping-list.en.zip) for the B1 warm-up |
 
 </div>
 

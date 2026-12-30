@@ -25,7 +25,7 @@
 | 整理會議紀錄、信件和週報 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
 | 連上行事曆或雲端硬碟 | **路線 A** | [A2 連接與權限](./for-everyday-users.md#agent-permissions) |
 | 每週都做的事，串成一套流程 | **路線 A** | [A3 做成 Skill](./for-everyday-users.md#make-a-skill)，再到 [A4 串成流程](./for-everyday-users.md#build-a-workflow) |
-| 一次改很多份檔案，或改小工具 | **路線 B** | [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
+| 一次改很多份檔案，或改小工具 | **路線 B** | [B1 改記帳本](../tracks/cli/A1-cli-intro.md) |
 | 做一個同事也能用的工具 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md) |
 
 </div>
@@ -127,7 +127,7 @@
 </table>
 </div>
 
-不要因為看見 MCP 就先裝 MCP。先問：「現有服務內的 App／Connector 能不能安全完成？」只有需要自訂工具，或要換助手也能用時，才走路線 B，在 [B4](../stages/05-claude-code-ecosystem.md) 練習接 MCP。
+不要因為看見 MCP 就先裝 MCP。先問：「現有服務內的 App／Connector 能不能安全完成？」只有需要自訂工具，或要換助手也能用時，才走路線 B，在 [B3](../stages/05-claude-code-ecosystem.md) 練習接 MCP。
 
 <a id="閱讀"></a>
 ## 📖 必修閱讀
@@ -251,5 +251,5 @@
 
 - 每週會議都要整理一次：把步驟[做成 Skill](./for-everyday-users.md#make-a-skill)。
 - 想從信件一路做到行事曆：先做 A3，再看 [A4 串成流程](./for-everyday-users.md#build-a-workflow)。寄出前會先停下來問你。
-- 想接公司的資料：先問[五個問題](../stages/05-claude-code-ecosystem.md#before-you-connect)。要自己動手接，得先做完路線 B 的 B1–B3，再到 [B4](../stages/05-claude-code-ecosystem.md) 練只讀的連接。
+- 想接公司的資料：先問[五個問題](../stages/05-claude-code-ecosystem.md#before-you-connect)。要自己動手接，得先做完路線 B 的 B1–B2，再到 [B3](../stages/05-claude-code-ecosystem.md) 練只讀的連接。
 - 想做成同事也能用的工具：走路線 C，從 [C1](../stages/03-tool-use-and-hello-agent.md) 開始。

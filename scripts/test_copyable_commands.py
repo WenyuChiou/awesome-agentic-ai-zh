@@ -129,7 +129,7 @@ def _table_rows(text: str, columns: int) -> list[tuple[str, ...]]:
 @pytest.mark.parametrize("suffix", LOCALES)
 def test_b1_shows_how_to_start_read_only_and_ask_first(suffix: str) -> None:
     page = _page("tracks/cli/A1-cli-intro", suffix)
-    look, edit = page.split('<a id="permission-modes"></a>', 1)[1].split('<a id="cli-1"></a>', 1)
+    look, edit = page.split('<a id="permission-modes"></a>', 1)[1].split('<a id="switch-mode"></a>', 1)
     rows = _table_rows(look.split("```", 1)[0], 2)
     assert len(rows) == 10
     commands = {tool: how.strip("`") for tool, how in rows if re.fullmatch(r"`[a-z]+ [^`]+`", how)}
@@ -139,7 +139,7 @@ def test_b1_shows_how_to_start_read_only_and_ask_first(suffix: str) -> None:
         assert tool in commands or re.search(r"\*\*(?:Ask|Plan)\*\*|plan mode|`/plan`", how), tool
 
     # Reading and editing happen in one chat, so every tool also says how to switch back.
-    switch = edit.split('<a id="switch-mode"></a>', 1)[1].split("```", 1)[0]
+    switch = edit.split("\n## ", 1)[0]
     switches = _table_rows(switch, 3)
     assert [tool for tool, *_ in switches] == [tool for tool, _ in rows]
     yes, no, covers_several = ASK_FIRST[suffix]
@@ -153,7 +153,8 @@ def test_b1_shows_how_to_start_read_only_and_ask_first(suffix: str) -> None:
             assert how.index("`Esc`") < how.index("`Shift+Tab`") and "`manual mode on`" in how
 
     # Antigravity CLI starts in auto mode where it can, so it needs a setting before it asks.
-    restart, = re.findall(r'<details markdown="1">(.*?)</details>', switch, re.S)
+    settings, restart = re.findall(r'<details markdown="1">(.*?)</details>', switch, re.S)
+    assert _table_rows(settings, 3) == switches
     assert re.findall(r"`([^`]+)`", restart) == [
         "claude --permission-mode manual",
         "codex --sandbox read-only --ask-for-approval on-request",

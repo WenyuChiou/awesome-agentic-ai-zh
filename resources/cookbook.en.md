@@ -6,7 +6,7 @@
 
 Want to try the steps in your notes? Paste them into a chat. [A3](../branches/for-everyday-users.en.md#make-a-skill) shows how to reply when a customer asks to reschedule. To save instructions in a project for later use, start with the first example below.
 
-See [B4](../stages/05-claude-code-ecosystem.en.md) for an example of connecting a tool. The [CLI agents guide](cli-agents-guide.en.md) compares OpenRouter, Pi, OpenCode and Ollama.
+See [B3](../stages/05-claude-code-ecosystem.en.md) for an example of connecting a tool. The [CLI agents guide](cli-agents-guide.en.md) compares OpenRouter, Pi, OpenCode and Ollama.
 
 ## 📌 What this Cookbook helps you do
 
@@ -501,4 +501,4 @@ The rating measures teaching usefulness in this project. It is not a GitHub star
 - [ ] I know whether I'm using the official feature or Community Integration.
 - [ ] Any write or bulk changes have preview, diff or manual approval.
 
-Then return to [B4](../stages/05-claude-code-ecosystem.en.md) to choose the next skill. To find more tools, open the [MCP / Skills catalog](mcp-skills-catalog.en.md).
+Then return to [B3](../stages/05-claude-code-ecosystem.en.md) to choose the next skill. To find more tools, open the [MCP / Skills catalog](mcp-skills-catalog.en.md).

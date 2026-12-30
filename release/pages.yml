@@ -33,12 +33,12 @@ pages:
     path: branches/for-everyday-users.md
   - id: cli-a1
     path: tracks/cli/A1-cli-intro.md
-  - id: cli-code-and-test
-    path: tracks/cli/code-and-test.md
   - id: cli-a2
     path: tracks/cli/A2-cli-workflow.md
   - id: stage-05
     path: stages/05-claude-code-ecosystem.md
+  - id: cli-code-and-test
+    path: tracks/cli/code-and-test.md
   - id: harness-and-loop
     path: stages/harness-and-loop.md
   - id: review-and-trim

@@ -20,8 +20,8 @@
 
 | 你想做的事 | 走哪一条 | 从这里开始 |
 |:---|:---|:---|
-| 请助手改程序、修错、写测试 | **路线 B** | [B1 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md) |
-| 让助手照团队的规则做事 | **路线 B** | [B3 存规则](../tracks/cli/A2-cli-workflow.zh-Hans.md)，再到 [B、C 共用](../stages/harness-and-loop.zh-Hans.md) |
+| 请助手改程序、修错、写测试 | **路线 B** | [B1 改记账本](../tracks/cli/A1-cli-intro.zh-Hans.md) |
+| 让助手照团队的规则做事 | **路线 B** | [B2 存规则](../tracks/cli/A2-cli-workflow.zh-Hans.md)，再到 [B、C 共用](../stages/harness-and-loop.zh-Hans.md) |
 | 自己写一个 Agent 给别人用 | **路线 C** | [C1 工具与循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md) |
 | 只想先写好消息和文件 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |
 
@@ -29,7 +29,7 @@
 
 第一次用 AI 助手？三条路都建议先读[共用基础 Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，约一周。
 
-已经天天在用 Coding Agent？直接看[加一道检查](../stages/harness-and-loop.zh-Hans.md#harness)和 [B5 的完整流程](../tracks/cli/A3-cli-production.zh-Hans.md)。
+已经天天在用 Coding Agent？直接看[加一道检查](../stages/harness-and-loop.zh-Hans.md#harness)和 [B5 的结果核对方法](../tracks/cli/A3-cli-production.zh-Hans.md)。
 
 ## 🎯 学习目标
 
@@ -242,8 +242,8 @@ git diff --check
 
 **下一站，挑一个。**
 
-- 每次都要重讲规则：到 [B3](../tracks/cli/A2-cli-workflow.zh-Hans.md) 存规则、做 Skill。
-- 想接数据库或文件：到 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md)，先练只读的连接。
+- 每次都要重讲规则：到 [B2](../tracks/cli/A2-cli-workflow.zh-Hans.md) 存规则、做 Skill。
+- 想接数据库或文件：到 [B3](../stages/05-claude-code-ecosystem.zh-Hans.md)，先练只读的连接。
 - 怕它改坏却没人发现：到 [B、C 共用](../stages/harness-and-loop.zh-Hans.md#harness)，加存档前检查，再[请另一个助手挑错](../stages/review-and-trim.zh-Hans.md#review)。
 - 自己做的 Agent 要给别人用：到 [C4](../stages/07-multi-agent-production.zh-Hans.md) 做评测、记录和恢复。
 - 还在挑工具：看 [CLI 助手指南](../resources/cli-agents-guide.zh-Hans.md)。

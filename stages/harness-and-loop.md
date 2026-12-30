@@ -2,31 +2,46 @@
 
 > **繁體中文** | [简体中文](./harness-and-loop.zh-Hans.md) | [English](./harness-and-loop.en.md)
 
-> [← B4 接工具](05-claude-code-ecosystem.md) · [← C3 排流程](04-agent-frameworks.md) · **路線 B、C 共用** · [下一頁：挑錯與精簡規則 →](review-and-trim.md)
+> [← B4 記帳月報](../tracks/cli/code-and-test.md#ledger-b4) · [← C3 排流程](04-agent-frameworks.md) · **路線 B、C 共用** · [下一頁：挑錯與精簡規則 →](review-and-trim.md)
 
 <!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-23; scope=hooks,licenses,project-status; max_age_days=90 -->
 
-這次兩條路線都用買菜清單練習。
+**路線 B**　助手想改帳單來湊出正確的月報？拒絕修改，把 Coding Agent [設成唯讀](../tracks/cli/A1-cli-intro.md#permission-modes)，貼上這段。
 
-你請助手改買菜清單，自己去洗碗。回來一看，它把測試刪了，還說「全部通過」。
+```text
+只用 work/index.html
+和兩張模擬帳單
+bills/A.csv、
+bills/B.csv。
+離線依序選 A、B、A，
+有新明細才確認匯入。
+每次記下新增筆數。
+不改檔、不上傳。
+查完一輪或無法操作就停，
+列出未測項目。
+```
 
-**哪些事能做？誰來檢查？何時該停？** B 用助手設定，C 自己寫程式。
+助手無法操作也不用放寬權限。自己在瀏覽器試一次，最後選 A 應新增 **0 筆**。
+
+看月報，一月淨支出 560（三餐 360、買書 300、退款 −100），其中 210 可報帳。二月仍是 **180**（早餐 60、待分類 120），少了 380。有出入就停下來核對明細。對得上就到[下一頁挑錯](review-and-trim.md)。
+
+**路線 C**　看[怎麼設邊界](#boundaries)和[用程式限制重試次數](#loop)。
 
 ## 📌 學習目標
 
-- 把助手會做的事分成三類：自己做、先問我、不能做。
-- 讓 Git 擋下測試沒過的提交。
-- 讓助手自己試、自己看結果，到上限就停。
+- 分清楚哪些事能做、要先問、不能做。
+- 檢查結果，約好何時停。
+- 選做時，讓 Git 擋下測試沒過的提交。
 
 ## 🚪 進入條件
 
-- 裝好 Python 和 <a href="https://git-scm.com/install/">Git</a>。測試印出 `OK` 叫綠燈，`FAILED` 叫紅燈。「考題」就是 `test_shopping.py`。
-- **路線 B** 做完 B4，**路線 C** 做完 C1 到 C3。
+- B 用 B4 記帳本和瀏覽器。C 先做完 C1 到 C3。
+- 只有買菜練習（選做）需要 Python 和 <a href="https://git-scm.com/install/">Git</a>。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
 
-大約一小時。測試和 Git 不收費。請助手做事的部分，照你的方案計算額度。
+買菜練習約一小時。測試和 Git 不收費。請助手做事會用到你的方案額度。
 
 </details>
 
@@ -36,7 +51,7 @@
 <table align="center">
 <thead><tr><th scope="col">先想什麼</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">能做什麼</th><td><strong>邊界（Boundary）</strong></td><td>哪些事能做、哪些事不能碰。</td><td>可以改清單，不能刪檔案。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">能做什麼</th><td><strong>邊界（Boundary）</strong></td><td>哪些事能做、哪些事不能碰。</td><td>只能讀模擬帳單，不能改。</td></tr>
 <tr><td><strong>人工核准（Human Approval）</strong></td><td>做之前先停下來問人。</td><td>要傳給家人，得先給你看過。</td></tr>
 </tbody>
 <tbody>
@@ -50,21 +65,23 @@
 </table>
 </div>
 
-![放手讓它做之前，先安排三件事。設邊界，只能改 shopping.py。加檢查，自動跑五題測試，沒過就再改一次。定上限，最多改 3 次。全部通過或試滿 3 次，都會停下來。](../resources/diagrams/guarded-loop.png)
+![助手只可以改 shopping.py。五題都通過就停，試了三次還沒成功也要停下來。](../resources/diagrams/guarded-loop.png)
 
-圖中有五題。前兩個練習只跑四題，到練習 3 才加上「兩道菜共要幾顆蛋？」
+買菜練習先跑四題，練習 3 再加圖中第五題。
 
 ## 📚 必修閱讀
 
-1. [Agent 安全入門](../resources/agent-security.md)　先看「重要動作先問人」。
-2. [Claude Code 的 Agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop)　做一步、看結果，再決定下一步。
+1. [Agent 安全入門](../resources/agent-security.md)
+2. [Claude Code 的 Agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop)
 
 ## 🛠 動手練習
 
-在 `shopping-list` 資料夾裡做。路線 B 用 B4 那一份，路線 C 先照下面準備。
+**選做｜買菜清單**　用 [B4 的練習副本](../tracks/cli/code-and-test.md#save-point)，或照下方準備。先確認四題測試全過。
 
 <details markdown="1">
-<summary>路線 C：五分鐘準備好練習資料夾</summary>
+<summary>選做｜準備有版本紀錄的買菜清單</summary>
+
+考題在 `test_shopping.py`。`OK` 是綠燈，`FAILED` 是紅燈。
 
 1. [下載買菜清單](../examples/shopping-list/shopping-list.zip)，解壓縮，在資料夾裡開終端機。
 2. 執行 `python -m unittest` 跑四題考題，會看到 `FAILED (failures=1)`，這是紅燈。冰箱的蛋過期了，程式卻沒叫你重買。
@@ -90,11 +107,7 @@ git commit -m "Start"
 
 **手邊沒有 Coding Agent？** 這一頁照樣能做完。練習 1 做第 ① 步的分類，練習 2 全部自己動手，練習 3 改做「換成程式怎麼寫」。
 
-自我檢查的第 1、3、4 項，改看 `guarded_loop.py` 印出來的字：
-
-- 第 1 項：看到「擋下」，代表邊界有用。
-- 第 3 項：看到「綠燈，停」，代表做完就停。
-- 第 4 項：把 `MAX_TRIES` 改成 `2`，會看到「試滿了，停下來問人」。
+看 `guarded_loop.py` 的輸出。看到「擋下」代表邊界有用，「綠燈，停」代表做完就停。把 `MAX_TRIES` 改成 `2`，會看到「試滿了，停下來問人」。
 
 </details>
 
@@ -142,23 +155,21 @@ git rm README.txt
 <a id="harness"></a>
 ### 練習 2：調 Harness，加一道檢查
 
-前面的練習已經用到哪些設定？
-
 <div align="center" markdown="1">
 
-| 廚房裡有什麼 | 路線 B 在哪裡做過 | 路線 C 在哪裡做過 |
+| 設定 | 路線 B | 路線 C |
 |:---|:---|:---|
-| 規則 | B3 的規則檔 | Stage 2 的系統提示 |
-| 步驟和工具 | B3 的 Skill、B4 的連接 | C1 的工具 |
-| 要查的資料 | B4 的食譜資料夾 | C2 的文件和偏好 |
-| 做事順序 | 之後的 B5 | C3 的流程圖 |
-| **檢查** | **現在加上** | **現在加上** |
+| 規則 | B2 的規則檔 | Stage 2 的系統提示 |
+| 步驟和工具 | [B2 的 check-ledger](../tracks/cli/A2-cli-workflow.md#shopping-skill) | C1 的工具 |
+| 資料 | B3 的模擬帳單 | C2 的文件和偏好 |
+| 順序 | B4 的月報流程 | C3 的流程圖 |
+| **檢查** | 核對月報 | 驗證結果 |
 
 </div>
 
-這次讓 Git 在測試沒過時擋下提交，保留修改。
+讓 Git 在測試失敗時擋下提交，保留修改。
 
-**① 建一個檢查檔。** 在 `shopping-list` 裡新增 `hooks` 資料夾，裡面放一個叫 `pre-commit` 的檔案，沒有副檔名。內容只有兩行。
+**① 在 `shopping-list` 新增 `hooks` 資料夾**，裡面建立無副檔名的 `pre-commit`。
 
 ```sh
 #!/bin/sh
@@ -197,7 +208,7 @@ git add hooks
 git commit -m "Check before commit"
 ```
 
-看到 `OK` 才能提交。你剛替 **Harness** 加了一道自動檢查。
+看到 `OK`，就能提交檢查檔。
 
 <details markdown="1">
 <summary>測試沒過，為什麼還是提交成功了？</summary>
@@ -208,7 +219,7 @@ git commit -m "Check before commit"
 - macOS 和 Linux 看到 `hook was ignored`，代表忘了執行 `chmod`。
 - 看到 `python: not found`，把檔案裡的 `python` 改成 `python3`。用 `uv` 裝 Python 的人，改成 `uv run python`。
 
-加上 `--no-verify` 可以跳過這道檢查。別讓助手自動核准含有這個字的指令。路線 B 走到 B5，會請 GitHub 在每次開 PR 時再跑一次測試。本機漏掉了，那裡還會亮紅燈。
+加上 `--no-verify` 可以跳過這道檢查。別讓助手自動核准含有這個字的指令。選做 B5 的 GitHub 練習時，會請 GitHub 在每次開 PR 時再跑一次測試。本機漏掉了，那裡還會亮紅燈。
 
 不想再檢查了，就執行 `git config --unset core.hooksPath`。要再開，重跑第 ② 步的第一行。
 
@@ -217,7 +228,7 @@ git commit -m "Check before commit"
 <details markdown="1">
 <summary>選做｜用助手自己的 Hook，記下它想用哪些工具</summary>
 
-這道檢查只在提交時執行。有些助手也有自己的 Hook，可以在每次動手前後執行程式。下面用 Claude Code 示範。其他助手的 Hook 說明，連結都在 [B4 的對照表](05-claude-code-ecosystem.md#ecosystems)。
+這道檢查只在提交時執行。有些助手也有自己的 Hook，可以在每次動手前後執行程式。下面用 Claude Code 示範。其他助手的 Hook 說明，連結都在 [B3 的對照表](05-claude-code-ecosystem.md#ecosystems)。
 
 另開一個空資料夾練習。把這段存成 `.claude/hooks/log-tool.py`。
 
@@ -273,9 +284,7 @@ with log_path.open("a", encoding="utf-8") as handle:
 <a id="loop"></a>
 ### 練習 3：跑 Loop，試三次就停
 
-今天想煮兩道菜，番茄炒蛋要 3 顆蛋，蛋花湯要 2 顆。清單要會加起來，買 5 顆。
-
-**① 貼上這段，放手讓它自己試。**
+**① 請助手算兩道菜共需幾顆蛋。**
 
 ```text
 目標：可以一次煮兩道菜，
@@ -381,22 +390,22 @@ else:
 | 問自己 | 路線 B 怎麼設 | 路線 C 怎麼寫 |
 |:---|:---|:---|
 | **它能碰什麼？** | 權限模式、開哪個資料夾 | 只把需要的函式交給模型 |
-| **誰來檢查？** | 測試、Git 的 `pre-commit` | 每次拿到結果，先驗證再用 |
+| **誰來檢查？** | 自己看月報 | 先驗證再用 |
 | **什麼時候停？** | 寫在提示詞裡，自己看紀錄 | `for` 迴圈的次數上限 |
 
 </div>
 
-工作會重複、又能檢查對錯，才適合跑 Loop。「把文章寫得更好」很難判斷何時算完成，建議一次改一版，自己看。
+Loop 適合能反覆驗證的工作。改文章就一次看一版。
 
 <a id="advanced-choice"></a>
 ## ⚖ 選修：還要再加一道檢查嗎？
 
-每一道都要花時間和額度。建議加之前和之後各跑三次，比較錯了幾次、花了多久。沒變好就拿掉。
+加檢查前後各試三次，比較錯誤和耗時。
 
-- 想請另一個助手挑錯，看[下一頁](review-and-trim.md#review)。
-- 想比較更多做法，到[進階設計](07.5-advanced-agentic-concepts.md)。
-- 想分工查資料，看 [B4 的 Subagent](05-claude-code-ecosystem.md#track-b-start)。
-- 換了更強的模型，哪些步驟可以省？[Anthropic 的長時間任務實例](https://www.anthropic.com/research/harness-design-long-running-apps)說明了他們怎麼取捨。
+- [請另一個助手挑錯](review-and-trim.md#review)
+- [比較進階設計](07.5-advanced-agentic-concepts.md)
+- [B3 的 Subagent 分工](05-claude-code-ecosystem.md#track-b-start)
+- [Anthropic 怎麼取捨檢查步驟](https://www.anthropic.com/research/harness-design-long-running-apps)
 
 ## 🎯 精選 Projects
 
@@ -419,9 +428,7 @@ else:
 <a id="shared-check"></a>
 ## ✅ 往下走之前的自我檢查
 
-- [ ] 我列出了三類事，也試過一次被擋下來的動作。
-- [ ] 我故意弄壞程式，Git 擋下了提交。
-- [ ] 助手自己試到綠燈，紀錄和我跑的結果一樣。
-- [ ] 遇到做不到的事，它停下來告訴我原因。
+- [ ] 我知道助手能碰哪些檔案、何時該停。
+- [ ] 選做買菜練習時，我確認檢查能擋錯，重試有上限。
 
-**兩條路線都看[下一頁](review-and-trim.md)。** 請另一個助手挑錯，再替規則檔瘦身。
+兩條路線都到[下一頁挑錯](review-and-trim.md)。

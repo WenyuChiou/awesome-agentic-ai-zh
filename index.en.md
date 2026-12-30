@@ -25,7 +25,7 @@ New here? <a href="stages/00-foundations.en.md" target="_self">Check a meal clai
 <div class="aaz-start-actions" markdown="1">
 
 <a class="aaz-primary" href="branches/for-everyday-users.en.md#reminder-practice"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · Use a personal agent</strong> <span class="aaz-choice-task">Reply to a rescheduling email, no code needed.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
-<a class="aaz-coding" href="tracks/cli/A1-cli-intro.en.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · Use a coding agent</strong> <span class="aaz-choice-task">Ask an assistant to edit one line in a file.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
+<a class="aaz-coding" href="tracks/cli/A1-cli-intro.en.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · Use a coding agent</strong> <span class="aaz-choice-task">Add a claim total to an expense tracker.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
 <a class="aaz-build" href="stages/03-tool-use-and-hello-agent.en.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · Build your own agent</strong> <span class="aaz-choice-task">In C1, write code to check the temperature.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
 At 5–8 hours a week: A takes about 2 weeks, B 8–10 and C 16–22.
@@ -78,12 +78,12 @@ Stages 0–3 are the shared foundation. Choose A to hand over small tasks on you
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="tracks/cli/A1-cli-intro.en.md"><span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span><span><span class="aaz-map-number">B1</span> Change one line</span></a></li>
-<li><a href="tracks/cli/code-and-test.en.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span><span class="aaz-map-number">B2</span> Run tests</span></a></li>
-<li><a href="tracks/cli/A2-cli-workflow.en.md"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">B3</span> Save rules</span></a></li>
-<li><a href="stages/05-claude-code-ecosystem.en.md"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span><span class="aaz-map-number">B4</span> Connect a tool</span></a></li>
+<li><a href="tracks/cli/A1-cli-intro.en.md"><span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span><span><span class="aaz-map-number">B1</span> Edit the tracker</span></a></li>
+<li><a href="tracks/cli/A2-cli-workflow.en.md"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">B2</span> Rules and Skills</span></a></li>
+<li><a href="stages/05-claude-code-ecosystem.en.md"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span><span class="aaz-map-number">B3</span> Import statements</span></a></li>
+<li><a href="tracks/cli/code-and-test.en.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span><span class="aaz-map-number">B4</span> Monthly report</span></a></li>
 <li><a href="stages/harness-and-loop.en.md"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">B + C</span> Shared</span></a></li>
-<li><a href="tracks/cli/A3-cli-production.en.md"><span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span><span><span class="aaz-map-number">B5</span> Request to merge</span></a></li>
+<li><a href="tracks/cli/A3-cli-production.en.md"><span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span><span><span class="aaz-map-number">B5</span> Verify results</span></a></li>
 <li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-reading"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span><span class="aaz-map-number">Optional</span> Web pages</span></a></li>
 </ol>
 </div>
@@ -139,7 +139,7 @@ Next, [check the instructor’s schedule and contract](branches/for-everyday-use
 
 <div class="aaz-next-b" markdown="1">
 
-**Want an assistant to edit files?** [Fix the shopping list’s instructions in B1](tracks/cli/A1-cli-intro.en.md). Try changing one line, then undo it. A desktop app, an editor or a terminal all work.
+**Want an assistant to edit files?** In [B1](tracks/cli/A1-cli-intro.en.md), fix a typo in the shopping list instructions and undo it. Then edit an open-source expense tracker using a desktop app, editor or terminal. Open the tracker offline in your browser to check the three meals from Stage 0.
 
 [Track B · Use an assistant to compare quotes](CAPSTONE.en.md#track-a-project)　You can start after you pass the self-checks for Stages 0–3, B1–B5 and the two chapters shared by B and C. “Operate web pages and computers” is optional.
 
@@ -281,29 +281,29 @@ Try the shared Stages 0–3 first, then pick a track to follow.
 <li><a href="tracks/cli/A1-cli-intro.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span>
     <span class="aaz-route-label">B1</span>
-    <span class="aaz-route-title">Change one line, then undo it</span>
-    <span class="aaz-route-result">Let the assistant find a wrong file name in a folder. Change one line, then put it back.</span>
-    <span class="aaz-route-arrow" aria-hidden="true">→</span>
-  </a></li>
-<li><a href="tracks/cli/code-and-test.en.md" class="aaz-route-link">
-    <span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span>
-    <span class="aaz-route-label">B2</span>
-    <span class="aaz-route-title">Change code, run tests</span>
-    <span class="aaz-route-result">The shopping list missed expired eggs. Get it fixed, then check with tests and Git.</span>
+    <span class="aaz-route-title">Edit the expense tracker</span>
+    <span class="aaz-route-result">Fix a typo and undo the edit. Add a claim total to the tracker. Of the TWD 360 spent on three meals in Stage 0, you can claim TWD 210.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="tracks/cli/A2-cli-workflow.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span>
-    <span class="aaz-route-label">B3</span>
-    <span class="aaz-route-title">Save rules, make a Skill</span>
-    <span class="aaz-route-result">Save “run the tests” as a rule, so you don’t repeat it in every new chat.</span>
+    <span class="aaz-route-label">B2</span>
+    <span class="aaz-route-title">Rules and Skills</span>
+    <span class="aaz-route-result">Record refunds as negative amounts. Save category rules and turn your checks into a Skill.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/05-claude-code-ecosystem.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span>
+    <span class="aaz-route-label">B3</span>
+    <span class="aaz-route-title">Import statements</span>
+    <span class="aaz-route-result">Preview and import a sample CSV statement.</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="tracks/cli/code-and-test.en.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span>
     <span class="aaz-route-label">B4</span>
-    <span class="aaz-route-title">Connect a tool</span>
-    <span class="aaz-route-result">Give this connection read-only access to the recipes. Check that it refuses to read the diary.</span>
+    <span class="aaz-route-title">Build a monthly report</span>
+    <span class="aaz-route-result">Check the report against the entries. Two assistants can split the work.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/harness-and-loop.en.md" class="aaz-route-link">
@@ -323,8 +323,8 @@ Try the shared Stages 0–3 first, then pick a track to follow.
 <li><a href="tracks/cli/A3-cli-production.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span>
     <span class="aaz-route-label">B5</span>
-    <span class="aaz-route-title">From request to merge</span>
-    <span class="aaz-route-result">Approve a plan, let GitHub test the change, then decide whether to merge.</span>
+    <span class="aaz-route-title">Verify results</span>
+    <span class="aaz-route-result">Try a new statement. Back up the tracker and restore it. Share the sample with its license. GitHub is optional.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>

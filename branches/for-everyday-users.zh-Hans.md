@@ -497,6 +497,6 @@
 
 - 看助手操作网页：[只想查上课时间，它该按“立即报名”吗？](../stages/08-agent-interfaces.zh-Hans.md)（选修，手机就能试）
 - 想整理邮件和周报？先看[知识工作者的练习](./for-knowledge-worker.zh-Hans.md)。想从邮件里找出供应商报价，可以做[比价项目](../CAPSTONE.zh-Hans.md#track-a-project)。
-- 请助手改电脑里的文件：[路线 B 从改一行开始](../tracks/cli/A1-cli-intro.zh-Hans.md)。
+- 想请助手改电脑里的文件？[到路线 B 改记账本](../tracks/cli/A1-cli-intro.zh-Hans.md)。
 - 自己写程序做一套流程：[路线 C 从天气工具开始](../stages/03-tool-use-and-hello-agent.zh-Hans.md)。
 - 想协助改善这条路：阅读 [CONTRIBUTING.zh-Hans.md](../CONTRIBUTING.zh-Hans.md)。
