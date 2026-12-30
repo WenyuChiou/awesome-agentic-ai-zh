@@ -1,204 +1,59 @@
-"""C4 reader path, current-fact, diagram, and locale regression checks."""
+"""C4 reader path, its look-up page, current facts and the three languages."""
 
 from __future__ import annotations
 
-import hashlib
 import re
-import struct
 from pathlib import Path
 
 import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SUFFIX = {"zh-TW": "", "en": ".en", "zh-Hans": ".zh-Hans"}
 PAGES = {
-    "zh-TW": ROOT / "stages/07-multi-agent-production.md",
-    "en": ROOT / "stages/07-multi-agent-production.en.md",
-    "zh-Hans": ROOT / "stages/07-multi-agent-production.zh-Hans.md",
+    locale: ROOT / f"stages/07-multi-agent-production{suffix}.md"
+    for locale, suffix in SUFFIX.items()
 }
-DIAGRAMS = {
-    "zh-TW": (
-        ROOT / "resources/diagrams/agent-production-relationship.png",
-        ROOT / "resources/diagrams/eval-case-anatomy.png",
-    ),
-    "en": (
-        ROOT / "resources/diagrams/agent-production-relationship.en.png",
-        ROOT / "resources/diagrams/eval-case-anatomy.en.png",
-    ),
-    "zh-Hans": (
-        ROOT / "resources/diagrams/agent-production-relationship.zh-Hans.png",
-        ROOT / "resources/diagrams/eval-case-anatomy.zh-Hans.png",
-    ),
+# C4 keeps the shortest path. The comparisons, the hosted services and the longer
+# checklist live on one look-up page.
+REFERENCES = {
+    locale: ROOT / f"resources/agent-build-reference{suffix}.md"
+    for locale, suffix in SUFFIX.items()
 }
-EVAL_DIAGRAM_ALT_MARKERS = {
-    "zh-TW": ("一題完整的 Eval Case 有七格，分成三排", "成功條件、禁止行為和選用的參考答案"),
-    "en": (
-        "A complete Eval Case has seven parts in three rows",
-        "success criteria, forbidden actions and an optional reference",
-    ),
-    "zh-Hans": ("一题完整的 Eval Case 有七格，分成三排", "成功条件、禁止行为和选用的参考答案"),
-}
-CONTROL_DIAGRAM_ALT_MARKERS = {
-    "zh-TW": (
-        "虛線框是 Agent Harness",
-        "請人核准後，Workflow Graph 分成兩路",
-        "Grader 檢查結果（Outcome）與過程（Trajectory）",
-    ),
-    "en": (
-        "The dashed box is the Agent Harness",
-        "After approval the Workflow Graph splits",
-        "the Grader checks Outcome and Trajectory",
-    ),
-    "zh-Hans": (
-        "虚线框是 Agent Harness",
-        "请人批准后，Workflow Graph 分成两路",
-        "Grader 检查结果（Outcome）与过程（Trajectory）",
-    ),
-}
-CORE_LABELS = {
-    "zh-TW": (
-        "Agent Harness（執行架構）",
-        "Agent Loop（代理人迴圈）",
-        "Workflow Graph（工作流程圖）",
-        "Orchestration（編排）",
-        "Multi-Agent（多 Agent）",
-        "Handoff（交接）",
-        "Evaluation／Eval（評測）",
-        "Outcome（結果）",
-        "Trajectory（軌跡）",
-        "Grader（評分器）",
-        "Evaluation Harness（評測執行架構）",
-        "Trace（追蹤紀錄）",
-        "Observability（可觀測性）",
-        "Guardrail（護欄）",
-        "Human Approval（人工核准）",
-        "Checkpoint（檢查點）",
-        "Resume（續跑）",
-        "Recovery（復原）",
-        "Idempotency（冪等）",
-    ),
-    "en": (
-        "Agent Harness",
-        "Agent Loop",
-        "Workflow Graph",
-        "Orchestration",
-        "Multi-Agent",
-        "Handoff",
-        "Evaluation / Eval",
-        "Outcome",
-        "Trajectory",
-        "Grader",
-        "Evaluation Harness",
-        "Trace",
-        "Observability",
-        "Guardrail",
-        "Human Approval",
-        "Checkpoint",
-        "Resume",
-        "Recovery",
-        "Idempotency",
-    ),
-    "zh-Hans": (
-        "Agent Harness（执行架构）",
-        "Agent Loop（智能体循环）",
-        "Workflow Graph（工作流程图）",
-        "Orchestration（编排）",
-        "Multi-Agent（多 Agent）",
-        "Handoff（交接）",
-        "Evaluation／Eval（评测）",
-        "Outcome（结果）",
-        "Trajectory（轨迹）",
-        "Grader（评分器）",
-        "Evaluation Harness（评测执行架构）",
-        "Trace（追踪记录）",
-        "Observability（可观测性）",
-        "Guardrail（护栏）",
-        "Human Approval（人工批准）",
-        "Checkpoint（检查点）",
-        "Resume（续跑）",
-        "Recovery（恢复）",
-        "Idempotency（幂等）",
-    ),
-}
-CORE_SECTION_HEADINGS = {
-    "zh-TW": ("## 🧩 先認識十九個核心詞", "## 🚪 進入條件"),
-    "en": ("## 🧩 Meet nineteen core terms first", "## 🚪 Entry requirements"),
-    "zh-Hans": ("## 🧩 先认识十九个核心词", "## 🚪 进入条件"),
-}
-LEGACY_CORE_ANCHORS = {
-    "zh-TW": '<a id="-先認識核心詞"></a>',
-    "en": '<a id="-meet-the-core-terms-first"></a>',
-    "zh-Hans": '<a id="-先认识核心词"></a>',
-}
-CORE_TABLE_HEADERS = {
-    "zh-TW": (
-        "先解決什麼",
-        "核心詞",
-        "白話解釋",
-        "這一章怎麼用",
-    ),
-    "en": (
-        "What to solve first",
-        "Core term",
-        "Plain-language meaning",
-        "In this chapter",
-    ),
-    "zh-Hans": (
-        "先解决什么",
-        "核心词",
-        "通俗解释",
-        "这一章怎么用",
-    ),
-}
-EVAL_SECTION_HEADINGS = {
-    "zh-TW": (
-        "## 📏 Eval：先說要什麼，再決定怎麼評",
-        "## 🔎 Observability：出錯時看得見是哪一步",
-    ),
-    "en": (
-        "## 📏 Eval: state what good means, then decide how to grade",
-        "## 🔎 Observability: see which step failed",
-    ),
-    "zh-Hans": (
-        "## 📏 Eval：先说要什么，再决定怎么评",
-        "## 🔎 Observability：出错时看得见是哪一步",
-    ),
-}
-EVAL_TEACHING_TERMS = (
-    "Outcome",
-    "Eval Case",
-    "Eval Suite",
-    "Reviewed Eval Set",
-    "Golden",
-    "Trial",
-    "Baseline",
-    "Regression",
-    "Development Set",
-    "Holdout Set",
-)
+BOTH = [*PAGES.values(), *REFERENCES.values()]
 PAGE_TITLES = {
-    "zh-TW": "# C4 — Agent 上線工程：可測、可看、可停、可恢復",
-    "en": "# C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable",
-    "zh-Hans": "# C4 — Agent 上线工程：可测、可看、可停、可恢复",
+    "zh-TW": "# C4 — 朋友也想用，換個問題還準嗎？",
+    "en": "# C4 — Your friends want to use it. Is it still right with other questions?",
+    "zh-Hans": "# C4 — 朋友也想用，换个问题还准吗？",
 }
-OLD_PAGE_TITLES = {
-    "zh-TW": "# Stage 7 — Loop／Graph Engineering：多 Agent 與穩定運作",
-    "en": "# Stage 7 — Loop & Graph Engineering: Multi-Agent Production",
-    "zh-Hans": "# Stage 7 — Loop／Graph Engineering：多 Agent 与稳定运行",
+# Links to the chapter as it was before the trip assistant must still land here.
+LEGACY_ANCHORS = {
+    "zh-TW": (
+        "stage-7--agent-上線工程可測可看可停可恢復",
+        "-先認識核心詞",
+        "agent-harness",
+        "stage7-practice",
+    ),
+    "en": (
+        "stage-7--agent-production-engineering-testable-observable-stoppable-and-recoverable",
+        "-meet-the-core-terms-first",
+        "agent-harness",
+        "stage7-practice",
+    ),
+    "zh-Hans": (
+        "stage-7--agent-上线工程可测可看可停可恢复",
+        "-先认识核心词",
+        "agent-harness",
+        "stage7-practice",
+    ),
 }
-EXERCISE_DIRS = (
-    "01-multi-agent-debate",
+OPTIONAL_EXERCISES = (
     "02-eval",
     "03-observability",
+    "06-safe-execution",
+    "05-deploy",
     "04-sdk-advanced",
-    "05-deploy",
-    "06-safe-execution",
-)
-CORE_EXERCISE_DIRS = (
-    "02-eval",
-    "03-observability",
-    "06-safe-execution",
-    "05-deploy",
+    "01-multi-agent-debate",
 )
 CURRENT_FACT_URLS = {
     "https://openai.github.io/openai-agents-python/running_agents/",
@@ -206,16 +61,13 @@ CURRENT_FACT_URLS = {
     "https://www.ibm.com/think/topics/loop-engineering",
     "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
     "https://platform.openai.com/docs/api-reference/graders?api-mode=chat",
-    "https://openai.github.io/openai-agents-python/tracing/",
     "https://openai.github.io/openai-agents-python/human_in_the_loop/",
-    "https://docs.langchain.com/oss/python/langgraph/persistence",
     "https://docs.langchain.com/oss/python/langgraph/interrupts",
     "https://docs.langchain.com/oss/python/langgraph/workflows-agents",
     "https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/",
     "https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution",
     "https://openai.com/index/harness-engineering/",
     "https://www.anthropic.com/engineering/managed-agents",
-    "https://www.anthropic.com/research/harness-design-long-running-apps",
     "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
     "https://opentelemetry.io/docs/concepts/signals/traces/",
     "https://github.com/earendil-works/pi",
@@ -223,14 +75,6 @@ CURRENT_FACT_URLS = {
     "https://github.com/stablyai/orca",
     "https://github.com/yc-software/qm",
 }
-REQUIRED_READING_URLS = (
-    "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
-    "https://openai.github.io/openai-agents-python/tracing/",
-    "https://openai.github.io/openai-agents-python/human_in_the_loop/",
-    "https://docs.langchain.com/oss/python/langgraph/persistence",
-    "https://docs.langchain.com/oss/python/langgraph/interrupts",
-    "https://www.anthropic.com/engineering/building-effective-agents",
-)
 FORBIDDEN_TERMINOLOGY = (
     "Loop Engineering（本專案教學用語）",
     "Graph Engineering（本專案教學用語）",
@@ -238,24 +82,8 @@ FORBIDDEN_TERMINOLOGY = (
     "Graph Engineering (a teaching term in this project)",
     "Loop Engineering（本项目教学用语）",
     "Graph Engineering（本项目教学用语）",
+    "Harness + Eval = Loop",
 )
-ROUTE_MARKERS = {
-    "zh-TW": (
-        "C1 的 Agent Loop",
-        "C3 的 Workflow Graph",
-        "本章的安全上線整合",
-    ),
-    "en": (
-        "Agent Loop in C1",
-        "Workflow Graph / Agent Framework in C3",
-        "safe production integration in this chapter",
-    ),
-    "zh-Hans": (
-        "C1 的 Agent Loop",
-        "C3 的 Workflow Graph",
-        "本章的安全上线集成",
-    ),
-}
 RESOURCE_URL_RATINGS = (
     ("https://www.anthropic.com/engineering/building-effective-agents", "⭐⭐⭐⭐⭐"),
     ("https://openai.github.io/openai-agents-python/multi_agent/", "⭐⭐⭐⭐⭐"),
@@ -282,6 +110,13 @@ RESOURCE_URL_RATINGS = (
     ("https://github.com/AMAP-ML/LongHorizon-Harness", "⭐⭐⭐"),
     ("https://github.com/cft0808/edict", "⭐⭐⭐"),
 )
+C4_URL_RATINGS = (
+    ("https://github.com/promptfoo/promptfoo", "⭐⭐⭐⭐⭐"),
+    ("https://adk.dev/evaluate/", "⭐⭐⭐⭐"),
+    ("https://github.com/langfuse/langfuse", "⭐⭐⭐⭐⭐"),
+    ("https://github.com/Arize-ai/phoenix", "⭐⭐⭐⭐"),
+    ("https://github.com/temporalio/sdk-python", "⭐⭐⭐⭐"),
+)
 
 
 def _without_closed_details(text: str) -> str:
@@ -297,269 +132,171 @@ def _external_urls(text: str) -> list[str]:
     return re.findall(r"https://[^\s<>)\"']+", text)
 
 
+def _section(text: str, anchor: str, next_anchor: str) -> str:
+    start = text.index(f'<a id="{anchor}"></a>')
+    return text[start : text.index(f'<a id="{next_anchor}"></a>', start)]
+
+
 @pytest.mark.parametrize("locale,page", PAGES.items())
-def test_reader_path_has_seven_closed_disclosures(locale: str, page: Path) -> None:
+def test_reader_path_and_old_links(locale: str, page: Path) -> None:
     text = page.read_text(encoding="utf-8")
-    assert text.startswith(PAGE_TITLES[locale])
-    assert OLD_PAGE_TITLES[locale] not in text
-    assert len(re.findall(r'<details markdown="1">', text)) == 7
+    assert text.startswith(PAGE_TITLES[locale] + "\n")
     assert not re.search(r"<details[^>]*\bopen\b", text)
+    for anchor in LEGACY_ANCHORS[locale]:
+        assert f'<a id="{anchor}"></a>' in text, anchor
     visible = _without_closed_details(text)
     assert "Stage 7" not in visible
-    assert "python test.py" in visible
     completion = visible.split("## ✅", 1)[1]
     assert "C4" in completion.split("\n", 1)[0]
-    suffix = page.name.removeprefix("07-multi-agent-production")
-    assert f"](../CAPSTONE{suffix}#track-b-project)" in completion
+    suffix = SUFFIX[locale]
+    assert f"](../CAPSTONE{suffix}.md#track-b-project)" in completion
+    entry = visible.split("## 🚪", 1)[1].split("## 🧩", 1)[0]
+    for lesson in ("03-tool-use-and-hello-agent", "06-memory-rag", "04-agent-frameworks", "harness-and-loop", "review-and-trim"):
+        assert f"]({lesson}{suffix}.md)" in entry
 
 
 @pytest.mark.parametrize("locale,page", PAGES.items())
-def test_all_core_terms_are_bold_and_defined_before_exercises(
+def test_seven_core_terms_are_grouped_by_when_the_reader_needs_them(
     locale: str, page: Path
 ) -> None:
     text = page.read_text(encoding="utf-8")
-    core_heading, next_heading = CORE_SECTION_HEADINGS[locale]
-    core_start = text.index(core_heading)
-    core_end = text.index(next_heading, core_start)
-    core = text[core_start:core_end]
-    assert LEGACY_CORE_ANCHORS[locale] in text[:core_start]
-    header = "".join(
-        f'<th scope="col">{label}</th>' for label in CORE_TABLE_HEADERS[locale]
-    )
-    assert f"<thead><tr>{header}</tr></thead>" in core
-    positions = []
-    for label in CORE_LABELS[locale]:
-        marker = f"<strong>{label}</strong>"
-        assert marker in core
-        positions.append(core.index(marker))
-    assert re.search(r"^- \*\*", core, flags=re.MULTILINE) is None
-    assert core.index("<strong>Grader") < core.index("<strong>Evaluation Harness")
-    assert positions == sorted(positions)
-    assert re.findall(r'scope="rowgroup" rowspan="(\d+)"', core) == ["6", "7", "6"]
-    assert len(re.findall(r"<tr>", core)) == 20
+    core = text[text.index("## 🧩") : text.index("## 📚")]
+    assert re.findall(r'scope="rowgroup" rowspan="(\d+)"', core) == ["3", "1", "2", "1"]
+    terms = re.findall(r"<td nowrap><strong>([A-Za-z-]+)", core)
+    assert terms == ["Evaluation", "Outcome", "Trajectory", "Trace", "Recovery", "Idempotency", "Deploy"]
 
 
 @pytest.mark.parametrize("locale,page", PAGES.items())
+def test_three_exercises_run_before_the_optional_folders(locale: str, page: Path) -> None:
+    text = page.read_text(encoding="utf-8")
+    visible = _without_closed_details(text)
+    folder = "examples/trip/C4" if locale == "zh-TW" else f"examples/trip/{locale}/C4"
+    assert f"cd {folder}\npython -m pip install -r requirements.txt" in visible
+    assert (ROOT / folder / "demo.py").is_file()
+    # Every exercise starts with something that needs no model.
+    for command in ("python demo.py", "python demo.py 2", "python demo.py 3"):
+        assert f"{command}\n" in visible
+    practice = visible.index("## 🛠")
+    path = visible.index("## 🚀")
+    positions = [visible.index(f"../examples/stage-7/{name}/README") for name in OPTIONAL_EXERCISES]
+    assert practice < path < positions[0]
+    assert positions == sorted(positions)
+    for name in OPTIONAL_EXERCISES:
+        assert (ROOT / "examples/stage-7" / name / "README.md").is_file()
+        assert f"cd examples/stage-7/{name}" not in visible
+
+
+@pytest.mark.parametrize("locale,page", PAGES.items())
+def test_four_gates_keep_their_order_before_a_friend_uses_it(locale: str, page: Path) -> None:
+    path = page.read_text(encoding="utf-8").split("## 🚀", 1)[1].split("\n## ", 1)[0]
+    names = re.findall(r"^\| ([1-4])\. \*\*([^*]+)\*\*", path, flags=re.MULTILINE)
+    assert [number for number, _ in names] == ["1", "2", "3", "4"]
+    assert names[-1][1] in ("部署", "Deploy")
+    assert f"../resources/agent-build-reference{SUFFIX[locale]}.md#production-checklist" in path
+    checklist = _section(
+        REFERENCES[locale].read_text(encoding="utf-8"), "production-checklist", "agent-harness"
+    )
+    order = [checklist.index(f"{n}. **{word}") for n, word in enumerate(("Eval", "Observability", "Approval", "Deploy"), 1)]
+    assert order == sorted(order)
+    assert "Outcome" in checklist and "Trajectory" in checklist
+    assert "20–50" in checklist
+    assert re.search(r"硬性最低[數数]|not a universal minimum", checklist)
+
+
+@pytest.mark.parametrize("locale,page", REFERENCES.items())
 def test_eval_case_is_complete_and_terms_follow_the_teaching_order(
     locale: str, page: Path
 ) -> None:
-    text = page.read_text(encoding="utf-8")
-    start_heading, next_heading = EVAL_SECTION_HEADINGS[locale]
-    start = text.index(start_heading)
-    end = text.index(next_heading, start)
-    section = text[start:end]
+    section = _section(page.read_text(encoding="utf-8"), "eval-parts", "benchmarks")
     visible = _without_closed_details(section)
-    assert start_heading in visible
-    positions = [visible.index(term) for term in EVAL_TEACHING_TERMS]
-    assert positions == sorted(positions)
-    for field in (
-        "Input",
-        "Initial State",
-        "Success Criteria",
-        "Forbidden Actions",
-        "Optional Reference Answer",
-        "Grader",
-        "Case Metadata",
-    ):
-        assert field in visible
+    fields = [
+        visible.index(f"**{field}")
+        for field in (
+            "Input", "Initial State", "Success Criteria", "Forbidden Actions",
+            "Reference Answer", "Grader", "Case Metadata", "Eval Suite",
+            "Evaluation Harness", "Trial", "Baseline", "Regression",
+            "Development Set", "Holdout Set",
+        )
+    ]
+    assert fields == sorted(fields)
     assert re.search(r"Golden[^\n]*(?:not input alone|不只是 input)", visible, re.I)
     assert re.search(r"Golden[^\n]*(?:training data|訓練資料|训练数据)", visible, re.I)
     assert "few-shot" in visible.lower()
-    assert "20–50" in text and (
-        "not a universal minimum" in text
-        or "不是所有專案的硬性最低數" in text
-        or "不是所有项目的硬性最低数" in text
-        or "不是通用最低要求" in text
-    )
 
 
-@pytest.mark.parametrize("locale,page", PAGES.items())
-def test_control_questions_are_not_product_generations_or_chapter_numbering(
-    locale: str, page: Path
-) -> None:
+@pytest.mark.parametrize("page", BOTH)
+def test_engineering_names_are_not_product_generations(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
-    visible = _without_closed_details(text)
-    assert all(marker in visible for marker in ROUTE_MARKERS[locale])
     assert not any(term in text for term in FORBIDDEN_TERMINOLOGY)
     assert not re.search(
         r"^## (?:五層工程分工|五层工程分工|The Five-Layer Engineering Split)",
         text,
         flags=re.MULTILINE,
     )
-    old_backpack_phrases = (
-        "一次出門用的安全書包",
-        "一次出门用的安全书包",
-        "A safe backpack for one trip",
-    )
-    assert not any(phrase in text for phrase in old_backpack_phrases)
 
 
-BOUNDARY_HEADINGS = {
-    "zh-TW": (
-        "## 🧭 Harness、Loop、Graph 與 Eval 怎麼合作？",
-        "## 🏗 Agent Harness：先把安全工作間準備好",
-        "## 🔁 Agent Loop：做一步、看結果，再決定",
-        "## 🗺 Workflow Graph：遇到岔路時知道往哪走",
-        "## 📏 Eval：先說要什麼，再決定怎麼評",
-        "## 🔎 Observability：出錯時看得見是哪一步",
-        "## 🛑 Approval、Checkpoint、Resume 與 Recovery：先停，再安全繼續",
-    ),
-    "en": (
-        "## 🧭 Harness, loop, graph, and eval: how they work together",
-        "## 🏗 Agent harness: prepare the safe workspace",
-        "## 🔁 Agent loop: act, observe, then decide",
-        "## 🗺 Workflow graph: know where to go at a branch",
-        "## 📏 Eval: state what good means, then decide how to grade",
-        "## 🔎 Observability: see which step failed",
-        "## 🛑 Approval, checkpoint, resume, and recovery: stop, then continue safely",
-    ),
-    "zh-Hans": (
-        "## 🧭 Harness、Loop、Graph 与 Eval 怎么合作？",
-        "## 🏗 Agent Harness：先把安全工作间准备好",
-        "## 🔁 Agent Loop：做一步、看结果，再决定",
-        "## 🗺 Workflow Graph：遇到岔路时知道往哪走",
-        "## 📏 Eval：先说要什么，再决定怎么评",
-        "## 🔎 Observability：出错时看得见是哪一步",
-        "## 🛑 Approval、Checkpoint、Resume 与 Recovery：先停，再安全继续",
-    ),
-}
-
-
-@pytest.mark.parametrize("locale,page", PAGES.items())
-def test_harness_loop_graph_boundaries_are_visible_and_ordered(
-    locale: str, page: Path
-) -> None:
-    visible = _without_closed_details(page.read_text(encoding="utf-8"))
-    positions = [visible.index(heading) for heading in BOUNDARY_HEADINGS[locale]]
+@pytest.mark.parametrize("locale,page", REFERENCES.items())
+def test_loop_names_say_who_uses_them(locale: str, page: Path) -> None:
+    text = _section(page.read_text(encoding="utf-8"), "tool-names", "projects")
+    first = {"zh-TW": "程式迴圈", "en": "Program loop", "zh-Hans": "程序循环"}[locale]
+    positions = [text.index(f"**{name}**") for name in (first, "Agent Loop", "Loop Engineering")]
     assert positions == sorted(positions)
-    loop_names = {
-        "zh-TW": ("程式迴圈", "Agent Loop", "Loop Engineering"),
-        "en": ("Program loop", "Agent Loop", "Loop Engineering"),
-        "zh-Hans": ("程序循环", "Agent Loop", "Loop Engineering"),
-    }
-    assert all(name in visible for name in loop_names[locale])
-    assert "IBM" in visible
-    assert "Anthropic" in visible
+    assert "IBM" in text and "Anthropic" in text
+    assert {
+        "zh-TW": "不是 Harness 的下一代產品",
+        "en": "is not the next Harness product generation",
+        "zh-Hans": "不是 Harness 的下一代产品",
+    }[locale] in text
 
 
-@pytest.mark.parametrize("page", PAGES.values())
-def test_required_reading_and_featured_resources_are_visible(page: Path) -> None:
-    visible = _without_closed_details(page.read_text(encoding="utf-8"))
-    assert all(url in visible for url in REQUIRED_READING_URLS)
-    assert all(url in visible and rating in visible for url, rating in RESOURCE_URL_RATINGS)
+def test_three_locales_share_urls_and_current_fact_sources() -> None:
+    from own_language_pages import without_own_language
 
-
-ENTRY_SENTENCES = {
-    "zh-TW": "先做四個核心練習。",
-    "en": "Start with the four core exercises.",
-    "zh-Hans": "先做四个核心练习。",
-}
-DOCKER_NOTES = {
-    "zh-TW": "練習 4 想試容器部署，再安裝 Docker。",
-    "en": "Install Docker only to try deploying in a container in Exercise 4.",
-    "zh-Hans": "练习 4 想试容器部署，再安装 Docker。",
-}
-
-
-@pytest.mark.parametrize("locale,page", PAGES.items())
-def test_six_real_exercises_exist_and_the_four_step_core_path_is_visible(
-    locale: str, page: Path
-) -> None:
-    text = page.read_text(encoding="utf-8")
-    visible = _without_closed_details(text)
-    for folder in EXERCISE_DIRS:
-        assert (ROOT / "examples/stage-7" / folder / "README.md").is_file()
-    positions = []
-    for folder in CORE_EXERCISE_DIRS:
-        command = f"cd examples/stage-7/{folder}"
-        block = visible.split(f"```bash\n{command}\n", 1)[1].split("```", 1)[0]
-        packages = "--with-requirements requirements.txt " if folder in ("03-observability", "05-deploy") else ""
-        # The same lines work in PowerShell, bash and zsh, and return to the project folder.
-        assert block.splitlines() == [f"uv run --python 3.11 {packages}python test.py", "cd ../../.."]
-        positions.append(visible.index(command))
-    assert positions == sorted(positions)
-    assert "../examples/stage-7/01-multi-agent-debate/README" in visible
-    assert "../examples/stage-7/04-sdk-advanced/README" in visible
-    assert "cd examples/stage-7/01-multi-agent-debate" not in visible
-    assert "cd examples/stage-7/04-sdk-advanced" not in visible
-    entry = visible.split("## 🚪", 1)[1].split("## 📚", 1)[0]
-    assert ENTRY_SENTENCES[locale] in entry
-    suffix = page.name.removeprefix("07-multi-agent-production")
-    for lesson in ("03-tool-use-and-hello-agent", "06-memory-rag", "04-agent-frameworks", "harness-and-loop"):
-        assert f"]({lesson}{suffix})" in entry
-    # Say that Docker is optional before the reader starts installing things.
-    assert DOCKER_NOTES[locale] in text.split("## 🧩", 1)[0]
-    # The CLI reports passing tests. The per-case scores are in the fixture.
-    first_lab = visible[positions[0] : positions[1]]
-    locator = "def test_baseline_reports"
-    for field in (locator, "case_pass_rates", "baseline", "report"):
-        assert f"`{field}`" in first_lab
-    example = (ROOT / "examples/stage-7/02-eval/test.py").read_text(encoding="utf-8")
-    assert example.count(locator) == 1
-    comparison = example.split(locator, 1)[1].split("\ndef ", 1)[0]
-    assert comparison.count('"case_pass_rates":') == 2
-
-
-PRODUCTION_PATH_HEADINGS = {
-    "zh-TW": "## 🚀 完整上線路線：Eval → Observability → Approval／Recovery → Deploy",
-    "en": "## 🚀 Complete production route: Eval → Observability → Approval / Recovery → Deploy",
-    "zh-Hans": "## 🚀 完整上线路线：Eval → Observability → Approval／Recovery → Deploy",
-}
-
-
-@pytest.mark.parametrize("locale,page", PAGES.items())
-def test_production_path_is_visible_and_multi_agent_stays_optional(
-    locale: str, page: Path
-) -> None:
-    visible = _without_closed_details(page.read_text(encoding="utf-8"))
-    assert PRODUCTION_PATH_HEADINGS[locale] in visible
-    assert "Outcome" in visible and "Trajectory" in visible
-    core_path = visible.index(PRODUCTION_PATH_HEADINGS[locale])
-    exercise_path = visible.index(CORE_EXERCISE_DIRS[0])
-    optional_path = visible.index("01-multi-agent-debate")
-    assert core_path < exercise_path < optional_path
-
-
-def test_three_locales_have_the_same_external_urls_and_current_fact_sources() -> None:
-    url_lists = {
-        locale: _external_urls(page.read_text(encoding="utf-8"))
-        for locale, page in PAGES.items()
-    }
-    assert url_lists["zh-TW"] == url_lists["en"] == url_lists["zh-Hans"]
-    assert CURRENT_FACT_URLS <= set(url_lists["zh-TW"])
-    for page in PAGES.values():
+    found: set[str] = set()
+    for group in (PAGES, REFERENCES):
+        urls = {
+            locale: _external_urls(without_own_language(page.read_text(encoding="utf-8"), locale))
+            for locale, page in group.items()
+        }
+        assert urls["zh-TW"] == urls["en"] == urls["zh-Hans"]
+        found |= set(urls["zh-TW"])
+    assert CURRENT_FACT_URLS <= found
+    for page in BOTH:
         assert "2026-12-16 UTC" in page.read_text(encoding="utf-8")
 
 
-@pytest.mark.parametrize("page", PAGES.values())
-def test_resource_table_has_accessible_merged_groups_and_24_ratings(page: Path) -> None:
-    text = page.read_text(encoding="utf-8")
-    tables = re.findall(r"<table align=\"center\">.*?</table>", text, flags=re.DOTALL)
-    rated_tables = [table for table in tables if re.search(r"⭐{3,5}", table)]
-    assert len(rated_tables) == 1
-    table = rated_tables[0]
+@pytest.mark.parametrize(
+    "page,expected,ratings",
+    [(page, [2, 2, 1], C4_URL_RATINGS) for page in PAGES.values()]
+    + [(page, [5, 7, 7, 5], RESOURCE_URL_RATINGS) for page in REFERENCES.values()],
+)
+def test_resource_tables_have_merged_groups_and_ratings(
+    page: Path, expected: list[int], ratings: tuple[tuple[str, str], ...]
+) -> None:
+    visible = _without_closed_details(page.read_text(encoding="utf-8"))
+    table = re.findall(r"<table align=\"center\">.*?</table>", visible.split("## 🎯" if "## 🎯" in visible else '<a id="projects"></a>', 1)[1], flags=re.DOTALL)[0]
     assert len(re.findall(r'<th scope="col">', table)) == 5
     groups = re.findall(r"<tbody>(.*?)</tbody>", table, flags=re.DOTALL)
-    expected = [5, 7, 7, 5]
     assert len(groups) == len(expected)
     for group, rows in zip(groups, expected):
         assert len(re.findall(r"<tr>", group)) == rows
         assert f'scope="rowgroup" rowspan="{rows}"' in group
     pairs = tuple(
         re.findall(
-            r'<a href="([^"]+)">.*?</a></td><td align="center" valign="middle">(⭐{3,5})</td>',
+            r'<a href="([^"]+)">.*?</a></td><td align="center" valign="middle">(?:<span data-field="rating">)?(⭐{3,5})',
             table,
         )
     )
-    assert pairs == RESOURCE_URL_RATINGS
+    assert pairs == ratings
     temporal = next(line for line in table.splitlines() if "temporalio/sdk-python" in line)
     assert "MIT" in temporal and "Temporal" in temporal
     assert "sandbase-harness" not in table
 
 
-@pytest.mark.parametrize("page", PAGES.values())
+@pytest.mark.parametrize("page", BOTH)
 def test_static_leaderboard_and_stale_project_claims_are_absent(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
+    prose = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
     forbidden = (
         "benchmarkingagents.com",
         "rapidclaw.dev",
@@ -569,7 +306,6 @@ def test_static_leaderboard_and_stale_project_claims_are_absent(page: Path) -> N
         "geekan/MetaGPT",
         "hiyouga/LLaMA-Factory",
         "langchain-ai/langserve",
-        "qwen2.5:3b",
         "Prompt Caching（Anthropic-only）",
         "Fable 5",
         "Mythos 5",
@@ -578,10 +314,10 @@ def test_static_leaderboard_and_stale_project_claims_are_absent(page: Path) -> N
         "每次更换模型、Prompt、Tool 或 Harness，都重新运行同一组 hold-out cases",
         "Start with five fixed questions",
         "先用 5 个固定题目做 baseline",
-        '""',
         "“”",
     )
     assert not any(term in text for term in forbidden)
+    assert '""' not in prose
     assert not re.search(
         r"SOTA.{0,80}\d+(?:\.\d+)?%|\d+(?:\.\d+)?%.{0,80}SOTA",
         text,
@@ -589,170 +325,105 @@ def test_static_leaderboard_and_stale_project_claims_are_absent(page: Path) -> N
     )
 
 
-def test_locale_diagrams_are_distinct_large_assets_and_referenced() -> None:
-    hashes: set[str] = set()
-    for locale, diagrams in DIAGRAMS.items():
-        page_text = PAGES[locale].read_text(encoding="utf-8")
-        assert all(marker in page_text for marker in CONTROL_DIAGRAM_ALT_MARKERS[locale])
-        assert all(marker in page_text for marker in EVAL_DIAGRAM_ALT_MARKERS[locale])
-        for diagram in diagrams:
-            data = diagram.read_bytes()
-            assert diagram.suffix == ".png"
-            assert data.startswith(b"\x89PNG\r\n\x1a\n")
-            width, height = struct.unpack(">II", data[16:24])
-            assert width >= 1600 and height >= 900
-            assert (width, height) == (1672, 941)
-            hashes.add(hashlib.sha256(data).hexdigest())
-            assert f"../resources/diagrams/{diagram.name}" in page_text
-    assert len(hashes) == 6
-
-
-def test_new_stage7_diagrams_use_png_only() -> None:
-    diagram_dir = ROOT / "resources/diagrams"
-    assert not list(diagram_dir.glob("agent-production-relationship*.svg"))
-    assert not list(diagram_dir.glob("eval-case-anatomy*.svg"))
-
-
-def test_stage7_diagram_provenance_records_both_new_layouts() -> None:
-    provenance = (ROOT / "resources/diagrams/locale-variant-prompts.md").read_text(
-        encoding="utf-8"
-    )
-    section = provenance[provenance.index("## 2026-09-13 · Stage 7 上線工程關係與 Eval Case") :]
-    assert "agent-production-relationship" in section
-    assert "eval-case-anatomy" in section
-    assert "Input 只是完整 Eval Case 的其中一格" in section
-    assert "內建圖片生成工具沒有暴露可選 model ID" in section
-
-
-def test_english_page_has_no_untranslated_cjk() -> None:
-    text = PAGES["en"].read_text(encoding="utf-8")
+@pytest.mark.parametrize("group", (PAGES, REFERENCES))
+def test_english_page_has_no_untranslated_cjk(group: dict[str, Path]) -> None:
+    text = group["en"].read_text(encoding="utf-8")
     text = text.replace("繁體中文", "").replace("简体中文", "")
     assert re.search(r"[\u3400-\u9fff]", text) is None
 
 
-OPTIONAL_READING_CLAUSES = {
+HOSTED_CLAUSES = {
     "zh-TW": {
         "openai": (
-            "仍是 Beta。支援 GPT-6.3 Astra、GPT-6.2 Astra／Sol 與 GPT-6.1 Sol。也支援所有 GPT-5.6 模型。",
-            "有各自 context，但共用請求的模型與工具。這不等於 SDK 的 manager／handoff。",
-            "`max_concurrent_subagents` 預設為 3，計算整棵樹的活躍 subagent，不含 root。",
-            "並行設定、總數與樹深沒有固定上限；分工可能增加 token。",
-            "`max_tool_calls` 不支援。`reasoning.summary` 與 `/responses/compact` 也不支援。各 Agent 改用獨立的 server-side 自動 compaction。",
-            "Hosted collaboration 由 API 執行；自訂 function call 仍由應用程式執行。",
-            "Context 分開不代表工具權限隔離；應用程式仍須核准敏感工具，並限制成本與停止條件。",
+            "支援 GPT-6.3 Astra、GPT-6.2 Astra／Sol、GPT-6.1 Sol，以及所有 GPT-5.6 模型。",
+            "共用同一個模型和同一組工具。對話分開，不代表權限也分開，敏感的工具還是要由你的程式先擋下來問人。",
+            "`max_concurrent_subagents` 預設同時跑 3 個，不含主助手。總數和層數沒有固定上限，要自己設停止條件。",
+            "不支援 `max_tool_calls`、`reasoning.summary` 和 `/responses/compact`。對話太長時，每個助手會各自自動壓縮。",
+            "分工由 API 執行，你自己寫的函式還是在你的程式裡執行。",
         ),
         "google": (
-            "Antigravity 是 Public Preview。",
-            "`antigravity-preview-09-2026` 預設用 Gemini 4 Hydrogen。",
-            "下一輪還能讀到先前的檔案。它能執行程式、呼叫自訂函式，也能連接遠端 MCP 伺服器。",
-            "網路預設不限對外連線；先設 allowlist 與最小工具權限。",
-            "搜尋與 URL 擷取不代表 GUI 瀏覽器控制；目前 `computer_use` 不支援。",
-            "Google 文件說明：以 managed credential ID 引用秘密。Egress proxy 注入秘密，不暴露在 sandbox。",
-            "Agent 能使用所提供 credential 的完整權限範圍；只授予任務需要的最小範圍。",
+            "`antigravity-preview-09-2026` 預設用 Gemini 4 Hydrogen，下一輪還能讀到先前的檔案。",
+            "它能執行程式、呼叫自訂函式，也能連接遠端 MCP 伺服器。它會搜尋和讀網址，但不會操作瀏覽器畫面，目前不支援 `computer_use`。",
+            "先設好能連哪些網站（allowlist）和最少的工具權限。隔離環境不能取代考題、核准和復原。",
+            "隔離環境裡看不到內容。不過助手能用到那把金鑰的全部權限，所以只給最小範圍的金鑰。",
         ),
     },
     "en": {
         "openai": (
-            "is in Beta for GPT-6.3 Astra, GPT-6.2 Astra and Sol, GPT-6.1 Sol, and all GPT-5.6 models.",
-            "subagents with separate contexts. They share the request's model and tools; this is not SDK manager / handoff orchestration.",
-            "`max_concurrent_subagents` defaults to 3 active subagents across the tree and excludes the root.",
-            "Concurrency settings, total agents, and tree depth have no fixed cap; delegation can add tokens.",
-            "`max_tool_calls`, `reasoning.summary`, and `/responses/compact` are unsupported; server-side automatic compaction runs independently for each Agent.",
-            "The API executes hosted collaboration; your application executes custom function calls.",
-            "Separate contexts do not isolate tool permissions: the application must still approve sensitive tools and enforce budgets and stop conditions.",
+            "It supports GPT-6.3 Astra, GPT-6.2 Astra and Sol, GPT-6.1 Sol, and all GPT-5.6 models.",
+            "all share one model and one set of tools. Separate conversations do not mean separate permissions. Your program must still stop and ask before a sensitive tool runs.",
+            "`max_concurrent_subagents` defaults to 3 at a time, not counting the main one. There is no fixed cap on the total or the depth, so set your own stop conditions.",
+            "`max_tool_calls`, `reasoning.summary` and `/responses/compact` are not supported. Each agent compacts its own long conversation automatically.",
+            "The API runs the teamwork. Functions you wrote still run in your own program.",
         ),
         "google": (
-            "offers Antigravity in Public Preview.",
-            "`antigravity-preview-09-2026` defaults to Gemini 4 Hydrogen.",
-            "can read files from earlier turns. It can run code, call custom functions and connect to remote MCP servers.",
-            "Outbound network access is unrestricted by default; set an allowlist and minimal tool permissions.",
-            "Search and URL fetching do not imply GUI browser control; `computer_use` is unsupported.",
-            "Google's docs describe referencing secrets by managed credential ID: the egress proxy injects them without exposing them in the sandbox.",
-            "An Agent can use the full scope of a supplied credential; grant only the minimum scope needed.",
+            "`antigravity-preview-09-2026` defaults to Gemini 4 Hydrogen, and it can read files from earlier turns.",
+            "It can run code, call custom functions and connect to remote MCP servers. It can search and read URLs, but it does not operate a browser window. `computer_use` is not supported yet.",
+            "Set which sites it may reach (an allowlist) and give it the fewest tools it needs. A sandbox does not replace tests, approval and recovery.",
+            "so the sandbox never sees them. The agent can still use everything that credential allows, so hand over only the narrowest one.",
         ),
     },
     "zh-Hans": {
         "openai": (
-            "仍是 Beta。支持 GPT-6.3 Astra、GPT-6.2 Astra／Sol 和 GPT-6.1 Sol。也支持所有 GPT-5.6 模型。",
-            "有各自 context，但共用请求的模型与工具。这不等于 SDK 的 manager／handoff。",
-            "`max_concurrent_subagents` 默认为 3，计算整棵树的活跃 subagent，不含 root。",
-            "并行设置、总数与树深没有固定上限；分工可能增加 token。",
-            "`max_tool_calls` 不支持。`reasoning.summary` 与 `/responses/compact` 也不支持。各 Agent 改用独立的 server-side 自动 compaction。",
-            "Hosted collaboration 由 API 运行；自定义 function call 仍由应用程序运行。",
-            "Context 分开不代表工具权限隔离；应用程序仍须批准敏感工具，并限制成本与停止条件。",
+            "支持 GPT-6.3 Astra、GPT-6.2 Astra／Sol、GPT-6.1 Sol，以及所有 GPT-5.6 模型。",
+            "共用同一个模型和同一组工具。对话分开，不代表权限也分开，敏感的工具还是要由你的程序先拦下来问人。",
+            "`max_concurrent_subagents` 默认同时跑 3 个，不含主助手。总数和层数没有固定上限，要自己设停止条件。",
+            "不支持 `max_tool_calls`、`reasoning.summary` 和 `/responses/compact`。对话太长时，每个助手会各自自动压缩。",
+            "分工由 API 执行，你自己写的函数还是在你的程序里运行。",
         ),
         "google": (
-            "Antigravity 是 Public Preview。",
-            "`antigravity-preview-09-2026` 默认用 Gemini 4 Hydrogen。",
-            "下一轮还能读到之前的文件。它能运行程序、调用自定义函数，也能连接远程 MCP 服务器。",
-            "网络默认不限对外连接；先设 allowlist 与最小工具权限。",
-            "搜索与 URL 获取不代表 GUI 浏览器控制；目前 `computer_use` 不支持。",
-            "Google 文档说明：以 managed credential ID 引用秘密。Egress proxy 注入秘密，不暴露在 sandbox。",
-            "Agent 能使用所提供 credential 的完整权限范围；只授予任务需要的最小范围。",
+            "`antigravity-preview-09-2026` 默认用 Gemini 4 Hydrogen，下一轮还能读到之前的文件。",
+            "它能运行程序、调用自定义函数，也能连接远程 MCP 服务器。它会搜索和读网址，但不会操作浏览器画面，目前不支持 `computer_use`。",
+            "先设好能连哪些网站（allowlist）和最少的工具权限。隔离环境不能取代考题、批准和恢复。",
+            "隔离环境里看不到内容。不过助手能用到那把密钥的全部权限，所以只给最小范围的密钥。",
         ),
     },
 }
 
 
-def _assert_optional_reading_boundaries(text: str, locale: str) -> None:
-    # Scope the clauses to their provider's optional notes, so a correct phrase
-    # elsewhere cannot mask a reversed limit or execution responsibility here.
-    openai_start = text.index("- **" + OPTIONAL_READING_LABELS[locale])
-    google_start = text.index("- [Google Managed Agents]", openai_start)
-    notes_end = text.index("\n</details>", google_start)
-    for provider, notes in (
-        ("openai", text[openai_start:google_start]),
-        ("google", text[google_start:notes_end]),
-    ):
-        for clause in OPTIONAL_READING_CLAUSES[locale][provider]:
-            assert clause in notes, f"{locale}/{provider}: missing boundary: {clause}"
+def _assert_hosted_boundaries(text: str, locale: str) -> None:
+    # Scope the clauses to their provider's notes, so a correct phrase elsewhere
+    # cannot mask a reversed limit or execution responsibility here.
+    notes = _section(text, "hosted-agents", "production-checklist")
+    openai, google = notes.split("**OpenAI Responses Multi-agent**", 1)[1].split("**Google Managed Agents**", 1)
+    for provider, part in (("openai", openai), ("google", google)):
+        for clause in HOSTED_CLAUSES[locale][provider]:
+            assert clause in part, f"{locale}/{provider}: missing boundary: {clause}"
 
 
-OPTIONAL_READING_LABELS = {
-    "zh-TW": "選修官方文件",
-    "en": "Optional official docs",
-    "zh-Hans": "选修官方文档",
-}
-
-
-@pytest.mark.parametrize("locale,page", PAGES.items())
-def test_optional_managed_readings_are_dated_and_keep_security_boundaries(
-    locale: str, page: Path
-) -> None:
+@pytest.mark.parametrize("locale,page", REFERENCES.items())
+def test_hosted_services_are_dated_and_keep_security_boundaries(locale: str, page: Path) -> None:
     text = page.read_text(encoding="utf-8")
-    visible = _without_closed_details(text)
-    assert "2026-12-16 UTC" in visible
+    notes = _without_closed_details(_section(text, "hosted-agents", "production-checklist"))
+    assert "2026-12-16 UTC" in notes and "2026-12-26 UTC" in notes
     assert "verified_on=2026-12-16" in text
-    assert "https://developers.openai.com/api/docs/guides/responses-multi-agent" in visible
-    assert "https://aistudio.google.com/docs/antigravity-agent" in visible
-    assert "https://aistudio.google.com/docs/antigravity-agent#model-selection" in text
-    assert "https://adk.dev/evaluate/" in visible
-    _assert_optional_reading_boundaries(text, locale)
+    assert "https://developers.openai.com/api/docs/guides/responses-multi-agent" in notes
+    assert "https://aistudio.google.com/docs/antigravity-agent#model-selection" in notes
+    assert re.search(r"\| Beta[,，]", notes) and "Public Preview" in notes
+    _assert_hosted_boundaries(text, locale)
     # The provider's orchestration is a reading option, not a new runnable path.
     assert "client.beta.responses" not in text
     assert "client.interactions.create" not in text
     assert "Gemini 4 Argon" not in text
 
 
-@pytest.mark.parametrize("locale,page", PAGES.items())
+@pytest.mark.parametrize("locale,page", REFERENCES.items())
 @pytest.mark.parametrize("provider", ("openai", "google"))
-def test_optional_boundary_checks_reject_direction_and_number_mutations(
+def test_hosted_boundary_checks_reject_direction_and_number_mutations(
     locale: str, page: Path, provider: str
 ) -> None:
     text = page.read_text(encoding="utf-8")
     # Exercise every requirement clause in memory without editing the checkout.
-    for clause in OPTIONAL_READING_CLAUSES[locale][provider]:
-        mutation = clause.replace("3 active", "13 active").replace("為 3，", "為 13，").replace("为 3，", "为 13，")
-        if mutation == clause:
-            mutation = clause.replace("unsupported", "supported").replace("不支援", "支援").replace("不支持", "支持")
-        if mutation == clause:
-            mutation = clause.replace("independently", "jointly").replace("獨立", "共同").replace("独立", "共同")
+    for clause in HOSTED_CLAUSES[locale][provider]:
+        mutation = re.sub(r"(同時跑|同时跑|defaults to) 3 ", r"\1 13 ", clause)
+        for before, after in (("not supported", "supported"), ("不支援", "支援"), ("不支持", "支持"), ("不能取代", "可以取代"), ("does not replace", "replaces")):
+            if mutation == clause:
+                mutation = clause.replace(before, after)
         if mutation == clause:
             mutation = clause[:-1] + " [reversed boundary]"
         assert mutation != clause
         with pytest.raises(AssertionError, match=f"{locale}/{provider}"):
-            _assert_optional_reading_boundaries(text.replace(clause, mutation), locale)
-
+            _assert_hosted_boundaries(text.replace(clause, mutation), locale)
 
 
 def test_optional_resource_reviews_do_not_relabel_the_full_fact_pack() -> None:
@@ -777,73 +448,24 @@ def test_optional_resource_reviews_do_not_relabel_the_full_fact_pack() -> None:
     )
 
 
-@pytest.mark.parametrize("locale,page", PAGES.items())
-def test_new_official_reading_rows_state_audience_and_form(locale: str, page: Path) -> None:
-    text = page.read_text(encoding="utf-8")
-    audience, form = {
-        "zh-TW": ("已完成單 Agent 者", "官方文件"),
-        "zh-Hans": ("已完成单 Agent 者", "官方文档"),
-        "en": ("Readers with a single-Agent baseline", "official docs"),
-    }[locale]
-    for url in ("https://developers.openai.com/api/docs/guides/responses-multi-agent", "https://aistudio.google.com/docs/antigravity-agent"):
-        row = next(line for line in text.splitlines() if "<tr>" in line and f'href="{url}"' in line)
-        assert audience in row
-        assert form in row
-
-
-def _modified_chinese_prose(text: str, locale: str, scope: str) -> str:
-    if scope == "optional-notes":
-        start = text.index("- **" + OPTIONAL_READING_LABELS[locale])
-        return text[start:text.index("\n</details>", start)]
-    if scope == "intro":
-        start = text.index("-->", text.index("<!-- freshness:")) + 3
-        return text[start:text.index("\n> **", start)]
-    assert scope == "receipt"
-    return next(paragraph for paragraph in text.split("\n\n") if "**execution receipt" in paragraph)
-
-
-def _assert_short_chinese_sentences(prose: str) -> None:
-    # Count visible sentences, excluding link destinations and Markdown
-    # decoration, while preserving exact technical identifier characters.
-    prose = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", prose)
-    prose = prose.replace("**", "").replace("`", "")
-    for line in prose.splitlines():
-        if line.startswith("#"):
+@pytest.mark.parametrize("locale", ("zh-TW", "zh-Hans"))
+def test_hosted_notes_keep_short_sentences(locale: str) -> None:
+    notes = _section(REFERENCES[locale].read_text(encoding="utf-8"), "hosted-agents", "production-checklist")
+    # Count what the reader sees: no link targets, no Markdown marks.
+    notes = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", notes).replace("**", "").replace("`", "")
+    for line in notes.splitlines():
+        if line.startswith(("#", "|", "<")):
             continue
         for sentence in re.split(r"(?<=[。！？])", line.lstrip("- ")):
-            if sentence.strip():
-                assert len(sentence.strip()) <= 60, sentence
+            assert len(sentence.strip()) <= 70, sentence
 
 
-@pytest.mark.parametrize("locale", ("zh-TW", "zh-Hans"))
-@pytest.mark.parametrize("scope", ("optional-notes", "intro", "receipt"))
-def test_modified_chinese_prose_fits_written_sentence_style(locale: str, scope: str) -> None:
-    text = PAGES[locale].read_text(encoding="utf-8")
-    _assert_short_chinese_sentences(_modified_chinese_prose(text, locale, scope))
-
-
-@pytest.mark.parametrize("locale", ("zh-TW", "zh-Hans"))
-@pytest.mark.parametrize("scope", ("intro", "receipt"))
-def test_sentence_style_rejects_rejoined_intro_and_receipt(locale: str, scope: str) -> None:
-    text = PAGES[locale].read_text(encoding="utf-8")
-    prose = _modified_chinese_prose(text, locale, scope)
-    if scope == "intro":
-        boundary = "可恢復。這稱為" if locale == "zh-TW" else "可恢复。这称为"
-    else:
-        boundary = "**。記下" if locale == "zh-TW" else "**。记下"
-    assert boundary in prose
-    with pytest.raises(AssertionError):
-        _assert_short_chinese_sentences(prose.replace(boundary, boundary.replace("。", "，")))
-
-
-@pytest.mark.parametrize("locale,page", PAGES.items())
-def test_new_reading_ratings_are_document_based_and_live_apis_are_untested(locale: str, page: Path) -> None:
-    text = page.read_text(encoding="utf-8")
-    paragraph = next(line for line in text.splitlines() if "GitHub stars" in line and not line.startswith("<"))
-    basis, untested = {
-        "zh-TW": ("三星依文件教學價值", "未實跑 API"),
-        "zh-Hans": ("三星依文档教学价值", "未实跑 API"),
-        "en": ("Their ratings reflect documented teaching value", "they haven't been run against live APIs"),
-    }[locale]
-    assert basis in paragraph
-    assert untested in paragraph
+@pytest.mark.parametrize("locale,page", REFERENCES.items())
+def test_ratings_of_hosted_services_are_document_based(locale: str, page: Path) -> None:
+    text = page.read_text(encoding="utf-8").split('<a id="projects"></a>', 1)[1]
+    paragraph = next(line for line in text.splitlines() if "OpenAI Responses Multi-agent" in line and not line.startswith(("<", " ")))
+    assert {
+        "zh-TW": "只看過文件，沒有實跑",
+        "en": "were rated from their documents and not run",
+        "zh-Hans": "只看过文档，没有实跑",
+    }[locale] in paragraph

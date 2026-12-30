@@ -502,7 +502,7 @@ The part that finds data is a **retriever**. It can also search a website or a t
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Vector databases</th><td><a href="https://github.com/chroma-core/chroma">Chroma</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Store one text on your computer and find it again.</td><td>Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/qdrant/qdrant">Qdrant</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>To combine two kinds of search.</td><td>Apache-2.0</td></tr>
-    <tr><td><a href="https://github.com/weaviate/weaviate">Weaviate</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>To define your data fields first.</td><td>BSD-3-Clause, <code>wl/</code> needs a company license</td></tr>
+    <tr><td><a href="https://github.com/weaviate/weaviate">Weaviate</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>To define your data fields first.</td><td>BSD-3-Clause, <code>wl/</code> needs an enterprise license</td></tr>
     <tr><td><a href="https://github.com/pgvector/pgvector">pgvector</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>If you already use PostgreSQL.</td><td>PostgreSQL License</td></tr>
   </tbody>
   <tbody>

@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-BASES = ("examples/README", "stages/02-prompt-engineering", "stages/03-tool-use-and-hello-agent")
+BASES = ("examples/README", "stages/02-prompt-engineering")
 LOCALES = ("", ".en", ".zh-Hans")
 CLOUD = {"": "雲端版", ".en": "cloud version", ".zh-Hans": "云端版"}
 GUIDE = "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide"
@@ -55,17 +55,6 @@ def test_compatibility_notice_is_visible_and_actionable(base: str, locale: str) 
         migration = next(block for block in blocks if GUIDE in block)
         assert not re.search(r"<details[^>]*\sopen(?:\s|>)", migration)
         notice = migration
-    elif base == "stages/03-tool-use-and-hello-agent":
-        cloud_start = re.search(
-            rf'<details markdown="1">\s*<summary>{CLOUD[locale]}[^<]*Anthropic', text, flags=re.I
-        )
-        assert cloud_start, "the first cloud exercise must be available"
-        before_cloud = text[:cloud_start.start()].rstrip().splitlines()[-1]
-        assert before_cloud.startswith("> **")
-        assert all(term in before_cloud for term in ("Haiku 4.5", "Haiku 5.5", CLOUD[locale]))
-        cloud = text[cloud_start.start():].split("</details>", 1)[0]
-        notice = cloud[:cloud.index("```python")]
-        assert GUIDE in notice
     else:
         # Stage 2 opens with a single copyable itinerary before the support cases.
         # The visible cost reminder leads directly to the optional Python examples.
@@ -119,6 +108,17 @@ def test_runnable_compatibility_model_ids_are_unchanged(path: str, expected: lis
 @pytest.mark.parametrize("locale", LOCALES)
 def test_stage_snippets_keep_their_compatibility_ids(locale: str) -> None:
     stage2 = (ROOT / f"stages/02-prompt-engineering{locale}.md").read_text(encoding="utf-8")
-    stage3 = (ROOT / f"stages/03-tool-use-and-hello-agent{locale}.md").read_text(encoding="utf-8")
     assert 'model="claude-haiku-4-5"' in stage2
-    assert stage3.count('model="claude-haiku-4-5-20251001"') == 2
+
+
+@pytest.mark.parametrize("locale", LOCALES)
+def test_c1_says_which_model_each_exercise_uses(locale: str) -> None:
+    text = (ROOT / f"stages/03-tool-use-and-hello-agent{locale}.md").read_text(encoding="utf-8")
+    trip = next(line for line in text.splitlines() if "Haiku 5.5" in line and "$0.10 / $0.50" in line)
+    older = next(line for line in text.splitlines() if "Haiku 4.5" in line)
+    assert "`$0.01`" in trip and "Haiku 4.5" not in trip
+    assert "`$1 / $5`" in older and f"](../examples/README{locale}.md#newer-model)" in older
+    folder = ROOT / "examples/trip" / {"": "C1", ".en": "en/C1", ".zh-Hans": "zh-Hans/C1"}[locale]
+    assert '"claude-haiku-5-5"' in (folder / "starter_anthropic.py").read_text(encoding="utf-8")
+    guide = (ROOT / f"examples/README{locale}.md").read_text(encoding="utf-8")
+    assert GUIDE in guide.split('<a id="newer-model"></a>', 1)[1].split("</details>", 1)[0]

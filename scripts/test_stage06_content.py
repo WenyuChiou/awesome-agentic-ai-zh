@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import re
 import struct
 from pathlib import Path
@@ -11,6 +12,9 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
+_SPEC = importlib.util.spec_from_file_location("_check_anchors", ROOT / "scripts/check-anchors.py")
+_check_anchors = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(_check_anchors)
 PAGES = {
     "zh-TW": ROOT / "stages/06-memory-rag.md",
     "en": ROOT / "stages/06-memory-rag.en.md",
@@ -22,9 +26,9 @@ DIAGRAMS = {
     "zh-Hans": ROOT / "resources/diagrams/rag-memory-map.zh-Hans.png",
 }
 DIAGRAM_ALT_TEXT = {
-    "zh-TW": "分成三塊。知識庫先把公告讀進來、切小段再存好。RAG 遇到問題就找段落、排順序、附上出處。Memory 經你同意才記下偏好，下次用得上。",
-    "en": "The knowledge base loads, splits, embeds and stores the notice. RAG retrieves and reranks parts, then cites the source. Memory saves a habit only after you agree.",
-    "zh-Hans": "分成三块。知识库先把公告读进来、切小段再存好。RAG 遇到问题就找段落、排顺序、附上出处。Memory 经你同意才记下偏好，下次用得上。",
+    "zh-TW": "公告先切小段存好，有問題就找段落再回答。偏好經你同意才記下來。",
+    "en": "Notices are cut into pieces and stored. When you ask, the assistant finds the right pieces and then answers. A preference is saved only when you agree.",
+    "zh-Hans": "公告先切小段存好，有问题就找段落再回答。偏好经你同意才记下来。",
 }
 
 # Old heading slugs are public deep links. The beginner rewrite gives those
@@ -156,28 +160,31 @@ stage-6--查资料记偏好
 SECTION_HEADINGS = {
     "zh-TW": [
         "## 📌 學習目標",
+        "## 🚪 進入條件",
         "## 🧩 先認識七個核心詞",
-        "## 🚪 進入條件與閱讀路線",
         "## 📚 必修閱讀",
         "## 🛠 動手練習",
+        "## 🩺 答錯了，先看它翻到哪一段",
         "## 🎯 精選 Projects 與學習資源",
         "## ✅ 進 C3 前的自我檢查",
     ],
     "en": [
         "## 📌 Learning goals",
-        "## 🧩 Meet seven core terms first",
-        "## 🚪 Entry requirements and reading paths",
+        "## 🚪 Entry requirements",
+        "## 🧩 Seven core terms first",
         "## 📚 Required reading",
         "## 🛠 Hands-on exercises",
+        "## 🩺 Wrong answer? See which piece it found",
         "## 🎯 Curated projects and learning resources",
         "## ✅ Self-check before C3",
     ],
     "zh-Hans": [
         "## 📌 学习目标",
+        "## 🚪 进入条件",
         "## 🧩 先认识七个核心术语",
-        "## 🚪 进入条件与阅读路径",
         "## 📚 必修阅读",
         "## 🛠 动手练习",
+        "## 🩺 答错了，先看它翻到哪一段",
         "## 🎯 精选项目与学习资源",
         "## ✅ 进 C3 前的自我检查",
     ],
@@ -185,62 +192,66 @@ SECTION_HEADINGS = {
 
 EXERCISE_HEADINGS = {
     "zh-TW": [
-        "### 練習 1：從 100 句話找出意思最接近的 5 句",
-        "### 練習 2：存進向量資料庫，按意思找",
-        "### 練習 3：同一份文件，三種切法",
-        "### 練習 4：先找資料，再請模型回答（RAG）",
-        "### 練習 5：記住一項偏好",
+        "### 練習 1：先跑一次，它翻到哪一段？",
+        "### 練習 2：從空白檔案開始，自己寫一個",
+        "### 練習 3：讓它記住你都搭捷運",
     ],
     "en": [
-        "### Exercise 1: Find the 5 closest matches in 100 sentences",
-        "### Exercise 2: Search by meaning in a vector database",
-        "### Exercise 3: Cut one document three ways",
-        "### Exercise 4: Find facts first, then answer (RAG)",
-        "### Exercise 5: Remember a preference",
+        "### Exercise 1: Run it once. Which piece did it find?",
+        "### Exercise 2: Write your own from an empty file",
+        "### Exercise 3: Make it remember that you take the metro",
     ],
     "zh-Hans": [
-        "### 练习 1：从 100 句话找出意思最接近的 5 句",
-        "### 练习 2：存进向量数据库，按意思找",
-        "### 练习 3：同一份文档，三种切法",
-        "### 练习 4：先找资料，再请模型回答（RAG）",
-        "### 练习 5：记住一项偏好",
+        "### 练习 1：先跑一次，它翻到哪一段？",
+        "### 练习 2：从空白文件开始，自己写一个",
+        "### 练习 3：让它记住你都坐地铁",
     ],
 }
+
+# The older exercises stay one click away, in this order.
+OPTIONAL_EXERCISES = (
+    "01-embeddings",
+    "02-vector-db",
+    "03-chunking-comparison",
+    "04-full-rag-pipeline",
+    "05-long-term-memory",
+)
 
 CORE_LABELS = {
     "zh-TW": [
-        "Retrieval（檢索）",
-        "Retrieval-Augmented Generation（RAG）",
-        "Embedding（嵌入向量）",
-        "Vector Store／Vector Database",
         "Chunk（文字片段）",
-        "Reranking（重新排序）",
+        "Embedding（嵌入向量）",
+        "Vector Database（向量資料庫）",
+        "Retrieval（檢索）",
+        "RAG（檢索增強生成）",
         "Memory（記憶）",
+        "Context Engineering（上下文工程）",
     ],
     "en": [
-        "Retrieval",
-        "Retrieval-Augmented Generation (RAG)",
-        "Embedding",
-        "Vector Store / Vector Database",
         "Chunk",
-        "Reranking",
+        "Embedding",
+        "Vector Database",
+        "Retrieval",
+        "RAG",
         "Memory",
+        "Context Engineering",
     ],
     "zh-Hans": [
-        "Retrieval（检索）",
-        "Retrieval-Augmented Generation（RAG）",
+        "Chunk（文本片段）",
         "Embedding（嵌入向量）",
-        "Vector Store／Vector Database",
-        "Chunk（文字片段）",
-        "Reranking（重新排序）",
+        "Vector Database（向量数据库）",
+        "Retrieval（检索）",
+        "RAG（检索增强生成）",
         "Memory（记忆）",
+        "Context Engineering（上下文工程）",
     ],
 }
 
-EXERCISE_5_PROOF_BOUNDARIES = {
-    "zh-TW": ("在同一次執行中讀回來", "想試試重開程式後還在不在"),
-    "en": ("read it back in the same run", "read it back after restarting"),
-    "zh-Hans": ("在同一次运行中读回来", "想试试重开程序后还在不在"),
+# Saying "I remembered it" proves nothing. The reader opens the file.
+MEMORY_PROOF = {
+    "zh-TW": ("先問你 `(y/n)`", "打開 `my_memory.json` 看才準"),
+    "en": ("Asks you `(y/n)`", "Trust `my_memory.json`"),
+    "zh-Hans": ("先问你 `(y/n)`", "打开 `my_memory.json` 看才准"),
 }
 
 
@@ -268,23 +279,23 @@ def test_visible_beginner_path_is_ordered_and_complete(locale: str) -> None:
     positions = [visible.index(heading) for heading in SECTION_HEADINGS[locale]]
     assert positions == sorted(positions)
     assert "<details open" not in text
-    for heading in EXERCISE_HEADINGS[locale]:
-        assert heading in visible
+    exercises = [visible.index(heading) for heading in EXERCISE_HEADINGS[locale]]
+    assert exercises == sorted(exercises)
+    links = [visible.index(f"../examples/stage-6/{name}/README") for name in OPTIONAL_EXERCISES]
+    assert exercises[-1] < links[0] and links == sorted(links)
 
 
 @pytest.mark.parametrize("locale", PAGES)
 def test_closed_disclosures_render_their_markdown(locale: str) -> None:
     text = PAGES[locale].read_text(encoding="utf-8")
     openings = re.findall(r"^<details\b[^>]*>", text, flags=re.MULTILINE)
-    assert len(openings) == 2
-    assert openings == ['<details markdown="1">'] * 2
+    assert openings == ['<details markdown="1">'] * 7
 
 
 @pytest.mark.parametrize("locale", PAGES)
 def test_required_reading_and_rated_resources_stay_visible(locale: str) -> None:
     visible = _without_details(PAGES[locale].read_text(encoding="utf-8"))
     for url in (
-        "https://docs.langchain.com/oss/python/deepagents/retrieval",
         "https://developers.llamaindex.ai/python/framework/getting_started/concepts/",
         "https://docs.trychroma.com/docs/overview/getting-started",
         "https://docs.langchain.com/oss/python/langgraph/agentic-rag",
@@ -299,7 +310,8 @@ def test_required_reading_and_rated_resources_stay_visible(locale: str) -> None:
 @pytest.mark.parametrize("locale", PAGES)
 def test_legacy_deep_links_have_explicit_aliases(locale: str) -> None:
     text = PAGES[locale].read_text(encoding="utf-8")
-    explicit = set(re.findall(r'<a\s+(?:id|name)="([^"]+)"', text))
+    # A heading whose own slug is the old one needs no extra alias.
+    explicit = _check_anchors.collect_anchors(text)
     missing = set(LEGACY_ANCHORS[locale]) - explicit
     assert not missing, f"missing legacy anchor aliases: {sorted(missing)}"
     assert "#<a" not in text
@@ -311,19 +323,18 @@ def test_core_terms_are_bold_and_appear_before_exercises(locale: str) -> None:
     core_start = text.index(SECTION_HEADINGS[locale][1])
     exercise_start = text.index(SECTION_HEADINGS[locale][4])
     core = text[core_start:exercise_start]
-    assert re.findall(r"<td><strong>(.*?)</strong></td>", core) == CORE_LABELS[locale]
+    assert re.findall(r"<td(?: nowrap)?><strong>(.*?)</strong></td>", core) == CORE_LABELS[locale]
 
 
 @pytest.mark.parametrize("locale", PAGES)
 def test_first_use_spells_out_search_terms_even_with_details_closed(locale: str) -> None:
     page = PAGES[locale].read_text(encoding="utf-8")
-    for text in (page, _without_details(page)):
+    rag = ("Retrieval-Augmented Generation", "RAG")
+    # Keyword search and tables are only mentioned inside the optional explanation.
+    more = [rag, ("Best Matching 25", "BM25"), ("Structured Query Language", "SQL")]
+    for text, terms in ((page, more), (_without_details(page), [rag])):
         prose = re.sub(r"<[^>]+>|\]\([^)]*\)", "", text)
-        for name, short in [
-            ("Retrieval-Augmented Generation", "RAG"),
-            ("Best Matching 25", "BM25"),
-            ("Structured Query Language", "SQL"),
-        ]:
+        for name, short in terms:
             first = re.search(rf"(?<![A-Za-z0-9]){short}(?![A-Za-z0-9])", prose)
             assert first and prose[:first.start()].rstrip(" （(").endswith(name)
 
@@ -337,13 +348,14 @@ def test_example_prompts_do_not_prejudge_the_search_results() -> None:
 
 
 @pytest.mark.parametrize("locale", PAGES)
-def test_exercise_5_distinguishes_the_demo_from_the_restart_test(locale: str) -> None:
+def test_memory_is_saved_only_after_a_yes_and_checked_in_the_file(locale: str) -> None:
     text = PAGES[locale].read_text(encoding="utf-8")
     visible = _without_details(text)
-    start = visible.index(EXERCISE_HEADINGS[locale][4])
-    outcome = visible[start:].split("`" * 3, 1)[0]
-    assert "`.stage06-memory`" in outcome
-    assert all(phrase in outcome for phrase in EXERCISE_5_PROOF_BOUNDARIES[locale])
+    start = visible.index(EXERCISE_HEADINGS[locale][2])
+    outcome = visible[start : visible.index(SECTION_HEADINGS[locale][5])]
+    assert all(phrase in outcome for phrase in MEMORY_PROOF[locale])
+    guide = (ROOT / "examples/stage-6/05-long-term-memory/README.md").read_text(encoding="utf-8")
+    assert "python test.py" in guide
 
 
 def test_three_locales_share_current_fact_urls_and_date() -> None:
@@ -402,8 +414,9 @@ def test_resource_table_uses_real_rowgroups_and_preserves_9_ratings(page: Path) 
     table = re.search(r"<table align=\"center\">.*?⭐{3,5}.*?</table>", catalog, flags=re.DOTALL)
     assert table, "missing grouped resource table"
     assert len(re.findall(r'<th scope="col">', table.group())) == 5
-    for field in ("entry", "audience", "learn", "status"):
-        assert table.group().count(f'<div data-field="{field}">') == 9
+    for row in re.findall(r"<tr>(.*?)</tr>", table.group().split("</thead>", 1)[1], flags=re.DOTALL):
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", row)
+        assert len(cells) == 4 and all(re.sub(r"<[^>]+>", "", cell).strip() for cell in cells)
     groups = re.findall(r"<tbody>(.*?)</tbody>", table.group(), flags=re.DOTALL)
     assert len(groups) == 3
     expected = [3, 4, 2]
@@ -411,4 +424,4 @@ def test_resource_table_uses_real_rowgroups_and_preserves_9_ratings(page: Path) 
         assert len(re.findall(r"<tr>", group)) == rows
         assert f'scope="rowgroup" rowspan="{rows}"' in group
     assert sum(int(value) for value in re.findall(r'rowspan="(\d+)"', table.group())) == 9
-    assert len(re.findall(r"⭐{3,5}", text)) == 9
+    assert len(re.findall(r"⭐{3,5}", table.group())) == 9

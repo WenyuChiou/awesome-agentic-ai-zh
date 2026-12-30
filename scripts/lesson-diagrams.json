@@ -493,7 +493,7 @@
  },
  "trip-plan-flow": {
   "zh-TW": {"title": "先列步驟，再一步一步做", "sub": "做完一格就存檔，送出前停下來問你", "again": "還有步驟，再做", "steps": [["列步驟", "模型寫計畫"], ["做一步", "程式去查"], ["寫草稿", "模型寫訊息"], ["停下來", "等你回答"]], "yes": ["送出", "你說 y"], "no": ["不送", "你說 n"], "parts": [["節點", "Node", "一格做一件事"], ["連線", "Edge", "做完要去哪一格"], ["檢查點", "Checkpoint", "存進度，關掉<br>也能接著做"]]},
-  "en": {"title": "List the steps, then do them one by one", "sub": "Save after every box, and stop before sending", "again": "More steps left", "steps": [["List steps", "Model plans"], ["Do one step", "Program looks it up"], ["Write a draft", "Model writes"], ["Stop", "Wait for you"]], "yes": ["Send", "You say y"], "no": ["Don’t send", "You say n"], "parts": [["Node", "", "One box does one job"], ["Edge", "", "Which box comes next"], ["Checkpoint", "", "Saved progress: close it, carry on later"]]},
+  "en": {"title": "List the steps, then do them one by one", "sub": "Save after every box, and stop before sending", "again": "More steps left", "steps": [["List steps", "Model plans"], ["Do one step", "Program looks it up"], ["Write a draft", "Model writes"], ["Stop", "Wait for you"]], "yes": ["Send", "You say y"], "no": ["Not sent", "You say n"], "parts": [["Node", "", "One box does one job"], ["Edge", "", "Which box comes next"], ["Checkpoint", "", "Saved progress: close it, carry on later"]]},
   "zh-Hans": {"title": "先列步骤，再一步一步做", "sub": "做完一格就存档，发出前停下来问你", "again": "还有步骤，再做", "steps": [["列步骤", "模型写计划"], ["做一步", "程序去查"], ["写草稿", "模型写消息"], ["停下来", "等你回答"]], "yes": ["发出", "你说 y"], "no": ["不发", "你说 n"], "parts": [["节点", "Node", "一格做一件事"], ["连线", "Edge", "做完要去哪一格"], ["检查点", "Checkpoint", "存进度，关掉<br>也能接着做"]]}
  },
  "trip-send-once": {

@@ -21,7 +21,7 @@ NOW = datetime(2026, 8, 27, tzinfo=timezone.utc)
 
 
 def test_archived_anthropic_courses_has_caveat_in_every_locale():
-    for stem in ("01-llm-basics", "02-prompt-engineering", "03-tool-use-and-hello-agent"):
+    for stem in ("01-llm-basics", "02-prompt-engineering"):
         for suffix in ("", ".en", ".zh-Hans"):
             page = Path(__file__).resolve().parents[1] / "stages" / f"{stem}{suffix}.md"
             rows = [line for line in page.read_text(encoding="utf-8").splitlines()
@@ -471,7 +471,7 @@ def test_prose_only_changed_mode_skips_github_api():
 def test_documentation_license_is_distinct_from_the_code_license():
     # GitHub reports the top-level LICENSE, not the separate LICENSE-CODE.
     for suffix in ("", ".en", ".zh-Hans"):
-        path = "stages/04-agent-frameworks" + suffix + ".md"
+        path = "resources/agent-build-reference" + suffix + ".md"
         lines = (Path(__file__).resolve().parents[1] / path).read_text(encoding="utf-8").splitlines()
         row, = [line for line in lines if "https://github.com/microsoft/autogen" in line]
         assert "CC-BY-4.0" in row and "MIT" in row

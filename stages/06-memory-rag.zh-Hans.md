@@ -451,7 +451,7 @@ python starter_anthropic.py
 
 负责找数据的部分叫**检索器（Retriever）**。它不一定要用向量数据库，也可以搜索网站、查表格。
 
-- **Best Matching 25（BM25）**　按关键字排序，找馆名、型号这种固定写法很准。
+- **Best Matching 25（BM25）**　按关键词排序，找馆名、型号这种固定写法很准。
 - **Hybrid Search（混合搜索）**　把用字找和用意思找的结果合起来。
 - **Reranking（重新排序）**　找回来的段落再评分一次，把最有用的排前面。
 - **Structured Query Language（SQL）**　数据放在表格里时，直接用它查。

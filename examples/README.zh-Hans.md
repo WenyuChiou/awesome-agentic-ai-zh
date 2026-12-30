@@ -16,6 +16,7 @@
 
 > **云端示例兼容性**：示例保留 Haiku 4.5 兼容性基准。使用云端前先看该题预算；换新模型不能只改型号。离线测试不代表真实模型质量。
 
+<a id="newer-model"></a>
 <details markdown="1">
 <summary>改用 Haiku 5.5 前要检查什么</summary>
 

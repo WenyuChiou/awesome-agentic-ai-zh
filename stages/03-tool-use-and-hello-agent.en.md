@@ -64,7 +64,7 @@ cost = input tokens ÷ 1,000,000 × input price
 
 The trip assistant uses Claude Haiku 5.5, at `$0.10 / $0.50` per million input and output tokens (for prompts up to 100K tokens). One run asks the model about twice, so `$0.01` is enough.
 
-The older optional exercises use Haiku 4.5, at `$1 / $5` per million tokens. Set aside `$0.05` to `$0.25` for each one, as noted in each guide. `$1` covers the whole chapter.
+The older optional exercises use Haiku 4.5, at `$1 / $5` per million tokens. Set aside `$0.05` to `$0.25` for each one, as noted in each guide. Before you switch one to a newer model, see [what else has to change](../examples/README.en.md#newer-model). `$1` covers the whole chapter.
 
 <small>[Standard rates](https://platform.claude.com/docs/en/about-claude/pricing) checked · 2026-12-22 UTC</small>
 
@@ -102,16 +102,16 @@ The model on the top row only fills in the form. Your program on the bottom row 
 
 ## 📚 Required reading
 
-Read these in order first and the practice will go more smoothly.
+Read these in order. They make the practice easier.
 
 1. <a href="https://docs.ollama.com/capabilities/tool-calling">Ollama Tool Calling</a> ⭐⭐⭐⭐⭐ — See the example that uses a tool once, then the one that keeps going until it is done.
 2. <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Anthropic — How Tool Use Works</a> ⭐⭐⭐⭐⭐ — Find the step where the model stops and waits for you, and the step where your program takes over.
-3. <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter1/Chapter1-Introduction-to-Agents.md">Hello-Agents, Chapter 1</a> ⭐⭐⭐⭐⭐ — A free textbook. Read section 1.3. It also builds a travel assistant that checks the weather, so you can compare the two.
+3. <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter1/Chapter1-Introduction-to-Agents.md">Hello-Agents, Chapter 1</a> ⭐⭐⭐⭐⭐ — A free textbook. Read section 1.3. It also builds a travel assistant that checks the weather, so you can compare them.
 
 ## 🛠 Hands-on exercises
 
 <a id="trip-run"></a>
-The files are in `examples/trip/en/C1`. Open a terminal with <a href="../resources/setup-guide.en.md#stage-3"><code>.venv</code> activated</a> and run these two lines from the project root.
+The files are in `examples/trip/en/C1`. Open a terminal with <a href="../resources/setup-guide.en.md#stage-3"><code>.venv</code> activated</a>, go to the folder that has `examples`, and run these two lines.
 
 ```powershell
 cd examples/trip/en/C1

@@ -16,6 +16,7 @@
 
 > **雲端範例相容性**：範例保留 Haiku 4.5 相容性基準。使用雲端前先看該題預算；換新模型不能只改型號。離線測試不代表真實模型品質。
 
+<a id="newer-model"></a>
 <details markdown="1">
 <summary>改用 Haiku 5.5 前要檢查什麼</summary>
 

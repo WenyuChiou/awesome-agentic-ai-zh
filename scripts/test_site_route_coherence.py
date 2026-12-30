@@ -65,13 +65,11 @@ LOCALES = {
             "首頁學習地圖之後再重畫",
         ),
         "foundation3_title": "Stage 3 — 工具、連接、技能與記憶",
-        "stage3_title": "C1 — 工具使用與第一個 Agent Loop",
-        "stage3_topic": "工具使用與第一個 Agent Loop",
+        "stage3_title": "C1 — 工具與迴圈",
         "stage3_short": "工具與迴圈",
-        "stage4_title": "C3 — 排流程：Workflow Graph 與 Agent 框架",
-        "stage4_topic": "Workflow Graph 與 Agent 框架",
+        "stage4_title": "C3 — 排流程",
         "stage4_short": "排流程",
-        "stage7_title": "C4 — Agent 上線工程：可測、可看、可停、可恢復",
+        "stage7_title": "C4 — 上線",
         "stage7_short": "上線",
     },
     "en": {
@@ -116,13 +114,11 @@ LOCALES = {
             "homepage learning map is redrawn",
         ),
         "foundation3_title": "Stage 3 — Tools, connections, skills, and memory",
-        "stage3_title": "C1 — Tool Use & Your First Agent Loop",
-        "stage3_topic": "Tool Use & Your First Agent Loop",
+        "stage3_title": "C1 — Tools and the loop",
         "stage3_short": "Tools and the loop",
-        "stage4_title": "C3 — Arrange the workflow: Workflow Graphs & Agent Frameworks",
-        "stage4_topic": "Workflow Graphs & Agent Frameworks",
+        "stage4_title": "C3 — Arrange the workflow",
         "stage4_short": "Arrange the workflow",
-        "stage7_title": "C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable",
+        "stage7_title": "C4 — Go live",
         "stage7_short": "Go live",
     },
     "zh-Hans": {
@@ -167,13 +163,11 @@ LOCALES = {
             "首页学习地图之后再重画",
         ),
         "foundation3_title": "Stage 3 — 工具、连接、技能与记忆",
-        "stage3_title": "C1 — 工具使用与第一个 Agent Loop",
-        "stage3_topic": "工具使用与第一个 Agent Loop",
+        "stage3_title": "C1 — 工具与循环",
         "stage3_short": "工具与循环",
-        "stage4_title": "C3 — 排流程：Workflow Graph 与 Agent 框架",
-        "stage4_topic": "Workflow Graph 与 Agent 框架",
+        "stage4_title": "C3 — 排流程",
         "stage4_short": "排流程",
-        "stage7_title": "C4 — Agent 上线工程：可测、可看、可停、可恢复",
+        "stage7_title": "C4 — 上线",
         "stage7_short": "上线",
     },
 }
@@ -318,6 +312,7 @@ def test_tracks_b_and_c_meet_on_the_shared_page_then_split(
     def self_check(stem: str) -> str:
         text = read(locale_path(f"stages/{stem}", suffix))
         section = text[text.index("## ✅") :].split('<a id="reference"></a>', 1)[0]
+        section = re.sub(r'<a href="([^"]+)">(.*?)</a>', r"[\2](\1)", section)
         return re.sub(r"<details\b[^>]*>.*?</details>", "", section, flags=re.S)
 
     b4 = read(locale_path("stages/05-claude-code-ecosystem", suffix))
@@ -521,9 +516,7 @@ def test_stage3_stage4_titles_match_across_reader_entry_points(
     suffix = str(config["suffix"])
     foundation3_title = str(config["foundation3_title"])
     stage3_title = str(config["stage3_title"])
-    stage3_topic = str(config["stage3_topic"])
     stage4_title = str(config["stage4_title"])
-    stage4_topic = str(config["stage4_topic"])
 
     readme = read(locale_path("README", suffix))
     index = read(locale_path("index", suffix))
@@ -531,12 +524,13 @@ def test_stage3_stage4_titles_match_across_reader_entry_points(
     stage2 = read(locale_path("stages/02-prompt-engineering", suffix))
     examples_index = read(locale_path("examples/README", suffix))
 
-    for stem, title in (
-        ("tools-and-skills", foundation3_title),
-        ("03-tool-use-and-hello-agent", stage3_title),
-        ("04-agent-frameworks", stage4_title),
+    # Track C pages open with the question they answer. Menus and checklists use the station name.
+    for stem, title, heading in (
+        ("tools-and-skills", foundation3_title, foundation3_title),
+        ("03-tool-use-and-hello-agent", stage3_title, "C1 — "),
+        ("04-agent-frameworks", stage4_title, "C3 — "),
     ):
-        assert read(locale_path(f"stages/{stem}", suffix)).startswith(f"# {title}"), stem
+        assert read(locale_path(f"stages/{stem}", suffix)).startswith(f"# {heading}"), stem
         assert f"**{title}**" in progress
     foundation3_topic = foundation3_title.removeprefix("Stage 3 — ")
     stations = _rendered_link_titles(readme)
@@ -548,8 +542,8 @@ def test_stage3_stage4_titles_match_across_reader_entry_points(
     assert any(str(config["stage3_short"]) in title for title in _rendered_link_titles(index))
     assert any(str(config["stage4_short"]) in title for title in _rendered_link_titles(index))
     assert f"[{foundation3_title}](tools-and-skills{suffix}.md)" in stage2
-    assert stage3_topic in examples_index
-    assert stage4_topic in examples_index
+    for key in ("stage3_short", "stage4_short"):
+        assert f"**{config[key]}**" in examples_index
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())
@@ -590,7 +584,6 @@ def test_stage7_umbrella_title_matches_all_direct_reader_routes(
     suffix = str(config["suffix"])
     stage7_title = str(config["stage7_title"])
     stage7_short = str(config["stage7_short"])
-    umbrella = "Agent Production Engineering"
 
     stage7 = read(locale_path("stages/07-multi-agent-production", suffix))
     readme = read(locale_path("README", suffix))
@@ -599,12 +592,12 @@ def test_stage7_umbrella_title_matches_all_direct_reader_routes(
     shared = read(locale_path("stages/review-and-trim", suffix))
     examples_index = read(locale_path("examples/README", suffix))
 
-    assert stage7.startswith(f"# {stage7_title}\n")
+    assert stage7.startswith("# C4 — ")
     assert f"C4 {stage7_short}" in _rendered_link_titles(readme)
     assert any(stage7_short in title for title in _rendered_link_titles(index))
     assert f"**{stage7_title}**" in progress
     assert f"[C4 {stage7_short}](07-multi-agent-production{suffix}.md)" in shared
-    assert umbrella in examples_index
+    assert f"**{stage7_short}**" in examples_index
 
     examples = sorted((ROOT / "examples/stage-7").glob(f"*/README{suffix}.md"))
     assert len(examples) == 6, (locale, examples)
@@ -637,7 +630,7 @@ def test_secondary_stage4_route_surfaces_put_the_graph_before_the_framework() ->
     assert "C3（Workflow Graph／Agent Framework）" in read(
         ROOT / "docs/HOW_TO_USE.md"
     )
-    assert "C3 — Workflow Graphs & Agent Frameworks" in read(
+    assert "C3 — Arrange the workflow" in read(
         ROOT / ".github/ISSUE_TEMPLATE/project-suggestion.md"
     )
 

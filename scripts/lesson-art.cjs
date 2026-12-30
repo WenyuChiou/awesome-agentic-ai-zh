@@ -94,7 +94,6 @@ const art = {
   "cloud-down": o("M52 146q-38-2-38-38q2-34 40-34q12-48 60-46q46 4 50 48q30 4 30 36q-2 32-34 34z", C.blue[2]) + f("M20 122q8 20 32 21h108q26-2 30-26q-18 14-42 12H58q-24 2-38-7z", C.blue[0], 'opacity=".75"') + l("M96 92v78M74 150l22 22l22-22", INK, 21) + l("M96 93v76M75 150l21 21l21-21", C.gold[0], 11),
   "merge": o(box(14, 18, 164, 156, 20), "#24505c") + f("M20 152h152v4q0 13-13 13H33q-13 0-13-13z", "#17353f") + l("M46 60C94 60 84 96 118 96H140M46 132C94 132 84 96 118 96", C.cream[0], 11) + o(oval(46, 60, 14), C.blue[2], 6) + o(oval(46, 132, 14), C.orange[0], 6) + o("M128 72l30 24l-30 24z", C.gold[0], 6),
   "trash": o("M38 58h116l-10 112q-1 12-13 12H61q-12 0-13-12z", C.grey[0]) + f("M126 62h24l-10 106q-1 10-11 10h-12z", C.grey[1], 'opacity=".6"') + l("M74 82l5 76M96 82v76M118 82l-5 76", INK, 7) + o(box(26, 34, 140, 26, 10), C.red[0]) + o("M74 34q0-18 14-18h16q14 0 14 18z", C.red[2], 7),
-  "team": put(74, -2, .62, robot("orange")) + put(-4, 34, .62, robot("purple")) + put(52, 62, .68, robot("blue")),
 };
 const filter = `<filter id="grain" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".16 .22" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" values="0 0 0 0 .28  0 0 0 0 .18  0 0 0 0 .06  0 0 0 .62 -.27" result="d"/><feComposite in="d" in2="SourceAlpha" operator="in" result="g"/><feBlend in="SourceGraphic" in2="g" mode="multiply" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/></filter>`;
 module.exports = { art, filter };

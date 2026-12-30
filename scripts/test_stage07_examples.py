@@ -573,7 +573,9 @@ def test_safe_execution_readmes_keep_the_core_path_and_resources_visible() -> No
         resource_index = text.index(RESOURCE_HEADINGS[name])
         first_detail = text.index('<details markdown="1">')
         assert text.startswith('<div align="right">')
-        assert "core exercise" in text or "核心練習" in text or "核心练习" in text
+        # The trip assistant is the main exercise now. This folder says so in its title and its first lines.
+        optional = {"README.md": "選做練習", "README.en.md": "optional exercise", "README.zh-Hans.md": "选做练习"}[name]
+        assert text.split("\n## ", 1)[0].lower().count(optional) == 2
         assert "uv run --python 3.11 python test.py" in text[:first_detail]
         assert all(f"**{term}" in text for term in required_terms)
         assert tuple(re.findall(r"https?://[^)\s]+", text)) == expected_urls
@@ -587,18 +589,10 @@ def test_safe_execution_readmes_keep_the_core_path_and_resources_visible() -> No
         assert "requirements.txt" not in text
     assert "../../../stages/07-multi-agent-production.en.md" in texts[1]
     assert "../../../stages/07-multi-agent-production.zh-Hans.md" in texts[2]
-    assert (
-        "../../../stages/07-multi-agent-production.md#-上線四步eval--observability--approvalrecovery--deploy"
-        in texts[0]
-    )
-    assert (
-        "../../../stages/07-multi-agent-production.en.md#-four-release-steps-eval--observability--approval--recovery--deploy"
-        in texts[1]
-    )
-    assert (
-        "../../../stages/07-multi-agent-production.zh-Hans.md#-上线四步eval--observability--approvalrecovery--deploy"
-        in texts[2]
-    )
+    # Both the first lines and the last step lead back to the chapter.
+    for name, text in zip(README_NAMES, texts):
+        chapter = f"](../../../stages/07-multi-agent-production{name.removeprefix('README')})"
+        assert chapter in text.split("\n## ", 1)[0] and chapter in text.rsplit("</details>", 1)[1]
     english_body = texts[1].split("</div>", 1)[1]
     assert not re.search(r"[\u3400-\u9fff]", english_body)
 

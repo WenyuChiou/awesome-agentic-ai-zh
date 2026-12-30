@@ -16,6 +16,7 @@ Once you’ve read about a concept, try it here. Pick one exercise, open its REA
 
 > **Cloud example compatibility**: Examples keep the Haiku 4.5 compatibility baseline. Check the exercise budget before using the cloud; a model upgrade needs more than a new ID. Offline tests do not validate live model quality.
 
+<a id="newer-model"></a>
 <details markdown="1">
 <summary>What to check before switching to Haiku 5.5</summary>
 

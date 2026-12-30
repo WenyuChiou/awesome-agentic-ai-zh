@@ -62,7 +62,7 @@
 
 出游小助手用 Claude Haiku 5.5，每百万 tokens 的输入和输出费用是 `$0.10 / $0.50`（提示不超过 100K tokens）。跑一次约问两次模型，先预留 `$0.01` 就够。
 
-选做的旧练习用 Haiku 4.5，每百万 tokens 是 `$1 / $5`，每题先预留 `$0.05` 到 `$0.25`，各题有写。全章抓 `$1` 就好。
+选做的旧练习用 Haiku 4.5，每百万 tokens 是 `$1 / $5`，每题先预留 `$0.05` 到 `$0.25`，各题有写。想换成新模型，先看[要改哪些地方](../examples/README.zh-Hans.md#newer-model)。全章抓 `$1` 就好。
 
 <small>[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)核查 · 2026-12-22 UTC</small>
 
@@ -109,7 +109,7 @@
 ## 🛠 动手练习
 
 <a id="trip-run"></a>
-练习文件都放在 `examples/trip/zh-Hans/C1`。打开[已激活 `.venv`](../resources/setup-guide.zh-Hans.md#stage-3) 的终端，从项目根目录运行这两行。
+练习文件都放在 `examples/trip/zh-Hans/C1`。打开[已激活 `.venv`](../resources/setup-guide.zh-Hans.md#stage-3) 的终端，在看得到 `examples` 的那一层运行这两行。
 
 ```powershell
 cd examples/trip/zh-Hans/C1
