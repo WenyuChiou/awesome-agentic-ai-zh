@@ -39,10 +39,19 @@
 
 ## 🧩 先认识四个核心词
 
-- **测试（Testing）** 先写好题目和答案，再看网页答得对不对。
-- **评测（Evaluation，简称 Eval）** 每改一版，就用同一组题目再考一次，看有没有退步。
-- **审查（Review）** 请别人实际用一次，找出你没想到的地方。
-- **交付（Delivery）** 你不在旁边，对方也用得起来，才算交出去。
+<div class="reader-core-terms reader-terms-list">
+<table align="center">
+<thead><tr><th scope="col">何时用</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">自己先考</th><td><strong>测试（Testing）</strong></td><td>先写好题目和答案，再看网页答得对不对。</td><td>六题都写在 <code>cases.csv</code>。</td></tr>
+<tr><td><strong>评测（Evaluation，简称 Eval）</strong></td><td>用同一组题目再考一次，看有没有退步。</td><td>每改一版，六题全部重跑。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">请别人用</th><td><strong>审查（Review）</strong></td><td>请别人实际用一次，找出你没想到的地方。</td><td>请朋友当一次组织者，记下在哪里卡住。</td></tr>
+<tr><td><strong>交付（Delivery）</strong></td><td>你不在旁边，对方也用得起来，才算交出去。</td><td>附上 <code>guide.txt</code>，写好怎么用。</td></tr>
+</tbody>
+</table>
+</div>
 
 ## 📚 必读
 

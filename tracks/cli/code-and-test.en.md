@@ -27,7 +27,7 @@ The page from B3 is for people to click. The workflow is for the assistant to ru
 
 Keep using the `dinner` folder from [B3](../../stages/05-claude-code-ecosystem.en.md). Joining halfway? [Download the dinner practice kit](../../examples/dinner/dinner.en.zip), unzip it, copy its `B3` folder to your desktop and rename it `dinner`.
 
-Then copy in the three `replies` files from the kit’s `B4` folder. Each one is a different situation.
+Then copy in the three `replies` files from the kit’s `B4` folder. Three situations to try.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
@@ -38,14 +38,23 @@ About an hour, with nothing to install. What you ask the assistant to do counts 
 
 ## 🧩 Four core terms first
 
-- **Workflow** — The steps of a job, written down in order so you can follow them again.
-- **Conditional branch** — The result decides which path to take. If two days tie, it stops and asks you.
-- **Subagent** — Another assistant that takes on one piece of work. Here it counts on its own, without seeing the first answer.
-- **Human approval** — An important step waits until you say “OK”.
+<div class="reader-core-terms reader-terms-list">
+<table align="center">
+<thead><tr><th scope="col">Think about</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">The route</th><td><strong>Workflow</strong></td><td>The steps of a job, in order, so you can follow them again.</td><td>Saved as <code>flow.md</code>.</td></tr>
+<tr><td><strong>Conditional branch</strong></td><td>The result decides which path to take.</td><td>If two days tie, it stops and asks you.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Who checks</th><td><strong>Subagent</strong></td><td>Another assistant that takes on one piece of work.</td><td>It counts alone, without seeing the first answer.</td></tr>
+<tr><td><strong>Human approval</strong></td><td>An important step waits until you say “OK”.</td><td>You see the message first.</td></tr>
+</tbody>
+</table>
+</div>
 
 ## 📚 Required reading
 
-1. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/07-planning-design/README.md">Microsoft: Planning Design</a>. Includes a video. Read “Task Decomposition”, which you’ll do in Exercise 1.
+1. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/07-planning-design/README.md">Microsoft: Planning Design</a>. Includes a video. Read “Task Decomposition” for Exercise 1.
 2. <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic: Building effective agents</a>. Start with how fixed workflows and agents differ. You don’t need to finish it.
 
 <a id="ledger-b4"></a><a id="one-statement-two-totals"></a><a id="dinner-b4"></a>
@@ -54,7 +63,7 @@ About an hour, with nothing to install. What you ask the assistant to do counts 
 
 ### Exercise 1: Write the steps as one workflow
 
-First, look at the whole workflow. The assistant does the blue steps. You decide at the orange ones.
+Here’s the whole workflow. The assistant does the blue steps. You decide at the orange ones.
 
 ![The assistant reads the replies, works out the day and drafts the message. If no day works, or two days tie, it stops and asks you. The draft also waits for your OK.](../../resources/diagrams/dinner-flow.en.png)
 

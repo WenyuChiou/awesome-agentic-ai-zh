@@ -38,10 +38,19 @@ About an hour. What you ask the assistant to do counts toward your plan’s usag
 
 <p align="center"><img src="../../resources/ui/course/prompt.webp" width="26" height="26" align="absmiddle" alt=""> What you say now &nbsp; + &nbsp; <img src="../../resources/ui/course/reading.webp" width="26" height="26" align="absmiddle" alt=""> Rules &nbsp; + &nbsp; <img src="../../resources/ui/course/tools.webp" width="26" height="26" align="absmiddle" alt=""> Checking steps</p>
 
-- **Context** — Everything the assistant can see this time. Picking out what it really needs is called **context engineering**.
-- **Project instructions** — Agreements that always apply. The assistant reads them in every new chat. One example is “no reply doesn’t count as free”.
-- **Skill** — Like a recipe: steps you keep until you need them. Here it checks the days and counts.
-- **Restore** — Going back to an earlier version when you don’t like a change. For now, you’ll practice by copying files.
+<div class="reader-core-terms reader-terms-list">
+<table align="center">
+<thead><tr><th scope="col">When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Giving instructions</th><td><strong>Context</strong></td><td>Everything the assistant can see this time.</td><td>Picking out what it really needs is called <strong>context engineering</strong>.</td></tr>
+<tr><td><strong>Project instructions</strong></td><td>Agreements that always apply. The assistant reads them in every new chat.</td><td>Such as “no reply doesn’t count as free”.</td></tr>
+<tr><td><strong>Skill</strong></td><td>Like a recipe: steps you keep until you need them.</td><td>Here it checks the days and counts.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Undoing</th><td><strong>Restore</strong></td><td>Going back when you don’t like a change.</td><td>For now, practice by copying files.</td></tr>
+</tbody>
+</table>
+</div>
 
 **Where should it go?** Ask yourself whether you’d have to say it again next time.
 

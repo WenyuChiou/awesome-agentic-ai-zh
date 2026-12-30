@@ -86,8 +86,8 @@ def test_cli_catalog_guards_reject_lost_mislabeled_or_hidden_fields(stem, mutati
     elif mutation == "label":
         changed = re.sub(r'(<div data-field="(?:read|audience)"><strong>)[^<]+', r'\1Wrong:', text, count=1)
     elif mutation == "hide":
-        changed = text.replace('<div class="reader-resource-catalog"', '<details><div class="reader-resource-catalog"', 1)
-        changed = changed.replace('</table>\n</div>', '</table>\n</div></details>', 1)
+        before, opening, catalog = text.partition('<div class="reader-resource-catalog"')
+        changed = before + '<details>' + opening + catalog.replace('</table>\n</div>', '</table>\n</div></details>', 1)
     else:
         row = next(row for row in re.findall(r'<tr>.*?</tr>', table, re.S) if 'https://github.com/' in row)
         owner, repo = re.search(r'https://github.com/([^/"<>]+)/([^/"<>]+)', row).groups()

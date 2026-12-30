@@ -56,7 +56,7 @@ Allow about an hour for the shopping exercise. Tests and Git are free. Agent rev
 
 ## 🧩 Six core terms first
 
-<div class="reader-core-terms">
+<div class="reader-core-terms reader-terms-list">
 <table align="center">
 <thead><tr><th scope="col">Think about</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">How you use it here</th></tr></thead>
 <tbody>

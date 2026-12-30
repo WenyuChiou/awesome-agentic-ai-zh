@@ -8,6 +8,7 @@ import unicodedata
 
 import pytest
 
+import mkdocs_hooks
 from md_fences import code_line_flags
 
 
@@ -299,24 +300,56 @@ def test_stage07_explanations_are_left_aligned_and_deploy_is_bold(suffix: str) -
     assert "|---:|" not in text  # the stage order is explanatory text, not a numeric measure
 
 
+# How many core terms each group of a Track B page holds.
+TRACK_B_TERMS = {
+    "tracks/cli/A1-cli-intro": (4, 1),
+    "tracks/cli/A2-cli-workflow": (3, 1),
+    "stages/05-claude-code-ecosystem": (1, 2, 1),
+    "tracks/cli/code-and-test": (2, 2),
+    "stages/harness-and-loop": (2, 2, 2),
+    "stages/review-and-trim": (2, 2, 2),
+    "tracks/cli/A3-cli-production": (2, 2),
+}
+
+
 @pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
-def test_b2_terms_read_as_one_list_on_github(suffix):
-    text = (ROOT / f"tracks/cli/A2-cli-workflow{suffix}.md").read_text(encoding="utf8")
+@pytest.mark.parametrize("stem", TRACK_B_TERMS)
+def test_track_b_terms_are_a_table_on_github_and_a_list_on_the_site(stem: str, suffix: str) -> None:
+    text = (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
     terms = text.split("## 🧩", 1)[1].split("\n## ", 1)[0]
-    assert "<details" not in terms and not re.search(r"^\|", terms, re.M)
-    assert len(re.findall(r"^- \*\*.+?\*\* .+", terms, re.M)) == 4
+    assert "<details" not in terms and terms.count('class="reader-core-terms reader-terms-list"') == 1
+    table = terms.split('<div class="reader-core-terms', 1)[1].split("</div>", 1)[0]
+    assert len(re.findall(r'<th scope="col">[^<]+</th>', table)) == 4
+    rows = []
+    for group, size in zip(re.findall(r"<tbody>(.*?)</tbody>", table, re.S), TRACK_B_TERMS[stem], strict=True):
+        assert f'<th scope="rowgroup" rowspan="{size}"' in group
+        found = [re.findall(r"<td>(.*?)</td>", row, re.S) for row in re.findall(r"<tr>(.*?)</tr>", group, re.S)]
+        assert len(found) == size
+        rows += found
+    # Name, plain words and how this page uses it: none may go missing.
+    assert all(len(row) == 3 and row[0].startswith("<strong>") and all(map(str.strip, row)) for row in rows)
+
+    site = mkdocs_hooks.list_short_terms(text, locale={"": "zh-TW", ".en": "en", ".zh-Hans": "zh-Hans"}[suffix])
+    items = re.findall(r"<li>(.*?)</li>", site, re.S)
+    assert "reader-terms-list" not in site and len(items) == len(rows)
+    dash, gap = (" — ", " ") if suffix == ".en" else (" ", "")
+    assert items == [f"{term}{dash}{meaning}{gap}{use}" for term, meaning, use in rows]
+
+
+def test_only_marked_term_tables_become_a_list() -> None:
+    text = (ROOT / "stages/07-multi-agent-production.md").read_text(encoding="utf-8")
+    assert 'class="reader-core-terms"' in text
+    assert mkdocs_hooks.list_short_terms(text, locale="zh-TW") == text
 
 
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
 def test_b1_groups_the_five_visible_terms(suffix: str) -> None:
     text = (ROOT / f"tracks/cli/A1-cli-intro{suffix}.md").read_text(encoding="utf-8")
     terms = text.split("## 🧩", 1)[1].split("\n## ", 1)[0]
-    assert "<details" not in terms and not re.search(r"^\|", terms, re.M)
-    rows = re.findall(r"^- \*\*(.+?)\*\* +(.+)$", terms, re.M)
+    assert not re.search(r"^\|", terms, re.M)
     labels = ("Coding agent" if suffix == ".en" else "Coding Agent", "Requirement", "Workspace", "Permission", "Prototype")
-    assert len(rows) == len(labels)
-    for (term, meaning), label in zip(rows, labels, strict=True):
-        assert label in term and len(meaning) >= 16
+    for name, label in zip(re.findall(r"<td><strong>(.*?)</strong></td>", terms), labels, strict=True):
+        assert label in name
     # The guide linked from B1 now separates the assistant from the model behind it.
     assert f"resources/cli-agents-guide{suffix}.md" in text
     guide = (ROOT / f"resources/cli-agents-guide{suffix}.md").read_text(encoding="utf-8")

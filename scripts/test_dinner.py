@@ -206,6 +206,30 @@ def test_whoever_left_one_day_blank_still_has_to_reply(tmp_path: Path) -> None:
         assert subprocess.run([sys.executable, tmp_path / "check.py"], capture_output=True).returncode == code
 
 
+@every_language
+def test_each_checker_counts_a_blank_day_and_asks_before_changing_must(tmp_path: Path, language: str) -> None:
+    notice, days, waiting, *_ = WORDS[language]
+    text = (_source(language) / "replies.csv").read_text(encoding="utf-8-sig")
+    header, must, second, *others = csv.reader(io.StringIO(text))
+    second[3] = ""  # answers two days and leaves Sunday blank
+
+    def check(rows: list[list[str]], named: str) -> subprocess.CompletedProcess:
+        (tmp_path / "check.py").write_bytes((_source(language) / "check.py").read_bytes())
+        with open(tmp_path / "replies.csv", "w", encoding="utf-8", newline="") as file:
+            csv.writer(file).writerows(rows)
+        (tmp_path / "notice.txt").write_text(notice.format(days[1], 7, named), encoding="utf-8")
+        return subprocess.run([sys.executable, tmp_path / "check.py"], capture_output=True, text=True, encoding="utf-8")
+
+    everyone = [header, must, second, *others]
+    assert check(everyone, (", " if language == "en" else "、").join([waiting, second[0]])).returncode == 0
+    assert check(everyone, waiting).returncode == 2
+    missing = check([header, second, *others], waiting)
+    assert missing.returncode == 2 and "MUST" in missing.stderr
+    # The assistant reads this message too, so asking comes before touching the checker.
+    ask = {"en": "Ask the organizer", "zh-Hans": "请先问组织者"}.get(language, "請先問主辦人")
+    assert missing.stderr.index(ask) < missing.stderr.index("MUST")
+
+
 @pytest.mark.parametrize("content", ["", "\n,,\n", False])
 def test_a_file_without_replies_gets_an_explanation(content: str | bool) -> None:
     replies, cases = _use_page(_kit_file("en", "B5/index.html"), ("file", content), ("cases", content))["seen"]

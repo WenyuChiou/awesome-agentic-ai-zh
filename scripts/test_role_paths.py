@@ -2030,7 +2030,7 @@ def test_track_b_project_has_a_fresh_start_and_a_safe_handover(suffix: str) -> N
         ".en": ("recipe", "until you need them"),
     }[suffix]
     card = next(line for line in lesson("tracks/cli/A2-cli-workflow").splitlines()
-                if line.startswith("- **") and "Skill" in line)
+                if "<strong>" in line and re.search(r"<strong>[^<]*Skill", line))
     assert recipe in card and when in card
     b2 = lesson("tracks/cli/shopping-list-lab")
     install = f"](../../resources/first-python{suffix}.md#first-local-exercise)"

@@ -258,7 +258,7 @@ def test_b3_goes_from_a_file_to_a_connector_and_only_then_to_mcp(page: Path) -> 
     text = page.read_text(encoding="utf-8")
     visible = re.sub(r"<details\b.*?</details>", "", text, flags=re.S)
     concepts, practice = visible.split("## 🛠", 1)
-    terms = re.findall(r"^- \*\*([^*]+)\*\*", concepts.split('<a id="mcpmodel-context-protocol"></a>')[1], re.M)
+    terms = re.findall(r"<td><strong>([^<]+)</strong></td>", concepts.split('<a id="mcpmodel-context-protocol"></a>')[1])
     assert len(terms) == 4
     for label, term in zip(terms, ("connector", "model context protocol", "mcp server", "plugin")):
         assert term in label.lower()

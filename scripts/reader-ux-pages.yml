@@ -2847,6 +2847,7 @@ pages:
       required-reading: {min_links: 9}
       read-more: {min_links: 3}
       projects: {min_links: 12, min_ratings: 11}
+    # Read-only is now taught as Permission. Diff is locked on review-and-trim, Restore on track-a2.
     core_terms:
       section_id: core-terms
       first_exercise_section_id: exercise-1
@@ -2965,6 +2966,7 @@ pages:
       required-reading: {min_links: 2}
       read-more: {min_links: 3}
       projects: {min_links: 3, min_ratings: 2}
+    # One-off Prompt is now part of Context. The table under the terms still says when to just ask.
     core_terms:
       section_id: core-terms
       first_exercise_section_id: exercise-1
@@ -3074,6 +3076,7 @@ pages:
       next-topics: {min_links: 4}
       read-more: {min_links: 3}
       projects: {min_links: 16, min_ratings: 16}
+    # Bug, Test, Fail/Pass, Git and Commit left with the Git exercise. shopping-list-lab teaches all five in its table.
     core_terms:
       section_id: core-terms
       first_exercise_section_id: exercise-1
@@ -3103,9 +3106,9 @@ pages:
       en: tracks/cli/A3-cli-production.en.md
       zh-Hans: tracks/cli/A3-cli-production.zh-Hans.md
     max_visible_chars:
-      zh-TW: 3960
-      en: 7760
-      zh-Hans: 4090
+      zh-TW: 4020
+      en: 7920
+      zh-Hans: 4150
     max_open_details: 0
     # Exact, not a minimum. 10 before: the GitHub ones moved to github-lab, the phone one to coding-agent-reference.
     required_details_count: 3

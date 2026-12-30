@@ -9,7 +9,7 @@
 
 <!-- freshness: canonical=tracks/cli/code-and-test.md; verified_on=2026-12-30; scope=licenses,project-status,availability; max_age_days=90 -->
 
-回复进得来了。可是每约一次饭，你还是要说“读回复”“算日期”“写通知”，说完一件，等它做完，再说下一件。
+回复进得来了。可是每约一次饭，你还是要说“读回复”“算日期”“写通知”，做完一件，再说下一件。
 
 这一站，你会把这些事排成一条流程，交代一次就好。遇到该由你决定的事，它会停下来问你。
 
@@ -26,7 +26,7 @@ B3 的网页给人点，流程给助手跑，会连通知一起写好。两边�
 
 接着用 [B3](../../stages/05-claude-code-ecosystem.zh-Hans.md) 的 `dinner` 文件夹。中途加入的话，可以[下载约饭练习包](../../examples/dinner/dinner.zh-Hans.zip)，解压后把里面的 `B3` 复制到桌面，改名成 `dinner`。
 
-再把练习包 `B4` 里，三个 `replies` 开头的文件复制进来。它们是三种不同的情况，等一下会轮流试。
+再把练习包 `B4` 里，三个 `replies` 开头的文件复制进来。三种情况，等一下会轮流试。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
@@ -37,14 +37,23 @@ B3 的网页给人点，流程给助手跑，会连通知一起写好。两边�
 
 ## 🧩 先认识四个核心词
 
-- **流程（Workflow）** 把要做的事排好顺序写下来，下次照着同一套走。
-- **条件分支（Conditional Branch）** 看结果决定走哪条路。两天一样多人，就停下来问你。
-- **子助手（Subagent）** 另外开的一个助手。这次请它独立算一次，不看第一个助手的答案。
-- **人工批准（Human Approval）** 重要的一步先停住，等你说“可以”才往下。
+<div class="reader-core-terms reader-terms-list">
+<table align="center">
+<thead><tr><th scope="col">先想什么</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">怎么走</th><td><strong>流程（Workflow）</strong></td><td>把要做的事排好顺序写下来，下次照着同一套走。</td><td>这次写成 <code>flow.md</code>。</td></tr>
+<tr><td><strong>条件分支（Conditional Branch）</strong></td><td>看结果决定走哪条路。</td><td>两天一样多人，就停下来问你。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">谁来确认</th><td><strong>子助手（Subagent）</strong></td><td>另外开的一个助手。</td><td>请它独立算一次，不看第一个助手的答案。</td></tr>
+<tr><td><strong>人工批准（Human Approval）</strong></td><td>重要的一步先停住，等你说“可以”才往下。</td><td>通知先给你看过。</td></tr>
+</tbody>
+</table>
+</div>
 
 ## 📚 必读
 
-1. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/07-planning-design/README.md">微软：规划设计</a>　简体中文，有视频。看“任务分解”，练习 1 就是在做这件事。
+1. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/07-planning-design/README.md">微软：规划设计</a>　简体中文，有视频。看“任务分解”，练习 1 会用到。
 2. <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic：怎么做出有效的 Agent</a>　英文。先看固定流程和 Agent 差在哪里，不用读完。
 
 <a id="ledger-b4"></a><a id="一张账单两个总数"></a><a id="dinner-b4"></a>
@@ -53,7 +62,7 @@ B3 的网页给人点，流程给助手跑，会连通知一起写好。两边�
 
 ### 练习 1：把步骤写成一张流程
 
-先看一眼整条流程。蓝色是助手做的，橘色要由你决定。
+整条流程长这样。蓝色是助手做的，橘色由你决定。
 
 ![助手先读回复、算日期、拟通知。没有一天可以，或两天一样多时，停下来问你。通知拟好后，也要等你说可以。](../../resources/diagrams/dinner-flow.zh-Hans.png)
 

@@ -78,11 +78,20 @@ Start with an assistant you already have, as long as it opens folders and create
 
 ## 🧩 Five core terms first
 
-- **Coding agent** — An assistant that reads and writes files and runs programs on your computer.
-- **Requirement** — Who it’s for, their problem, and what counts as done. You’ll save it in `plan.txt`.
-- **Workspace** — The folder you open for the assistant. Use an empty `dinner` folder, not your whole desktop.
-- **Permission** — What it may do alone, and what it must ask about. Allow edits once you agree on the plan.
-- **Prototype** — The simplest version you can try. Here it’s one web page file.
+<div class="reader-core-terms reader-terms-list">
+<table align="center">
+<thead><tr><th scope="col">When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Before</th><td><strong>Coding agent</strong></td><td>An assistant that reads and writes files and runs programs on your computer.</td><td>It asks, then writes a draft.</td></tr>
+<tr><td><strong>Requirement</strong></td><td>Who it’s for, their problem, and what counts as done.</td><td>Goes in <code>plan.txt</code>.</td></tr>
+<tr><td><strong>Workspace</strong></td><td>The folder the assistant can use.</td><td>Use an empty <code>dinner</code> folder, not your whole desktop.</td></tr>
+<tr><td><strong>Permission</strong></td><td>What it may do alone, and what it must ask about.</td><td>Allow edits once you agree on the plan.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Building</th><td><strong>Prototype</strong></td><td>The simplest version you can try.</td><td>One web page file.</td></tr>
+</tbody>
+</table>
+</div>
 
 ## 📚 Required reading
 
@@ -199,7 +208,7 @@ If it wants to install something, say no. You don’t need to understand the cod
 </tbody>
 </table>
 
-**③ Count it yourself first.** Friday has **1**, Saturday **3** and Sunday **2**, so it’s Saturday. Dan belongs under “no reply”. If the numbers match, the page is right, even if it looks different from ours.
+**③ Count it yourself first.** Friday has **1**, Saturday **3** and Sunday **2**, so it’s Saturday. Dan belongs under “no reply”. If the numbers match, the page is right, whatever it looks like.
 
 **Different numbers?** Say what you counted and what you see, not just “it’s wrong”.
 

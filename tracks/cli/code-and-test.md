@@ -9,7 +9,7 @@
 
 <!-- freshness: canonical=tracks/cli/code-and-test.md; verified_on=2026-12-30; scope=licenses,project-status,availability; max_age_days=90 -->
 
-回覆進得來了。可是每約一次飯，你還是要說「讀回覆」「算日期」「寫通知」，說完一件，等它做完，再說下一件。
+回覆進得來了。可是每約一次飯，你還是要說「讀回覆」「算日期」「寫通知」，做完一件，再說下一件。
 
 這一站，你會把這些事排成一條流程，交代一次就好。遇到該由你決定的事，它會停下來問你。
 
@@ -26,7 +26,7 @@ B3 的網頁給人點，流程給助手跑，會連通知一起寫好。兩邊�
 
 接著用 [B3](../../stages/05-claude-code-ecosystem.md) 的 `dinner` 資料夾。中途加入的話，可以[下載約飯練習包](../../examples/dinner/dinner.zip)，解壓縮後把裡面的 `B3` 複製到桌面，改名成 `dinner`。
 
-再把練習包 `B4` 裡，三個 `replies` 開頭的檔案複製進來。它們是三種不同的情況，等一下會輪流試。
+再把練習包 `B4` 裡，三個 `replies` 開頭的檔案複製進來。三種情況，等一下會輪流試。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
@@ -38,14 +38,23 @@ B3 的網頁給人點，流程給助手跑，會連通知一起寫好。兩邊�
 <a id="-先認識五個核心詞"></a>
 ## 🧩 先認識四個核心詞
 
-- **流程（Workflow）** 把要做的事排好順序寫下來，下次照著同一套走。
-- **條件分支（Conditional Branch）** 看結果決定走哪條路。兩天一樣多人，就停下來問你。
-- **子助手（Subagent）** 另外開的一個助手。這次請它獨立算一次，不看第一個助手的答案。
-- **人工核准（Human Approval）** 重要的一步先停住，等你說「可以」才往下。
+<div class="reader-core-terms reader-terms-list">
+<table align="center">
+<thead><tr><th scope="col">先想什麼</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">怎麼走</th><td><strong>流程（Workflow）</strong></td><td>把要做的事排好順序寫下來，下次照著同一套走。</td><td>這次寫成 <code>flow.md</code>。</td></tr>
+<tr><td><strong>條件分支（Conditional Branch）</strong></td><td>看結果決定走哪條路。</td><td>兩天一樣多人，就停下來問你。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰來確認</th><td><strong>子助手（Subagent）</strong></td><td>另外開的一個助手。</td><td>請它獨立算一次，不看第一個助手的答案。</td></tr>
+<tr><td><strong>人工核准（Human Approval）</strong></td><td>重要的一步先停住，等你說「可以」才往下。</td><td>通知先給你看過。</td></tr>
+</tbody>
+</table>
+</div>
 
 ## 📚 必修閱讀
 
-1. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-TW/07-planning-design/README.md">微軟：規劃設計</a>　繁中，有影片。看「任務分解」，練習 1 就是在做這件事。
+1. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-TW/07-planning-design/README.md">微軟：規劃設計</a>　繁中，有影片。看「任務分解」，練習 1 會用到。
 2. <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic：怎麼做出有效的 Agent</a>　英文。先看固定流程和 Agent 差在哪裡，不用讀完。
 
 <a id="ledger-b4"></a><a id="dinner-b4"></a>
@@ -54,7 +63,7 @@ B3 的網頁給人點，流程給助手跑，會連通知一起寫好。兩邊�
 
 ### 練習 1：把步驟寫成一張流程
 
-先看一眼整條流程。藍色是助手做的，橘色要由你決定。
+整條流程長這樣。藍色是助手做的，橘色由你決定。
 
 ![助手先讀回覆、算日期、擬通知。沒有一天可以，或兩天一樣多時，停下來問你。通知擬好後，也要等你說可以。](../../resources/diagrams/dinner-flow.png)
 

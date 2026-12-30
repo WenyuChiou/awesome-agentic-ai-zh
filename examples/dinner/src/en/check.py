@@ -51,7 +51,7 @@ def check(people, notice):
     if not people:
         return [(False, "Replies: nobody found. Does the first row say Name?")]
     if MUST and MUST not in people:
-        return [(False, f"Replies: {MUST} is not in the file. Change MUST at the top of check.py")]
+        return [(False, f"Replies: {MUST} is not in the file. Ask the organizer first. Change MUST at the top of check.py only if someone else must come")]
     best = best_days(people)
     if not best:
         return [(False, "Day: no day works, so ask the organizer first")]

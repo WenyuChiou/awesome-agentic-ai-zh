@@ -52,10 +52,21 @@ Then think about how to connect it. If a file is enough, use a file.
 <a id="mcpmodel-context-protocol"></a>
 <a id="mcp-model-context-protocol"></a>
 
-- **Connector** — A ready-made option inside your assistant. A few clicks and a sign-in, and it can read your sheet. [A2 on Track A](../branches/for-everyday-users.en.md#agent-permissions) has an example of checking its permissions.
-- **Model Context Protocol (MCP)** — A shared standard for how assistants and tools talk, like a wall socket that fits every plug.
-- **MCP server** — A program that offers tools through that standard. When there’s no ready-made connector, you can set one up yourself.
-- **Plugin** — Tools and Skills packed together, so you install them at once.
+<div class="reader-core-terms reader-terms-list">
+<table align="center">
+<thead><tr><th scope="col">When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Ready-made</th><td><strong>Connector</strong></td><td>A ready-made option inside your assistant. A few clicks and a sign-in, and it can read your sheet.</td><td><a href="../branches/for-everyday-users.en.md#agent-permissions">A2 on Track A</a> shows how to check its permissions.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Nothing ready-made</th><td><strong>Model Context Protocol (MCP)</strong></td><td>A shared standard for how assistants and tools talk, like a wall socket that fits every plug.</td><td>The optional exercise uses it.</td></tr>
+<tr><td><strong>MCP server</strong></td><td>A program that offers tools through that standard.</td><td>No connector? Set one up yourself.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">All in one</th><td><strong>Plugin</strong></td><td>Tools and Skills packed into one install.</td><td>Some assistants add connectors this way.</td></tr>
+</tbody>
+</table>
+</div>
 
 ![Tools that fetch data include Google Sheets and calendars. Start them read-only. Tools that take action include Blender, a browser and design apps. Try them on a copy. From simple to advanced, you can connect with an exported file, a connector, MCP or a plugin.](../resources/diagrams/dinner-tools.en.png)
 
@@ -173,7 +184,7 @@ Not every plan or region has this. If yours doesn’t, use the file.
 
 <small>Setup steps checked · 2026-12-30 UTC · From the official docs only, not tested: [Claude Code](https://code.claude.com/docs/en/mcp), [ChatGPT](https://help.openai.com/en/articles/11487775-connectors-in-chatgpt), [Antigravity](https://antigravity.google/docs/mcp)</small>
 
-**③ Ask it to read, not edit.** If you’re using the file, start with “Read replies.csv” instead.
+**③ Ask it to read, not edit.** Using the file? Swap the first two lines for “Read replies.csv”.
 
 ```text
 Read this sheet:

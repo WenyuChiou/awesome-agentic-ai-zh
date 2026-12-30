@@ -1137,6 +1137,29 @@ def break_menu_labels_between_phrases(output: str) -> str:
     return _MENU_LABEL.sub(replace, output)
 
 
+_SHORT_TERMS = re.compile(
+    r'<div class="reader-core-terms reader-terms-list">\s*<table\b.*?</table>\s*</div>', re.S
+)
+
+
+def list_short_terms(html: str, *, locale: str) -> str:
+    """Show a table of a few core terms as a list: **Workspace** what it is. How this page uses it.
+
+    The Markdown keeps the table, which reads best on GitHub. On the site four to six short
+    terms fit one phone screen as a list. The column names and the groups stay on GitHub.
+    """
+    english = locale == "en"
+
+    def replace(match: re.Match[str]) -> str:
+        items = []
+        for row in re.findall(r"<tr>(.*?)</tr>", match[0], re.S)[1:]:
+            term, meaning, use = re.findall(r"<td>(.*?)</td>", row, re.S)
+            items.append(f"<li>{term}{' — ' if english else ' '}{meaning}{' ' if english else ''}{use}</li>")
+        return "<ul>\n" + "\n".join(items) + "\n</ul>"
+
+    return _SHORT_TERMS.sub(replace, html)
+
+
 def on_page_content(html: str, *, page, config, files) -> str:
     from mkdocs.utils import get_relative_url
 
@@ -1149,7 +1172,7 @@ def on_page_content(html: str, *, page, config, files) -> str:
     )
     locale = _locale_for_page(src, page.url)
     html = name_kit_downloads(html, locale=locale)
-    html = embed_live_demos(html, url=page.url)
+    html = list_short_terms(embed_live_demos(html, url=page.url), locale=locale)
     if _HOW_TO_USE.fullmatch(src):
         html = _quick_guide(html, locale=locale, page_url=page.url)
     if src.endswith(".md"):

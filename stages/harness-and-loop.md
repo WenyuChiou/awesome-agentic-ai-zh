@@ -34,12 +34,23 @@
 
 ## 🧩 先認識六個核心詞
 
-- **邊界（Boundary）** 哪些事能做、哪些事不能碰。只能改通知，不能改朋友的回覆。
-- **人工核准（Human Approval）** 做之前先停下來問人。要傳給朋友，得先給你看過。
-- **Harness（執行架構）** 規則、工具、流程和檢查，合起來就是它。這一頁補上檢查。
-- **Hook（自動檢查點）** 做到某一步，就自動執行你設好的程式。通知一改完，就自動核對。
-- **Agent Loop（助手的迴圈）** 做一步、看結果，再決定下一步。核對沒過，就再改一次。
-- **停止條件（Stop Condition）** 先講好什麼情況就不再試。全部通過就停，改滿三次也停。
+<div class="reader-core-terms reader-terms-list">
+<table align="center">
+<thead><tr><th scope="col">先想什麼</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">先設界線</th><td><strong>邊界（Boundary）</strong></td><td>哪些事能做、哪些事不能碰。</td><td>只能改通知，不能改朋友的回覆。</td></tr>
+<tr><td><strong>人工核准（Human Approval）</strong></td><td>做之前先停下來問人。</td><td>要傳給朋友，得先給你看過。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">補上檢查</th><td><strong>Harness（執行架構）</strong></td><td>規則、工具、流程和檢查，合起來就是它。</td><td>這一頁補上檢查。</td></tr>
+<tr><td><strong>Hook（自動檢查點）</strong></td><td>做到某一步，就自動執行你設好的程式。</td><td>通知一改完，就自動核對。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">再試幾次</th><td><strong>Agent Loop（助手的迴圈）</strong></td><td>做一步、看結果，再決定下一步。</td><td>核對沒過，就再改一次。</td></tr>
+<tr><td><strong>停止條件（Stop Condition）</strong></td><td>先講好什麼情況就不再試。</td><td>全部通過就停，改滿三次也停。</td></tr>
+</tbody>
+</table>
+</div>
 
 ![助手只能改 notice.txt。改完自動檢查三項，沒過就再改。全部通過就交給你看，試滿三次也停下來說明。](../resources/diagrams/dinner-loop.png)
 

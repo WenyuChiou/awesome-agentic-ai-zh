@@ -35,12 +35,23 @@ About 40 minutes. The check is free and needs no extra packages. What you ask th
 
 ## 🧩 Six core terms first
 
-- **Boundary** — What it can do, and what it must not touch. It may edit the message, but not your friends’ replies.
-- **Human approval** — It stops and asks a person first. You see the message before it goes to your friends.
-- **Harness** — The rules, tools, workflow and checks together. This page adds the checks.
-- **Hook** — When the work reaches a certain step, a program you chose runs automatically. Here, every edit to the message gets checked.
-- **Agent loop** — Do one step, look at the result, then decide the next step. If a check fails, change it again.
-- **Stop condition** — Agree in advance when to stop trying. It stops when everything passes, or after three edits.
+<div class="reader-core-terms reader-terms-list">
+<table align="center">
+<thead><tr><th scope="col">Think about</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Set limits</th><td><strong>Boundary</strong></td><td>What it can do, and what it must not touch.</td><td>It may edit the message, but not your friends’ replies.</td></tr>
+<tr><td><strong>Human approval</strong></td><td>It stops and asks a person first.</td><td>You see the message before it goes to your friends.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Add checks</th><td><strong>Harness</strong></td><td>The rules, tools, workflow and checks together.</td><td>This page adds the checks.</td></tr>
+<tr><td><strong>Hook</strong></td><td>When the work reaches a certain step, a program you chose runs automatically.</td><td>Every edit gets checked.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Try again</th><td><strong>Agent loop</strong></td><td>Do one step, look at the result, then decide the next step.</td><td>If a check fails, change it again.</td></tr>
+<tr><td><strong>Stop condition</strong></td><td>Agree in advance when to stop trying.</td><td>When everything passes, or after three edits.</td></tr>
+</tbody>
+</table>
+</div>
 
 ![The assistant may only edit notice.txt. After each edit, three items are checked automatically. If one fails, it edits again. When everything passes, it hands the draft to you. After three tries, it stops and explains.](../resources/diagrams/dinner-loop.en.png)
 
