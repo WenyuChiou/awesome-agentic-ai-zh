@@ -214,16 +214,17 @@ and read-only.
 |---|---|---|
 | B1 | `tracks/cli/A1-cli-intro.md` | Fix and undo a typo in the shopping list. Add reimbursement choices to the tracker. |
 | B2 | `tracks/cli/A2-cli-workflow.md` | Save rules for refunds and run a checking Skill. |
-| B3 | `stages/05-claude-code-ecosystem.md` | Preview and import two fictional statements. Optionally connect a read-only recipe folder. |
-| B4 | `tracks/cli/code-and-test.md` | Compare two months, including an unclassified expense. |
+| B3 | `stages/05-claude-code-ecosystem.md` | Preview and import two fictional statements. Optionally share only the same two mock statements over a read-only MCP connection. |
+| B4 | `tracks/cli/code-and-test.md` | Compare two months including an unclassified expense. Download checked items by month. Try correcting the deliberate error in `lab/index.html`. |
 | Shared by B and C | `stages/harness-and-loop.md` | Set limits and check the same import twice. |
 | Shared by B and C | `stages/review-and-trim.md` | Recheck after reclassifying a purchase. |
 | B5 | `tracks/cli/A3-cli-production.md` | Distinguish a duplicate from a second purchase. Back up and restore. |
 
 `scripts/test_ledger.py` checks the three offline kits in `examples/ledger/` against their
 sources and the lessons. Run `python scripts/smoke-ledger.py` with Playwright and Chromium
-to exercise the starter and five reference pages at five widths. The shopping-list warm-up
-and optional Git, Python and GitHub exercises still use `scripts/test_shopping_list.py`.
+to exercise the starter and five reference pages at five widths. It also checks the broken copy once per language.
+The shopping-list warm-up
+and optional Git, Python (`tracks/cli/shopping-list-lab.md`) and GitHub exercises still use `scripts/test_shopping_list.py`.
 B1 lists several coding agents. Readers only need one.
 
 **What is not tested:** no check runs a real coding agent, pushes to GitHub, or opens a PR. Whether each
@@ -249,7 +250,7 @@ optional and follows a Git check that works with any agent.
 
 | Area | Current evidence |
 |---|---|
-| B3 exercises | Read-only, confined recipe folder with an explicit inside/outside success condition; five questions before connecting; a table for choosing an extension |
+| B3 exercises | Read A.csv and B.csv in `demo/inbox` and check that `demo/private.txt` is denied. Review five questions before connecting. Choose an extension by task. |
 | 5.1–5.8 references | `CLAUDE.md`, MCP, Skills, Plugins, Subagents, Worktree, Agent loop, and Agent SDK, with current official links |
 | 5.3 Skills | [`examples/stage-5/tool-calling-tutor/`](../examples/stage-5/tool-calling-tutor/); the example keeps its own 05B hardening layer |
 | Commit check (shared page) | A two-line Git `pre-commit` file runs the tests; the reader breaks the program on purpose to see the commit refused |

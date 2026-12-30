@@ -1227,12 +1227,12 @@ def test_track_b_handoff_uses_real_files_and_a_check_that_has_failed(suffix: str
         assert stage.count(f'id="{target}"') == 1
     assert f"../examples/stage-5/tool-calling-tutor/README{suffix}.md" in stage
     checks = stage.split('id="track-a-check"', 1)[1].split('id="reference"', 1)[0]
-    assert f"](../tracks/cli/code-and-test{suffix}.md)" in checks and "diary.txt" in checks
+    assert f"](../tracks/cli/code-and-test{suffix}.md)" in checks and "private.txt" in checks
     assert f"](review-and-trim{suffix}.md)" in visible("stages/harness-and-loop").split("## ✅", 1)[1]
     assert f"](../tracks/cli/A3-cli-production{suffix}.md)" in visible("stages/review-and-trim").split("## ✅", 1)[1]
     # One tool is confined to one folder, and a file outside it proves the limit.
     files = stage.split('id="connect-recipes"', 1)[1].split('id="before-you-connect"', 1)[0]
-    assert all(item in files for item in ("--read-only", "--confine-roots", "diary.txt", "tomato-egg.txt"))
+    assert all(item in files for item in ("--read-only", "--confine-roots", "private.txt", "A.csv", "B.csv"))
     assert "mkdir -p" not in files and "-Force" not in files
 
     b5 = visible("tracks/cli/A3-cli-production")
@@ -2014,7 +2014,7 @@ def test_track_b_project_has_a_fresh_start_and_a_safe_handover(suffix: str) -> N
     card = next(line for line in lesson("tracks/cli/A2-cli-workflow").splitlines()
                 if line.startswith("- **") and "Skill" in line)
     assert recipe in card and when in card
-    b2 = lesson("tracks/cli/code-and-test")
+    b2 = lesson("tracks/cli/shopping-list-lab")
     install = f"](../../resources/first-python{suffix}.md#first-local-exercise)"
     steps = [b2.index(step) for step in (install, "git init\n", "git add .gitignore README.txt shopping.py test_shopping.py\n", 'git commit -m "Start"')]
     assert steps == sorted(steps)

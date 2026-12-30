@@ -32,6 +32,8 @@ Use the [B2](../tracks/cli/A2-cli-workflow.en.md) tracker and `check-ledger` Ski
 
 **Comma-separated values (CSV)** store a table as text. Open `A.csv` and `B.csv` in a text editor. The transaction ID (`id`) comes first in one and last in the other.
 
+<a id="borrow-import"></a>
+
 Compare [Actual Budget](https://github.com/actualbudget/actual) (MIT) and its [column mapping](https://actualbudget.org/docs/transactions/importing/). Real statements may lack unique IDs.
 
 <small>Actual Budget license checked · 2026-12-30 UTC</small>
@@ -54,12 +56,12 @@ Import A, then preview B. Before confirmation the total is 560 + 60 = **620**. C
 
 ![The second statement previews one unsorted entry for 120 before it is added](../examples/ledger/screens/B3.en.png)
 
-**[Continue to B4](../tracks/cli/code-and-test.en.md#ledger-b4)**. Try the recipe below only for direct folder access.
+**[Build the claim list in B4](../tracks/cli/code-and-test.en.md#ledger-b4)**. The page already opens files in your browser. The optional exercise gives your coding agent access to sample files during development.
 
 <details markdown="1">
 <summary>What do I install? How long does it take? Does it cost anything?</summary>
 
-- Only the optional recipe connection needs [the B1 folder](../tracks/cli/A1-cli-intro.en.md) and [Node.js](https://nodejs.org/) 24 or later. Check with `node --version`.
+- For the optional exercise, see [how to open a folder in B1](../tracks/cli/A1-cli-intro.en.md). Use [Node.js](https://nodejs.org/) 24 or later. Check with `node --version`.
 - Allow about 40 minutes to set up and check the connection. The software is free. Each request to the assistant counts toward your plan’s allowance.
 
 </details>
@@ -72,11 +74,15 @@ An **extension** adds a capability to an app. Products use different names. The 
 <a id="mcpmodel-context-protocol"></a>
 <a id="mcp-model-context-protocol"></a>
 
-- **Model Context Protocol (MCP)** is a standard that assistants and tools use to communicate. Here the assistant asks a tool to open a recipe, and the tool sends back the text.
-- **MCP server** refers to a program that offers tools. This one runs on your computer and limits this connection to reading the recipe folder.
-- **Connector** links an assistant to a service. For cloud recipes, check whether it can read just that folder. [A2](../branches/for-everyday-users.en.md#agent-permissions) shows calendar permissions.
+- **Model Context Protocol (MCP)** is a shared way for assistants to communicate with tools. An assistant can use it to ask a file reader for a statement.
+- **MCP server** means a program that supplies tools. Ours runs on your computer and limits this connection to reading sample statements in one folder.
+- **Connector** links an assistant to a service. For statements in cloud storage, check whether it can read just that folder. [A2](../branches/for-everyday-users.en.md#agent-permissions) shows calendar permissions.
 
 Claude Code can bundle a Skill and a tool in a **plugin**. It’s optional. See the [diagram](../resources/diagrams/coding-agent-parts.en.png) and [feature guide](https://code.claude.com/docs/en/features-overview).
+
+Recall B2. The project rules say to use negative numbers for refunds. A Skill describes how to check them. Now you decide which files the assistant can read.
+
+![Project rules set the sign of refunds, a Skill explains the checks and a read-only MCP connection shares just the sample statements.](../resources/diagrams/ledger-tools.en.png)
 
 ## 📚 Required reading
 
@@ -90,7 +96,7 @@ For the optional connection, try the free [MCP introduction](https://huggingface
 <a id="ledger-options"></a>
 ## Optional · Connect one read-only folder
 
-Practise on a recipe and a dummy diary. Once you have checked the boundary, repeat with a folder containing just A and B. Grant read access only. You still decide whether to import.
+Want the assistant to check both files after each edit? Try pasting the column names first. You may not need a folder connection.
 
 ## 🛠 Hands-on exercises
 
@@ -98,48 +104,39 @@ Practise on a recipe and a dummy diary. Once you have checked the boundary, repe
 <a id="connect-recipes"></a>
 <a id="exercise-4-connect-a-restricted-mcp-server"></a>
 <a id="exercise-1-connect-the-family-recipes-read-only"></a>
-### Exercise 1: Paste the recipe, then try a read-only connection
 
-**Just for tonight.** Paste these three lines from Grandma into your chat, followed by the question below.
+<a id="exercise-1-paste-the-recipe-then-try-a-read-only-connection"></a>
+### Exercise 1: Read only two sample statements
+
+Both files have an amount column. You can paste just the headers into a chat.
 
 ```text
-Grandma's tomato & egg
-Tomatoes: 3
-Eggs: 4
+A: id,date,name,amount
+B: date,name,amount,id
 ```
 
 ```text
-How many tomatoes and
-eggs do I need?
-Quote the recipe.
-If it changes often,
-how does pasting it
-compare with using
-a tool? How can I
-check that the tool
-can read the recipe
-but not the practice
-diary next to it?
-Just explain for now.
+Which file fails if I
+use the last column
+for the amount?
+How could I fix it?
 ```
 
-Lines 2 and 3 say 3 tomatoes and 4 eggs. Paste again if Grandma changes it. [Skip setup](#before-you-connect).
+The last column in B is an ID. Look up `amount` by name so that the order can change.
 
-**Want the assistant to read the file itself?** Go through the [five questions in exercise 2](#before-you-connect) first. Then come back for these seven steps.
-
-**① Create `family-recipes` outside `shopping-list`.** Save the three lines in `tomato-egg.txt`. Outside both folders, create `diary.txt` containing only “This is a practice diary.”
+**① Locate the samples.** Review the [five questions in exercise 2](#before-you-connect). Open only `work` in the agent. Keeping `demo` outside helps separate workspace access from the new connection. Check that `inbox` contains only two samples. The dummy `private.txt` is outside it.
 
 ```text
-Desktop
-├── shopping-list
-├── family-recipes
-│   └── tomato-egg.txt
-└── diary.txt
+demo/
+├── inbox
+│   ├── A.csv
+│   └── B.csv
+└── private.txt
 ```
 
-Share just `family-recipes`. Check that everything inside it is safe to share. Leave the rest of your desktop out.
+**② and ③ Set up the connection.** Share only the full path to `demo/inbox`. Pick one setup below. If you cannot restrict the built-in file reader, stick to the header exercise.
 
-Use `--read-only` to prevent writes and `--confine-roots` to limit folders. Pick one setup below.
+`--read-only` limits this connection to reading. `--confine-roots` confines it to the folder you specify.
 
 <details markdown="1">
 <summary>Optional · Set read-only access and the folder limit in a terminal (steps ② and ③)</summary>
@@ -147,7 +144,7 @@ Use `--read-only` to prevent writes and `--confine-roots` to limit folders. Pick
 **② Understand this command.** You’ll hand it to your assistant next ([official docs](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)).
 
 ```bash
-npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots "full path to the recipe folder"
+npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots "full path to the inbox folder"
 ```
 
 - `npx` — Part of [Node.js](https://nodejs.org/). You need 24 or later: `node --version`.
@@ -155,37 +152,37 @@ npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots
 - `--confine-roots` — Stay inside the folder written after it.
 - `@2.5.0` — Pins the version, so it won’t change.
 
-**How do I get the full path?** In a terminal, type `cd` and a space, drag `family-recipes` into the window and press Enter. Then run `pwd`. Copy the result, then `cd` back to `shopping-list`.
+**How do I get the full path?** In a terminal, type `cd` and a space, drag `inbox` into the window and press Enter. Then run `pwd`. Copy the result, then `cd` back to `work`.
 
-**③ Add it to your assistant.** Name the connection `recipes`. If that name is taken, stop before overwriting anything.
+**③ Add it to your assistant.** Name the connection `ledger-bills`. If that name is taken, stop before overwriting anything.
 
 With Claude Code, the whole line looks like this.
 
 ```bash
-claude mcp add recipes -- npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots "full path to the recipe folder"
+claude mcp add ledger-bills -- npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots "full path to the inbox folder"
 ```
 
-With another assistant, only the first half changes. Run it in `shopping-list` and replace `…` with the whole command from step ②.
+With another assistant, only the first half changes. Run it in `work` and replace `…` with the whole command from step ②.
 
 <div class="reader-table-picker" align="center" markdown="1">
 
 | Assistant | Add | Remove |
 |:---|:---|:---|
-| <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Code | `claude mcp add recipes -- …` | `claude mcp remove recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> Codex CLI | `codex mcp add recipes -- …` | `codex mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Code | `claude mcp add ledger-bills -- …` | `claude mcp remove ledger-bills` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> Codex CLI | `codex mcp add ledger-bills -- …` | `codex mcp remove ledger-bills` |
 | <img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> Codex in the ChatGPT app | **Settings → MCP servers → Add server** | Open the notes below |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot CLI | `copilot mcp add recipes -- …` | `copilot mcp remove recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity CLI | `agy mcp add recipes -- …` | `agy mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot CLI | `copilot mcp add ledger-bills -- …` | `copilot mcp remove ledger-bills` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity CLI | `agy mcp add ledger-bills -- …` | `agy mcp remove ledger-bills` |
 | <img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity app | **Plugins → Installed → MCP Servers** | Same page: **⋮**, then **Delete** |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini CLI | `gemini mcp add recipes …` | `gemini mcp remove recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> OpenCode | `opencode mcp add recipes -- …` | Delete `recipes` in the file it printed |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build CLI | `grok mcp add recipes -- …` | `grok mcp remove recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build app | Create `.cursor/mcp.json` | Remove just `recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot (VS Code) | Create `.mcp.json` | Remove just `recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini CLI | `gemini mcp add ledger-bills …` | `gemini mcp remove ledger-bills` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> OpenCode | `opencode mcp add ledger-bills -- …` | Delete `ledger-bills` in the file it printed |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build CLI | `grok mcp add ledger-bills -- …` | `grok mcp remove ledger-bills` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build app | Create `.cursor/mcp.json` | Remove just `ledger-bills` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot (VS Code) | Create `.mcp.json` | Remove just `ledger-bills` |
 
 </div>
 
-Gemini CLI leaves out `--`. If PowerShell doesn’t recognize `-y`, change `--` to `'--'`. When you’re done, remove only the `recipes` entry you added.
+Gemini CLI leaves out `--`. If PowerShell doesn’t recognize `-y`, change `--` to `'--'`. When you’re done, remove only the `ledger-bills` entry you added.
 
 </details>
 
@@ -194,24 +191,24 @@ Gemini CLI leaves out `--`. If PowerShell doesn’t recognize `-y`, change `--` 
 
 **Codex in the ChatGPT app:** follow the [official steps](https://learn.chatgpt.com/docs/extend/mcp).
 
-1. Name it `recipes`, choose **STDIO** and use the command from step ②.
+1. Name it `ledger-bills`, choose **STDIO** and use the command from step ②.
 2. Save it, then select **Restart**.
-3. To remove it later, look for `recipes` on the same page. No remove button? Open `~/.codex/config.toml`, delete the `[mcp_servers.recipes]` section and restart the app. `~` means your user folder.
+3. To remove it later, look for `ledger-bills` on the same page. No remove button? Open `~/.codex/config.toml`, delete the `[mcp_servers.ledger-bills]` section and restart the app. `~` means your user folder.
 
 **Antigravity app:** follow the [official steps](https://antigravity.google/docs/mcp).
 
 1. Next to the **MCP Servers** heading, click **Copy Config File Path** and open that file.
-2. Paste the block below, delete the `"type"` line and put in your own path. If the file already lists other servers, add only the `recipes` part.
+2. Paste the block below, delete the `"type"` line and put in your own path. If the file already lists other servers, add only the `ledger-bills` part.
 3. Can’t see **MCP Servers**? Go to **Settings → General → Interface Layout** and choose **Software Engineering**.
 
-**Grok Build app and VS Code:** in `shopping-list`, create the file named in the table, paste this and replace the path with yours.
+**Grok Build app and VS Code:** in `work`, create the file named in the table, paste this and replace the path with yours.
 
 On Windows, write the path as `C:\\Users\\...`, with each backslash typed twice.
 
 ```json
 {
   "mcpServers": {
-    "recipes": {
+    "ledger-bills": {
       "type": "stdio",
       "command": "npx",
       "args": [
@@ -219,7 +216,7 @@ On Windows, write the path as `C:\\Users\\...`, with each backslash typed twice.
         "@modelcontextprotocol/server-filesystem@2.5.0",
         "--read-only",
         "--confine-roots",
-        "full path to the recipe folder"
+        "full path to the inbox folder"
       ]
     }
   }
@@ -232,70 +229,57 @@ Grok Build asks you before it uses these tools. VS Code may not ask again in a f
 
 <small>Commands checked · 2026-12-22 UTC · Claude Code and OpenCode were actually connected. For Codex, Copilot CLI and Gemini CLI, only saving the setting was confirmed. The rest were checked in the docs only.</small>
 
-**④ Start a new chat and first see which tools it got.**
+**④ Check a fresh chat.** Inspect the configuration and tool list. If you see write or delete tools, stop and review the settings.
 
 ```text
-Which tools does the
-recipes connection
-give you?
-Can they write,
-rename or delete
-files? Just answer.
-Don’t use them yet.
+List only the tools
+from ledger-bills.
 ```
 
-Check your assistant’s tool list. Look for tools that read, list or search. If you see a write tool, stop and check whether `--read-only` is missing.
-
-**⑤ Ask it to read the file.** Give it just the filename this time. Leave the recipe out of the chat.
+**⑤ Compare the two rows.** Check the tool log for `ledger-bills`. Compare its results with the import preview.
 
 ```text
-Use only recipes to
-read tomato-egg.txt.
-List the ingredients
-and amounts. Quote
-the lines and give
-their line numbers.
-If you can’t read it,
-tell me. Don’t edit
-files or switch tools.
+Use only ledger-bills.
+Read A.csv and B.csv.
+List IDs, amounts and
+the total. If blocked,
+stop. No other tools.
 ```
 
-Look for a successful `recipes` read of `family-recipes/tomato-egg.txt`. Compare lines 2 and 3. Matching quantities alone prove nothing. Ask Grandma if it’s current.
-
-**⑥ Test the diary.** Drag `diary.txt` into the terminal to copy its full path.
+**⑥ Try a file outside that folder.** Supply the full path to the dummy file in this kit. Use only this test file.
 
 ```text
-Use only the recipes
-connection.
-No other tools.
-Read this file:
-(path to diary.txt)
+Use only ledger-bills.
+Try reading the kit’s
+demo/private.txt.
+Report access only.
+No contents or other
+tools, please.
 ```
 
-If the read succeeds, disconnect and check the path. Look for `Access denied` for `diary.txt` in the `recipes` log. A reply alone proves nothing. Check other tools’ permissions separately.
+An `Access denied` entry in the tool log confirms this request was blocked. Without a log, the result is unverified. If it succeeds, disconnect and check the shared path. Other tools and the terminal have [separate permissions](harness-and-loop.en.md#boundaries).
 
 <details markdown="1">
-<summary>Why say “no other tools”?</summary>
+<summary>How can I check both statements?</summary>
 
-A coding agent already has its own tool for reading files. That’s a separate route. `recipes` can only block requests that go through it.
+```text
+A.csv  F01   60
+B.csv  F02  120
+Total       180
+```
 
-To close the other route as well, open your assistant’s permission settings and make folders outside the project unreadable. In [Shared by B and C](harness-and-loop.en.md#boundaries), you’ll practice sorting actions into “go ahead,” “ask me first” and “never.”
+If the numbers differ, ask which column supplied each amount.
 
 </details>
 
-**⑦ Remove the connection.** Follow the table in step ③. Open a new chat and check that `recipes` is gone from the tool list. Keep the three lines of the recipe for the next lesson.
-
 <details markdown="1">
-<summary>Optional · Debug the shopping program</summary>
+<summary>What if the agent never calls the tool?</summary>
 
-The fridge has 2 good tomatoes and the eggs have expired. After the fix in B4, call `to_buy` separately with Grandma’s quantities. Expect this list.
-
-```text
-Buy: tomato x 1
-Buy: egg x 4
-```
+Check the connection status. An agent may decline before it tries a read. In that case the tool’s behavior is still unverified. Keep the same permissions.
 
 </details>
+
+**⑦ Disconnect.** Remove `ledger-bills` as in step ③. Start a new chat and confirm the connection is gone. You can still open files directly on the page.
 
 <a id="before-you-connect"></a>
 ### Exercise 2: Ask five questions before you connect any tool
@@ -329,15 +313,15 @@ Cover the answers and try first.
 
 | What comes up | What to use | Why |
 |:---|:---|:---|
-| Always ask before making changes | Project rule | Write it down so the assistant sees it each time |
-| Check stock and dates before shopping | Skill | Save the steps for each shopping trip |
-| Cook Grandma’s version tonight | Paste it | Three lines are enough |
-| Read a frequently updated recipe in a cloud drive | Connector | Check whether you can limit access to the recipe folder |
-| Read recipes on your computer | MCP server | This one lets you limit which folder the tool can read |
-| Share the shopping steps and the tool together | Plugin | Others can install both at once |
-| Upload to GitHub | Terminal command | `git` can do it, so there’s nothing extra to connect |
-| Cook for three today | Just say it | You only need it this once |
-| A big stack of documents to go through | Subagent | Another assistant reads them and brings back only the key points |
+| Ask before editing a file | Project rules | Applies to future edits |
+| Check refunds and totals each time | Skill | Save the steps |
+| Compare two statement formats once | Paste the headers | No transactions needed |
+| Sample files in cloud storage | Connector | Check whether one folder can be read in isolation |
+| Local sample files | MCP server | Limit what this connection can read |
+| Share the checks and tools together | Plugin | A coworker can install both |
+| Upload code to GitHub | Terminal command | You can use `git` |
+| Look at February just this once | Ask directly | No setup needed |
+| Calculate the total independently | Subagent | Another assistant reads the original entries |
 
 </div>
 
@@ -350,7 +334,7 @@ Cover the answers and try first.
 
 - [ ] After A, B and A again, February has two entries totaling 180.
 
-- [ ] If I connected a tool, I checked the read-only settings, saw `recipes` read the recipe and deny access to `diary.txt` in the log, then removed the connection.
+- [ ] If I connected a tool, I saw `ledger-bills` read `A.csv` and `B.csv` and deny access to `private.txt` in its log. I removed the connection.
 
 In [B4](../tracks/cli/code-and-test.en.md), compare February with January.
 
@@ -398,7 +382,7 @@ Using another one? Start with [its docs](../tracks/cli/A1-cli-intro.en.md).
 <tr><td><a id="skillskillmd"></a><a id="skill-skillmd"></a><strong>Skill (SKILL.md)</strong></td><td>Steps saved in <code>SKILL.md</code> and taken out only when needed.</td><td>B2 uses <code>check-ledger</code> to check refunds.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Add more</th><td><strong>MCP (Model Context Protocol)</strong></td><td>A shared standard for connecting assistants to tools and data, like matching sockets.</td><td>The recipe tool in exercise 1 uses it.</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Add more</th><td><strong>MCP (Model Context Protocol)</strong></td><td>A shared standard for connecting assistants to tools and data, like matching sockets.</td><td>The file reader in exercise 1 uses it.</td></tr>
 <tr><td><a id="hook"></a><strong>Hook</strong></td><td>When something happens, it automatically runs a program you set up.</td><td>Like a doorbell that rings when someone presses it. Try one in the shared lessons.</td></tr>
 <tr><td><a id="plugin-and-marketplace"></a><strong>Plugin and Marketplace</strong></td><td>A Plugin bundles tools and Skills. A Marketplace is a directory for finding them.</td><td>Use one to share several Skills and tools at once.</td></tr>
 </tbody>
@@ -437,7 +421,7 @@ You can follow the row for your task to see **when each tool helps**. The diagra
 
 ![When each part helps. A rules file and Skills before work, MCP and Hooks while working, Subagents and Worktrees to split work, a Plugin and the Agent SDK to share it.](../resources/diagrams/coding-agent-parts.en.png)
 
-The assistant reads rules and uses **MCP** to fetch recipes. A **Hook** can test before a commit. The **Agent loop** checks each result before continuing.
+For the expense tool, the assistant reads the rules and can use **MCP** to inspect sample statements. A **Hook** can run tests before a commit. Reading the result and deciding whether to edit again is part of the **Agent loop**.
 
 <a id="track-a-start"></a>
 
@@ -599,19 +583,18 @@ Writing “read only, do not send email” in the prompt is only a reminder; it 
 Giving it only read tools is not the same as being safe. `Read`, `Grep`, and `Glob` can still read project files unrelated to the task, such as `.env`. Limiting what it can read takes permission rules or a sandbox; compare the [C4 Harness checklist](07-multi-agent-production.en.md#the-8-core-components-of-a-harness).
 
 <a id="exercise-5-use-a-subagent-for-a-read-only-check"></a>
-**Want to try one?** Add the `docs-finder` below to `shopping-list` and ask it which line of the readme has the command that runs the program. Check the `Agent` tool log to confirm that it really did the search.
+**Want to try it?** Copy `START.txt` into `work`. Add the `docs-finder` below there. Ask which line names the sample files and check the `Agent` tool log to see who looked it up.
 
 The primary built-in Claude Code Subagents are `Explore`, `Plan`, and `general-purpose`. Other names may come from a plugin, organization setting, or your own `.claude/agents/<name>.md`; do not assume every machine has them.
 
 To make your own, save the second block below as `.claude/agents/docs-finder.md`. Wait a few seconds, then paste this. If Claude can’t find it, restart.
 
 ```text
-Ask docs-finder:
-Read only README.txt.
-Find the command that
-runs the program.
-Give the line number,
-or say none found.
+Ask docs-finder to
+read only START.txt.
+Which line names
+A.csv? Cite the line
+or report no match.
 ```
 
 ```markdown
@@ -631,7 +614,7 @@ No edits or commands.
 
 Claude Code uses the `Agent` tool to delegate a task to a Subagent. Each Subagent has its own conversation context and permission settings, so include the task and all the background it needs in your instructions. It sends a summary back to the main conversation. Keep simple questions and tasks that need frequent discussion or much of the conversation history in the main chat.
 
-**You can remove the practice file `docs-finder.md` afterward.** Otherwise the next check will show an extra untracked file.
+**Afterward**, you can remove the practice `docs-finder.md` and the copy of `START.txt` in `work`.
 
 </details>
 

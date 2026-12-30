@@ -9,11 +9,11 @@
 
 > <a href="../../stages/tools-and-skills.md">← Stage 3 工具與技能</a> · **路線 B · 用 Coding Agent** · [下一站：B2](A2-cli-workflow.md)
 
-在 [Stage 3](../../stages/tools-and-skills.md)，你請助手列過買菜清單。這次朋友把程式傳給你，從哪個檔案看起？
+月底報帳時，能不能勾幾筆費用，就下載一份明細？
 
-**程式開發助手（Coding Agent）** 能讀你開放的檔案、解釋程式，也能動手改。可以先拿買菜清單暖身，改一行再還原。接著，在記帳網頁加上你需要的功能。
+[Stage 3](../../stages/tools-and-skills.md) 談過怎麼用工具。路線 B 由你設計報帳網頁，**程式開發助手（Coding Agent）** 幫你改程式。做好後，不開 AI 也能用。想開發代理人再走 C。
 
-[下載練習包，跟著做](#practice-copy) · [第一次用，怎麼選助手？](#choose-cli) · [直接做記帳本](#ledger-b1)
+[做報帳工具](#ledger-b1) · [選助手](#choose-cli) · [買菜清單暖身](#practice-copy)
 
 ## 📌 學習目標
 
@@ -21,6 +21,8 @@
 - 先看懂它的建議，再讓它改一行。
 - 自己比對修改前後的內容。
 - 在記帳本加上報帳金額，核對兩個總數。
+
+![從勾選項目、處理退款、匯入帳單，到下載單月明細和請同事試用。](../../resources/diagrams/ledger-roadmap.png)
 
 ## 🚪 進入條件
 
@@ -158,9 +160,9 @@ README.txt 第 4 行
 
 [下載記帳練習包](../../examples/ledger/ledger.zip) · [從哪一版開始？](../../examples/ledger/README.md)
 
-回到 [Stage 0 的三餐](../../stages/00-foundations.md#expense-practice)。網頁已經算出你花了多少，可是出差回來，你還想知道能報多少。
+回到 [Stage 0 的三餐](../../stages/00-foundations.md#expense-practice)，哪些可以報帳？
 
-解壓縮後，用瀏覽器打開 `work/index.html`。可以試著新增、編輯、刪除一筆，再重新整理回到範例。接著用助手開啟 `work`，貼上這段。
+解壓後，用瀏覽器開 `work/index.html`。試著增刪一筆，重新整理就能重設。用助手只開 `work`。
 
 ```text
 請先說說你打算怎麼改。
@@ -171,7 +173,7 @@ README.txt 第 4 行
 請保留原來的功能。
 ```
 
-同意做法後，就可以請它改。重新打開網頁，勾早餐 80 元、午餐 130 元，私人晚餐 150 元不勾。取消午餐時，總額仍是 **360 元**，可報金額從 **210 元** 變成 **80 元**。
+確認做法後讓它改。重開網頁，勾早餐 80、午餐 130，晚餐 150 不勾。取消午餐，總額仍是 **360 元**，可報金額從 **210 元** 降為 **80 元**。
 
 ![勾選早餐和午餐後，總支出 360 元，其中 210 元可以報帳](../../examples/ledger/screens/B1.png)
 

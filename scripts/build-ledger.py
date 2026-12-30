@@ -41,17 +41,26 @@ def data(locale, step):
     return labels, meals
 
 
-def page(locale, step):
+def page(locale, step, *, lab=False):
     labels, meals = data(locale, step)
     stage = f"B{step}" if step else "start"
     code = text(SRC / "ledger.js")
     modules = ["import.js", "report.js", "backup.js"]
     extra = "\n".join(text(SRC / m) for m in modules[:max(0, step - 2)])
     script = code.replace("$extra", extra).replace("$meals", json.dumps(meals, ensure_ascii=False, indent=2))
+    if lab:
+        # The learner fixes this one faulty line in a separate, clearly marked copy.
+        correct = "const claims = now.filter(r => r.claim);"
+        if step != 4 or script.count(correct) != 1:
+            raise ValueError("The monthly filter in the B4 debugging exercise has changed")
+        script = script.replace(correct, correct.replace("now.filter", "rows.filter"))
     source = Template(text(SRC / "page.html")).substitute(
         labels, locale=locale, step=stage, hint=labels[stage], style=text(SRC / "ledger.css"),
         min=-9999999 if step >= 2 else 1, words=json.dumps(labels, ensure_ascii=False),
         code=script)
+    if lab:
+        source = source.replace('<main>', '<main><p id="labWarning">' + labels["labNote"] + '</p>')
+        source = source.replace('id="saveClaim"', 'id="saveClaim" hidden')
     # The earlier editions contain no hidden, already implemented later exercises.
     return re.sub(r"^(?:<!--|//) B(\d).*?\n(.*?)^(?:<!--|//) /B\1[^\n]*\n",
                   lambda match: match[2] if int(match[1]) <= step else "", source, flags=re.M | re.S)
@@ -69,6 +78,9 @@ def bundle(locale):
         "START.txt": text(SRC / f"start{LOCALES[locale]}.txt"),
         "check-ledger/SKILL.md": text(SRC / f"check{LOCALES[locale]}.txt"),
         "bills/A.csv": a, "bills/B.csv": b,
+        "demo/inbox/A.csv": a, "demo/inbox/B.csv": b,
+        "demo/private.txt": "Dummy file outside the shared folder.\n",
+        "lab/index.html": page(locale, 4, lab=True),
         "bills/another.csv": a.replace("F01", "F03"),
         "bills/missing.csv": b.replace("2026-02-05", "").replace("F02", "F04"),
     }

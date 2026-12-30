@@ -8,14 +8,14 @@
 
 <!-- freshness: canonical=tracks/cli/code-and-test.md; verified_on=2026-12-30; scope=licenses,project-status,availability; max_age_days=90 -->
 
-You spent 740 over two months. Did you spend less this month? Where did the money go?
+You spent 560 in January. How much can you claim? Instead of copying entries to a separate sheet every month, you could add a “Download claim list” button to your page.
 
 ## 📌 Learning goals
 
 - Connect imports, categories and calculations in a reusable workflow.
-- Find items on the chart that need your input.
+- List and download only the selected entries for the month.
 - Decide when the assistant should stop.
-- Check the chart against the entries.
+- Switch months and check both net spending and claims.
 
 <a id="-entry-conditions"></a>
 ## 🚪 Entry requirements
@@ -26,42 +26,52 @@ Continue with [B3](../../stages/05-claude-code-ecosystem.en.md#ledger-b3). Reloa
 
 <a id="ledger-b4"></a>
 
-## Build a repeatable monthly report
+## One statement, two totals
 
-A **workflow** sets the order. Preview a statement, confirm the import, then add up the entries. Recognize a shop? Categorize it. Otherwise count the amount and flag it. Draw these two paths and you have a **workflow graph**.
+**Net spending** is all expenses minus refunds. **Claims** include only checked items. Dinner still counts as spending when you pay for it yourself.
 
-```text
-Only edit index.html.
-Let me pick a month.
-Chart net spending by
-category. Compare it
-with last month.
-Include spending at
-unknown shops and
-flag those entries.
-Say when the previous
-month is missing.
-```
-
-![Food 60 plus unsorted 120 makes 180 in February, down 380 from January](../../examples/ledger/screens/B4.en.png)
-
-January was **560**, February **180**, a drop of **380**. If the report says 60, look for the missing 120. Change its category. The total should stay the same.
-
-### Would another assistant help?
-
-One agent is enough. For a second opinion, give a read-only agent the five entries and both sample bills. Only the first agent edits the page.
+Picking a file, previewing it, importing it and adding up each month is a **workflow**. Known merchants get a category. Others still count but wait for you to sort them. Draw these two paths and you have a **graph**.
 
 ```text
-Use the five January
-entries and the two
-February bills, A and
-B. Show the math and
-compare with the page.
-Say if you cannot see
-it. Do not edit files.
+Edit only index.html.
+Chart each month by
+category. Compare net
+spending to last month
+or flag missing data.
+Show unknown shops as
+unsorted. Count them.
+
+List checked items for
+that month by date,
+name and amount. Add a
+total and a text file
+download. If empty,
+show 0 and disable
+the download button.
 ```
 
-The **harness** limits access. Set the checker to read-only. Edit, check and decide whether to retry. That is a **loop**. Stop after three attempts. A **hook** can run an automatic check on an event such as saving a version.
+![January net spending is 560. Only breakfast at 80 and lunch at 130 are selected, so the downloaded list totals 210.](../../examples/ledger/screens/B4.en.png)
+
+Compare your own page with `B4/index.html`.
+
+1. Choose January and select “Download claim list.” The text file should contain only breakfast (80) and lunch (130), totaling **210**. Net spending is **560**.
+2. Switch to February. Neither item is selected. Claims are **0** and the download is disabled. Net spending is **180**, down **380** from January. If you see just 60, check for the unsorted 120.
+
+### Would a second opinion help?
+
+You can do the arithmetic yourself. To try two agents, let only the first edit a copy. Give the second the five original January entries and their checkbox states. Leave out the page totals.
+
+```text
+Use my entries only.
+List selected January
+items and add them up.
+Ask for missing data.
+Do not edit files.
+```
+
+![One assistant edits a copy, another adds up selected January entries independently. Compare both the items and the total of 210.](../../resources/diagrams/ledger-team.en.png)
+
+The **harness** controls what each agent can read or edit. Give the checker read-only access. If totals differ, find the first mismatched item, fix it and compare again. This cycle of acting, checking and deciding what to do next is a **loop**. Pause after three unsuccessful attempts. A **hook** can trigger a check automatically when a file is saved.
 
 <details markdown="1">
 <summary>Optional · How different tools divide the work</summary>
@@ -78,14 +88,14 @@ In the [Codex CLI](https://developers.openai.com/codex/cli/slash-commands/), `/g
 
 If the assistant tries to edit the source statements, should you let it? Continue to the [shared B and C lesson](../../stages/harness-and-loop.en.md).
 
-[See resources](#ledger-reading) or try the optional **Git** and Python lab.
+Browse the [resources](#ledger-reading) or try finding a mistake that is easy to miss.
 
 <a id="recipe-run"></a>
 
 <a id="ledger-options"></a>
 ## Optional · Check the code change yourself
 
-[Unpack a fresh copy](A1-cli-intro.en.md). Keep the original recipe. Fix line 4 of `README.txt` to say `python shopping.py`.
+What if the total looks wrong? The kit includes `lab/index.html`, a practice copy with a deliberate month mix-up.
 
 ## 🧩 Five core terms first
 
@@ -93,9 +103,9 @@ If the assistant tries to edit the source statements, should you let it? Continu
 <table align="center">
 <thead><tr><th scope="col">When you use it</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">How you use it here</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Find what is wrong</th><td><strong>Bug</strong></td><td>The program does what was written, but what was written isn’t what you want.</td><td>It counts the eggs but doesn’t look at the expiry date.</td></tr>
-<tr><td><strong>Test</strong></td><td>An exam with the questions and correct answers written in advance.</td><td>Four shopping questions. One command checks all the answers.</td></tr>
-<tr><td><strong>Red light, green light (fail/pass)</strong></td><td>One wrong answer means a red light. Only all correct means a green light.</td><td>Red at first, then green after the fix.</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Find what is wrong</th><td><strong>Bug</strong></td><td>The program does what was written, but what was written isn’t what you want.</td><td>January’s breakfast shows up in February.</td></tr>
+<tr><td><strong>Test</strong></td><td>An exam with the questions and correct answers written in advance.</td><td>Switch to February and expect 0 to claim.</td></tr>
+<tr><td><strong>Red light, green light (fail/pass)</strong></td><td>One wrong answer means a red light. Only all correct means a green light.</td><td>For this check, 210 fails and 0 passes.</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Keep a way back</th><td><strong>Git (version control)</strong></td><td>Like the save feature in a game.</td><td>Compare what changed, or go back to how things were.</td></tr>
@@ -110,205 +120,131 @@ For the optional lab.
 
 1. [Commit and compare versions in Git](../../resources/github-guide.en.md#share-changes). Find an earlier version.
 2. [Claude Code: let the assistant check its own work](https://code.claude.com/docs/en/best-practices). See why it helps to give any assistant tests.
-3. [Python: unittest](https://docs.python.org/3/library/unittest.html). Just look at the first example.
+3. [Python unittest](https://docs.python.org/3/library/unittest.html) goes with the [optional shopping list lab](shopping-list-lab.en.md#recipe-run) if you want automated tests.
 
 ## 🛠 Hands-on exercises
 
-Open your editor’s terminal, PowerShell on Windows or Terminal on macOS. Type `cd` and a space, drag in `shopping-list` and press Enter.
+Copy `lab/index.html` into a new empty folder. Open only that folder in your assistant. You can check all six steps in a browser. Git is optional.
 
 <details markdown="1">
-<summary>Need Python or Git?</summary>
+<summary>First time using Git?</summary>
 
-No Python or Git yet? See [how to install them](../../resources/first-python.en.md#first-local-exercise). If your computer only has `python3`, use it in place of `python`. Installed it with `uv`? Type `uv run python` instead.
+Here is the [setup guide](../../resources/first-python.en.md#first-local-exercise). In a terminal type `cd` and a space, drag in your new folder and press Enter. With `ls`, check that you see only `index.html`. If this is inside another project, stick to an ordinary backup.
 
 </details>
 
-Run `ls` first. You should see `shopping.py`.
-
-<a id="save-point"></a>
 <a id="exercise-1-save-first-then-edit"></a>
+<a id="save-point"></a>
+
 ### Exercise 1: Record the first version in Git
 
-Run this in your practice copy, then follow the steps below. Look for `4 files changed` after you commit.
+Keep the original `lab/index.html` so you can copy it again. If you use Git, the first commit should report `1 file changed`.
+
+<details markdown="1">
+<summary>How can I save the original version?</summary>
 
 ```bash
 git init
-```
-
-<details markdown="1">
-<summary>Stage and commit the four files</summary>
-
-Saving updates a file. A **commit** records a version in Git.
-
-```bash
-git add .gitignore README.txt shopping.py test_shopping.py
+git add index.html
 git commit -m "Start"
 ```
 
-If you see `Author identity unknown`, follow [these steps](../../resources/first-python.en.md#first-commit-author) to fill in your name, then run the last line again.
+If you see `Author identity unknown`, see [author setup](../../resources/first-python.en.md#first-commit-author).
 
 </details>
 
 <a id="red-light"></a>
-### Exercise 2: Run the tests and see a red light
 
-First run the program.
+<a id="exercise-2-run-the-tests-and-see-a-red-light"></a>
+### Exercise 2: Find the February mistake
 
-```bash
-python shopping.py
-```
-
-It says “You have enough. Nothing to buy.” Now let the tests check the answers.
-
-```bash
-python -m unittest
-```
-
-Only the expired food test should fail.
+Open the copy in a browser. Choose February. Both entries are unchecked but “Claim this month” still shows 210. Look at the dates on those two claims.
 
 <details markdown="1">
-<summary>How do I read the failure?</summary>
+<summary>Why is net spending still correct?</summary>
 
-The output is long. Look for these lines first.
-
-```text
-FAIL: test_3_expired
-- {}
-+ {'egg': 3} : Expired, so buy again
-FAILED (failures=1)
-```
-
-After `-` is the program’s answer. `{}` means buy nothing. After `+` is the correct answer: buy 3 eggs. One of the four questions is wrong, so the light is red.
+The February entries are 60 and 120. They add up to 180. Only the claim list includes January’s breakfast and lunch by mistake.
 
 </details>
 
 <a id="ask-why"></a>
+
 ### Exercise 3: Ask for the cause first, and don’t change anything yet
 
-[Make the assistant read-only](A1-cli-intro.en.md#permission-modes), then paste this.
+Try [read-only mode](A1-cli-intro.en.md#permission-modes) and trace both numbers.
 
 ```text
-Run this test. One
-question will fail:
-python -m unittest
-Then read shopping.py
-and test_shopping.py.
-Give the cause in one
-sentence. Then tell me
-your plan.
-Don't edit files yet.
+No February expenses
+are checked. Why can
+I still claim 210?
+Which two entries got
+included? How does the
+code pick a month?
+Do not edit yet.
 ```
-
-The code counts items but ignores expiry dates.
-
-If read-only mode blocks commands, paste the failure from exercise 2.
-
-<a id="fix-it"></a>
-### Exercise 4: Let it fix the program
-
-[Switch back to a mode that can edit files](A1-cli-intro.en.md#switch-mode), and paste this in the **same chat**. If switching starts a new chat, copy its last answer first and paste that in too.
-
-```text
-Please apply the fix.
-Edit only shopping.py.
-Keep tests unchanged.
-It must work for any
-food, not just "egg".
-Food is still fine on
-its expiry date.
-When you finish, run
-python -m unittest
-```
-
-All four tests should pass.
-
-When it wants to run a command, check that it is `python -m unittest` before you approve.
 
 <details markdown="1">
-<summary>How do I retry or undo a change?</summary>
+<summary>Does the explanation hold up?</summary>
 
-**Still failing?** Share the error. Try up to three times. `HEAD` points to the last commit. Check `git diff HEAD -- shopping.py`. Run this only to discard all changes to that file, including staged edits.
+Match the dates and amounts the agent identified to the untouched sample entries.
 
-```bash
-git restore --staged --worktree -- shopping.py
+</details>
+
+<a id="fix-it"></a>
+
+### Exercise 4: Let it fix the program
+
+Once you understand the cause, [allow edits](A1-cli-intro.en.md#switch-mode) to this page.
+
+```text
+Edit only index.html.
+List checked items
+from the chosen month
+only. Keep the data
+and net spending math
+unchanged.
 ```
+
+<details markdown="1">
+<summary>What if it just sets the total to 0?</summary>
+
+Switch back to January. Ask how the program now picks items for each month before trying again.
 
 </details>
 
 <a id="check-it"></a>
+
 ### Exercise 5: Check four things yourself
 
-**①** Run `python -m unittest`. Look for `OK`.
-
-Only `shopping.py` should change. The list should call for just 3 eggs.
+Reload and check two numbers per month. January net spending is **560** and claims are **210**. February net spending is **180** and claims are **0**. This lab checks totals only. The finished version also offers a download.
 
 <details markdown="1">
-<summary>Check files and output before committing</summary>
-
-**② Did it change only the right file?**
+<summary>What changed in Git?</summary>
 
 ```bash
-git status --short
+git diff -- index.html
 ```
 
-Expect only `shopping.py`. If the tests changed, review `git diff HEAD -- test_shopping.py`. Run this only if you want to discard **all edits to the test file**, including staged edits.
+Once you see that only the filter changed, you can save the new version.
 
 ```bash
-git restore --staged --worktree -- test_shopping.py
-```
-
-Check `git status --short` again. Once only `shopping.py` is listed, rerun the tests.
-
-**③ What changed?**
-
-```bash
-git diff HEAD -- shopping.py
-```
-
-In `shopping.py`, `-` marks old lines and `+` marks new ones. Would this work for an expired tomato too?
-
-**④ Is the list correct?** Run `python shopping.py`. You should see `Buy: egg x 3`.
-
-If all four checks pass, you can commit the fix.
-
-```bash
-git add shopping.py
-git commit -m "Rebuy expired food"
+git add index.html
+git commit -m "Fix monthly claims"
 ```
 
 </details>
 
 <a id="try-another"></a>
-### Exercise 6: Try another food, then undo it
 
-Open `shopping.py`, change the tomato’s expiry date to `2026-10-01`, save the file and run it again.
+<a id="exercise-6-try-another-food-then-undo-it"></a>
+### Exercise 6: Switch months and reset
 
-```text
-Buy: tomato x 2
-Buy: egg x 3
-```
-
-Undo the change. The list should show just 3 eggs.
+Choose February. Edit the February breakfast, tick the claim box and save. Claims should now be **60**. Net spending stays at 180. Switch to January and make sure claims are still 210.
 
 <details markdown="1">
-<summary>Undo the change or check why only eggs appeared</summary>
+<summary>How do I start over?</summary>
 
-**Only eggs?** The fix may work for “egg” and nothing else. Undo your date change with `git restore shopping.py`. Ask for a fix that works for any expired food, not just “egg.” Then repeat Exercise 5.
-
-When you’re done, undo the change with `git restore shopping.py`. Run the program again, and only `Buy: egg x 3` is left. Your fix is still there.
-
-</details>
-
-<details markdown="1">
-<summary>Optional | Add a question first, then change the program</summary>
-
-The recipe doesn’t say how many green onions you need. What should the shopping list do? The [checklist in Stage 3](../../stages/tools-and-skills.en.md#step-card) marks it “Needs confirmation.” This program can’t do that yet.
-
-Ask the assistant to **add a fifth question first**, saying that green onions should be marked “Needs confirmation.” Run the tests once and see the red light. Then ask it to change the program until all five questions are green.
-
-Writing the question before you change the program is called **test-driven development (TDD)**.
-
-When you’re done, run `git restore --staged --worktree -- shopping.py test_shopping.py`. The next stops all start from four questions.
+Reload to reset the selection and keep your code fix. To practice fixing the bug again, copy the file from `lab` into another empty folder.
 
 </details>
 
@@ -316,10 +252,8 @@ When you’re done, run `git restore --staged --worktree -- shopping.py test_sho
 
 ## 🙋 Unexpected test results?
 
-- **It says `Ran 0 tests`.** You may not be in the `shopping-list` folder.
-- **`python` isn’t found.** Try `python3`, `py` or `uv run python`.
-- **`git` isn’t found.** After you install it, close the terminal and open it again.
-- **The light is green from the start.** The files may already have been changed. Unzip a fresh copy.
+- Already see 0 for February? You might be looking at the completed `B4` page.
+- Still seeing 210? Check the path in the browser to see whether you opened the edited copy.
 
 <a id="ledger-reading"></a>
 

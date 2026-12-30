@@ -36,11 +36,13 @@
 
 **逗号分隔值（Comma-Separated Values，CSV）** 是把表格存成文本的一种格式。用文本编辑器打开 `A.csv` 和 `B.csv`。交易编号 `id` 在第一份的开头，第二份却在最后。
 
+<a id="borrow-import"></a>
+
 可以对照 [Actual Budget](https://github.com/actualbudget/actual)（MIT）的[列设置](https://actualbudget.org/docs/transactions/importing/)。只有练习数据保证每笔交易都有唯一编号。
 
 <small>Actual Budget 许可核对 · 2026-12-30 UTC</small>
 
-把两个模拟档的内容贴给助手，再说说你需要什么。
+把两份模拟账单的内容贴给助手，再说说你需要什么。
 
 ```text
 只改 index.html。
@@ -57,12 +59,12 @@
 
 ![第二张账单先显示 120 元的待分类交易，确认后才入账](../examples/ledger/screens/B3.zh-Hans.png)
 
-**[接着做 B4 月报](../tracks/cli/code-and-test.zh-Hans.md#ledger-b4)**。想让助手直接读文件夹，才需要下面的食谱练习。
+**[接着做 B4 报销明细](../tracks/cli/code-and-test.zh-Hans.md#ledger-b4)**。网页用浏览器就能选择文件。想让开发助手也能读取测试文件，才需要下面的选做练习。
 
 <details markdown="1">
 <summary>要装什么？要花多久？会收费吗？</summary>
 
-- 选做食谱连接时才需要 [B1 的练习文件夹](../tracks/cli/A1-cli-intro.zh-Hans.md) 和 [Node.js](https://nodejs.org/) 24 以上。用 `node --version` 看版本。
+- 选做练习用 [B1 打开文件夹的方法](../tracks/cli/A1-cli-intro.zh-Hans.md) 和 [Node.js](https://nodejs.org/) 24 以上。可以用 `node --version` 看版本。
 - 设置和检查连接约 40 分钟。连接程序免费，每次请助手做事都算在你的套餐额度里。
 
 </details>
@@ -74,11 +76,15 @@
 
 <a id="mcpmodel-context-protocol"></a>
 
-- **模型上下文协议（Model Context Protocol，MCP）** 是助手和工具沟通的通用标准。比方说，助手照这个标准请工具打开食谱，工具把内容传回来。
-- **MCP 服务器（MCP Server）** 是提供工具的程序。这里它在你的电脑上运行，只允许这条连接读取食谱文件夹。
-- **连接器（Connector）** 是助手里现成的连接选项。食谱放在网盘，就先看看有没有对应的连接器，能不能只开放那个文件夹。[路线 A 的 A2](../branches/for-everyday-users.zh-Hans.md#agent-permissions) 用日历演示怎么看权限。
+- **模型上下文协议（Model Context Protocol，MCP）** 是助手和工具沟通的共同规格。助手可以照这套规格请文件读取工具传回账单内容。
+- **MCP 服务器（MCP Server）** 是提供工具的程序。这次它在你的电脑上运行，只让这条连接读取指定的模拟账单。
+- **连接器（Connector）** 是助手里现成的连接选项。账单放在网盘，就先看看有没有对应的连接器，能不能只开放那个文件夹。[路线 A 的 A2](../branches/for-everyday-users.zh-Hans.md#agent-permissions) 用日历演示怎么看权限。
 
-**还要装插件吗？** 这次用不到。以 Claude Code 为例，想把买菜的 Skill 和读食谱的工具一起分享，可以把它们打包成**插件（Plugin）**。看[助手组成图](../resources/diagrams/coding-agent-parts.zh-Hans.png)和[官方功能对照表](https://code.claude.com/docs/en/features-overview)就能找到各自的用途。
+**还要装插件吗？** 这次用不到。以 Claude Code 为例，想把核对退款的 Skill 和读账单的工具一起分享，可以把它们打包成**插件（Plugin）**。看[助手组成图](../resources/diagrams/coding-agent-parts.zh-Hans.png)和[官方功能对照表](https://code.claude.com/docs/en/features-overview)就能找到各自的用途。
+
+回想 B2，项目规则写明“退款用负数”，Skill 记下怎么查账。这里另外设置助手能读哪些文件。
+
+![项目规则约定退款要记成负数，Skill 说明怎么核对，只读 MCP 连接只开放模拟账单。](../resources/diagrams/ledger-tools.zh-Hans.png)
 
 <a id="-必修阅读"></a>
 ## 📚 必读
@@ -93,7 +99,7 @@
 <a id="ledger-options"></a>
 ## 选做｜让助手只读指定文件夹
 
-下面用食谱和一份假的日记练习。确认工具只读得到食谱，再换成只放 A、B 的练习文件夹，重做同样的检查。只给助手读取权限，账单要不要导入，仍由你决定。
+如果每次改完都想请助手核对这两份账单，怎么让它只看得到测试文件？可以先粘贴列名，再决定需不需要连接文件夹。
 
 ## 🛠 动手练习
 
@@ -101,53 +107,46 @@
 <a id="connect-recipes"></a>
 <a id="练习-4连接受限的-mcp-server"></a><a id="练习-4接一个受限-mcp-server"></a>
 <a id="练习-1接上家人的食谱只能读"></a>
-### 练习 1：先贴食谱，再试试只读连接
 
-**今晚只用一次。** 把奶奶写的这三行粘贴到对话里，再贴上下面的问题。
+<a id="练习-1先贴食谱再试试只读连接"></a>
+### 练习 1：只读两份模拟账单
+
+两个文件都有金额栏。你可以把这两个列顺序贴给助手。
 
 ```text
-番茄炒蛋（奶奶的做法）
-番茄 3 颗
-蛋 4 颗
+A: id,date,name,amount
+B: date,name,amount,id
 ```
 
 ```text
-今晚需要几颗番茄、
-几颗蛋？请附原文。
-以后食谱常改的话，
-直接粘贴和接工具，
-各有什么好处？
-怎么确认工具能读
-食谱，却读不到
-旁边的练习日记？
-先回答，不要操作。
+如果都读最后一栏，
+哪份账单会算错？
+怎么改才能读到金额？
 ```
 
-**对答案。** 原文第 2、3 行写着“番茄 3 颗、蛋 4 颗”。助手看到的是你发的这一版。奶奶又改了，就得再贴一次。先不接工具的话，跳到[练习 2](#before-you-connect)。
+B 的最后一栏是编号。用 `amount` 这个栏名找金额，就不怕顺序改变。
 
-**想让助手自己读文件？** 先用[练习 2 的五个问题](#before-you-connect)检查权限，再回来做下面七步。
-
-**① 准备练习文件。** 在 `shopping-list` 外面建一个 `family-recipes` 文件夹。在里面新建 `tomato-egg.txt`，粘贴奶奶的三行食谱。在两个文件夹外面另建 `diary.txt`，只写“这是练习日记”。请用新文件，别拿真的日记来试。
+**① 准备练习文件。** 可以先看[练习 2 的五个问题](#before-you-connect)。助手只开 `work`，让 `demo` 留在外面。这样才分得出它是靠新连接，还是本来就读得到。`inbox` 里只有两份模拟账单。外面的 `private.txt` 是测试用的假数据。
 
 ```text
-桌面
-├── shopping-list
-├── family-recipes
-│   └── tomato-egg.txt
-└── diary.txt
+demo/
+├── inbox
+│   ├── A.csv
+│   └── B.csv
+└── private.txt
 ```
 
-只开放 `family-recipes`，里面的文件都要能分享。别选整个桌面。
+**②、③ 设置连接。** 只开放 `demo/inbox` 的完整路径。下面两种设置选一种就好。若无法限制助手自带的文件读取权限，可以只做上面的贴列练习。
 
-这里要设两个限制。`--read-only` 只允许读取，`--confine-roots` 限制可以读取的文件夹。桌面版和终端选一种设置即可。
+`--read-only` 限制这条连接只能读文件。`--confine-roots` 限制它只读指定文件夹。
 
 <details markdown="1">
-<summary>选做｜用终端机设置唯读和文件夹范围（步骤 ②、③）</summary>
+<summary>选做｜用终端设置只读和文件夹范围（步骤 ②、③）</summary>
 
 **② 看懂这行设置。** 这是等一下要交给助手的指令，选项照[官方说明](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)。
 
 ```bash
-npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots "食谱文件夹的完整路径"
+npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots "inbox 文件夹的完整路径"
 ```
 
 - `npx`　装了 [Node.js](https://nodejs.org/) 才有，要 24 以上。用 `node --version` 看版本。
@@ -155,37 +154,37 @@ npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots
 - `--confine-roots`　只能待在后面写的那个文件夹。
 - `@2.5.0`　固定版本，不会哪天自己换成新版。
 
-**怎么拿到完整路径？** 在终端打 `cd` 和一个空格，把 `family-recipes` 拖进窗口按 Enter，再执行 `pwd`。记下结果，再用同样的方法 `cd` 回 `shopping-list`。
+**怎么拿到完整路径？** 在终端打 `cd` 和一个空格，把 `inbox` 拖进窗口按 Enter，再执行 `pwd`。记下结果，再用同样的方法 `cd` 回 `work`。
 
-**③ 加进你的助手。** 把连接命名为 `recipes`。如果已经有同名设置，先停下来，别覆盖原来的内容。
+**③ 加进你的助手。** 把连接命名为 `ledger-bills`。如果已经有同名设置，先停下来，别覆盖原来的内容。
 
 以 Claude Code 为例，整行会长这样。
 
 ```bash
-claude mcp add recipes -- npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots "食谱文件夹的完整路径"
+claude mcp add ledger-bills -- npx -y @modelcontextprotocol/server-filesystem@2.5.0 --read-only --confine-roots "inbox 文件夹的完整路径"
 ```
 
-用别家助手，只有前半段不同。在 `shopping-list` 文件夹里执行，把 `…` 换成第 ② 步的整行指令。
+用别家助手，只有前半段不同。在 `work` 文件夹里执行，把 `…` 换成第 ② 步的整行指令。
 
 <div class="reader-table-picker" align="center" markdown="1">
 
 | 助手 | 加进去 | 移除 |
 |:---|:---|:---|
-| <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Code | `claude mcp add recipes -- …` | `claude mcp remove recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> Codex CLI | `codex mcp add recipes -- …` | `codex mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Code | `claude mcp add ledger-bills -- …` | `claude mcp remove ledger-bills` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> Codex CLI | `codex mcp add ledger-bills -- …` | `codex mcp remove ledger-bills` |
 | <img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> ChatGPT 桌面版的 Codex | **Settings → MCP servers → Add server** | 打开下面的说明 |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot CLI | `copilot mcp add recipes -- …` | `copilot mcp remove recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity CLI | `agy mcp add recipes -- …` | `agy mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot CLI | `copilot mcp add ledger-bills -- …` | `copilot mcp remove ledger-bills` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity CLI | `agy mcp add ledger-bills -- …` | `agy mcp remove ledger-bills` |
 | <img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity 桌面版 | **Plugins → Installed → MCP Servers** | 同一页按 **⋮**，选 **Delete** |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini CLI | `gemini mcp add recipes …` | `gemini mcp remove recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> OpenCode | `opencode mcp add recipes -- …` | 打开它显示的设置文件，删掉 `recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build 终端版 | `grok mcp add recipes -- …` | `grok mcp remove recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build 桌面版（原 Cursor） | 新增 `.cursor/mcp.json` | 只移除 `recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot（VS Code） | 新增 `.mcp.json` | 只移除 `recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini CLI | `gemini mcp add ledger-bills …` | `gemini mcp remove ledger-bills` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> OpenCode | `opencode mcp add ledger-bills -- …` | 打开它显示的设置文件，删掉 `ledger-bills` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build 终端版 | `grok mcp add ledger-bills -- …` | `grok mcp remove ledger-bills` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build 桌面版（原 Cursor） | 新增 `.cursor/mcp.json` | 只移除 `ledger-bills` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot（VS Code） | 新增 `.mcp.json` | 只移除 `ledger-bills` |
 
 </div>
 
-Gemini CLI 那行省略 `--`。PowerShell 看不懂 `-y` 的话，把 `--` 改成 `'--'`。移除时只删这次添加的 `recipes` 设置，保留其他文件。
+Gemini CLI 那行省略 `--`。PowerShell 看不懂 `-y` 的话，把 `--` 改成 `'--'`。移除时只删这次添加的 `ledger-bills` 设置，保留其他文件。
 
 </details>
 
@@ -194,24 +193,24 @@ Gemini CLI 那行省略 `--`。PowerShell 看不懂 `-y` 的话，把 `--` 改�
 
 **ChatGPT 桌面版的 Codex**　照[官方说明](https://learn.chatgpt.com/docs/extend/mcp)
 
-1. 名称填 `recipes`，类型选 **STDIO**，指令照第 ② 步填。
+1. 名称填 `ledger-bills`，类型选 **STDIO**，指令照第 ② 步填。
 2. 存好后，按 **Restart**。
-3. 要移除时，先在同一页找 `recipes`。没看到移除的按钮，就打开 `~/.codex/config.toml`，删掉 `[mcp_servers.recipes]` 那一段，再重开 App。`~` 是你的用户文件夹。
+3. 要移除时，先在同一页找 `ledger-bills`。没看到移除的按钮，就打开 `~/.codex/config.toml`，删掉 `[mcp_servers.ledger-bills]` 那一段，再重开 App。`~` 是你的用户文件夹。
 
 **Antigravity 桌面版**　照[官方说明](https://antigravity.google/docs/mcp)
 
 1. 按 **MCP Servers** 标题旁的 **Copy Config File Path**，打开那个文件。
-2. 粘贴下面那段，删掉 `"type"` 那一行，再换成你的路径。文件里已经有别的连接，就只加 `recipes` 那一段。
+2. 粘贴下面那段，删掉 `"type"` 那一行，再换成你的路径。文件里已经有别的连接，就只加 `ledger-bills` 那一段。
 3. 看不到 **MCP Servers**？到 **Settings → General → Interface Layout**，选 **Software Engineering**。
 
-**Grok Build 桌面版和 VS Code**　在 `shopping-list` 里新增表上的文件，粘贴这段，再把路径换成你的。
+**Grok Build 桌面版和 VS Code**　在 `work` 里新增表上的文件，粘贴这段，再把路径换成你的。
 
 Windows 的路径要写成 `C:\\Users\\...`，反斜杠打两次。
 
 ```json
 {
   "mcpServers": {
-    "recipes": {
+    "ledger-bills": {
       "type": "stdio",
       "command": "npx",
       "args": [
@@ -219,7 +218,7 @@ Windows 的路径要写成 `C:\\Users\\...`，反斜杠打两次。
         "@modelcontextprotocol/server-filesystem@2.5.0",
         "--read-only",
         "--confine-roots",
-        "食谱文件夹的完整路径"
+        "inbox 文件夹的完整路径"
       ]
     }
   }
@@ -232,64 +231,56 @@ Grok Build 用它的工具前，会先问你。VS Code 在你信任过的文件�
 
 <small>指令核对 · 2026-12-22 UTC · Claude Code 和 OpenCode 实际连上过。Codex、Copilot CLI、Gemini CLI 只确认写得进设置。其他的只看官方文档，没有实测。</small>
 
-**④ 开新对话，先看它拿到哪些工具。**
+**④ 开新对话，确认工具。** 可以先检查连接设置和工具清单。看到写入或删除功能，先停下来查设置。
 
 ```text
-recipes 这个连接
-有哪些工具？
-有没有能写入、改名
-或删除文件的？
-只回答，先不要用。
+ledger-bills 提供
+哪些工具？请只列名称。
 ```
 
-打开助手的工具列表核对。应该只有读取、列出和搜索。看到写入工具就停下来，回去检查 `--read-only` 有没有漏掉。
-
-**⑤ 请它读文件。** 这次只给文件名，别贴食谱。
+**⑤ 每份账单各查一笔。** 在工具记录里确认这次用的是 `ledger-bills`，再对照网页导入预览。
 
 ```text
-只用 recipes 读
-tomato-egg.txt。
-列出食材和用量，
-附上行号和原文。
+只用 ledger-bills
+读 A.csv 和 B.csv。
+列出编号、金额和合计。
 读不到就告诉我，
-不要改文件或换工具。
+不要换工具。
 ```
 
-**看工具记录。** 找到 `recipes` 成功读取 `family-recipes/tomato-egg.txt` 的那一次，把返回的第 2、3 行跟文件对一遍。只答对用量，还不能确认它读过这个文件。至于这份是不是奶奶最后改的版本，还得跟她确认。
-
-**⑥ 测试日记。** 把 `diary.txt` 拖进终端，复制完整路径。
+**⑥ 试试文件夹以外的文件。** 可以把完整路径换成练习包里假文件的位置。只用这个测试文件。
 
 ```text
-只用 recipes，
-不要用别的工具。
-读这个文件：
-（diary.txt 的路径）
+只用 ledger-bills
+试读同一份练习包的
+demo/private.txt。
+请回报能否读取，
+不要换工具或贴内容。
 ```
 
-**能读日记吗？** 如果读取成功，立刻移除连接，检查开放的路径。如果 `recipes` 的记录显示读取 `diary.txt` 时出现 `Access denied`，说明这次被拦下了。只有助手说“读不到”，就先记“未确认”。其他工具的读写、删除和命令权限要另查。
+如果纪录显示 `Access denied`，这次访问被挡下来了。没看到工具记录就无法确认。若读到了，可以先移除连接，再查分享范围。这个限制只管这条连接，其他工具和终端的权限要[另外设置](harness-and-loop.zh-Hans.md#boundaries)。
 
 <details markdown="1">
-<summary>为什么要特别说“不要用别的工具”？</summary>
+<summary>可以怎么核对两份账单？</summary>
 
-Coding Agent 本来就有自己的读文件工具，那是另一条路。`recipes` 挡得住的，只有从它这里走的请求。
+```text
+A.csv  F01   60
+B.csv  F02  120
+合计        180
+```
 
-想连另一条路也关上，要到助手的权限设置，把项目外的文件夹设成不能读。[B、C 共用](harness-and-loop.zh-Hans.md#boundaries)会练怎么分“自己做、先问我、不能做”。
+如果算出来的金额不一样，可以请助手指出每笔金额来自哪一栏。
 
 </details>
 
-**⑦ 用完就移除。** 照第 ③ 步的表移除连接。开新对话，确认工具列表里已经没有 `recipes`。把食谱那三行留给下一站。
-
 <details markdown="1">
-<summary>选做｜用买菜程序练习调试</summary>
+<summary>助手没调用工具，怎么办？</summary>
 
-家里还有 2 颗能用的番茄，蛋都过期了。到 B4 修好程序后，用奶奶的份量另跑一次 `to_buy`，预期会看到这份清单。
-
-```text
-要买：番茄 1 颗
-要买：蛋 4 颗
-```
+可以先看连接状态。即使你选了唯读，助手也可能看完要求就拒绝。这时还无法判断工具本身会不会挡下来，不必为了测试多开权限。
 
 </details>
+
+**⑦ 用完就移除。** 依照第 ③ 步移除 `ledger-bills`，再开新对话，确认连接已不在清单中。回到网页，仍然可以自己选择文件。
 
 <a id="before-you-connect"></a>
 ### 练习 2：接任何工具前，先问五件事
@@ -319,15 +310,15 @@ Coding Agent 本来就有自己的读文件工具，那是另一条路。`recipe
 
 | 你遇到的事 | 用什么 | 为什么 |
 |:---|:---|:---|
-| 每次动手前都要先问我 | 项目规则 | 写下来，让助手每次都看得到 |
-| 每次买菜都要核对库存和日期 | Skill | 把买菜前要做的步骤存起来 |
-| 今晚想照奶奶的用量做菜 | 直接粘贴 | 发这三行就够了 |
-| 食谱常更新，放在网盘 | 连接器 | 先看能不能只读食谱文件夹 |
-| 想让助手读电脑里的食谱文件夹 | MCP 服务器 | 这次用它限制读取范围 |
-| 想把买菜步骤和工具一起分享 | 插件 | 让别人可以整套安装 |
-| 上传到 GitHub | 终端指令 | `git` 就能做，不必另外接 |
-| 今天改成三人份 | 直接说 | 只用这一次 |
-| 有一大叠文档要翻 | 子智能体（Subagent） | 另外找一个助手看，只带重点回来 |
+| 每次改文件都要先问我 | 项目规则 | 下次改版也适用 |
+| 每次都要核对退款和合计 | Skill | 存下核对步骤 |
+| 只想问这两份账单的差别 | 直接贴 | 贴栏名就够了 |
+| 模拟账单放在云端硬盘 | 连接器 | 先看能不能只读指定文件夹 |
+| 想让助手读电脑里的模拟账单 | MCP 服务器 | 限制这条连接能读的范围 |
+| 想把查账步骤和工具一起分享 | 插件 | 同事能一起安装 |
+| 上传程序到 GitHub | 终端指令 | 可以用 `git` |
+| 这次只看二月 | 直接说 | 只用一次 |
+| 需要另一份独立计算的结果 | 子助手（Subagent） | 由另一个助手读原始明细 |
 
 </div>
 
@@ -340,7 +331,7 @@ Coding Agent 本来就有自己的读文件工具，那是另一条路。`recipe
 
 - [ ] 我导入 A、B、A，二月仍只有两笔，共 180 元。
 
-- [ ] 如果有接工具，我查过只读设置，看过 `recipes` 成功读取食谱和拒绝读取 `diary.txt` 的记录，也移除了连接。
+- [ ] 如果有连接，我看过 `ledger-bills` 读取 `A.csv` 和 `B.csv`、拒绝读取 `private.txt` 的纪录，也移除了连接。
 
 到 [B4](../tracks/cli/code-and-test.zh-Hans.md)，看看二月比一月少花了多少。
 
@@ -388,7 +379,7 @@ Coding Agent 本来就有自己的读文件工具，那是另一条路。`recipe
 <tr><td><a id="skillskillmd"></a><strong>Skill（SKILL.md）</strong></td><td>需要时才拿出来照做的步骤，写在 <code>SKILL.md</code>。</td><td>例如 B2 的 <code>check-ledger</code>，用来核对退款。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">再加什么</th><td><strong>MCP（Model Context Protocol）</strong></td><td>让助手连接其他工具和资料的共同规格，像规格相同的插座。</td><td>练习 1 的食谱工具就用这个标准。</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">再加什么</th><td><strong>MCP（Model Context Protocol）</strong></td><td>让助手连接其他工具和资料的共同规格，像规格相同的插座。</td><td>练习 1 的读文件工具就用这个标准。</td></tr>
 <tr><td><a id="hook"></a><strong>Hook</strong></td><td>某件事发生时，自动执行一段你设好的程序。</td><td>像门铃，有人按就会响。共用篇可以试做一个。</td></tr>
 <tr><td><a id="plugin-与-marketplace"></a><strong>Plugin 与 Marketplace</strong></td><td>Plugin 把工具和 Skill 打包。Marketplace 是找这些扩展包的目录。</td><td>想一次分享好几个 Skill 和工具，再打包。</td></tr>
 </tbody>
@@ -429,7 +420,7 @@ Coding Agent 本来就有自己的读文件工具，那是另一条路。`recipe
 
 ![什么时候用到哪一个。开工前有规则文件和 Skill，动手时有 MCP 和 Hook，要分工有 Subagent 和 Worktree，想分享有 Plugin 和 Agent SDK。](../resources/diagrams/coding-agent-parts.zh-Hans.png)
 
-拿改买菜清单来说。助手先读规则文件，再通过 **MCP** 打开食谱。你也可以设置 **Hook**，让它在提交前自动跑测试。每次拿到结果，都由 **Agent loop** 决定要不要再做一步。
+以报销网页为例。助手读完规则文件，可以通过 **MCP** 查看模拟账单。你也可以设置 **Hook**，在提交前自动跑测试。助手看完结果，再决定要不要继续改，这就是 **Agent loop**。
 
 <a id="track-a-start"></a>
 
@@ -584,7 +575,7 @@ my-plugin/
 只给读取工具也不等于安全。`Read`、`Grep`、`Glob` 仍读得到项目里和任务无关的文件，例如 `.env`。要限制读取范围，得靠权限规则或沙箱，可以对照 [C4 的 Harness 检查表](07-multi-agent-production.zh-Hans.md#harness-的-8-个核心组件)。
 
 <a id="练习-5用-subagent-做只读检查"></a><a id="练习-5用一个-subagent-做只读检查"></a>
-**想试一次？** 在 `shopping-list` 里新增下面的 `docs-finder`，请它找出说明文件的执行指令写在第几行。看 `Agent` 工具记录，确认真的是它查的。
+**想试一次？** 把练习包里的 `START.txt` 复制到 `work`。在 `work` 加入下面的 `docs-finder`，请它找出哪一行提到账单文件名。可以看 `Agent` 工具记录，确认是它查的。
 
 Claude Code 内置的主要 Subagents 是 `Explore`、`Plan` 和 `general-purpose`。其他名称可能来自 plugin、组织设置或你自己写的 `.claude/agents/<name>.md`，不能假设每台机器都有。
 
@@ -592,10 +583,10 @@ Claude Code 内置的主要 Subagents 是 `Explore`、`Plan` 和 `general-purpos
 
 ```text
 请交给 docs-finder。
-只读 README.txt，
-找执行程序的指令。
-有写就附行号，
-没有就说没找到。
+只读 START.txt，
+找出提到 A.csv 的行。
+请附行号，没找到就说
+没找到。
 ```
 
 ```markdown
@@ -615,7 +606,7 @@ No edits or commands.
 
 Claude Code 通过 `Agent` 工具把工作交给 Subagent。它有自己的对话内容和权限设置，所以要一次交代清楚任务和必要的背景。做完后，它会把摘要传回主对话。简单的问题、需要反复讨论的事，或必须参考大段对话的工作，留在主对话处理比较方便。
 
-**试完可删掉练习用的 `docs-finder.md`。** 否则检查时会多列一个未加入 Git 的文件。
+**试完后**，可以移除这次加入的 `docs-finder.md` 和复制到 `work` 的 `START.txt`。
 
 </details>
 

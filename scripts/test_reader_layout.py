@@ -463,7 +463,7 @@ def test_track_b_outcomes_and_copyable_rules(suffix: str) -> None:
         assert all(result in prose for result in results)
     # The optional Git lab must save a correct README, even when starting from a fresh kit.
     assert prose.index("`shoping.py`") < prose.rindex("`python shopping.py`")
-    setup = lesson("tracks/cli/code-and-test").split('id="recipe-run"', 1)[1].split("git init", 1)[0]
+    setup = lesson("tracks/cli/shopping-list-lab").split('id="recipe-run"', 1)[1].split("git init", 1)[0]
     assert "`README.txt`" in setup and "`python shopping.py`" in setup
 
     # The email Skill borrows tone, never past fees or permission to send. The optional B2 coding rule keeps the project safe.
@@ -590,7 +590,7 @@ def test_every_stop_keeps_the_seven_signposts() -> None:
     # Stage 0 shows the same signposts as pictures, so its titles carry no symbols.
     stops = [page for folder in ("stages", "tracks/cli") for page in (ROOT / folder).glob("*.md")
              if not page.name.startswith(("00-", "DESIGN"))]
-    assert len(stops) == 48
+    assert len(stops) == 51
     missing = {}
     for page in stops:
         titles = set(re.findall(r"^## (.)", page.read_text(encoding="utf-8"), re.M))

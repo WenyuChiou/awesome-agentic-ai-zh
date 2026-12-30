@@ -9,11 +9,11 @@
 
 > <a href="../../stages/tools-and-skills.zh-Hans.md">← Stage 3 工具与技能</a> · **路线 B · 用 Coding Agent** · [下一站：B2](A2-cli-workflow.zh-Hans.md)
 
-在 [Stage 3](../../stages/tools-and-skills.zh-Hans.md)，你请助手列过买菜清单。这次朋友把程序传给你，从哪个文件看起？
+月底报销时，能不能勾几笔费用，就下载一份明细？
 
-**编程助手（Coding Agent）** 能读你开放的文件、解释和修改程序。先用买菜清单练习修改和还原一行，再给记账网页加功能。
+[Stage 3](../../stages/tools-and-skills.zh-Hans.md) 讲了工具。B 路线用**编程助手（Coding Agent）** 做自己的报销网页。做完后，不开 AI 也能用。想开发智能体可以走 C。
 
-[下载练习包，跟着做](#practice-copy) · [第一次用，怎么选助手？](#choose-cli) · [直接做记账本](#ledger-b1)
+[做报销工具](#ledger-b1) · [选助手](#choose-cli) · [买菜清单热身](#practice-copy)
 
 ## 📌 学习目标
 
@@ -21,6 +21,8 @@
 - 先看懂它的建议，再让它改一行。
 - 自己比对修改前后的内容。
 - 在记账本加上报销金额，核对两个总数。
+
+![勾选费用、处理退款、导入账单、下载当月报销明细，再请同事试用。](../../resources/diagrams/ledger-roadmap.zh-Hans.png)
 
 ## 🚪 进入条件
 
@@ -159,9 +161,9 @@ README.txt 第 4 行
 
 [下载记账练习包](../../examples/ledger/ledger.zh-Hans.zip) · [从哪一版开始？](../../examples/ledger/README.zh-Hans.md)
 
-回到 [Stage 0 的三餐](../../stages/00-foundations.zh-Hans.md#expense-practice)。网页已经算出你花了多少，可是出差回来，你还想知道能报多少。
+[Stage 0 的三餐](../../stages/00-foundations.zh-Hans.md#expense-practice)，哪些可以报销？
 
-解压缩后，用浏览器打开 `work/index.html`。可以试着添加、编辑、删除一笔，再刷新回到示例。接着用助手打开 `work`，粘贴这段。
+解压后，用浏览器开 `work/index.html`。试着增删一笔，刷新即可重置。让助手只打开 `work`。
 
 ```text
 请先说说你打算怎么改。
@@ -172,7 +174,7 @@ README.txt 第 4 行
 请保留原来的功能。
 ```
 
-同意做法后，就可以请它改。重新打开网页，勾早餐 80 元、午餐 130 元，私人晚餐 150 元不勾。取消午餐时，总额仍是 **360 元**，可报金额从 **210 元** 变成 **80 元**。
+确认做法后让它改。重开网页，勾早餐 80、午餐 130，晚餐 150 不勾。取消午餐，总额仍是 **360 元**，可报金额从 **210 元** 降为 **80 元**。
 
 ![勾选早餐和午餐后，总支出 360 元，其中 210 元可以报销](../../examples/ledger/screens/B1.zh-Hans.png)
 

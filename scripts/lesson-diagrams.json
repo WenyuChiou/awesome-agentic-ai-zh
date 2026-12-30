@@ -1,4 +1,324 @@
 {
+ "ledger-roadmap": {
+  "zh-TW": {
+   "title": "用 Coding Agent 做自己的工具",
+   "sub": "從勾選報帳項目開始，做出同事也能用的網頁",
+   "steps": [
+    [
+     "選費用",
+     "勾選能報的項目"
+    ],
+    [
+     "訂規則",
+     "退款怎麼記"
+    ],
+    [
+     "讀帳單",
+     "先預覽再匯入"
+    ],
+    [
+     "做明細",
+     "列出當月報帳項目"
+    ],
+    [
+     "交給同事",
+     "試用與還原"
+    ]
+   ],
+   "result": "開發時請助手幫忙，做好後用瀏覽器就能開。"
+  },
+  "en": {
+   "title": "Build your own tool with a coding agent",
+   "sub": "Start with a checkbox. Finish with an app a coworker can use.",
+   "steps": [
+    [
+     "Select",
+     "Pick expenses"
+    ],
+    [
+     "Set rules",
+     "Record refunds"
+    ],
+    [
+     "Import",
+     "Preview a file"
+    ],
+    [
+     "Report",
+     "List claims<br>by month"
+    ],
+    [
+     "Share",
+     "Try it and<br>restore data"
+    ]
+   ],
+   "result": "Build with a coding agent. Run it in a browser."
+  },
+  "zh-Hans": {
+   "title": "用 Coding Agent 做自己的工具",
+   "sub": "从勾选报销项目开始，做出同事也能用的网页",
+   "steps": [
+    [
+     "选费用",
+     "勾选报销项目"
+    ],
+    [
+     "订规则",
+     "退款怎么记"
+    ],
+    [
+     "读账单",
+     "先预览再导入"
+    ],
+    [
+     "做明细",
+     "列出当月报销项目"
+    ],
+    [
+     "交给同事",
+     "试用与还原"
+    ]
+   ],
+   "result": "开发时请助手帮忙，做好后用浏览器就能开。"
+  }
+ },
+ "ledger-tools": {
+  "zh-TW": {
+   "title": "開發時，助手需要什麼？",
+   "sub": "用一份模擬帳單，分清三種用途",
+   "tools": [
+    [
+     "規則",
+     "要遵守什麼？",
+     "退款記成負數"
+    ],
+    [
+     "Skill",
+     "每次怎麼核對？",
+     "逐筆核對退款和合計"
+    ],
+    [
+     "MCP 連線",
+     "可以讀哪裡？",
+     "只讀指定的模擬帳單"
+    ]
+   ],
+   "result": "這三項用來協助開發。使用網頁時，可以直接選檔。"
+  },
+  "en": {
+   "title": "What does the coding agent need?",
+   "sub": "Three different jobs, using the same sample statement",
+   "tools": [
+    [
+     "Rules",
+     "What must hold?",
+     "Refunds are negative."
+    ],
+    [
+     "Skill",
+     "How do I check?",
+     "Check each refund<br>and the total."
+    ],
+    [
+     "MCP connection",
+     "What can it read?",
+     "Only the sample files<br>you shared."
+    ]
+   ],
+   "result": "The finished page can open files without an agent."
+  },
+  "zh-Hans": {
+   "title": "开发时，助手需要什么？",
+   "sub": "用一份模拟账单，分清三种用途",
+   "tools": [
+    [
+     "规则",
+     "要遵守什么？",
+     "退款记成负数"
+    ],
+    [
+     "Skill",
+     "每次怎么核对？",
+     "逐笔核对退款和合计"
+    ],
+    [
+     "MCP 连接",
+     "可以读哪里？",
+     "只读指定的模拟账单"
+    ]
+   ],
+   "result": "这三项用来协助开发。使用网页时，可以直接选择文件。"
+  }
+ },
+ "ledger-team": {
+  "zh-TW": {
+   "title": "誰來核對報帳明細？",
+   "sub": "一個助手改網頁副本，另一個只看一月的原始明細",
+   "jobs": [
+    [
+     "開發助手",
+     "修改網頁副本"
+    ],
+    [
+     "核對助手",
+     "只加總勾選的項目"
+    ]
+   ],
+   "results": [
+    [
+     "網頁顯示",
+     "可報 210 元"
+    ],
+    [
+     "核對結果",
+     "80 ＋ 130 元"
+    ]
+   ],
+   "you": [
+    "你來比對",
+    "金額和項目<br>都相同嗎？"
+   ],
+   "result": "兩邊對不起來，就回頭看哪一筆算錯了。"
+  },
+  "en": {
+   "title": "Who checks the claim list?",
+   "sub": "One agent edits a copy. Another checks the original entries.",
+   "jobs": [
+    [
+     "Builder",
+     "Edits a copy<br>of the page"
+    ],
+    [
+     "Checker",
+     "Adds selected<br>items only"
+    ]
+   ],
+   "results": [
+    [
+     "Page total",
+     "210 TWD"
+    ],
+    [
+     "Source entries",
+     "80 + 130 TWD"
+    ]
+   ],
+   "you": [
+    "You compare",
+    "Same items<br>and total?"
+   ],
+   "result": "If the totals differ, find the first item that disagrees."
+  },
+  "zh-Hans": {
+   "title": "谁来核对报销明细？",
+   "sub": "一个助手改网页副本，另一个只看一月的原始明细",
+   "jobs": [
+    [
+     "开发助手",
+     "修改网页副本"
+    ],
+    [
+     "核对助手",
+     "只合计勾选的项目"
+    ]
+   ],
+   "results": [
+    [
+     "网页显示",
+     "可报 210 元"
+    ],
+    [
+     "核对结果",
+     "80 ＋ 130 元"
+    ]
+   ],
+   "you": [
+    "你来比对",
+    "金额和项目<br>都相同吗？"
+   ],
+   "result": "两边对不起来，就回头看哪一笔算错了。"
+  }
+ },
+ "ledger-checks": {
+  "zh-TW": {
+   "title": "這個工具可以交給別人用了嗎？",
+   "sub": "同一份明細，換四個角度檢查",
+   "checks": [
+    [
+     "核對",
+     "這次算得對嗎？",
+     "一月可報 210 元"
+    ],
+    [
+     "測試",
+     "換個月份呢？",
+     "二月沒勾選，應為 0 元"
+    ],
+    [
+     "審查",
+     "有什麼沒想到？",
+     "請同事試著找出報帳明細"
+    ],
+    [
+     "評測",
+     "改版後還可靠嗎？",
+     "每版重跑同一組案例，比較結果"
+    ]
+   ]
+  },
+  "en": {
+   "title": "Is your tool ready to share?",
+   "sub": "Four questions about the same claim list",
+   "checks": [
+    [
+     "Verification",
+     "Is this total right?",
+     "January claims total 210."
+    ],
+    [
+     "Testing",
+     "What if I switch months?",
+     "Nothing selected in February<br>means a total of 0."
+    ],
+    [
+     "Review",
+     "What did I miss?",
+     "Can a coworker find<br>the claim list?"
+    ],
+    [
+     "Evaluation",
+     "Did the update help?",
+     "Run the same cases on each<br>version and compare."
+    ]
+   ]
+  },
+  "zh-Hans": {
+   "title": "这个工具可以交给别人用了吗？",
+   "sub": "同一份明细，换四个角度检查",
+   "checks": [
+    [
+     "核对",
+     "这次算得对吗？",
+     "一月可报 210 元"
+    ],
+    [
+     "测试",
+     "换个月份呢？",
+     "二月没勾选，应为 0 元"
+    ],
+    [
+     "审查",
+     "有什么没想到？",
+     "请同事试着找出报销明细"
+    ],
+    [
+     "评测",
+     "改版后还可靠吗？",
+     "每版重跑同一组案例，比较结果"
+    ]
+   ]
+  }
+ },
  "branch-decision-tree": {
   "zh-TW": {
    "title": "你想先試哪件事？",

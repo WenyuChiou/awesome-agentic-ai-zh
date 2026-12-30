@@ -1309,6 +1309,7 @@ body :is(.md-header, .md-tabs) {
 }
 
 /* Phones: keep the words readable and let the picture slide sideways. */
+.aaz-diagram__zoom { display: none; }
 .aaz-diagram__swipe { display: none; }
 @media screen and (max-width: 600px) {
   .md-typeset .aaz-diagram__image-link { overflow-x: auto; }
@@ -1316,6 +1317,38 @@ body :is(.md-header, .md-tabs) {
   .md-typeset .aaz-diagram__swipe {
     display: block;
     color: var(--md-default-fg-color--light);
+  }
+  /* Keep the default swipe view if the browser cannot toggle the zoom. */
+  @supports selector(:has(input:checked)) {
+    .md-typeset .aaz-diagram__zoom {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      min-height: 44px;
+      padding-inline: .7rem;
+      color: var(--md-typeset-a-color);
+      cursor: pointer;
+    }
+    .md-typeset .aaz-diagram__zoom input {
+      width: 1rem;
+      height: 1rem;
+      appearance: auto;
+      accent-color: currentColor;
+    }
+    .md-typeset .aaz-diagram__zoom:focus-within {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+    .md-typeset .aaz-diagram__image-link[href*="/diagrams/ledger-"] img { width: 100%; }
+    .md-typeset .aaz-diagram__image-link[href*="/diagrams/ledger-"] + .aaz-diagram__caption .aaz-diagram__swipe {
+      display: none;
+    }
+    .md-typeset .aaz-diagram__zoom:has(input:checked) + .aaz-diagram__image-link img {
+      width: 45rem;
+    }
+    .md-typeset .aaz-diagram__zoom:has(input:checked) ~ .aaz-diagram__caption .aaz-diagram__swipe {
+      display: block;
+    }
   }
 }
 .md-typeset .aaz-diagram__caption {

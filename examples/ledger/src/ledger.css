@@ -60,3 +60,9 @@ button:hover { filter:brightness(.94) }
   border-radius:8px; background:#e1ebe4; color:#25524f; min-height:44px; font-weight:650; margin:4px 0 }
 .pick input { position:absolute; inset:0; width:100%; margin:0; opacity:0; cursor:pointer }
 .pick:focus-within { outline:3px solid #ac552b; outline-offset:2px }
+
+.claimSheet { border-top:1px solid #d5d6c9; margin-top:14px; padding-top:14px }
+#claimLines { margin:0 0 12px; padding-left:1.2em; font-variant-numeric:tabular-nums }
+#claimLines:empty { display:none }
+#saveClaim:disabled { background:#e7e8df; color:#4e5753; cursor:default }
+#labWarning { padding:12px; border-left:4px solid #b36a43; background:#f8e8d7 }

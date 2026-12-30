@@ -17,7 +17,7 @@
 | [B1](../../tracks/cli/A1-cli-intro.md#ledger-b1) | `B1/index.html` | 勾早餐與午餐。花了 360，可報 210。 |
 | [B2](../../tracks/cli/A2-cli-workflow.md#ledger-b2) | `B2/index.html` | 買書 300、退款 −100。淨支出 560。 |
 | [B3](../../stages/05-claude-code-ecosystem.md#ledger-b3) | `B3/index.html` | 依序匯入 A、B、A。二月仍是 180。 |
-| [B4](../../tracks/cli/code-and-test.md#ledger-b4) | `B4/index.html` | 二月比一月少 380，還有一筆待分類。 |
+| [B4](../../tracks/cli/code-and-test.md#ledger-b4) | `B4/index.html` | 一月報帳明細合計 210。二月淨支出 180，可報 0。 |
 | [B5](../../tracks/cli/A3-cli-production.md#ledger-b5) | `B5/index.html` | 再記一筆早餐，從備份還原後二月是 240。 |
 
 ## 練習資料怎麼用？
@@ -25,6 +25,8 @@
 - `bills/A.csv` 和 `B.csv` 欄位順序不同。練習只支援這兩種格式、整數金額、沒有引號或逗號的項目名稱。每筆交易的編號在練習包內唯一。
 - `another.csv` 是另一筆早餐。`missing.csv` 故意少了日期。
 - `check-ledger/SKILL.md` 給助手核對用。開啟網頁不會啟動助手。
+- B3 選做時，只讓 `ledger-bills` 讀取 `demo/inbox` 裡的兩份模擬帳單。用 `demo/private.txt` 確認這條連線拒絕讀取外面的測試檔。其他工具的權限要另外查。
+- B4 的 `lab/index.html` 故意把一月的報帳項目算進二月。可以複製一份練習修正，再跟 `B4/index.html` 對照。
 
 ## 想改進這份開源範例？
 

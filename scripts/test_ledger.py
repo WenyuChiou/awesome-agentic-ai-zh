@@ -26,12 +26,18 @@ def test_shipped_kit_matches_sources_and_the_five_chapters(locale, suffix):
     guide = (KIT / f"README{suffix}.md").read_text(encoding="utf-8")
     assert f"]({path.name})" in guide
     with ZipFile(path) as kit, ZipFile(BytesIO(build.bundle(locale))) as expected:
-        assert len(kit.namelist()) == len(set(kit.namelist())) == 13
+        assert len(kit.namelist()) == len(set(kit.namelist())) == 17
         assert set(kit.namelist()) == set(expected.namelist())
         for name in expected.namelist():
             assert name.startswith("ledger/") and ".." not in Path(name).parts
             assert kit.read(name) == expected.read(name), name
         assert kit.read("ledger/check-ledger/SKILL.md").startswith(b"---\nname: check-ledger\n")
+        for bill in ("A.csv", "B.csv"):
+            assert kit.read("ledger/demo/inbox/" + bill) == kit.read("ledger/bills/" + bill)
+        assert {p.split("/")[-1] for p in kit.namelist() if "/inbox/" in p} == {"A.csv", "B.csv"}
+        assert kit.read("ledger/demo/private.txt").strip()
+        lab = kit.read("ledger/lab/index.html").decode()
+        assert "const claims = rows.filter(r => r.claim);" in lab and 'id="labWarning"' in lab
         for i, chapter in enumerate((None,) + CHAPTERS):
             folder = f"B{i}" if i else "work"
             page = kit.read(f"ledger/{folder}/index.html").decode()
@@ -40,6 +46,9 @@ def test_shipped_kit_matches_sources_and_the_five_chapters(locale, suffix):
             assert not re.search(r'<(?:script|img|link)\b[^>]*(?:src|href)=', page)
             for step, control in enumerate(("claims", "category", "csv", "chart", "download"), 1):
                 assert (f'id="{control}"' in page) == (step <= i)
+            assert ('id="monthlyClaim"' in page) == (i >= 4)
+            if i >= 4:
+                assert 'now.filter(r => r.claim)' in page and 'id="labWarning"' not in page
             if not chapter:
                 continue
             lesson = (ROOT / f"{chapter}{suffix}.md").read_text(encoding="utf-8")
@@ -71,6 +80,19 @@ def test_statement_identity_and_totals_survive_the_month_boundary(locale):
         assert expected == {r["id"]: (r["date"], r["name"], int(r["amount"])) for r in (first, second)}
         assert sum(x[2] for x in expected.values()) == 180
         assert 180 + int(another["amount"]) == 240
+
+
+@pytest.mark.parametrize("locale,suffix", build.LOCALES.items())
+def test_b3_navigation_keeps_mcp_on_the_same_sample_bills(locale, suffix):
+    home = (ROOT / f"README{suffix}.md").read_text(encoding="utf-8")
+    line, = [row for row in home.splitlines() if "<strong>B3</strong>" in row]
+    assert f'href="{CHAPTERS[2]}{suffix}.md"' in line and "<strong>MCP</strong>" in line
+    assert "CSV" in line and "Model Context Protocol" in line
+    term, stale = {"zh-TW": ("帳單", "食譜"), "zh-Hans": ("账单", "食谱"), "en": ("statement", "recipe")}[locale]
+    assert term in line.lower() and stale not in line.lower()
+    with ZipFile(KIT / f"ledger{suffix}.zip") as kit:
+        for name in ("A.csv", "B.csv"):
+            assert kit.read(f"ledger/demo/inbox/{name}") == kit.read(f"ledger/bills/{name}")
 
 
 # Readers may have bookmarked the old titles even though the lesson numbers moved.
@@ -147,7 +169,7 @@ def test_review_skill_covers_before_and_after_restore(suffix):
 @pytest.mark.parametrize("suffix", build.LOCALES.values())
 def test_track_b_copyable_prompts_fit_eleven_full_width_characters(suffix):
     """DESIGN limits prompts to 11 full-width characters (22 ASCII columns)."""
-    for chapter in (*CHAPTERS, "stages/harness-and-loop", "stages/review-and-trim"):
+    for chapter in (*CHAPTERS, "tracks/cli/shopping-list-lab", "stages/harness-and-loop", "stages/review-and-trim"):
         path = ROOT / f"{chapter}{suffix}.md"
         blocks = re.findall(r"```(?:text|markdown)\n(.*?)\n```", path.read_text(encoding="utf-8"), re.S)
         assert blocks, path
@@ -176,12 +198,18 @@ def test_reference_license_has_a_visible_scoped_date(chapter, project, license_i
         dates.add(date[1])
         if project == "Firefly III":
             assert f"verified_on={date[1]}; scope=firefly-iii-license;" in text
+            note = {"": "傳染性開源", ".zh-Hans": "传染性开源", ".en": "copyleft"}[suffix]
+            assert note in after_link[0]
     assert len(dates) == 1
 
 
 @pytest.mark.parametrize("suffix", build.LOCALES.values())
 def test_optional_exercises_explain_the_result_before_any_steps_are_folded(suffix):
-    for stem, numbers, prompted in ((CHAPTERS[3], range(1, 7), (3, 4)), (CHAPTERS[4], (3, 4, 7), (3, 4))):
+    for stem, numbers, prompted in (
+        (CHAPTERS[3], range(1, 7), (3, 4)),
+        ("tracks/cli/shopping-list-lab", range(1, 7), (3, 4)),
+        (CHAPTERS[4], (3, 4, 7), (3, 4)),
+    ):
         text = (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
         exercises = text.split("## 🛠", 1)[1].split("\n### ")
         for number in numbers:
@@ -191,6 +219,8 @@ def test_optional_exercises_explain_the_result_before_any_steps_are_folded(suffi
             if number in prompted:
                 assert "```text\n" in intro and "```" in intro.split("```text\n", 1)[1]
             if stem == CHAPTERS[3] and number == 1:
+                assert "1 file changed" in intro
+            if stem == "tracks/cli/shopping-list-lab" and number == 1:
                 assert "4 files changed" in intro
 
 
@@ -202,3 +232,9 @@ def test_shared_reading_links_explain_what_to_look_for(suffix):
         links = re.findall(r"^\d+\. \[.+?\]\([^)]+\)(.*)$", reading, re.M)
         assert len(links) == expected and all(note.strip() for note in links)
         assert "<details" not in reading
+
+
+def test_simplified_chinese_ledger_uses_clear_file_terms():
+    for stem in ("README", CHAPTERS[2], "examples/ledger/README"):
+        text = (ROOT / f"{stem}.zh-Hans.md").read_text(encoding="utf-8")
+        assert not re.search(r"测试档|读档|模拟档|练习档", text), stem
