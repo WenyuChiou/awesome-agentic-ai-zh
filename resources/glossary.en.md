@@ -527,9 +527,9 @@ A **Frontier Model** is among the most capable models of its time. Check the ID,
 
 ### Agent Production Engineering
 
-**Agent Production Engineering** is this roadmap's umbrella name for making an Agent dependable, safe, and observable over time. It brings Harnesses, Loops, Workflow Graphs, Evals, Guardrails, cost, recovery, and human approval into one chapter.
+**Agent Production Engineering** is this roadmap's name for making an Agent dependable, safe and observable. It covers Harnesses, Loops, Workflow Graphs, Evals, Guardrails, cost, recovery, and human approval.
 
-The learning order is [C1 Agent Loop](../stages/03-tool-use-and-hello-agent.en.md) → [C3 Workflow Graph / Agent Framework](../stages/04-agent-frameworks.en.md) → [Harness and Loop, shared by B and C](../stages/harness-and-loop.en.md) → [C4 Agent Production Engineering](../stages/07-multi-agent-production.en.md). Prompt, Context, Harness, Loop and Graph work together. They are not five layers.
+The learning order is [C1 Agent Loop](../stages/03-tool-use-and-hello-agent.en.md) → [C2 RAG and Memory](../stages/06-memory-rag.en.md) → [C3 Workflow Graph / Agent Framework](../stages/04-agent-frameworks.en.md) → [Harness and Loop, shared by B and C](../stages/harness-and-loop.en.md) → [C4 Agent Production Engineering](../stages/07-multi-agent-production.en.md). Prompt, Context, Harness, Loop and Graph work together. They are not five layers.
 
 ### Agent Harness
 

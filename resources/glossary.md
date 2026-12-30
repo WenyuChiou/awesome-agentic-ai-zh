@@ -542,7 +542,7 @@
 
 **Agent Production Engineering** 是本學習地圖對「讓 Agent 可以長期、安全、可觀察地運作」的上位名稱。它把 Harness、Loop、Workflow Graph、Eval、Guardrails、成本、復原與人工核准放在同一章討論。
 
-學習順序是 [C1 的 Agent Loop](../stages/03-tool-use-and-hello-agent.md) → [C3 的 Workflow Graph／Agent Framework](../stages/04-agent-frameworks.md) → [B、C 共用的 Harness 與 Loop](../stages/harness-and-loop.md) → [C4 的 Agent Production Engineering](../stages/07-multi-agent-production.md)。Prompt、Context、Harness、Loop、Graph 會一起工作；它們不是五層，也不會互相取代。
+學習順序是 [C1 的 Agent Loop](../stages/03-tool-use-and-hello-agent.md) → [C2 的 RAG 與 Memory](../stages/06-memory-rag.md) → [C3 的 Workflow Graph／Agent Framework](../stages/04-agent-frameworks.md) → [B、C 共用的 Harness 與 Loop](../stages/harness-and-loop.md) → [C4 的 Agent Production Engineering](../stages/07-multi-agent-production.md)。Prompt、Context、Harness、Loop、Graph 會一起工作；它們不是五層，也不會互相取代。
 
 <a id="agent-harness執行工作台"></a>
 ### Harness（執行架構）

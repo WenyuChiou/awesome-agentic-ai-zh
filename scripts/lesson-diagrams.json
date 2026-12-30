@@ -479,9 +479,9 @@
   "en": {
    "title": "From a weather lookup to a shared trip helper",
    "sub": "One helper. It learns more at each station",
-   "steps": [["C1", "Check it", "Weather tool<br>and a loop"], ["C2", "Read notices", "Find facts,<br>keep tastes"], ["C3", "Follow a plan", "List the steps,<br>ask you first"], ["B + C", "Check itself", "Fix mistakes,<br>three tries"], ["C4", "Share it", "Test questions<br>and records"]],
+   "steps": [["C1", "Look it up", "Weather tool<br>and a loop"], ["C2", "Read notices", "Find facts,<br>save likes"], ["C3", "Follow a plan", "List the steps,<br>ask you first"], ["B + C", "Check itself", "Fix mistakes,<br>three tries"], ["C4", "Share it", "Test questions<br>and records"]],
    "checkTitle": "Each station fixes a new problem",
-   "checks": "No weather data → Too many notices → Missed steps → Missing details → New asks"
+   "checks": "No weather → Too many notices → Missed steps → Lost details → New questions"
   },
   "zh-Hans": {
    "title": "从查天气，到朋友也能用的出游小助手",
