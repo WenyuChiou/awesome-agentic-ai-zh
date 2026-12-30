@@ -1428,3 +1428,14 @@ def test_ledger_opens_the_project_not_the_optional_programming_labs(locale):
     assert 'class="aaz-fold aaz-fold--3"' not in result
     states = re.findall(r'<details class="aaz-fold aaz-fold--2"( open)?>', result)
     assert states == [" open", " open", "", " open", " open"]
+
+
+def test_a_lesson_tool_needs_no_theme_but_its_links_must_work(tmp_path: Path) -> None:
+    site = _good_site(tmp_path)
+    tool = site / "examples" / "dinner" / "B1" / "index.html"
+    tool.parent.mkdir(parents=True)
+    tool.write_text('<html lang="zh-TW"><body><a href="#top">Top</a></body></html>', encoding="utf-8")
+    assert audit.audit_site(site, base_path="/docs/", site_url=SITE_URL) == []
+    tool.write_text('<html lang="en"><body><a href="missing.html">Missing</a></body></html>', encoding="utf-8")
+    problems = "\n".join(audit.audit_site(site, base_path="/docs/", site_url=SITE_URL))
+    assert "html lang='en'" in problems and "broken rendered target 'missing.html'" in problems

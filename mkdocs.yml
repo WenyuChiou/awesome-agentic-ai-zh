@@ -28,6 +28,7 @@ exclude_docs: |
   *.sh
   # The template and sample storefronts are offline files, outside the course pages.
   examples/ledger/src/**
+  examples/dinner/src/**
   examples/capstone/quotation-review/materials/**/*.html
   examples/capstone/quotation-review/materials/workbooks.mjs
 
