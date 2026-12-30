@@ -62,10 +62,14 @@ def files(locale):
         "LICENSE": text(ROOT / "LICENSE"),
         "B1/plan.txt": src("plan.txt"),
         "B1/index.html": page(locale, 1),
-        "B2/index.html": page(locale, 2),
-        "B2/AGENTS.md": src("rules.md"),
-        "B2/check-dinner/SKILL.md": src("SKILL.md"),
-        "B3/index.html": page(locale, 3),
+        # Whoever joins halfway copies one folder, so each one also holds what came before.
+        **{f"B{step}/{name}": body for step in (2, 3) for name, body in {
+            "index.html": page(locale, step),
+            "plan.txt": src("plan.txt"),
+            "AGENTS.md": src("rules.md"),
+            "CLAUDE.md": "@AGENTS.md\n",
+            "check-dinner/SKILL.md": src("SKILL.md"),
+        }.items()},
         "B3/replies.csv": replies,
         "B4/flow.md": src("flow.md"),
         "B4/notice.txt": src("notice.txt"),
@@ -91,7 +95,7 @@ def outputs(locale):
     packed = io.BytesIO()
     with ZipFile(packed, "w") as archive:
         for name, body in content.items():
-            entry = ZipInfo(f"dinner/{name}", (2026, 1, 1, 0, 0, 0))
+            entry = ZipInfo(f"dinner-pack/{name}", (2026, 1, 1, 0, 0, 0))
             entry.compress_type, entry.external_attr = ZIP_DEFLATED, 0o644 << 16
             # Excel only reads Chinese correctly when a CSV starts with a byte order mark.
             archive.writestr(entry, body.encode("utf-8-sig" if name.endswith(".csv") else "utf-8"))

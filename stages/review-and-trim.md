@@ -6,9 +6,9 @@
 
 <!-- freshness: canonical=stages/review-and-trim.md; verified_on=2026-12-22; scope=agent-review,instruction-files,model-upgrades,licenses,pricing; max_age_days=90 -->
 
-**路線 B**　上一頁的 `check.py` 只看通知的前三行。如果前三行寫週六，下面的通知卻寫成週日，它會發現嗎？
+**路線 B**　上一頁的 `check.py` 只看通知的前三行。寫給朋友的那段寫錯了，它會發現嗎？
 
-**先自己試一次。** 把 `notice.txt` 內文的「週六」改成「週日」，前三行不動，再執行 `python check.py`。它還是說「全部通過」。
+**先自己試一次。** 打開 `loop` 的 `notice.txt`，看下面那段。還寫著週日的話，它已經漏掉一個錯了。已經改好的話，自己把那段的「週六」改成「週日」，再跑一次檢查。前三行沒動，它還是說「全部通過」。
 
 自動檢查只查得到你寫進去的項目。其他的，可以請另一個助手看。開一個新的唯讀對話，貼上這段。
 

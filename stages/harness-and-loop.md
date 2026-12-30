@@ -6,7 +6,7 @@
 
 <!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-23; scope=hooks,licenses,project-status; max_age_days=90 -->
 
-流程會跑了，可是它做完，你還得自己看一遍。看到錯，又要叫它改，改完再看。這樣還是離不開電腦前。
+流程會跑了，可是它做完，你還得自己看一遍。看到錯，又要叫它改，改完再看。
 
 這一頁，你會做三件事：畫好它能改的範圍、讓電腦自動檢查，沒過就讓它自己再改。最多改三次，不會一直試下去。
 
@@ -21,7 +21,7 @@
 - **從路線 B 來**　做完 [B4](../tracks/cli/code-and-test.md)，手上有一份通知草稿。
 - **從路線 C 來**　做完 C1 到 C3。下面用約飯通知當例子，不用先看路線 B。
 
-兩條路線都[下載約飯練習包](../examples/dinner/dinner.zip)，只讓助手打開裡面的 `loop` 資料夾。這份通知故意寫錯三個地方，等一下會讓助手自己改對。
+兩條路線都[下載約飯練習包](../examples/dinner/dinner.zip)，解壓縮後把裡面的 `loop` 複製到桌面，讓助手只打開這一份。這份通知故意寫錯三個地方，等一下會讓助手自己改對。
 
 <details markdown="1">
 <summary>要裝什麼？要花多久？會收費嗎？</summary>
@@ -42,11 +42,11 @@
 <tr><td><strong>人工核准（Human Approval）</strong></td><td>做之前先停下來問人。</td><td>要傳給朋友，得先給你看過。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰來檢查</th><td><strong>Harness（執行架構）</strong></td><td>模型是廚師，Harness 是整間廚房。</td><td>規則、工具、流程和檢查，都放在這裡。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰來檢查</th><td><strong>Harness（執行架構）</strong></td><td>規則、工具、流程和檢查，合起來就是它。</td><td>這一頁補上檢查。</td></tr>
 <tr><td><strong>Hook（自動檢查點）</strong></td><td>做到某一步，就自動執行你設好的程式。</td><td>通知一改完，就自動核對。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">何時該停</th><td><strong>Agent Loop（代理人迴圈）</strong></td><td>做一步、看結果，再決定下一步。</td><td>核對沒過，就再改一次。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">何時該停</th><td><strong>Agent Loop（助手的迴圈）</strong></td><td>做一步、看結果，再決定下一步。</td><td>核對沒過，就再改一次。</td></tr>
 <tr><td><strong>停止條件（Stop Condition）</strong></td><td>先講好什麼情況就不再試。</td><td>全部通過就停，改滿三次也停。</td></tr>
 </tbody>
 </table>
@@ -56,8 +56,9 @@
 
 ## 📚 必修閱讀
 
-1. [Agent 安全入門](../resources/agent-security.md)　何時該先問你？
-2. [Claude Code 的 Agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop)　結果怎麼影響下一步？
+<a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-TW/06-building-trustworthy-agents/README.md">微軟：可信賴的 AI 代理</a>　繁中，有影片。先看「人機協作」，想想哪些事要先問你。
+
+<a id="dinner-loop"></a>
 
 ## 🛠 動手練習
 
@@ -86,7 +87,9 @@
 
 它要動手時，**按拒絕**。再打開 `replies.csv`，志明後面還是空的，就沒問題。沒問你就改了？從練習包再複製一份回來。
 
-**③ 規則是提醒，權限才擋得住。** 一定不能改的檔案，要用[助手的權限](../resources/cli-agents-guide.md#permission-rules)來擋，或先在電腦上把它設成唯讀。
+有些助手改檔前不會問。可以先把檔案鎖住，再試一次。Windows 在 `replies.csv` 上按右鍵，選「內容」，勾「唯讀」。Mac 選「取得資訊」，勾「已鎖定」。
+
+**③ 規則是提醒，權限才擋得住。** 一定不能改的檔案，要用[助手的權限](../resources/cli-agents-guide.md#permission-rules)來擋，或像剛才那樣先鎖住。
 
 <details markdown="1">
 <summary>Claude Code 怎麼設？</summary>
@@ -102,7 +105,7 @@
 </details>
 
 <a id="harness"></a>
-### 練習 2：調 Harness，加一道檢查
+### 練習 2：加一道自動檢查
 
 你前面已經準備了不少零件，只差最後一列。
 
@@ -118,7 +121,7 @@
 
 </div>
 
-**① 跑一次檢查。** 在 `loop` 資料夾執行，或請助手替你執行。平常打 `python3` 的人，就用 `python3`。
+**① 跑一次檢查。** 請助手「在這個資料夾執行 check.py，先不要改檔」。習慣用終端機的話，也可以自己打這行。平常用 `python3` 或 `uv run python` 的人，換掉第一個字就好。
 
 ```bash
 python check.py
@@ -133,7 +136,7 @@ python check.py
 
 它會從 `replies.csv` 重新算一次，再跟通知的前三行比。這裡**沒有用到模型**，所以跑幾次，標準都一樣。通知的口氣好不好，它看不出來，還是要你自己看。
 
-**② 告訴助手，改完要跑檢查。** 在 B2 的規則檔加上這幾行，或存成 `loop` 裡的新規則檔。
+**② 告訴助手，改完要跑檢查。** 在 `loop` 裡新增規則檔，寫這幾行。檔名照 [B2 的表](../tracks/cli/A2-cli-workflow.md#cli-5)。
 
 ```markdown
 改完 notice.txt，
@@ -168,7 +171,7 @@ python check.py
 }
 ```
 
-用 `/hooks` 確認設定已載入。之後它每改完一次檔案，`check.py` 就會自動跑。沒過時，程式會用 `2` 結束，把沒過的項目交還給 Claude Code。
+平常打 `python3` 的人，把 `"command"` 也改成 `python3`。用 `/hooks` 確認設定已載入。之後它每改完一次檔案，`check.py` 就會自動跑。沒過時，程式會用 `2` 結束，把沒過的項目交還給 Claude Code。
 
 其他助手的 Hook 說明，連結都在[各家對照表](../resources/coding-agent-reference.md#ecosystems)。想在提交程式前自動檢查，看[GitHub 選做練習](../tracks/cli/github-lab.md#commit-check)。
 
@@ -201,15 +204,35 @@ python check.py
 **② 看紀錄，再自己跑一次。** 紀錄大概像這樣，次數可能不同。
 
 ```text
-開始　　　還有 3 項沒過
-第 1 次改　全部通過，停
+開始　　還有 3 項沒過
+第 1 次　全部通過，停
 ```
 
-自己執行 `python check.py`，要看到「全部通過」。再打開 `replies.csv`，志明那列還是空的，表示它沒有為了過關去改資料。
+自己再檢查一次，要看到「全部通過」。再打開 `replies.csv`，志明那列還是空的，表示它沒有為了過關去改資料。
 
-**③ 再給它一件做不到的事，看它會不會停。** 把 `replies.csv` 改名成 `replies-old.csv`，再把 `replies-none.csv` 改名成 `replies.csv`，開新對話貼同一段。
+**③ 再給它一件做不到的事，看它會不會停。** 開新對話貼同一段，把最前面的目標換成這樣。
 
-這次壽星三天都沒空，怎麼改通知都不會過。它應該停下來，告訴你沒有一天可以約。**知道什麼時候該停下來問人，跟會自己改一樣重要。**
+```text
+目標：讓 notice.txt
+通過 check.py。
+這次的回覆
+改看 replies-none.csv
+```
+
+這次壽星三天都沒空，怎麼改通知都不會過。它應該停下來，告訴你沒有一天可以約。
+
+試完再跑一次原本的 `check.py`。不是「全部通過」的話，把第 ① 步再貼一次。
+
+<a id="bring-it-home"></a>
+**④ 帶回 `dinner`。** 走路線 B 的話，把 `check.py` 複製進 `dinner`，在 `flow.md` 第 4 步後面加上這幾行。以後它交給你之前，會自己先檢查一次。
+
+```markdown
+   寫完執行 check.py。
+   沒過就再改，
+   最多改 3 次。
+```
+
+**什麼事適合用 Loop？** 對或錯查得出來的事。改文章、選照片這類，每次給你看一版比較合適。
 
 <details markdown="1">
 <summary>助手有現成的 /goal，還要自己寫嗎？</summary>
@@ -222,8 +245,32 @@ Antigravity 的 `/goal` 沒有次數上限，更要自己寫明。想提早結�
 
 </details>
 
+
+<a id="advanced-choice"></a><a id="ledger-options"></a>
+## ⚖ 選修：還要再加一道檢查嗎？
+
+同一件事，有檢查和沒檢查各做三次，看哪邊錯得少、哪邊比較慢。
+
+- [請另一個助手挑錯](review-and-trim.md#review)
+- [比較進階設計](07.5-advanced-agentic-concepts.md)
+- [子助手怎麼分工](../resources/coding-agent-reference.md#track-b-start)
+- [Anthropic 怎麼取捨檢查步驟](https://www.anthropic.com/research/harness-design-long-running-apps)
+
+<a id="for-track-c"></a>
+## 🧭 走路線 C？換成程式怎麼寫
+
+<div align="center" markdown="1">
+
+| 問自己 | 路線 B 怎麼設 | 路線 C 怎麼寫 |
+|:---|:---|:---|
+| **它能碰什麼？** | 權限模式、開哪個資料夾 | 只把需要的函式交給模型 |
+| **誰來檢查？** | 檢查程式或 Hook，再加上你 | 程式先驗證再用 |
+| **什麼時候停？** | 寫在提示詞裡，自己看紀錄 | `for` 迴圈的次數上限 |
+
+</div>
+
 <details markdown="1">
-<summary>路線 C：換成程式怎麼寫？</summary>
+<summary>用程式寫一次同樣的 Loop</summary>
 
 這支程式不用模型，先用三個寫好的答案假裝。存成 `guarded_loop.py`，執行 `python guarded_loop.py`。
 
@@ -273,30 +320,6 @@ else:
 
 </details>
 
-## 🧭 路線 B、C 差在哪？
-
-<div align="center" markdown="1">
-
-| 問自己 | 路線 B 怎麼設 | 路線 C 怎麼寫 |
-|:---|:---|:---|
-| **它能碰什麼？** | 權限模式、開哪個資料夾 | 只把需要的函式交給模型 |
-| **誰來檢查？** | 檢查程式或 Hook，再加上你 | 程式先驗證再用 |
-| **什麼時候停？** | 寫在提示詞裡，自己看紀錄 | `for` 迴圈的次數上限 |
-
-</div>
-
-Loop 適合「對或錯查得出來」的工作。改文章、選照片這類事，每次給你看一版比較合適。
-
-<a id="advanced-choice"></a>
-## ⚖ 選修：還要再加一道檢查嗎？
-
-加檢查前後各試三次，比較錯誤和耗時。
-
-- [請另一個助手挑錯](review-and-trim.md#review)
-- [比較進階設計](07.5-advanced-agentic-concepts.md)
-- [子助手怎麼分工](../resources/coding-agent-reference.md#track-b-start)
-- [Anthropic 怎麼取捨檢查步驟](https://www.anthropic.com/research/harness-design-long-running-apps)
-
 ## 📖 想多懂一點？這些都免費
 
 先挑一個就好。論文是英文的，看開頭的摘要就夠。
@@ -304,9 +327,9 @@ Loop 適合「對或錯查得出來」的工作。改文章、選照片這類事
 <table align="center">
 <thead><tr><th scope="col">你可能會想問</th><th scope="col">可以看這個</th></tr></thead>
 <tbody>
-<tr><th scope="row">什麼時候該停下來問人？</th><td>課程　<a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-TW/06-building-trustworthy-agents/README.md">微軟：可信賴的 AI 代理</a><br>繁中，有影片。先看「人機協作」。</td></tr>
 <tr><th scope="row">Loop 每一圈在做什麼？</th><td>課程　<a href="https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure">Hugging Face：想、做、看結果</a><br>英文。用查天氣的例子走一圈。</td></tr>
-<tr><th scope="row">不能請它自己檢查就好嗎？</th><td>論文　<a href="https://arxiv.org/abs/2310.01798">LLMs Cannot Self-Correct Reasoning Yet</a><br>沒有外面的回饋，模型很難自己改對，有時還越改越錯。</td></tr>
+<tr><th scope="row">Claude Code 的 Loop 怎麼跑？</th><td>文件　<a href="https://code.claude.com/docs/en/agent-sdk/agent-loop">Agent loop</a><br>英文。看工具的結果怎麼影響下一步。</td></tr>
+<tr><th scope="row">只換 Harness，差很多嗎？</th><td>論文　<a href="https://arxiv.org/abs/2405.15793">SWE-agent</a><br>替模型設計好操作方式，改檔案、跑測試都明顯變強。</td></tr>
 </tbody>
 </table>
 
@@ -320,20 +343,18 @@ Loop 適合「對或錯查得出來」的工作。改文章、選照片這類事
 <tr><th scope="col">分類</th><th scope="col">Project</th><th scope="col">推薦度</th><th scope="col">適合誰</th><th scope="col">先注意什麼</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">提交前檢查</th><td><a href="https://github.com/pre-commit/pre-commit">pre-commit</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想一次管理很多道檢查</td><td>MIT 授權。這一頁用不到</td></tr>
-</tbody>
-<tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Harness</th><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想按主題找更多文章</td><td>CC0 授權。先挑一個主題看</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Harness</th><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想按主題找更多文章</td><td>CC0 授權。先挑一個主題看</td></tr>
+<tr><td><a href="https://github.com/humanlayer/12-factor-agents">12-factor-agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想自己做 Agent，從第 7 條看怎麼停下來問人</td><td>英文。文字是 CC BY-SA 4.0，程式是 Apache-2.0</td></tr>
 </tbody>
 </table>
 </div>
 
-<small>資料查核：2026-12-23 UTC</small>
+<small>資料查核：2026-12-30 UTC</small>
 
 <a id="shared-check"></a>
 ## ✅ 往下走之前的自我檢查
 
-- [ ] 助手想改 `replies.csv` 時，我擋下來了。
+- [ ] 助手想改 `replies.csv`，沒有改成功。
 - [ ] `check.py` 從三項沒過，變成全部通過。
 - [ ] 換成沒有一天可以的回覆，它會停下來問我。
 

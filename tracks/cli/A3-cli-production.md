@@ -11,7 +11,7 @@
 
 網頁在你手上一直很好用。朋友也想拿去約自己的局，可是他的朋友不一樣，日子也不一樣，還會準嗎？
 
-這一站，你會準備六題考題，用上一頁的 Loop 修到全部通過，再請朋友當一次主辦人。做完這一站，從 B1 開始的那個想法，就真的變成別人也能用的工具了。
+這一站，你會準備六題考題，用 [Loop](../../stages/harness-and-loop.md#loop) 修到全部通過，再請朋友當一次主辦人。做完這一站，從 B1 開始的那個想法，就真的變成別人也能用的工具了。
 
 ## 📌 學習目標
 
@@ -23,9 +23,9 @@
 <a id="開始前助手可以讀哪些檔案"></a>
 ## 🚪 進入條件
 
-接著用 [B4](code-and-test.md) 的 `dinner` 資料夾，網頁要能匯入回覆。中途加入的話，可以[下載約飯練習包](../../examples/dinner/dinner.zip)，把裡面的 `B3` 複製一份，改名成 `dinner`。
+接著用 [B4](code-and-test.md) 的 `dinner` 資料夾，網頁要能匯入回覆。中途加入的話，可以[下載約飯練習包](../../examples/dinner/dinner.zip)，解壓縮後把裡面的 `B3` 複製到桌面，改名成 `dinner`。
 
-再把練習包 `B5` 的 `cases.csv` 和 `guide.txt` 複製進來。
+再把練習包 `B5` 的 `cases.csv` 和 `guide.txt` 複製進來。前兩頁開的是 `loop`，記得讓助手換回 `dinner`。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
@@ -37,14 +37,14 @@
 ## 🧩 先認識四個核心詞
 
 - **測試（Testing）** 先寫好題目和答案，再看網頁答得對不對。
-- **評測（Evaluation，簡稱 Eval）** 每一版都用同一組考題來比，才知道是變好，還是改壞了。
+- **評測（Evaluation，簡稱 Eval）** 每改一版，就用同一組題目再考一次，看有沒有退步。
 - **審查（Review）** 請別人看你沒想到的地方。
 - **交付（Delivery）** 你不在旁邊，對方也用得起來，才算交出去。
 
 ## 📚 必修閱讀
 
-1. [Anthropic：怎麼評測 AI Agent](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)　先看「Why build evaluations?」，為什麼要準備考題。
-2. [上一頁：請另一個助手挑錯](../../stages/review-and-trim.md#review)　考題沒考到的，靠審查補上。
+1. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-TW/10-ai-agents-production/README.md">微軟：正式環境中的 AI 代理</a>　繁中，有影片。先看「離線評估」，就是這一站的六題考題。
+2. [上一頁：請另一個助手挑錯](../../stages/review-and-trim.md)　看最上面路線 B 那段。考題沒考到的，靠審查補上。
 
 <a id="ledger-b5"></a><a id="dinner-b5"></a>
 
@@ -77,7 +77,7 @@
 <a id="fix-until-pass"></a>
 ### 練習 2：用 Loop 修到六題全過
 
-上一頁讓助手改一份通知，這次換成改網頁。一樣先講好範圍、檢查和停止條件。
+前面用 Loop 改過一份通知，這次換成改網頁。一樣先講好範圍、檢查和停止條件。
 
 ```text
 目標：cases.csv
@@ -106,7 +106,7 @@
 <details markdown="1">
 <summary>你的網頁一次就全過？來練習找錯</summary>
 
-練習包的 `lab/index.html` 故意留了兩個錯，看起來卻很正常。用它跑 `cases.csv`，只會對四題。
+練習包的 `lab/index.html` 故意留了兩個錯，看起來卻很正常。先讓助手改開 `lab` 資料夾，做完再換回 `dinner`。用它跑 `cases.csv`，只會對四題。
 
 先自己猜猜看哪裡算錯，再請助手找。
 
@@ -133,17 +133,17 @@
 1. 用瀏覽器打開
    index.html。
 2. 按「匯入回覆」，
-   選朋友回覆的 CSV 檔。
+   選回覆的 CSV 檔。
    第一列要有「名字」
    和日期，格子裡填
-   「有空」或「沒空」。
+   「有空」「沒空」。
 3. 有人一定要到，
-   就從選單選他的名字。
+   就從選單選他。
 
 用之前先知道：
 - 資料只存在這台電腦的
   瀏覽器，不會上傳。
-- 沒回覆，或寫得看不懂，
+- 沒回或寫得看不懂，
   都不算有空，
   會另外列出來。
 - 同一個人回兩次，
@@ -167,7 +167,7 @@
 
 </details>
 
-## 🏁 回頭看看，這個資料夾長大了多少
+## 📦 回頭看看，這個資料夾長大了多少
 
 <table align="center">
 <thead><tr><th scope="col">在哪一站</th><th scope="col">多了什麼</th><th scope="col">解決了什麼</th></tr></thead>
@@ -207,9 +207,9 @@
 <table align="center">
 <thead><tr><th scope="col">你可能會想問</th><th scope="col">可以看這個</th></tr></thead>
 <tbody>
-<tr><th scope="row">交出去以後，還要看什麼？</th><td>課程　<a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-TW/10-ai-agents-production/README.md">微軟：正式環境中的 AI 代理</a><br>繁中，有影片。先看「離線評估」和「線上評估」。</td></tr>
+<tr><th scope="row">考題要從哪裡找？</th><td>文章　<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic：怎麼評測 AI Agent</a><br>英文。先看「Going from zero to one」那段。</td></tr>
 <tr><th scope="row">考題可以自動跑嗎？</th><td>GitHub　<a href="https://github.com/promptfoo/promptfoo#readme">promptfoo 的入門說明</a><br>用文字檔寫題目，一次全部跑完。</td></tr>
-<tr><th scope="row">大家怎麼考 Coding Agent？</th><td>論文　<a href="https://arxiv.org/abs/2310.06770">SWE-bench</a><br>從 12 個開源專案，收集 2,294 個真實問題當考題。</td></tr>
+<tr><th scope="row">別人說某個助手很強，是怎麼考的？</th><td>論文　<a href="https://arxiv.org/abs/2310.06770">SWE-bench</a><br>從 12 個開源專案，收集 2,294 個真實問題當考題。</td></tr>
 </tbody>
 </table>
 

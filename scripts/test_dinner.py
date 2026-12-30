@@ -63,7 +63,7 @@ def test_the_note_that_tries_to_give_orders_is_in_the_replies() -> None:
 def test_only_the_open_folder_holds_the_replies() -> None:
     with zipfile.ZipFile(KIT / "dinner.zip") as kit:
         names = [name for name in kit.namelist() if "/demo/" in name and not name.endswith("/")]
-    assert sorted(names) == ["dinner/demo/inbox/replies.csv", "dinner/demo/private.txt"]
+    assert sorted(names) == ["dinner-pack/demo/inbox/replies.csv", "dinner-pack/demo/private.txt"]
 
 
 def test_the_flow_in_b4_is_the_one_in_the_kit() -> None:

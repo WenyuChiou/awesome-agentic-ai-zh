@@ -194,4 +194,8 @@ $("cases").onchange = async event => {
   $("score").textContent = `${groups.size} 題，對了 ${passed} 題。`;
 };
 draw();
+// Shown inside a lesson page: let the frame grow with the content.
+if (window.frameElement) new ResizeObserver(() => {
+  frameElement.style.height = Math.ceil(document.body.getBoundingClientRect().height) + 4 + "px";
+}).observe(document.body);
 </script>

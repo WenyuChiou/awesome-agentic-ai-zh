@@ -23,7 +23,7 @@
 
 ## 🚪 進入條件
 
-接著用 [B1](A1-cli-intro.md) 的 `dinner` 資料夾，裡面要有 `plan.txt` 和 `index.html`。中途加入的話，可以[下載約飯練習包](../../examples/dinner/dinner.zip)，把裡面的 `B1` 複製一份，改名成 `dinner`。
+接著用 [B1](A1-cli-intro.md) 的 `dinner` 資料夾，裡面要有 `plan.txt` 和 `index.html`。中途加入的話，可以[下載約飯練習包](../../examples/dinner/dinner.zip)，解壓縮後把裡面的 `B1` 複製到桌面，改名成 `dinner`。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
@@ -107,14 +107,14 @@ Hugging Face 也有免費的 <a href="https://huggingface.co/learn/context-cours
 
 ```text
 先不要改檔。
-請讀 plan.txt，
-告訴我：
-1. 這個網頁做什麼？
+1. 兩天一樣多人時，
+   誰來決定？
 2. 沒回覆的人怎麼算？
-3. 還缺哪三樣？
+3. 你從哪個檔案
+   知道的？
 ```
 
-你沒有再提醒，它也該回答「不算有空，另外列出名字」。
+你沒有再提醒，它也該回答「由你決定」，還說得出是規則檔寫的。
 
 <details markdown="1">
 <summary>開新對話後沒照做，怎麼查？</summary>
@@ -229,15 +229,23 @@ description: >-
 ```text
 我剛改了約飯網頁，
 幫我核對一下。
+
+小安：週五、週六有空
+阿哲：週六、週日有空
+小雨：週六、週日有空
+大勇：週日有空
+
+網頁顯示週五 1、
+週六 3、週日 3。
 ```
 
-看紀錄裡有沒有出現 `check-dinner`。只看到正確的數字，還不能確定它用了 Skill。沒出現的話，先核對資料夾名稱和兩行 `---`，再指名請它用一次。
+往上捲，看它列出的動作裡有沒有 `check-dinner`。只看到正確的數字，還不能確定它用了 Skill。沒出現的話，先核對資料夾名稱和兩行 `---`，再指名請它用一次。
 
 <a id="動手練習-cli-8做一張-portable-prompt-對照卡"></a><a id="cli-8"></a>
 <a id="練習-3換一個助手做法帶著走"></a>
 ### 練習 4：換一個助手，做法帶著走
 
-換個助手開同一個 `dinner`，再問一次練習 1 的三個問題。規則和 Skill 都在資料夾裡，它也該答得出來。
+換個助手前，先照練習 1 的表，看它的規則檔和 Skill 要放哪裡。位置不同就各複製一份過去。再用它打開同一個 `dinner`，問練習 1 的三個問題，答案應該一樣。
 
 <details markdown="1">
 <summary>兩個助手要讀不同的檔名，怎麼只維護一份？</summary>

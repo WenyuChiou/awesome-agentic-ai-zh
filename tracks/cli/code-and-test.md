@@ -13,6 +13,8 @@
 
 這一站，你會把這些事排成一條流程，交代一次就好。遇到該由你決定的事，它會停下來問你。
 
+B3 的網頁給人點，流程給助手跑，會連通知一起寫好。兩邊算出來的日期要一樣。
+
 ## 📌 學習目標
 
 - 把幾件事排成一條流程，也寫下遇到特別情況怎麼走。
@@ -22,7 +24,7 @@
 
 ## 🚪 進入條件
 
-接著用 [B3](../../stages/05-claude-code-ecosystem.md) 的 `dinner` 資料夾。中途加入的話，可以[下載約飯練習包](../../examples/dinner/dinner.zip)，把裡面的 `B3` 複製一份，改名成 `dinner`。
+接著用 [B3](../../stages/05-claude-code-ecosystem.md) 的 `dinner` 資料夾。中途加入的話，可以[下載約飯練習包](../../examples/dinner/dinner.zip)，解壓縮後把裡面的 `B3` 複製到桌面，改名成 `dinner`。
 
 再把練習包 `B4` 裡，三個 `replies` 開頭的檔案複製進來。它們是三種不同的情況，等一下會輪流試。
 
@@ -42,8 +44,8 @@
 
 ## 📚 必修閱讀
 
-1. [Anthropic：怎麼做出有效的 Agent](https://www.anthropic.com/engineering/building-effective-agents)　先看固定流程和 Agent 差在哪裡，不用讀完。
-2. [Agent 安全入門](../../resources/agent-security.md)　哪些動作要先問你。
+1. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-TW/07-planning-design/README.md">微軟：規劃設計</a>　繁中，有影片。看「任務分解」，練習 1 就是在做這件事。
+2. <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic：怎麼做出有效的 Agent</a>　英文。先看固定流程和 Agent 差在哪裡，不用讀完。
 
 <a id="ledger-b4"></a><a id="dinner-b4"></a>
 
@@ -57,17 +59,19 @@
 
 把它存成 `dinner/flow.md`。可以改成你自己的順序，但**每條路最後都要有去處**，不然助手會自己猜。
 
+跟 Skill 差在哪？Skill 由助手自己判斷何時用，`flow.md` 由你點名。
+
 ```markdown
 # 約一次飯
 
 1. 讀我指定的回覆檔。
 2. 算每天幾個人有空。
-   壽星沒空的日子拿掉。
+   壽星沒空的就拿掉。
 3. 看結果怎麼走：
    - 只有一天最多：
      往下做。
    - 兩天一樣多：
-     停下來問我選哪天，
+     停下來問我哪天，
      選好再往下做。
    - 沒有一天可以：
      停下來問我
@@ -79,7 +83,7 @@
    還沒回：
    下面再寫通知。
 5. 給我看草稿。
-   我說「可以」才算完成，
+   我說可以才算完成，
    不要自己傳出去。
 ```
 
@@ -95,7 +99,7 @@
 壽星是小安。
 ```
 
-它應該自己做完前三步，再拿草稿給你看。打開 `notice.txt`，前三行會像這樣。
+它應該一路做到寫好草稿，再停下來給你看。打開 `notice.txt`，前三行會像這樣。
 
 ```text
 日期：週六
@@ -113,7 +117,9 @@
 </tbody>
 </table>
 
-**它沒停，直接幫你選了一天？** 回到 `flow.md`，把那一步寫得更清楚，再用同一份回覆試一次。
+看到它停下來問，這次就成功了，不用回答。
+
+**它沒停，直接幫你選了一天？** 回到 `flow.md`，把那一步寫得更清楚，再用同一份回覆試一次。最後用 `replies.csv` 重跑一次，把 `notice.txt` 換回週六那份。
 
 <a id="second-helper"></a>
 ### 練習 3：請第二個助手算一次
@@ -137,10 +143,6 @@
 
 可以。很多助手有**子助手**功能，你說「請派一個子助手，只看 replies.csv 獨立算一次」，它就會另外開一個來做。各家做法看 [Codex 子助手](https://learn.chatgpt.com/docs/agent-configuration/subagents)、[Claude Code 工作流程](https://code.claude.com/docs/en/workflows)、[Copilot CLI 的 /fleet](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion) 或 [各家對照](../../resources/coding-agent-reference.md#ecosystems)。
 
-Antigravity 的 [/goal](https://antigravity.google/docs/commands/goal/) 能持續朝目標工作，沒有內建輪數上限。[/swarm](https://antigravity.google/docs/swarm/) 讓幾個助手共用留言板，還在預覽中，額度用得較快。跨好幾天的大專案才需要考慮付費的 [/teamwork](https://antigravity.google/docs/teamwork/)。
-
-在 [Codex CLI](https://developers.openai.com/codex/cli/slash-commands/) 也可以用 `/goal` 設定目標，過程中可以暫停或繼續。約一次飯，用一般對話就夠了。
-
 <small>功能與方案查核 · 2026-12-30 UTC</small>
 
 
@@ -161,7 +163,7 @@ Antigravity 的 [/goal](https://antigravity.google/docs/commands/goal/) 能持�
 以後就算接了能傳訊息的工具，也建議保留這一步。**檔案改錯能還原，訊息送出去就收不回來了。**
 
 <a id="harness-name"></a>
-## 🧰 這些加起來，就叫 Harness
+## 🧩 這些加起來，就叫 Harness
 
 回頭看看資料夾，你已經準備了不少東西。
 
@@ -184,8 +186,8 @@ Antigravity 的 [/goal](https://antigravity.google/docs/commands/goal/) 能持�
 <thead><tr><th scope="col">你可能會想問</th><th scope="col">可以看這個</th></tr></thead>
 <tbody>
 <tr><th scope="row">什麼時候才需要第二個助手？</th><td>課程　<a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-TW/08-multi-agent/README.md">微軟：多代理設計模式</a><br>繁中，有影片。先看「適合使用多代理程式的情境」。</td></tr>
-<tr><th scope="row">流程還有哪些排法？</th><td>GitHub　<a href="https://github.com/anthropics/claude-cookbooks/tree/main/patterns/agents">claude-cookbooks 的範例</a><br>跟必修閱讀第 1 篇對照著看。</td></tr>
-<tr><th scope="row">換了工具，差很多嗎？</th><td>論文　<a href="https://arxiv.org/abs/2405.15793">SWE-agent</a><br>替模型設計專用的操作介面，改檔和跑測試都變強。</td></tr>
+<tr><th scope="row">流程還有哪些排法？</th><td>GitHub　<a href="https://github.com/anthropics/claude-cookbooks/tree/main/patterns/agents">claude-cookbooks 的範例</a><br>跟必修閱讀第 2 篇對照著看。</td></tr>
+<tr><th scope="row">請它自己再檢查一次，不行嗎？</th><td>論文　<a href="https://arxiv.org/abs/2310.01798">LLMs Cannot Self-Correct Reasoning Yet</a><br>沒有外面的回饋，模型很難自己改對，有時還越改越錯。</td></tr>
 </tbody>
 </table>
 

@@ -1420,16 +1420,16 @@ def fold_sections(content: str, *, locale: str, foundation: bool = False, contin
     )
     # In the learning guide, leave the no-code examples visible up to Track C.
     guide_intro = 'class="aaz-quick-guide"' in opening
-    # The five ledger lessons share a hands-on path. Keep every step on that path
-    # accessible without opening nested boxes. The separate labs retain normal folding.
-    ledger = bool(re.search(r'id="ledger-b[1-5]"', page))
+    # The Track B lessons and the Loop page between them share a hands-on path. Keep every step
+    # on that path accessible without opening nested boxes. The separate labs retain normal folding.
+    ledger = bool(re.search(r'id="(?:ledger-b[1-5]|dinner-loop)"', page))
     on_path = ledger
     folds = []
     for index, (title, body) in enumerate(sections):
         if 'id="ledger-options"' in title:
             on_path = False
         readable = continuous or on_path or (
-            ledger and any(marker in title for marker in ("🎯", "✅", "📚"))
+            ledger and any(marker in title for marker in ("🎯", "✅", "📚", "📖"))
         )
         if guide_intro and f'id="{_GUIDE_FRAGMENTS[locale][-1]}"' in title:
             guide_intro = False

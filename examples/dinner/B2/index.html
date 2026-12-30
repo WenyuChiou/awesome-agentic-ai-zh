@@ -117,4 +117,8 @@ $("must").onchange = event => { plan.must = event.target.value; draw(); };
 $("reset").onclick = () => { if (confirm("要清掉填好的回覆嗎？")) { plan = structuredClone(start); draw(); } };
 try { plan = JSON.parse(localStorage.getItem("dinner")) || plan; } catch { /* 瀏覽器不讓網頁存資料時，照常使用，只是不會留下來。 */ }
 draw();
+// Shown inside a lesson page: let the frame grow with the content.
+if (window.frameElement) new ResizeObserver(() => {
+  frameElement.style.height = Math.ceil(document.body.getBoundingClientRect().height) + 4 + "px";
+}).observe(document.body);
 </script>
