@@ -147,7 +147,8 @@ new Function(...Object.keys(world), page.split("<script>")[1].split("</script>")
 (async () => {
   const seen = [];
   for (const [input, csv] of steps) {
-    await at(input).onchange({ target: { files: [{ text: async () => csv }], value: "" } });
+    if (csv === null) at(input).onclick();
+    else await at(input).onchange({ target: { files: [{ text: async () => csv }], value: "" } });
     const text = id => at(id).textContent;
     seen.push({ answer: text("answer"), waiting: text("waiting"), imported: text("imported"), score: text("score"),
       results: at("results").children.map(row => row.children.map(cell => cell.textContent)),
@@ -158,7 +159,8 @@ new Function(...Object.keys(world), page.split("<script>")[1].split("</script>")
 """
 
 
-def _use_page(page: str, *steps: tuple[str, str]) -> dict:
+def _use_page(page: str, *steps: tuple[str, str | None]) -> dict:
+    """Each step names a file button and the file it reads, or a plain button and None."""
     node = shutil.which("node")
     if node is None:
         pytest.skip("node is not installed")
@@ -223,6 +225,8 @@ def test_the_page_reads_the_files_a_spreadsheet_really_saves() -> None:
     assert "Fri" in seen["answer"] and "Sat" not in seen["answer"] and "Email" not in seen["answer"]
     # Jay's second reply replaced the unclear one, so nothing is left to report.
     assert "Maybe" not in seen["imported"]
+    imported, cleared = _use_page(page, ("file", replies), ("reset", None))["seen"]
+    assert imported["imported"] and not cleared["imported"] and len(cleared["people"]) == 4
 
 
 def test_the_cases_button_reads_its_file_safely() -> None:

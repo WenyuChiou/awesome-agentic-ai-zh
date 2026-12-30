@@ -194,7 +194,11 @@ $("add").onsubmit = event => {
 };
 <!--[2-->
 $("must").onchange = event => { plan.must = event.target.value; draw(); };
-$("reset").onclick = () => { if (confirm("{{resetAsk}}")) { plan = structuredClone(start); draw(); } };
+$("reset").onclick = () => {
+  if (!confirm("{{resetAsk}}")) return;
+  plan = structuredClone(start); draw();
+  if ($("imported")) $("imported").textContent = "";
+};
 try { plan = JSON.parse(localStorage.getItem("{{store}}")) || plan; } catch { /* {{noStore}} */ }
 <!--2]-->
 <!--[3-->

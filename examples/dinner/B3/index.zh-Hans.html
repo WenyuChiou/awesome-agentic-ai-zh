@@ -156,7 +156,11 @@ $("add").onsubmit = event => {
   $("name").value = ""; draw();
 };
 $("must").onchange = event => { plan.must = event.target.value; draw(); };
-$("reset").onclick = () => { if (confirm("要清掉填好的回复吗？")) { plan = structuredClone(start); draw(); } };
+$("reset").onclick = () => {
+  if (!confirm("要清掉填好的回复吗？")) return;
+  plan = structuredClone(start); draw();
+  if ($("imported")) $("imported").textContent = "";
+};
 try { plan = JSON.parse(localStorage.getItem("dinner-zh-Hans-b3")) || plan; } catch { /* 浏览器不让网页存数据时，照常使用，只是不会留下来。 */ }
 $("file").onchange = async event => {
   const [file] = event.target.files;
