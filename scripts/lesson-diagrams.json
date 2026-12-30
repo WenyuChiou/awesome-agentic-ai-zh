@@ -476,19 +476,19 @@
    "checkTitle": "每一站都解決一個新麻煩",
    "checks": "不知道天氣 → 公告太多看不完 → 步驟一多就漏掉 → 通知寫錯了 → 換個問題還準嗎"
   },
-  "zh-Hans": {
-   "title": "从查天气，到朋友也能用的出游小助手",
-   "sub": "都是同一个小助手，一站多一项本事",
-   "steps": [["C1", "会查天气", "天气工具<br>和循环"], ["C2", "会翻公告", "找资料<br>记偏好"], ["C3", "照计划做", "先列步骤<br>发送前问你"], ["共用", "自己检查", "不对就改<br>最多三次"], ["C4", "交给朋友", "准备考题<br>留下记录"]],
-   "checkTitle": "每一站都解决一个新麻烦",
-   "checks": "不知道天气 → 公告太多看不完 → 步骤一多就漏掉 → 通知写错了 → 换个问题还准吗"
-  },
   "en": {
    "title": "From a weather lookup to a shared trip helper",
    "sub": "One helper. It learns more at each station",
    "steps": [["C1", "Check it", "Weather tool<br>and a loop"], ["C2", "Read notices", "Find facts,<br>keep tastes"], ["C3", "Follow a plan", "List the steps,<br>ask you first"], ["B + C", "Check itself", "Fix mistakes,<br>three tries"], ["C4", "Share it", "Test questions<br>and records"]],
    "checkTitle": "Each station fixes a new problem",
    "checks": "No weather data → Too many notices → Missed steps → Wrong message → New asks"
+  },
+  "zh-Hans": {
+   "title": "从查天气，到朋友也能用的出游小助手",
+   "sub": "都是同一个小助手，一站多一项本事",
+   "steps": [["C1", "会查天气", "天气工具<br>和循环"], ["C2", "会翻公告", "找资料<br>记偏好"], ["C3", "照计划做", "先列步骤<br>发送前问你"], ["共用", "自己检查", "不对就改<br>最多三次"], ["C4", "交给朋友", "准备考题<br>留下记录"]],
+   "checkTitle": "每一站都解决一个新麻烦",
+   "checks": "不知道天气 → 公告太多看不完 → 步骤一多就漏掉 → 通知写错了 → 换个问题还准吗"
   }
  },
  "branch-decision-tree": {
@@ -547,7 +547,7 @@
    "model": "模型",
    "code": "你的程式",
    "steps": [["缺資料", "不知道<br>週六的天氣"], ["填請求單", "這叫<br>Tool Call"], ["檢查請求", "工具對嗎？<br>有這天的資料嗎？"], ["執行工具", "週六 26 度<br>降雨 80%"], ["送回結果", "這叫<br>Tool Result"], ["寫成回答", "週六可能下雨"]],
-   "stop": "沒有這天？<br>就在這裡擋下"
+   "stop": "沒有這天？<br>把原因送回去"
   },
   "en": {
    "title": "One weather lookup: who does what?",
@@ -555,7 +555,7 @@
    "model": "Model",
    "code": "Your code",
    "steps": [["Needs data", "It can't know<br>Saturday's weather"], ["Fills in a request", "This is the<br>Tool Call"], ["Checks it", "Known tool?<br>Known day?"], ["Runs it", "Saturday: 26°C<br>80% rain"], ["Returns it", "This is the<br>Tool Result"], ["Answers", "Rain is likely"]],
-   "stop": "Unknown day?<br>It stops here"
+   "stop": "Unknown day?<br>Send back why"
   },
   "zh-Hans": {
    "title": "查一次天气，谁负责哪一步？",
@@ -563,7 +563,7 @@
    "model": "模型",
    "code": "你的程序",
    "steps": [["缺数据", "不知道<br>周六的天气"], ["填请求单", "这叫<br>Tool Call"], ["检查请求", "工具对吗？<br>有这天的数据吗？"], ["执行工具", "周六 26 度<br>降雨 80%"], ["送回结果", "这叫<br>Tool Result"], ["写成回答", "周六可能下雨"]],
-   "stop": "没有这天？<br>就在这里挡下"
+   "stop": "没有这天？<br>把原因送回去"
   }
  },
  "coding-agent-parts": {

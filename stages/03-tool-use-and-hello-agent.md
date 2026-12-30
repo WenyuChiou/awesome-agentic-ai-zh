@@ -15,11 +15,11 @@
 
 ```text
 你問：週六和週日，哪天比較適合出門走走？
-第 1 輪　請求：查週六
-　　　　結果：26 度，降雨機率 80%
-第 1 輪　請求：查週日
-　　　　結果：29 度，降雨機率 10%
-第 2 輪　回答：週日比較適合。
+第 1 輪　請求：get_weather {"day": "週六"}
+　　　　結果：{"日子": "週六", "氣溫": 26, "降雨機率": 80}
+第 1 輪　請求：get_weather {"day": "週日"}
+　　　　結果：{"日子": "週日", "氣溫": 29, "降雨機率": 10}
+第 2 輪　回答：週日。降雨機率只有 10%，週六有 80%。
 ```
 
 天氣是練習用的固定數字，方便你核對。[直接開始做](#trip-run)也可以。
@@ -80,7 +80,7 @@
 <tr><td nowrap><a id="tool-result工具結果"></a><strong>Tool Result（工具結果）</strong></td><td>程式查完，交回給模型看的資料。</td><td>這次是 26 度，降雨機率 80%。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>一直做到好</th><td nowrap><a id="agent-loopagent-執行迴圈"></a><strong>Agent Loop（代理人迴圈）</strong></td><td>問模型、用工具、交回結果，再問一次，直到它回答。</td><td>最多問五次，避免停不下來。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>一直做到好</th><td nowrap><a id="agent-loopagent-執行迴圈"></a><strong>Agent Loop（助手的迴圈）</strong></td><td>問模型、用工具、交回結果，再問一次，直到它回答。</td><td>最多問五次，避免停不下來。</td></tr>
 <tr><td nowrap><a id="reactreasoning--acting"></a><strong>ReAct（Reasoning + Acting）</strong></td><td>看到結果，再想下一步。</td><td>看到週六會下雨，才建議週日。</td></tr>
 </tbody>
 </table>
@@ -90,7 +90,7 @@
 
 ![查一次天氣的六步。模型發現缺資料，填好請求。你的程式檢查請求、查天氣，把結果送回去。模型再寫成回答。](../resources/diagrams/tool-use-loop.png)
 
-上排的模型只負責填單子，下排的程式才真的去查。
+上排的模型只負責填單子，下排的程式才真的去查。擋下來的時候，也會把原因送回去，讓模型知道。
 
 <a id="先選對方法"></a>
 <a id="-先選對方法"></a>
@@ -107,6 +107,7 @@
 
 ## 🛠 動手練習
 
+<a id="trip-run"></a>
 練習檔都放在 `examples/trip/C1`。打開[已啟用 `.venv`](../resources/setup-guide.md#stage-3) 的終端機，從專案根目錄執行這兩行。
 
 ```powershell
@@ -114,7 +115,6 @@ cd examples/trip/C1
 python -m pip install -r requirements.txt
 ```
 
-<a id="trip-run"></a>
 <a id="練習-1function-calling一個工具一次呼叫"></a><a id="練習-1讓模型用工具查天氣"></a>
 ### 練習 1：先跑一次，它問了模型幾次？
 
@@ -193,7 +193,7 @@ TOOLS = [{
 }]
 ```
 
-這種寫法叫 **JSON（JavaScript Object Notation）Schema**，用來說明每一格要填什麼。
+JSON（JavaScript Object Notation）是用欄位和值整理資料的格式。拿它來說明每一格要填什麼，就叫 **JSON Schema**。
 
 **③ 問一次模型，看它回什麼。** 一樣接在最後面。
 
@@ -250,7 +250,12 @@ else:
 
 再跑一次，它會查兩天，然後回答。**這就是你的第一個 Agent。**
 
-`for` 後面的 `5` 是上限。`tool_call_id` 是單子的編號，模型才知道哪個結果對到哪張單子。
+多出來的幾行在做這些事。
+
+- **`messages.append(...)`**　模型不會記得上一輪。把它填的單子和查到的結果都接在後面，下次一起送回去。
+- **`tool_call_id`**　單子的編號，模型才知道哪個結果對到哪張單子。
+- **`range(5)`**　最多問 5 次。
+- **最後的 `else`**　它跟 `for` 對齊，不是打錯。5 次都沒有回答，才會跑到這裡。
 
 <a id="trip-guard"></a>
 ### 練習 3：問它週五，會怎樣？
@@ -281,7 +286,9 @@ def use_tool(name, args):
         result = use_tool(call.function.name, args)
 ```
 
-**③ 再問一次週五。** 這次會印出「沒有這天的天氣，只有週六和週日」，模型也會照著說。擋下來時，把原因寫清楚還給它，它才知道怎麼接。
+**③ 再問一次週五。** 這次會印出「沒有這天的天氣，只有週六和週日」，模型多半會老實說沒有週五的資料。擋下來時，把原因寫清楚還給它，它才知道怎麼接。
+
+試完後，把問題改回「週六和週日，哪天比較適合出門走走？」。
 
 只讓模型用你列出來的工具，這份名單叫**允許清單（allowlist）**。`send_email` 不在上面，它填了也沒用。
 
@@ -293,7 +300,7 @@ python demo.py 3
 
 問到第 5 次，程式就停了。真的用雲端模型時，每多問一次都要付錢，所以一定要有上限。
 
-> **答案看起來很順，就是對的嗎？** 如果把 `day` 限定成只能選週六或週日，再問週五，`qwen2.5:3b` 試了 4 次都改查週六，也沒說自己換了日子。所以先看它查了哪一天，再看答案。
+> **答案看起來很順，就是對的嗎？** 如果在 `day` 的說明裡加上 `"enum": ["週六", "週日"]`，它就只能選這兩天。這時再問週五，`qwen2.5:3b` 試了 4 次都改查週六，也沒說自己換了日子。所以先看它查了哪一天，再看答案。
 
 寫好的版本在 `by_hand.py`，卡住時可以對照。`starter.py` 多了幾道檢查，C2 會從它接著做。
 
@@ -334,10 +341,12 @@ python starter_anthropic.py
 
 資料、函式、工具說明、檢查，四個地方一起改。改好後問它三題：查得到的、查不到的，還有跟工具無關的。
 
+用雲端版時，這些資料會送到模型公司，不想讓人看到的先別放。
+
 <a id="-寫第一個-agent-前的五條底線"></a>
 **動手前，先記住這五件事。** 後面每一站都會用到。
 
-1. 只執行允許清單上的工具。
+1. 只執行允許清單上的工具，別用 `eval()` 執行模型給的文字。
 2. 先檢查模型填的內容，再動手。
 3. 只需要讀，就只給讀的權限。
 4. 要刪除、付款或寄信，先停下來問人。C3 會教怎麼做。
@@ -472,26 +481,25 @@ Windows 的路徑要寫成 `C:\\Users\\...`，反斜線打兩次。
 想從一封信抽出姓名和日期，不用查任何東西，用 **Structured Output（結構化輸出）** 就好。它規定的是回答要有哪些欄位。格式對，內容仍可能錯。
 
 <details markdown="1">
-<summary>展開 strict mode、JSON mode 與常見限制</summary>
+<summary>各家怎麼設定？有什麼要注意？</summary>
 
-- **JSON mode** 通常只保證可解析成 JSON，不一定符合你的欄位規則。
-- **Structured Output** 會依供應商支援限制 schema 外形；仍可能遇到 refusal、截斷或語意錯誤。
-- **OpenAI strict mode** 要求每個 object 設 `additionalProperties: false`，並把 properties 全列為 required；Chat Completions 預設仍不是 strict。
-- **Anthropic strict tool use** 也用 `strict: true`。在 Anthropic 工具定義裡，參數格式寫在 `input_schema`。執行前仍要檢查權限。
-- **Ollama／其他 compatible endpoint** 支援範圍取決於模型與版本。用固定的 **eval**（同一組題目反覆測）驗證，不以「compatible」推論完全相同。
+- **JSON mode**　只保證格式是 JSON，不保證有你要的欄位。
+- **Structured Output**　會照你定的欄位回答。各家支援的寫法不一樣，模型也可能拒答，或寫到一半就斷了，所以程式還是要檢查。
+- **OpenAI 的 strict mode**　每個物件都要寫 `additionalProperties: false`，欄位也要全部列進 `required`。用 Chat Completions 時，要自己打開。
+- **Anthropic 的 strict tool use**　一樣寫 `strict: true`，欄位說明放在 `input_schema`。
+- **Ollama 和其他相容的服務**　支援多少，要看模型和版本。用同一組題目多試幾次才知道。
 
-想用 Python model 管理 schema，可看 [567-labs/instructor](https://github.com/567-labs/instructor)；想研究 constrained decoding，可看 [dottxt-ai/outlines](https://github.com/dottxt-ai/outlines)。不論使用哪一個，程式都要處理解析與語意錯誤。
+想用 Python 的類別定欄位，可以看 [instructor](https://github.com/567-labs/instructor)。想在自己電腦上限制輸出格式，可以看 [outlines](https://github.com/dottxt-ai/outlines)。
 
 </details>
 
 <details markdown="1">
 <summary>搜尋工具一定要自己寫嗎？以 DeepSeek 為例</summary>
 
-DeepSeek 為 `deepseek-flash` 對話提供網頁搜尋、網址讀取和檔案輸入。這裡介紹的是同一個模型能使用的工具。**模型上下文協定（Model Context Protocol，MCP）** 則是讓應用程式連接工具或資料的標準。
+不一定。有些模型服務已經附了搜尋工具，由對方去查。DeepSeek 的 `deepseek-flash` 有兩種用法。
 
-DeepSeek 於 2026-11-13 公告託管工具。讓模型決定何時搜尋，用網頁工具。要由自己的程式決定何時搜尋或讀取網址，用獨立的 Search & Fetch API。
-
-自 2026-11-18 起，模型觸發的搜尋和讀取不另收呼叫費。這類呼叫只計模型 token 費用。獨立文字搜尋與網頁讀取，各為每 1,000 次成功請求 US$0.75。檔案解析與 **OCR**（光學字元辨識）每 1,000 頁 US$0.225。
+- **讓模型決定什麼時候查**　用它的網頁工具。不另外收呼叫費，只算 tokens。
+- **由你的程式決定**　用獨立的搜尋與讀取 API，每 1,000 次成功請求 US$0.75。
 
 [發布公告](https://api-docs.deepseek.com/updates/?release=releasing-the-full-suite-of-application-apis) · [網頁工具](https://api-docs.deepseek.com/guides/web_tools/) · [搜尋與讀取](https://api-docs.deepseek.com/guides/search/) · [計費](https://api-docs.deepseek.com/quick_start/pricing/)
 
@@ -545,7 +553,7 @@ DeepSeek 於 2026-11-13 公告託管工具。讓模型決定何時搜尋，用�
     <tr><td><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft AI Agents for Beginners</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想換一套課程學時，挑一章讀。</td><td>維護中；MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">自己動手寫</th><td><a href="https://github.com/pguso/ai-agents-from-scratch">ai-agents-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>一樣用 Ollama，對照你在練習 2 寫的迴圈。</td><td>維護中；MIT</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">自己動手寫</th><td><a href="https://github.com/pguso/ai-agents-from-scratch">ai-agents-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用 TypeScript 和本機模型從零寫起，也有 Python 版。對照你在練習 2 寫的迴圈。</td><td>維護中；MIT</td></tr>
     <tr><td><a href="https://huggingface.co/learn/agents-course/en/unit1/tools">Hugging Face · Tools</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>查天氣需要提供什麼資料？</td><td>免費教材，示範工具怎麼運作。</td></tr>
     <tr><td><a href="https://adk.dev/get-started/python/">Google Agent Development Kit (ADK)</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐</span></td><td>傳入不同城市，為什麼範例都回 10:30 AM？</td><td>可免費閱讀，實跑需設定模型。</td></tr>
     <tr><td><a href="https://github.com/lsdefine/GenericAgent">GenericAgent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想看小型框架怎麼寫時看。</td><td>維護中；MIT</td></tr>
