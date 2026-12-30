@@ -26,8 +26,8 @@ def page(locale, step, *, lab=False):
     rows = [*words["people"][:3], words["last"]] if step >= 2 else words["people"]
     words["people"] = [{"name": name, "replies": replies} for name, *replies in rows]
     words["footer"] = words["footer"][str(step)]
-    if lab:
-        words["store"] += "-lab"  # the broken copy must not feed its replies to the good page
+    # Every page keeps its own replies, so an import in B3 does not show up when B2 is opened again.
+    words["store"] += "-lab" if lab else f"-b{step}"
 
     # Each station only contains the features its readers have built so far.
     def keep(mark):
