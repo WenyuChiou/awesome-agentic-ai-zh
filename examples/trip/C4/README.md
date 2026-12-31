@@ -71,7 +71,7 @@ python starter_anthropic.py
 
 練習 1 的 ④ 多加了一句規則。把那一句搬到 `my_search.py` 的 `RULES` 最後面，`my_exam.py` 最後一行改回 `exam(RULES)`。考官和聊天網頁就會用同一份規則。
 
-想用自己的資料，就把 `my_exam.py`、`cases.json` 和等一下寫的 `my_web.py` 放進你自己那個資料夾，跟 `my_search.py`、`notices` 放一起，再把考題和 `my_web.py` 裡 `examples` 的問題換成你的。
+想用自己的資料，就把 `my_exam.py`、`cases.json` 和等一下寫的 `my_web.py` 放進你自己那個資料夾，跟 `my_search.py`、`notices` 放一起，再把考題和 `my_web.py` 裡 `examples` 的問題換成你的。後面的指令，先用 `cd` 切到那個資料夾再跑。
 
 ### ① 先在自己的電腦打開
 

@@ -73,7 +73,7 @@ This uses [Gradio](https://github.com/gradio-app/gradio). It’s free, and a few
 
 Step ④ of Exercise 1 added one sentence to the rules. Move it to the end of `RULES` in `my_search.py`, and change the last line of `my_exam.py` back to `exam(RULES)`. The test and the chat page then use the same rules.
 
-To use your own files, put `my_exam.py`, `cases.json` and the `my_web.py` you are about to write in your own folder, next to `my_search.py` and `notices`. Then replace the test questions, and the `examples` in `my_web.py`, with yours.
+To use your own files, put `my_exam.py`, `cases.json` and the `my_web.py` you are about to write in your own folder, next to `my_search.py` and `notices`. Then replace the test questions, and the `examples` in `my_web.py`, with yours. Use `cd` to move to that folder before you run the commands below.
 
 ### ① Open it on your own computer first
 
