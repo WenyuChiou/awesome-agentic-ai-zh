@@ -107,7 +107,7 @@ $("pay").onclick = () => {
   log(words.paid);
   const bought = Boolean(draw());
   over = over || bought;
-  $("result").textContent = bought ? words.result : words.nothing;
+  $("result").textContent = [bought ? "" : words.nothing, over ? words.result : ""].filter(Boolean).join(" ");
 };
 $("reset").onclick = () => { $("bag").checked = true; $("slot").selectedIndex = 0; location.reload(); };
 log(words.opened);
