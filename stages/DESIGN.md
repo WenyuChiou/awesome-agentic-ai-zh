@@ -178,7 +178,7 @@ Stage 7 負責基礎，Stage 7.5 只保留進階選擇。Stage 7.5 是 reading-m
 
 四個收合區只放 Bitter Lesson／人機分工與刪除測試限制、Dynamic Workflows 細節、失敗案例及 benchmark 紀律。四個進階概念、五個候選模式、必修閱讀、精選閱讀、25 筆完整資源表與完成條件保持可見。完整資源表固定分成 `6／5／5／5／4` 五組，使用獨立 `<tbody>` 與真正 HTML `rowspan`；三語 URL、順序與五星編輯評分一致。AutoGen 的封存狀態、Microsoft Agent Framework 的後繼定位、Sandbox Agents 依後端與設定而異的隔離範圍，以及 Dynamic Workflows 的觸發方式、並行上限與適用環境，每 90 天查核一次。版本號只標在需要它的功能旁，例如調整並行上限和保留原有 effort 設定的起始版本不同。來源衝突時以現行官方產品文件優先。
 
-Stage 7.5 保留兩組低文字密度三語圖：第一組從「已重現的失敗」整理四個平行進階選擇，底部再列五個只在有證據時才挑選的模式；它必須放在四個概念與五個模式都用正文解釋之後。第二組用同一組 Eval 判斷一個 Harness 元件要保留、簡化或移除。三個判斷是平行結果，不是成熟度階梯。圖不放文章名稱、閱讀時間、產品版本或任意固定門檻，避免正文更新後圖片仍殘留舊事實；正文必須先定義圖中名詞。舊 `concept-cluster` 與 `reading-decision-tree` 圖組完成引用掃描後移除，歷史由 Git 保留。Stage 7.5 沒有 example-hardening 第二層，本層完成三語內容、圖、freshness、reader-UX 與 content tests 後即形成一個可回溯 commit；未經使用者明確同意仍不合併或清理 branch。
+Stage 7.5 保留一組低文字密度三語圖，用同一組 Eval 判斷一個 Harness 元件要保留、簡化或移除。三個判斷是平行結果，不是成熟度階梯。圖不放文章名稱、閱讀時間、產品版本或任意固定門檻，避免正文更新後圖片仍殘留舊事實；正文必須先定義圖中名詞。「從已重現的失敗挑做法」那一組在 2026-12-31 改成正文，舊 `concept-cluster` 與 `reading-decision-tree` 圖組也已移除，歷史由 Git 保留。Stage 7.5 沒有 example-hardening 第二層，本層完成三語內容、圖、freshness、reader-UX 與 content tests 後即形成一個可回溯 commit；未經使用者明確同意仍不合併或清理 branch。
 
 ```
 1. 1-2 句核心問題

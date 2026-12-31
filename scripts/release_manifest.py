@@ -14,7 +14,6 @@ import subprocess
 import sys
 import unicodedata
 import xml.etree.ElementTree as ET
-from collections import Counter
 from datetime import UTC, date, datetime
 from pathlib import Path, PurePosixPath
 from html.parser import HTMLParser
@@ -341,7 +340,7 @@ def _strip_remote_images(text: str) -> str:
     return REMOTE_HTML_IMAGE_RE.sub("", REMOTE_MARKDOWN_IMAGE_RE.sub("", text))
 
 
-def _link_inside_pdf(text: str, source: str, chapters: dict[str, str], ids: Counter[str]) -> str:
+def _link_inside_pdf(text: str, source: str, chapters: dict[str, str], owners: dict[str, list[str]]) -> str:
     """Send links to a chapter of this PDF, or to GitHub. Readers have no source files."""
 
     def replace(match: re.Match[str]) -> str:
@@ -351,8 +350,9 @@ def _link_inside_pdf(text: str, source: str, chapters: dict[str, str], ids: Coun
         fragment = match["fragment"]
         if target not in chapters:
             return match["open"] + SOURCE_ROOT + target + (f"#{fragment}" if fragment else "")
-        # The same id can appear in two chapters. Then the start of the right chapter is safer.
-        return f"{match['open']}#{fragment if ids[fragment] == 1 else chapters[target]}"
+        # Two chapters can use the same id, and an id that a heading gets later is not known here.
+        # Then the start of the right chapter is safer.
+        return f"{match['open']}#{fragment if owners.get(fragment) == [target] else chapters[target]}"
 
     return LOCAL_LINK_RE.sub(replace, text)
 
@@ -382,10 +382,13 @@ def assemble_markdown(locale: str, version: str) -> str:
     ]
     chapters = {page["localized"][locale]: f"release-{page['id']}" for page in manifest["pages"]}
     sources = {path: (ROOT / path).read_text(encoding="utf-8") for path in chapters}
-    ids = Counter(name for text in sources.values() for name in set(HTML_ID_RE.findall(text)))
+    owners: dict[str, list[str]] = {}
+    for path, text in sources.items():
+        for name in set(HTML_ID_RE.findall(text)):
+            owners.setdefault(name, []).append(path)
     for page in manifest["pages"]:
         relative = page["localized"][locale]
-        text = _link_inside_pdf(sources[relative], relative, chapters, ids)
+        text = _link_inside_pdf(sources[relative], relative, chapters, owners)
         text = _strip_remote_images(_expand_details(_strip_front_matter(text))).strip()
         text = LOCAL_BANNER_IMAGE_RE.sub(r"\g<embed>\2.png", text)
         lines.extend(

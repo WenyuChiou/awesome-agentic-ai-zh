@@ -567,7 +567,7 @@ def test_every_title_icon_is_on_disk_and_matches_the_home_page_map():
     for stem, icon in hooks._PAGE_TITLE_ICONS.items():
         assert (ROOT / f"resources/ui/course/{icon}.webp").exists(), stem
         assert f".aaz-glyph--{icon} {{" in css, stem
-        if stem.startswith(("stages/", "tracks/cli/")):
+        if stem.startswith(("stages/", "tracks/")):
             on_map = re.search(rf'<li><a href="{re.escape(stem)}\.md"[^>]*><span class="aaz-glyph aaz-glyph--([a-z-]+)"', home)
             assert on_map is None or on_map[1] == icon, stem
 

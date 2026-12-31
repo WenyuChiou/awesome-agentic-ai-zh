@@ -149,6 +149,12 @@ def test_pdf_links_stay_in_the_pdf_or_go_online(locale: str) -> None:
     for station in range(1, 5):
         assert f'href="#release-personal-a{station}"' in entry
     assert re.search(r"!\[[^\]]*\]\([^:)]*week-roadmap[^)]*\.png\)|<img\b[^>]*\bsrc=\"[^:\"]*week-roadmap", assembled)
+    # A fragment is kept only when its id sits in the chapter that the link names.
+    pages = {"a.md": "release-a", "b.md": "release-b"}
+    owners = {"only-b": ["b.md"], "both": ["a.md", "b.md"]}
+    for link, target in (("b.md#only-b", "#only-b"), ("b.md#both", "#release-b"), ("a.md#only-b", "#release-a"),
+                         ("b.md#heading", "#release-b"), ("c.md#x", f"{rm.SOURCE_ROOT}c.md#x")):
+        assert rm._link_inside_pdf(f"[x]({link})", "a.md", pages, owners) == f"[x]({target})"
     prose = rm.strip_code_blocks(assembled)
     links = re.findall(r'(?<!`)\]\(([^)\s]+)|<a\b[^>]*\bhref="([^"]+)"', prose)
     local = {url for pair in links for url in pair if url and not re.match(r"#|https?:|mailto:", url)}
