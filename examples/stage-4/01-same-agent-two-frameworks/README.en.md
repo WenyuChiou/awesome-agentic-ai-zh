@@ -4,7 +4,7 @@
 
 # Exercise 1: One task, two frameworks (LangGraph and CrewAI)
 
-Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 1.
+An optional exercise in [C3 — Arrange the workflow](../../../stages/04-agent-frameworks.en.md).
 > 🎓 First run both offline tests. Then change exactly one thing and run the existing tests again. You do not need to rename the file or rewrite the whole solution. To compare the two summaries, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **Want to go deeper?** This folder shows only the main idea. For full chapters, continue with:

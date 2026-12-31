@@ -6,7 +6,7 @@
 
 > 你問台北幾度，模型卻沒查天氣就回答了？先照下方步驟安裝助教，再到 Claude Code 輸入 `/tool-calling-tutor`，告訴它你看到了什麼。
 
-對應 [C1 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md)，也可以在 [B3](../../../stages/05-claude-code-ecosystem.md) 的 5.3 節學怎麼寫自己的 Skill。
+對應 [C1 — 工具與迴圈](../../../stages/03-tool-use-and-hello-agent.md)，也可以在 [B3](../../../stages/05-claude-code-ecosystem.md) 的 5.3 節學怎麼寫自己的 Skill。
 
 ## 為什麼這個 skill 存在
 

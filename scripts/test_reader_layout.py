@@ -300,8 +300,8 @@ def test_stage07_explanations_are_left_aligned_and_deploy_is_bold(suffix: str) -
     assert "|---:|" not in text  # the stage order is explanatory text, not a numeric measure
 
 
-# How many core terms each group of a Track B page holds.
-TRACK_B_TERMS = {
+# How many core terms each group of a page with a term list holds.
+TERM_LISTS = {
     "tracks/cli/A1-cli-intro": (4, 1),
     "tracks/cli/A2-cli-workflow": (3, 1),
     "stages/05-claude-code-ecosystem": (1, 2, 1),
@@ -311,26 +311,31 @@ TRACK_B_TERMS = {
     "tracks/cli/A3-cli-production": (2, 2),
     "tracks/cli/shopping-list-lab": (3, 2),
     "tracks/cli/github-lab": (2, 2),
+    "stages/03-tool-use-and-hello-agent": (4, 2),
+    "stages/06-memory-rag": (3, 2, 2),
+    "stages/04-agent-frameworks": (2, 3, 2),
+    "stages/07-multi-agent-production": (3, 1, 2, 1),
 }
 
 
 @pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
-@pytest.mark.parametrize("stem", TRACK_B_TERMS)
-def test_track_b_terms_are_a_table_on_github_and_a_list_on_the_site(stem: str, suffix: str) -> None:
+@pytest.mark.parametrize("stem", TERM_LISTS)
+def test_core_terms_are_a_table_on_github_and_a_list_on_the_site(stem: str, suffix: str) -> None:
     text = (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
     terms = text.split("## 🧩", 1)[1].split("\n## ", 1)[0]
-    assert "<details" not in terms and terms.count('class="reader-core-terms reader-terms-list"') == 1
+    # The list itself is never folded. A short comparison after it may be.
+    assert "<details" not in terms.split("</table>", 1)[0] and terms.count('class="reader-core-terms reader-terms-list"') == 1
     table = terms.split('<div class="reader-core-terms', 1)[1].split("</div>", 1)[0]
     # On GitHub, `nowrap` keeps a short group name such as 動手前 on one line.
     assert re.search(r'<tr><th scope="col" nowrap>[^<]+</th>(?:<th scope="col">[^<]+</th>){3}</tr>', table)
     rows = []
-    for group, size in zip(re.findall(r"<tbody>(.*?)</tbody>", table, re.S), TRACK_B_TERMS[stem], strict=True):
+    for group, size in zip(re.findall(r"<tbody>(.*?)</tbody>", table, re.S), TERM_LISTS[stem], strict=True):
         assert f'<th scope="rowgroup" rowspan="{size}" align="center" valign="middle" nowrap>' in group
-        found = [re.findall(r"<td>(.*?)</td>", row, re.S) for row in re.findall(r"<tr>(.*?)</tr>", group, re.S)]
+        found = [re.findall(r"<td(?: nowrap)?>(.*?)</td>", row, re.S) for row in re.findall(r"<tr>(.*?)</tr>", group, re.S)]
         assert len(found) == size
         rows += found
     # Name, plain words and how this page uses it: none may go missing.
-    assert all(len(row) == 3 and row[0].startswith("<strong>") and all(map(str.strip, row)) for row in rows)
+    assert all(len(row) == 3 and re.sub(r'<a id="[^"]+"></a>', "", row[0]).startswith("<strong>") and all(map(str.strip, row)) for row in rows)
 
     site = mkdocs_hooks.list_short_terms(text, locale={"": "zh-TW", ".en": "en", ".zh-Hans": "zh-Hans"}[suffix])
     items = re.findall(r"<li>(.*?)</li>", site, re.S)
@@ -346,7 +351,7 @@ def test_every_page_with_a_term_list_is_checked_here() -> None:
         for path in (ROOT / folder).rglob("*.md")
         if 'class="reader-core-terms reader-terms-list"' in path.read_text(encoding="utf-8")
     }
-    assert marked == {f"{stem}{suffix}.md" for stem in TRACK_B_TERMS for suffix in ("", ".en", ".zh-Hans")}
+    assert marked == {f"{stem}{suffix}.md" for stem in TERM_LISTS for suffix in ("", ".en", ".zh-Hans")}
 
 
 @pytest.mark.parametrize("broken", (
@@ -365,7 +370,7 @@ def test_a_broken_term_table_stops_the_build(broken) -> None:
 
 
 def test_only_marked_term_tables_become_a_list() -> None:
-    text = (ROOT / "stages/07-multi-agent-production.md").read_text(encoding="utf-8")
+    text = (ROOT / "stages/00-foundations.md").read_text(encoding="utf-8")
     assert 'class="reader-core-terms"' in text
     assert mkdocs_hooks.list_short_terms(text, locale="zh-TW") == text
 
@@ -684,7 +689,7 @@ def test_a_check_date_is_never_hidden_from_the_reader() -> None:
 FEWER_STARS = {
     "https://github.com/anthropics/skills": "resources/cookbook",
     "https://github.com/f/prompts.chat": "branches/for-teacher",
-    "https://github.com/run-llama/llama_index": "stages/04-agent-frameworks",
+    "https://github.com/run-llama/llama_index": "resources/agent-build-reference",
     "https://platform.claude.com/docs/en/get-started": "stages/01-llm-basics",
 }
 

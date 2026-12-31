@@ -2,11 +2,11 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 核心练习：把 Agent 放进 FastAPI 与 Docker
+# 选做练习：把 Agent 放进 FastAPI 与 Docker
 
 这个服务有两个可以通过 HTTP 调用的网址（端点）。用 `/health` 检查服务有没有在运行。用 `/chat` 发送问题，取得模型的回答。
 
-对应 [C4 — Agent 上线工程：可测、可看、可停、可恢复](../../../stages/07-multi-agent-production.zh-Hans.md) 核心练习 4。先完成 Eval、Observability 与 Safe Execution，再把服务交给别人使用。
+这是 [C4 — 上线](../../../stages/07-multi-agent-production.zh-Hans.md) 的选做练习。先完成 Eval、Observability 与 Safe Execution，再把服务交给别人使用。
 
 ## 🎯 学习目标
 

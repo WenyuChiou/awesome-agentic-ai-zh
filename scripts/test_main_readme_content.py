@@ -137,6 +137,11 @@ _README_FOLD = re.compile(
 )
 
 
+def _markdown_links(text: str) -> str:
+    """The lessons write some links as HTML. Read both kinds the same way."""
+    return re.sub(r'<a href="([^"]+)">(.*?)</a>', r"[\2](\1)", text)
+
+
 def _without_details(text: str) -> str:
     """Return the lesson itself: titled rows opened, optional background left out."""
     text = _README_FOLD.sub(r"\2\n", text)
@@ -649,7 +654,7 @@ def test_only_secondary_homepage_information_is_collapsed(page: Path) -> None:
     # C1 tells builders how to get the files, so the homepage needs no commands.
     assert "git clone" not in text
     suffix = page.name.removeprefix("README")
-    builder = _without_details(_text(ROOT / "stages" / f"03-tool-use-and-hello-agent{suffix}"))
+    builder = _markdown_links(_without_details(_text(ROOT / "stages" / f"03-tool-use-and-hello-agent{suffix}")))
     assert re.search(
         r"\[GitHub\]\(https://github\.com/WenyuChiou/awesome-agentic-ai-zh\)[^\n]+\*\*Code → Download ZIP\*\*", builder,
     )
@@ -693,12 +698,13 @@ def test_workflow_branch_and_capstone_requirements_are_visible(locale: str, page
     name = TRACK[locale]
     track_c = _section(text, f"### {name} C", "\n### ")
     graph = _section(track_c, "stages/04-agent-frameworks", "</tr>")
-    lookup, direct, review = {
-        "zh-TW": ("先查再寫", "直接寫", "都要等人確認"),
-        "zh-Hans": ("先查再写", "直接写", "都要等人确认"),
-        "en": ("look up", "draft directly", "both for human review"),
+    plan, lookup, approval = {
+        "zh-TW": ("先列步驟", "照著查", "等你同意才送出"),
+        "zh-Hans": ("先列步骤", "照着查", "等你同意才发出"),
+        "en": ("List the steps", "look things up", "wait for your OK before sending"),
     }[locale]
-    assert all(term in graph for term in (lookup, direct, review))
+    positions = [graph.index(term) for term in (plan, lookup, approval)]
+    assert positions == sorted(positions)
     email, shared, same_project = {
         "zh-TW": ("改期信練習", "B、C 共用", "同一個專題"),
         "zh-Hans": ("改期信练习", "B、C 共用", "同一个专题"),

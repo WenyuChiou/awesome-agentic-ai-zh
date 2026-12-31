@@ -34,12 +34,25 @@ It should point out that the two days don’t match. After you fix that, add a l
 
 That’s all for Track B, so go on to [B5](../tracks/cli/A3-cli-production.en.md). The shopping list below is optional. To learn only how to trim rules, see [Exercise 2](#trim).
 
-**Track C** can start with [the missed case](#review).
+**Track C:** Your `check` on the previous page also looks only for the words in `MUST`. Run `python my_loop.py` again. Paste the “Found” lines and the last draft into a chat assistant such as ChatGPT, Claude or Gemini, with this at the top.
+
+```text
+You are the friend who
+got this message. Use
+only the notes below.
+What is wrong, missing
+or confusing? If you
+find nothing, say so.
+```
+
+Check what it says. If it says stargazing is missing, and the notes do mention it, add that to `MUST`. If the notes don’t cover it, such as where to meet, leave it.
+
+Rules need testing too. [Take one sentence out](#trim-rules-c) to see which you need, then go on to [C4](07-multi-agent-production.en.md).
 
 <a id="dinner-review"></a>
 ## 📌 Learning goals
 
-- Ask for a review in a new chat and verify the findings.
+- Ask for a review in a new chat, then try out what it says.
 - Turn a real mistake into a test. Repeat it after trimming the rules.
 
 <a id="-entry-conditions"></a>
@@ -47,10 +60,12 @@ That’s all for Track B, so go on to [B5](../tracks/cli/A3-cli-production.en.md
 
 Track B keeps using the message from the previous page. Only the optional shopping list needs Python and Git. No coding agent? Paste the exercise into a chat assistant and ask it to find mistakes.
 
+Track C needs `my_loop.py` (C3), `my_search.py` (C2) and a chat assistant. Learn **False Positive**, **False Negative** and **Regression**.
+
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
 
-Allow about an hour for the shopping exercise. Tests and Git are free. Agent reviews count toward your plan.
+Allow about an hour for the shopping exercise and 20 minutes for Track C. Tests and Git are free. Agent reviews count toward your plan.
 
 </details>
 
@@ -78,9 +93,9 @@ Allow about an hour for the shopping exercise. Tests and Git are free. Agent rev
 
 ## 📚 Required reading
 
-1. [Claude Code: What you can stop doing](https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing). Compare the table with your rules.
-2. [OpenAI: Keep your AGENTS.md lean](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra). Which rules could you drop?
-3. [How the Claude Code team reviews changes](https://claude.dev/blog/solving-code-review-at-anthropic/). Read “Layer by layer.”
+1. <a href="https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing">Claude Code: What you can stop doing</a>. Compare the table with your rules.
+2. <a href="https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra">OpenAI: Keep your AGENTS.md lean</a>. Which rules could you drop?
+3. <a href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the Claude Code team reviews changes</a>. Read “Layer by layer.”
 
 <a id="ledger-options"></a>
 ## 🛠 Hands-on exercises
@@ -219,10 +234,10 @@ Prioritize incorrect results. **You decide what to accept.** Always run the test
 
 **On a GitHub pull request**
 
-- [Claude Code Review](https://code.claude.com/docs/en/code-review) is for Team and Enterprise plans. You can write what to check in [REVIEW.md](https://code.claude.com/docs/en/code-review-customize).
-- [Codex](https://learn.chatgpt.com/docs/third-party/github): comment `@codex review` on the pull request.
-- [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review): choose Copilot under Reviewers.
-- [Bugbot in Grok Build](https://docs.grok.com/build/agents-window/bugbot)
+- <a href="https://code.claude.com/docs/en/code-review">Claude Code Review</a> is for Team and Enterprise plans. You can write what to check in <a href="https://code.claude.com/docs/en/code-review-customize">REVIEW.md</a>.
+- <a href="https://learn.chatgpt.com/docs/third-party/github">Codex</a>: comment `@codex review` on the pull request.
+- <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review">GitHub Copilot</a>: choose Copilot under Reviewers.
+- <a href="https://docs.grok.com/build/agents-window/bugbot">Bugbot in Grok Build</a>
 
 Plans and prices differ, so read the official docs before you turn one on. If it will run automatically, read [this list of risks](../tracks/cli/github-lab.en.md#ai-in-ci) first.
 
@@ -281,9 +296,22 @@ The longer the rules file, the easier it is to miss the important lines.
 
 </details>
 
-**Give a reason**, like “Use leading zeros so dates compare correctly.” This [helps the assistant handle new situations](https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions).
+For each rule you keep, <a href="https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions">add the reason</a>, like “Use leading zeros so dates compare correctly.” The assistant then knows what to do in cases you did not write down.
 
-**Track C** · For steps ② and ③, use `generate()` from [C2’s Starlight Museum](06-memory-rag.en.md#stage6-museum). Remove one sentence at a time and ask about hours and ticket prices again. [C4](07-multi-agent-production.en.md) shows how to compare answers with a test set.
+<a id="trim-rules-c"></a>
+<details markdown="1">
+<summary>On Track C? Take one sentence out of <code>RULES</code></summary>
+
+Go back to the `C2` folder. The rules are in `my_search.py` from [C2](06-memory-rag.en.md#stage6-museum). First add one more question at the very end, 4 spaces in: `answer("Can I bring my dog to Starlight Hall?")`.
+
+1. Run `python my_search.py` and note the three answers.
+2. Take out “Do not guess.” and run it again. Which answers changed?
+3. Put it back, take out the last sentence, “If the notices do not mention something, tell the user so.”, and run it once more.
+4. Put everything back. C4 uses these rules.
+
+In our test, step 2 changed nothing. In step 3 it said dogs are not allowed, which no notice says. The other two answers still looked fine, so without that question you would have missed it. [C4](07-multi-agent-production.en.md) looks at six questions together.
+
+</details>
 
 **② Return to `review-practice` from Exercise 1.** If you have no rules file, paste the nine rules above and ask the agent to review them directly.
 
@@ -312,13 +340,13 @@ Claude Code’s [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#
 - Did it change any other files?
 - How many times did you correct it?
 
-After each try, make sure only the practice recipe changed and undo it with `git restore shopping.py`. If results got worse and you previously committed the rules file, use `git restore RULES_FILE` with its actual name. If results held up and only the rules file changed, use `git commit -am "Trim rules"`.
+After each try, make sure only the practice recipe changed and undo it with `git restore shopping.py`. If the rules file was committed and results got worse, use `git restore` with its name. If results held up and only the rules file changed, save it with `git commit -am "Trim rules"`.
 
-[Anthropic’s approach](https://www.anthropic.com/research/harness-design-long-running-apps) when a model improves is to remove one step at a time and retest.
+<a href="https://www.anthropic.com/research/harness-design-long-running-apps">Anthropic’s approach</a> when a model improves is to remove one step at a time and retest.
 
 ![Retest the same cases. Keep a step if mistakes return. Otherwise, simplify. Keep permissions, sandbox, logs, human approval and rollback.](../resources/diagrams/model-harness-fit.en.png)
 
-**Keep permissions, human approval and a way to undo.** Check again when you change models or a rule stops working.
+It is best to keep permissions, human approval and a way to undo. Look at the rules again when you change models or one stops working.
 
 <a id="reports"></a>
 ## 📊 What do the public reports say?
@@ -358,7 +386,7 @@ Most companies tested their own tools, so your results may vary. Borrow the meth
 
 | Published by | What they saw | What you can borrow |
 |:---|:---|:---|
-| OpenAI<br />[Can people keep up?](https://openai.com/index/human-oversight-of-ai-research/) | Researchers had three possible answers to “What did Codex do in this situation?” On questions they rated 7/7 for importance, 51% of the answers they attempted were correct. | Ask “What did you decide for me?” before you look at the result. |
+| OpenAI<br />[Can people keep up?](https://openai.com/index/human-oversight-of-ai-research/) | Researchers had three possible answers to “What did Codex do in this situation?” On the questions they rated most important and tried to answer, they got about half right (51%). | Ask “What did you decide for me?” before you look at the result. |
 | OpenAI<br />[One rule at a time](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) | The GPT-6.3 guide suggests trying to remove broad rules about formatting and style. | Remove one at a time and compare on the same tasks. |
 | Anthropic<br />[Say how much checking you want](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) | Opus 5.6 checks its own work more often, so some tasks take longer. | For a small fix, just say “Check once, then stop.” |
 
@@ -394,7 +422,8 @@ Building review agents? Read the <a href="https://platform.claude.com/cookbook/c
 
 - [ ] I asked for a review in a new chat and checked the results myself.
 - [ ] In the optional exercise I added a fifth test and compared results after trimming a rule.
+- [ ] Track C: I took a sentence out of `RULES` and can say which answer changed.
 
 **Track B:** Go to [B5](../tracks/cli/A3-cli-production.en.md) and use six test cases to see whether your page still gets it right.
 
-**Track C** · [C4](07-multi-agent-production.en.md). Test recovery after mistakes and interruptions.
+**Track C:** Go to [C4](07-multi-agent-production.en.md). Give it six test questions, then pull the plug halfway and see whether a friend gets the message twice.

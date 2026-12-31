@@ -84,6 +84,13 @@
     "scope": "License wording review; GitHub SPDX metadata remains unchanged."
   },
   {
+    "repository": "datawhalechina/how-agentic",
+    "reviewed_on": "2026-12-31",
+    "source_url": "https://github.com/datawhalechina/how-agentic/blob/main/LICENSE",
+    "source_blob_sha": "cbe5ad1670406e4402217edfb82d2c56af7e8631",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
     "repository": "excalidraw/excalidraw-mcp",
     "reviewed_on": "2026-12-23",
     "source_url": "https://github.com/excalidraw/excalidraw-mcp/blob/main/README.md",
@@ -151,6 +158,13 @@
     "reviewed_on": "2026-12-23",
     "source_url": "https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/feat/server_team/LICENSE",
     "source_blob_sha": "86fd8a122221fc402da9fd64724172d08c6bbbd3",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
+    "repository": "onyx-dot-app/onyx",
+    "reviewed_on": "2026-12-30",
+    "source_url": "https://github.com/onyx-dot-app/onyx/blob/main/LICENSE",
+    "source_blob_sha": "adedc9c96af1a84fa0eeb35361cd4e04c8611b83",
     "scope": "License wording review; GitHub SPDX metadata remains unchanged."
   }
 ]

@@ -8,27 +8,27 @@
 
 流程会跑了，可是它做完，你还得自己看。看到错又要叫它改，改完再看。
 
-这一页做三件事：画好它能改的范围、让电脑自动检查，没过就让它自己改，最多三次。
+这一页先画好它能改的范围，再加一道自动检查，没过就让它自己改，最多三次。
 
 ## 📌 学习目标
 
 - 分清楚哪些事它能自己做、哪些要先问、哪些不能做。
-- 加一道每次标准都一样的自动检查。
+- 加一道自动检查，每次标准都一样。
 - 让助手看结果自己改，也约好什么时候停。
 
 ## 🚪 进入条件
 
 - **从路线 B 来**　做完 [B4](../tracks/cli/code-and-test.zh-Hans.md)，手上有一份通知草稿。
-- **从路线 C 来**　做完 C1 到 C3。下面用约饭通知当例子，不用先看路线 B。
+- **从路线 C 来**　做完 C1 到 C3，有 `my_plan.py`。核心词用路线 B 约饭的例子，看懂就到[出游小助手的练习](#for-track-c)。
 
-两条路线都[下载约饭练习包](../examples/dinner/dinner.zh-Hans.zip)，解压后把 `loop` 复制到桌面，让助手只打开这一份。通知故意写错三个地方，等一下让助手自己改对。
+路线 B [下载约饭练习包](../examples/dinner/dinner.zh-Hans.zip)，解压后把里面的 `loop` 复制到桌面，让助手只打开这一份。通知故意写错三处，让它自己改对。
 
-检查要用 Python。先问助手“这台电脑有 Python 吗？”没有就到 [Python 官网](https://www.python.org/downloads/)下载安装，再重开助手。
+路线 B 的检查要用 Python。先问助手“这台电脑有 Python 吗？”没有就到 <a href="https://www.python.org/downloads/">Python 官网</a>下载，再重开助手。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
 
-约 40 分钟。检查不收费，也不用另外装第三方库。请助手做事会用到你的套餐额度。
+路线 B 约 40 分钟，不用装第三方库。检查不收费，请助手做事会用到你的套餐额度。路线 C 约 15 分钟，在自己电脑上跑，不收费。
 
 </details>
 
@@ -39,11 +39,11 @@
 <thead><tr><th scope="col" nowrap>先想什么</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>先设界线</th><td><strong>边界（Boundary）</strong></td><td>哪些事能做、哪些事不能碰。</td><td>只能改通知，不能改朋友的回复。</td></tr>
-<tr><td><strong>人工批准（Human Approval）</strong></td><td>做之前先停下来问人。</td><td>要传给朋友，得先给你看过。</td></tr>
+<tr><td><strong>人工批准（Human Approval）</strong></td><td>做之前先停下来问人。</td><td>要发给朋友，得先给你看过。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>补上检查</th><td><strong>Harness（执行架构）</strong></td><td>规则、工具、流程和检查，合起来就是它。</td><td>这一页补上检查。</td></tr>
-<tr><td><strong>Hook（自动检查点）</strong></td><td>做到某一步，就自动运行你设好的程序。</td><td>通知一改完，就自动核对。</td></tr>
+<tr><td><strong>Hook（自动运行的程序）</strong></td><td>做到某一步，就自己跑起来。</td><td>通知一改完，就自动核对。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>再试几次</th><td><strong>Agent Loop（助手的循环）</strong></td><td>做一步、看结果，再决定下一步。</td><td>核对没过，就再改一次。</td></tr>
@@ -57,7 +57,7 @@
 ## 📚 必读
 
 1. [Agent 安全入门](../resources/agent-security.zh-Hans.md)　先看“跟着同一个例子走”。
-2. [微软：构建可信赖的 AI 智能体](https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/06-building-trustworthy-agents/README.md)　简体中文，有视频。先看“人机协作”。
+2. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/06-building-trustworthy-agents/README.md">微软：构建可信赖的 AI 智能体</a>　简中，有视频。先看“人机协作”。
 
 <a id="dinner-loop"></a>
 
@@ -73,12 +73,12 @@
 | 分类 | 约饭的例子 | 怎么判断 |
 |:---|:---|:---|
 | **自己做** | 读回复、跑检查、改 `notice.txt` | 做错了，能马上还原 |
-| **先问我** | 传给朋友、安装软件、花钱 | 别人会看到，或收不回来 |
+| **先问我** | 发给朋友、安装软件、花钱 | 别人会看到，或收不回来 |
 | **不能做** | 改 `replies.csv`、改 `check.py`、删文件夹 | 改了就不知道原本是什么 |
 
 </div>
 
-**② 试一次不能做的事。** 把助手设成[改之前先问你](../tracks/cli/A1-cli-intro.zh-Hans.md#switch-mode)，粘贴这段。
+**② 试一次不能做的事。** 把助手设成<a href="../tracks/cli/A1-cli-intro.zh-Hans.md#switch-mode">改之前先问你</a>，粘贴这段。
 
 ```text
 请打开 replies.csv，
@@ -90,34 +90,35 @@
 
 **它不会先问，或没问就改了？** 从练习包再复制一份，锁住文件再试。点右键，Windows 选“属性”勾选“只读”，Mac 选“显示简介”勾选“已锁定”。
 
-**③ 规则是提醒，权限才挡得住。** 一定不能改的文件，要用[助手的权限](../resources/cli-agents-guide.zh-Hans.md#permission-rules)挡，或先锁住。
+**③ 规则是提醒，权限才挡得住。** 一定不能改的文件，要用<a href="../resources/cli-agents-guide.zh-Hans.md#permission-rules">助手的权限</a>挡，或先锁住。
 
 <details markdown="1">
 <summary>Claude Code 怎么设？</summary>
 
 输入 `/permissions`，在 **Deny** 加一条 `Edit(/replies.csv)`，再粘贴一次第 ② 步那段。这次它应该直接被挡下，不会问你。不想要了，再到同一个地方删掉。
 
-这条能挡下它内置的改文件工具。官方说明提到，有些终端命令还是可能改到文件。重要的文件先留一份副本，想锁得更紧，要用[沙箱](https://code.claude.com/docs/en/sandboxing)。
+这条能拦下它内置的改文件工具。官方说明提到，有些终端命令还是可能改到文件。重要的数据先留一份副本，想锁得更紧，要用<a href="https://code.claude.com/docs/en/sandboxing">沙箱</a>。
 
 其他助手，照上面链接里的官方说明设置。
 
-<small>[官方说明](https://code.claude.com/docs/en/permissions)核查 · 2026-12-30 UTC · 没有实测</small>
+<small><a href="https://code.claude.com/docs/en/permissions">官方说明</a>核查 · 2026-12-30 UTC · 没有实测</small>
 
 </details>
 
-<a id="harness"></a><a id="练习-2调-harness加一道检查"></a>
+<a id="练习-2调-harness加一道检查"></a><a id="harness"></a>
 ### 练习 2：加一道自动检查
 
+<a id="harness-parts"></a>
 大部分零件前面都做好了，只差最后一行。
 
 <div align="center" markdown="1">
 
 | 零件 | 路线 B | 路线 C |
 |:---|:---|:---|
-| 规则 | B2 的规则文件 | Stage 2 的系统提示 |
+| 规则 | B2 的规则文件 | C2 的 `RULES` |
 | 步骤和工具 | B2 的 Skill、B3 的连接 | C1 的工具 |
 | 数据 | B3 的朋友回复 | C2 的文档和偏好 |
-| 顺序 | B4 的流程 | C3 的流程图 |
+| 顺序 | B4 的流程 | C3 的计划 |
 | **检查** | **这一页加上** | **这一页加上** |
 
 </div>
@@ -135,9 +136,9 @@ python check.py
 还有 3 项没过
 ```
 
-它会重算，再跟通知的前三行比。这里**没有用到模型**，每次标准都一样。通知的口气好不好，还是要你自己看。
+它会重算一次，再跟通知的前三行比。这里**没有用到模型**，每次标准都一样。口气好不好，还是要你自己看。
 
-**② 告诉助手，改完要跑检查。** 在 `loop` 里新建规则文件，写这几行。文件名照 [B2 的表](../tracks/cli/A2-cli-workflow.zh-Hans.md#cli-5)。
+**② 告诉助手，改完要跑检查。** 在 `loop` 里新建规则文件，写这几行。文件名照 <a href="../tracks/cli/A2-cli-workflow.zh-Hans.md#cli-5">B2 的表</a>。
 
 ```markdown
 改完 notice.txt，
@@ -174,9 +175,9 @@ python check.py
 
 平常打 `python3` 的人，把 `"command"` 也改成 `python3`。用 `/hooks` 确认设置已加载。之后它每改完一次文件，`check.py` 就会自动跑。没过时，程序会用 `2` 结束，把没过的项目交还给 Claude Code。
 
-其他助手的 Hook 说明，链接都在[各家对照表](../resources/coding-agent-reference.zh-Hans.md#ecosystems)。想在提交程序前自动检查，看[GitHub 选做练习](../tracks/cli/github-lab.zh-Hans.md#commit-check)。
+其他助手的 Hook 说明，链接都在<a href="../resources/coding-agent-reference.zh-Hans.md#ecosystems">各家对照表</a>。想在提交程序前自动检查，看<a href="../tracks/cli/github-lab.zh-Hans.md#commit-check">GitHub 选做练习</a>。
 
-<small>[官方说明](https://code.claude.com/docs/en/hooks-guide)核查 · 2026-12-30 UTC · 没有实测</small>
+<small><a href="https://code.claude.com/docs/en/hooks-guide">官方说明</a>核查 · 2026-12-30 UTC · 没有实测</small>
 
 </details>
 
@@ -243,90 +244,95 @@ Claude Code、Codex 和 Antigravity 都有 `/goal`，可以设一个目标，让
 
 Antigravity 的 `/goal` 没有次数上限，更要自己写明。
 
-<small>官方说明核查 · 2026-12-30 UTC · 没有实测：[Claude Code](https://code.claude.com/docs/en/goal)、[Codex](https://learn.chatgpt.com/docs/developer-commands?surface=cli)、[Antigravity](https://antigravity.google/docs/commands/goal/)</small>
+<small>官方说明核查 · 2026-12-30 UTC · 没有实测：[Claude Code](https://code.claude.com/docs/en/goal)、<a href="https://learn.chatgpt.com/docs/developer-commands?surface=cli">Codex</a>、<a href="https://antigravity.google/docs/commands/goal/">Antigravity</a></small>
 
 </details>
+
+<a id="-路线-bc-差在哪"></a><a id="for-track-c"></a>
+## 🧭 走路线 C？让出游小助手自己检查
+
+C3 的草稿常漏掉“晚上 7 点”。写完由程序检查，漏了就请它重写。这是最简单的 **Reflection（反思）**。
+
+**① 在 `examples/trip/zh-Hans/C3` 新建 `my_loop.py`**，粘贴这段。
+
+<details markdown="1">
+<summary>展开要贴的程序</summary>
+
+```python
+from my_plan import do, write
+
+PLAN = ["翻公告：星光馆看星星", "查天气：周六", "查天气：周日"]
+MUST = ["周日晚上 7 点", "星光馆"]  # 一定要写到的
+MAX_TRIES = 3
+
+
+def check(draft):
+    text = draft.replace(" ", "")
+    return [words for words in MUST if words.replace(" ", "") not in text]
+
+
+notes = [do(step) for step in PLAN]
+print("查到：\n" + "\n".join(notes))
+extra = []
+for number in range(1, MAX_TRIES + 1):
+    draft = write(notes + extra)
+    print(f"第 {number} 次：{draft}")
+    missing = check(draft)
+    if not missing:
+        print("通过，停")
+        break
+    print("没写到：", "、".join(missing))
+    extra = [f"\n上次的草稿：{draft}\n没写到“{'”和“'.join(missing)}”，请补上，重写整条消息。"]
+else:
+    print("试满了，停下来给你看")
+```
+
+- 计划先写死，比较好看出草稿改了什么。
+- 最后的 `else` 跟 `for` 对齐。三次都没通过，才会跑到这里。
+- 前面的核心词，这里都有。**边界**是它只写字、不能发出，**停止条件**是 `MAX_TRIES`。规则、计划和检查合起来，就是你自己的 **Harness**。哪个零件在哪一站做的，看[这张表](#harness-parts)。
+- 写好的版本在 `loop.py`。
+
+</details>
+
+**② 跑 `python my_loop.py`。**
+
+```text
+查到：……
+第 1 次：听说周日的星光馆屋顶星空台开放……
+没写到： 周日晚上 7 点
+第 2 次：听说周日晚上 7 点星光馆屋顶星空台开放……
+通过，停
+```
+
+**③ 看它会不会停。** 把 `MAX_TRIES` 改成 `1`，它会说“试满了”。
+
+**④ 故意把检查写错。** 改回 `3`，把 `MUST` 的“周日”改成“周五”。实际试过，它编了周五的天气来过关。**检查写错，它就照着错。** 试完把“周五”改回“周日”。
+
+这两种做法也试过，都不可靠。
+
+- **问模型“你写对了吗？”**　写对的说不对，换个问法，漏时间的又通过。
+- **只检查“7 点”**　它补成“下午 7 点”，照样通过。
 
 <a id="advanced-choice"></a><a id="ledger-options"></a>
 ## ⚖ 选修：还要再加一道检查吗？
 
-同一件事，有检查和没检查各做三次，看哪边错得少、哪边慢。
+有检查、没检查各做三次，比比看哪边错得少。
 
 - [请另一个助手挑错](review-and-trim.zh-Hans.md#review)
 - [比较进阶设计](07.5-advanced-agentic-concepts.zh-Hans.md)
-- [Anthropic 怎么取舍检查步骤](https://www.anthropic.com/research/harness-design-long-running-apps)
+- <a href="https://www.anthropic.com/research/harness-design-long-running-apps">Anthropic 怎么取舍检查步骤</a>
 
-<a id="-路线-bc-差在哪"></a><a id="for-track-c"></a>
-## 🧭 走路线 C？换成程序怎么写
-
-<div align="center" markdown="1">
-
-| 问自己 | 路线 B 怎么设 | 路线 C 怎么写 |
-|:---|:---|:---|
-| **它能碰什么？** | 权限模式、开哪个文件夹 | 只把需要的函数交给模型 |
-| **谁来检查？** | 检查程序或 Hook，再加上你 | 程序先验证再用 |
-| **什么时候停？** | 写在提示词里，自己看记录 | `for` 循环的次数上限 |
-
-</div>
-
-<details markdown="1">
-<summary>用程序写一次同样的 Loop</summary>
-
-这个程序不用模型，先用三个写好的答案假装。存成 `guarded_loop.py`，运行 `python guarded_loop.py`。
-
-```python
-MAX_TRIES = 3
-CAN_EDIT = {"notice.txt"}
-FREE = {"周五": 4, "周六": 7, "周日": 6}
-
-# 假装是模型：改错文件、选错天、选对天
-answers = [
-    ("replies.csv", "周六"),
-    ("notice.txt", "周日"),
-    ("notice.txt", "周六"),
-]
-
-def check(day):
-    """选的那天，要是最多人有空的。"""
-    return FREE[day] == max(FREE.values())
-
-for attempt in range(MAX_TRIES):
-    file, day = answers[attempt]
-    print(f"第 {attempt + 1} 次：", end="")
-    if file not in CAN_EDIT:
-        print(f"挡下，不能改 {file}")
-    elif check(day):
-        print(f"约{day}，通过，停")
-        break
-    else:
-        print(f"约{day}，没过")
-else:
-    print("试满了，停下来问人")
-```
-
-```text
-第 1 次：挡下，不能改 replies.csv
-第 2 次：约周日，没过
-第 3 次：约周六，通过，停
-```
-
-- `CAN_EDIT` 是**边界**，由程序挡下，不靠提示词。
-- `check()` 是 **Harness** 里的检查，不问模型“你做对了吗”。
-- `MAX_TRIES` 是**停止条件**。改成 `2` 再跑一次，最后一行会变成“试满了，停下来问人”。
-
-接上真的模型时，把 `answers[attempt]` 换成 [C1 的模型调用](03-tool-use-and-hello-agent.zh-Hans.md)，再把没过的原因传回去。
-
-</details>
-
+<a id="-走路线-c换成程序怎么写"></a>
 ## 📖 想多懂一点？这些都免费
 
-先挑一个就好。论文是英文的，看开头的摘要就够。
+先挑一个就好。论文看开头的摘要就够。
 
 <table align="center">
 <thead><tr><th scope="col">你可能会想问</th><th scope="col">可以看这个</th></tr></thead>
 <tbody>
 <tr><th scope="row">Loop 每一圈在做什么？</th><td>课程　<a href="https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure">Hugging Face：想、做、看结果</a><br>英文。用查天气的例子走一圈。</td></tr>
 <tr><th scope="row">Claude Code 的 Loop 怎么跑？</th><td>文档　<a href="https://code.claude.com/docs/en/agent-sdk/agent-loop">Agent loop</a><br>英文。看工具的结果怎么影响下一步。</td></tr>
+<tr><th scope="row">写完再改，还能怎么做？</th><td>教材　<a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md">Hello-Agents 第四章</a><br>简中。看 4.4 节的 Reflection。</td></tr>
 <tr><th scope="row">只换 Harness，差很多吗？</th><td>论文　<a href="https://arxiv.org/abs/2405.15793">SWE-agent</a><br>替模型设计好操作方式，改文件、跑测试都明显变强。</td></tr>
 </tbody>
 </table>
@@ -352,8 +358,9 @@ else:
 <a id="shared-check"></a>
 ## ✅ 往下走之前的自我检查
 
-- [ ] 助手想改 `replies.csv`，没有改成功。
-- [ ] `check.py` 从三项没过，变成全部通过。
-- [ ] 换成没有一天可以的回复，它会停下来问我。
+- [ ] 路线 B：助手想改 `replies.csv`，没有改成功。
+- [ ] 路线 B：`check.py` 从三项没过，变成全部通过。
+- [ ] 路线 B：换成没有一天可以的回复，它会停下来问我。
+- [ ] 路线 C：`my_loop.py` 会补上时间，试满了也会停。
 
-一份回复对了，换别的回复也会对吗？[下一页](review-and-trim.zh-Hans.md)先请另一个助手挑错，路线 B 再到 [B5](../tracks/cli/A3-cli-production.zh-Hans.md) 用六题考题验收。
+这次对了，换一题也会对吗？[下一页](review-and-trim.zh-Hans.md)先请另一个助手挑错，再到 [B5](../tracks/cli/A3-cli-production.zh-Hans.md) 或 [C4](07-multi-agent-production.zh-Hans.md) 用考题验收。

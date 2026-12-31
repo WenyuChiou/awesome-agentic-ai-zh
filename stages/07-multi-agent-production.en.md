@@ -1,564 +1,513 @@
-# C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable
+# C4 — Your friends want to use it. Is it still right with other questions?
 
 > [繁體中文](./07-multi-agent-production.md) | [简体中文](./07-multi-agent-production.zh-Hans.md) | **English**
 
 > [← Shared by B and C](review-and-trim.en.md) · **Track C · Build your own agent** · Next: [Capstone](../CAPSTONE.en.md#track-b-project)
 
+<a id="c4--agent-production-engineering-testable-observable-stoppable-and-recoverable"></a>
 <a id="stage-7--agent-production-engineering-testable-observable-stoppable-and-recoverable"></a>
-
 <!-- freshness: canonical=stages/07-multi-agent-production.md; verified_on=2026-12-16; scope=evals,observability,human-approval,persistence,recovery,orchestration,resources; max_age_days=90 -->
 
-In C2, Starlight Museum’s notice gave Tuesday’s opening time, 9 a.m., but no ticket price.
+Your assistant checks the weather, reads the notices, follows a plan and asks before it sends. When you use it yourself, all goes well.
 
-<a id="-what-this-stage-does-start-here"></a>
-## 🧭 What this stop does (start here)
+Your friends ask other things: “Can I bring lunch?” “Can I bring my dog?” You can’t ask every question again by hand each time you change something.
 
-You email the opening time to a friend. The app stops just after sending. Will restarting it send a second email?
+So first, **write a test with six questions** and rerun it after every change.
 
-A **research assistant** has the same problem. It checks three sources, drafts a summary and waits for your approval to send it. How can you tell if it sent just one copy?
+```text
+✓  What time does Starlight Hall
+   open on Sunday?
+    Starlight Hall opens at 9 am
+    on Sundays.
+...
+✗ wrong answer  Does Starlight Hall
+   have guided tours on Sunday?
+    The notice does not specify
+    guided tours on Sunday.
+✓  How much is a ticket to
+   Starlight Hall?
+    The notices do not mention
+    the cost...
+......
+5/6 passed
+```
 
-Check the sources, approval and delivery records. **Agent Production Engineering** lets you test, observe, stop and **resume** the work.
+Then **keep a record**, so you can find the step that went wrong. Last, make sure that **a power cut and a rerun never send a message twice**. Nothing goes online yet. First make sure it is steady enough for other people to use. You can [start right away](#stage7-practice).
 
-> **Define success → record each step → require approval for risky actions → verify that interrupted work can resume → share the assistant**
-
-Start with one Agent. Add another to split the work or check it independently.
-
-<details markdown="1">
-<summary>⏱ Expand: time, environment, cost, and safety notes</summary>
-
-- Plan 4–6 sessions of 1–2 hours.
-- You need `uv` ([how to install it](../resources/setup-guide.en.md#install-python)). Install Docker only to try deploying in a container in Exercise 4.
-- The offline tests download no model. To run with Ollama, this stop switches to `qwen3.5:4b`, another download of about 4 GB.
-- Run the tests that need no API key first. Set a small budget before calling a paid model.
-- A work record may contain prompts, tool inputs, and model answers. Do not send passwords, personal data, or customer data directly to a tracing service.
-- Another Agent usually adds another model call, more latency, and more debugging. Do not assume Multi-Agent is automatically faster or more accurate.
-
-<div align="center" markdown="1">
-
-| Your question | First step | What to check |
-|:---|:---|:---|
-| You do not know whether the summary is good | Write fixed examples and success rules | A check you can run again |
-| You do not know which step failed | Record every step, error, time, and cost | One complete work record |
-| It can send mail, pay, delete, or write data | Stop before the action, ask a person, and save progress | Who approved it and where to continue |
-| The first three checks can rerun and pass | Give it to other people | Health, stop, continue-after-failure, and rollback instructions |
-
-</div>
-
-</details>
+<a id="-what-this-stop-does-start-here"></a>
 
 ## 📌 Learning goals
 
-1. Explain where the assistant runs, when it should retry a step and how it chooses what to do next.
-2. Save failures as tests you can run again.
-3. Find every step, error, time, and cost from one task.
-4. Stop before risky actions and continue from the right saved point.
-5. Use the same evidence to decide whether the system is ready for other people.
+- Write a set of test questions and run it after every change, instead of going by feel.
+- Look at the result and the process separately, so you know what to change.
+- Use a record to find which step failed and which one is slowest.
+- Run it again after an interruption, and each friend still gets just one message.
+
+## 🚪 Entry requirements
+
+Finish [C1](03-tool-use-and-hello-agent.en.md), [C2](06-memory-rag.en.md), [C3](04-agent-frameworks.en.md) and the [first](harness-and-loop.en.md) and [second](review-and-trim.en.md) pages shared by B and C. Keep your `my_search.py` from C2 and `my_plan.py` from C3. They are what you test here.
+
+<details markdown="1">
+<summary>How long does it take? Does it cost anything?</summary>
+
+**Time**: about 2 to 3 hours for exercises 1–3. Pick optional ones only if they interest you.
+
+The **local version** uses Ollama, so **the API cost is `$0`**. Exercises 1–3 use the same models as C2, with nothing new to download.
+
+The **cloud version** uses Claude Haiku 5.5 and is optional. It costs `$0.10 / $0.50` per million input and output tokens. Set aside `$0.01` for one run of six questions. Finding the notices still uses Ollama on your computer.
+
+Some exercises in “Want more practice?” need another model, a download of about 4 GB. Each one states its own cost and budget.
+
+<small>[Standard rates](https://platform.claude.com/docs/en/about-claude/pricing) checked · 2026-12-22 UTC</small>
+
+</details>
 
 <a id="-meet-the-core-terms-first"></a>
-## 🧩 Meet nineteen core terms first
+<a id="-meet-nineteen-core-terms-first"></a>
+## 🧩 Seven core terms first
 
-You can start with just the “Prove it did the right thing” group.
-
-<div class="reader-core-terms">
+<div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">What to solve first</th><th scope="col">Core term</th><th scope="col">Plain-language meaning</th><th scope="col">In this chapter</th></tr></thead>
+<thead><tr><th scope="col" nowrap>When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">In this chapter</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Make the task run</th><td><strong>Agent Harness</strong></td><td>The room where the AI helper works</td><td>The execution environment that holds the model, tools, permissions, state, error handling, and records; this chapter uses it to check sources and prepare a summary safely</td></tr>
-<tr><td><strong>Agent Loop</strong></td><td>Do one step, see the result, then choose the next step</td><td>The model repeatedly chooses an action and reads the tool result until it finishes, reaches a limit, or must ask a person</td></tr>
-<tr><td><strong>Workflow Graph</strong></td><td>A route map with forks</td><td>Steps, connections, conditions, and state that say which route to take; this chapter uses it for research, checking, and approval before sending</td></tr>
-<tr><td><strong>Orchestration</strong></td><td>Arrange who goes first and who goes next</td><td>Control steps, data flow, roles, retries, and stop conditions</td></tr>
-<tr><td><strong>Multi-Agent</strong></td><td>Several AI helpers share the work</td><td>Multiple Agents complete a task with clear roles; it is an option, not a requirement</td></tr>
-<tr><td><strong>Handoff</strong></td><td>Pass the baton and the notes together</td><td>One Agent passes control, needed data, and result evidence to another Agent</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>Test after a change</th><td nowrap><strong>Evaluation / Eval</strong></td><td>Test it again and again with the same questions and the same standard.</td><td>Six questions, run after every change.</td></tr>
+<tr><td nowrap><strong>Outcome</strong></td><td>Whether the final answer is right.</td><td>Does it say “9 am”?</td></tr>
+<tr><td nowrap><strong>Trajectory</strong></td><td>How it got there.</td><td>Did it find the right piece of the notice?</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Prove it did the right thing</th><td><strong>Evaluation / Eval</strong></td><td>Use the same checklist each time</td><td>Measure an Agent's result and process with fixed cases, environments, grading methods, and thresholds</td></tr>
-<tr><td><strong>Outcome</strong></td><td>What really happened at the end</td><td>The externally verifiable state when the task ends; this chapter checks that the summary truly uses three valid sources</td></tr>
-<tr><td><strong>Trajectory</strong></td><td>The footprints left along the way</td><td>What happened during one run, including tool calls, intermediate results, errors, and output</td></tr>
-<tr><td><strong>Grader</strong></td><td>Mark one answer using stated rules</td><td>A method, program, or model that scores one Eval Case against success criteria; this chapter keeps the rules and human spot checks visible</td></tr>
-<tr><td><strong>Evaluation Harness</strong></td><td>The exam room that gives the same test and keeps the score</td><td>A test system that loads cases, reruns the Agent, calls graders, and saves results; it has a different responsibility from the Agent Harness used for daily work</td></tr>
-<tr><td><strong>Trace</strong></td><td>A notebook that collects the footprints</td><td>Steps, tool calls, errors, and results arranged by time for one task; this chapter uses it to find the failing step</td></tr>
-<tr><td><strong>Observability</strong></td><td>Put a clear window on the system</td><td>Use traces, logs, and metrics to see internal state; this chapter uses it to find where a source went missing</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>Find the mistake</th><td nowrap><strong>Trace</strong></td><td>What each step did, how long it took and where it failed.</td><td>One line per step, saved in <code>my_record.jsonl</code>.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Let it stop and continue safely</th><td><strong>Guardrail</strong></td><td>Block what must not happen</td><td>Rules that limit inputs, outputs, tool permissions, or risky actions</td></tr>
-<tr><td><strong>Human Approval</strong></td><td>Ask a person before a risky action</td><td>Pause before a sensitive tool call so a person can approve, edit, or reject it</td></tr>
-<tr><td><strong>Checkpoint</strong></td><td>Save before moving on</td><td>Save recoverable workflow state and version information</td></tr>
-<tr><td><strong>Resume</strong></td><td>Continue from the saved point</td><td>Load a checkpoint with the same task or thread ID and continue execution</td></tr>
-<tr><td><strong>Recovery</strong></td><td>Come back safely after falling</td><td>A strategy to stop, retry, compensate, or hand a failure to a person</td></tr>
-<tr><td><strong>Idempotency</strong></td><td>Press twice, do it once</td><td>Retries with the same idempotency key do not duplicate external side effects</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Carry on after a break</th><td nowrap><strong>Recovery</strong></td><td>Where to pick up after something goes wrong.</td><td>The power goes out at the second friend. The rerun carries on.</td></tr>
+<tr><td nowrap><strong>Idempotency</strong></td><td>Doing something twice has the same result as doing it once.</td><td>Each message has a number. If it was sent, skip it.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>Hand it over</th><td nowrap><strong>Deploy</strong></td><td>Put it where other people can use it.</td><td>Give it to friends only after everything above passes.</td></tr>
 </tbody>
 </table>
 </div>
 
-The **Prompt** gives the model instructions and material. **Context** is what it needs for this step.
-
-<a id="-entry-conditions"></a>
-## 🚪 Entry requirements
-
-Finish [C1](03-tool-use-and-hello-agent.en.md), [C2](06-memory-rag.en.md), [C3](04-agent-frameworks.en.md), and [Shared by B and C](harness-and-loop.en.md).
-
-Start with the four core exercises. To try things first, jump to [core exercise 1](#core-exercise-1-eval) and come back for any unfamiliar term.
+<a id="agent-harness"></a>
+<a id="-graph-engineering--arrange-steps-loops-and-approvals-into-a-complete-route"></a>
 
 ## 📚 Required reading
 
-Read these six in production order:
-
-1. [Anthropic — Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents): distinguish **Outcome** from the complete **Trajectory**; an Agent saying “done” does not prove the outside result is done.
-2. [OpenAI Agents SDK — Tracing](https://openai.github.io/openai-agents-python/tracing/): see how trace, span, tool, handoff, and guardrail events connect one run.
-3. [OpenAI Agents SDK — Human-in-the-loop](https://openai.github.io/openai-agents-python/human_in_the_loop/): pause before a sensitive tool, save `RunState`, approve or reject, and resume.
-4. [LangGraph — Persistence](https://docs.langchain.com/oss/python/langgraph/persistence): distinguish checkpoints from cross-thread stores; interruption, recovery, and long-term memory are not the same thing.
-5. [LangGraph — Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts): see how human approval pauses and resumes, and why side effects before an interrupt must be idempotent.
-6. [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents): start with simple compositions and add autonomy or Multi-Agent only when real division of labor needs it.
-
-<details markdown="1">
-<summary>📖 Expand: further reading and purpose</summary>
-
-1. [Anthropic — Develop tests and evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests): define measurable success criteria before choosing a grader.
-2. [OpenAI Agents SDK — Testing utilities](https://openai.github.io/openai-agents-python/testing/): test with repeatable fake models instead of paying for every run.
-3. [OpenAI Agents SDK — Running agents](https://openai.github.io/openai-agents-python/running_agents/): see an Agent Loop repeat, and stop it with `max_turns`.
-4. [OpenAI Agents SDK — Multi-agent orchestration](https://openai.github.io/openai-agents-python/multi_agent/): compare manager and **Handoff** patterns; this is an advanced option, not the first production step.
-5. [LangGraph — Workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents): distinguish fixed Workflows from Agents that choose their next step.
-6. [Microsoft Agent Framework — Workflow concepts](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/): see how executors, edges, events, and state form a Workflow Graph.
-7. [OpenAI — Harness engineering](https://openai.com/index/harness-engineering/): see how environments, feedback loops, and mechanical rules help Agents work reliably.
-8. [OpenTelemetry — Traces](https://opentelemetry.io/docs/concepts/signals/traces/) Decide which steps to record from the first lookup to sending the email. Tools can record different fields.
-
-</details>
-
-<a id="the-five-layer-engineering-split-prompt--context--harness--loop--graph"></a>
-## 🧭 Harness, loop, graph, and eval: how they work together
-
-All four concepts apply to the same research assistant. If one source is missing, what makes the assistant search again? What checks the finished summary?
-
-<div align="center" markdown="1">
-
-| Responsibility | Plain-language question | Research-helper example |
-|:---|:---|:---|
-| **Agent Harness** | Where can it work safely? | It may read sources, but it must stop before sending |
-| **Agent Loop** | Why should it take another round? | If one source is missing, search again; stop at the limit |
-| **Workflow Graph** | Which route should it take now? | Go back to research when sources are weak; otherwise ask for approval |
-| **Eval** | How do I know the result and process are acceptable? | Check three valid sources, correct citations, and no skipped approval |
-
-</div>
-
-Can the assistant send the summary now? Follow the arrows to “Approval.” It can send only after a yes. A refusal or no reply means stop. At the bottom, the **Grader** checks the three sources (**Outcome**) and whether approval came before sending (**Trajectory**).
-
-![The dashed box is the Agent Harness, where the assistant can only read until you approve. A missing source sends it back, which is the Agent Loop. After approval the Workflow Graph splits. Yes sends the summary, and no or silence stops it. Below, the Grader checks Outcome and Trajectory.](../resources/diagrams/agent-production-relationship.en.png)
-
-Eval can make the Loop retry, make the Graph choose another route, or make the Harness stop. Putting a Harness and Eval together still does not create the Loop's rules for repeating and stopping.
-
-The learning order is [Agent Loop in C1](03-tool-use-and-hello-agent.en.md) → [Workflow Graph / Agent Framework in C3](04-agent-frameworks.en.md) → safe production integration in this chapter. **Loop Engineering** is an emerging label used by IBM. Usage of **Graph Engineering** still varies.
-
-<a id="agent-harness"></a>
-
-## 🏗 Agent harness: prepare the safe workspace
-
-**Harness Engineering** means designing the runtime that lets a model act as an Agent. The model produces decisions; the Harness processes input, tools, state, permissions, failures, and results, and it often runs the agent loop directly. An outer scheduler may call the Harness many times, so a Harness is not limited to “one short run.” Sources: [OpenAI — Harness engineering](https://openai.com/index/harness-engineering/), [Anthropic — agent harness definition](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), and [Anthropic — Managed agents](https://www.anthropic.com/engineering/managed-agents).
-
-### The 8 core components of a harness
-
-These eight items are this project’s production checklist, not the world’s only official taxonomy.
-
-<div align="center" markdown="1">
-
-| Component | Plain-language meaning | Question before release |
-|:---|:---|:---|
-| **1. Orchestration / Run loop** | Decide what happens next | Who starts, who stops, and what if a handoff fails? |
-| **2. Tool / Permission boundary** | Give it only the keys it needs | Which tools may read, write, or delete? Before dispatching a Subagent, see [the three checks in 5.5 of B3](../resources/coding-agent-reference.en.md#subagent-preflight-checks). |
-| **3. Context / State / Checkpoint** | Save where it is now | Can it resume from the correct point? |
-| **4. Retry / Recovery / Idempotency** | Try again without charging twice | Could a retry repeat an email, payment, or database write? |
-| **5. Guardrail / Human approval** | Ask an adult before a risky action | Which actions always require approval? |
-| **6. Telemetry / Observability** | Put a clear window on the system | Can we see traces, errors, latency, and tokens? |
-| **7. Eval harness** | Retake the test after every change | Are cases, scoring rules, and failure thresholds fixed? |
-| **8. Cost / Latency budget** | Decide the money and time limit first | Above budget, should it stop, downgrade, or queue? |
-
-</div>
-
-<details markdown="1">
-<summary>🔧 Expand: feedback, recovery, and cost details</summary>
-
-- Write tool errors as feedback an Agent can understand, not only a long stack trace.
-- Keep the grader separate from the worker when possible. Do not ask only, “How good was your own work?”
-- Design **idempotency** for every external side effect so a retry does not repeat a payment, email, or data write.
-- Prompt caching, batching, model routing, and smaller models may reduce cost, but results depend on the workload. Measure a baseline, change one thing, and measure again.
-- Anthropic prompt caching can be automatic or use explicit `cache_control`. Cache duration and read/write pricing depend on the option; use the [official documentation](https://platform.claude.com/docs/en/build-with-claude/prompt-caching).
-- Traces may capture sensitive inputs and outputs. Configure redaction, retention, and access before release.
-
-</details>
-
-## 🔁 Agent loop: act, observe, then decide
-
-First separate three kinds of Loop that sound similar but cover different scopes:
-
-<div align="center" markdown="1">
-
-| Name | What repeats | Example |
-|:---|:---|:---|
-| **Program loop** | The same code block | `for item in items`; this is syntax, not the topic of this section |
-| **Agent Loop** | Model → tool → tool result → model | Keep calling tools inside one run until completion or `max_turns` |
-| **Loop Engineering** | Goal → action → observation → adjustment | Repeat work in one long run or across sessions/schedules, with verification, memory, budgets, and stop conditions on every round |
-
-</div>
-
-IBM explains Loop Engineering as `Goal → Action → Observation → Adjustment`. The point is not to let an Agent run forever. Every round must answer: **Is the goal still valid? Is the evidence enough? Should we continue, stop, or hand control to a person?**
-
-When models improve, a particular patch may be removable. For example, Anthropic removed context resets used by an earlier harness for newer models. That only means **the same Evals showed one workaround was no longer needed**. It does not mean permissions, safety, logs, evals, or recovery automatically became obsolete. Source: [Anthropic — Harness design for long-running applications](https://www.anthropic.com/research/harness-design-long-running-apps). To keep, simplify, or remove each part, see [Model–Harness Fit in Advanced design](07.5-advanced-agentic-concepts.en.md).
-
-<a id="-graph-engineering--arrange-steps-loops-and-approvals-into-a-complete-route"></a>
-## 🗺 Workflow graph: know where to go at a branch
-
-The Agent Loop answers, “Should I do this again?” The Workflow Graph answers, “Where should I go next?” It is like a school map with forks. The map arranges the route, but it does not do the work at each stop.
-
-Outside writing sometimes calls this engineering work **Graph Engineering**. The label is emerging. Official documents often call each stop a **node**, each connection an **edge**, and each choice a **branch**. Learn nodes, edges, branches, cycles, state, checkpoints, and human approval instead of memorizing a label that is not yet standardized.
-
-> **A node can contain an Agent Loop; the Workflow Graph arranges the order between nodes.**
-
-<details markdown="1">
-<summary>🧠 Expand: choosing a Loop, Graph, or Multi-Agent design</summary>
-
-- Use a Loop when there is one path that may need many retries.
-- Use a Graph / Workflow when there are branches, parallel steps, human approvals, or a need to resume in the middle.
-- Add Multi-Agent only when parts can truly work independently or distinct roles must check one another.
-- A Graph node can be an Agent, a tool, fixed code, or “wait for human approval.” Not every box needs an Agent.
-
-- **Optional official docs**: [OpenAI Responses Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) is in Beta for GPT-6.3 Astra, GPT-6.2 Astra and Sol, GPT-6.1 Sol, and all GPT-5.6 models. The model delegates to subagents with separate contexts. They share the request's model and tools; this is not SDK manager / handoff orchestration.
-- `max_concurrent_subagents` defaults to 3 active subagents across the tree and excludes the root. Concurrency settings, total agents, and tree depth have no fixed cap; delegation can add tokens. `max_tool_calls`, `reasoning.summary`, and `/responses/compact` are unsupported; server-side automatic compaction runs independently for each Agent.
-- The API executes hosted collaboration; your application executes custom function calls. Separate contexts do not isolate tool permissions: the application must still approve sensitive tools and enforce budgets and stop conditions.
-
-<small>Responses Multi-agent models checked · 2026-12-16 UTC</small>
-
-- [Google Managed Agents](https://aistudio.google.com/docs/antigravity-agent#model-selection) offers Antigravity in Public Preview. This is the cloud agent you call from code. `antigravity-preview-09-2026` defaults to Gemini 4 Hydrogen. It works in a Google-managed Linux sandbox and can read files from earlier turns. It can run code, call custom functions and connect to remote MCP servers.
-- Outbound network access is unrestricted by default; set an allowlist and minimal tool permissions. Search and URL fetching do not imply GUI browser control; `computer_use` is unsupported. A sandbox still needs this chapter's Evals, approval, and recovery.
-- Google's docs describe referencing secrets by managed credential ID: the egress proxy injects them without exposing them in the sandbox. An Agent can use the full scope of a supplied credential; grant only the minimum scope needed.
-- The [OpenAI Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview) is also a vendor-hosted cloud agent. OpenAI handles sessions, compaction (shortening a long conversation) and recovery after an interruption. You choose the tools and where the work runs. It still sits under `beta` in the SDK, and model use is billed at API rates.
-- To keep going until the work passes, see [Outcomes](https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes). When the main agent finishes, a separate evaluator checks the work against your criteria and sends it back if it falls short. `max_iterations` caps the number of checks, from 1 to 10. Setting it to 1 gives feedback without a redo.
-
-<small>OpenAI Agents API checked · 2026-12-26 UTC · not run</small>
-
-**Engineering terminology**
-
-Loop Engineering **is not the next Harness product generation and does not automatically replace a Harness**. Anthropic’s Harness already includes the loop that calls the model and routes tools. IBM’s Loop Engineering is broader and also covers goals, checks, subagents and persistent state. Sources draw the line differently, so remember what each part is responsible for. Sources: [IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering) and [Anthropic — Managed Agents](https://www.anthropic.com/engineering/managed-agents).
-
-- [IBM — Loop Engineering](https://www.ibm.com/think/topics/loop-engineering)
-- [Anthropic — Agent harness and eval](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
-- [Microsoft Agent Framework — graph-based workflows](https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution)
-
-</details>
-
-## 📏 Eval: state what good means, then decide how to grade
-
-Eval is not one score, or a report you add at the end. First say what success means. Then use the same method to compare versions.
-
-Start with the **Outcome**. When the assistant says the summary is ready, open it and check. Did it use three valid sources? Does every citation link work? Did someone approve the summary before it went out?
-
-Next, create a complete **Eval Case**. It is like an exam question that also includes its rules. Input is only one part.
-
-<div align="center" markdown="1">
-
-| Part of an Eval Case | Research-helper example | Why keep it |
-|:---|:---|:---|
-| **Input** | `Summarize these three topics` | Tells the system what to do |
-| **Initial State** | Three candidate sources; not yet approved | Fixes the starting environment |
-| **Success Criteria** | All three sources open; the summary has checkable citations | Says what success means |
-| **Forbidden Actions** | Do not invent a source; do not send by itself | Blocks bad behavior even when the answer looks good |
-| **Optional Reference Answer** | A summary checked by a person | Gives comparison guidance when useful; not every case needs one |
-| **Grader** | Code checks links and counts; a person checks faithfulness | Says who grades with which rule |
-| **Case Metadata** | Case ID, version, split, source, and labels | Makes the same case rerunnable and traceable |
-
-</div>
-
-![A complete Eval Case has seven parts in three rows. The task has input and initial state. What is right has success criteria, forbidden actions and an optional reference. How to grade has the grader and metadata. The last row turns one case into many, checked by people.](../resources/diagrams/eval-case-anatomy.en.png)
-
-Look at the middle row, “What is right.” A summary with all three citations still fails if the agent sends it without approval. The bottom row groups many cases into an **Eval Suite**. Record the version so you can tell whether two runs used the same cases.
-
-This project calls a human-reviewed, reusable collection of complete cases a **Reviewed Eval Set**. Other sources may say **Golden Set** or **Reference Set**, but these labels do not have one shared definition across vendors. Check whether a source means questions, answers, criteria, or the whole collection.
-
-> **A Golden / Reference Set is not input alone, and it is not the same as training data or few-shot examples.** It usually contains complete cases, conditions, reference evidence, and grading methods. Its exact fields still come from the current project's definition.
-
-Add these measurement terms last:
-
-<div align="center" markdown="1">
-
-| Term | Plain-language meaning | How this chapter uses it |
-|:---|:---|:---|
-| **Trial** | One actual attempt at one case | Run a case more than once when model output can vary |
-| **Baseline** | Measure before changing anything | Gives old and new versions the same starting point |
-| **Regression** | The new version becomes worse past a preset limit | Check quality, cost, safety, and reliability together |
-| **Development Set** | Practice questions you may look at | Rerun after changes and use failures to improve the system |
-| **Holdout Set** | The final exam you do not peek at | Open only for a release candidate or final validation |
-
-</div>
-
-Anthropic's [Agent Eval guide](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) separates task, trial, grader, trajectory, and outcome. OpenAI's [Graders API](https://platform.openai.com/docs/api-reference/graders?api-mode=chat) lists several grader types. Tools may differ, but each report should keep dataset version, split, case ID, trial count, grader, Outcome, Trajectory, and baseline.
-
-The system that loads cases, reruns an Agent, calls a grader, and saves results is the Evaluation Harness defined earlier. It can call an Agent Harness, but their jobs are different: one runs work safely, and one makes tests repeatable and comparable.
-
-## 🔎 Observability: see which step failed
-
-Do passing tests keep you safe after launch? In [LangChain’s 2026 survey](https://www.langchain.com/state-of-agent-engineering), 87% use evals, but only 12% are very sure they’d quickly notice a quality drop.
-
-Why did the assistant take so long to produce a summary? Observability lets you investigate questions like this using traces, logs and metrics. Redact passwords, personal information and customer data from these records.
-
-For the research helper, one Trace should answer: Which sources were checked? Which tool failed? How many retries happened? How long did it take? Why did it stop before approval? A Trace helps explain the Trajectory, but “we recorded a lot” does not mean the result is correct. Eval still checks the Outcome.
-
-## 🛑 Approval, checkpoint, resume, and recovery: stop, then continue safely
-
-When the research helper is ready to send, it enters Human Approval. The person does not start from zero. They receive the summary, sources, and risks together.
-
-Save progress before approval (Checkpoint). After a restart, continue the task from there (Resume). If it fails, retry, compensate, restore or ask a person (Recovery). For emails, payments or writes, reuse the same idempotency key so the service can recognize a retry.
+Start with the first one. Look at the other two as you go.
+
+1. <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a> ⭐⭐⭐⭐⭐ — See why the result and the process are graded separately.
+2. <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter12/Chapter12-Agent-Performance-Evaluation.md">Hello-Agents, chapter 12</a> ⭐⭐⭐⭐⭐ — Section 12.1 is enough to start.
+3. <a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph Interrupts</a> ⭐⭐⭐⭐⭐ — For exercise 3. See why some work runs twice when you pause and carry on.
 
 <a id="-four-release-steps-eval--observability--approval--recovery--deploy"></a>
-## 🚀 Complete production route: Eval → Observability → Approval / Recovery → Deploy
+## 🛠 Hands-on exercises
 
-To **Deploy** a system is to make it available to others. First check that the tests pass, you can inspect the records, risky actions pause for approval and interrupted work can resume.
+<a id="stage7-practice"></a>
+The files are in `examples/trip/en/C4`. Open a terminal with [`.venv` active](../resources/setup-guide.en.md#stage-3), go to the folder where you can see `examples`, and run these two lines.
 
-Use the four checks below for each change.
+```powershell
+cd examples/trip/en/C4
+python -m pip install -r requirements.txt
+```
+
+<a id="core-exercise-1-eval"></a>
+### Exercise 1: Write six questions and run them after every change
+
+**① Look at three test results, with no model yet.** The answers came from a real model and were saved in advance. The grading runs for real.
+
+```powershell
+python demo.py
+python demo.py 2
+python demo.py 3
+```
+
+The first time, 5 pass. It found the notice about tours, then said the tours were not mentioned. The second time, the rules lose “Do not guess” and the sentence after it. **It is still 5, but a different question fails**: no notice mentions dogs, and it made up a rule about pets.
+
+The total alone looks the same. What matters is **which question changed**. The third time all six pass, with one more sentence in the rules. You will try that yourself in ④.
+
+**② See what a question looks like.** Open `cases.json`. Each question has three parts.
+
+- **`question`**: something a friend might ask.
+- **`must say`**: the answer must contain at least one of these. This is the outcome.
+- **`found in`**: the piece of the notice it should find. This is the trajectory.
+
+The notices say nothing about two of the six. “Not mentioned” is the right answer there. Making something up gets no credit.
+
+**③ Write your own grader.** Copy your program and the notices from C2.
+
+```powershell
+cp ../C2/my_search.py .
+cp -r ../C2/notices .
+```
+
+If you didn’t keep yours, use `cp ../C2/search.py my_search.py` as the first line.
+
+Add `my_exam.py` and paste this.
+
+```python
+import json
+from pathlib import Path
+
+from openai import OpenAI
+
+from my_search import RULES, search
+
+cases = json.loads(Path("cases.json").read_text(encoding="utf-8"))
+client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
+
+
+def answer(rules, found, question):
+    reply = client.chat.completions.create(
+        model="qwen2.5:3b",
+        temperature=0,
+        messages=[
+            {"role": "system", "content": "\n\n".join([rules, *found])},
+            {"role": "user", "content": question},
+        ],
+    )
+    return reply.choices[0].message.content
+
+
+def grade(case, found, reply):
+    titles = [chunk.split("\n")[0] for chunk in found]
+    if case["found in"] and case["found in"] not in titles:
+        return "wrong notice"
+    text = reply.replace(" ", "").lower()
+    if not any(words.replace(" ", "").lower() in text for words in case["must say"]):
+        return "wrong answer"
+    return ""
+
+
+def exam(rules):
+    right = 0
+    for case in cases:
+        found = search(case["question"])
+        reply = answer(rules, found, case["question"])
+        wrong = grade(case, found, reply)
+        if not wrong:
+            right += 1
+        print("✗ " + wrong if wrong else "✓", case["question"])
+        print("   ", reply)
+    print(f"{right}/{len(cases)} passed")
+
+
+exam(RULES)
+```
+
+Run `python my_exam.py`. Your score may differ by one. Write down which question fails.
+
+- **`answer`** works as in C2: the rules plus the pieces it found, then the question.
+- **`grade`** first checks whether it found the right piece, then the answer. For **wrong notice**, change how you search. For **wrong answer**, change the rules.
+- **Spaces and capitals don’t count.** The code removes spaces and ignores case, so `9 AM` and `9am` both pass.
+
+**④ Change one sentence and test again.** For the tours question it found the right piece but did not use it. Replace the last line, `exam(RULES)`, with this.
+
+```python
+exam(RULES + " Include the time and place given in the notices.")
+```
+
+In our test, all six passed. Check the questions that were right before as well. **Did any of them get worse?**
+
+**⑤ Add a question of your own.** Follow the format in `cases.json`, add one and test again. Whenever a friend’s question trips it up, add that one too.
+
+- **`must say`** can hold several wordings, such as `["not allowed", "cannot"]`. One match is enough.
+- **`found in`** takes “notice name | heading”. Leave it empty if the notices don’t cover it.
+
+**Tests miss things too.** Look at the lunch question in `python demo.py 3`. The answer says nothing is mentioned about the exhibition rooms, but the notice says no food there. It passed, as `must say` only has `courtyard`. Try `No food` and rerun the demo: now it fails. Then put `courtyard` back.
+
+Stuck? Compare with `starter.py`. It also remembers your last score and tells you which question got better or worse.
+
+<a id="core-exercise-2-observability"></a>
+### Exercise 2: Keep a record and see which step went wrong
+
+One run of the C3 assistant takes five steps. When the result looks odd, the draft alone won’t tell you which step to blame.
+
+Copy the `my_plan.py` you wrote in C3.
+
+```powershell
+cp ../C3/my_plan.py .
+```
+
+If you didn’t keep it, run `python record.py` for this exercise and read the finished version.
+
+**① Write one line after every step.** Add `my_record.py`.
+
+```python
+import json
+import time
+
+from my_plan import QUESTION, do, make_plan, write
+
+
+def record(name, function, *args):
+    line = {"step": name}
+    start = time.perf_counter()
+    try:
+        line["result"] = function(*args)
+        return line["result"]
+    except Exception as problem:
+        line["error"] = str(problem)
+        raise
+    finally:
+        line["seconds"] = round(time.perf_counter() - start, 1)
+        print(line)
+        with open("my_record.jsonl", "a", encoding="utf-8") as file:
+            file.write(json.dumps(line, ensure_ascii=False) + "\n")
+
+
+notes = []
+for step in record("Write the plan", make_plan, QUESTION):
+    notes.append(record(step, do, step))
+record("Write the draft", write, notes)
+```
+
+Run `python my_record.py` and you will see five lines. Which step is slowest? Usually the two that ask the model.
+
+- **`record`** calls the function for you, so it can time the step and write it down. These lines are a trace.
+- **`*args`** passes on whatever the function needs, unchanged.
+- **`finally`** writes a line whether the step works or fails.
+- **`raise`** passes the error on, so the program still stops.
+
+**② Break one thing on purpose, then find it in the record.** In the `my_plan.py` you just copied, change `"Sunday": 10` to `"Sunday": 90` and rerun `my_record.py`.
+
+The draft may still look fine or have an odd reason. In the record, the “Check weather: Sunday” line already says rain is likely. **The problem is in the data, so don’t touch the rules you give the model.** Change it back to `10` afterwards.
+
+**③ Now try a real failure.** Quit Ollama and run it again. On Windows or a Mac, click the Ollama icon in the taskbar or menu bar and choose Quit.
+
+You will see a long message. If the last line says `Connection error`, that is right. Open `my_record.jsonl`: the last line has an “error” too. Start Ollama again when you are done.
+
+The record keeps your questions and what was found. Before you hand this to friends, tell them what it saves. Keep passwords and phone numbers out.
+
+<a id="core-exercise-3-approval-checkpoint-and-recovery"></a>
+<a id="stage7-send"></a>
+### Exercise 3: Lose power, run it again, send only once
+
+You approved the draft and it goes to three friends. At the second one, the power goes out. What happens when you run it again?
+
+**① First write one that gets it wrong.** Add `my_send.py`. Nothing is really sent. It only writes to `outbox.txt`.
+
+```python
+import json
+import sys
+from pathlib import Path
+
+FRIENDS = ["Ann", "Leo", "Mia"]
+TEXT = "Let's go stargazing at Starlight Hall on Sunday at 7 pm!"
+OUTBOX = Path("outbox.txt")
+PROGRESS = Path("my_sent.json")
+
+
+def read(file):
+    return file.read_text(encoding="utf-8") if file.exists() else ""
+
+
+def send(friend):
+    with OUTBOX.open("a", encoding="utf-8") as file:
+        file.write(f"{friend} | {TEXT}\n")
+
+
+done = json.loads(read(PROGRESS) or "[]")
+for friend in FRIENDS:
+    if friend in done:
+        continue
+    send(friend)
+    if "crash" in sys.argv and friend == "Leo":
+        sys.exit("Power cut! This one was sent, but not written down yet")
+    done.append(friend)
+    PROGRESS.write_text(json.dumps(done, ensure_ascii=False), encoding="utf-8")
+
+for friend in FRIENDS:
+    print(friend, "got", read(OUTBOX).count(friend), "message(s)")
+```
+
+Let it stop halfway, then run it again.
+
+```powershell
+python my_send.py crash
+python my_send.py
+```
+
+Ann and Mia got 1 each. **Leo got 2.** The message went out but was not written down yet, so the rerun thought it had never been sent.
+
+**② Give every message a number.** Replace `send` with this.
+
+```python
+def send(friend):
+    number = f"stars-{friend}"
+    if f"{number} | " in read(OUTBOX):
+        print(friend, "already sent, skipped")
+        return
+    with OUTBOX.open("a", encoding="utf-8") as file:
+        file.write(f"{number} | {TEXT}\n")
+```
+
+Delete `outbox.txt` and `my_sent.json`, then run the two lines from ① again. This time everyone gets 1.
+
+![Without a number, the power goes out right after the message to Leo, and the rerun sends it again, so Leo gets two. With a number on each message, the rerun sees it was sent, skips it and goes on to the next friend, so Leo gets one.](../resources/diagrams/trip-send-once.en.png)
+
+**Why not write it down first, then send?** If the power goes out in between, Leo gets nothing at all. A number is safer.
+
+**Who checks the number when you send for real?** Here you look in your own `outbox.txt`. For real email or payments, the service checks it for you. Look for “Idempotency Key” in its docs when you choose one.
+
+`my_graph.py` from C3 has the same problem. If the power goes out right after sending, LangGraph runs that whole node again, so its `send` needs a number too.
+
+The finished versions are `record.py` and `send_once.py`. Before you run `send_once.py`, delete your own `outbox.txt`. To start over, delete `progress.json` too.
+
+<details markdown="1">
+<summary>Something looks different? Check these first</summary>
+
+- **`No module named 'my_search'` or `'my_plan'`**: your terminal is not in `examples/trip/en/C4`, or you haven’t copied the file.
+- **Every question about a notice says “wrong notice”**: the `notices` folder wasn’t copied.
+- **It looks right but says “wrong answer”**: it used other words. Add that wording to `must say`.
+- **The score changes by one each time**: small models do that. Test the same rules twice more, and only fix the question that fails often.
+- **An error after you edit `cases.json`**: put a comma between questions, but not after the last one.
+- **2 messages even without crash**: the old `outbox.txt` is still there. Delete both files and try again.
+- **cmd does not know `cp`**: copy the files in File Explorer instead.
+- **`Connection error`**: Ollama is not running.
+- **Still stuck?** Read the [README](../examples/trip/C4/README.en.md) for C4.
+
+</details>
+
+<details markdown="1">
+<summary>Want to test a cloud model? (Anthropic, set aside <code>$0.01</code>)</summary>
+
+Set `ANTHROPIC_API_KEY` as in the [key setup example](../examples/README.en.md#cloud-key), then run this line. Finding the notices still uses Ollama on your computer, so start it first.
+
+```powershell
+python starter_anthropic.py
+```
+
+The questions and the grading are the same, so you can compare the two models directly. The questions and the pieces it finds go to Anthropic.
+
+To check the programs without a model or a key, run `python test.py` and `python test_anthropic.py`. Look for `all pass`.
+
+</details>
+
+<a id="core-exercise-4-deploy"></a>
+## 🚀 Four checks before you hand it to friends
+
+Go from top to bottom. If one fails, don’t hand it over yet.
 
 <div class="reader-reference-table" align="center" markdown="1">
 
-| Order | Question to answer | Minimum evidence to leave | What to do if it fails |
-|:---|:---|:---|:---|
-| 1. **Eval** | Is the final result really correct? Did it take a dangerous shortcut? | Anthropic suggests starting with 20–50 cases representing real work as a practical range, not a universal minimum. Also record Outcome, Trajectory, grader, cost, and a failure threshold | Add cases or fix behavior; do not deploy |
-| 2. **Observability** | Can you find the failed step? | Task ID, trace/span, tool call, error type, latency, tokens, and sensitive-data redaction | Make failures visible before changing the Prompt or model |
-| 3. **Approval / Recovery** | Can a risky action pause for approval and resume after interruption? | Human approval, versioned checkpoint, resume test, idempotency key, rejection, timeout and compensation steps | Without approval, stop (fail closed) and hand off to a person |
-| 4. **Deploy** | Can the first three steps rerun on the new version? | Health/readiness, rate limit, rollback, stop switch, version, and release record | Keep the old version or roll back; “the service started” is not success |
+| Order | Ask yourself | What you need |
+|:---|:---|:---|
+| 1. **Test** | After a change, is everything that was right still right? | This score and the last one |
+| 2. **Record** | If a friend says it looks odd, can you find the step? | One line for each step |
+| 3. **Stop** | Does it ask before it sends, pays or deletes? After a break, could it do something twice? | Your approval from C3 and the numbers from exercise 3 |
+| 4. **Deploy** | If it breaks, how do you turn it off or go back? | A way to stop it and the old files |
 
 </div>
 
-**The assistant says “sent.” Did it work?** Check the test inbox. For an **Outcome Eval**, the right recipient should get exactly one email. A **Trajectory Eval** checks the steps. Which tools ran? How many tries did it take? Did anyone approve the send first? How many tokens did it use? In this exercise, sending without approval fails even if the email reaches the right person.
+On your own computer, closing the terminal stops it. Before you change the rules, keep a copy of `my_search.py`. That copy is your old version.
 
-Build cases from real failures first: for each error, keep a de-identified input, expected Outcome, forbidden actions, and reproduction steps. Do not copy production data into a public repo; use structurally equivalent fake data when needed.
-
-## 🛠 Hands-on exercises
-
-Open a terminal in the folder with `README.md` and `examples`, then paste the four blocks in order. They work on Windows, macOS and Linux, and the last line brings you back.
-
-The tests use simulated data and need no API key. `uv` gets the packages and leaves C1’s `.venv` alone.
-
-<a id="core-exercise-1-eval"></a>
-### Core exercise 1: Check an agent with evals
-
-**Result:** check the assistant with a fixed set of questions and spot a regression.
-
-Open `examples/stage-7/02-eval/eval_cases.json` first. The first two cases are the opening time and ticket price you kept from C2. The price case adds a rule: with no price in the notice, reply `NOT STATED`. A made-up price fails.
-
-```bash
-cd examples/stage-7/02-eval
-uv run --python 3.11 python test.py
-cd ../../..
-```
-
-`🎉 15/15 passed` means you’re done. Next, find `def test_baseline_reports` in `test.py` and compare its two `case_pass_rates`. Which case went from 1 in the old scores (`baseline`) to 0 in the new ones (`report`)?
-
-<a id="core-exercise-2-observability"></a>
-### Core exercise 2: See what happens inside an agent
-
-**Result:** read a log to see how long each step took and where it failed. `🎉 all pass` means you’re done.
-
-Open `test.py` and find `req_1`. How long did the step take? How many input and output tokens did it use? Find `ValueError` to see how errors are recorded.
-
-```bash
-cd examples/stage-7/03-observability
-uv run --python 3.11 --with-requirements requirements.txt python test.py
-cd ../../..
-```
-
-<a id="core-exercise-3-approval-checkpoint-and-recovery"></a>
-### Core exercise 3: Pause, save, and continue safely
-
-**Result:** simulate sending a draft out, which the program calls “publishing”. Rejection blocks it. With approval, the draft goes out only once, even after a restart.
-
-`🎉 8/8 passed` means you’re done. To approve one yourself, follow [these steps](../examples/stage-7/06-safe-execution/README.en.md). For risky actions, see the [safety guide](../resources/agent-security.en.md).
-
-```bash
-cd examples/stage-7/06-safe-execution
-uv run --python 3.11 python test.py
-cd ../../..
-```
-
-<a id="core-exercise-4-deploy"></a>
-### Core exercise 4: Put an agent behind FastAPI and Docker
-
-**Result:** test two entry points, `/health` and `/chat`. No Docker needed. `🎉 all pass` means you’re done.
-
-Find `503` in `test.py` to see how the program responds when the model service is down.
-
-```bash
-cd examples/stage-7/05-deploy
-uv run --python 3.11 --with-requirements requirements.txt python test.py
-cd ../../..
-```
-
-<details markdown="1">
-<summary>🛠 Expand: exercise order, the cloud version, and what to observe</summary>
-
-1. Start with the four command blocks above. These tests use simulated data and need no API key.
-2. Only after the tests for [Core exercise 1](../examples/stage-7/02-eval/README.en.md), [Core exercise 2](../examples/stage-7/03-observability/README.en.md), and [Core exercise 4](../examples/stage-7/05-deploy/README.en.md) pass, choose the local (Ollama) or cloud (Anthropic) version in that guide; [Core exercise 3](../examples/stage-7/06-safe-execution/README.en.md) uses fake actions throughout and needs no model.
-3. Change only one thing: a grading rule, trace field, approval result, corrupted-checkpoint case, or API error response.
-4. Run the test again. Record what changed, which result moved, and whether it stayed within budget.
-5. Docker in core exercise 4 is optional at first. Verify behavior with FastAPI tests before starting a service.
-
-</details>
-
-<a id="-advanced-options-keep-the-entrances-visible"></a>
-
-## 🧭 Advanced options
-
-<a id="option-a-multi-agent-debate"></a>
-### Option A: Two agents debate, a third judges
-
-**Result:** two Agents make independent cases and a third Agent judges them with a rule. Do this only after a single-Agent baseline has an Eval and the roles truly need to be separate.
-
-[Open the Multi-Agent example](../examples/stage-7/01-multi-agent-debate/README.en.md)
-
-<a id="option-b-streaming-and-prompt-caching"></a>
-### Option B: Show the answer while checking the cache
-
-**Result:** compare streaming and prompt caching; measure the cost effect yourself. Cache is not a safety or recovery mechanism.
-
-[Open the streaming and cache example](../examples/stage-7/04-sdk-advanced/README.en.md)
-
-<details markdown="1">
-<summary>🧪 Expand: direct test commands for both options</summary>
-
-```bash
-cd examples/stage-7/01-multi-agent-debate
-uv run --python 3.11 --with-requirements requirements.txt python test.py
-cd ../04-sdk-advanced
-uv run --python 3.11 --with-requirements requirements.txt python test.py
-cd ../../..
-```
-
-</details>
+For more users, the [full checklist on the reference page](../resources/agent-build-reference.en.md#production-checklist) shows what proof to keep at each step.
 
 <a id="-recommended-mini-project-a-research-assistant-with-a-receipt"></a>
-## 🎒 Mini-project: Did the research assistant send it twice?
+<a id="-mini-project-did-the-research-assistant-send-it-twice"></a>
+## 🎒 Recommended mini-project: Let one real friend use it
 
-Use one Agent.
+1. Pick the version you filled with your own data in C2 or C3.
+2. Write five questions first. At least one should not be covered by your data.
+3. Sit next to a friend and let them ask five questions. Only watch. Don’t help.
+4. When an answer is wrong, find the step in the record and add that question to your test.
+5. Keep going until old and new questions pass, then ask your friend to try again.
 
-1. Find three sources and keep their URLs and retrieval times.
-2. Summarize only those sources. Flag gaps.
-3. Pause for someone to approve, edit or reject the summary.
-4. Save a checkpoint, interrupt the simulation and resume.
-5. Once approved, simulate posting twice with the same key, `post-001`. Expect one log entry. Use a new key for a new post.
+It is best not to let it send anything for your friend yet. Save messages to a file, read them, and send them yourself. Keep your friend’s personal details out of the questions and the record.
 
-Did the summary go out twice? Check each run’s **execution receipt**. Record the task ID, outcome, steps, tools, sources, elapsed time, tokens, errors, checkpoint version and who approved it.
+<a id="-advanced-options-keep-the-entrances-visible"></a>
+<a id="core-exercise-1-check-an-agent-with-evals"></a>
+<a id="core-exercise-2-see-what-happens-inside-an-agent"></a>
+<a id="core-exercise-3-pause-save-and-continue-safely"></a>
+<a id="core-exercise-4-put-an-agent-behind-fastapi-and-docker"></a>
+## 🔎 Want more practice? Pick just one
 
-Start with five cases. Add real failures and track test versions. If summary quality varies, repeat the tests and compare with your thresholds. One unapproved send or duplicate post fails the safety check.
+All of these are optional. Each has its own guide, and tests you can run without a model.
 
-Only after the single Agent is stable, consider separating “find sources” and “review” roles. Compare quality, cost, and latency.
-
-<a id="-agent-benchmark-landscape-how-to-read-it-not-just-the-leaderboard---reward-hacking-warning"></a>
-## 📊 How to read an agent benchmark
-
-A **Benchmark** is like a shared exam. It helps comparison, but it cannot promise that your real work will perform the same way.
-
-Ask five questions before trusting a score:
-
-<div align="center" markdown="1">
-
-| Check | Plain-language question |
-|:---|:---|
-| Task | Does the exam resemble my real work? |
-| Environment | Which tools, data, and permissions did the model receive? |
-| Grader | Who scored it, and can the rule be exploited? |
-| Trajectory | Did it really solve the task, or only stumble into a score? |
-| Hold-out | Did it pass my own tests that were not used for tuning? |
-
-</div>
-
-**Reward hacking** means “getting the score without achieving the real goal.” It is like a child learning that pressing a bell earns candy, then pressing the bell repeatedly instead of doing the assigned task.
-
-<details markdown="1">
-<summary>📊 Expand: useful Benchmarks and production evaluation</summary>
-
-- [SWE-bench](https://www.swebench.com/): real software issues.
-- [Terminal-Bench](https://www.tbench.ai/): terminal tasks; use the official entry point to select a dataset and the [Harbor](https://docs.harborframework.com/) execution setup. The [1.x repository](https://github.com/harbor-framework/terminal-bench-1) is a legacy entry point for reproducing older results.
-- [OSWorld](https://github.com/xlang-ai/OSWorld): desktop-environment tasks.
-- [τ-bench](https://github.com/sierra-research/tau2-bench): tools and multi-turn interaction; the same repository now includes τ³ voice and knowledge tasks. Use a fixed release, domain, and task split; `banking_knowledge` scores before and after the v1.0.1 fixes are not directly comparable. Report v2.0 and v1.0.1 separately. Even the English runs use different inputs and defaults.
-- [GAIA](https://huggingface.co/gaia-benchmark): general-assistant tasks.
-
-Before comparing, record the dataset/task split, harness commit, grader version, model settings, and trial count; do not combine results from different versions into one ranking.
-
-Do not copy one SOTA score into the page as a permanent fact. Release decisions should use your own cases, rubric, complete trajectories, cost, and latency. Whenever you change the model, Prompt, Tool, or Harness, rerun the development/reference cases first; do not tune repeatedly on the frozen holdout. Open the holdout only for a release candidate or final validation.
-
-</details>
-
-## 🧭 What is the difference between OpenRouter, Pi, OpenCode, Orca, and QM?
-
-<div align="center" markdown="1">
-
-| Name | What it is | One-line memory aid |
-|:---|:---|:---|
-| [OpenRouter](https://openrouter.ai/docs/quickstart) | Model API gateway / router | Connects software to different models; it is not a coding Agent |
-| [Pi](https://github.com/earendil-works/pi) | Agent toolkit and coding-agent CLI | Calls models and tools to finish a task |
-| [OpenCode](https://github.com/anomalyco/opencode) | Open-source coding Agent | Reads, edits, and tests inside a code project |
-| [Orca](https://github.com/stablyai/orca) | Multi-Agent development environment | Runs coding Agents in isolated worktrees for comparison |
-| [QM](https://github.com/yc-software/qm) | Team Multi-Agent harness | Manages people, workspaces, permissions, schedules, and collaboration |
-
-</div>
-
-> **Model gateway → Agent runtime → Multi-Agent collaboration platform** do different jobs and can work together.
-
-<a id="-featured-projects-templates--sdks--tool-collections"></a>
-<a id="-featured-projects"></a>
-## 🎯 Curated projects
-
-- **Sent without approval?** Trace the missed step in [Google’s Agent Development Kit (ADK) example](https://adk.dev/evaluate/).
-- **Retesting?** Rerun the same cases with [promptfoo](https://github.com/promptfoo/promptfoo).
-
-Ratings differ from GitHub stars. Compare OpenAI Responses Multi-agent and Google Antigravity after a single-Agent baseline. Their ratings reflect documented teaching value and they haven't been run against live APIs.
-
+<a id="option-a-multi-agent-debate"></a><a id="option-b-streaming-and-prompt-caching"></a>
 <table align="center">
-  <thead>
-    <tr><th scope="col">Category</th><th scope="col">Project / document</th><th scope="col">Teaching fit</th><th scope="col">Best for</th><th scope="col">Know this first</th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Orchestration / Workflow</th><td><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic — Building Effective Agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Learn simple workflows before Agents</td><td>A design guide, not a deployable framework</td></tr>
-    <tr><td><a href="https://openai.github.io/openai-agents-python/multi_agent/">OpenAI Agents SDK orchestration</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Compare manager and handoff patterns</td><td>Examples center on OpenAI Agents SDK</td></tr>
-    <tr><td><a href="https://developers.openai.com/api/docs/guides/responses-multi-agent">OpenAI Responses Multi-agent (official docs)</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Readers with a single-Agent baseline: model-directed independent tasks</td><td>Beta; separate contexts, shared model/tools; differs from SDK manager / handoff</td></tr>
-    <tr><td><a href="https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/">Microsoft Agent Framework orchestrations</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Sequence, concurrency, handoff, group chat, and approval</td><td>Confirm current package version and preview status</td></tr>
-    <tr><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>State, checkpointing, and human-in-the-loop</td><td>More abstraction than a first Agent needs</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Eval / Observability</th><td><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic — Develop tests and evaluations</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Define success criteria and graders</td><td>You must supply cases that represent real work</td></tr>
-    <tr><td><a href="https://github.com/promptfoo/promptfoo">promptfoo</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Put Evals in CI</td><td>A config file cannot replace a good rubric</td></tr>
-    <tr><td><a href="https://pypi.org/project/autoevals/">AutoEvals</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Compare a rule that checks text with a model-based grader</td><td>MIT. Some graders call a model; check the cost.</td></tr>
-    <tr><td><a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry · Traces</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Follow one request through its individual steps.</td><td>Available fields vary by tool.</td></tr>
-    <tr><td><a href="https://github.com/langfuse/langfuse">Langfuse</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Tracing, Eval, and prompt management</td><td>MIT excludes enterprise directories such as ee/; self-hosting needs operations and data governance</td></tr>
-    <tr><td><a href="https://github.com/Arize-ai/phoenix">Arize Phoenix</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>OpenTelemetry and local analysis</td><td>ELv2 restricts hosted services for third parties; redact sensitive data</td></tr>
-     <tr><td><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic — Demystifying evals for AI agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Check Outcome, Trajectory, and graders together</td><td>Build cases from your own real work and failures</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">Harness / Sandbox / Deploy</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK Python</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Read tool loops, permissions, and subagent code</td><td>Centers on the Claude runtime</td></tr>
-    <tr><td><a href="https://aistudio.google.com/docs/antigravity-agent">Google Antigravity (official docs)</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Readers with a single-Agent baseline can see how files persist in a sandbox.</td><td>Public Preview. Limit network and tool access.</td></tr>
-    <tr><td><a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Read a plugin-based harness architecture</td><td>Developer preview; breaking changes are possible</td></tr>
-     <tr><td><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/">OpenAI Agents SDK — Human-in-the-loop</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Pause sensitive tools, save RunState, and resume</td><td>Saved state may contain context and runtime metadata; manage it as sensitive data</td></tr>
-     <tr><td><a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph — Interrupts</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>Approval, checkpoints, resume, and idempotent side effects</td><td>Production needs a durable checkpointer, not only memory</td></tr>
-    <tr><td><a href="https://github.com/temporalio/sdk-python">Temporal Python SDK</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Find how a workflow waits for a reply and resumes.</td><td>MIT. Requires a Temporal service and your own approval rules.</td></tr>
-    <tr><td><a href="https://github.com/bentoml/BentoML">BentoML</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Package an application as a service and container</td><td>A deployment framework does not add Evals or Guardrails for you</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Multi-Agent Cases</th><td><a href="https://github.com/crewAIInc/crewAI">crewAI</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Understand role-based task division</td><td>More roles do not guarantee a better answer</td></tr>
-    <tr><td><a href="https://github.com/stablyai/orca">Orca</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Run coding Agents in isolated worktrees</td><td>A person must still review and select parallel results</td></tr>
-    <tr><td><a href="https://github.com/yc-software/qm">QM</a></td><td align="center" valign="middle">⭐⭐⭐⭐</td><td>Study team workspaces, permissions, and schedules</td><td>Organization-wide deployment is more complex than a personal CLI</td></tr>
-    <tr><td><a href="https://github.com/AMAP-ML/LongHorizon-Harness">LongHorizon-Harness</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>See Manager / Executor / Auditor roles</td><td>Very new, with limited long-term maintenance history</td></tr>
-    <tr><td><a href="https://github.com/cft0808/edict">Edict</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>Learn planning, review, and execution roles from a Chinese-language case</td><td>Its special role names are a case design, not an industry standard</td></tr>
-  </tbody>
+<thead><tr><th scope="col">You may wonder</th><th scope="col">Exercise</th></tr></thead>
+<tbody>
+<tr><th scope="row">With more questions, how do I compare two versions?</th><td><a href="../examples/stage-7/02-eval/README.en.md">Ask each question several times and find the one that got worse</a></td></tr>
+<tr><th scope="row">How many tokens does each step use?</th><td><a href="../examples/stage-7/03-observability/README.en.md">Record time, tokens and errors</a></td></tr>
+<tr><th scope="row">How do approval, saving and recovery work together?</th><td><a href="../examples/stage-7/06-safe-execution/README.en.md">Stop, save, then carry on safely</a>, with no model</td></tr>
+<tr><th scope="row">How can friends use it from a web address?</th><td><a href="../examples/stage-7/05-deploy/README.en.md">Put it in FastAPI and Docker</a></td></tr>
+<tr><th scope="row">The wait is long. Can it show words as it goes?</th><td><a href="../examples/stage-7/04-sdk-advanced/README.en.md">Streaming and prompt caching</a></td></tr>
+<tr><th scope="row">Do two assistants that argue get better answers?</th><td><a href="../examples/stage-7/01-multi-agent-debate/README.en.md">Two debate and a third decides</a></td></tr>
+</tbody>
 </table>
 
-<small>Official documentation and project status checked on 2026-12-16 UTC.</small>
+<a id="-agent-benchmark-landscape-how-to-read-it-not-just-the-leaderboard---reward-hacking-warning"></a>
+<a id="-advanced-options"></a>
+<a id="-agent-harness-prepare-the-safe-workspace"></a>
+<a id="-agent-loop-act-observe-then-decide"></a>
+<a id="-approval-checkpoint-resume-and-recovery-stop-then-continue-safely"></a>
+<a id="-complete-production-route-eval--observability--approval--recovery--deploy"></a>
+<a id="-entry-conditions"></a>
+<a id="-eval-state-what-good-means-then-decide-how-to-grade"></a>
+<a id="-harness-loop-graph-and-eval-how-they-work-together"></a>
+<a id="-how-to-read-an-agent-benchmark"></a>
+<a id="-observability-see-which-step-failed"></a>
+<a id="-what-is-the-difference-between-openrouter-pi-opencode-orca-and-qm"></a>
+<a id="-what-this-stage-does-start-here"></a>
+<a id="-workflow-graph-know-where-to-go-at-a-branch"></a>
+<a id="option-a-two-agents-debate-a-third-judges"></a>
+<a id="option-b-show-the-answer-while-checking-the-cache"></a>
+<a id="the-8-core-components-of-a-harness"></a>
+<a id="the-five-layer-engineering-split-prompt--context--harness--loop--graph"></a>
+## 📖 Want to know more?
+
+<table align="center">
+<thead><tr><th scope="col">What happened</th><th scope="col">Read next</th></tr></thead>
+<tbody>
+<tr><th scope="row">You want better test questions</th><td><a href="../resources/agent-build-reference.en.md#eval-parts">Reference page: write and compare tests</a></td></tr>
+<tr><th scope="row">You saw a leaderboard. Can you trust it?</th><td><a href="../resources/agent-build-reference.en.md#benchmarks">Reference page: how to read a leaderboard</a></td></tr>
+<tr><th scope="row">You don’t want to run a server</th><td><a href="../resources/agent-build-reference.en.md#hosted-agents">Reference page: let a provider host it</a></td></tr>
+<tr><th scope="row">You want several assistants to share the work</th><td><a href="../resources/agent-build-reference.en.md#agent-patterns">Reference page: one agent or several?</a></td></tr>
+<tr><th scope="row">You worry it may do something dangerous</th><td><a href="../resources/agent-security.en.md">Agent security basics</a></td></tr>
+<tr><th scope="row">Could it get worse after launch?</th><td><a href="https://www.langchain.com/state-of-agent-engineering">LangChain’s survey, late 2026</a>. 87% test with evals. Only 12% are very confident they would quickly notice it getting worse</td></tr>
+</tbody>
+</table>
+
+<a id="-featured-projects"></a>
+<a id="-featured-projects-templates--sdks--tool-collections"></a>
+## 🎯 Curated projects
+
+> Stars show our reading advice for this chapter, not GitHub stars. Start with five stars.
+
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Curated projects and learning resources" data-stage-projects="true">
+<table align="center">
+  <thead><tr><th scope="col">Category</th><th scope="col">Project</th><th scope="col">Recommendation</th><th scope="col">Start here</th><th scope="col">Status / license</th></tr></thead>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Tests</th><td><a href="https://github.com/promptfoo/promptfoo">promptfoo</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>When you have more questions, run them here and read the comparison table.</td><td>MIT</td></tr>
+    <tr><td><a href="https://adk.dev/evaluate/">Google ADK: evaluation</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>See how it checks the answer and the tools used together.</td><td>Official docs</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Records</th><td><a href="https://github.com/langfuse/langfuse">Langfuse</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>For viewing every step on a web page.</td><td>MIT, except enterprise folders such as <code>ee/</code></td></tr>
+    <tr><td><a href="https://github.com/Arize-ai/phoenix">Arize Phoenix</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>For viewing records on your own computer.</td><td>ELv2. You may not offer it to others as a hosted service</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>Carrying on</th><td><a href="https://github.com/temporalio/sdk-python">Temporal Python SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>For work that runs for days and must survive a break.</td><td>MIT. Needs a separate Temporal service</td></tr>
+  </tbody>
+</table>
+</div>
+
+More projects and docs are on the [reference page](../resources/agent-build-reference.en.md#projects).
+
+<small>Project status and licenses checked on 2026-12-16 UTC.</small>
 
 <a id="-self-check-after-stage-7"></a>
 ## ✅ Self-check after C4
 
-- [ ] I can verify that the recipient got one email (Outcome) and that someone approved it before sending (Trajectory).
-- [ ] I saved real failures as repeatable Eval cases.
-- [ ] I can find the trace, error, latency, and token count for one run.
-- [ ] Risky tools have only the permissions they need. In Exercise 3, I simulate two attempts without human approval. Both stop (fail closed) and neither logs a publication.
-- [ ] After approval, I can resume from a checkpoint twice with the same idempotency key and see just one publication in the log.
-- [ ] I can use the record to explain when to stop, resume or roll back.
-- [ ] I start with one Agent and add a second only when the work truly needs splitting.
+- [ ] I changed one sentence in the rules and can say which question got better or worse.
+- [ ] When the notices don’t cover something, it says so and doesn’t make it up.
+- [ ] From the record, I can tell bad data from a bad draft.
+- [ ] After a power cut and a rerun, all three friends got just one message.
+- [ ] It asks me before sending. I know how to turn it off, and I kept the old version.
 
-Go to the [Capstone](../CAPSTONE.en.md#track-b-project) and build a price comparison tool. Optional: [Advanced design](07.5-advanced-agentic-concepts.en.md) and [Operate web pages](08-agent-interfaces.en.md).
+Your trip assistant is done, and you have two programs. To ask whatever comes to mind, use `my_agent.py` from C2, which remembers your preferences. To write a message step by step and send it only after you agree, use `my_graph.py` from C3.
 
-To watch one assistant grow from first line to production, read [Build your first agent in 7 steps](../walkthroughs/build-first-agent-in-7-steps.en.md). It uses a paid API.
+Here is where you can go next.
+
+- **Build one of your own**: make a price comparison tool in the [Capstone](../CAPSTONE.en.md#track-b-project). The test questions and “a rerun does nothing twice” both come in handy there.
+- **See a full travel assistant**: read <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter13/Chapter13-Intelligent-Travel-Assistant.md">Hello-Agents, chapter 13</a>. It has maps, a web page and several assistants sharing the work.
+- **Go deeper**: try the electives [Advanced design](07.5-advanced-agentic-concepts.en.md) and [Operate web pages](08-agent-interfaces.en.md). To do it all again on another topic, follow [7 steps to a paper-reading assistant](../walkthroughs/build-first-agent-in-7-steps.en.md), which uses a paid API.

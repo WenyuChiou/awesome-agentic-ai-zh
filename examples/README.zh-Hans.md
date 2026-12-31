@@ -10,10 +10,13 @@
 
 在章节里读过一个观念，来这里动手试一次。先挑一题，从它的 README 开始。只装这题需要的工具就好。
 
+**走路线 C？** 四站的程序都在 [`trip/`](trip/C1/README.zh-Hans.md)，从 C1 开始。
+
 **走路线 B？** 先看[约饭练习包](dinner/README.zh-Hans.md)，每一站做好的网页都能直接打开。想再做一个，还有[开源记账本](ledger/README.zh-Hans.md)。
 
 > **云端示例兼容性**：示例保留 Haiku 4.5 兼容性基准。使用云端前先看该题预算；换新模型不能只改型号。离线测试不代表真实模型质量。
 
+<a id="newer-model"></a>
 <details markdown="1">
 <summary>改用 Haiku 5.5 前要检查什么</summary>
 
@@ -135,7 +138,7 @@ python starter_anthropic.py
 <a id="-根据-stage-找范例"></a>
 ## 🧭 根据 Stage 找示例
 
-先在表格左栏找你正在读的章节，再看右栏的文件夹。文件夹沿用早期编号，所以 C2 的代码在 `stage-6/`，C3 的代码在 `stage-4/`。**做 C3 时，每道题都要单独创建一个 Python 3.11 环境。** 有些短练习直接放在章节里。
+先在表格左栏找你正在读的章节，再看右栏的文件夹。C1–C4 的主要练习放在 `trip/`。`stage-3/`、`stage-4/`、`stage-6/`、`stage-7/` 是选做练习，沿用早期编号。**做 `stage-4/` 时，每道题都要单独创建一个 Python 3.11 环境。** 有些短练习直接放在章节里。
 
 <div align="center" markdown="1">
 
@@ -143,11 +146,11 @@ python starter_anthropic.py
 |:---|:---|:---|
 | [Stage 1](../stages/01-llm-basics.zh-Hans.md) | 认识语言模型、处理错误 | `stage-1/`：2 个 |
 | [Stage 2](../stages/02-prompt-engineering.zh-Hans.md) | 提示词设计和小型评测循环 | `stage-2/`：1 个 |
-| [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) | **工具使用与第一个 Agent Loop** | `stage-3/`：6 个 |
-| [C3](../stages/04-agent-frameworks.zh-Hans.md) | **Workflow Graph 与 Agent 框架** | `stage-4/`：5 个；各用自己的 Python 3.11 环境 |
+| [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) | **工具与循环** | [`trip/C1`](trip/C1/README.zh-Hans.md)。选做：`stage-3/`，6 个 |
+| [C3](../stages/04-agent-frameworks.zh-Hans.md) | **排流程** | [`trip/C3`](trip/C3/README.zh-Hans.md)。选做：`stage-4/`，5 个，各用自己的 Python 3.11 环境 |
 | [B3](../stages/05-claude-code-ecosystem.zh-Hans.md) | 接工具、Claude Code 零件与 Skill | `stage-5/`：1 个；其余是章内练习 |
-| [C2](../stages/06-memory-rag.zh-Hans.md) | Embedding、RAG 与 Memory | `stage-6/`：5 个 |
-| [C4](../stages/07-multi-agent-production.zh-Hans.md) | **Agent Production Engineering** | `stage-7/`：6 个；核心顺序是 Eval → Observability → Safe Execution → Deploy |
+| [C2](../stages/06-memory-rag.zh-Hans.md) | **查资料、记偏好** | [`trip/C2`](trip/C2/README.zh-Hans.md)。选做：`stage-6/`，5 个 |
+| [C4](../stages/07-multi-agent-production.zh-Hans.md) | **上线** | [`trip/C4`](trip/C4/README.zh-Hans.md)。选做：`stage-7/`，6 个，可以照 Eval → Observability → Safe Execution → Deploy 的顺序做 |
 | [B1–B5](../tracks/cli/A1-cli-intro.zh-Hans.md) | 用 Coding Agent 做约饭网页 | [约饭练习包](dinner/README.zh-Hans.md)。选做：[离线记账本](ledger/README.zh-Hans.md)、[买菜清单](shopping-list/shopping-list.zh-Hans.zip) |
 
 </div>
@@ -161,12 +164,13 @@ python starter_anthropic.py
 | 范围 | 默认 tag | 官方显示下载大小 | 为什么 |
 |:---|:---|---:|:---|
 | Stage 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | 纯对话和 Prompt 练习 |
-| C1–C3 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 目前示例的工具调用练习默认 |
-| C4 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | 评测、观测与部署；`06-safe-execution` 不需要模型 |
+| C1–C4 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 出游小助手和工具调用练习 |
+| C2–C4 | [`qwen3-embedding:0.6b`](https://ollama.com/library/qwen3-embedding:0.6b) | 639 MB | 找出意思相近的公告（2026-12-30 核查） |
+| C4 选做 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | `stage-7/` 的评测、观测与部署；`06-safe-execution` 不需要模型 |
 
 </div>
 
-**C2 前三题**练习文字向量、检索与切分，第 4 题才用语言模型生成答案。第 1 题的云端版用 OpenAI 向量 API，请先看该题的密钥和费用说明。
+**C2 的选做练习**，前三题练习文字向量、检索与切分，第 4 题才用语言模型生成答案。第 1 题的云端版用 OpenAI 向量 API，请先看该题的密钥和费用说明。
 
 完整的现行模型、价格、Context 和替代方案只在 [Stage 1](../stages/01-llm-basics.zh-Hans.md) 维护，避免两个页面讲成不同版本。
 

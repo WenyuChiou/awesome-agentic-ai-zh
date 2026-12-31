@@ -69,9 +69,9 @@ Read the examples along the bottom. OpenCode or Pi can edit files. You can route
 ## 📚 Required reading
 
 1. [CLI agents guide](cli-agents-guide.en.md): compare sign-in, Providers, Sandboxes, project rules, and permissions.
-2. [C3: Workflow Graphs & Agent Frameworks](../stages/04-agent-frameworks.en.md): learn Frameworks and Workflow Graphs.
+2. [C3: Arrange the workflow](../stages/04-agent-frameworks.en.md): plan the steps first, then meet Workflow Graphs and frameworks.
 3. [B3: Connect a tool](../stages/05-claude-code-ecosystem.en.md): learn Skills, MCP, Hooks, and Subagents.
-4. [C4: Agent Production Engineering](../stages/07-multi-agent-production.en.md): learn Harnesses, Loops, Graphs, system-wide Eval, and production boundaries.
+4. [C4: Go live](../stages/07-multi-agent-production.en.md): compare versions with test questions, keep records, and resume safely after a crash.
 
 ## 🪜 A three-step choice
 

@@ -43,7 +43,7 @@
 
 ## ⏱ 兩種時間範圍
 
-- **Short-term Memory（短期記憶）**：只服務一段對話（**thread**）或目前的任務，例如訊息、上傳檔案、工具結果與做到哪一步。LangGraph 用 **checkpointer**（存進度的元件，C3 練習 3 會用到）保存它。
+- **Short-term Memory（短期記憶）**：只服務一段對話（**thread**）或目前的任務，例如訊息、上傳檔案、工具結果與做到哪一步。LangGraph 用 **checkpointer**（存進度的元件，C3 會用到）保存它。
 - **Long-term Memory（長期記憶）**：換一段對話仍需要，例如使用者允許保存的偏好、專案事實或可重用經驗。要用 **namespace**（分開每個人資料的標籤）隔離不同使用者與應用。
 
 短期不等於「只放 RAM」；長期也不等於「永遠不刪」。差別在取回範圍與生命週期，不是硬碟或記憶體的名稱。
@@ -56,7 +56,7 @@
 |:---|:---|:---|:---|
 | **Semantic Memory（語意記憶）** | 較穩定的事實 | 使用者偏好短答、專案使用 Python 3.13 | 事實會過期或互相衝突 |
 | **Episodic Memory（情節記憶）** | 發生過的事件與結果 | 上次部署在哪一步失敗、哪個修法有效 | 成功一次不代表永遠適用 |
-| **Procedural Memory（程序記憶）** | 做事規則與步驟 | 發版前要跑哪些 gate | 惡意內容可能污染未來行為 |
+| **Procedural Memory（做法記憶）** | 做事規則與步驟 | 發版前要跑哪些 gate | 惡意內容可能污染未來行為 |
 
 </div>
 
@@ -101,7 +101,7 @@
 
 這次只存一項不敏感的偏好。假設你告訴助手「請記住，查車次時我想先看早班車。」
 
-[C2 練習 5](../examples/stage-6/05-long-term-memory/README.md) 的 `MemoryStore` 用 `remember` 存偏好，用 `recall` 查偏好。可以加上更新、刪除和 `user_id`，每人用不同的 `path`。
+[C2 的長期記憶練習](../examples/stage-6/05-long-term-memory/README.md) 的 `MemoryStore` 用 `remember` 存偏好，用 `recall` 查偏好。可以加上更新、刪除和 `user_id`，每人用不同的 `path`。
 
 1. 寫入偏好與 `user_id`、來源、時間、保存期限。這些欄位可以放進 ChromaDB 的 `metadatas`。
 2. 關掉程式再開一次，用同一個 `user_id` 搜尋，確認還讀得到這筆偏好。

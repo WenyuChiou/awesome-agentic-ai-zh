@@ -4,7 +4,7 @@
 
 # Exercise 2: Three tools, pick the right one
 
-Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 2.
+An optional exercise in [C1 — Tools and the loop](../../../stages/03-tool-use-and-hello-agent.en.md).
 > 🎓 Open a terminal in the project folder that contains `stages` and `examples`. [Activate `.venv`](../../../resources/setup-guide.en.md#stage-3), then run `cd examples/stage-3/02-multi-tool-selection`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **Start with tool selection.** Read the three tool descriptions. Which line tells you to use `calculator` for the arithmetic problem?
@@ -44,7 +44,7 @@ At those rates, the estimated cost per request in US dollars is `(input tokens �
 
 The model picks the tool and supplies the expression. The program does the math, so a normal run costs the price of 1 model request.
 
-C1 exercises 1–6 cost US$0 in API fees if you use only local models. Exercise 7 connects an MCP tool without calling a model. To estimate the chapter total, add the cloud charges for each exercise, including retries. If you switch models, use the new rates.
+The optional C1 exercises cost US$0 in API fees if you use only local models. Turning the weather tool into an MCP server doesn’t call a model. To estimate the chapter total, add the cloud charges for each exercise, including retries. If you switch models, use the new rates.
 
 <small>Model ID and standard rates checked · 2026-12-29 UTC</small>
 

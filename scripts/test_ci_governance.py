@@ -36,6 +36,13 @@ def test_required_gate_covers_the_reader_contract() -> None:
     assert not missing, f"required gate lost: {missing}"
 
 
+def test_required_gate_runs_the_ask_before_sending_tests() -> None:
+    """Without LangGraph, the C3 tests are skipped and nobody notices."""
+    text = (WORKFLOWS / "pr-gate.yml").read_text(encoding="utf-8")
+    installs = [line for line in map(str.strip, text.splitlines()) if line.startswith("python -m pip install")]
+    assert any("langgraph==" in line and "langgraph-checkpoint-sqlite==" in line for line in installs)
+
+
 def test_content_health_never_changes_or_merges_curriculum() -> None:
     text = (WORKFLOWS / "content-health.yml").read_text(encoding="utf-8")
     forbidden = ("refresh-stars.py", "create-pull-request", "gh pr merge", "auto-merge")

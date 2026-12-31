@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import importlib.util
+import json
 import re
 from pathlib import Path
 
@@ -14,52 +16,56 @@ LOCALES = {
     "zh-TW": {
         "stage4": ROOT / "stages/04-agent-frameworks.md",
         "stage7": ROOT / "stages/07-multi-agent-production.md",
+        "reference": ROOT / "resources/agent-build-reference.md",
         "readme": ROOT / "README.md",
-        "stage4_title": "# C3 — 排流程：Workflow Graph 與 Agent 框架",
-        "stage7_title": "# C4 — Agent 上線工程：可測、可看、可停、可恢復",
+        "stage4_title": "# C3 — 去看星星，週六還是週日好？教助手先列步驟",
+        "stage7_title": "# C4 — 朋友也想用，換個問題還準嗎？",
         "old_anchors": (
             "stage-4--workflow-graph-與-agent-框架",
             "stage-7--agent-上線工程可測可看可停可恢復",
         ),
-        "umbrella": "**Agent Production Engineering（Agent 上線工程）**",
-        "relationship_heading": "Harness、Loop、Graph 與 Eval 怎麼合作？",
-        "cross_system_eval": "Eval 可以讓 Loop 重試、讓 Graph 換路，或要求 Harness 停止",
+        "harness": "外面那一層把工具和規則接上去，叫 **Agent Harness**",
+        "one_checklist": "不是業界唯一的分法",
+        "separate_grader": "評分者最好和執行者分開",
         "readme_route": "- [C3](stages/04-agent-frameworks.md) · 先畫工作流程圖（**Workflow Graph**），再用框架實作",
-        "term_status": "**Loop Engineering** 是 IBM 使用的新興說法",
+        "loop_source": "IBM 的 Loop Engineering 範圍更大",
     },
     "en": {
         "stage4": ROOT / "stages/04-agent-frameworks.en.md",
         "stage7": ROOT / "stages/07-multi-agent-production.en.md",
+        "reference": ROOT / "resources/agent-build-reference.en.md",
         "readme": ROOT / "README.en.md",
-        "stage4_title": "# C3 — Arrange the workflow: Workflow Graphs & Agent Frameworks",
-        "stage7_title": "# C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable",
+        "stage4_title": "# C3 — Stargazing on Saturday or Sunday? Teach your assistant to plan first",
+        "stage7_title": "# C4 — Your friends want to use it. Is it still right with other questions?",
         "old_anchors": (
             "stage-4--workflow-graphs--agent-frameworks",
             "stage-7--agent-production-engineering-testable-observable-stoppable-and-recoverable",
         ),
-        "umbrella": "**Agent Production Engineering**",
-        "relationship_heading": "Harness, loop, graph, and eval: how they work together",
-        "cross_system_eval": "Eval can make the Loop retry, make the Graph choose another route, or make the Harness stop",
+        "harness": "The layer that connects tools and rules is the **Agent Harness**",
+        "one_checklist": "not the only way to divide it",
+        "separate_grader": "Keep the grader separate from the worker",
         "readme_route": "- [C3](stages/04-agent-frameworks.en.md) · Draw the **Workflow Graph**, then use a framework",
-        "term_status": "**Loop Engineering** is an emerging label used by IBM",
+        "loop_source": "IBM’s Loop Engineering is broader",
     },
     "zh-Hans": {
         "stage4": ROOT / "stages/04-agent-frameworks.zh-Hans.md",
         "stage7": ROOT / "stages/07-multi-agent-production.zh-Hans.md",
+        "reference": ROOT / "resources/agent-build-reference.zh-Hans.md",
         "readme": ROOT / "README.zh-Hans.md",
-        "stage4_title": "# C3 — 排流程：Workflow Graph 与 Agent 框架",
-        "stage7_title": "# C4 — Agent 上线工程：可测、可看、可停、可恢复",
+        "stage4_title": "# C3 — 去看星星，周六还是周日好？教助手先列步骤",
+        "stage7_title": "# C4 — 朋友也想用，换个问题还准吗？",
         "old_anchors": (
             "stage-4--workflow-graph-与-agent-框架",
             "stage-7--agent-上线工程可测可看可停可恢复",
         ),
-        "umbrella": "**Agent Production Engineering（Agent 上线工程）**",
-        "relationship_heading": "Harness、Loop、Graph 与 Eval 怎么合作？",
-        "cross_system_eval": "Eval 可以让 Loop 重试、让 Graph 换路，或要求 Harness 停止",
+        "harness": "外面那一层把工具和规则接上去，叫 **Agent Harness**",
+        "one_checklist": "不是业界唯一的分法",
+        "separate_grader": "评分者最好和运行者分开",
         "readme_route": "- [C3](stages/04-agent-frameworks.zh-Hans.md) · 先画工作流程图（**Workflow Graph**），再用框架实现",
-        "term_status": "**Loop Engineering** 是 IBM 使用的新兴说法",
+        "loop_source": "IBM 的 Loop Engineering 范围更大",
     },
 }
+
 
 def without_closed_details(text: str) -> str:
     return re.sub(
@@ -81,28 +87,44 @@ def test_chapter_titles_put_the_concept_before_the_tool_and_production_details(
     # Links to the old "Stage 4" and "Stage 7" titles must still land here.
     for page, anchor in zip((stage4, stage7), config["old_anchors"], strict=True):
         assert f'<a id="{anchor}"></a>' in page, anchor
-    assert str(config["umbrella"]) in without_closed_details(stage7)
-    assert str(config["term_status"]) in without_closed_details(stage7)
-    assert "taking shape in 2026" not in stage7
-    assert "2026 年正在形成" not in stage7
+    # The reader meets the assistant's problem first. The engineering names wait.
+    first_screen = stage7.split("## 🧩", 1)[0]
+    for name in ("Production Engineering", "Loop Engineering", "Graph Engineering"):
+        assert name not in without_closed_details(first_screen)
+
+
+def test_links_to_the_headings_before_the_rewrite_still_land() -> None:
+    """The C pages were rewritten in 2026-12. Blog posts and bookmarks still point at the old headings."""
+    spec = importlib.util.spec_from_file_location("check_anchors_for_old_links", ROOT / "scripts/check-anchors.py")
+    assert spec and spec.loader
+    anchors = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(anchors)
+    old = json.loads((ROOT / "scripts/track-c-old-headings.json").read_text(encoding="utf-8"))
+    assert len(old) == 15 and sum(map(len, old.values())) == 196
+    lost = {
+        page: sorted(set(headings) - anchors.collect_anchors((ROOT / page).read_text(encoding="utf-8")))
+        for page, headings in old.items()
+    }
+    assert not any(lost.values()), {page: names for page, names in lost.items() if names}
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())
-def test_four_responsibilities_are_distinct_and_eval_crosses_the_system(
+def test_harness_loop_and_eval_keep_separate_responsibilities(
     locale: str, config: dict[str, object]
 ) -> None:
-    stage7 = without_closed_details(
-        Path(config["stage7"]).read_text(encoding="utf-8")
-    )
-    assert str(config["relationship_heading"]) in stage7
-    relationship = stage7[stage7.index(str(config["relationship_heading"])) :]
-    for responsibility in ("Agent Harness", "Agent Loop", "Workflow Graph", "Eval"):
-        assert f"**{responsibility}**" in relationship
-    assert str(config["cross_system_eval"]) in relationship
-    assert "Harness + Eval = Loop" not in stage7
-    assert "Harness 和 Eval 放在一起，仍不會自動產生" in stage7 or locale != "zh-TW"
-    assert "Harness 和 Eval 放在一起，仍不会自动产生" in stage7 or locale != "zh-Hans"
-    assert "Putting a Harness and Eval together still does not create" in stage7 or locale != "en"
+    reference = Path(config["reference"]).read_text(encoding="utf-8")
+    harness = reference.split('<a id="agent-harness"></a>', 1)[1].split('<a id="eval-parts"></a>', 1)[0]
+    visible = without_closed_details(harness)
+    assert str(config["harness"]) in visible, locale
+    assert str(config["one_checklist"]) in visible
+    parts = [visible.index(f"| **{number}. ") for number in range(1, 9)]
+    assert parts == sorted(parts)
+    for name in ("Run loop", "Permission boundary", "Checkpoint", "Idempotency", "Human approval", "Observability", "Eval harness", "budget"):
+        assert name in visible, name
+    assert str(config["separate_grader"]) in harness
+    names = reference.split('<a id="tool-names"></a>', 1)[1].split('<a id="projects"></a>', 1)[0]
+    assert str(config["loop_source"]) in names
+    assert "Harness + Eval = Loop" not in reference + Path(config["stage7"]).read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())
@@ -115,7 +137,10 @@ def test_stage4_teaches_workflow_graph_before_presenting_framework_as_the_toolbo
     stage4 = stage4.replace("<strong>", "**").replace("</strong>", "**")
     graph_pos = stage4.index("**Workflow")
     framework_pos = stage4.index("**Framework")
-    assert graph_pos < framework_pos, locale
+    langgraph_pos = stage4.index("from langgraph")
+    # Write the plan by hand first, then see what the framework saves.
+    hand_written_pos = stage4.index("def make_plan")
+    assert graph_pos < framework_pos < hand_written_pos < langgraph_pos, locale
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())
@@ -128,12 +153,14 @@ def test_readme_names_the_graph_before_the_framework_toolbox(
 
 def test_diagram_regeneration_contract_keeps_responsibilities_distinct() -> None:
     prompt = DIAGRAM_PROMPT.read_text(encoding="utf-8")
-    for marker in (
-        "Stage 7 上線工程關係與 Eval Case",
-        "Workflow Graph 是帶條件的分支路線",
-        "Harness 可以是路線中的工作環境",
-        "Harness 裡可以執行 Loop",
-        "Outcome、Trajectory、Grader 三個實際評測元素",
-        "不宣稱 `Harness + Eval = Loop`",
-    ):
-        assert marker in prompt
+    # Retired pictures leave a note, and nothing links to them any more.
+    retired = ("agent-framework-choice-map", "agent-production-relationship", "eval-case-anatomy")
+    for name in retired:
+        assert f"`{name}`" in prompt
+        assert not list((ROOT / "resources/diagrams").glob(f"{name}*"))
+    for config in LOCALES.values():
+        suffix = Path(config["stage4"]).name.removeprefix("04-agent-frameworks").removesuffix(".md")
+        pages = [Path(config[key]).read_text(encoding="utf-8") for key in ("stage4", "stage7", "reference")]
+        assert not any(name in page for name in retired for page in pages)
+        assert f"trip-plan-flow{suffix}.png" in pages[0]
+        assert f"trip-send-once{suffix}.png" in pages[1]

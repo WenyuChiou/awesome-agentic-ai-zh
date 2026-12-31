@@ -4,7 +4,7 @@
 
 # Exercise 5: Reject an answer in the wrong format (Pydantic AI)
 
-Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 5.
+An optional exercise in [C3 — Arrange the workflow](../../../stages/04-agent-frameworks.en.md).
 > 🎓 Open a terminal in the project folder `examples/stage-4/05-typed-agent`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **Want to go deeper?** This folder shows only the main idea. For full chapters, continue with:
@@ -105,10 +105,10 @@ Official sources: [Pydantic AI output](https://ai.pydantic.dev/output/) | [Pydan
 ## Why set a format for the answer
 
 ```
-C1 Exercise 6: the format is in the tool spec, for the model to read
+C1, writing tool specs: the format is in the tool spec, for the model to read
     The model can see it, but may not follow it
 
-C3 Exercise 5: the format is in the code, and the program checks it
+This exercise: the format is in the code, and the program checks it
     Wrong format → rejected → the model is asked again
     The answer you get in the end has the right format
     Whether it is true still needs a separate check
@@ -123,7 +123,7 @@ In a real product, this is the difference:
 | Out of range (`confidence=1.5`) | Later code gets a wrong number | Rejected, then tried again |
 | Extra fields | Depends on how your code reads it | Depends on how the Pydantic format is set up |
 
-**When to use it**: set a format when later code has to read fixed fields. C1 Exercise 6 shows how to write the spec; in this one, the program checks against it. Whether the content is true still needs checking.
+**When to use it**: set a format when later code has to read fixed fields. The tool-spec exercise in C1 shows how to write the spec; in this one, the program checks against it. Whether the content is true still needs checking.
 
 ## Core Pydantic AI concepts
 

@@ -1,0 +1,8 @@
+[
+  {"question": "What time does Starlight Hall open on Sunday?", "must say": ["9 am", "9:00 am"], "found in": "Starlight Hall visitor notice | Opening hours"},
+  {"question": "Is Moonriver Hall open on Tuesday?", "must say": ["closed"], "found in": "Moonriver Hall visitor notice | Opening hours"},
+  {"question": "Can I bring lunch to Starlight Hall?", "must say": ["courtyard"], "found in": "Starlight Hall visitor notice | Food"},
+  {"question": "Does Starlight Hall have guided tours on Sunday?", "must say": ["10:30"], "found in": "Starlight Hall winter exhibition notice | Guided tours"},
+  {"question": "How much is a ticket to Starlight Hall?", "must say": ["not mention", "not say", "not specify", "not provided"], "found in": ""},
+  {"question": "Can I bring my dog to Starlight Hall?", "must say": ["not mention", "not say", "not specify", "not provided"], "found in": ""}
+]

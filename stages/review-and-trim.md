@@ -29,22 +29,36 @@ notice.txt
 
 路線 B 做到這裡就可以到 [B5](../tracks/cli/A3-cli-production.md)。下面的買菜清單是選做。只想學怎麼刪規則，看[練習 2](#trim)。
 
-**路線 C** 可從[找漏掉的情況](#review)開始。
+**路線 C**　上一頁的 `check` 也只看你寫進 `MUST` 的字。再跑一次 `python my_loop.py`，把「查到」那幾行和最後的草稿，貼給 ChatGPT、Claude 或 Gemini 這類聊天助手，前面加上這段。
+
+```text
+你是收到訊息的朋友。
+只看下面的資料，
+這則訊息哪裡寫錯、
+漏掉，或看不懂？
+沒找到，就說沒找到。
+```
+
+它說的先自己核對。例如它說「沒寫要去看什麼」，而查到的資料裡有「看星星」，就把「星星」加進 `MUST`。資料沒寫的事，像在哪裡集合，就不用加。
+
+規則也一樣，要試過才知道哪句不能少。接著[拿掉一句試試](#trim-rules-c)，再到 [C4](07-multi-agent-production.md)。
 
 <a id="dinner-review"></a>
 ## 📌 學習目標
 
-- 用新對話挑錯，再自己驗證。
-- 把錯誤寫成考題。精簡規則後重考。
+- 開一個新對話請助手挑錯，再自己試試它說的對不對。
+- 把找到的錯寫成考題。規則刪短以後，再考一次。
 
 ## 🚪 進入條件
 
 路線 B 接著用上一頁的通知。選做的買菜練習才用到 Python 和 Git。沒有 Coding Agent，就把練習貼給聊天助手挑錯。
 
+路線 C 帶著 C3 的 `my_loop.py`、C2 的 `my_search.py`，再開一個聊天助手。核心詞先看誤報、漏抓和退步就好。
+
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
 
-買菜練習約一小時。測試和 Git 不收費。請助手挑錯會用到你的方案額度。
+買菜練習約一小時，路線 C 約 20 分鐘。測試和 Git 不收費。請助手挑錯會用到你的方案額度。
 
 </details>
 
@@ -72,9 +86,9 @@ notice.txt
 
 ## 📚 必修閱讀
 
-1. [Claude Code：哪些事可以不用做了](https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing)　對照自己的規則檔。
-2. [OpenAI：讓 AGENTS.md 精簡](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)　哪些規則可以刪？
-3. [Claude Code 團隊的審查流程](https://claude.dev/blog/solving-code-review-at-anthropic/)　讀「Layer by layer」。
+1. <a href="https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing">Claude Code：哪些事可以不用做了</a>　對照自己的規則檔。
+2. <a href="https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra">OpenAI：讓 AGENTS.md 精簡</a>　哪些規則可以刪？
+3. <a href="https://claude.dev/blog/solving-code-review-at-anthropic/">Claude Code 團隊的審查流程</a>　讀「Layer by layer」。
 
 <a id="ledger-options"></a>
 ## 🛠 動手練習
@@ -205,10 +219,10 @@ git commit -m "Buy food that is not at home"
 
 **在 GitHub 的 PR 上**
 
-- [Claude Code Review](https://code.claude.com/docs/en/code-review)　Team 和 Enterprise 方案可用。要檢查什麼，可以寫在 [REVIEW.md](https://code.claude.com/docs/en/code-review-customize)。
-- [Codex](https://learn.chatgpt.com/docs/third-party/github)　在 PR 留言 `@codex review` 就會開始。
-- [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review)　在 Reviewers 選 Copilot。
-- [Grok Build 的 Bugbot](https://docs.grok.com/build/agents-window/bugbot)
+- <a href="https://code.claude.com/docs/en/code-review">Claude Code Review</a>　Team 和 Enterprise 方案可用。要檢查什麼，可以寫在 <a href="https://code.claude.com/docs/en/code-review-customize">REVIEW.md</a>。
+- <a href="https://learn.chatgpt.com/docs/third-party/github">Codex</a>　在 PR 留言 `@codex review` 就會開始。
+- <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review">GitHub Copilot</a>　在 Reviewers 選 Copilot。
+- <a href="https://docs.grok.com/build/agents-window/bugbot">Grok Build 的 Bugbot</a>
 
 各家的方案和費用不同，打開之前先看官方文件。要讓它自動執行，先看 [這份風險清單](../tracks/cli/github-lab.md#ai-in-ci)。
 
@@ -264,9 +278,21 @@ git commit -m "Buy food that is not at home"
 
 </details>
 
-**寫下原因**，例如「日期要補零，不然會比錯」，[幫助手判斷新情況](https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions)。
+留下來的規則，順手<a href="https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions">寫上原因</a>，例如「日期要補零，不然會比錯」。助手遇到沒寫到的情況，才知道怎麼判斷。
 
-**路線 C**　第 ②、③ 步用 [C2 星光館](06-memory-rag.md#stage6-museum)的 `generate()`。每次少一句提示，重問開館時間和票價。[C4](07-multi-agent-production.md) 會教你用考卷比較。
+<a id="trim-rules-c"></a>
+<details markdown="1">
+<summary>走路線 C？拿掉 <code>RULES</code> 的一句試試看</summary>
+
+規則在 [C2](06-memory-rag.md#stage6-museum) 的 `my_search.py` 裡。先回到 `C2` 資料夾，再做這三步。
+
+1. 拿掉「只看下面的公告。」這一句，跑 `python my_search.py`，看兩題的答案有沒有變。
+2. 放回去，換成拿掉最後一句「公告沒提到，……不要猜。」，再跑一次。
+3. 全部放回去。C4 會用到這份規則。
+
+實際試過，第一句拿掉沒差。拿掉最後一句，「幾點開門」那題就把關門時間說錯了。只看兩題不太夠，[C4](07-multi-agent-production.md) 會用六題一起看。
+
+</details>
 
 **② 回到練習 1 的 `review-practice`。** 沒有規則檔就貼上前面九條，請助手直接看這些規則。
 
@@ -284,19 +310,19 @@ git commit -m "Buy food that is not at home"
 
 Claude Code 的 [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#audit-your-instruction-files) 能找出過時或矛盾的規則，你同意後才改。
 
-**③ 一次試一條。** 用九條規則請助手把食譜改成 4 顆蛋。拿掉第 2 條「不要偷懶」，另開對話用剩下八條重試。若用自己的規則檔，就試著拿掉重複的一句。
+**③ 一次試一條。** 用九條規則請助手把食譜改成 4 顆蛋。拿掉第 2 條「不要偷懶」，另開對話用剩下八條重試。用自己的規則檔的話，可以先拿掉重複的那一句。
 
 - 它有沒有自己跑測試？
 - 有沒有改到其他檔案？
 - 你糾正了幾次？
 
-每次試完確認只改了練習食譜，用 `git restore shopping.py` 還原。若已提交過規則檔，變差時可用 `git restore 規則檔` 還原，換成實際檔名。效果相同且只有規則檔變動，再用 `git commit -am "Trim rules"`。
+每次試完確認只改了練習食譜，用 `git restore shopping.py` 還原。規則檔提交過的話，變差了就用 `git restore` 加上你的規則檔名還原。結果一樣，而且只動到規則檔，再用 `git commit -am "Trim rules"` 存起來。
 
-[Anthropic 的做法](https://www.anthropic.com/research/harness-design-long-running-apps)是模型變強後，一次拿掉一步重測。
+<a href="https://www.anthropic.com/research/harness-design-long-running-apps">Anthropic 的做法</a>是模型變強後，一次拿掉一步重測。
 
 ![重考同一組題。錯誤重現就保留步驟，否則可簡化。保留權限、沙箱、操作紀錄、人工核准和還原方法。](../resources/diagrams/model-harness-fit.png)
 
-**保留權限、人工核准和還原方法。** 換模型或規則失效時再檢查。
+權限、人工核准和還原的方法，建議都留著。換了模型，或發現規則不管用了，再回來看一次。
 
 <a id="reports"></a>
 ## 📊 公開的報告怎麼說？
@@ -336,7 +362,7 @@ Claude Code 的 [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#
 
 | 誰公開的 | 他們看到什麼 | 你可以先學這招 |
 |:---|:---|:---|
-| OpenAI<br />[人還跟得上嗎](https://openai.com/index/human-oversight-of-ai-research/) | 「遇到這個選擇時，Codex 是怎麼做的？」研究員從三個答案中選一個。只算他們把重要性評為 7/7 且選了答案的題目，答對率是 51%。 | 請它列出「你替我決定了哪些事」，再看成果。 |
+| OpenAI<br />[人還跟得上嗎](https://openai.com/index/human-oversight-of-ai-research/) | 「遇到這個選擇時，Codex 是怎麼做的？」研究員從三個答案中選一個。只看他們覺得最重要、也有作答的那些題，大約答對一半（51%）。 | 請它列出「你替我決定了哪些事」，再看成果。 |
 | OpenAI<br />[一次拿掉一條](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) | GPT-6.3 的使用指南建議，格式、寫法這類籠統的規則，可以試著拿掉。 | 一次只拿掉一條，用同一組題目比。 |
 | Anthropic<br />[先說要查幾次](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) | Opus 5.6 會自己多檢查幾次，有些工作因此變久。 | 小修改就直接說：「改完查一次就停。」 |
 
@@ -354,11 +380,11 @@ Claude Code 的 [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#
 <tr><th scope="col">分類</th><th scope="col">Project</th><th scope="col">推薦度</th><th scope="col">適合誰</th><th scope="col">先注意什麼</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">審查</th><td><a href="https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew">claude-quickstarts：PR review crew</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>做完 C4，想自己寫一組審查 Agent</td><td>MIT 授權。要 Linux 和 API 金鑰，示範跑一次約 US$1</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>審查</th><td><a href="https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew">claude-quickstarts：PR review crew</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>做完 C4，想自己寫一組審查 Agent</td><td>MIT 授權。要 Linux 和 API 金鑰，示範跑一次約 US$1</td></tr>
 <tr><td><a href="https://github.com/google/elephant-goldfish-model">Elephant–Goldfish</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看兩個助手互相挑錯</td><td>Apache-2.0。一個寫，另一個只看成品</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">規則檔</th><td><a href="https://github.com/agentsmd/agents.md">agents.md</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想用一份規則，給好幾家助手讀</td><td>MIT 授權。先看<a href="../tracks/cli/A2-cli-workflow.md#cli-5">你的助手讀哪個檔名</a></td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>規則檔</th><td><a href="https://github.com/agentsmd/agents.md">agents.md</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想用一份規則，給好幾家助手讀</td><td>MIT 授權。先看<a href="../tracks/cli/A2-cli-workflow.md#cli-5">你的助手讀哪個檔名</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -372,7 +398,8 @@ Claude Code 的 [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#
 
 - [ ] 我在新對話請助手挑錯，也自己核對過結果。
 - [ ] 選做程式練習時，我加了第五題，並試過精簡規則後的結果。
+- [ ] 路線 C：我拿掉 `RULES` 的一句，說得出哪個答案變了。
 
 **路線 B** 到 [B5](../tracks/cli/A3-cli-production.md)，用六題考題看看網頁還準不準。
 
-**路線 C** 到 [C4](07-multi-agent-production.md)，測試助手出錯或中斷後能否安全繼續。
+**路線 C** 到 [C4](07-multi-agent-production.md)，先出六題考考它，再看它斷電重跑，會不會多寄一則。

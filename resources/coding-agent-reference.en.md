@@ -248,7 +248,7 @@ Writing “read only, do not send email” in the prompt is only a reminder; it 
 2. **Permission mode**: When the main conversation runs in `bypassPermissions`, `acceptEdits`, or auto mode, the Subagent uses the same mode. Claude Code ignores the `permissionMode` the Subagent sets for itself.
 3. **Turn limit**: Use `maxTurns` to cap how many turns it can run. It stops when it reaches that limit. Claude Code v2.1.246 and later mark the returned result as partial. Check how far the task got before you take over.
 
-Read-only tools aren’t automatically safe. `Read`, `Grep` and `Glob` can still open project files unrelated to the job, such as `.env`. To limit what they can read, use permission rules or a sandbox. Compare with the [harness checklist in C4](../stages/07-multi-agent-production.en.md#the-8-core-components-of-a-harness).
+Read-only tools aren’t automatically safe. `Read`, `Grep` and `Glob` can still open project files unrelated to the job, such as `.env`. To limit what they can read, use permission rules or a sandbox. Compare with the [eight things on the build-your-own reference page](agent-build-reference.en.md#agent-harness).
 
 <a id="exercise-5-use-a-subagent-for-a-read-only-check"></a>
 **Want to try it?** Copy `START.txt` from the dinner kit into `dinner`. Add the `docs-finder` below to `dinner`, and ask it which line mentions the draft message. Check the `Agent` tool log to confirm that it did the searching.

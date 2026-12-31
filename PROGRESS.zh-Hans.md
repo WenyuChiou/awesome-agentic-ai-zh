@@ -66,12 +66,12 @@
 
 > 想自己构建助手？先让它用一个工具，再试着把几个步骤连成工作流程。
 
-- [ ] [**C1 — 工具使用与第一个 Agent Loop**](stages/03-tool-use-and-hello-agent.zh-Hans.md)　我说得出 26°C 从哪里来，也看过一次请求被挡下。
+- [ ] [**C1 — 工具与循环**](stages/03-tool-use-and-hello-agent.zh-Hans.md)　我写的助手会自己查周六和周日的天气，查完就停。
 - [ ] [**C2 — 查资料、记偏好**](stages/06-memory-rag.zh-Hans.md)　我的助手先找公告再回答，也只存我同意的偏好。
-- [ ] [**C3 — 排流程：Workflow Graph 与 Agent 框架**](stages/04-agent-frameworks.zh-Hans.md)　我画得出每一步由谁决定，也跑过五题离线测试。
+- [ ] [**C3 — 排流程**](stages/04-agent-frameworks.zh-Hans.md)　我的助手先列步骤再做，没等到我的 `y` 就不发出。
 - [ ] **[B、C 共用](stages/harness-and-loop.zh-Hans.md)** 我能替自己的流程写好边界、检查和停下来的条件。
 - [ ] **[B、C 共用（第二页）](stages/review-and-trim.zh-Hans.md)** 我请另一个助手挑过错，也试过少写一句系统提示。
-- [ ] [**C4 — Agent 上线工程：可测、可看、可停、可恢复**](stages/07-multi-agent-production.zh-Hans.md)　我查得到每次执行的记录。没批准就不发布，重跑也不会多发一次。
+- [ ] [**C4 — 上线**](stages/07-multi-agent-production.zh-Hans.md)　每次改完都用六题重考，也查得到哪一步出错。断电重跑，朋友还是只收到一条。
 - [ ] [**B3 — 分工查资料（选自路线 B，在这里可选做）**](resources/coding-agent-reference.zh-Hans.md#track-b-start)　请另一个助手查资料前，我知道要先确认哪三件事。
 - [ ] [**进阶设计（选修，B、C 共用）**](stages/07.5-advanced-agentic-concepts.zh-Hans.md)　我能说出多加一道检查值不值得。
 - [ ] [**操作网页与电脑（选修）**](stages/08-agent-interfaces.zh-Hans.md)　我知道哪些网页操作要先问我，也看得懂执行记录。

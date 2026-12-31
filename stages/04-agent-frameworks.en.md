@@ -1,383 +1,538 @@
-# C3 — Arrange the workflow: Workflow Graphs & Agent Frameworks
+# C3 — Stargazing on Saturday or Sunday? Teach your assistant to plan first
 
 > [繁體中文](./04-agent-frameworks.md) | [简体中文](./04-agent-frameworks.zh-Hans.md) | **English**
 
-> [← C2 Look things up and remember preferences](06-memory-rag.en.md) · **Track C · Build your own agent** · [Next: Shared by B and C](harness-and-loop.en.md)
-
 <a id="stage-4--workflow-graphs--agent-frameworks"></a>
 
-In C1, your assistant looked up the temperature in Taipei. In C2, it looked up a museum’s opening hours. Now connect the two and ask it to write a short travel guide to the city.
+> [← C2 Look things up and remember preferences](06-memory-rag.en.md) · **Track C · Build your own agent** · [Next: shared by B and C](harness-and-loop.en.md)
 
-It found an address but no opening hours. Should it keep looking or start writing? Who decides when to publish?
-
-Sketch the steps. The assistant can decide what else to look up. The program must wait for your approval before publishing.
-
+<a id="c3--arrange-the-workflow-workflow-graphs--agent-frameworks"></a>
 <!-- freshness: canonical=stages/04-agent-frameworks.md; verified_on=2026-12-16; scope=frameworks,releases,maintenance,licenses,security; max_age_days=90 -->
+
+The last question in C2 needed both the notice and the weather. When there is more to do, an assistant that decides as it goes easily skips a step.
+
+So this time it **lists the steps first, and your program follows them one by one**. At the end it writes a message to a friend, then stops and asks before sending.
+
+```text
+You asked: I want to go stargazing at
+  Starlight Hall. Saturday or Sunday?
+Plan 1  Look up: When is stargazing
+  available at Starlight Hall?
+Plan 2  Check weather: Saturday
+Plan 3  Check weather: Sunday
+Done 1  Starlight Hall visitor notice
+  | Rooftop stargazing
+Done 2  Saturday: rain is likely,
+  80% chance
+Done 3  Sunday: rain is unlikely,
+  10% chance
+Draft: Let's go stargazing at
+  Starlight Hall on Sunday...
+Stopped here, waiting for you
+To send it, run python starter.py y.
+  If not, use n
+```
+
+Write it by hand first, then switch to LangGraph to see what it saves you. You can [start right away](#stage4-practice).
+
+<a id="-start-with-this-choice-map"></a>
 
 ## 📌 Learning goals
 
-- Draw the steps from looking up facts to drafting and waiting for approval.
-- Decide when a few lines of code are enough and when a **framework** would help.
-- Compare LangGraph, CrewAI, Smolagents, and Pydantic AI in five exercises.
-- Explain when to divide the work, how to hand it off, and how to resume after a pause.
+- Ask the model for a list of steps, and let your program do them one by one.
+- Read the plan and spot a missing or extra step.
+- Use LangGraph to keep the order and save progress, so you can close the window and carry on later.
+- Stop and wait for your approval before anything that cannot be undone, such as sending a message.
 
-## 🧩 Eight core terms first
+## 🚪 Entry requirements
 
-<div class="reader-core-terms">
+Finish exercises 1 and 2 in [C2](06-memory-rag.en.md) and keep your `my_search.py`. Exercise 2 uses it.
+
+<details markdown="1">
+<summary>How long does it take? Does it cost anything?</summary>
+
+**Time**: about 2 to 3 hours for exercises 1–3. Pick optional ones only if they interest you.
+
+The **local version** uses Ollama, so **the API cost is `$0`**. It uses the same models as C2, with nothing new to download.
+
+The **cloud version** uses Claude Haiku 5.5 and is optional. It costs `$0.10 / $0.50` per million input and output tokens. Set aside `$0.01` for one run. Finding the notices still uses Ollama on your computer.
+
+In “Want more practice?”, the cloud versions use Haiku 4.5 at `$1 / $5` per million tokens. Each exercise states its own budget limit.
+
+<small>[Standard rates](https://platform.claude.com/docs/en/about-claude/pricing) checked · 2026-12-22 UTC</small>
+
+</details>
+
+<a id="-eight-core-terms-first"></a>
+## 🧩 Seven core terms first
+
+<div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">Question</th><th scope="col" nowrap="nowrap">Core term</th><th scope="col" nowrap="nowrap">Meaning</th><th scope="col" nowrap="nowrap">In this chapter</th></tr></thead>
+<thead><tr><th scope="col" nowrap>When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">In this chapter</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">What’s the plan?</th><td><strong>Workflow / Workflow Graph</strong></td><td>A workflow is a sequence of steps. A graph maps them out.</td><td>Look up facts, draft the Taipei guide, then pause for approval. Each step is a <strong>node</strong>. An <strong>edge</strong> points to the next step.</td></tr>
-<tr><td><strong>Framework</strong></td><td>A ready-made toolbox.</td><td>Use it to connect the lookup to the writing step and save progress.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Set the order</th><td nowrap><strong>Plan-and-Solve</strong></td><td>List the steps first, then follow them.</td><td>Three steps: one notice, Saturday, Sunday.</td></tr>
+<tr><td nowrap><strong>Workflow</strong></td><td>A series of steps whose order your program decides.</td><td>Plan, look things up, write a draft, wait for you.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Who does what?</th><td><strong>Agent</strong></td><td>An assistant that picks a next step based on the goal.</td><td>It can decide to search again. Your program controls whether it can publish.</td></tr>
-<tr><td><strong>Orchestration</strong></td><td>An editor assigning work.</td><td>Decide who looks up facts, who writes, what they pass along, and where to resume if something fails.</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>Hand it over</th><td nowrap><strong>Framework</strong></td><td>Code someone else wrote that you can build on.</td><td>LangGraph keeps the order and saves progress.</td></tr>
+<tr><td nowrap><strong>Graph</strong></td><td>Each box does one thing and is called a <strong>node</strong>. Each arrow is an <strong>edge</strong>.</td><td>Four nodes. The one that looks things up repeats.</td></tr>
+<tr><td nowrap><strong>State</strong></td><td>What has been done and what you have so far.</td><td>The plan, the findings and the draft.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">How do we pick up later?</th><td><strong>State</strong></td><td>Working notes for this task.</td><td>Keep the facts, the current draft, and your decision together.</td></tr>
-<tr><td><strong>Checkpoint</strong></td><td>A saved copy of those notes.</td><td>Save the draft before pausing so the work can continue after your decision.</td></tr>
-</tbody>
-<tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Who takes over?</th><td><strong>Handoff</strong></td><td>Pass a task to another assistant.</td><td>Give the writer only the facts and permissions it needs.</td></tr>
-<tr><td><strong>Human-in-the-loop (HITL)</strong></td><td>A person makes the important decision.</td><td>Stop and ask before publishing. Without your approval, the draft stays put.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Stop and wait</th><td nowrap><strong>Checkpoint</strong></td><td>The current state, saved to a file.</td><td>Close the window and answer tomorrow.</td></tr>
+<tr><td nowrap><strong>Human-in-the-loop (HITL)</strong></td><td>A person approves an important step first.</td><td>It sends only after you answer <code>y</code>.</td></tr>
 </tbody>
 </table>
 </div>
 
+![From left to right: the model lists steps, the program does one step, the model writes a draft, then it stops for you. While steps remain, it repeats. It sends only if you say y. If you say n, it does not.](../resources/diagrams/trip-plan-flow.en.png)
+
 <a id="-first-separate-loop-framework-and-graph"></a>
-## 🔁 First, separate loop, graph, and framework
-
-<div align="center" class="reader-table-picker" markdown="1">
-
-| Term | What do you need to decide? | In the Taipei guide |
-|:---|:---|:---|
-| **Agent Loop** | Do I need another search? | Check the result before deciding whether to continue |
-| **Workflow Graph** | Which step comes next? | Pick a branch based on the current state. Draft if you have enough facts, otherwise search first |
-| **Agent Framework** | What can I reuse? | Use built-in tools to save the draft and progress |
-| **Loop Engineering** | When should I stop trying? | Stop and explain what’s missing |
-| **Production orchestration** | What else matters when others use it? | In C4, set a budget, check the result, and monitor each step. Ask a person to approve publication. Recover after a lost connection without publishing twice. |
-
-</div>
-
-One round trip in C1 was `model → tool call → execute → tool result → model`. The lookup step in your graph can contain that whole loop.
-
-Start with one Agent. If you split the work across assistants (**Multi-Agent**), plan their handoffs. You may also see the term **Graph Engineering**. Its meaning varies.
-
-<a id="-start-with-this-choice-map"></a>
-## 🗺️ One worker or shared work? Use this choice map
-
-![Four boxes. Code picks the next step on the left, the agent picks it on the right. One worker in the top row, shared work in the bottom row. Start at the top-left single workflow and move right or down only when it falls short.](../resources/diagrams/agent-framework-choice-map.en.png)
-
-**Do you need separate agents to research and write?** For a Taipei guide, try the top-left workflow if the steps are fixed. If one agent decides when to look again, see the top right. The bottom row shows how to split the work.
-
-<a id="-entry-conditions"></a>
-## 🚪 Entry requirements
-
-- You finished Exercises 1–3 in [C1](03-tool-use-and-hello-agent.en.md) and can explain why one lookup succeeded and another was blocked.
-- You finished [C2](06-memory-rag.en.md) and know that notices need a fresh lookup, while preferences can be remembered.
-
-The first exercise does not use `async` or `await`. Save them for when your program needs to do other work while waiting for data.
-
 <details markdown="1">
-<summary>⏱ Expand time, environment, and budget</summary>
+<summary>The C1 assistant also picks its next step. What is different?</summary>
 
-- Suggested time: `2–3 weeks`, about `10–15 hours`. You do not need to read all 19 projects at once.
-- Use Python `3.11`. Package versions can conflict, so create a separate environment in each exercise folder. Exercise 1 specifies CrewAI `>=1.15,<2.0`.
-- Local version: Ollama exercises have no API charge; your hardware, electricity, and download time still cost something.
-- Cloud version: Claude Haiku 4.5, for comparison. At the [standard rates](https://platform.claude.com/docs/en/about-claude/pricing) checked on 2026-12-22, each request costs `input tokens ÷ 1,000,000 × $1 + output tokens ÷ 1,000,000 × $5`. An exercise can send multiple requests. Add up all requests across the five exercises to estimate the chapter total.
+<table align="center">
+<thead><tr><th scope="col">Way of working</th><th scope="col">Who decides the next step</th><th scope="col">Good for</th></tr></thead>
+<tbody>
+<tr><th scope="row">ReAct, as in C1</th><td>The model. It reads a result, then thinks again</td><td>You cannot know how many lookups it takes</td></tr>
+<tr><th scope="row">Plan-and-Solve, as in C3</th><td>The model lists the steps, the program follows</td><td>Many steps, and you do not want to miss one</td></tr>
+<tr><th scope="row">A fixed workflow</th><td>The program, every time</td><td>The steps never change</td></tr>
+</tbody>
+</table>
+
+You can mix all three. Fixed steps are easier to check and cost less.
 
 </details>
 
 ## 📚 Required reading
 
-As you read the first article, ask where the Taipei guide needs the model’s judgment. After items 2 and 3, choose one quickstart from item 4.
+Read the first one now. Keep the other two open while you work.
 
-1. [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents): first distinguish a workflow from an agent, and understand why you should start with the simplest approach.
-2. [LangGraph — Workflows and Agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents): see how fixed and dynamic routes become graphs.
-3. [OpenAI Agents SDK — Multi-agent orchestration](https://openai.github.io/openai-agents-python/multi_agent/): compare manager-as-tools with handoffs.
-4. Choose one Quickstart: [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) or [CrewAI](https://docs.crewai.com/); go deep on just one first.
-
-Third-party rankings can offer a candidate list, but they cannot prove a version, license, availability, or which option is “best.” Use official documentation and your own evals for those questions.
-
-<a id="-what-is-a-multi-agent-framework"></a>
-<a id="-what-is-an-agent-framework"></a>
-## <img class="course-symbol" src="../resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> What is an agent framework?
-
-For a single temperature lookup, stick with the code from C1. If you draft guides every day, a framework can save you from repeatedly writing the code to pause for approval and save progress. **Even one Agent can use a framework.**
-
-<a id="two-dimensions-to-clarify-first-workflow-vs-agent--single-vs-multi"></a>
-### Two dimensions to clarify first (workflow vs agent / single vs multi)
-
-<div align="center" markdown="1">
-
-| | **Workflow**: the program writes the route first | **Agent**: the model chooses the next step dynamically |
-|:---|:---|:---|
-| **One Agent** | A linear process or fixed branches | The tool loop you wrote in C1 |
-| **Multiple Agents** | Fixed roles and order | Dynamic handoffs, a supervisor, or debate |
-
-</div>
-
-You can combine both approaches. Let the model judge whether you have enough information, then use a branch in code (a conditional edge) to pick the next step. Every route must pause for approval before publishing.
-
-<a id="when-do-you-really-need-multi-agent-dont-force-it"></a>
-### When do you **really** need multi-agent? (Don't force it)
-
-Start with one Agent. Before you add more roles, ask yourself these questions.
-
-- Can you split up the work and describe what each role will deliver?
-- Which tools, permissions, or background information (context) does each role need? What confusion would you avoid by keeping them separate?
-- Which tasks can run at the same time? Who will combine and check the results?
-- When you test both setups on the same questions (an eval), do multiple Agents give more reliable results? Is the improvement worth the extra tokens, wait time, and debugging work?
-
-If you’re unsure what you’d gain by splitting up the work, give one Agent the tools and context it needs and limit how many times the loop can run. That’s usually easier to test. Adding more Agents won’t necessarily make the results more accurate or faster.
-
-<details markdown="1">
-<summary>Expand the evidence and constraints</summary>
-
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) recommends starting with the simplest workable approach; a framework can hide prompts and responses, so users still need to understand the underlying layer.
-- [Anthropic — Multi-agent Research System](https://www.anthropic.com/engineering/multi-agent-research-system) explains that multiple Agents suit research that goes in many directions at once. Its `90.2%` is a relative improvement on one set of research tests, not a rule for “90% of use cases.” That system used about `15×` the tokens of an ordinary chat, and this doesn’t apply to every task.
-- [Cognition — Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents) warns that when details are scattered among Agents, overall judgment can get worse. The article does not say that “90% of use cases should not use” them.
-- The completion time for parallel branches depends on the slowest branch, rate limits, retries, and final integration; it is not a fixed `1/N`.
-
-</details>
-
-### Five collaboration patterns
-
-**Supervisor** (a supervising Agent) is like a team lead: it breaks up work and combines answers. **Worker** (a working Agent) is like a team member: it receives only the data and tools needed to finish its own task.
-
-<div align="center" class="reader-table-picker" markdown="1">
-
-| Pattern | One-line shape | Good for | Watch first |
-|:---|:---|:---|:---|
-| **Routing / Handoff** | A decides, then passes work to B | Support triage and expert escalation | Handoff data and permissions |
-| **Sequential** | B starts only after A finishes | Processes with a fixed order | An earlier error propagates forward |
-| **Parallel** | Several pieces run at the same time | Independent searches or checks | The slowest branch and merge rules |
-| **Supervisor–Worker** | One supervisor assigns several workers | Breaking down and consolidating a large task | The supervisor may become a bottleneck |
-| **Debate / Peer Review** | Several roles critique one another | High-risk decisions and double-checking | More roles do not make facts true |
-
-</div>
-
-<details markdown="1">
-<summary>Expand patterns, papers, and the Claude Code comparison</summary>
-
-- Routing / Handoff: [OpenAI Agents SDK handoffs](https://openai.github.io/openai-agents-python/handoffs/) is the current official entry point. [OpenAI Swarm](https://github.com/openai/swarm) remains only for educational source reading; OpenAI recommends migrating production use to the Agents SDK.
-- Sequential / Supervisor–Worker: [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) can make nodes, edges, state, and checkpoints explicit.
-- Parallel: suitable for independent research directions; if tasks share substantial context or depend closely on one another, separating them can instead lose information.
-- Debate / Society: further reading includes the [AutoGen paper](https://arxiv.org/abs/2308.08155), [CAMEL](https://arxiv.org/abs/2303.17760), [ChatDev](https://arxiv.org/abs/2307.07924), and [Generative Agents](https://arxiv.org/abs/2304.03442). A paper shows that one design can be studied; it does not make that design your production default.
-- Want another assistant to check opening hours? A Claude Code subagent can look them up in its own conversation. Set its tools in a configuration file and let Claude Code assign the work. No Python needed. See [5.5 in B3](../resources/coding-agent-reference.en.md#track-b-start).
-
-</details>
-
-### Choose a tool by need
-
-<div align="center" class="reader-table-picker" markdown="1">
-
-| Your current situation | Look at first | Why |
-|:---|:---|:---|
-| A simple tool loop is already enough | Raw SDK / the C1 approach | Most transparent and easiest to debug |
-| You need branches, saved progress and a person’s approval | **LangGraph** | You arrange every step, so control is clear |
-| You want a quick role-based prototype | **CrewAI** | Agents, Tasks, and Crews are easy to start; Flows can also save progress and wait for a person |
-| You already use the OpenAI ecosystem and need handoffs and tracing | **OpenAI Agents SDK** | Look at Sandbox Agents when you need to work with files in a workspace |
-| A Python / .NET Microsoft team | **Microsoft Agent Framework** | Stable, with AutoGen and Semantic Kernel migration guides |
-
-</div>
-
-For the Ollama exercises, start with LangGraph or CrewAI. After adding tools, rerun the same tests. How much more context do the tools take up? Does the model pick the wrong tool more often? How long do you wait for a reply? Use those results to decide whether to switch frameworks.
-
-<details markdown="1">
-<summary>Expand advanced tool patterns</summary>
-
-- **Dynamic tool selection**: search or route to a small set of relevant tools first, then give them to the model. See [LlamaIndex tools](https://docs.llamaindex.ai/en/stable/module_guides/deploying/agents/tools/).
-- **Tool composition**: connect A's output directly to B's input, reducing unnecessary intermediate prose.
-- **Tool-augmented retrieval**: treat a retriever as a tool, then let the Agent decide the next step from the result; for the full method, go back to C2.
-
-These three approaches do not necessarily require a framework. A framework's value is writing less repeated code and retaining state and traces; a raw SDK can implement them too.
-
-</details>
+1. <a href="https://www.anthropic.com/engineering/building-effective-agents">Building Effective Agents</a> ⭐⭐⭐⭐⭐ — When a fixed workflow is enough, and when to let an agent decide.
+2. <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/Chapter4-Building-Classic-Agent-Paradigms.md">Hello-Agents, chapter 4</a> ⭐⭐⭐⭐⭐ — Start with section 4.3. Exercise 2 is exactly this.
+3. <a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents">LangGraph Workflows and Agents</a> ⭐⭐⭐⭐⭐ — How a workflow becomes a graph. Used in exercise 3.
 
 ## 🛠 Hands-on exercises
 
-Open a terminal in the project folder, where you can see `README.md` and `examples`. The commands are the same on Windows, macOS and Linux. Paste a whole block to run the offline tests.
+<a id="stage4-practice"></a>
+The files are in `examples/trip/en/C3`. Open a terminal with [your `.venv` turned on](../resources/setup-guide.en.md#stage-3), go to the folder that contains `examples`, and run these two lines.
 
-`uv` downloads Python 3.11 and gives each exercise its own environment. It leaves the `.venv` from C1 alone. The last line returns to the project folder, ready for the next block.
-
-Once the tests pass, follow that exercise’s README to try the local version (Ollama). Check the README’s spending limit before trying the cloud version (Anthropic).
-
-<a id="exercise-1-same-agent-two-frameworks"></a>
-### Exercise 1: One task, two frameworks
-
-**Start with a draft.** Use LangGraph and CrewAI to write a short guide from the same sample facts about Taipei. Run two offline tests first. One simulates a model asking a tool for facts. The other checks the task CrewAI assigns to its researcher. You’ll add approval in Exercise 3.
-
-```bash
-cd examples/stage-4/01-same-agent-two-frameworks
-uv run --python 3.11 --with-requirements requirements.txt python test.py
-uv run --python 3.11 --with-requirements requirements.txt python test_crewai.py
-cd ../../..
+```powershell
+cd examples/trip/en/C3
+python -m pip install -r requirements.txt
 ```
 
-Once you see `all pass` twice, [run both examples with local Ollama and compare their summaries](../examples/stage-4/01-same-agent-two-frameworks/README.en.md#local-comparison).
+### Exercise 1: Run it once and watch it follow the plan
 
-Budget: the local version has a `$0` API charge per run; the cloud version uses `$1 / $5` per million input / output tokens. If you run all five exercises once, this chapter's total is the sum of the five actual token costs.
+**① Try it without a model.** The plan and the draft are written in advance. At the end, type `y` or `n`. It says “saved”, but the demo keeps no file.
 
-<a id="exercise-2-multi-agent-role-assignment"></a>
-### Exercise 2: One researches, one writes, one reviews
-
-**Outcome** — The Researcher gathers facts, the Writer uses them to draft the text, and the Critic checks the facts and tone. You can explain what each hands off to the next. `all pass` means you’re done.
-
-```bash
-cd examples/stage-4/02-multi-agent-roles
-uv run --python 3.11 --with-requirements requirements.txt python test.py
-cd ../../..
+```powershell
+python demo.py
+python demo.py 2
 ```
 
-Budget: the local version has a `$0` API charge per run; the cloud version uses the same formula. More roles usually add prompts and calls, but there is no fixed multiplier, so record the actual tokens.
+The second time, the model adds a step called “Book tickets”. The program only knows “Look up” and “Check weather”, so it still does the same three steps.
 
-<a id="exercise-3-graph-based-workflow"></a>
-### Exercise 3: Pause the draft until you approve it
+**② Use a real model.** Open Ollama, then run this line.
 
-**Add an approval step.** Use LangGraph to decide whether to look up facts, then pause after drafting.
-
-The command below runs `test.py`. It simulates approval and rejection. If both tests pass, all you’ll see is `all pass`.
-
-To see `PUBLISHED` (approved) and `REJECTED` (declined), run `starter.py` separately with Ollama. The example supplies both decisions automatically. It won’t wait for your input or publish anything.
-
-```bash
-cd examples/stage-4/03-graph-workflow
-uv run --python 3.11 --with-requirements requirements.txt python test.py
-cd ../../..
+```powershell
+python starter.py
 ```
 
-Budget: the local version has a `$0` API charge per run; the cloud version is calculated from actual tokens. A checkpoint saves progress; it does not automatically lower model charges.
+It lists three steps, does them one by one and writes a draft. Then **the program ends**. Nothing has been sent yet.
 
-<a id="exercise-4-generated-code-actions-vs-json-tools"></a>
-### Exercise 4: Let it write code, or only use tools?
+**③ Answer it.** You can close the window first and come back later.
 
-With **CodeAct**, the model writes code to perform a task. This can help when the tools you have can’t do the job. Treat all model-generated code as untrusted. Run it only in a sandbox or another restricted environment. Never let it run unrestricted on the host.
-
-**Outcome**: compare constrained CodeAct with a JSON tool call on the same problem, and explain which route is easier to validate. `all pass` means you’re done.
-
-The offline test doesn’t need Docker. Running the local version does. If you’d rather not install it, pick another exercise for the self-check.
-
-```bash
-cd examples/stage-4/04-codeact-vs-json-tool
-uv run --python 3.11 --with-requirements requirements.txt python test.py
-cd ../../..
+```powershell
+python starter.py y
 ```
 
-Budget: the local version has a `$0` API charge per run; the cloud version is calculated from actual tokens. A sandbox, container, or managed execution environment may have additional charges.
+When you see “Sent”, open `outbox.txt` and find the message. Nothing goes to a real person here. Saving it to this file counts as sending.
 
-<a id="exercise-5-schema-validated-agent-output"></a>
-### Exercise 5: Reject an answer in the wrong format
+Run the same line again. It says no draft is waiting, and nothing is sent twice.
 
-The assistant returns an answer (`answer`), a confidence score (`confidence`) and sources (`sources`). A **type-safe** response uses the right kind of data for each field. The score must be a number. Pydantic also checks that it falls between 0 and 1.
+<a id="stage4-plan"></a>
+### Exercise 2: Write your own from an empty file
 
-**How can you tell the check works?** In [`test.py`](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/examples/stage-4/05-typed-agent/test.py), look for the case where `confidence` is `1.1`. If the test run ends with `all pass`, the program rejected that value as expected. You still need to check the answer against the sources.
+First copy your C2 program and the notices.
 
-```bash
-cd examples/stage-4/05-typed-agent
-uv run --python 3.11 --with-requirements requirements.txt python test.py
-cd ../../..
+```powershell
+cp ../C2/my_search.py .
+cp -r ../C2/notices .
 ```
 
-Budget: the local version has a `$0` API charge per run; the cloud version is calculated from actual tokens. Retries after schema-validation failure also incur token costs.
+If you did not keep it, use `cp ../C2/search.py my_search.py` for the first line.
+
+Add `my_plan.py`, and run `python my_plan.py` after each step.
+
+You do not need `my_agent.py` this time, and saving preferences can wait too. The steps are listed up front, so the model does not have to pick tools along the way. Keep both: use `my_agent.py` to ask whatever comes to mind, and this one when the steps are fixed and something gets sent at the end.
+
+**① Ask the model for steps only.**
+
+```python
+from openai import OpenAI
+
+QUESTION = "I want to go stargazing at Starlight Hall. Saturday or Sunday?"
+PLANNER = """You write the plan. Do not answer yet. One step per line, and only these two kinds of step:
+Look up: a short question about one hall
+Check weather: Saturday or Sunday
+
+For example, the plan for "Is Saturday or Sunday better for photos at Moonriver Hall?" is:
+Look up: When can I take photos at Moonriver Hall?
+Check weather: Saturday
+Check weather: Sunday"""
+
+client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
+
+
+def ask(rules, text):
+    reply = client.chat.completions.create(
+        model="qwen2.5:3b",
+        temperature=0,
+        messages=[{"role": "system", "content": rules}, {"role": "user", "content": text}],
+    )
+    return reply.choices[0].message.content
+
+
+def make_plan(question):
+    lines = [line.strip() for line in ask(PLANNER, question).splitlines()]
+    return [line for line in lines if line.startswith(("Look up: ", "Check weather: "))][:5]
+
+
+print(make_plan(QUESTION))
+```
+
+It prints three steps: one notice, Saturday, Sunday.
+
+- **`PLANNER`**　Says there are only two kinds of step, then gives an example. Without an example, a small model often invents its own steps.
+- **`startswith`**　Drops any line it does not know. The model may list anything, but the program does not have to do it.
+- **`[:5]`**　Keeps 5 steps at most, so it cannot go on forever.
+
+**② Do the steps one by one.** Delete the last `print` line and add this.
+
+```python
+from my_search import search
+
+RAIN = {"Saturday": 80, "Sunday": 10}  # made-up chance of rain
+
+
+def do(step):
+    kind, what = step.split(": ", 1)
+    if kind == "Look up":
+        return search(what, top=1)[0]
+    if what not in RAIN:
+        return f"{what}: no weather for this day"
+    return f"{what}: rain is {'likely' if RAIN[what] >= 50 else 'unlikely'}, {RAIN[what]}% chance"
+
+
+if __name__ == "__main__":
+    notes = []
+    for step in make_plan(QUESTION):
+        print("Plan:", step)
+        notes.append(do(step))
+        print("Found:", notes[-1])
+```
+
+All three steps are done, with none missing. **The model does not decide here.** The program simply follows the plan. Looking up a notice still uses Ollama.
+
+Why write “rain is likely”? With bare numbers, a small model sometimes reads them the wrong way round. Plain words are harder to misread.
+
+**③ When everything is found, ask for a draft.** Paste this above `if __name__`.
+
+```python
+WRITER = "Write a message inviting a friend, three sentences at most. Pick the better day from what was found. Say which day, where, and why that day. Only write what is in the findings."
+
+
+def write(notes):
+    return ask(WRITER, f"Question: {QUESTION}\n\nWhat was found:\n" + "\n".join(notes)).strip()
+
+
+def send(draft):
+    with open("outbox.txt", "a", encoding="utf-8") as file:
+        file.write(draft + "\n---\n")
+```
+
+**④ Ask you, then send.** Add these at the very end. Keep the spaces: `draft` is level with `for`.
+
+```python
+    draft = write(notes)
+    print("Draft:", draft)
+    if input("Send it? (y/n) ").strip().lower() == "y":
+        send(draft)
+        print("Sent, saved in outbox.txt")
+    else:
+        print("OK, not sent")
+```
+
+Delete the `outbox.txt` left from exercise 1. Run it twice, answer `n` once and `y` once, then open the file. There is only one message.
+
+Your program runs `send`. The model cannot send anything by itself. **For things you cannot undo, let the program decide.** Asking the model nicely in the rules is not enough.
+
+Stuck? Compare with `plan.py`. It has a few extra parameters so the tests can swap the model, and does the same work.
+
+<a id="stage4-graph"></a>
+<a id="-what-is-a-multi-agent-framework"></a>
+<a id="-what-is-an-agent-framework"></a>
+### Exercise 3: Switch to LangGraph and answer tomorrow
+
+Exercise 2 has a problem. If you close the window while it waits for your answer, everything it found and wrote is gone.
+
+You could save progress yourself, but you would write it again for every workflow. A **framework** has done this already. Here you use LangGraph, which is free and widely used.
+
+Add `my_graph.py`.
+
+**① Connect the steps first.** They reuse what you wrote in exercise 2.
+
+```python
+from typing import TypedDict
+
+from langgraph.graph import END, START, StateGraph
+
+from my_plan import QUESTION, do, make_plan, send, write
+
+
+class State(TypedDict):
+    plan: list
+    notes: list
+    draft: str
+
+
+def plan_node(state):
+    steps = make_plan(QUESTION)
+    print("Plan:", steps)
+    return {"plan": steps, "notes": []}
+
+
+def work_node(state):
+    step = state["plan"][len(state["notes"])]
+    print("Doing this step:", step)
+    return {"notes": state["notes"] + [do(step)]}
+
+
+def write_node(state):
+    draft = write(state["notes"])
+    print("Draft:", draft)
+    return {"draft": draft}
+
+
+def where_next(state):
+    return "work" if len(state["notes"]) < len(state["plan"]) else "write"
+
+
+graph = StateGraph(State)
+graph.add_node("plan", plan_node)
+graph.add_node("work", work_node)
+graph.add_node("write", write_node)
+graph.add_edge(START, "plan")
+graph.add_conditional_edges("plan", where_next, ["work", "write"])
+graph.add_conditional_edges("work", where_next, ["work", "write"])
+
+graph.add_edge("write", END)
+app = graph.compile()
+app.invoke({"notes": []})
+```
+
+- **`State`**　Names the three things to remember.
+- **Each `_node`**　Reads the state, does one thing, and returns what changed.
+- **`add_edge`**　After this node, always go to that one.
+- **`add_conditional_edges`**　Asks `where_next` first. If steps remain, it does another. If not, it writes the draft.
+- **`compile()` and `invoke(…)`**　Turn the graph into something you can run, then run it from the start. Nothing has been found yet, so `notes` is empty.
+
+Run `python my_graph.py`. You see the plan, each step and the draft. It does not ask you anything yet.
+
+**② Save progress, and make it stop and ask.** Delete the last three lines, starting at `graph.add_edge("write", END)`, and put this in their place.
+
+```python
+import sqlite3
+import sys
+
+from langgraph.checkpoint.sqlite import SqliteSaver
+from langgraph.types import Command, interrupt
+
+
+def approve_node(state):
+    if interrupt("Send it?").lower() == "y":
+        send(state["draft"])
+        print("Sent, saved in outbox.txt")
+    else:
+        print("OK, not sent")
+
+
+graph.add_node("approve", approve_node)
+graph.add_edge("write", "approve")
+graph.add_edge("approve", END)
+
+saver = SqliteSaver(sqlite3.connect("my_progress.db", check_same_thread=False))
+app = graph.compile(checkpointer=saver)
+trip = {"configurable": {"thread_id": "stars"}}
+
+if len(sys.argv) > 1:
+    if app.get_state(trip).next == ("approve",):
+        app.invoke(Command(resume=sys.argv[1]), trip)
+    else:
+        print("No draft is waiting. Run python my_graph.py first")
+else:
+    app.invoke({"notes": []}, trip)
+    print("Stopped here, waiting for you")
+```
+
+- **`interrupt`**　Stops here and waits for you. This is human-in-the-loop. Your `y` or `n` is the value it gets later.
+- **`SqliteSaver`**　Saves the state to `my_progress.db` after every node. Each saved copy is a checkpoint.
+- **`thread_id`**　Gives this trip a name, so it can find the same progress next time.
+- **`sys.argv`**　What you type after the file name, such as the `y` in `python my_graph.py y`.
+- **`Command(resume=…)`**　Hands your answer to the node that stopped.
+- **`get_state(trip).next`**　Shows where it stopped. Your answer counts only if that is `approve`, so a draft you have not seen is never sent.
+
+**③ Stop, close it, and carry on.**
+
+```powershell
+python my_graph.py
+```
+
+When you see the draft, close the terminal. Open it again, go back to the same folder, and answer.
+
+```powershell
+python my_graph.py y
+```
+
+It does not plan or look things up again. It sends the draft from before. Answer once more and nothing is printed, because no draft is waiting.
+
+**What does the framework save you?** You did not change a line of `make_plan`, `do` or `write`. It takes care of the order, the progress and the pause. For three steps and an answer on the spot, exercise 2 is enough.
+
+The finished version is `starter.py`. It checks one more thing: with an empty plan, it writes no draft.
 
 <details markdown="1">
-<summary>Expand both versions and debugging entry points</summary>
+<summary>Something looks different? Check these first</summary>
 
-Every folder has a trilingual README, `starter.py`, `starter_anthropic.py`, `test.py`, and `test_anthropic.py`. Install its requirements first and then run the mock test; after it succeeds, follow the README to start a real model:
-
-1. [Exercise 1 README](../examples/stage-4/01-same-agent-two-frameworks/README.en.md)
-2. [Exercise 2 README](../examples/stage-4/02-multi-agent-roles/README.en.md)
-3. [Exercise 3 README](../examples/stage-4/03-graph-workflow/README.en.md)
-4. [Exercise 4 README](../examples/stage-4/04-codeact-vs-json-tool/README.en.md)
-5. [Exercise 5 README](../examples/stage-4/05-typed-agent/README.en.md)
-
-Can’t find `uv`? Install it with the [setup guide](../resources/setup-guide.en.md#install-python), then close the terminal and open it again.
+- **`No module named 'my_search'`**　Your terminal is not in `examples/trip/en/C3`, or you have not copied the file yet.
+- **`No module named 'langgraph'`**　Your `.venv` is not active, or the packages are not installed.
+- **cmd does not know `cp`**　Copy the files in File Explorer instead.
+- **The plan is empty, `[]`**　The model did not follow the format. In `PLANNER`, check that each step has a colon and a space after it.
+- **The draft gives an odd reason**　Small models do this. Run `python my_plan.py` and check its “Found” lines first, then the draft.
+- **`Expected node …` or `KeyError: 'draft'`**　The names a node returns must match the ones in `State`.
+- **`IndentationError`**　Copy ④ in exercise 2 with its leading spaces.
+- **You want to start over**　Delete `my_progress.db` and `outbox.txt`.
+- **`Connection error`**　Ollama is not running.
+- **Still stuck**　See the [README](../examples/trip/C3/README.en.md) for C3.
 
 </details>
 
+<details markdown="1">
+<summary>Want to try a cloud model? (Anthropic, set aside <code>$0.01</code>)</summary>
+
+Set `ANTHROPIC_API_KEY` as shown in the [key example](../examples/README.en.md#cloud-key), then run these two lines. Finding the notices still uses Ollama, so open it first.
+
+```powershell
+python starter_anthropic.py
+python starter_anthropic.py y
+```
+
+Your question and the pieces it finds go to Anthropic. Leave out anything private.
+
+To check the code first, run `python test.py` and `python test_anthropic.py`. They need no model and no key. `all pass` means it is fine.
+
+</details>
+
+<a id="stage4-debug"></a>
+## 🩺 Odd result? Read the plan first
+
+- **A step is missing**　Add that kind of step to the example in `PLANNER`.
+- **There is an extra step, or the wrong hall**　The model sometimes copies the example. In our test we asked “Is Saturday good for Moonriver Hall?”, and it listed the photos from the example. Print the plan and read it before the program acts.
+- **The plan is right, the findings are wrong**　The problem is in `do`, not in the model.
+- **The findings are right, but the draft leaves out the time**　This is common. On the next page, it checks the draft and rewrites it.
+
 <a id="-recommended-mini-project-a-human-checked-research-summary-workflow"></a>
+<a id="-recommended-mini-project-a-taipei-travel-guide-with-approval-before-publication"></a>
+## 🎒 Recommended mini-project: your own three steps
 
-## 🎒 Recommended mini-project: a Taipei travel guide with approval before publication
+Pick something you do often in roughly the same steps, such as “see what is in the fridge → find a recipe → write a shopping list”, or “check the calendar → find a free slot → write an invitation”.
 
-Write a short Taipei guide using the sample data and cite the sources. Try one assistant first, then split research and writing between two assistants. Can you trace every sentence back to its source?
+1. Change the two kinds of step and the example in `PLANNER`.
+2. In `do`, write what each kind of step does. Made-up data is fine at first.
+3. Stop and ask before the last step, then save the result to a file.
 
-**Check the result.** A rejection must block publication. Only approval lets it proceed. Exercise 3 keeps checkpoints in memory. To resume after closing the program, save progress to a file or database.
+**First, decide which steps cannot be undone.** Sending mail, paying and deleting files all come after your approval. Steps that look things up may read, but not change anything.
 
-**Set permissions first.** Let the research helper read only the chosen sources. The program only enables publishing after a person checks the content and destination. Read [Agent Safety Basics](../resources/agent-security.en.md), then test whether the simulated workflow waits for approval in C4.
+<a id="exercise-1-one-task-two-frameworks"></a>
+<a id="exercise-2-one-researches-one-writes-one-reviews"></a>
+<a id="exercise-3-pause-the-draft-until-you-approve-it"></a>
+<a id="exercise-4-let-it-write-code-or-only-use-tools"></a>
+<a id="exercise-5-reject-an-answer-in-the-wrong-format"></a>
+## 🔎 Want more practice? Pick just one
+
+All optional. Each has its own guide and tests that need no model.
+
+<a id="exercise-1-same-agent-two-frameworks"></a>
+<a id="exercise-2-multi-agent-role-assignment"></a>
+<a id="exercise-3-graph-based-workflow"></a>
+<a id="exercise-4-generated-code-actions-vs-json-tools"></a>
+<a id="exercise-5-schema-validated-agent-output"></a>
+<table align="center">
+<thead><tr><th scope="col">You may wonder</th><th scope="col">Exercise</th></tr></thead>
+<tbody>
+<tr><th scope="row">How different is another framework?</th><td><a href="../examples/stage-4/01-same-agent-two-frameworks/README.en.md">The same introduction with LangGraph and with CrewAI</a></td></tr>
+<tr><th scope="row">Do three assistants do better?</th><td><a href="../examples/stage-4/02-multi-agent-roles/README.en.md">One researches, one writes, one reviews</a></td></tr>
+<tr><th scope="row">How do I draw a fork in the road?</th><td><a href="../examples/stage-4/03-graph-workflow/README.en.md">Decide whether to look things up, then wait for approval</a></td></tr>
+<tr><th scope="row">What if it writes code directly?</th><td><a href="../examples/stage-4/04-codeact-vs-json-tool/README.en.md">Code (CodeAct) compared with tools</a>. The local version needs Docker, so it runs in isolation</td></tr>
+<tr><th scope="row">How do I stop answers in the wrong format?</th><td><a href="../examples/stage-4/05-typed-agent/README.en.md">Check every field with Pydantic</a></td></tr>
+</tbody>
+</table>
+
+<a id="-entry-conditions"></a>
+<a id="-first-separate-loop-graph-and-framework"></a>
+<a id="-one-worker-or-shared-work-use-this-choice-map"></a>
+<a id="choose-a-tool-by-need"></a>
+<a id="five-collaboration-patterns"></a>
+<a id="what-is-an-agent-framework"></a>
+## 📖 Want to know more?
+
+<a id="two-dimensions-to-clarify-first-workflow-vs-agent--single-vs-multi"></a>
+<a id="when-do-you-really-need-multi-agent-dont-force-it"></a>
+<table align="center">
+<thead><tr><th scope="col">What happened</th><th scope="col">Read next</th></tr></thead>
+<tbody>
+<tr><th scope="row">You want several assistants to share the work<br>(Multi-Agent)</th><td>Let one finish it first. If it really cannot, see <a href="../resources/agent-build-reference.en.md#agent-patterns">one agent or several?</a></td></tr>
+<tr><th scope="row">You are not sure which framework to pick</th><td><a href="../resources/agent-build-reference.en.md#agent-frameworks">19 projects compared</a></td></tr>
+<tr><th scope="row">You want another LangGraph example</th><td><a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph">Hugging Face: sorting mail</a></td></tr>
+<tr><th scope="row">You want to compare four frameworks</th><td><a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter6/Chapter6-Framework-Development-Practice.md">Hello-Agents, chapter 6</a>. LangGraph is in section 6.5</td></tr>
+<tr><th scope="row">You want ready-made assistants to split the work</th><td><a href="../resources/coding-agent-reference.en.md#track-b-start">How to hand work to a subagent (B3 reference page)</a></td></tr>
+</tbody>
+</table>
 
 ## 🎯 Curated projects
 
-What makes Exercise 3 return `REJECTED`? Try tracing a different decision. Find `route_email` in [Hugging Face’s email example](https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph) and see where spam goes.
+> Stars show our reading advice for this chapter, not GitHub stars. Start with five stars.
 
-To change a rule yourself, explore [LangGraph](https://github.com/langchain-ai/langgraph) ⭐⭐⭐⭐⭐. Stars indicate reading priority.
-
-<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Selected projects and learning resources" data-stage-projects="true">
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Curated projects and learning resources" data-stage-projects="true">
 <table align="center">
-  <thead>
-    <tr>
-      <th scope="col">Category</th>
-      <th scope="col">Project</th>
-      <th scope="col">Rating</th>
-      <th scope="col">Who it suits</th>
-      <th scope="col">Status, license, and limits</th>
-    </tr>
-  </thead>
+  <thead><tr><th scope="col">Category</th><th scope="col">Project</th><th scope="col">Recommendation</th><th scope="col">Start here</th><th scope="col">Status / license</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Production orchestration</th><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Those who need state, checkpoints, HITL, and replayable workflows.</td><td>Maintained; MIT. A low-level runtime that requires more design work from you.</td></tr>
-    <tr><td><a href="https://github.com/microsoft/semantic-kernel">Microsoft Semantic Kernel</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Existing .NET / Java / Python Microsoft stacks.</td><td>Maintained; MIT. Microsoft also provides guidance for migrating to Agent Framework.</td></tr>
-    <tr><td><a href="https://github.com/agno-agi/agno">Agno</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Those who want to manage Agents, Teams, and Workflows with AgentOS.</td><td>Maintained; Apache-2.0. Its platform scope is broad; confirm you really need the whole stack first.</td></tr>
-    <tr><td><a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>New Python / .NET Microsoft Agent projects.</td><td>Python 1.x stable; MIT. Official AutoGen and Semantic Kernel migration paths are available.</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Workflows</th><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Finish exercise 3, then read the official overview.</td><td>MIT</td></tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>If you use .NET or Microsoft tools.</td><td>MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Rapid prototyping / multi-agent</th><td><a href="https://github.com/crewAIInc/crewAI">CrewAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Quick researcher → writer → reviewer role workflows.</td><td>Maintained; MIT. Flows support persistence, resume, and human feedback.</td></tr>
-    <tr><td><a href="https://github.com/microsoft/autogen">Microsoft AutoGen</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Reviewing or migrating existing multi-agent projects.</td><td>Archived. Security updates have ended. The docs use CC-BY-4.0 (LICENSE) and the code uses MIT (LICENSE-CODE). See the migration guide for projects using <code>autogen-agentchat</code> 0.7.x.</td></tr>
-    <tr><td><a href="https://github.com/openai/openai-agents-python">OpenAI Agents SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Those already in the OpenAI ecosystem who need handoffs, guardrails, and tracing.</td><td>Maintained, MIT. The SDK docs dropped the beta label for Sandbox Agents. Isolation depends on the backend and its configuration.</td></tr>
-    <tr><td><a href="https://github.com/langchain-ai/deepagents">Deep Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Those who need a full harness for planning, filesystem access, subagents, memory, and permissions.</td><td>Maintained; MIT. Built on LangGraph; it may be too heavy for a simple Agent.</td></tr>
-    <tr><td><a href="https://github.com/openai/swarm">OpenAI Swarm</a> (education)</td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Those who want to read small source code to understand Agents and handoffs.</td><td>Frozen / historical educational use; MIT. Superseded by the Agents SDK; do not use it for new production projects.</td></tr>
-    <tr><td><a href="https://github.com/strands-agents/harness-sdk">Strands Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>AWS / Bedrock teams, or those needing Python / TypeScript SDKs.</td><td>Maintained; Apache-2.0. The canonical repository moved from the old <code>sdk-python</code> to <code>harness-sdk</code>.</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Sharing work</th><td><a href="https://github.com/openai/openai-agents-python">OpenAI Agents SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>To see how assistants hand work over.</td><td>MIT</td></tr>
+    <tr><td><a href="https://github.com/crewAIInc/crewAI">CrewAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>To set up a researcher, a writer and a reviewer quickly.</td><td>MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Special paths</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Those comparing CodeAct and tool calling, or using the Hugging Face ecosystem.</td><td>Maintained; Apache-2.0. Model-generated code must run in isolation.</td></tr>
-    <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>You want typed dependencies and automatic validation of structured output.</td><td>Maintained, MIT. If the city field only requires text, “Kaohsiung” passes schema validation even when you asked about Taipei. Check the content too.</td></tr>
-    <tr><td><a href="https://github.com/letta-ai/letta-code">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Long sessions, cross-day memory, and persona-stable assistants.</td><td>Active source in <code>letta-code</code>, Apache-2.0. The V1 API server is retired. See C2 for memory design.</td></tr>
-    <tr><td><a href="https://github.com/vercel/eve">Vercel Eve</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>TypeScript / Vercel teams that need durable workflows, sandboxes, and approvals.</td><td>Apache-2.0. Public Preview began in 2026-06. Version 1.0 became generally available on 2026-11-17. Check the upgrade guide for older projects.</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Specialized</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Document-heavy, retrieval, and knowledge workflows.</td><td>Maintained; MIT. Stronger at finding data than at arranging steps, so two stars fewer than in C2.</td></tr>
-    <tr><td><a href="https://github.com/agentscope-ai/agentscope">AgentScope</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Researching multi-agent systems and needing visualization and studio tools.</td><td>Maintained; Apache-2.0. Check community, deployment, and language needs first.</td></tr>
-    <tr><td><a href="https://github.com/langchain-ai/langchain">LangChain</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Those who need high-level building blocks for models, retrieval, tools, and middleware.</td><td>Maintained; MIT. Complex orchestration can move down to LangGraph.</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Infrastructure</th><td><a href="https://github.com/maximhq/bifrost">Bifrost</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Those who want to self-host a gateway, connect multiple providers through one interface, and practise routing, fallback, and load balancing.</td><td>Maintained; Apache-2.0. It is infrastructure rather than an Agent framework; adaptive load balancing, clustering, and some guardrails are enterprise features.</td></tr>
-    <tr><td><a href="https://github.com/BerriAI/litellm">LiteLLM</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>Those who want a Python SDK or OpenAI-compatible proxy for switching among providers.</td><td>Maintained. The root LICENSE specifies a separate license for <code>litellm/enterprise/</code> and MIT for the rest.</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Other styles</th><td><a href="https://github.com/huggingface/smolagents">Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>To let the model work by writing code. Run it in isolation.</td><td>Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>To check the format of every field. You still check whether it is true.</td><td>MIT</td></tr>
   </tbody>
 </table>
 </div>
 
-<small>Frameworks, releases and licenses checked on 2026-12-16 UTC, including Bifrost and AutoGen.</small>
+<small>Project status and licenses checked on 2026-12-16 UTC.</small>
 
 <a id="-self-check-before-stage-5"></a>
-## ✅ Self-check before you move on
+<a id="-self-check-before-you-move-on"></a>
+## ✅ Self-check before you go on
 
-- [ ] I can distinguish an Agent Loop, an Agent framework, a Workflow Graph, and a multi-agent system instead of treating them as the same thing.
-- [ ] I can compare one assistant with two on the same guide and explain whether splitting the work helped.
-- [ ] I know what to record (State), where to save progress (Checkpoint), who takes over (Handoff) and when to ask a person (HITL).
-- [ ] I have run the offline tests for all five exercises and completed the local version of at least one.
-- [ ] I know to isolate code generated by CodeAct. Even type-safe output can list the wrong opening hours.
+- [ ] I can say which steps the model does and which my program does.
+- [ ] My `my_plan.py` lists three steps and misses none.
+- [ ] Answering `n` sends nothing, and answering `y` sends one message.
+- [ ] After I close the window and open it again, `my_graph.py` carries on.
+- [ ] I know when the exercise 2 version is enough.
 
-Who decides what happens next? If you’re unsure, revisit the diagram. You can skip rereading the 19-row table.
+Look at your draft again. Does it say “7 pm”? In our test it left the time out, so your friend would not know when to meet.
 
-Who checks the workflow? When should it stop retrying? Before C4, take both shared lessons. First [set limits](harness-and-loop.en.md), then [get a second assistant to check the work](review-and-trim.en.md).
-
-<details markdown="1">
-<summary>💡 Want to go another way?</summary>
-
-- To split up research with a ready-made assistant (optional), see [5.5 in B3](../resources/coding-agent-reference.en.md#track-b-start).
-- To learn about long-term memory, go back to [C2](06-memory-rag.en.md).
-- To put multi-agent systems into production and add evals and observability, go to [C4](07-multi-agent-production.en.md).
-- To see more frontier harnesses, dynamic workflows, and failure research, read the optional [Advanced design](07.5-advanced-agentic-concepts.en.md) page.
-- To let an Agent operate a browser, computer, or sandbox, go to the [optional chapter](08-agent-interfaces.en.md).
-
-</details>
+Tracks B and C share the next two pages. First, teach it to [check its own work and try again](harness-and-loop.en.md). Then [ask another assistant to look for mistakes](review-and-trim.en.md), and go on to C4.

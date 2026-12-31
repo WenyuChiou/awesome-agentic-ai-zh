@@ -21,9 +21,9 @@
 
 **One-line summary**: **route → depth, not reinvent**. Every exercise folder includes a visible route back to its Stage resources or to suitable deeper material.
 
-**Existing examples of this pattern** (verified 2026-12-22):
+**Existing examples of this pattern** (verified 2026-12-30):
 
-- The example READMEs for C1–C4 (`examples/stage-3`, `4`, `6`, `7`) include visible learning resources and a route back to their chapter
+- C1–C4 build one weekend trip assistant (`examples/trip/C1`–`C4`), by hand first and then with a framework. The older folders (`examples/stage-3`, `4`, `6`, `7`) are optional. Every README has visible learning resources and a route back to its chapter
 - Main README and both locale mirrors state the roadmap position near the purpose section
 - Track B (`tracks/cli/`, `stages/05`) has no local/cloud SDK starter on purpose: its exercises use the model-free `examples/dinner/` kit with any coding agent. `examples/ledger/` and `examples/shopping-list/` are optional second projects
 
@@ -33,8 +33,9 @@
 |---|---|---|
 | **`gemma4:e4b`** | Stage 1 + 2 (plain chat, prompt engineering) | Effective 4B params; the official Ollama tag page showed a 9.5 GB download on 2026-12-16. **The `:e4b` tag matters** — NOT `gemma3n:e4b`, NOT `gemma3:4b`, NOT `gemma4:latest`. |
 | **`gemma4:e2b`** | Smaller Stage 1+2 alternative | The official Ollama tag page showed a 7.2 GB download on 2026-08-30; actual memory needs vary by runtime and hardware, so do not promise it runs on every 4 GB machine. |
-| **`qwen2.5:3b`** | C1–C3 (files `stages/03`, `06`, `04`): tool use / agent / ReAct | 1.9 GB, **reliable tool-use support** (OpenAI function-calling format), default for the current function-calling exercises |
-| **`qwen3.5:4b`** | C4 (stages/07): debate / eval / observability / streaming / deploy mechanics | The official Ollama tag page showed a 4.0 GB download on 2026-12-16. These exercises do not depend on function calling; this row does not replace the C1–C3 tool-use default. |
+| **`qwen2.5:3b`** | The C1–C4 trip assistant (`examples/trip`), plus the optional tool-use exercises in `examples/stage-3`, `4`, `6` | 1.9 GB, **reliable tool-use support** (OpenAI function-calling format), default for the current function-calling exercises |
+| **`qwen3-embedding:0.6b`** | C2–C4: find the right notice by meaning | About 639 MB. The cloud versions of C2–C4 use it too, because Anthropic has no embedding API. |
+| **`qwen3.5:4b`** | Optional C4 exercises (`examples/stage-7`): debate / eval / observability / streaming / deploy mechanics | The official Ollama tag page showed a 4.0 GB download on 2026-12-16. These exercises do not depend on function calling; this row does not replace the tool-use default above. |
 | **`llama3.2:3b`** | `qwen2.5:3b` alternative for tool use | 2.0 GB, similar capability |
 | **`mistral-nemo:12b`** | Higher-quality local fallback | 7.1 GB, closer-to-cloud quality |
 
@@ -52,7 +53,7 @@ If unsure, ask the user to run `ollama list` and verify.
 |---|---|---|
 | **`claude-fable-5-2`** | Highest widely released Claude tier; 1M context, 128K max output, and stronger long-running agentic work | $8 input / $40 output; $0.20 cache read; fast mode $16 input / $80 output |
 | **`claude-mythos-5-2`** | Same model as Fable 5.2, with access limited to vetted cybersecurity and life-science users | $8 input / $40 output; $0.20 cache read; fast mode $16 input / $80 output |
-| **`claude-haiku-5-5`** | Current small-model tier for scoped tasks; 1M context / 128K output. Stage 1 exercises 1 and 3 use 5.5; other exercises retain Haiku 4.5 compatibility defaults pending parameter, thinking-block, and token-budget migration | Prompts ≤100K: $0.10 input / $0.50 output; >100K: $0.50 / $2.50 |
+| **`claude-haiku-5-5`** | Current small-model tier for scoped tasks; 1M context / 128K output. Stage 1 exercises 1 and 3 and the C1–C4 trip assistant use 5.5; other exercises retain Haiku 4.5 compatibility defaults pending parameter, thinking-block, and token-budget migration | Prompts ≤100K: $0.10 input / $0.50 output; >100K: $0.50 / $2.50 |
 | **`claude-haiku-4-5`** | Existing exercise compatibility baseline, not the latest or cheapest Haiku | $1 input / $5 output |
 | **`claude-sonnet-5-6`** | Production default for new work; review the [Sonnet 5.6 migration guide](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide) before changing existing tool-calling examples | $2 input / $10 output; $0.10 cache read |
 | **`claude-opus-5-6`** | Current Opus-class default for most workloads; use Fable 5.2 when evals still fall short. [Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) requires 30-day retention unless the organization qualifies for zero data retention | $4 input / $20 output; $0.20 cache read |
@@ -101,7 +102,7 @@ If unsure, ask the user to run `ollama list` and verify.
 - A separate reviewer reads the final stable staged diff. Any later edit invalidates that review fingerprint.
 - Agent boundaries do not create commit boundaries. Stage explicit paths only, run the required gates, and commit the accepted integrated result.
 
-## Current curriculum contract (verified 2026-12-22)
+## Current curriculum contract (verified 2026-12-30)
 
 | Component | Status |
 |---|---|
@@ -109,7 +110,7 @@ If unsure, ask the user to run `ollama list` and verify.
 | Reader path | In the Markdown, enrolled pages keep goals, bold core terms, required reading, rated projects/resources, exercise outcomes, and completion checks outside closed `<details>`; setup, long code, alternatives, and troubleshooting may go inside. The site build then opens the first section and shows one row for each later title, with the names of its first exercises. In Stages 0–3, which every track shares, core terms and hands-on exercises start open too. The README keeps every title, its one-line summary, and the table of shared chapters outside the `readme-fold` rows. |
 | Examples | Model-backed teaching folders keep a free local version (Ollama), an optional cloud version (Anthropic), budget guidance, and offline behavior tests unless the exercise is deliberately model-free. |
 | Track B (`tracks/cli`, `stages/05`) | One dinner page runs through B1–B5: plan, rules, tools, workflow, then the shared chapter and the finish. B3 (`stages/05`) separates tools that read from tools that act. The comparison of five mainstream assistants and the 5.1–5.8 reference entrances moved to `resources/coding-agent-reference`; the tool-calling tutor remains the installable meta-example. Git, pull requests and CI are optional in `tracks/cli/shopping-list-lab` and `tracks/cli/github-lab`. |
-| C2 (`stages/06`) | The reader path, advanced RAG/Memory pages, isolated collections, chunk-overlap guard, persistent memory, and offline behavior tests are present. Live model output quality is not claimed. |
-| C4 (`stages/07`) | The main order is Eval → Observability → Approval/Recovery → Deploy; Multi-Agent remains optional. Six example folders cover the production mechanics. |
-| Automated checks | On 2026-12-30, 94 `scripts/test_*.py` modules collect 2,912 tests. Counts are a dated observation; CI and `pytest --collect-only` are the current source of truth. |
+| Track C (`stages/03`, `06`, `04`, `07`) | One weekend trip assistant runs through C1–C4: check the weather, look things up and remember preferences, plan first and ask before sending, then test it and survive an interruption. Each page has three exercises. English and Simplified Chinese have their own copy of the kit. Live model output quality is not claimed. |
+| Track C look-up page (`resources/agent-build-reference`) | Framework and coordination choices, hosted services, the full release checklist, Eval Case fields, how to read leaderboards, and easily confused terms. The four pages link to it instead of teaching them again. |
+| Automated checks | On 2026-12-31, 95 `scripts/test_*.py` modules collect 2,996 tests. Counts are a dated observation; CI and `pytest --collect-only` are the current source of truth. |
 | Merge gate | `Required / pr-gate` is the stable required check. A green machine gate does not replace maintainer review. |

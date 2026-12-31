@@ -6,7 +6,7 @@
 
 **Streaming** lets you read the first words before the full answer is ready. **Prompt caching** lets a service reuse work on an identical opening passage, such as a long set of instructions.
 
-Pairs with Option B in [C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md). Streaming and caching are experience and cost techniques; they do not replace Approval, Checkpoint, or Recovery.
+An optional exercise in [C4 — Go live](../../../stages/07-multi-agent-production.en.md). Streaming and caching are experience and cost techniques; they do not replace Approval, Checkpoint, or Recovery.
 
 ## 🎯 Learning goals
 

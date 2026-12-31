@@ -1,382 +1,529 @@
-# C3 — 排流程：Workflow Graph 與 Agent 框架
+# C3 — 去看星星，週六還是週日好？教助手先列步驟
 
 > **繁體中文** | [简体中文](./04-agent-frameworks.zh-Hans.md) | [English](./04-agent-frameworks.en.md)
 
 <a id="stage-4--workflow-graph-與-agent-框架"></a>
+<a id="c3--排流程workflow-graph-與-agent-框架"></a>
 
 > [← C2 查資料、記偏好](06-memory-rag.md) · **路線 C · 自己做 Agent** · [下一站：B、C 共用](harness-and-loop.md)
 
-在 C1，助手會查台北的氣溫。在 C2，它會查景點的開館時間。現在把兩件事接起來，請它寫一篇台北旅遊簡介。
-
-假設景點的地址查到了，開放時間卻還沒查到。助手該繼續找，還是可以動筆了？寫完後，誰能決定要不要發布？
-
-先把步驟畫出來。助手可以判斷還缺什麼資料，程式則要等你同意才能發布。
-
 <!-- freshness: canonical=stages/04-agent-frameworks.md; verified_on=2026-12-16; scope=frameworks,releases,maintenance,licenses,security; max_age_days=90 -->
+
+C2 最後那一題，助手翻了公告，卻忘了查天氣。要做的事一多，它邊想邊做，就容易漏掉。
+
+這一站請它**先把步驟列出來，程式再一步一步照著做**。最後寫好約朋友的訊息，停下來問你要不要送出。
+
+```text
+你問：想去星光館看星星，週六還是週日好？
+計畫 1　翻公告：星光館看星星
+計畫 2　查天氣：週六
+計畫 3　查天氣：週日
+做完 1　星光館參觀公告｜屋頂星空台
+做完 2　週六：很可能下雨，降雨機率 80%
+做完 3　週日：不太會下雨，降雨機率 10%
+草稿：我想週日去星光館看星星，因為週日的降雨機率只有10%……
+停在這裡等你
+同意就執行 python starter.py y，不要就換成 n
+```
+
+先自己手寫，再換成現成的框架，看看它幫你省下什麼。[直接開始做](#stage4-practice)也可以。
+
+<a id="-先看一張選擇地圖"></a>
 
 ## 📌 學習目標
 
-- 畫出查資料、寫草稿和等人確認的順序。
-- 判斷哪些步驟用幾行程式就夠，何時值得用**框架**。
-- 用五個練習比較 LangGraph、CrewAI、Smolagents 和 Pydantic AI 的做法。
-- 說明何時需要分工、怎麼交接，以及中斷後如何繼續。
+- 請模型先列步驟，再由程式一步一步照著做。
+- 看計畫就知道漏了哪一步，或多了哪一步。
+- 用 LangGraph 排順序、存進度，關掉視窗也能接著做。
+- 送出訊息這種收不回來的事，先停下來等你同意。
 
-## 🧩 先認識八個核心詞
+## 🚪 進入條件
 
-<div class="reader-core-terms">
+做完 [C2](06-memory-rag.md) 的練習 1 和 2，留著你寫的 `my_search.py`，練習 2 會接著用。
+
+<details markdown="1">
+<summary>要花多久？會收費嗎？</summary>
+
+**時間**：練習 1–3 約 2 到 3 小時。選做的練習挑有興趣的就好。
+
+**本機版**用 Ollama，**API 費用是 `$0`**。模型跟 C2 一樣，不用再下載。
+
+**雲端版**用 Claude Haiku 5.5，選做。每百萬 tokens 的輸入和輸出費用是 `$0.10 / $0.50`，跑一次先預留 `$0.01`。翻公告還是用你電腦上的 Ollama。
+
+後面「想多練一點」的雲端版用 Haiku 4.5，每百萬 tokens 是 `$1 / $5`。每題的預算上限寫在各自的說明裡。
+
+<small>[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)查核 · 2026-12-22 UTC</small>
+
+</details>
+
+<a id="-先認識八個核心詞"></a>
+## 🧩 先認識七個核心詞
+
+<div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">先處理什麼</th><th scope="col" width="232" nowrap="nowrap">核心詞</th><th scope="col" nowrap="nowrap">用白話怎麼說</th><th scope="col" nowrap="nowrap">本章用法與注意事項</th></tr></thead>
+<thead><tr><th scope="col" nowrap>什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">先畫路線</th><td><strong>Workflow（工作流程）／Workflow Graph（工作流程圖）</strong></td><td>工作流程是做事的順序，畫出來就是流程圖。</td><td>查資料、寫台北旅遊簡介、暫停等你確認，每一步都是<strong>節點（node）</strong>。<strong>連線（edge）</strong>指向下一步。</td></tr>
-<tr><td><strong>Framework（框架）</strong></td><td>現成的工具箱。</td><td>用它把查資料和寫草稿接起來，還能保存進度。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>先排好順序</th><td nowrap><strong>Plan-and-Solve（先計畫再動手）</strong></td><td>先列出步驟，再照著做。</td><td>三步：翻公告、查週六、查週日。</td></tr>
+<tr><td nowrap><strong>Workflow（工作流程）</strong></td><td>由程式決定先後的一串步驟。</td><td>列步驟、去查、寫草稿、等你回答。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰來做</th><td><strong>Agent（代理人）</strong></td><td>能按目標決定下一步的助手。</td><td>它可以判斷要不要再查，能不能發布由程式把關。</td></tr>
-<tr><td><strong>Orchestration（編排）</strong></td><td>像編輯分派工作。</td><td>安排誰查資料、誰寫稿、交接哪些資料，出錯時從哪一步繼續。</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>交給框架</th><td nowrap><strong>Framework（框架）</strong></td><td>別人寫好、可以直接套用的一套程式。</td><td>用 LangGraph 排順序、存進度。</td></tr>
+<tr><td nowrap><strong>Graph（流程圖）</strong></td><td>一格做一件事，叫<strong>節點（Node）</strong>；箭頭叫<strong>連線（Edge）</strong>。</td><td>四個節點，查資料那格會重複做。</td></tr>
+<tr><td nowrap><strong>State（狀態）</strong></td><td>做到哪裡、手上有什麼，都記在這裡。</td><td>計畫、查到的資料、草稿。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">怎麼接著做</th><td><strong>State（狀態）</strong></td><td>這次工作的筆記。</td><td>記下查到的資料、目前的草稿和你的決定。</td></tr>
-<tr><td><strong>Checkpoint（檢查點）</strong></td><td>把筆記存成一份進度紀錄。</td><td>寫完草稿先存起來，等你確認後就能接著做。</td></tr>
-</tbody>
-<tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">交給誰</th><td><strong>Handoff（交接）</strong></td><td>把工作交給另一個助手。</td><td>交給寫稿助手時，只給它需要的資料和權限。</td></tr>
-<tr><td><strong>Human-in-the-loop（HITL，人在迴圈中）</strong></td><td>重要決定留給人。</td><td>發布前一定要停下來問你。你沒同意，就不能發布。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>停下來等你</th><td nowrap><strong>Checkpoint（檢查點）</strong></td><td>把目前的狀態存成檔案。</td><td>關掉視窗，明天再回答也行。</td></tr>
+<tr><td nowrap><strong>Human-in-the-loop（HITL，人工核准）</strong></td><td>重要的一步，先等人點頭。</td><td>你回答 <code>y</code> 才送出。</td></tr>
 </tbody>
 </table>
 </div>
 
+![由左到右：模型列步驟、程式做一步、模型寫草稿，再停下來等你。還有步驟就重複做。你說 y 才送出，說 n 就不送。](../resources/diagrams/trip-plan-flow.png)
+
 <a id="-先分清loopframework-與-graph"></a>
-## 🔁 先分清：Loop、Graph 與 Framework
-
-<div align="center" class="reader-table-picker" markdown="1">
-
-| 名稱 | 要回答的問題 | 拿台北簡介來試 |
-|:---|:---|:---|
-| **Agent Loop** | 還需要查嗎？ | 查一次、看結果，再決定要不要繼續 |
-| **Workflow Graph** | 接下來往哪走？ | 看目前的狀態（state）選分支（branch）。資料夠就寫稿，缺資料就先查 |
-| **Agent Framework** | 有哪些現成工具能用？ | 用框架保存草稿和進度 |
-| **Loop Engineering** | 試幾次就該停？ | 查不到就停，說明缺了什麼 |
-| **Production orchestration（上線編排）** | 交給別人用前，還要做什麼？ | C4 會教你設預算、檢查結果、監看每一步，發布前要有人同意。斷線後要能復原，確認同一篇不會發兩次。 |
-
-</div>
-
-C1 的一次來回是 `model → tool call → execute → tool result → model`。流程圖裡的「查資料」就可以包含這段迴圈。
-
-先從一個 Agent 開始。需要多個助手分工（**Multi-Agent**）時，再設計交接。你也可能看到 **Graph Engineering** 這個說法，各家用法不同。
-
-<a id="-先看一張選擇地圖"></a>
-## 🗺️ 一個做，還是分工做？先看選擇地圖
-
-![四格選擇圖。左欄由程式決定下一步，右欄由 Agent 決定。上排一個做，下排分工做。從左上角的單一 Workflow 開始，不夠用再往右或往下。](../resources/diagrams/agent-framework-choice-map.png)
-
-**查資料、寫稿各要一個助手嗎？** 寫台北簡介時，如果順序固定，可以看左上角的單一流程。想讓同一個助手決定要不要再查，可以看右上角的單一 Agent。需要分工時，再看下排。
-
-## 🚪 進入條件
-
-- 做完 [C1](03-tool-use-and-hello-agent.md) 練習 1–3，能說明為什麼一次查得到、另一次被擋下。
-- 做完 [C2](06-memory-rag.md)，知道公告要重新查，偏好可以記住。
-
-第一題用不到 `async` 和 `await`，等程式需要一邊等資料、一邊做別的事再學。
-
 <details markdown="1">
-<summary>⏱ 展開時間、環境與預算</summary>
+<summary>C1 也會自己決定下一步，差在哪裡？</summary>
 
-- 建議時間：`2–3 週`，約 `10–15 小時`。不用一次看完 19 個專案。
-- 用 Python `3.11` 執行範例。不同練習需要的套件版本可能衝突，每題都在自己的資料夾建立獨立環境。練習 1 用的 CrewAI 版本範圍是 `>=1.15,<2.0`。
-- 本機版：Ollama 練習不收 API 費；你的硬體、電力與下載時間仍有成本。
-- 雲端版：用 Claude Haiku 4.5 比較。依 2026-12-22 的[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)，每次請求的費用是 `輸入 tokens ÷ 1,000,000 × $1 + 輸出 tokens ÷ 1,000,000 × $5`。一題可能送出多次請求。把五題的所有請求加總，就能估算全章費用。
+<table align="center">
+<thead><tr><th scope="col">寫法</th><th scope="col">誰決定下一步</th><th scope="col">適合什麼</th></tr></thead>
+<tbody>
+<tr><th scope="row">C1 的 ReAct</th><td>模型。看完結果，再想下一步</td><td>事先不知道要查幾次</td></tr>
+<tr><th scope="row">C3 的 Plan-and-Solve</th><td>模型先列好，程式照著做</td><td>步驟多，怕漏掉</td></tr>
+<tr><th scope="row">固定的流程</th><td>全部由程式寫好</td><td>每次步驟都一樣</td></tr>
+</tbody>
+</table>
+
+三種可以混著用。能固定的就固定，比較好檢查，也比較省。
 
 </details>
 
 ## 📚 必修閱讀
 
-先看第 1 篇，想想台北簡介的哪一步需要模型判斷。讀過第 2、3 篇後，第 4 項挑一份入門指南就好。
+建議先讀第 1 篇，後面兩篇邊做邊看。英文看不懂可以先跳過，不影響練習。
 
-1. [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)：先分清 workflow 與 agent，也看懂為什麼要從簡單方案開始。
-2. [LangGraph — Workflows and Agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)：看固定路線與動態路線怎麼寫成圖。
-3. [OpenAI Agents SDK — Multi-agent orchestration](https://openai.github.io/openai-agents-python/multi_agent/)：比較 manager-as-tools 與 handoff。
-4. Quickstart 二選一：[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) 或 [CrewAI](https://docs.crewai.com/)；只要先深入一個。
-
-第三方排行榜可以提供候選名單，但不能證明版本、授權、可用性或哪個「最強」。這些事以官方文件與你自己的 eval 為準。
-
-<a id="-什麼是-multi-agent-framework"></a>
-<a id="-什麼是-agent-framework"></a>
-## <img class="course-symbol" src="../resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> 什麼是 Agent framework？
-
-只查一次氣溫，沿用 C1 的程式就好。如果每天都要寫簡介，還要等人確認、保留進度，框架就能省下反覆寫這些步驟的時間。**一個 Agent 也能用框架。**
-
-<a id="兩個維度先分清楚workflow-vs-agent--single-vs-multi"></a>
-### 兩個維度先分清楚（workflow vs agent / single vs multi）
-
-<div align="center" markdown="1">
-
-| | **Workflow**：程式先寫好路線 | **Agent**：模型動態選下一步 |
-|:---|:---|:---|
-| **一個 Agent** | 線性流程或固定分支 | C1 寫過的工具迴圈 |
-| **多個 Agent** | 固定角色與順序 | 動態 handoff、supervisor 或辯論 |
-
-</div>
-
-兩種做法可以放在一起。例如，讓模型判斷資料夠不夠，再用程式設定分支（conditional edge）。無論走哪條路，發布前都得等人確認。
-
-<a id="什麼時候真的需要-multi-agent不要硬上"></a>
-### 什麼時候**真的**需要 multi-agent（不要硬上）
-
-先用一個 Agent 試做。想增加角色時，先檢查下面幾件事。
-
-- 工作能拆開做嗎？你能說清楚每個角色要交出什麼嗎？
-- 不同角色需要的工具、權限或背景資料（context）有什麼不同？分開後能減少哪些混淆？
-- 哪些工作可以同時做？最後由誰彙整和核對結果？
-- 用同一組題目測試（eval）後，多個 Agent 比一個更可靠嗎？值得為此多花 token、等待時間和除錯時間嗎？
-
-如果還看不出分工的好處，先替一個 Agent 準備好工具和必要的背景資料，再限制迴圈最多能跑幾次。這樣通常比較容易測試。多加幾個 Agent 也未必會更準或更快。
-
-<details markdown="1">
-<summary>展開 Anthropic／Cognition 證據與成本限制</summary>
-
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) 建議先從最簡單、做得到的方案開始。框架可能遮住你送出的提示詞和收到的回答，所以底下怎麼跑還是要懂。
-- [Anthropic — Multi-agent Research System](https://www.anthropic.com/engineering/multi-agent-research-system) 說明多個 Agent 適合同時查很多方向的研究。文中的 `90.2%` 是某一組研究測試的相對提升，不是「九成情況都適用」。這套系統用掉的 tokens 約是一般聊天的 `15×`，也不能套到所有任務。
-- [Cognition — Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents) 提醒：細節散在不同 Agent 後，整體判斷可能變差。文章沒有說「九成情況不該用」。
-- 分給 `N` 個 Agent 同時做，時間不會變成 `1/N`。還要等最慢的那個、用量限制、重試和最後整合。
-
-</details>
-
-### 五種協作 pattern
-
-**Supervisor（主管 Agent）** 像班長，負責拆工作與合併答案。**Worker（工作 Agent）** 像組員，只拿完成自己任務所需的資料與工具。
-
-<div align="center" class="reader-table-picker" markdown="1">
-
-| Pattern | 一句話形狀 | 適合什麼 | 先注意什麼 |
-|:---|:---|:---|:---|
-| **Routing／Handoff** | A 判斷後交給 B | 客服分類、專家轉接 | 交接資料與權限 |
-| **Sequential** | A 做完才輪到 B | 有固定先後的流程 | 前一步錯誤會往後傳 |
-| **Parallel** | 多份工作同時做 | 可獨立搜尋或檢查 | 最慢分支與合併規則 |
-| **Supervisor–Worker** | 一位主管分派多位工作者 | 大任務拆解與彙整 | 主管可能成為瓶頸 |
-| **Debate／Peer Review** | 多個角色互相批評 | 高風險判斷與複查 | 角色多不等於事實正確 |
-
-</div>
-
-<details markdown="1">
-<summary>展開完整 pattern、論文與 Claude Code subagent 對照</summary>
-
-- Routing／Handoff：[OpenAI Agents SDK handoffs](https://openai.github.io/openai-agents-python/handoffs/) 是現行官方入口。[OpenAI Swarm](https://github.com/openai/swarm) 只保留作為教育用 source reading；官方已建議 production 遷移到 Agents SDK。
-- Sequential／Supervisor–Worker：[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) 可以把 node、edge、state 與 checkpoint 明確畫出。
-- Parallel：適合彼此獨立的研究方向；若工作共享大量 context 或緊密相依，分開反而會遺失資訊。
-- Debate／Society：可延伸閱讀 [AutoGen paper](https://arxiv.org/abs/2308.08155)、[CAMEL](https://arxiv.org/abs/2303.17760)、[ChatDev](https://arxiv.org/abs/2307.07924) 與 [Generative Agents](https://arxiv.org/abs/2304.03442)。論文證明一種設計能被研究，不代表它是你的 production 預設。
-- 如果只想請另一個助手查開放時間，可以用 Claude Code 的子助手（Subagent）。用設定檔指定它能用的工具，讓它在自己的對話裡查資料，省下自己寫 Python 分派工作的步驟。見 [B3 的 5.5](../resources/coding-agent-reference.md#track-b-start)。
-
-</details>
-
-### 依需求選工具
-
-<div align="center" class="reader-table-picker" markdown="1">
-
-| 你現在的情況 | 先看什麼 | 為什麼 |
-|:---|:---|:---|
-| 一個簡單工具迴圈已經夠用 | Raw SDK／C1 寫法 | 最透明、最容易除錯 |
-| 要畫出分支、存進度、等人確認 | **LangGraph** | 每一步都由你安排，控制清楚 |
-| 要快速做角色式雛形 | **CrewAI** | Agent、Task、Crew 容易上手；Flows 也能存進度、等人回覆 |
-| 已使用 OpenAI 生態、需要 handoff 與 tracing | **OpenAI Agents SDK** | 需要在工作目錄中操作檔案時，再看 Sandbox Agents |
-| Python／.NET 的 Microsoft 團隊 | **Microsoft Agent Framework** | 已 stable，並有 AutoGen／Semantic Kernel 遷移指南 |
-
-</div>
-
-用 Ollama 練習時，先選 LangGraph 或 CrewAI。工具變多後，用同一組題目再測一次，看看上下文多占了多少空間、模型是不是更常選錯工具、回答要等多久。再根據結果決定要不要換框架。
-
-<details markdown="1">
-<summary>展開進階 tool patterns</summary>
-
-- **Dynamic tool selection**：先搜尋或路由出少量相關工具，再交給模型。可看 [LlamaIndex tools](https://docs.llamaindex.ai/en/stable/module_guides/deploying/agents/tools/)。
-- **Tool composition**：把 A 的輸出直接接到 B 的輸入，減少不必要的中間文字。
-- **Tool-augmented retrieval**：把 retriever 當工具，再讓 Agent 根據結果決定下一步；完整做法回看 C2。
-
-這三種做法不一定要用 framework。Framework 的價值是少寫重複程式、留下 state 與 trace；raw SDK 也能實作。
-
-</details>
+1. <a href="https://www.anthropic.com/engineering/building-effective-agents">Building Effective Agents</a> ⭐⭐⭐⭐⭐ — 英文。看什麼時候用固定流程，什麼時候才交給 Agent 決定。
+2. <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md">Hello-Agents 第四章</a> ⭐⭐⭐⭐⭐ — 簡中。先看 4.3 節，練習 2 做的就是這個。
+3. <a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents">LangGraph Workflows and Agents</a> ⭐⭐⭐⭐⭐ — 英文，練習 3 會用到。看流程怎麼畫成圖。
 
 ## 🛠 動手練習
 
-在專案資料夾打開終端機，也就是看得到 `README.md` 和 `examples` 的那一層。Windows、macOS、Linux 都用同樣的指令，整段貼上就會跑離線測試。
+<a id="stage4-practice"></a>
+練習檔都放在 `examples/trip/C3`。打開[已啟用 `.venv`](../resources/setup-guide.md#stage-3) 的終端機，在看得到 `examples` 的那一層執行這兩行。
 
-`uv` 會自動下載 Python 3.11，也替每題準備獨立環境，不會動到 C1 的 `.venv`。最後一行會回到專案資料夾，下一題可以直接貼。
-
-測試通過後，照該題 README 試本機版（Ollama）。想比較雲端版（Anthropic），先看該題的預算上限。
-
-<a id="練習-1同一個-agent兩個-framework"></a>
-### 練習 1：同一段簡介，用兩個框架各做一次
-
-**先做一段草稿。** 用 LangGraph 和 CrewAI 查同一份台北範例資料，寫一段簡介。先跑兩個離線測試。第一個模擬模型請工具查資料，第二個檢查 CrewAI 把什麼任務交給研究員。等人確認的步驟留到練習 3。
-
-```bash
-cd examples/stage-4/01-same-agent-two-frameworks
-uv run --python 3.11 --with-requirements requirements.txt python test.py
-uv run --python 3.11 --with-requirements requirements.txt python test_crewai.py
-cd ../../..
+```powershell
+cd examples/trip/C3
+python -m pip install -r requirements.txt
 ```
 
-兩次都看到 `all pass`，就可以用本機 Ollama [跑兩個範例，比較它們寫的摘要](../examples/stage-4/01-same-agent-two-frameworks/README.md#local-comparison)。
+### 練習 1：先跑一次，看它怎麼照計畫做
 
-預算：本機版單次 API 費 `$0`；雲端版依 `$1／$5` 每百萬輸入／輸出 tokens 計算。若五題各跑一次，本章總額就是五次實際 token 成本相加。
+**① 先不用模型。** 計畫和草稿都是事先寫好的。最後問你要不要送出，輸入 `y` 或 `n`。示範不會留下檔案。
 
-<a id="練習-2多-agent-角色分配"></a>
-### 練習 2：一個查、一個寫、一個審稿
-
-**成果**　研究員（Researcher）查資料，寫手（Writer）根據資料寫稿，審稿人（Critic）核對事實和語氣。你能指出每一步交給下一個角色的是什麼。看到 `all pass` 就過關。
-
-```bash
-cd examples/stage-4/02-multi-agent-roles
-uv run --python 3.11 --with-requirements requirements.txt python test.py
-cd ../../..
+```powershell
+python demo.py
+python demo.py 2
 ```
 
-預算：本機版單次 API 費 `$0`；雲端版使用同一公式。角色越多，通常會多出 prompt 與呼叫，但沒有固定倍數，請記錄實際 tokens。
+第二次，模型多列了一步「訂車票」。程式只認得「翻公告」和「查天氣」，所以做的還是那三步。
 
-<a id="練習-3圖式-workflow"></a>
-### 練習 3：寫好先暫停，你同意才發布
+**② 換成真的模型。** 打開 Ollama，再執行這一行。
 
-**加上確認步驟。** 用 LangGraph 讓程式先判斷要不要查資料，寫好草稿後暫停。
-
-下面的 `test.py` 會模擬同意和拒絕。兩種情況都通過時，畫面只會顯示 `all pass`。
-
-另外用 Ollama 跑 `starter.py`，就能看到 `PUBLISHED`（同意）和 `REJECTED`（拒絕）。範例會自動帶入這兩個決定，不用你輸入，也不會真的發布。
-
-```bash
-cd examples/stage-4/03-graph-workflow
-uv run --python 3.11 --with-requirements requirements.txt python test.py
-cd ../../..
+```powershell
+python starter.py
 ```
 
-預算：本機版單次 API 費 `$0`；雲端版依實際 tokens 計算。Checkpoint 保存的是進度，不會自動降低模型費用。
+它列出三步、一步一步做完、寫好草稿，然後**程式就結束了**。這時訊息還沒送出。
 
-<a id="練習-4codeact-vs-json-tool"></a>
-### 練習 4：讓它寫程式，還是只准用工具？
+**③ 回答它。** 可以先關掉視窗，等一下再回來。
 
-**CodeAct** 讓模型寫一段程式碼來完成眼前的任務。你可以用這種方式處理現有工具做不到的事。模型產生的程式碼一律視為不可信，只能在沙箱（sandbox）或其他受限環境中執行，不能直接放到主機上任意執行。
-
-**成果**：用同一題比較受限 CodeAct 與 JSON tool call，說出哪一條更容易驗證。看到 `all pass` 就過關。
-
-離線測試不用 Docker。想實跑這一題的本機版，要先裝好 Docker。不想裝，自我檢查可以改選別題。
-
-```bash
-cd examples/stage-4/04-codeact-vs-json-tool
-uv run --python 3.11 --with-requirements requirements.txt python test.py
-cd ../../..
+```powershell
+python starter.py y
 ```
 
-預算：本機版單次 API 費 `$0`；雲端版依實際 tokens 計算。Sandbox、容器或受管執行環境可能另收費。
+看到「送出了」，再打開 `outbox.txt` 找剛才那則訊息。練習時不會真的寄給誰，存進這個檔案就當作送出。
 
-<a id="練習-5型別安全-agent"></a>
-### 練習 5：答案格式不對，就擋下來
+再執行一次同樣的指令，它會說「沒有草稿在等你」，不會多送一則。
 
-這一題請助手回傳答案（`answer`）、信心分數（`confidence`）和來源（`sources`）。**型別安全（Type-safe）** 表示每個欄位都要填對資料型別。信心分數必須是數字，Pydantic 還會檢查它有沒有落在 0 到 1 之間。
+<a id="stage4-plan"></a>
+### 練習 2：從空白檔案開始，自己寫一個
 
-**怎麼知道檢查有用？** 可以先打開 [`test.py`](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/examples/stage-4/05-typed-agent/test.py)，找出把 `confidence` 填成 `1.1` 的那筆。執行後看到 `all pass`，代表程式確實擋下了這筆資料。即使格式通過，答案對不對還得對照來源。
+先把 C2 寫的翻公告程式和公告複製過來。
 
-```bash
-cd examples/stage-4/05-typed-agent
-uv run --python 3.11 --with-requirements requirements.txt python test.py
-cd ../../..
+```powershell
+cp ../C2/my_search.py .
+cp -r ../C2/notices .
 ```
 
-預算：本機版單次 API 費 `$0`；雲端版依實際 tokens 計算。Schema 驗證失敗後的重試也會產生 token 成本。
+沒留著的話，第一行改用 `cp ../C2/search.py my_search.py`。
+
+新增 `my_plan.py`。每做完一步，就跑一次 `python my_plan.py`。
+
+這次用不到 `my_agent.py`，記偏好也先放著。步驟先列好了，就不用讓模型邊做邊挑工具。兩支程式都留著：想到什麼問什麼，用 `my_agent.py`；步驟固定、最後要送出東西，用這一支。
+
+**① 只請模型列步驟。**
+
+```python
+from openai import OpenAI
+
+QUESTION = "想去星光館看星星，週六還是週日好？"
+PLANNER = """你負責列計畫，先不要回答。一行寫一步，只有這兩種步驟：
+翻公告：哪一館的什麼事
+查天氣：週六 或 週日
+
+例如「週六還是週日去月河館拍照好？」的計畫是：
+翻公告：月河館拍照
+查天氣：週六
+查天氣：週日"""
+
+client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
+
+
+def ask(rules, text):
+    reply = client.chat.completions.create(
+        model="qwen2.5:3b",
+        temperature=0,
+        messages=[{"role": "system", "content": rules}, {"role": "user", "content": text}],
+    )
+    return reply.choices[0].message.content
+
+
+def make_plan(question):
+    lines = [line.strip() for line in ask(PLANNER, question).splitlines()]
+    return [line for line in lines if line.startswith(("翻公告：", "查天氣："))][:5]
+
+
+print(make_plan(QUESTION))
+```
+
+會印出三步：翻公告、查週六、查週日。
+
+- **`PLANNER`**　說好只有兩種步驟，再給一個例子。小模型沒看到例子，常常自己發明步驟。
+- **`startswith`**　認不得的那一行就不要。模型列什麼，不代表程式就要做什麼。
+- **`[:5]`**　最多留 5 步，免得沒完沒了。
+
+**② 一步一步做。** 刪掉最後那行 `print`，換成這一段。
+
+```python
+from my_search import search
+
+RAIN = {"週六": 80, "週日": 10}  # 練習用的降雨機率
+
+
+def do(step):
+    kind, what = step.split("：", 1)
+    if kind == "翻公告":
+        return search(what, top=1)[0]
+    if what not in RAIN:
+        return f"{what}：查不到這天的天氣"
+    return f"{what}：{'很可能' if RAIN[what] >= 50 else '不太會'}下雨，降雨機率 {RAIN[what]}%"
+
+
+if __name__ == "__main__":
+    notes = []
+    for step in make_plan(QUESTION):
+        print("計畫：", step)
+        notes.append(do(step))
+        print("查到：", notes[-1])
+```
+
+三步都有做，一步也沒漏。**這裡不讓模型決定**，程式照著計畫去查就好。翻公告還是會用到 Ollama。
+
+天氣為什麼要寫「很可能下雨」？實際試過，只寫「降雨機率 80%」，小模型反而挑了週六。查到的結果寫得白話一點，它比較不會看錯。
+
+**③ 查齊了，再請模型寫草稿。** 把這一段貼在 `if __name__` 的上面。
+
+```python
+WRITER = "根據查到的資料，用繁體中文寫一則約朋友的訊息，最多三句。寫出星期幾、幾點、去哪裡、為什麼選這天。只寫資料裡有的事。"
+
+
+def write(notes):
+    return ask(WRITER, f"問題：{QUESTION}\n\n查到的資料：\n" + "\n".join(notes)).strip()
+
+
+def send(draft):
+    with open("outbox.txt", "a", encoding="utf-8") as file:
+        file.write(draft + "\n---\n")
+```
+
+**④ 問你，才送出。** 在檔案最後面加上這幾行。前面的空格也要複製，`draft` 跟 `for` 對齊。
+
+```python
+    draft = write(notes)
+    print("草稿：", draft)
+    if input("要送出嗎？(y/n) ").strip().lower() == "y":
+        send(draft)
+        print("送出了，存在 outbox.txt")
+    else:
+        print("好，沒有送出")
+```
+
+先刪掉練習 1 留下的 `outbox.txt`。跑兩次，一次回答 `n`，一次回答 `y`，再打開它，只會有一則。
+
+`send` 是程式在做，模型自己送不出去。**收不回來的事，交給程式擋比較保險**，只在規則裡拜託模型不太夠。
+
+卡住時，可以對照 `plan.py`。它多了幾個參數，是為了測試時能換掉模型，做的事一樣。
+
+<a id="stage4-graph"></a>
+<a id="-什麼是-multi-agent-framework"></a>
+<a id="-什麼是-agent-framework"></a>
+### 練習 3：換成 LangGraph，明天再回答也行
+
+練習 2 有個麻煩。它問「要送出嗎？」時，你把視窗關掉，剛才查的、寫的就全沒了。
+
+自己存進度當然可以，只是每換一個流程就要重寫。**框架**把這些做好了。這裡用 LangGraph，免費，用的人也多。
+
+新增 `my_graph.py`。
+
+**① 先把步驟連起來。** 做事的程式都是練習 2 寫好的，直接拿來用。
+
+```python
+from typing import TypedDict
+
+from langgraph.graph import END, START, StateGraph
+
+from my_plan import QUESTION, do, make_plan, send, write
+
+
+class State(TypedDict):
+    plan: list
+    notes: list
+    draft: str
+
+
+def plan_node(state):
+    steps = make_plan(QUESTION)
+    print("計畫：", steps)
+    return {"plan": steps, "notes": []}
+
+
+def work_node(state):
+    step = state["plan"][len(state["notes"])]
+    print("做這一步：", step)
+    return {"notes": state["notes"] + [do(step)]}
+
+
+def write_node(state):
+    draft = write(state["notes"])
+    print("草稿：", draft)
+    return {"draft": draft}
+
+
+def where_next(state):
+    return "work" if len(state["notes"]) < len(state["plan"]) else "write"
+
+
+graph = StateGraph(State)
+graph.add_node("plan", plan_node)
+graph.add_node("work", work_node)
+graph.add_node("write", write_node)
+graph.add_edge(START, "plan")
+graph.add_conditional_edges("plan", where_next, ["work", "write"])
+graph.add_conditional_edges("work", where_next, ["work", "write"])
+
+graph.add_edge("write", END)
+app = graph.compile()
+app.invoke({"notes": []})
+```
+
+- **`State`**　寫好要記住哪三樣東西。
+- **每個 `_node`**　讀現在的狀態，做一件事，再把改過的交回去。
+- **`add_edge`**　做完這格，固定去下一格。
+- **`add_conditional_edges`**　先問 `where_next`。還有步驟就再做一步，做完了才寫草稿。
+- **`compile()` 和 `invoke(…)`**　把流程圖變成能跑的程式，再從頭跑一次。這時還沒查到東西，所以 `notes` 是空的。
+
+跑 `python my_graph.py`。會看到計畫、每一步和草稿，還不會問你。
+
+**② 加上存檔，也讓它停下來問你。** 刪掉最後三行，從 `graph.add_edge("write", END)` 開始，換成這一段。
+
+```python
+import sqlite3
+import sys
+
+from langgraph.checkpoint.sqlite import SqliteSaver
+from langgraph.types import Command, interrupt
+
+
+def approve_node(state):
+    if interrupt("要送出嗎？").lower() == "y":
+        send(state["draft"])
+        print("送出了，存在 outbox.txt")
+    else:
+        print("好，沒有送出")
+
+
+graph.add_node("approve", approve_node)
+graph.add_edge("write", "approve")
+graph.add_edge("approve", END)
+
+saver = SqliteSaver(sqlite3.connect("my_progress.db", check_same_thread=False))
+app = graph.compile(checkpointer=saver)
+trip = {"configurable": {"thread_id": "看星星"}}
+
+if len(sys.argv) > 1:
+    if app.get_state(trip).next == ("approve",):
+        app.invoke(Command(resume=sys.argv[1]), trip)
+    else:
+        print("沒有草稿在等你。先執行 python my_graph.py")
+else:
+    app.invoke({"notes": []}, trip)
+    print("停在這裡等你")
+```
+
+- **`interrupt`**　停在這裡等你，這就是 Human-in-the-loop。你之後回答的 `y` 或 `n`，就是它拿到的值。
+- **`SqliteSaver`**　每做完一格，就把狀態存進 `my_progress.db`。存下來的每一份都是 Checkpoint。
+- **`thread_id`**　替這趟出遊取個名字，下次才找得到同一份進度。
+- **`sys.argv`**　指令後面多打的字。`python my_graph.py y` 的 `y` 就在這裡。
+- **`Command(resume=…)`**　把你的回答，交給剛才停住的那一格。
+- **`get_state(trip).next`**　看現在停在哪一格。真的停在 `approve`，才收你的回答。你沒看過的草稿，不會送出去。
+
+**③ 停下來，關掉，再接著做。**
+
+```powershell
+python my_graph.py
+```
+
+看到草稿後，把終端機關掉。重新打開，[啟用 `.venv`](../resources/setup-guide.md#stage-3)，回到同一個資料夾，再回答它。
+
+```powershell
+python my_graph.py y
+```
+
+它沒有重新列計畫，也沒有重查，直接送出剛才那份草稿。再回答一次，它會說「沒有草稿在等你」。
+
+**框架省下什麼？** 你寫的 `make_plan`、`do`、`write` 一行都沒改。它幫你管的是順序、進度和暫停。只有三步、當場就回答，練習 2 的寫法就很夠用。
+
+寫好的版本在 `starter.py`。它多一道檢查：計畫是空的，就不寫草稿。
 
 <details markdown="1">
-<summary>展開五題的兩種跑法與排錯入口</summary>
+<summary>跟寫的不一樣？先看這幾種</summary>
 
-每個資料夾都有三語 README、`starter.py`、`starter_anthropic.py`、`test.py` 與 `test_anthropic.py`。先安裝 requirements、再跑 mock test；成功後才照 README 啟動真實模型：
-
-1. [練習 1 README](../examples/stage-4/01-same-agent-two-frameworks/README.md)
-2. [練習 2 README](../examples/stage-4/02-multi-agent-roles/README.md)
-3. [練習 3 README](../examples/stage-4/03-graph-workflow/README.md)
-4. [練習 4 README](../examples/stage-4/04-codeact-vs-json-tool/README.md)
-5. [練習 5 README](../examples/stage-4/05-typed-agent/README.md)
-
-終端機說找不到 `uv`？照[設定指南](../resources/setup-guide.md#install-python)裝好，關掉視窗再重開一次。
+- **`No module named 'my_search'`**　終端機不在 `examples/trip/C3`，或還沒把檔案複製過來。
+- **`No module named 'langgraph'`**　`.venv` 還沒啟用，或還沒裝套件。
+- **cmd 說不認得 `cp`**　改用檔案總管複製。
+- **計畫是空的 `[]`**　模型沒照格式寫。確認 `PLANNER` 裡用的是全形冒號「：」。
+- **草稿寫的理由怪怪的**　小模型常這樣。先跑 `python my_plan.py`，看「查到」有沒有錯，再看草稿。
+- **`Expected node …` 或 `KeyError: 'draft'`**　節點交回的名字，要跟 `State` 裡寫的一樣。
+- **`IndentationError`**　練習 2 的 ④，前面的空格要一起複製。
+- **想從頭來過**　直接刪掉 `my_progress.db` 和 `outbox.txt`。
+- **`Connection error`**　Ollama 還沒打開。
+- **還是不行**　看這個資料夾的 [README](../examples/trip/C3/README.md)。
 
 </details>
 
+<details markdown="1">
+<summary>想用雲端模型跑跑看？（Anthropic，先預留 <code>$0.01</code>）</summary>
+
+照[金鑰設定範例](../examples/README.md#cloud-key)設好 `ANTHROPIC_API_KEY`，再執行這兩行。翻公告還是用你電腦上的 Ollama，要先打開。
+
+```powershell
+python starter_anthropic.py
+python starter_anthropic.py y
+```
+
+問題和找到的公告會送到 Anthropic，別放不能外流的資料。
+
+想先確認程式沒寫壞，執行 `python test.py` 和 `python test_anthropic.py`，不用模型也不用金鑰。看到 `all pass` 就好。
+
+</details>
+
+<a id="stage4-debug"></a>
+## 🩺 結果怪怪的，先看計畫
+
+- **計畫少一步**　在 `PLANNER` 的例子裡，補上那種步驟。
+- **計畫多一步，或寫錯館名**　模型有時會照抄例子。實際試過問「週六去月河館好嗎？」，它也列了例子裡的「拍照」。先印出計畫看一眼，再讓程式動手。
+- **計畫對，查到的不對**　問題在 `do`，跟模型無關。
+- **都查對了，草稿卻漏掉時間**　模型常這樣。下一站教它寫完先檢查，沒寫到就重寫。
+
 <a id="-推薦小專案有人先檢查的研究摘要流程"></a>
+<a id="-推薦小專案寫一篇台北旅遊簡介確認後再發布"></a>
+## 🎒 推薦小專案：換成你自己的三步
 
-## 🎒 推薦小專案：寫一篇台北旅遊簡介，確認後再發布
+挑一件你常做、步驟差不多的事，例如「看冰箱剩什麼 → 查食譜 → 寫購物清單」，或「看行事曆 → 找空檔 → 寫邀約」。
 
-用範例資料做一份台北簡介，附上資料來源。先讓一個助手完成，再試著把查資料和寫稿分給兩個助手。你能核對每一句話的來源嗎？
+1. 改掉 `PLANNER` 裡的兩種步驟和例子。
+2. 在 `do` 裡，替每種步驟寫好要做的事。先用寫死的假資料就好。
+3. 最後一步停下來問你，再把結果存成檔案。
 
-**完成條件**是拒絕時不發布，同意後才繼續。練習 3 的檢查點只存在記憶體裡。想關掉程式再接著做，還要把進度存到檔案或資料庫。
+**換上自己的三步前，先分清楚哪些收不回來。** 寄信、付款、刪檔案，都放在你同意之後。查資料那幾步，只讓它讀，不讓它改。
 
-**先畫出權限**：讓研究助理只讀指定資料。發布工具要等人確認內容和目的地後，才由程式放行。先看 [Agent 安全入門](../resources/agent-security.md)，再到 C4 測試模擬流程會不會等人核准。
+<a id="練習-1同一段簡介用兩個框架各做一次"></a>
+<a id="練習-2一個查一個寫一個審稿"></a>
+<a id="練習-3寫好先暫停你同意才發布"></a>
+<a id="練習-4讓它寫程式還是只准用工具"></a>
+<a id="練習-5答案格式不對就擋下來"></a>
+## 🔎 想多練一點？挑一題就好
+
+都是選做，不做也能直接往下走。每題都有自己的說明，也能先跑不用模型的測試。
+
+<a id="練習-1同一個-agent兩個-framework"></a>
+<a id="練習-2多-agent-角色分配"></a>
+<a id="練習-3圖式-workflow"></a>
+<a id="練習-4codeact-vs-json-tool"></a>
+<a id="練習-5型別安全-agent"></a>
+<table align="center">
+<thead><tr><th scope="col">你可能會想問</th><th scope="col">練習</th></tr></thead>
+<tbody>
+<tr><th scope="row">換一個框架，寫起來差多少？</th><td><a href="../examples/stage-4/01-same-agent-two-frameworks/README.md">同一段簡介，用 LangGraph 和 CrewAI 各做一次</a></td></tr>
+<tr><th scope="row">分給三個助手，會比較好嗎？</th><td><a href="../examples/stage-4/02-multi-agent-roles/README.md">一個查、一個寫、一個審稿</a></td></tr>
+<tr><th scope="row">流程有岔路，怎麼畫？</th><td><a href="../examples/stage-4/03-graph-workflow/README.md">先判斷要不要查，寫好再等你同意</a></td></tr>
+<tr><th scope="row">讓它直接寫程式，會怎樣？</th><td><a href="../examples/stage-4/04-codeact-vs-json-tool/README.md">寫程式（CodeAct）和用工具，比比看</a>。本機版要裝 Docker，在隔離的環境裡跑</td></tr>
+<tr><th scope="row">怎麼擋下格式不對的答案？</th><td><a href="../examples/stage-4/05-typed-agent/README.md">用 Pydantic 檢查每一格</a></td></tr>
+</tbody>
+</table>
+
+<a id="-一個做還是分工做先看選擇地圖"></a>
+<a id="-先分清loopgraph-與-framework"></a>
+<a id="五種協作-pattern"></a>
+<a id="什麼是-agent-framework"></a>
+<a id="依需求選工具"></a>
+## 📖 想多懂一點？
+
+<a id="兩個維度先分清楚workflow-vs-agent--single-vs-multi"></a>
+<a id="什麼時候真的需要-multi-agent不要硬上"></a>
+<table align="center">
+<thead><tr><th scope="col">你遇到什麼</th><th scope="col">接著看</th></tr></thead>
+<tbody>
+<tr><th scope="row">想分給好幾個助手做<br>（Multi-Agent）</th><td>先讓一個做完。真的做不好，再看<a href="../resources/agent-build-reference.md#agent-patterns">查閱頁：一個做，還是分工做？</a></td></tr>
+<tr><th scope="row">不知道選哪個框架</th><td><a href="../resources/agent-build-reference.md#agent-frameworks">查閱頁：19 個專案比一比</a></td></tr>
+<tr><th scope="row">想看 LangGraph 的另一個例子</th><td><a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph">Hugging Face：把信件分類</a>，英文</td></tr>
+<tr><th scope="row">想比較四種框架的寫法</th><td><a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md">Hello-Agents 第六章</a>，簡中，LangGraph 在 6.5 節</td></tr>
+<tr><th scope="row">想用現成的助手分工</th><td><a href="../resources/coding-agent-reference.md#track-b-start">怎麼把工作交給子助手（B3 查閱頁）</a></td></tr>
+</tbody>
+</table>
 
 ## 🎯 精選 Projects
 
-練習 3 裡，什麼情況會出現 `REJECTED`？換個例子試試看。在 [Hugging Face 的郵件範例](https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph)找到 `route_email`，看它怎麼分出垃圾郵件。
-
-想自己改一條規則，再看 [LangGraph](https://github.com/langchain-ai/langgraph) ⭐⭐⭐⭐⭐。星等代表本章建議的閱讀順序。
+> 星等是這一章的閱讀建議，和 GitHub 的星數無關。先看五顆星的就好。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精選專案與學習資源" data-stage-projects="true">
 <table align="center">
-  <thead>
-    <tr>
-      <th scope="col">分類</th>
-      <th scope="col">Project</th>
-      <th scope="col">推薦度</th>
-      <th scope="col">適合誰</th>
-      <th scope="col">狀態／授權與限制</th>
-    </tr>
-  </thead>
+  <thead><tr><th scope="col">分類</th><th scope="col">Project</th><th scope="col">推薦度</th><th scope="col">先做什麼</th><th scope="col">狀態／授權</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Production orchestration</th><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>要 state、checkpoint、HITL 與可重播流程。</td><td>維護中；MIT。低階 runtime，需要自己做較多設計。</td></tr>
-    <tr><td><a href="https://github.com/microsoft/semantic-kernel">Microsoft Semantic Kernel</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>既有 .NET／Java／Python Microsoft 技術棧。</td><td>維護中；MIT。Microsoft 另提供遷移到 Agent Framework 的指南。</td></tr>
-    <tr><td><a href="https://github.com/agno-agi/agno">Agno</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>要把 Agent、Team、Workflow 接到 AgentOS 管理。</td><td>維護中；Apache-2.0。平台範圍大，先確認是否真的需要整套。</td></tr>
-    <tr><td><a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>新建 Python／.NET Microsoft Agent 專案。</td><td>Python 1.x stable；MIT。有 AutoGen／Semantic Kernel 官方遷移路徑。</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>排流程</th><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>做完練習 3，再看官方的 Overview。</td><td>MIT</td></tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>平常用 .NET 或 Microsoft 工具時看。</td><td>MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">快速雛形／多 Agent</th><td><a href="https://github.com/crewAIInc/crewAI">CrewAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>快速做 researcher → writer → reviewer 角色流程。</td><td>維護中；MIT。Flows 已支援 persistence、resume 與 human feedback。</td></tr>
-    <tr><td><a href="https://github.com/microsoft/autogen">Microsoft AutoGen</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>查閱既有多 Agent 專案或準備遷移。</td><td>已封存，停止安全更新。文件採 CC-BY-4.0（LICENSE），程式碼另採 MIT（LICENSE-CODE）。使用 <code>autogen-agentchat</code> 0.7.x 的專案可查遷移指南。</td></tr>
-    <tr><td><a href="https://github.com/openai/openai-agents-python">OpenAI Agents SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>已使用 OpenAI 生態，需要 handoff、guardrail 與 tracing。</td><td>維護中，MIT。官方文件已移除 Sandbox Agents 的 beta 標記。隔離程度取決於執行環境和設定。</td></tr>
-    <tr><td><a href="https://github.com/langchain-ai/deepagents">Deep Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>要 planning、filesystem、subagent、memory 與 permissions 的完整 harness。</td><td>維護中；MIT。建在 LangGraph 上；簡單 Agent 用它可能太重。</td></tr>
-    <tr><td><a href="https://github.com/openai/swarm">OpenAI Swarm</a>（教育）</td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想讀小型 source，理解 Agent 與 handoff。</td><td>凍結／歷史教育用途；MIT。官方已由 Agents SDK 取代，不用於新 production 專案。</td></tr>
-    <tr><td><a href="https://github.com/strands-agents/harness-sdk">Strands Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>AWS／Bedrock 團隊，或需要 Python／TypeScript SDK。</td><td>維護中；Apache-2.0。canonical repo 已由舊 <code>sdk-python</code> 移到 <code>harness-sdk</code>。</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>分工合作</th><td><a href="https://github.com/openai/openai-agents-python">OpenAI Agents SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想看助手之間怎麼交接時看。</td><td>MIT</td></tr>
+    <tr><td><a href="https://github.com/crewAIInc/crewAI">CrewAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想快速排出「查、寫、審」三個角色時看。</td><td>MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">特殊路線</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想比較 CodeAct 與 tool calling，或使用 Hugging Face 生態。</td><td>維護中；Apache-2.0。模型生成 code 必須隔離執行。</td></tr>
-    <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>需要為相依項目指定型別，並自動驗證結構化輸出。</td><td>維護中，MIT。假設城市欄只要求文字，你問台北，助手填了高雄，仍能通過格式檢查（Schema 驗證）。還要核對內容。</td></tr>
-    <tr><td><a href="https://github.com/letta-ai/letta-code">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>長 session、跨日記憶與 persona-stable 助手。</td><td>現行程式碼在 <code>letta-code</code>，採 Apache-2.0。舊版 V1 API 伺服器已退役。記憶設計見 C2。</td></tr>
-    <tr><td><a href="https://github.com/vercel/eve">Vercel Eve</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>TypeScript／Vercel 團隊，需要 durable workflow、sandbox 與 approvals。</td><td>Apache-2.0。2026-06 開放 Public Preview，2026-11-17 正式推出 1.0。舊專案先看升級指南。</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">特化</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>文件密集、retrieval 與知識工作流程。</td><td>維護中；MIT。強項是查資料，不是排流程，所以比 C2 少兩星。</td></tr>
-    <tr><td><a href="https://github.com/agentscope-ai/agentscope">AgentScope</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>研究多 Agent、需要視覺化與 studio 工具。</td><td>維護中；Apache-2.0。先確認社群、部署與語言需求。</td></tr>
-    <tr><td><a href="https://github.com/langchain-ai/langchain">LangChain</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>要模型、retrieval、tool 與 middleware 的高階積木。</td><td>維護中；MIT。複雜 orchestration 可下沉到 LangGraph。</td></tr>
-  </tbody>
-  <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">基礎設施</th><td><a href="https://github.com/maximhq/bifrost">Bifrost</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想自架 gateway，以統一介面連接多家 provider，並練習 routing、fallback 與 load balancing。</td><td>維護中；Apache-2.0。它是 infrastructure，不是 Agent framework；adaptive load balancing、clustering 與部分 guardrails 屬 enterprise 功能。</td></tr>
-    <tr><td><a href="https://github.com/BerriAI/litellm">LiteLLM</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想用 Python SDK 或 OpenAI-compatible proxy 統一切換多家 provider。</td><td>維護中。依根目錄的 LICENSE，<code>litellm/enterprise/</code> 另有授權，其餘採 MIT。</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>其他寫法</th><td><a href="https://github.com/huggingface/smolagents">Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想讓模型寫程式來做事時看，要放在隔離環境裡跑。</td><td>Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想檢查每一格的格式時看。內容對不對，還是要自己核對。</td><td>MIT</td></tr>
   </tbody>
 </table>
 </div>
 
-<small>框架、版本與授權查核（含 Bifrost 和 AutoGen）於 2026-12-16 UTC 完成。</small>
+<small>專案狀態與授權查核於 2026-12-16 UTC。</small>
 
 <a id="-進-stage-5-前的自我檢查"></a>
 ## ✅ 往下走之前的自我檢查
 
-- [ ] 我能分清 Agent Loop、Agent framework、Workflow Graph 與 multi-agent，不把它們當同一件事。
-- [ ] 我能用同一份簡介比較一個助手和兩個助手的成果，說明分工有沒有幫上忙。
-- [ ] 我知道要記下哪些資料（State）、在哪裡存進度（Checkpoint）、交給誰（Handoff），以及何時請人決定（HITL）。
-- [ ] 我跑過五題的離線測試，並完成至少一題的本機版。
-- [ ] 我知道 CodeAct 產生的程式要隔離執行。就算輸出型別正確，景點的開放時間也可能寫錯。
+- [ ] 我能說出哪些步驟交給模型，哪些由程式做。
+- [ ] 我的 `my_plan.py` 會列出三步，一步也沒漏。
+- [ ] 回答 `n` 就沒有送出，回答 `y` 只送一則。
+- [ ] 我關掉視窗再打開，`my_graph.py` 還接得下去。
+- [ ] 我知道什麼時候練習 2 的寫法就夠用。
 
-如果還分不清哪一步該由誰決定，回看選擇圖就好，不用重讀 19 列比較表。
+再看一次剛才的草稿，它有寫「晚上 7 點」嗎？實際試過，常常沒寫到，朋友收到也不知道幾點集合。
 
-流程排好了，誰來檢查？試幾次該停？先讀兩篇共用課，再進 C4。先[設好界線](harness-and-loop.md)，再[請另一個助手挑錯](review-and-trim.md)。
-
-<details markdown="1">
-<summary>💡 想往別的方向走？</summary>
-
-- 想用現成的助手分工查資料（選讀）：看 [B3 的 5.5](../resources/coding-agent-reference.md#track-b-start)。
-- 想了解長期記憶：回看 [C2](06-memory-rag.md)。
-- 想把 multi-agent 上線、做 eval 與 observability：到 [C4](07-multi-agent-production.md)。
-- 想看更前沿的 harness、dynamic workflow 與失敗研究：看選修的[進階設計](07.5-advanced-agentic-concepts.md)。
-- 想讓 Agent 操作瀏覽器、電腦或 sandbox：到[選修章](08-agent-interfaces.md)。
-
-</details>
+下兩頁是路線 B、C 共用的。先教它[寫完自己檢查，沒過再改](harness-and-loop.md)，再[請另一個助手挑錯](review-and-trim.md)，然後就進 C4。

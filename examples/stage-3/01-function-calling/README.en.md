@@ -4,7 +4,7 @@
 
 # Exercise 1: Let the model check the weather with a tool
 
-Corresponds to Exercise 1 in [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md).
+An optional exercise in [C1 — Tools and the loop](../../../stages/03-tool-use-and-hello-agent.en.md).
 
 This exercise does one thing: the model says “call `get_weather`,” your Python program validates the arguments, executes the tool, and returns the result to the model. After running it, you will see:
 
@@ -53,7 +53,7 @@ At those rates, the estimated cost per request in US dollars is `(input tokens �
 
 A successful run makes 2 model requests. The first asks the model to choose a tool and provide the city. The second gives it the temperature so it can write the answer. For the cost of one run, add the two charges. An example would be `US$0.001 + US$0.002 = US$0.003`.
 
-C1 exercises 1–6 cost US$0 in API fees if you use only local models. Exercise 7 connects an MCP tool without calling a model. To estimate the chapter total, add the cloud charges for each exercise, including retries. If you switch models, use the new rates.
+The optional C1 exercises cost US$0 in API fees if you use only local models. Turning the weather tool into an MCP server doesn’t call a model. To estimate the chapter total, add the cloud charges for each exercise, including retries. If you switch models, use the new rates.
 
 <small>Model ID and standard rates checked · 2026-12-29 UTC</small>
 

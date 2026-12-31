@@ -113,6 +113,7 @@ plugins:
             B2 — 守規則: B2 — Keep the rules
             B5 — 做完成: B5 — Finish it
             各家助手的功能（查閱）: What each assistant offers (look-up)
+            框架、分工與上線檢查（查閱）: Frameworks, teamwork and release checks (look-up)
             用 GitHub 一起改（選做）: Work together on GitHub (optional)
             Stage 1 — 語言模型: Stage 1 — Models
             Stage 1 — 認識語言模型: Stage 1 — Language Models
@@ -121,7 +122,7 @@ plugins:
             Stage 3 — 工具、連接、技能與記憶: Stage 3 — Tools, connections, skills, and memory
             B、C 共用: Shared by B and C
             路線 C — 自己做 Agent: Track C — Build your own agent
-            C1 — 工具使用與第一個 Agent Loop: C1 — Tool Use & Your First Agent Loop
+            C1 — 工具與迴圈: C1 — Tools and the loop
             C3 — 排流程: C3 — Arrange the workflow
             B3 — 接工具: B3 — Connect tools
             C2 — 查資料、記偏好: C2 — Look things up and remember preferences
@@ -131,7 +132,7 @@ plugins:
             邊界、Harness 與 Loop: Boundaries, harness, and loop
             挑錯與精簡規則: Reviews and shorter rules
             選修 — 操作網頁與電腦: Optional — Web pages and computers
-            C4 — Agent 上線工程：可測、可看、可停、可恢復: "C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable"
+            C4 — 上線: "C4 — Go live"
             角色練習: By role
             專題: Projects
             7 步打造你的第一個 AI Agent: Build Your First AI Agent in 7 Steps
@@ -174,6 +175,7 @@ plugins:
             B2 — 守規則: B2 — 守规则
             B5 — 做完成: B5 — 做完成
             各家助手的功能（查閱）: 各家助手的功能（查阅）
+            框架、分工與上線檢查（查閱）: 框架、分工与上线检查（查阅）
             用 GitHub 一起改（選做）: 用 GitHub 一起改（选做）
             Stage 1 — 語言模型: Stage 1 — 语言模型
             Stage 1 — 認識語言模型: Stage 1 — 认识语言模型
@@ -182,7 +184,7 @@ plugins:
             Stage 3 — 工具、連接、技能與記憶: Stage 3 — 工具、连接、技能与记忆
             B、C 共用: B、C 共用
             路線 C — 自己做 Agent: 路线 C — 自己做 Agent
-            C1 — 工具使用與第一個 Agent Loop: C1 — 工具使用与第一个 Agent Loop
+            C1 — 工具與迴圈: C1 — 工具与循环
             C3 — 排流程: C3 — 排流程
             B3 — 接工具: B3 — 接工具
             C2 — 查資料、記偏好: C2 — 查资料、记偏好
@@ -192,7 +194,7 @@ plugins:
             邊界、Harness 與 Loop: 边界、Harness 与 Loop
             挑錯與精簡規則: 挑错与精简规则
             選修 — 操作網頁與電腦: 选修 — 操作网页与电脑
-            C4 — Agent 上線工程：可測、可看、可停、可恢復: "C4 — Agent 上线工程：可测、可看、可停、可恢复"
+            C4 — 上線: "C4 — 上线"
             角色練習: 角色练习
             專題: 专题
             7 步打造你的第一個 AI Agent: 7 步打造你的第一个 AI Agent
@@ -282,13 +284,14 @@ nav:
       - 各家助手的功能（查閱）: resources/coding-agent-reference.md
       - 用 GitHub 一起改（選做）: tracks/cli/github-lab.md
   - 路線 C — 自己做 Agent:
-      - C1 — 工具使用與第一個 Agent Loop: stages/03-tool-use-and-hello-agent.md
+      - C1 — 工具與迴圈: stages/03-tool-use-and-hello-agent.md
       - C2 — 查資料、記偏好:
           - C2 — 查資料、記偏好: stages/06-memory-rag.md
           - 進階 RAG（選讀）: resources/advanced-rag.md
           - Agent 記憶（選讀）: resources/agent-memory.md
       - C3 — 排流程: stages/04-agent-frameworks.md
-      - C4 — Agent 上線工程：可測、可看、可停、可恢復: stages/07-multi-agent-production.md
+      - C4 — 上線: stages/07-multi-agent-production.md
+      - 框架、分工與上線檢查（查閱）: resources/agent-build-reference.md
       - 選修 — 操作網頁與電腦: stages/08-agent-interfaces.md
   - B、C 共用:
       - 邊界、Harness 與 Loop: stages/harness-and-loop.md

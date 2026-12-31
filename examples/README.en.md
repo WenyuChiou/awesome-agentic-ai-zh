@@ -10,10 +10,13 @@
 
 Once you’ve read about a concept, try it here. Pick one exercise, open its README and install only what it needs. Comments and some printed lines in the programs are in Chinese. The English README in each folder explains them.
 
+**On Track C?** The code for all four stations is in [`trip/`](trip/C1/README.en.md). Start with C1.
+
 **On Track B?** Start with the [dinner practice kit](dinner/README.en.md). You can open the finished page for every station. For a second project, try the [open-source expense tracker](ledger/README.en.md).
 
 > **Cloud example compatibility**: Examples keep the Haiku 4.5 compatibility baseline. Check the exercise budget before using the cloud; a model upgrade needs more than a new ID. Offline tests do not validate live model quality.
 
+<a id="newer-model"></a>
 <details markdown="1">
 <summary>What to check before switching to Haiku 5.5</summary>
 
@@ -132,7 +135,7 @@ python starter_anthropic.py
 
 ## 🧭 Find examples by Stage
 
-Find your chapter in the left column, then look up its folder on the right. The folders still use the old numbering. C2 is in `stage-6/` and C3 is in `stage-4/`. **Use a separate Python 3.11 environment for each C3 exercise.** Some short exercises are in the chapters themselves.
+Find your chapter in the left column, then look up its folder on the right. The main exercises for C1–C4 are in `trip/`. The folders `stage-3/`, `stage-4/`, `stage-6/` and `stage-7/` hold optional exercises and keep the old numbering. **Use a separate Python 3.11 environment for each `stage-4/` exercise.** Some short exercises are in the chapters themselves.
 
 <div align="center" markdown="1">
 
@@ -140,11 +143,11 @@ Find your chapter in the left column, then look up its folder on the right. The 
 |:---|:---|:---|
 | [Stage 1](../stages/01-llm-basics.en.md) | Language models and error handling | `stage-1/`: 2 |
 | [Stage 2](../stages/02-prompt-engineering.en.md) | Prompt design and a small evaluation loop | `stage-2/`: 1 |
-| [C1](../stages/03-tool-use-and-hello-agent.en.md) | **Tool Use & Your First Agent Loop** | `stage-3/`: 6 |
-| [C3](../stages/04-agent-frameworks.en.md) | **Workflow Graphs & Agent Frameworks** | `stage-4/`: 5; use a separate Python 3.11 environment for each |
+| [C1](../stages/03-tool-use-and-hello-agent.en.md) | **Tools and the loop** | [`trip/C1`](trip/C1/README.en.md). Optional: `stage-3/`, 6 |
+| [C3](../stages/04-agent-frameworks.en.md) | **Arrange the workflow** | [`trip/C3`](trip/C3/README.en.md). Optional: `stage-4/`, 5, each in its own Python 3.11 environment |
 | [B3](../stages/05-claude-code-ecosystem.en.md) | Connecting tools, Claude Code parts and Skills | `stage-5/`: 1; the others stay in the Stage page |
-| [C2](../stages/06-memory-rag.en.md) | Embeddings, RAG, and Memory | `stage-6/`: 5 |
-| [C4](../stages/07-multi-agent-production.en.md) | **Agent Production Engineering** | `stage-7/`: 6; core order is Eval → Observability → Safe Execution → Deploy |
+| [C2](../stages/06-memory-rag.en.md) | **Look things up and remember preferences** | [`trip/C2`](trip/C2/README.en.md). Optional: `stage-6/`, 5 |
+| [C4](../stages/07-multi-agent-production.en.md) | **Go live** | [`trip/C4`](trip/C4/README.en.md). Optional: `stage-7/`, 6. You can go Eval → Observability → Safe Execution → Deploy |
 | [B1–B5](../tracks/cli/A1-cli-intro.en.md) | Build a dinner page with a coding agent | [Dinner practice kit](dinner/README.en.md). Optional: [offline expense tracker](ledger/README.en.md), [shopping list](shopping-list/shopping-list.en.zip) |
 
 </div>
@@ -158,12 +161,13 @@ Start with the tag in the exercise. The table shows download sizes from Ollama�
 | Range | Default tag | Official download size | Why |
 |:---|:---|---:|:---|
 | Stages 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | Chat and Prompt exercises |
-| C1–C3 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | Current default for tool-use examples |
-| C4 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | Evaluation, observability, and deployment; `06-safe-execution` needs no model |
+| C1–C4 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | The trip assistant and the tool-use exercises |
+| C2–C4 | [`qwen3-embedding:0.6b`](https://ollama.com/library/qwen3-embedding:0.6b) | 639 MB | Finds notices with a similar meaning (checked 2026-12-30) |
+| C4, optional | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | Evaluation, observability, and deployment in `stage-7/`; `06-safe-execution` needs no model |
 
 </div>
 
-**C2 starts with embeddings, retrieval and chunking.** Exercise 4 introduces answer generation. The cloud version of exercise 1 uses the OpenAI embeddings API. Check its key and cost instructions first.
+**The optional C2 exercises start with embeddings, retrieval and chunking.** Exercise 4 introduces answer generation. The cloud version of exercise 1 uses the OpenAI embeddings API. Check its key and cost instructions first.
 
 Current models, prices, Context, and alternatives are maintained only in [Stage 1](../stages/01-llm-basics.en.md), so two pages do not tell two different stories.
 

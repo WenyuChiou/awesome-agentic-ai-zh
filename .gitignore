@@ -11,6 +11,16 @@ Thumbs.db
 .env
 .cache/
 .stage06-memory/
+examples/trip/**/my_*
+examples/trip/**/C3/notices/
+examples/trip/**/C3/outbox.txt
+examples/trip/**/C3/progress.db
+examples/trip/**/C4/notices/
+examples/trip/**/C4/last.json
+examples/trip/**/C4/outbox.txt
+examples/trip/**/C4/progress.json
+examples/trip/**/C4/progress.tmp
+examples/trip/**/C4/record.jsonl
 examples/stage-7/02-eval/reports/
 
 # Generated

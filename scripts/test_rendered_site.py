@@ -991,6 +991,29 @@ def test_the_shared_chapters_open_their_core_terms_and_exercises(tmp_path):
                 assert [opened for title, opened in sections if optional[suffix] in title.lower()] == [False], sections
 
 
+@pytest.mark.parametrize("suffix", ["", ".zh-Hans", ".en"])
+@pytest.mark.parametrize("name", ["03-tool-use-and-hello-agent", "06-memory-rag", "04-agent-frameworks", "07-multi-agent-production"])
+def test_track_c_opens_everything_but_the_extra_exercises(name, suffix, tmp_path):
+    import markdown
+    from mkdocs.config import load_config
+
+    config = load_config(str(ROOT / "mkdocs.yml"), docs_dir=str(tmp_path))
+    src = f"stages/{name}{suffix}.md"
+    raw = markdown.markdown(
+        (ROOT / src).read_text(encoding="utf-8"),
+        extensions=config["markdown_extensions"], extension_configs=config["mdx_configs"],
+    )
+    page = SimpleNamespace(url=f"stages/{name}/", content=raw, file=SimpleNamespace(src_path=src))
+    hooks.on_page_context({}, page=page, config=None, nav=None)
+    titles = _titles(page.content)
+    sections = [(title, opened) for level, title, opened in titles if level == 2]
+    assert [title for title, opened in sections if not opened] == [title for title, _ in sections if "🔎" in title]
+    assert all(sum(mark in title for title, _ in sections) == 1 for mark in "📌🚪🧩📚🛠🔎🎯✅")
+    # Exercise 1 is ready to read. The others show what they are about.
+    start = next(index for index, (_, title, _) in enumerate(titles) if "🛠" in title)
+    assert [opened for level, _, opened in titles[start + 1:start + 4]] == [True, False, False]
+
+
 @pytest.mark.parametrize("body,opened", [
     ("<p>到 Stage 1 看模型怎麼回答。</p>", True),
     ('<p><a id="old"></a></p>\n<details><summary>怎麼進去，怎麼出來？</summary>\n' + "<p>內容</p>\n" * 9 + "</details>", True),

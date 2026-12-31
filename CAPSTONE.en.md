@@ -260,6 +260,8 @@ The write demo changes only four cells for A in `.cache/practice.xlsx`. The star
 - <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> **[Knowledge worker](branches/for-knowledge-worker.en.md)**　After two meetings, which tasks still have no owner?
 - <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> **[Everyday user](branches/for-everyday-users.en.md)**　Which store can deliver on time for less, including shipping?
 
+**Want to grow the trip assistant from C1–C4?** Read [Hello-Agents, chapter 13](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter13/Chapter13-Intelligent-Travel-Assistant.md). It builds a travel assistant with maps, a budget and a web page.
+
 ## How to show your work
 
 Include a short guide. Describe a number you almost trusted and how you checked it. For feedback, share your practice work and self-assessment in [GitHub Discussions](https://github.com/WenyuChiou/awesome-agentic-ai-zh/discussions). Keep company emails, quotes and account details private.

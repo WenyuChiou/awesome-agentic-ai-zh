@@ -159,7 +159,7 @@ A model on your own computer has no API bill. Hardware, electricity, download ti
 - Ollama also offers [cloud models](https://docs.ollama.com/cloud). To use only local models, follow the [FAQ](https://docs.ollama.com/faq) and set `disable_ollama_cloud` or `OLLAMA_NO_CLOUD=1`.
 - Once you’ve downloaded a model, LM Studio can [work offline](https://lmstudio.ai/docs/app/offline). To see which features connect to the internet, read the [privacy page](https://lmstudio.ai/app-privacy).
 
-The exercises here use three local models: `gemma4:e4b` for Stages 1–2, `qwen2.5:3b` for the tool exercises in C1–C3, and `qwen3.5:4b` for C4. These are our defaults, not a ranking.
+The exercises here mainly use these local models: `gemma4:e4b` for Stages 1–2, `qwen2.5:3b` for C1–C4, `qwen3-embedding:0.6b` for C2–C4, and `qwen3.5:4b` for the optional C4 exercises. These are our defaults, not a ranking.
 
 </details>
 
@@ -228,7 +228,7 @@ In each new terminal, activate the environment from the project root.
 - Windows PowerShell — `.\.venv\Scripts\Activate.ps1`
 - Windows Command Prompt (cmd) — `.venv\Scripts\activate.bat`
 
-If PowerShell blocks the script, open Command Prompt (cmd) in the project root and run the last line above.
+If PowerShell blocks the script, open Command Prompt (cmd) in the project root and run the last line. cmd has no `cp`; use File Explorer.
 
 Run `python -m pip --version` in the same window. Look for `.venv` in the path and `python 3.12`. Keep using this window for [C1](../stages/03-tool-use-and-hello-agent.en.md).
 

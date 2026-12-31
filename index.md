@@ -26,7 +26,7 @@ hide:
 
 <a class="aaz-primary" href="branches/for-everyday-users.md#reminder-practice"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用助手回覆改期信，免寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
 <a class="aaz-coding" href="tracks/cli/A1-cli-intro.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">做一個約飯小網頁，不用會寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
-<a class="aaz-build" href="stages/03-tool-use-and-hello-agent.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己做 Agent</strong> <span class="aaz-choice-task">從&nbsp;C1&nbsp;開始，寫程式讓它查氣溫。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
+<a class="aaz-build" href="stages/03-tool-use-and-hello-agent.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己做 Agent</strong> <span class="aaz-choice-task">從&nbsp;C1&nbsp;開始，寫程式讓它查天氣。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
 每週學 5–8 小時：A 約 2 週、B 約 8–10 週、C 約 16–22 週。
 
@@ -339,21 +339,21 @@ Stage 0–3 是共用基礎。想用手機交代小事，選 A。想和助手做
     <span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span>
     <span class="aaz-route-label">C1</span>
     <span class="aaz-route-title">工具與迴圈</span>
-    <span class="aaz-route-result">檢查城市和單位，用固定的 26°C 練習核對工具回覆。</span>
+    <span class="aaz-route-result">週末哪天適合出門？寫一個會自己查天氣的助手。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/06-memory-rag.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span>
     <span class="aaz-route-label">C2</span>
     <span class="aaz-route-title">查資料、記偏好</span>
-    <span class="aaz-route-result">從公告找答案。記住偏好前，先取得同意。</span>
+    <span class="aaz-route-result">星光館幾點開門？先翻公告再回答。你的偏好，問過你才記。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/04-agent-frameworks.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--branches" aria-hidden="true"></span>
     <span class="aaz-route-label">C3</span>
     <span class="aaz-route-title">排流程</span>
-    <span class="aaz-route-result">安排查資料、寫草稿和等人確認的順序。</span>
+    <span class="aaz-route-result">先列步驟，再照著查。寫好訊息，等你同意才送出。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/harness-and-loop.md" class="aaz-route-link">
@@ -374,7 +374,7 @@ Stage 0–3 是共用基礎。想用手機交代小事，選 A。想和助手做
     <span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span>
     <span class="aaz-route-label">C4</span>
     <span class="aaz-route-title">上線</span>
-    <span class="aaz-route-result">測試結果、追查錯誤，練習核准和中斷後接續。</span>
+    <span class="aaz-route-result">朋友問別的也答得對嗎？每次改完都用考題重考。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>

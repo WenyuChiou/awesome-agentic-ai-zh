@@ -200,6 +200,7 @@ def test_track_b_copyable_prompts_fit_eleven_full_width_characters(suffix):
         for block in blocks:
             # Directory trees, raw test output, run logs and YAML metadata are not prompts.
             if block.startswith(("my-plugin/", "FAIL:", "---\n", "Try 1:", "第 1 次：", "Test added:", "加考題　", "加考题　",
+                                 "查到：", "Found: ",
                                  "✗ ", "Start: ")):
                 continue
             for line in block.splitlines():
@@ -251,6 +252,7 @@ def test_shared_reading_links_explain_what_to_look_for(suffix):
     for stem, expected in (("harness-and-loop", 2), ("review-and-trim", 3)):
         text = (ROOT / "stages" / f"{stem}{suffix}.md").read_text(encoding="utf-8")
         reading = text.split("## 📚", 1)[1].split("\n## ", 1)[0]
+        reading = re.sub(r'<a href="([^"]+)">(.*?)</a>', r"[\2](\1)", reading)
         links = re.findall(r"^\d+\. \[.+?\]\([^)]+\)(.*)$", reading, re.M)
         assert len(links) == expected and all(note.strip() for note in links)
         assert "<details" not in reading

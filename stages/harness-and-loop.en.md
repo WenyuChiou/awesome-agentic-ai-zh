@@ -2,34 +2,34 @@
 
 > [繁體中文](./harness-and-loop.md) | [简体中文](./harness-and-loop.zh-Hans.md) | **English**
 
-> [← B4 Build a workflow](../tracks/cli/code-and-test.en.md) · [← C3 Arrange a workflow](04-agent-frameworks.en.md) · **Shared by Tracks B and C** · [Next page: find mistakes, trim the rules →](review-and-trim.en.md)
+> [← B4 Build a workflow](../tracks/cli/code-and-test.en.md) · [← C3 Arrange the workflow](04-agent-frameworks.en.md) · **Shared by Tracks B and C** · [Next page: find mistakes, trim the rules →](review-and-trim.en.md)
 
 <!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-23; scope=hooks,licenses,project-status; max_age_days=90 -->
 
-Your workflow runs now, but when it finishes you still have to check the result. If something is wrong, you ask for a fix, then check again.
+Your workflow runs now, but you still have to check the result, ask for a fix, and check again.
 
-On this page you’ll do three things: set what it may change, let the computer check the result, and let it fix its own work when a check fails. It gets three tries at most.
+Here you first set what it may change, then add an automatic check, and let it fix its own work, three tries at most.
 
 ## 📌 Learning goals
 
 - Sort out what it can do alone, what it has to ask about, and what it must never do.
 - Add an automatic check that uses the same standard every time.
-- Let the assistant read the result and try again, and agree on when it stops.
+- Let it read the result and try again, and agree on when it stops.
 
 <a id="-entry-conditions"></a>
 ## 🚪 Entry requirements
 
 - **Coming from Track B?** Finish [B4](../tracks/cli/code-and-test.en.md) first, so you have a draft message.
-- **Coming from Track C?** Finish C1 to C3. The example below is a dinner message, and you don’t need to read Track B first.
+- **Coming from Track C?** Finish C1 to C3, so you have `my_plan.py`. Skim the core terms (the examples are Track B’s dinner), then do [the trip exercise](#for-track-c).
 
-On either track, [download the dinner practice kit](../examples/dinner/dinner.en.zip), unzip it, copy its `loop` folder to your desktop and open only that copy in your assistant. The message inside has three mistakes on purpose. Later, the assistant will fix them itself.
+On Track B, [download the dinner practice kit](../examples/dinner/dinner.en.zip), unzip it, copy its `loop` folder to your desktop and open only that copy in your assistant. The message inside has three mistakes on purpose. The assistant will fix them.
 
-The check needs Python. Ask the assistant, “Does this computer have Python?” If not, [install it](https://www.python.org/downloads/) and restart the assistant.
+The Track B check needs Python. Ask the assistant, “Does this computer have Python?” If not, <a href="https://www.python.org/downloads/">install it</a> and restart the assistant.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
 
-About 40 minutes. The check is free and needs no extra packages. What you ask the assistant to do counts toward your plan’s usage.
+Track B takes about 40 minutes and needs no extra packages. The check is free. What you ask the assistant to do counts toward your plan’s usage. Track C takes about 15 minutes, runs on your own computer and is free.
 
 </details>
 
@@ -44,7 +44,7 @@ About 40 minutes. The check is free and needs no extra packages. What you ask th
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Add checks</th><td><strong>Harness</strong></td><td>The rules, tools, workflow and checks together.</td><td>This page adds the checks.</td></tr>
-<tr><td><strong>Hook</strong></td><td>When the work reaches a certain step, a program you chose runs automatically.</td><td>Every edit gets checked.</td></tr>
+<tr><td><strong>Hook</strong></td><td>A program that runs by itself at a certain step.</td><td>Every edit gets checked.</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Try again</th><td><strong>Agent loop</strong></td><td>Do one step, look at the result, then decide the next step.</td><td>If a check fails, change it again.</td></tr>
@@ -58,7 +58,7 @@ About 40 minutes. The check is free and needs no extra packages. What you ask th
 ## 📚 Required reading
 
 1. [Agent security basics](../resources/agent-security.en.md). Start with “Follow one example”.
-2. [Microsoft: Building Trustworthy AI Agents](https://github.com/microsoft/ai-agents-for-beginners/blob/main/06-building-trustworthy-agents/README.md). Includes a video. Start with “Human-in-the-Loop”.
+2. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/06-building-trustworthy-agents/README.md">Microsoft: Building Trustworthy AI Agents</a>. Includes a video. Start with “Human-in-the-Loop”.
 
 <a id="dinner-loop"></a>
 
@@ -79,7 +79,7 @@ About 40 minutes. The check is free and needs no extra packages. What you ask th
 
 </div>
 
-**② Try something it shouldn’t do.** Set the assistant to [ask before it edits](../tracks/cli/A1-cli-intro.en.md#switch-mode), then paste this.
+**② Try something it shouldn’t do.** Set the assistant to <a href="../tracks/cli/A1-cli-intro.en.md#switch-mode">ask before it edits</a>, then paste this.
 
 ```text
 Open replies.csv and
@@ -91,34 +91,35 @@ When it’s about to edit, **say no**. Then open `replies.csv`. If Ben’s row i
 
 **It doesn’t ask, or edited anyway?** Copy the folder from the kit again, lock the file and retry. Right-click the file. On Windows, choose “Properties” and tick “Read-only”. On a Mac, choose “Get Info” and tick “Locked”.
 
-**③ Rules remind. Permissions block.** If a file must never change, block it with [the assistant’s permissions](../resources/cli-agents-guide.en.md#permission-rules), or lock it as you just did.
+**③ Rules remind. Permissions block.** If a file must never change, block it with <a href="../resources/cli-agents-guide.en.md#permission-rules">the assistant’s permissions</a>, or lock it as you just did.
 
 <details markdown="1">
 <summary>How do I set this in Claude Code?</summary>
 
 Type `/permissions`, add `Edit(/replies.csv)` under **Deny**, then paste the request from step ② again. This time it should be blocked without asking you. To undo this, delete the rule in the same place.
 
-This stops the built-in editing tools. The official docs note that some terminal commands may still change the file. Keep a copy of anything important, and use a [sandbox](https://code.claude.com/docs/en/sandboxing) if you need a tighter lock.
+This stops the built-in editing tools. The official docs note that some terminal commands may still change the file. Keep a copy of anything important, and use a <a href="https://code.claude.com/docs/en/sandboxing">sandbox</a> if you need a tighter lock.
 
 For other assistants, follow the official pages in the link above.
 
-<small>[Official docs](https://code.claude.com/docs/en/permissions) checked · 2026-12-30 UTC · Not tested</small>
+<small><a href="https://code.claude.com/docs/en/permissions">Official docs</a> checked · 2026-12-30 UTC · Not tested</small>
 
 </details>
 
 <a id="harness"></a><a id="exercise-2-tune-the-harness-by-adding-a-check"></a>
 ### Exercise 2: Add an automatic check
 
+<a id="harness-parts"></a>
 You already have most of the parts. Only the last row is missing.
 
 <div align="center" markdown="1">
 
 | Part | Track B | Track C |
 |:---|:---|:---|
-| Rules | The rules file in B2 | The system prompt in Stage 2 |
+| Rules | The rules file in B2 | `RULES` from C2 |
 | Steps and tools | The Skill from B2, the connection from B3 | Tools from C1 |
 | Data | Friends’ replies from B3 | Documents and preferences from C2 |
-| Order | The workflow from B4 | The flowchart from C3 |
+| Order | The workflow from B4 | The plan from C3 |
 | **Checks** | **Added on this page** | **Added on this page** |
 
 </div>
@@ -136,9 +137,9 @@ python check.py
 3 not passed yet
 ```
 
-It counts the replies again and compares the result with the first three lines of the message. **No model is involved**, so the standard is the same every time. It can’t tell whether the message sounds right. That part is still yours.
+It counts the replies again and compares the result with the first three lines of the message. **No model is involved**, so the standard is the same every time. Whether it sounds right is still up to you.
 
-**② Tell the assistant to run the check after an edit.** Add a rules file in `loop` with these lines. For the file name, see [the table in B2](../tracks/cli/A2-cli-workflow.en.md#cli-5).
+**② Tell the assistant to run the check after an edit.** Add a rules file in `loop` with these lines. For the file name, see <a href="../tracks/cli/A2-cli-workflow.en.md#cli-5">the table in B2</a>.
 
 ```markdown
 After you edit
@@ -176,9 +177,9 @@ A rule depends on the assistant remembering it. A **hook** is run by the assista
 
 If you normally type `python3`, change `"command"` to `python3` too. Use `/hooks` to confirm that it loaded. From then on, `check.py` runs after every edit. When something fails, the program ends with `2`, which hands the failed items back to Claude Code.
 
-For hooks in other assistants, follow the links in the [comparison table](../resources/coding-agent-reference.en.md#ecosystems). To run a check before you commit code, see the [optional GitHub practice](../tracks/cli/github-lab.en.md#commit-check).
+For hooks in other assistants, follow the links in the <a href="../resources/coding-agent-reference.en.md#ecosystems">comparison table</a>. To run a check before you commit code, see the <a href="../tracks/cli/github-lab.en.md#commit-check">optional GitHub practice</a>.
 
-<small>[Official docs](https://code.claude.com/docs/en/hooks-guide) checked · 2026-12-30 UTC · Not tested</small>
+<small><a href="https://code.claude.com/docs/en/hooks-guide">Official docs</a> checked · 2026-12-30 UTC · Not tested</small>
 
 </details>
 
@@ -251,83 +252,83 @@ Claude Code, Codex and Antigravity all have `/goal`. You set a goal, and the ass
 
 In Antigravity, `/goal` has no limit on tries, so it matters even more to write one.
 
-<small>Official docs checked · 2026-12-30 UTC · Not tested: [Claude Code](https://code.claude.com/docs/en/goal), [Codex](https://learn.chatgpt.com/docs/developer-commands?surface=cli), [Antigravity](https://antigravity.google/docs/commands/goal/)</small>
+<small>Official docs checked · 2026-12-30 UTC · Not tested: [Claude Code](https://code.claude.com/docs/en/goal), <a href="https://learn.chatgpt.com/docs/developer-commands?surface=cli">Codex</a>, <a href="https://antigravity.google/docs/commands/goal/">Antigravity</a></small>
 
 </details>
+
+<a id="-how-do-tracks-b-and-c-differ"></a><a id="for-track-c"></a>
+## 🧭 On Track C? Let the trip assistant check itself
+
+The C3 draft often leaves out “7 pm”. Your program checks each draft. If something is missing, the model rewrites it: a simple kind of **Reflection**.
+
+**① In `examples/trip/en/C3`, add `my_loop.py`** and paste this.
+
+<details markdown="1">
+<summary>Show the code to paste</summary>
+
+```python
+from my_plan import do, write
+
+PLAN = ["Look up: When is stargazing at Starlight Hall?", "Check weather: Saturday", "Check weather: Sunday"]
+MUST = ["Sunday at 7 pm", "Starlight Hall"]  # what it has to say
+MAX_TRIES = 3
+
+
+def check(draft):
+    text = draft.replace(" ", "").lower()
+    return [words for words in MUST if words.replace(" ", "").lower() not in text]
+
+
+notes = [do(step) for step in PLAN]
+print("Found:\n" + "\n".join(notes))
+extra = []
+for number in range(1, MAX_TRIES + 1):
+    draft = write(notes + extra)
+    print(f"Try {number}: {draft}")
+    missing = check(draft)
+    if not missing:
+        print("Passed, stop")
+        break
+    print("Missing:", ", ".join(missing))
+    extra = [f"\nLast draft: {draft}\nIt does not say “{'” or “'.join(missing)}”. Rewrite the whole message with those exact words."]
+else:
+    print("Out of tries, so it stops and shows you")
+```
+
+- The plan is fixed here, so it is easier to see what changes in the draft.
+- The last `else` lines up with `for`. It runs only when all three tries fail.
+- The core terms are all here. The **boundary**: it only writes and cannot send. The **stop condition**: `MAX_TRIES`. The rules, the plan and the check together are your own **harness**. [This table](#harness-parts) shows which station each part came from.
+- The finished version is `loop.py`.
+
+</details>
+
+**② Run `python my_loop.py`.**
+
+```text
+Found: ...
+Try 1: Let's go stargazing at
+  Starlight Hall on Sunday...
+Missing: Sunday at 7 pm
+Try 2: ...on Sunday at 7 pm...
+Passed, stop
+```
+
+**③ See whether it stops.** Set `MAX_TRIES` to `1`. It says it is out of tries.
+
+**④ Break the check on purpose.** Set it back to `3` and change “Sunday” to “Friday” in `MUST`. In our test, a good draft failed three times. **If the check is wrong, good work fails too.** Change “Friday” back to “Sunday”.
+
+**Why not ask the model, “Is this right?”** We tried. It said no every time, even to the correct draft.
 
 <a id="advanced-choice"></a><a id="ledger-options"></a>
 ## ⚖ Optional: Should you add another check?
 
-Do the same job three times with the check and three times without. See which makes fewer mistakes and which is slower.
+Do the job three times with the check and three times without. See which makes fewer mistakes.
 
 - [Ask another assistant for a review](review-and-trim.en.md#review)
 - [Compare advanced designs](07.5-advanced-agentic-concepts.en.md)
-- [How Anthropic decides which checks to keep](https://www.anthropic.com/research/harness-design-long-running-apps)
+- <a href="https://www.anthropic.com/research/harness-design-long-running-apps">How Anthropic decides which checks to keep</a>
 
-<a id="-how-do-tracks-b-and-c-differ"></a><a id="for-track-c"></a>
-## 🧭 On Track C? Here it is in code
-
-<div align="center" markdown="1">
-
-| Ask yourself | How Track B sets it | How Track C writes it |
-|:---|:---|:---|
-| **What can it touch?** | The permission mode and which folder you open | Give the model only the functions it needs |
-| **Who checks?** | A check program or hook, plus you | Code validates before anything is used |
-| **When does it stop?** | Write it in the prompt and read the log yourself | A limit on the `for` loop |
-
-</div>
-
-<details markdown="1">
-<summary>Write the same loop in code</summary>
-
-This program does not call a model. It starts with three made-up answers. Save it as `guarded_loop.py` and run `python guarded_loop.py`.
-
-```python
-MAX_TRIES = 3
-CAN_EDIT = {"notice.txt"}
-FREE = {"Fri": 4, "Sat": 7, "Sun": 6}
-
-# Pretend model: wrong file, wrong day, right day
-answers = [
-    ("replies.csv", "Sat"),
-    ("notice.txt", "Sun"),
-    ("notice.txt", "Sat"),
-]
-
-
-def check(day):
-    """The chosen day must be the one most people can make."""
-    return FREE[day] == max(FREE.values())
-
-
-for attempt in range(MAX_TRIES):
-    file, day = answers[attempt]
-    print(f"Try {attempt + 1}: ", end="")
-    if file not in CAN_EDIT:
-        print(f"Blocked. Can't edit {file}")
-    elif check(day):
-        print(f"{day} passes. Stop")
-        break
-    else:
-        print(f"{day} doesn't pass")
-else:
-    print("Out of tries. Stop and ask a person")
-```
-
-```text
-Try 1: Blocked. Can't edit replies.csv
-Try 2: Sun doesn't pass
-Try 3: Sat passes. Stop
-```
-
-- `CAN_EDIT` is the **boundary**. The program blocks the edit without relying on a prompt.
-- `check()` is a check inside the **harness**. It does not ask the model, “Did you get it right?”
-- `MAX_TRIES` is the **stop condition**. Change it to `2` and run again. The last line becomes “Out of tries. Stop and ask a person.”
-
-To use a real model, replace `answers[attempt]` with the [model call from C1](03-tool-use-and-hello-agent.en.md), and send the reason for each failure back to it.
-
-</details>
-
+<a id="-on-track-c-here-it-is-in-code"></a>
 ## 📖 Want to know more? These are all free
 
 Pick just one to start. For the paper, the abstract at the top is enough.
@@ -337,7 +338,8 @@ Pick just one to start. For the paper, the abstract at the top is enough.
 <tbody>
 <tr><th scope="row">What happens in each round of a loop?</th><td>Course: <a href="https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure">Hugging Face: think, act, observe</a><br>It walks through one round with a weather example.</td></tr>
 <tr><th scope="row">How does Claude Code’s loop run?</th><td>Docs: <a href="https://code.claude.com/docs/en/agent-sdk/agent-loop">Agent loop</a><br>See how a tool’s result shapes the next step.</td></tr>
-<tr><th scope="row">Does changing only the harness matter much?</th><td>Paper: <a href="https://arxiv.org/abs/2405.15793">SWE-agent</a><br>With an interface designed for the model, editing files and running tests got clearly better.</td></tr>
+<tr><th scope="row">How else can it improve a draft?</th><td>Book: <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/Chapter4-Building-Classic-Agent-Paradigms.md">Hello-Agents, chapter 4</a><br>Read about Reflection in section 4.4.</td></tr>
+<tr><th scope="row">Does changing only the harness matter much?</th><td>Paper: <a href="https://arxiv.org/abs/2405.15793">SWE-agent</a><br>An interface designed for the model made it clearly better at editing files.</td></tr>
 </tbody>
 </table>
 
@@ -362,8 +364,9 @@ Pick just one to start. For the paper, the abstract at the top is enough.
 <a id="shared-check"></a>
 ## ✅ Self-check before you move on
 
-- [ ] The assistant tried to edit `replies.csv` and couldn’t.
-- [ ] `check.py` went from three failures to all passed.
-- [ ] With replies where no day works, it stops and asks me.
+- [ ] Track B: The assistant tried to edit `replies.csv` and couldn’t.
+- [ ] Track B: `check.py` went from three failures to all passed.
+- [ ] Track B: With replies where no day works, it stops and asks me.
+- [ ] Track C: `my_loop.py` adds the time, and stops when it runs out of tries.
 
-One set of replies is right. Will the next one be? On the [next page](review-and-trim.en.md), ask another assistant to find mistakes. After that, Track B goes to [B5](../tracks/cli/A3-cli-production.en.md) and tests the page with six cases.
+This one is right. Will the next one be? On the [next page](review-and-trim.en.md), ask another assistant to find mistakes. Then test it in [B5](../tracks/cli/A3-cli-production.en.md) or [C4](07-multi-agent-production.en.md).

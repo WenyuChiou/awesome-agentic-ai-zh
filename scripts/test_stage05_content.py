@@ -402,9 +402,14 @@ def test_b3_continues_the_folder_and_the_rules_from_b2(page: Path) -> None:
     assert "check-dinner" not in _fence_after(skill, "**③", "text")
 
 
+def _markdown_links(text: str) -> str:
+    """The lessons write some links as HTML. Read both kinds the same way."""
+    return re.sub(r'<a href="([^"]+)">(.*?)</a>', r"[\2](\1)", text)
+
+
 @pytest.mark.parametrize("page", HOOK_PAGES)
 def test_the_hook_is_optional_and_says_how_to_confirm_it(page: Path) -> None:
-    text = page.read_text(encoding="utf-8")
+    text = _markdown_links(page.read_text(encoding="utf-8"))
     lab = text.split("`.claude/settings.json`", 1)[1].split("</details>", 1)[0]
     assert text.split("`.claude/settings.json`", 1)[0].rstrip().count("<details") > text.split(
         "`.claude/settings.json`", 1)[0].count("</details>")
@@ -415,7 +420,7 @@ def test_the_hook_is_optional_and_says_how_to_confirm_it(page: Path) -> None:
 
 @pytest.mark.parametrize("page", HOOK_PAGES)
 def test_commit_check_is_proven_by_breaking_the_program(page: Path) -> None:
-    shared = page.read_text(encoding="utf-8")
+    shared = _markdown_links(page.read_text(encoding="utf-8"))
     assert f"](../tracks/cli/github-lab{_suffix(page)}#commit-check)" in shared
     text = (ROOT / f"tracks/cli/github-lab{_suffix(page)}").read_text(encoding="utf-8")
     lab = text.split('<a id="commit-check"></a>', 1)[1].split("<details", 1)[0]

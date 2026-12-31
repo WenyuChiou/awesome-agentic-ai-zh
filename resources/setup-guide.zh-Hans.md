@@ -159,7 +159,7 @@
 - Ollama 也有[云端模型](https://docs.ollama.com/cloud)。只想用本机，依[常见问题](https://docs.ollama.com/faq)设置 `disable_ollama_cloud` 或 `OLLAMA_NO_CLOUD=1`。
 - LM Studio 下载好模型后可以[离线使用](https://lmstudio.ai/docs/app/offline)。哪些功能会连网，看[隐私说明](https://lmstudio.ai/app-privacy)。
 
-这份教材的练习用这三个本地模型：Stage 1–2 用 `gemma4:e4b`，C1–C3 的工具练习用 `qwen2.5:3b`，C4 用 `qwen3.5:4b`。这是教材的默认，不是模型排名。
+这份教材的练习主要用这几个本地模型：Stage 1–2 用 `gemma4:e4b`，C1–C4 用 `qwen2.5:3b`，C2–C4 找资料再加 `qwen3-embedding:0.6b`，C4 的选做练习用 `qwen3.5:4b`。这是教材的默认，不是模型排名。
 
 </details>
 
@@ -228,7 +228,7 @@ uv venv --python 3.12 --seed .venv
 - Windows PowerShell 用 `.\.venv\Scripts\Activate.ps1`
 - Windows 命令提示符（cmd）用 `.venv\Scripts\activate.bat`
 
-如果 PowerShell 不允许运行脚本，请改用命令提示符（cmd）。回到项目最外层，运行上面 cmd 那一行。
+如果 PowerShell 不允许运行脚本，请改用命令提示符（cmd）。回到项目最外层，运行上面 cmd 那一行。cmd 没有 `cp`，练习要复制文件时，用文件资源管理器就好。
 
 在刚才的窗口执行 `python -m pip --version`，确认路径包含 `.venv`，版本显示 `python 3.12`。回到 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md)，用同一个终端做练习。
 

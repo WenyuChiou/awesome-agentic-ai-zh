@@ -89,11 +89,16 @@ def test_docker_uses_environment_names_including_the_selected_langfuse_url():
         assert re.findall(r"(?m)^[ \t]+-e ANTHROPIC_API_KEY(?=\s)", commands), example
 
 
-def test_c1_cost_note_distinguishes_six_programs_and_the_model_free_exercise():
+def test_c1_cost_note_covers_the_optional_exercises_and_the_model_free_one():
     for suffix in (".md", ".zh-Hans.md", ".en.md"):
         guides = list((EXAMPLES / "stage-3").glob("*/README" + suffix))
         assert len(guides) == 6
         for page in guides:
             text = page.read_text(encoding="utf-8")
             note = next((line for line in text.splitlines() if "C1" in line and "US$0" in line), "")
-            assert "1–6" in note and "7" in note and "MCP" in note, page
+            optional, no_model = {
+                ".md": ("選做練習", "MCP 那一題，不會呼叫模型"),
+                ".zh-Hans.md": ("选做练习", "MCP 那一题，不会调用模型"),
+                ".en.md": ("optional C1 exercises", "MCP server doesn’t call a model"),
+            }[suffix]
+            assert optional in note and no_model in note, page

@@ -43,7 +43,7 @@
 
 ## ⏱ 两种时间范围
 
-- **Short-term Memory（短期记忆）**：只服务一段对话（**thread**）或当前的任务，例如消息、上传文件、工具结果与做到哪一步。LangGraph 用 **checkpointer**（存进度的组件，C3 练习 3 会用到）保存它。
+- **Short-term Memory（短期记忆）**：只服务一段对话（**thread**）或当前的任务，例如消息、上传文件、工具结果与做到哪一步。LangGraph 用 **checkpointer**（存进度的组件，C3 会用到）保存它。
 - **Long-term Memory（长期记忆）**：换一段对话仍需要，例如用户允许保存的偏好、项目事实或可重用经验。要用 **namespace**（分开每个人数据的标签）隔离不同用户与应用。
 
 短期不等于“只放 RAM”；长期也不等于“永远不删”。差别在取回范围与生命周期，不是硬盘或内存的名称。
@@ -101,7 +101,7 @@
 
 这次只存一项不敏感的偏好。假设你告诉助手“请记住，查车次时我想先看早班车。”
 
-[C2 练习 5](../examples/stage-6/05-long-term-memory/README.zh-Hans.md) 的 `MemoryStore` 用 `remember` 存偏好，用 `recall` 查偏好。可以加上更新、删除和 `user_id`，每人用不同的 `path`。
+[C2 的长期记忆练习](../examples/stage-6/05-long-term-memory/README.zh-Hans.md) 的 `MemoryStore` 用 `remember` 存偏好，用 `recall` 查偏好。可以加上更新、删除和 `user_id`，每人用不同的 `path`。
 
 1. 写入偏好与 `user_id`、来源、时间、保存期限。这些字段可以放进 ChromaDB 的 `metadatas`。
 2. 关掉程序再开一次，用同一个 `user_id` 搜索，确认还能读到这条偏好。

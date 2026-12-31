@@ -10,10 +10,13 @@
 
 在章節裡讀過一個觀念，來這裡動手試一次。先挑一題，從它的 README 開始。只裝這題需要的工具就好。
 
+**走路線 C？** 四站的程式都在 [`trip/`](trip/C1/README.md)，從 C1 開始。
+
 **走路線 B？** 先看[約飯練習包](dinner/README.md)，每一站做好的網頁都能直接打開。想再做一個，還有[開源記帳本](ledger/README.md)。
 
 > **雲端範例相容性**：範例保留 Haiku 4.5 相容性基準。使用雲端前先看該題預算；換新模型不能只改型號。離線測試不代表真實模型品質。
 
+<a id="newer-model"></a>
 <details markdown="1">
 <summary>改用 Haiku 5.5 前要檢查什麼</summary>
 
@@ -133,7 +136,7 @@ python starter_anthropic.py
 
 ## 🧭 依 Stage 找範例
 
-先在表格左欄找你正在讀的章節，再看右欄的資料夾。資料夾沿用早期編號，所以 C2 的程式在 `stage-6/`，C3 的程式在 `stage-4/`。**做 C3 時，每一題都要另建一個 Python 3.11 環境。** 有些短練習直接放在章節裡。
+先在表格左欄找你正在讀的章節，再看右欄的資料夾。C1–C4 的主要練習放在 `trip/`。`stage-3/`、`stage-4/`、`stage-6/`、`stage-7/` 是選做練習，沿用早期編號。**做 `stage-4/` 時，每一題都要另建一個 Python 3.11 環境。** 有些短練習直接放在章節裡。
 
 <div align="center" markdown="1">
 
@@ -141,11 +144,11 @@ python starter_anthropic.py
 |:---|:---|:---|
 | [Stage 1](../stages/01-llm-basics.md) | 認識語言模型、處理錯誤 | `stage-1/`：2 個 |
 | [Stage 2](../stages/02-prompt-engineering.md) | 提示詞設計與小型評測迴圈 | `stage-2/`：1 個 |
-| [C1](../stages/03-tool-use-and-hello-agent.md) | **工具使用與第一個 Agent Loop** | `stage-3/`：6 個 |
-| [C3](../stages/04-agent-frameworks.md) | **Workflow Graph 與 Agent 框架** | `stage-4/`：5 個；各用自己的 Python 3.11 環境 |
+| [C1](../stages/03-tool-use-and-hello-agent.md) | **工具與迴圈** | [`trip/C1`](trip/C1/README.md)。選做：`stage-3/`，6 個 |
+| [C3](../stages/04-agent-frameworks.md) | **排流程** | [`trip/C3`](trip/C3/README.md)。選做：`stage-4/`，5 個，各用自己的 Python 3.11 環境 |
 | [B3](../stages/05-claude-code-ecosystem.md) | 接工具、Claude Code 零件與 Skill | `stage-5/`：1 個；其餘是章內練習 |
-| [C2](../stages/06-memory-rag.md) | Embedding、RAG 與 Memory | `stage-6/`：5 個 |
-| [C4](../stages/07-multi-agent-production.md) | **Agent Production Engineering** | `stage-7/`：6 個；核心順序是 Eval → Observability → Safe Execution → Deploy |
+| [C2](../stages/06-memory-rag.md) | **查資料、記偏好** | [`trip/C2`](trip/C2/README.md)。選做：`stage-6/`，5 個 |
+| [C4](../stages/07-multi-agent-production.md) | **上線** | [`trip/C4`](trip/C4/README.md)。選做：`stage-7/`，6 個，可以照 Eval → Observability → Safe Execution → Deploy 的順序做 |
 | [B1–B5](../tracks/cli/A1-cli-intro.md) | 用 Coding Agent 做約飯網頁 | [約飯練習包](dinner/README.md)。選做：[離線記帳本](ledger/README.md)、[買菜清單](shopping-list/shopping-list.zip) |
 
 </div>
@@ -159,12 +162,13 @@ python starter_anthropic.py
 | 範圍 | 預設 tag | 官方顯示下載大小 | 為什麼 |
 |:---|:---|---:|:---|
 | Stage 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | 純對話與 Prompt 練習 |
-| C1–C3 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 目前範例的工具呼叫練習預設 |
-| C4 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | 評測、觀測與部署；`06-safe-execution` 不需要模型 |
+| C1–C4 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 出遊小助手和工具呼叫練習 |
+| C2–C4 | [`qwen3-embedding:0.6b`](https://ollama.com/library/qwen3-embedding:0.6b) | 639 MB | 找出意思相近的公告（2026-12-30 查核） |
+| C4 選做 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | `stage-7/` 的評測、觀測與部署；`06-safe-execution` 不需要模型 |
 
 </div>
 
-**C2 前三題**練習文字向量、檢索與切分，第 4 題才用語言模型生成答案。第 1 題的雲端版用 OpenAI 向量 API，請先看該題的金鑰和費用說明。
+**C2 的選做練習**，前三題練習文字向量、檢索與切分，第 4 題才用語言模型生成答案。第 1 題的雲端版用 OpenAI 向量 API，請先看該題的金鑰和費用說明。
 
 完整的現行模型、價格、Context 與替代方案只在 [Stage 1](../stages/01-llm-basics.md) 維護，避免兩頁講成不同版本。
 

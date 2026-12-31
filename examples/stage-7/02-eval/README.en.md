@@ -2,11 +2,11 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Core exercise: Check an agent with evals
+# Optional exercise: Check an agent with evals
 
 An **Eval (evaluation)** is like a reusable test sheet: after changing a prompt, model, or program, run the same questions again.
 
-Pairs with core exercise 1 in [C4 — Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable](../../../stages/07-multi-agent-production.en.md).
+An optional exercise in [C4 — Go live](../../../stages/07-multi-agent-production.en.md).
 
 ## 🎯 Learning goals
 

@@ -103,22 +103,43 @@ def test_b4_starts_red_and_turns_green_after_the_described_fix(tmp_path, languag
     assert run(folder, "shopping.py")[1] == quoted_output(b4, "try-another")
 
 
+# The trip assistant needs a model. This one leaves the time out until the note tells it what is missing.
+FAKE_PLAN = """
+def do(step):
+    return step
+
+def write(notes):
+    text = "".join(notes)
+    return {full!r} if {time!r} in text else {short!r}
+"""
+
+
 @every_kit
 def test_track_c_runs_the_same_loop_as_a_program(tmp_path, language):
     shared = lesson("stages/harness-and-loop", language).split('id="for-track-c"', 1)[1]
-    program, output = re.search(r"```python\n(.*?)```\s*```text\n(.*?)```", shared, re.S).groups()
-    script = tmp_path / "guarded_loop.py"
+    program = re.search(r"```python\n(.*?)```", shared, re.S)[1]
+    shown = re.search(r"```text\n(.*?)```", shared, re.S)[1].splitlines()
+    time, place = re.search(r'^MUST = \["(.+?)", "(.+?)"\]', program, re.M).groups()
+    (tmp_path / "my_plan.py").write_text(
+        FAKE_PLAN.format(full=f"{time} {place}", time=time, short=place), encoding="utf-8")
+    script = tmp_path / "my_loop.py"
     script.write_text(program, encoding="utf-8")
-    # The page prints what the program prints: one blocked file, one wrong day, then it stops.
-    assert run(tmp_path, script.name) == (0, output)
-    assert len(output.splitlines()) == 3 and "replies.csv" in output.splitlines()[0]
-    # With one try fewer it gives up and asks a person, as the note below the code says.
+
+    # One draft without the time, one with it, then it stops. The page shows the same four steps.
+    code, output = run(tmp_path, script.name)
+    lines = output.splitlines()
+    assert code == 0 and lines[-1] == shown[-1]
+    found, first, missing = shown[0].rstrip(".…"), shown[1].split("1", 1)[0], f" {time}"
+    assert lines[0].startswith(found.rstrip()) and any(line in lines for line in shown if line.endswith(missing))
+    tries = [line for line in lines if re.match(rf"{first}\d", line)]
+    assert len(tries) == 2 and time not in tries[0] and time in tries[1]
+
+    # With one try it gives up and shows a person, as the page says.
     assert program.count("MAX_TRIES = 3") == 1 and "`MAX_TRIES`" in shared
-    script.write_text(program.replace("MAX_TRIES = 3", "MAX_TRIES = 2"), encoding="utf-8")
-    code, shorter = run(tmp_path, script.name)
-    last = shorter.splitlines()[-1]
-    assert code == 0 and last not in output
-    assert last.strip(".。") in shared.split("```text\n" + output, 1)[1]
+    script.write_text(program.replace("MAX_TRIES = 3", "MAX_TRIES = 1"), encoding="utf-8")
+    code, output = run(tmp_path, script.name)
+    gave_up = re.search(r'^else:\n    print\("(.+?)"\)', program, re.M)[1]
+    assert code == 0 and output.splitlines()[-1] == gave_up
 
 
 @every_kit

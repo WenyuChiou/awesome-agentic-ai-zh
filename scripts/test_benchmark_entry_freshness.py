@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_benchmark_entry_points_and_version_boundaries():
     for locale in ("", ".en", ".zh-Hans"):
-        page = (ROOT / f"stages/07-multi-agent-production{locale}.md").read_text()
+        page = (ROOT / f"resources/agent-build-reference{locale}.md").read_text(encoding="utf-8")
         section = page[page.index("- [SWE-bench]"):]
         section = section[:section.index("</details>")]
         assert "[Terminal-Bench](https://www.tbench.ai/)" in section

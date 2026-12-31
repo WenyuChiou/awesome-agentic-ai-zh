@@ -43,7 +43,7 @@ Keep manuals in a knowledge base, progress in short-term state and user preferen
 
 ## ⏱ Two time ranges
 
-- **Short-term Memory** serves one conversation (a **thread**) or task. It holds messages, files, tool results and progress. LangGraph stores that progress with a **checkpointer** (used in C3 Exercise 3).
+- **Short-term Memory** serves one conversation (a **thread**) or task. It holds messages, files, tool results and progress. LangGraph stores that progress with a **checkpointer** (you meet it in C3).
 - **Long-term Memory** is still needed in a new conversation, such as approved preferences, project facts and lessons. A **namespace** is a label that keeps each user’s and app’s data apart.
 
 Scope and retention matter. Short-term state can persist on disk. Long-term memory can expire.
@@ -101,7 +101,7 @@ Scope and retention matter. Short-term state can persist on disk. Long-term memo
 
 Try a non-sensitive preference. “Please remember to show morning trains first.”
 
-[C2 Exercise 5](../examples/stage-6/05-long-term-memory/README.en.md) uses `MemoryStore.remember` and `recall`. Add update, delete, `user_id` and a `path` per user.
+[The C2 memory exercise](../examples/stage-6/05-long-term-memory/README.en.md) uses `MemoryStore.remember` and `recall`. Add update, delete, `user_id` and a `path` per user.
 
 1. Save the preference, `user_id`, source, time and retention period. ChromaDB’s `metadatas` can hold these.
 2. Restart. Check that the same `user_id` can still find it.

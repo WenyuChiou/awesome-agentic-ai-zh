@@ -2,11 +2,11 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 核心練習：先停下、存好，再安全地繼續
+# 選做練習：先停下、存好，再安全地繼續
 
 你按下拒絕後，助手還會送出訊息嗎？這題不用模型，也不會真的寄信或修改外部資料。程式會把模擬動作記在本機的 JSON 檔，讓你核對哪些動作真的執行了。
 
-對應 [C4 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 核心練習 3。
+這是 [C4 — 上線](../../../stages/07-multi-agent-production.md) 的選做練習。
 
 ## 🎯 學習目標
 
@@ -16,7 +16,7 @@
 - **Recovery（復原）** 時，如果進度檔損壞，或同一個編號對應到不同動作，程式會先停下來，等你查清楚上次做了什麼。這種做法叫 `fail closed`。
 - **Idempotency（冪等）** 表示重試同一個動作，結果和做一次一樣。這裡核准後用同一個編號（`key`）續跑，這個動作的執行紀錄仍然只有一筆。
 
-**C4 的費用**　在本機做這一題或做完全部六題，模型 API 費用都是 **$0**。如果也試了雲端版，這一章的費用就是每次呼叫的費用總和，重跑的也算。
+**C4 的費用**　在本機做這一題或做完六題選做練習，模型 API 費用都是 **$0**。如果也試了雲端版，這一章的費用就是每次呼叫的費用總和，重跑的也算。
 
 ## 先跑不花模型費的測試
 
@@ -113,4 +113,4 @@ uv run --python 3.11 python starter.py resume --decision reject
 
 </details>
 
-下一步：回到 [C4 上線四步](../../../stages/07-multi-agent-production.md#-上線四步eval--observability--approvalrecovery--deploy)，再做 Deploy 練習。
+下一步：做[放進 FastAPI 和 Docker](../05-deploy/README.md)，或回到 [C4](../../../stages/07-multi-agent-production.md)。

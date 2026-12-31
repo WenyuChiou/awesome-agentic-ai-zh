@@ -44,7 +44,7 @@ Rain changed your plans? It can check museum hours and prices. With permission t
 <tbody>
 <tr><td><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>Use a personal agent</strong></td><td>Try an app like <a href="https://muse.ai/"><img src="resources/ui/brands/muse.webp" alt="" width="20" align="absmiddle"> Meta Muse</a>. <a href="branches/for-everyday-users.en.md#reminder-practice">Read a rescheduling email</a> (no code).</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>Use a coding agent</strong></td><td><a href="tracks/cli/A1-cli-intro.en.md">Build a small dinner page</a> with Claude Code or Codex. No coding experience needed.</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>Build your own agent</strong></td><td>Design an <strong>agentic workflow</strong> in code. In C1, <a href="stages/03-tool-use-and-hello-agent.en.md">build a weather tool</a>. New to code? See <a href="resources/first-python.en.md#developer-tools">coding basics</a>.</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>Build your own agent</strong></td><td>Design an <strong>agentic workflow</strong> in code. In C1, <a href="stages/03-tool-use-and-hello-agent.en.md">build an assistant that checks the weather</a>. New to code? See <a href="resources/first-python.en.md#developer-tools">coding basics</a>.</td></tr>
 </tbody>
 </table>
 </div>
@@ -116,7 +116,7 @@ A **coding agent** reads and edits files and runs commands. Start at [B1](tracks
 
 <a id="track-b-build-an-agent-from-scratch"></a><a id="-track-c-build-your-own-agentic-workflow"></a>
 ### <img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Track C: Build your own agent
-Your **workflow** checks the temperature and drafts an alert. It sends only after you approve.
+Your **workflow** checks the weather, reads notices and drafts an invite. It sends only after you approve. Every chapter adds one skill to the same trip assistant.
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters C1–C4</summary>
@@ -127,11 +127,11 @@ Your **workflow** checks the temperature and drafts an alert. It sends only afte
 <table align="center">
 <thead><tr><th scope="col" width="31%">Chapter</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><a href="stages/03-tool-use-and-hello-agent.en.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C1</strong><br>Tools and the loop</a></td><td><strong>How does it check Taipei’s temperature?</strong><br>Check the city and units. The practice tool always returns 26°C.</td></tr>
-<tr><td><a href="stages/06-memory-rag.en.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>Look up and remember</a></td><td><strong>It checks opening hours again. Can it just save my preferences?</strong><br>Only if you agree. Checking first is Retrieval-Augmented Generation (<strong>RAG</strong>).</td></tr>
-<tr><td><a href="stages/04-agent-frameworks.en.md"><img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C3</strong><br>Arrange the workflow</a></td><td><strong>Does a draft need research?</strong><br>Map two paths: look up facts or draft directly. Pause both for human review.</td></tr>
-<tr><td><a href="stages/harness-and-loop.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>Shared by B and C</strong><br>Boundaries, harness, and loop</a></td><td><strong>It keeps retrying. When should it stop?</strong><br>Write these rules yourself.</td></tr>
-<tr><td><a href="stages/07-multi-agent-production.en.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>Go live</a></td><td><strong>Is the new version better?</strong><br>Use evaluation (<strong>Eval</strong>) to find errors. A retry won’t email twice.</td></tr>
+<tr><td><a href="stages/03-tool-use-and-hello-agent.en.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C1</strong><br>Tools and the loop</a></td><td><strong>Which day is good for a trip?</strong><br>Write an assistant that checks the weather, then stops.</td></tr>
+<tr><td><a href="stages/06-memory-rag.en.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>Look up and remember</a></td><td><strong>When does Starlight Hall open?</strong><br>It reads the notices first. That is Retrieval-Augmented Generation (<strong>RAG</strong>).</td></tr>
+<tr><td><a href="stages/04-agent-frameworks.en.md"><img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C3</strong><br>Arrange the workflow</a></td><td><strong>Stargazing on Saturday or Sunday?</strong><br>List the steps, look things up, and wait for your OK before sending.</td></tr>
+<tr><td><a href="stages/harness-and-loop.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>Shared by B and C</strong><br>Boundaries, harness, and loop</a></td><td><strong>It keeps retrying. When should it stop?</strong><br>If the invite has no time, it rewrites. Three tries at most.</td></tr>
+<tr><td><a href="stages/07-multi-agent-production.en.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>Go live</a></td><td><strong>Is it still right with other questions?</strong><br>Test every change (<strong>Eval</strong>). A power cut won’t send a message twice.</td></tr>
 </tbody>
 </table>
 </div>
@@ -155,14 +155,14 @@ After B4 or C3, **B adjusts settings. C writes code.**
 - <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> [Advanced design](stages/07.5-advanced-agentic-concepts.en.md): for B and C.
 
 <details markdown="1">
-<summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> Learn the terms by checking the weather</summary>
+<summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> Learn the terms by inviting a friend out</summary>
 
 - [Stage 2](stages/02-prompt-engineering.en.md) · A **Prompt** is a request. “Taipei’s temperature in °C?” has no examples (Zero-Shot). Add one (One-Shot) or a few (Few-Shot).
 - [C1](stages/03-tool-use-and-hello-agent.en.md) · In an **Agent Loop**, act, check, then decide.
-- [C2](stages/06-memory-rag.en.md) · **Context Engineering** picks what a model sees. Long-term memory can save your preferred unit. For contextual retrieval, you can tag passages by city before indexing.
-- [C3](stages/04-agent-frameworks.en.md) · Draw the **Workflow Graph**, then use a framework. Know the city? Check the weather. If not, ask.
+- [C2](stages/06-memory-rag.en.md) · **Context Engineering** picks what a model sees. Long-term memory can keep “I take the metro.” For contextual retrieval, you can add the hall’s name to each passage before indexing.
+- [C3](stages/04-agent-frameworks.en.md) · Draw the **Workflow Graph**, then use a framework. Ask a person before sending (Human-in-the-loop).
 - [Shared by B and C](stages/harness-and-loop.en.md#harness) · The **Harness** sets up tools and rules.
-- [C4](stages/07-multi-agent-production.en.md) · Ask a person before sending (Human-in-the-loop).
+- [C4](stages/07-multi-agent-production.en.md) · A **Trace** records each step, so you can find what went wrong.
 - [Advanced design](stages/07.5-advanced-agentic-concepts.en.md) · Plan, act, reflect (PAR loop), or use an agent-as-judge.
 
 They work together, not as layers.
