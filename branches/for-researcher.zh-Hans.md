@@ -27,7 +27,7 @@
 <a id="choose-your-route"></a>
 ### 接下来走哪一条？
 
-先做[第一个练习](#first-exercise)，再选路线。
+先做[第一个练习](#first-exercise)，查清 51.5% 在算什么，再选路线。
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -84,7 +84,7 @@
 
 读完摘要，再找方法和结果。只有摘要时，查不到的细节先记“待查”。
 
-下方提示词适用于一般聊天工具。
+提示词适用于一般聊天工具。
 
 **Skill（技能）** 让助手复用步骤。支持时可按 [技能目录](../resources/mcp-skills-catalog.zh-Hans.md#13-研究工作流-skills学术--paper--文献) 的说明安装或加载 `paper-summarize` 整理摘要。
 
@@ -113,9 +113,9 @@ Liu 和 Gao 的论文
 
 打开 [Liu 等人的论文 §4.2](https://aclanthology.org/2023.findings-emnlp.467.pdf#page=7)，搜索 `51.5%`。作者在数“答对的题目”，还是“有充分证据的陈述”？
 
-**看的是每一句话有没有根据。** 一份回答中可能有十句话，每句都要分开查。
+**看的是每一句话有没有根据。** 一份回答可能有十句话，每句分开查。
 
-用 Google Antigravity 的 [Citation Checker](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/) 时，请把**草稿、书目和原文**一起交给它。只给书目，工具无法判断你用对了数字没有。
+用 Google Antigravity 的 [Citation Checker](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/) 时，把**草稿、书目和原文**一起交给它。只给书目，它无法判断你用对数字没有。
 
 <details markdown="1">
 <summary>选读：自己找文献、请助手核对草稿</summary>
@@ -158,15 +158,15 @@ AI 的说法有没有
 
 > Liu 等人（2023）请人逐句检查四个生成式搜索引擎的回答。平均有 51.5% 的陈述得到引用资料的完整支持。Gao 等人（2023）则用模型比对句子与引用段落。
 
-这个百分比只描述第一篇研究测试的四个系统。它无法说明今天的 AI 能答对几题。
+这个百分比只描述第一篇研究测试的四个系统，无法说明今天的 AI 能答对几题。
 
 <a id="想让-ai-帮你整理"></a>
 
 ### 接下来，你还想知道什么？
 
-两篇研究的做法不同，刚好能带出一个**研究问题**。下面是可以试的设计，还没有实验结果。
+两篇研究做法不同，刚好能带出一个**研究问题**。下面是可以试的设计，还没有实验结果。
 
-> 拿同样的 10 句话和相同的引用资料，让人和模型分开判断证据是否充分。有几句判断一致？哪些句子有分歧？
+> 拿同样的 10 句话和相同的引用资料，让人和模型分开判断证据是否充分。有几句判断一致？哪些有分歧？
 
 先查是否有人做过。需要协助时，用 `gap-to-topic` 整理还没解答的问题，再用 `research-design-helper` 设计比较方式。
 

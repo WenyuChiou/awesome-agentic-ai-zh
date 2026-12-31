@@ -38,7 +38,7 @@
 <summary>要花多久？会收费吗？</summary>
 
 - 约 30 分钟，发五六次消息。
-- Gemini 和 Claude 的免费版可以存 Skill，Claude 要用电脑上传。没有这个功能，存成手机备忘录也可以。
+- Gemini 和 Claude 的免费版可以存 Skill，Claude 要用电脑上传。没有这个功能，存成手机备忘录，效果差不多。
 
 </details>
 

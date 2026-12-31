@@ -52,7 +52,7 @@ Rain changed your plans? It can check museum hours and prices. With permission t
 <a id="stage-0-through-stage-8-plus-the-stage-75-reading-stop"></a>
 <a id="-course-map"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Course map
-Start with Stages 0–3, skip what you know, [pick a task by role](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
+Stages 0–3 are shared. Skip what you know, [pick a task by role](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
 
 **How long?** At 5–8 hours/week, **Track A takes about 2 weeks, B 8–10 and C 16–22** with foundations, reading and retries. Chapter times cover one pass.
 
@@ -74,7 +74,7 @@ Start with Stages 0–3, skip what you know, [pick a task by role](#choose-an-ex
 
 <a id="track-a-use-an-existing-agent"></a><a id="-track-a-use-an-ai-agent-directly"></a>
 ### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Track A: Use a personal agent
-Too many messages this week? A **personal agent** like Meta Muse or <a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a> can sort them every Sunday. [See the four stations](branches/for-everyday-users.en.md).
+Too many messages? A **personal agent** like Meta Muse or <a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a> can sort them every Sunday. ChatGPT works too. [See the four stations](branches/for-everyday-users.en.md).
 
 <details class="readme-fold" markdown="1">
 <summary>See stations A1–A4</summary>
@@ -85,7 +85,7 @@ Too many messages this week? A **personal agent** like Meta Muse or <a href="htt
 <tbody>
 <tr><td><a href="tracks/personal/A1-read-messages.en.md"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A1</strong><br>Hand over a task</a></td><td><strong>So many messages this week. Where do I start?</strong><br>Paste them in. Get dates and to-dos.</td></tr>
 <tr><td><a href="tracks/personal/A2-check-calendar.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A2</strong><br>Connections and permissions</a></td><td><strong>Am I free that day?</strong><br>Check your calendar for clashes, then take back access.</td></tr>
-<tr><td><a href="tracks/personal/A3-save-the-method.en.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A3</strong><br>Make a Skill</a></td><td><strong>Do I have to explain it again every week?</strong><br>Reply in your own tone. Save the method as a Skill.</td></tr>
+<tr><td><a href="tracks/personal/A3-save-the-method.en.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A3</strong><br>Make a Skill</a></td><td><strong>Do I have to explain it again every week?</strong><br>Reply in your tone. Save the method as a Skill.</td></tr>
 <tr><td><a href="tracks/personal/A4-every-sunday.en.md"><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A4</strong><br>Build a workflow</a></td><td><strong>Can it start on its own?</strong><br>Every Sunday it lists your week. You decide what to send.</td></tr>
 </tbody>
 </table>
@@ -116,7 +116,7 @@ A **coding agent** reads and edits files and runs commands. Start at [B1](tracks
 
 <a id="track-b-build-an-agent-from-scratch"></a><a id="-track-c-build-your-own-agentic-workflow"></a>
 ### <img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Track C: Build your own agent
-Each chapter adds a skill to one trip assistant. Its **workflow** checks the weather, reads notices, drafts an invite and sends it if you approve.
+Each chapter adds a skill to one trip assistant. Its **workflow** checks the weather, reads notices, drafts an invite and sends only if you agree.
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters C1–C4</summary>
@@ -128,8 +128,8 @@ Each chapter adds a skill to one trip assistant. Its **workflow** checks the wea
 <thead><tr><th scope="col" width="31%">Chapter</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
 <tr><td><a href="stages/03-tool-use-and-hello-agent.en.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C1</strong><br>Tools and the loop</a></td><td><strong>Which day is good for a trip?</strong><br>Write a weather assistant that knows when to stop.</td></tr>
-<tr><td><a href="stages/06-memory-rag.en.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>Look up and remember</a></td><td><strong>When does Starlight Hall open?</strong><br>It reads the notices first: Retrieval-Augmented Generation (<strong>RAG</strong>).</td></tr>
-<tr><td><a href="stages/04-agent-frameworks.en.md"><img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C3</strong><br>Arrange the workflow</a></td><td><strong>Stargazing on Saturday or Sunday?</strong><br>List the steps, look things up, and wait for your OK before sending.</td></tr>
+<tr><td><a href="stages/06-memory-rag.en.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>Look up and remember</a></td><td><strong>When does Starlight Hall open?</strong><br>It reads notices first: Retrieval-Augmented Generation (<strong>RAG</strong>).</td></tr>
+<tr><td><a href="stages/04-agent-frameworks.en.md"><img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C3</strong><br>Arrange the workflow</a></td><td><strong>Stargazing Saturday or Sunday?</strong><br>List the steps, look things up, and wait for your OK before sending.</td></tr>
 <tr><td><a href="stages/harness-and-loop.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>Shared by B and C</strong><br>Boundaries, harness, and loop</a></td><td><strong>It keeps retrying. When should it stop?</strong><br>No time in the invite? It rewrites, up to three times.</td></tr>
 <tr><td><a href="stages/07-multi-agent-production.en.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>Go live</a></td><td><strong>Is it still right with other questions?</strong><br>Test every change (<strong>Eval</strong>). A power cut won’t send a message twice.</td></tr>
 </tbody>

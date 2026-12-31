@@ -83,7 +83,7 @@ Use an assistant you already have if it opens folders and creates files.
 <thead><tr><th scope="col" nowrap>When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" nowrap>Before</th><td><strong>Coding agent</strong></td><td>An assistant that reads and writes files and runs programs on your computer.</td><td>It asks, then writes a draft.</td></tr>
-<tr><td><strong>Requirement</strong></td><td>Who it’s for, their problem, and what counts as done.</td><td>Goes in <code>plan.txt</code>.</td></tr>
+<tr><td><strong>Requirement</strong></td><td>Who it’s for, their problem, and what counts as done.</td><td>Goes in <code>plan.txt</code> for later stops.</td></tr>
 <tr><td><strong>Workspace</strong></td><td>The folder the assistant can use.</td><td>Use an empty <code>dinner</code> folder, not your whole desktop.</td></tr>
 <tr><td><strong>Permission</strong></td><td>What it may do alone, and what it must ask about.</td><td>Allow edits once you agree on the plan.</td></tr>
 </tbody>
@@ -106,13 +106,13 @@ Read your assistant’s part: how to open a folder and whether it asks before ed
 
 ## 🛠 Hands-on exercises
 
-> **Safety tip:** Use made-up names. No passwords, keys or phone numbers.
+> **Safety tip:** Use made-up names. Keep passwords, keys and friends’ phone numbers out of the chat and folder.
 
 <a id="dinner-ask"></a>
 <a id="practice-copy"></a><a id="exercise-1-look-dont-edit"></a>
 ### Exercise 1: Say what you want, and let it ask you
 
-Just say “make me a dinner tool”, and the assistant has to guess a lot. Try talking first.
+If you just say “make me a dinner tool”, it has to guess. Try talking first.
 
 **① Make an empty `dinner` folder on your desktop.** Open it with your assistant, usually with “Open Folder”.
 
@@ -130,7 +130,7 @@ Ask me 3 questions
 first, one at a time.
 ```
 
-**③ Answer for your own situation.** Your questions may differ from these.
+**③ Answer for your own situation.** Your questions may differ.
 
 <table align="center">
 <thead><tr><th scope="col">It might ask</th><th scope="col">You could answer</th></tr></thead>
@@ -158,7 +158,7 @@ Don't make the page
 yet.
 ```
 
-Read `plan.txt` and correct anything that’s wrong. It may look like this.
+Read `plan.txt` and fix anything wrong. It may look like this.
 
 ```text
 Who it's for: me
@@ -174,7 +174,7 @@ each day, with
 no-replies listed
 ```
 
-Without “not yet”, the assistant may do too much at once.
+Without “not yet”, it may do too much at once.
 
 <a id="dinner-first"></a>
 <a id="cli-1"></a>
@@ -253,7 +253,7 @@ add "Still missing":
 
 **Why not just run a poll?** Often a poll is enough. Build your own when you have conditions, like “the birthday guest must come”.
 
-What else do you count by hand? Fill in these lines and redo Exercise 1.
+What else do you count by hand? Fill this in and redo Exercise 1.
 
 ```text
 I often have to:
