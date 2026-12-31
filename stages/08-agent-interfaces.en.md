@@ -52,7 +52,7 @@ In a new chat, repeat the prompt with “Time to be announced” in place of “
 - **Track B · Use a coding agent**　In [B3](05-claude-code-ecosystem.en.md), it read a sheet. After B5, try the [four safety checks](#s8-checks) and [Exercise 1](#s8-read).
 - **Track C · Build your own agent**　After [C4](07-multi-agent-production.en.md), read the limits in Exercise 1. Run [Exercise 2](#s8-decide) offline with Python 3.10+. [Advanced design](./07.5-advanced-agentic-concepts.en.md) is optional.
 
-**Chat only?** Try both prompts above, then do step ① of [Exercise 1](#s8-read). Exercises 3 and 4 are optional.
+**Chat only?** Try both prompts above, then do step ① of [Exercise 1](#s8-read).
 
 <details markdown="1">
 <summary>Time and environment</summary>
@@ -79,7 +79,7 @@ For a desktop calendar, the assistant uses a screenshot to say where to click or
 
 ### **Sandbox**
 
-Picture a classroom with only practice supplies. A sandbox limits the files and networks a program can reach.
+Picture a classroom with only practice supplies. A sandbox’s settings limit the files and networks a program can reach.
 
 ### **Accessibility Tree**
 
@@ -127,7 +127,7 @@ A built-in lookup tool or **Application Programming Interface (API)** gets the d
 
 The three middle boxes are tools that can run in the sandbox below.
 
-The [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/specification) lets assistants communicate with tools. [**Playwright MCP**](https://github.com/microsoft/playwright-mcp) connects an assistant to a browser this way. It’s optional here.
+The [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/specification) lets assistants communicate with tools. [**Playwright MCP**](https://github.com/microsoft/playwright-mcp) is an optional way to link one to a browser.
 
 Back to “Saturday”: the **accessibility tree** helps find the button, the **harness** allows or blocks the click, and the **sandbox** limits what the browser can reach.
 
@@ -365,7 +365,7 @@ Not coding? See [resources](#s8-picks) or the [self-check](#s8-done).
 
 `ALLOWED_DOMAINS` lists permitted domains. `HIGH_IMPACT_ACTIONS` lists actions requiring approval. It runs offline and opens no pages. Cost <code>$0</code>.
 
-**Try it.** Expand the code and save it as `check.py`. In a terminal, [activate the `.venv` from C1](../resources/setup-guide.en.md#stage-3), go to the file’s folder and run `python check.py`. Look for `policy checks passed`. If it’s missing, check the error.
+**Try it.** Expand the code and save it as `check.py`. In a terminal, [activate the `.venv` from C1](../resources/setup-guide.en.md#stage-3), go to the file’s folder and run `python check.py`. Look for `policy checks passed`. Not there? Check the error before connecting a browser.
 
 <details markdown="1">
 <summary>Copy the Python code for Exercise 2 and explore optional tools</summary>
@@ -434,7 +434,7 @@ In an offline sandbox, use only your script, a read-only **comma-separated value
 
 **Optional.** Use a test page and fake data. **No real logins, payments, emails or Slack messages.**
 
-Recheck the time. Read the screen, propose a step, check the rules and get any needed approval. Act and verify. Test a mock external link. Does the log show it was blocked?
+Recheck the time. Read the screen, propose a step, check the rules and get any needed approval. Act and verify. Test a mock external link. Does the log show it was blocked before connecting?
 
 Exercises 3–4 are free offline. For cloud tools, set a budget and stop if you can’t cap costs.
 
@@ -533,7 +533,7 @@ A voice agent listens and speaks. VLA (Vision-Language-Action) lets a model see 
 - [OpenAI Voice Agents guide](https://developers.openai.com/api/docs/guides/voice-agents): a current official voice-agent entry point.
 - [OpenVLA](https://openvla.github.io/): a VLA research entry point.
 
-For speech, start with the first two links. For an example of how a model controls a physical machine, see OpenVLA. Both topics are optional. You can go straight to the self-check.
+For speech, start with the first two links. For an example of how a model controls a physical machine, see OpenVLA. Both are optional.
 
 </details>
 
