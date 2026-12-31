@@ -44,6 +44,14 @@
 
 在 Stage 3，你看過別人做好的工具。這一站換你寫。
 
+**平常就在寫程式？** 可以先走這條短的，其他的有需要再回頭補。
+
+1. C1 的[練習 2](#trip-build)　自己寫工具和迴圈。
+2. C3 的[練習 2](04-agent-frameworks.md#stage4-plan)和[練習 3](04-agent-frameworks.md#stage4-graph)　先列步驟，停下來等你同意。
+3. C4 的[練習 1](07-multi-agent-production.md#核心練習-1eval)和[練習 3](07-multi-agent-production.md#stage7-send)　出考題，斷電重跑也不會多做一次。
+
+跳過 C2 也沒關係，後面都有現成的 `search.py` 可以複製。
+
 還沒有專案檔案？到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 選 **Code → Download ZIP** 並解壓縮。先[安裝 uv 和 Python 3.12](../resources/setup-guide.md#install-python)，再[啟用專案的虛擬環境](../resources/setup-guide.md#stage-3)。
 
 <details markdown="1">

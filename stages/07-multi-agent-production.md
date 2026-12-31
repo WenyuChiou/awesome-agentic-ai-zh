@@ -408,7 +408,7 @@ python starter_anthropic.py
 
 1. 挑你在 C2 或 C3 換成自己資料的那一個。
 2. 先出五題，公告或資料沒寫的至少一題。
-3. 請朋友坐在旁邊問它五個問題，你只看，不要幫忙。
+3. 請朋友坐在旁邊問它五個問題，你只看，不要幫忙。朋友不在身邊，可以傳[聊天網頁](../examples/trip/C4/README.md#chat-page)。
 4. 答錯的，從紀錄找出是哪一步，再把那一題加進考題。
 5. 改到新舊考題都過，再請朋友問一次。
 
@@ -432,7 +432,8 @@ python starter_anthropic.py
 <tr><th scope="row">考題變多，怎麼比新舊兩版？</th><td><a href="../examples/stage-7/02-eval/README.md">每題考好幾次，找出退步的那一題</a></td></tr>
 <tr><th scope="row">怎麼看每一步花多少 tokens？</th><td><a href="../examples/stage-7/03-observability/README.md">記下時間、tokens 和錯誤</a></td></tr>
 <tr><th scope="row">核准、存檔、復原，怎麼一起做？</th><td><a href="../examples/stage-7/06-safe-execution/README.md">先停下、存好，再安全地繼續</a>，不用模型</td></tr>
-<tr><th scope="row">怎麼讓朋友用網址就能問？</th><td><a href="../examples/stage-7/05-deploy/README.md">放進 FastAPI 和 Docker</a></td></tr>
+<tr><th scope="row">怎麼讓朋友用網址就能問？</th><td><a href="../examples/trip/C4/README.md#chat-page">做成聊天網頁，再把網址傳給朋友</a></td></tr>
+<tr><th scope="row">想讓它一直開著呢？</th><td><a href="../examples/stage-7/05-deploy/README.md">放進 FastAPI 和 Docker</a></td></tr>
 <tr><th scope="row">等太久，能不能邊想邊顯示？</th><td><a href="../examples/stage-7/04-sdk-advanced/README.md">串流輸出和提示詞快取</a></td></tr>
 <tr><th scope="row">讓兩個助手吵一架，會更準嗎？</th><td><a href="../examples/stage-7/01-multi-agent-debate/README.md">兩個辯論，第三個裁決</a></td></tr>
 </tbody>
@@ -501,6 +502,15 @@ python starter_anthropic.py
 - [ ] 送出前會先問我。我知道怎麼關掉它，舊版也留著。
 
 出遊小助手做完了，你手上有兩支程式。想到什麼問什麼，用 C2 的 `my_agent.py`，它記得你的偏好。照步驟寫好訊息、問過你才送出，用 C3 的 `my_graph.py`。
+
+<a id="stage7-show"></a>
+**想拿給別人看？留這三樣就很夠。**
+
+1. **改之前和之後的成績**　同一組考題，哪一題從錯變對。
+2. **一次出錯怎麼找到的**　貼上那一行紀錄，寫下你改了哪裡。
+3. **送出前怎麼停下來**　截兩張畫面：問你 `(y/n)`，還有重跑後每人還是 1 則。
+
+放在作品說明的最前面。金鑰和朋友的個資先拿掉。
 
 接下來可以這樣走。
 

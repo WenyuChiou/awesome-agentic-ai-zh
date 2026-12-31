@@ -9,9 +9,9 @@
 
 > [← B、C 共用](../../stages/review-and-trim.md) · **路線 B · 用 Coding Agent** · 下一站：[結業專題](../../CAPSTONE.md#track-a-project)
 
-網頁在你手上一直很好用。朋友也想拿去約自己的局，可是他的朋友不一樣，日子也不一樣，還會準嗎？
+朋友也想拿你的網頁去約自己的局。他的朋友不一樣，日子也不一樣，還會準嗎？
 
-這一站，你會準備六題考題，用 [Loop](../../stages/harness-and-loop.md#loop) 修到全部通過，再請朋友當一次主辦人。做完這一站，從 B1 開始的那個想法，就真的變成別人也能用的工具了。
+這一站，你會準備六題考題，用 [Loop](../../stages/harness-and-loop.md#loop) 修到全部通過，再請朋友當一次主辦人。做完，B1 的想法就真的變成別人也能用的工具了。
 
 ## 📌 學習目標
 
@@ -53,7 +53,7 @@
 ## 📚 必修閱讀
 
 1. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-TW/10-ai-agents-production/README.md">微軟：正式環境中的 AI 代理</a>　繁中，有影片。先看「離線評估」，就是這一站的六題考題。
-2. [上一頁：請另一個助手挑錯](../../stages/review-and-trim.md)　看最上面路線 B 那段。考題沒考到的，靠審查補上。
+2. [上一頁：請另一個助手挑錯](../../stages/review-and-trim.md)　看路線 B 那段。考題沒考到的，靠審查補上。
 
 <a id="ledger-b5"></a><a id="dinner-b5"></a>
 
@@ -61,7 +61,7 @@
 
 ### 練習 1：把容易出錯的情況寫成考題
 
-一路做到這裡，你已經遇過好幾種麻煩。把它們收成六題。
+把一路上遇過的麻煩收成六題。
 
 <table align="center">
 <thead><tr><th scope="col">考題</th><th scope="col">網頁應該怎麼做</th></tr></thead>
@@ -75,7 +75,7 @@
 </tbody>
 </table>
 
-題目都寫在 `cases.csv` 裡，每一題都有幾個朋友的回覆，還有應該推薦哪一天。先留一份舊的網頁，再請助手加一個按鈕。
+題目都在 `cases.csv` 裡，每一題都有幾個朋友的回覆，還有應該推薦哪一天。先留一份舊的網頁，再請助手加一個按鈕。
 
 ```text
 請只改 index.html，
@@ -96,7 +96,7 @@
 <a id="fix-until-pass"></a>
 ### 練習 2：用 Loop 修到六題全過
 
-前面用 Loop 改過一份通知，這次換成改網頁。一樣先講好範圍、檢查和停止條件。
+這次用 Loop 改網頁。一樣先講好範圍、檢查和停止條件。
 
 ```text
 目標：cases.csv
@@ -116,7 +116,7 @@
 我把結果貼給你。
 ```
 
-**最後自己再按一次。** 六題都對，才算完成。以前過的也要重跑，因為修好第六題時，可能不小心弄壞第二題。
+**最後自己再按一次。** 六題都對，才算完成。以前過的也要重跑，修好第六題時，可能不小心弄壞第二題。
 
 <a class="aaz-live-demo" href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B5/index.html"><img src="../../examples/dinner/screens/B5.png" alt="跑考題的結果，六題全對，每一題都列出應該推薦和網頁推薦的日期。" width="560" /></a>
 
@@ -188,21 +188,39 @@
 
 </details>
 
-## 📦 回頭看看，這個資料夾長大了多少
+<a id="-回頭看看這個資料夾長大了多少"></a>
+<a id="b5-own-tool"></a>
+## 🎒 推薦小專案：換成你自己的麻煩事
+
+同一套方法還能再用。挑一件一頁就做得完、不用登入的小事，例如「出去玩，誰還要補多少錢」。
+
+用助手打開一個新的空資料夾，貼上這段。
+
+```text
+我想做一個小網頁，
+幫我解決這件事：
+（寫下你的麻煩）
+
+先不要寫程式。
+請一次問我一個問題，
+問三個就好，
+再存成 plan.txt。
+```
+
+接著照同樣的順序走。B2 到 B4 有需要再加。
 
 <table align="center">
-<thead><tr><th scope="col">在哪一站</th><th scope="col">多了什麼</th><th scope="col">解決了什麼</th></tr></thead>
+<thead><tr><th scope="col">在哪一站</th><th scope="col">這次怎麼做</th></tr></thead>
 <tbody>
-<tr><td>B1</td><td><code>plan.txt</code>、草稿</td><td>說得清楚自己要什麼</td></tr>
-<tr><td>B2</td><td>規則檔、<code>check-dinner</code></td><td>不用每次重講</td></tr>
-<tr><td>B3</td><td>匯入回覆、連接器</td><td>不用一格一格抄</td></tr>
-<tr><td>B4</td><td><code>flow.md</code></td><td>交代一次就做完</td></tr>
-<tr><td>B、C 共用</td><td><code>check.py</code>、停止條件</td><td>它自己查、自己改</td></tr>
-<tr><td>B5</td><td><code>cases.csv</code>、<code>guide.txt</code></td><td>別人也能用</td></tr>
+<tr><td>B1</td><td>看過 <code>plan.txt</code>，它猜錯的先改，再做草稿</td></tr>
+<tr><td>B2</td><td>複製約飯的規則檔，改掉吃飯的部分</td></tr>
+<tr><td>B3</td><td>有現成表格再做匯入</td></tr>
+<tr><td>B4</td><td>步驟固定了，再寫 <code>flow.md</code></td></tr>
+<tr><td>B5</td><td>出五題考題，答案先自己算好</td></tr>
 </tbody>
 </table>
 
-換成別的題目，也可以照這個順序走一次。想練手的話，試試[記帳本](../../examples/ledger/README.md)，或想一個你自己的麻煩。
+想跟著做一次，試試[記帳本](../../examples/ledger/README.md)。
 
 <a id="先走安全階梯"></a><a id="只記得這個-production-安全迴圈"></a><a id="要多開一項權限嗎先問三個問題"></a>
 ## 🔑 想讓它做更多？先問三個問題
@@ -211,7 +229,7 @@
 - **從哪裡查它做過什麼？** 紀錄、考題結果和前一版的檔案，都查得到。
 - **做錯了怎麼還原？**
 
-有一題答不出來，就先維持原來的權限。助手升級後，也建議先重跑一次六題，再看看[規則能不能刪短](../../stages/review-and-trim.md#trim)。
+有一題答不出來，就先維持原來的權限。助手升級後，建議先重跑一次六題，再看[規則能不能刪短](../../stages/review-and-trim.md#trim)。
 
 <a id="先試試第二份早餐"></a><a id="練習-1把專案放上-github"></a><a id="練習-2請-github-也跑一次測試"></a><a id="練習-3先看計畫再同意動手"></a><a id="練習-4放手讓它做完再交給你"></a><a id="練習-5開-pr確認檢查真的有用"></a><a id="練習-6由你決定要不要合併"></a><a id="練習-7這次請助手幫忙花了多少時間"></a><a id="選做用另一個專案練習程式測試"></a><a id="選做讓-ai-也看一次-pr"></a><a id="選做跟別人一起改程式"></a><a id="github-practice"></a><a id="put-online"></a><a id="cli-10"></a><a id="plan-first"></a><a id="run-the-flow"></a><a id="open-pr"></a><a id="you-decide"></a><a id="cli-11"></a><a id="cli-12"></a><a id="ai-in-ci"></a><a id="cli-9"></a><a id="verify-list"></a><a id="borrow-accounts"></a><a id="動手練習-cli-11看一次執行的收據"></a><a id="練習-7留一張收據"></a><a id="動手練習-cli-12把-skill-安全交給隊友"></a><a id="動手練習-cli-10讓-pr-多一個只讀檢查員"></a><a id="-playbook-4派遣-subagent-跑獨立任務"></a><a id="動手練習-cli-9只連一個-mcp-server"></a><a id="-先認識三個核心詞"></a><a id="ledger-options"></a>
 ### 還想學什麼？
@@ -223,7 +241,7 @@
 
 ## 📖 想多懂一點？這些都免費
 
-先挑一個就好。論文是英文的，看開頭的摘要就夠。
+先挑一個就好。論文看開頭的摘要就夠。
 
 <table align="center">
 <thead><tr><th scope="col">你可能會想問</th><th scope="col">可以看這個</th></tr></thead>
@@ -239,7 +257,7 @@
 <a id="b5-resources"></a>
 ## 🎯 精選 Projects
 
-星號代表本教材的推薦度。五星是優先閱讀的入口。安裝前先確認來源和權限。
+先看五星的就好。安裝前先確認來源和權限。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="CLI 工具與學習資源">
 <table align="center">
