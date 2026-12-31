@@ -30,7 +30,7 @@ hide:
 
 讀完 Stage 0 就能做 A。<br>
 B、C 建議先讀完 Stage 0–3。<br>
-第一個練習（不含安裝）：A&nbsp;約&nbsp;30&nbsp;分&#8288;鐘、B&nbsp;約&nbsp;40&nbsp;分&#8288;鐘、C&nbsp;約&nbsp;2&nbsp;小時。<br>
+第一站的練習（不含安裝）：A1&nbsp;約&nbsp;30&nbsp;分&#8288;鐘、B1&nbsp;約&nbsp;40&nbsp;分&#8288;鐘、C1&nbsp;約&nbsp;2&nbsp;小時。<br>
 每週學 5–8 小時：A&nbsp;約&nbsp;2&nbsp;週、B&nbsp;約&nbsp;8–10&nbsp;週、C&nbsp;約&nbsp;16–22&nbsp;週。
 
 [看課程地圖](#course-map)

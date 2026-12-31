@@ -278,7 +278,9 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     assert visible.index(_section_icon("model")) < visible.index(HEADINGS[locale][2])
     rows = re.findall(r"<tr><td\b[^>]*>(.*?)</tr>", start)
     assert len(rows) == 3
-    # Each choice says how long its first exercise takes.
+    # Each choice says how long all the exercises at its first station take.
+    scope = {"zh-TW": "第一站的練習", "zh-Hans": "第一站的练习", "en": "A1, B1 or C1 exercises"}[locale]
+    assert scope in start.split("<table", 1)[0]
     minutes, hours = {"zh-TW": ("分鐘", "小時"), "zh-Hans": ("分钟", "小时"), "en": ("minutes", "hours")}[locale]
     assert [re.search(r"<br>\D*(\d+) (\w+)</td>$", row).groups() for row in rows] == [
         ("30", minutes), ("40", minutes), ("2", hours),

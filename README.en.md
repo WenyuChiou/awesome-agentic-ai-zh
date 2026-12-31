@@ -30,7 +30,7 @@ Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-pro
 
 <a id="-start-now"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> Where should I start?
-Read [Stage 0](stages/00-foundations.en.md) before A, or Stages 0–3 before B or C. Times cover the first exercise, not setup.
+Read [Stage 0](stages/00-foundations.en.md) before A, or Stages 0–3 before B or C. Times cover A1, B1 or C1 exercises, not setup.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Your choice">
 <table align="center">

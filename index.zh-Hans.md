@@ -30,7 +30,7 @@ hide:
 
 读完 Stage 0 就能做 A。<br>
 B、C 建议先读完 Stage 0–3。<br>
-第一个练习（不含安装）：A&nbsp;约&nbsp;30&nbsp;分&#8288;钟、B&nbsp;约&nbsp;40&nbsp;分&#8288;钟、C&nbsp;约&nbsp;2&nbsp;小时。<br>
+第一站的练习（不含安装）：A1&nbsp;约&nbsp;30&nbsp;分&#8288;钟、B1&nbsp;约&nbsp;40&nbsp;分&#8288;钟、C1&nbsp;约&nbsp;2&nbsp;小时。<br>
 每周学 5–8 小时：A&nbsp;约&nbsp;2&nbsp;周、B&nbsp;约&nbsp;8–10&nbsp;周、C&nbsp;约&nbsp;16–22&nbsp;周。
 
 [看课程地图](#course-map)

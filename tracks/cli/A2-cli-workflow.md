@@ -131,6 +131,8 @@ Hugging Face 也有免費的 <a href="https://huggingface.co/learn/context-cours
 
 先確認開的是 `dinner`，再對照上表檢查檔名和位置。有些助手要重新開啟資料夾才會讀規則。也可以直接問它「這次讀到了哪些規則檔？」用 Claude Code 的話，輸入 `/memory` 就能看規則檔，也能看它自己記了什麼。
 
+<small><a href="https://code.claude.com/docs/en/memory">Claude Code 官方說明</a>查核 · 2026-12-31 UTC · 沒有實測</small>
+
 </details>
 
 <details markdown="1">
@@ -261,6 +263,8 @@ description: >-
 <summary>兩個助手要讀不同的檔名，怎麼只維護一份？</summary>
 
 把規則寫在 `AGENTS.md` 就好。Claude Code 從 2.1.277 版起，找不到 `CLAUDE.md` 就會改讀 `AGENTS.md`。
+
+<small><a href="https://code.claude.com/docs/en/memory#agents-md">官方說明</a>查核 · 2026-12-31 UTC · 沒有實測</small>
 
 版本比較舊，或已經有 `CLAUDE.md`，就在 `CLAUDE.md` 裡加這一行，指過去：
 

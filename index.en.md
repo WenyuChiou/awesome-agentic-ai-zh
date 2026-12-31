@@ -29,7 +29,7 @@ New here? <a href="stages/00-foundations.en.md#expense-practice" target="_self">
 <a class="aaz-build" href="stages/03-tool-use-and-hello-agent.en.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · Build your own agent</strong> <span class="aaz-choice-task">In C1, write code to check the weather.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
 Read Stage 0 before A, or Stages 0–3 before B or C.<br>
-First exercise, not counting setup: A takes about 30&nbsp;minutes, B&nbsp;40&nbsp;minutes and C&nbsp;2&nbsp;hours.<br>
+Exercises only, not setup: A1 takes about 30&nbsp;minutes, B1&nbsp;40&nbsp;minutes and C1&nbsp;2&nbsp;hours.<br>
 At 5–8 hours a week: A takes about 2&nbsp;weeks, B&nbsp;8–10 and C&nbsp;16–22.
 
 [View the map](#course-map)

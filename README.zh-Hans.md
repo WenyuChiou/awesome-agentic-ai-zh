@@ -31,7 +31,7 @@
 
 <a id="-现在就开始"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 我该从哪里开始？
-读完 [Stage 0](stages/00-foundations.zh-Hans.md) 就能做 A。<br>B、C 建议先读完 Stage 0–3。时间只算第一个练习，不含安装。
+读完 [Stage 0](stages/00-foundations.zh-Hans.md) 就能做 A。<br>B、C 建议先读 Stage 0–3。时间只算第一站的练习，不含安装。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你的选择">
 <table align="center">

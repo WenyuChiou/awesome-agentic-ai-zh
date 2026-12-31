@@ -103,7 +103,7 @@ A line in a rules file is only a reminder, and the assistant may miss it. To rea
 <details markdown="1">
 <summary>Expand rules files, sandbox, and common questions</summary>
 
-- Claude Code’s project rules are in `CLAUDE.md`. Since [version 2.1.277](https://code.claude.com/docs/en/memory#agents-md), it reads `AGENTS.md` when there is no `CLAUDE.md`. Codex uses `AGENTS.md`. OpenCode gives `AGENTS.md` priority and uses `CLAUDE.md` as a compatibility fallback when it is absent; do not treat a nonexistent `OPENCODE.md` as a common format.
+- Claude Code’s project rules are in `CLAUDE.md`. Since [version 2.1.277](https://code.claude.com/docs/en/memory#agents-md), it reads `AGENTS.md` when there is no `CLAUDE.md` (checked 2026-12-31 UTC). Codex uses `AGENTS.md`. OpenCode gives `AGENTS.md` priority and uses `CLAUDE.md` as a compatibility fallback when it is absent; do not treat a nonexistent `OPENCODE.md` as a common format.
 - Gemini CLI’s project context and `.gemini/` settings follow its official docs; `--sandbox`, approval mode, and `--yolo` have different risks, so do not skip confirmation on your first try.
 - Since Codex CLI 0.180.0, some sessions that allow file edits (`workspace-write`) default to AI review. If policy allows, set `approvals_reviewer = "user"` in `config.toml` to review approval requests yourself. [Official guide](https://learn.chatgpt.com/docs/agent-approvals-security#automatic-approval-reviews) · checked 2026-12-26 UTC
 - Pi’s project trust is not a sandbox. Its official safety docs explicitly warn that it runs with the permissions of the user who starts it; use a container or another OS-level boundary when isolation is needed.

@@ -132,6 +132,8 @@ Hugging Face 也有免费的 <a href="https://huggingface.co/learn/context-cours
 
 先确认开的是 `dinner`，再对照上表检查文件名和位置。有些助手要重新打开文件夹才会读规则。也可以直接问它“这次读到了哪些规则文件？”用 Claude Code 的话，输入 `/memory` 就能看规则文件，也能看它自己记了什么。
 
+<small><a href="https://code.claude.com/docs/en/memory">Claude Code 官方说明</a>核查 · 2026-12-31 UTC · 没有实测</small>
+
 </details>
 
 <details markdown="1">
@@ -262,6 +264,8 @@ description: >-
 <summary>两个助手要读不同的文件名，怎么只维护一份？</summary>
 
 把规则写在 `AGENTS.md` 就好。Claude Code 从 2.1.277 版起，找不到 `CLAUDE.md` 就会改读 `AGENTS.md`。
+
+<small><a href="https://code.claude.com/docs/en/memory#agents-md">官方说明</a>核查 · 2026-12-31 UTC · 没有实测</small>
 
 版本比较旧，或已经有 `CLAUDE.md`，就在 `CLAUDE.md` 里加这一行，指过去：
 
