@@ -1,348 +1,242 @@
-# B5 — 從一個需求，跑到可以合併
+# B5 — 交給朋友之前，怎麼確定真的能用？
 
 > **繁體中文** | [简体中文](./A3-cli-production.zh-Hans.md) | [English](./A3-cli-production.en.md)
 
+<!-- freshness: canonical=tracks/cli/A3-cli-production.md; verified_on=2026-12-30; scope=evaluation-resources; max_age_days=90 -->
+
+<a id="b5--從一個需求跑到可以合併"></a><a id="b5--換台電腦記帳本還能接著用嗎"></a>
 <a id="a3--讓-github-自動檢查連結"></a><a id="a3--把-cli-agent-接進安全的團隊流程"></a>
 
 > [← B、C 共用](../../stages/review-and-trim.md) · **路線 B · 用 Coding Agent** · 下一站：[結業專題](../../CAPSTONE.md#track-a-project)
 
-家人說：「番茄明天就到期了，清單能不能提醒先用掉？」
+網頁在你手上一直很好用。朋友也想拿去約自己的局，可是他的朋友不一樣，日子也不一樣，還會準嗎？
 
-這一站把前面學的接成一條流程，從一句話的需求，走到大家都能用的新版本。
-
-**需求 → 先列計畫 → 改 → 測試 → 分享前檢查 → 開 PR → GitHub 再檢查 → 你決定**
+這一站，你會準備六題考題，用 [Loop](../../stages/harness-and-loop.md#loop) 修到全部通過，再請朋友當一次主辦人。做完這一站，從 B1 開始的那個想法，就真的變成別人也能用的工具了。
 
 ## 📌 學習目標
 
-- 把一句話的需求，變成看得懂、查得到的計畫。
-- 讓 GitHub 每次都自動跑測試，在自己電腦上漏掉也不怕。
-- 看完差異和檢查結果，再由你決定要不要合併。
-- 讓另一個人拿到專案，就能用同一套規則和檢查。
+- 把容易出錯的情況寫成考題，每改一版就全部重跑。
+- 請助手照考題修，修到全過，或停下來問你。
+- 寫一份簡單的說明，讓朋友不用問你也能用。
+- 選做：放上 GitHub，跟別人一起改。
 
 <a id="開始前助手可以讀哪些檔案"></a>
 ## 🚪 進入條件
 
-- 做完 [B、C 共用](../../stages/harness-and-loop.md)，`shopping-list` 裡有規則檔、Skill 和存檔前檢查。
-- 有 GitHub 帳號。第一次用？先看[開源專案入門](../../resources/github-guide.md)。
+接著用 [B4](code-and-test.md) 的 `dinner` 資料夾，網頁要能匯入回覆。中途加入的話，可以[下載約飯練習包](../../examples/dinner/dinner.zip)，解壓縮後把裡面的 `B3` 複製到桌面，改名成 `dinner`。
+
+再把練習包 `B5` 的 `cases.csv` 和 `guide.txt` 複製進來。[前兩頁](../../stages/harness-and-loop.md)開的是 `loop`，記得讓助手換回 `dinner`。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
 
-大約一小時。範例很小，每次檢查通常不到一分鐘。私人專案會用到 GitHub Actions 的免費分鐘數，先到帳號的 Billing 頁看剩多少。請助手做事的部分，照你的方案計算額度。
+約一小時，再加上朋友試用的時間。不用裝東西。請助手做事的部分，照你的方案計算額度。
 
 </details>
 
-<a id="-先認識三個核心詞"></a>
 ## 🧩 先認識四個核心詞
 
-- **分支（Branch）** 專案的一份分身。在上面改，不會動到正式版 `main`。
-- **合併請求（Pull Request，PR）** 把修改攤開來給人看，同意了才放進正式版本。
-- **持續整合（Continuous Integration，CI）** 每次有人送出修改，就自動檢查一次。這裡用 **GitHub Actions** 跑測試。
-- **審查（Review）** 合併前，由人看過差異和檢查結果，再決定要不要收。
+<div class="reader-core-terms reader-terms-list">
+<table align="center">
+<thead><tr><th scope="col" nowrap>什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>自己先考</th><td><strong>測試（Testing）</strong></td><td>先寫好題目和答案，再看網頁答得對不對。</td><td>六題都寫在 <code>cases.csv</code>。</td></tr>
+<tr><td><strong>評測（Evaluation，簡稱 Eval）</strong></td><td>用同一組題目再考一次，看有沒有退步。</td><td>每改一版，六題全部重跑。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>請別人用</th><td><strong>審查（Review）</strong></td><td>請別人實際用一次，找出你沒想到的地方。</td><td>請朋友當一次主辦人，記下在哪裡卡住。</td></tr>
+<tr><td><strong>交付（Delivery）</strong></td><td>你不在旁邊，對方也用得起來，才算交出去。</td><td>附上 <code>guide.txt</code>，寫好怎麼用。</td></tr>
+</tbody>
+</table>
+</div>
 
 ## 📚 必修閱讀
 
-1. [GitHub：關於合併請求](https://docs.github.com/en/pull-requests/get-started/about-pull-requests)　知道 PR 頁面上每個分頁在看什麼。
-2. [GitHub Actions 安全使用](https://docs.github.com/en/actions/reference/security/secure-use)　先看「只給需要的權限」。
+1. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-TW/10-ai-agents-production/README.md">微軟：正式環境中的 AI 代理</a>　繁中，有影片。先看「離線評估」，就是這一站的六題考題。
+2. [上一頁：請另一個助手挑錯](../../stages/review-and-trim.md)　看最上面路線 B 那段。考題沒考到的，靠審查補上。
+
+<a id="ledger-b5"></a><a id="dinner-b5"></a>
 
 ## 🛠 動手練習
 
-<a id="put-online"></a>
-### 練習 1：把專案放上 GitHub
+### 練習 1：把容易出錯的情況寫成考題
 
-**① 先看一眼要上傳什麼。** 資料夾裡只能有範例，不能有密碼、電話或地址。你也可以問助手「這個專案能分享了嗎？」，讓 B3 的 Skill 檢查一次。
+一路做到這裡，你已經遇過好幾種麻煩。把它們收成六題。
 
-**② 在 GitHub 開一個新專案。** 名稱填 `shopping-list`，選 **Private**。其他選項都不要勾，頁面會給你一個網址。
+<table align="center">
+<thead><tr><th scope="col">考題</th><th scope="col">網頁應該怎麼做</th></tr></thead>
+<tbody>
+<tr><th scope="row">一天最多人</th><td>推薦那一天</td></tr>
+<tr><th scope="row">兩天一樣多</th><td>兩天都列出來</td></tr>
+<tr><th scope="row">壽星那天沒空</th><td>那天不推薦</td></tr>
+<tr><th scope="row">沒有人回覆</th><td>不要硬選一天</td></tr>
+<tr><th scope="row">同一個人回兩次</th><td>看後面那次</td></tr>
+<tr><th scope="row">看不懂的回覆</th><td>不能當成有空</td></tr>
+</tbody>
+</table>
 
-**③ 把資料夾送上去。** 把 `你的網址` 換成剛才那個網址。
+題目都寫在 `cases.csv` 裡，每一題都有幾個朋友的回覆，還有應該推薦哪一天。先留一份舊的網頁，再請助手加一個按鈕。
 
-```bash
-git branch -M main
-git remote add origin 你的網址
-git push -u origin main
+```text
+請只改 index.html，
+這次只做一件事：
+加一個按鈕，
+叫做「跑考題」，
+讓我選 cases.csv。
+
+每一題都用網頁
+原本的方式算一次，
+列出「應該推薦」和
+「網頁推薦」。
+不要動到我的回覆。
 ```
 
-重新整理頁面，看到 `shopping.py` 就成功了。
+按下去，看看對了幾題。沒有全對也沒關係，這就是考題的用處。
+
+<a id="fix-until-pass"></a>
+### 練習 2：用 Loop 修到六題全過
+
+前面用 Loop 改過一份通知，這次換成改網頁。一樣先講好範圍、檢查和停止條件。
+
+```text
+目標：cases.csv
+六題全部通過。
+
+1. 只改 index.html，
+   不要改考題。
+2. 每改一次，
+   六題全部重跑。
+3. 最多改 3 次。
+
+全過就停。
+改滿 3 次沒過也停，
+說明卡在哪一題。
+你不能開網頁的話，
+就請我按，
+我把結果貼給你。
+```
+
+**最後自己再按一次。** 六題都對，才算完成。以前過的也要重跑，因為修好第六題時，可能不小心弄壞第二題。
+
+<a class="aaz-live-demo" href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B5/index.html"><img src="../../examples/dinner/screens/B5.png" alt="跑考題的結果，六題全對，每一題都列出應該推薦和網頁推薦的日期。" width="560" /></a>
+
+可以跟<a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B5/index.html">做好的網頁</a>對照。想讓助手自己開網頁按按鈕，可以看 [Playwright CLI](https://github.com/microsoft/playwright-cli)。
 
 <details markdown="1">
-<summary>要你登入？照這樣做</summary>
+<summary>你的網頁一次就全過？來練習找錯</summary>
 
-- **跳出瀏覽器**　照畫面登入就好。
-- **終端機問 Username 和 Password**　GitHub 不收帳號密碼。建議裝 [GitHub CLI](https://cli.github.com/)，執行 `gh auth login` 照畫面做，再 push 一次。
+練習包的 `lab/index.html` 故意留了兩個錯，看起來卻很正常。用這個檔跑 `cases.csv`，只會對四題。先讓助手改開 `lab` 資料夾，做完再換回 `dinner`。
 
-密碼和金鑰不要貼給助手。
+先自己猜猜看哪裡算錯，再請助手找。
+
+```text
+請先不要改檔。
+第 5 題和第 6 題
+為什麼會錯？
+請指出是哪一段程式，
+再用白話解釋給我聽。
+```
+
+第 5 題，阿哲回了兩次，網頁把兩次都算進去。第 6 題，「看情況」被當成有空。確認它說得有道理，再用上面的 Loop 請它修。
 
 </details>
 
-<a id="cli-10"></a>
-### 練習 2：請 GitHub 也跑一次測試
+<a id="換個人試試看"></a><a id="練習-8交給另一個人試試"></a><a id="hand-over"></a>
+### 練習 3：請朋友當一次主辦人
 
-上一站的檢查只裝在你的電腦上。換一台電腦，或在網頁上直接改，它就管不到。
+**① 準備三個檔案。** 給朋友 `index.html`、`guide.txt`，還有練習包 `B3` 裡的假回覆 `replies.csv`。真的回覆裡有大家的名字，先不要附上。三個檔案放進同一個資料夾，壓縮後傳給他，請他在電腦上解壓縮再打開。
 
-**① 新增檢查檔。** 在 GitHub 專案頁選 **Add file → Create new file**，檔名填 `.github/workflows/tests.yml`，貼上這段。
-
-```yaml
-name: Tests
-on: pull_request
-permissions:
-  contents: read
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - run: python3 -m unittest
-```
-
-意思是：有人開 PR，就在一台乾淨的電腦上跑測試。`contents: read` 只讓它讀檔案，`timeout-minutes` 讓它最多跑五分鐘。
-
-**② 按 Commit changes**，直接存到 `main`。
-
-**③ 抓回自己的電腦。**
-
-```bash
-git pull
-```
-
-<a id="plan-first"></a>
-### 練習 3：先看計畫，再同意動手
-
-把助手[設成唯讀](A1-cli-intro.md#permission-modes)，貼上家人的需求。
+說明可以像這樣，再改成你的話。
 
 ```text
-家人想要這個功能：
-食材今天或明天到期，
-清單就提醒「先用掉」。
-後天以後的不用提醒，
-已經過期的也不用。
+哪天一起吃飯？使用說明
 
-先列計畫：
-1. 要加哪些考題
-2. 要改哪些檔案
-3. 怎樣算做完
-先不要改檔。
+1. 用瀏覽器打開
+   index.html。
+2. 按「匯入回覆」，
+   選回覆的 CSV 檔。
+   第一列要有「名字」
+   和日期，格子裡填
+   「有空」「沒空」。
+3. 有人一定要到，
+   就從選單選他。
+
+用之前先知道：
+- 資料只存在這台電腦的
+  瀏覽器，不會上傳。
+- 沒回或寫得看不懂，
+  都不算有空，
+  會另外列出來。
+- 同一個人回兩次，
+  看後面那次。
 ```
 
-看計畫時，問自己三件事。
+**② 請他做三件事，你先不要說話。**
 
-- **考題有沒有分清楚四種日子？** 過期、今天、明天、後天，各有不同答案。
-- **只動了該動的檔案嗎？** 應該只有 `shopping.py` 和 `test_shopping.py`。
-- **看得懂嗎？** 看不懂就請它用白話再說一次，別急著同意。
+1. 照說明，匯入那份回覆。
+2. 選一位一定要到的朋友。
+3. 告訴你該約哪一天。
 
-<a id="run-the-flow"></a>
-### 練習 4：放手讓它做完，再交給你
+**③ 記下他停下來的地方。** 他在哪裡找不到按鈕、看不懂哪個字，都寫下來。這些是考題考不到的。
 
-計畫沒問題，就[切回可以改檔的模式](A1-cli-intro.md#switch-mode)，在**同一個對話**貼上這段。換模式會重開對話的話，先複製計畫，再一起貼上。
-
-```text
-照計畫做。
-1. 開新分支 use-soon。
-2. 先加考題，看到紅燈。
-3. 改程式，跑測試。
-   沒過最多改 3 次。
-4. 綠燈後，做一次
-   分享前檢查。
-5. 列出改了哪些檔案、
-   改了幾次、還有什麼
-   不確定的地方。
-不要提交，也不要上傳。
-```
-
-分享前檢查的第 3 項會說「還有兩個檔案沒存檔」。這是正常的，因為你還沒驗收。
-
-**它停下來之後，換你驗收。** 先執行 `python -m unittest`。再打開 `shopping.py`，把番茄的到期日改成 `2026-10-09`，按儲存後執行一次。
-
-```bash
-python shopping.py
-```
-
-```text
-要買：蛋 3 顆
-先用掉：番茄
-```
-
-用詞和數量可能不太一樣，有提醒番茄就好。看完把日期改回 `2026-10-12`，再用 `git diff` 確認差異裡只剩新功能。
-
-**都對了，再存檔上傳。** 先執行 `git branch --show-current`，要看到 `use-soon`。看到 `main` 的話，先執行 `git switch -c use-soon`。
-
-```bash
-git add shopping.py test_shopping.py
-git commit -m "Remind me to use food soon"
-git push -u origin use-soon
-```
+**④ 改一版，再跑一次六題。** 全過了，再給他新的版本。
 
 <details markdown="1">
-<summary>助手已經自己提交了？</summary>
+<summary>朋友的回覆，我看得到嗎？</summary>
 
-這時 `git diff` 是空的，改用 `git diff origin/main` 看它改了什麼。沒問題就直接執行最後一行。之後回 [B3](A2-cli-workflow.md#cli-5) 看規則，把提交改成要先問你。
+看不到。資料只存在他自己的瀏覽器，不會傳給你，也不會上傳。
 
 </details>
 
-<a id="open-pr"></a>
-### 練習 5：開 PR，確認檢查真的有用
+## 📦 回頭看看，這個資料夾長大了多少
 
-**① 開 PR。** 回到 GitHub 頁面，按 **Compare & pull request**。說明欄寫清楚三件事，再按 **Create pull request**。
+<table align="center">
+<thead><tr><th scope="col">在哪一站</th><th scope="col">多了什麼</th><th scope="col">解決了什麼</th></tr></thead>
+<tbody>
+<tr><td>B1</td><td><code>plan.txt</code>、草稿</td><td>說得清楚自己要什麼</td></tr>
+<tr><td>B2</td><td>規則檔、<code>check-dinner</code></td><td>不用每次重講</td></tr>
+<tr><td>B3</td><td>匯入回覆、連接器</td><td>不用一格一格抄</td></tr>
+<tr><td>B4</td><td><code>flow.md</code></td><td>交代一次就做完</td></tr>
+<tr><td>B、C 共用</td><td><code>check.py</code>、停止條件</td><td>它自己查、自己改</td></tr>
+<tr><td>B5</td><td><code>cases.csv</code>、<code>guide.txt</code></td><td>別人也能用</td></tr>
+</tbody>
+</table>
 
-```text
-改了什麼：
-今天或明天到期的食材，
-會提醒先用掉。
-怎麼確認：
-加了考題，全部通過。
-請幫我看：
-提醒的文字清楚嗎？
-```
-
-往下捲，等到 **Tests** 旁邊出現綠色勾勾。
-
-<details markdown="1">
-<summary>看不到 Tests，或它是紅色的？</summary>
-
-- **看不到**　檢查檔要在 `main` 裡，路徑是 `.github/workflows/tests.yml`。先存好檢查檔，再開 PR。
-- **自己電腦上綠燈，GitHub 紅燈**　點進去看是哪一題。常見原因是忘了把某個檔案存進去。
-
-</details>
-
-**② 故意弄壞一次。** 在 PR 頁點標題下方的 `use-soon`，直接用網頁編輯 `shopping.py`，最後加一行 `oops`，前面不要有空格，存到同一個分支。
-
-你電腦上的檢查管不到網頁，所以存得進去。但是過一會兒，PR 會變成**紅色叉叉**。點進去看，能找到 `NameError`。
-
-**③ 改回來。** 再編輯一次，刪掉 `oops`。等它變回綠燈。
-
-**只看過綠燈，還不知道檢查有沒有用。** 看過它亮紅燈，才能放心。
-
-<a id="you-decide"></a>
-### 練習 6：由你決定要不要合併
-
-打開 PR 的 **Files changed**，逐項看過再決定。
-
-- [ ] 只改了 `shopping.py` 和 `test_shopping.py`。
-- [ ] 原本的考題都還在，也沒有被改答案。
-- [ ] 看得懂每一段新程式在做什麼，或請助手解釋過。
-- [ ] 最後一次檢查是綠燈，不是前面那次。
-
-都打勾了，就按 **Merge pull request**。有一項不確定就先不要合併，留言問清楚。
-
-最後回到自己的電腦，拿到合併後的版本。
-
-```bash
-git switch main
-git pull
-```
-
-<a id="動手練習-cli-11看一次執行的收據"></a><a id="cli-11"></a>
-### 練習 7：留一張收據
-
-下次想知道「這樣做划不划算」，要有紀錄才能比較。照這張卡記一次。
-
-```text
-需求：提醒先用掉快到期的
-改了幾次才過：
-我花了幾分鐘：
-助手用了多少額度：
-我抓到它什麼問題：
-```
-
-查不到的就寫「未確認」，不要猜。同一種工作記三次，就看得出哪一步最花時間。
-
-<a id="動手練習-cli-12把-skill-安全交給隊友"></a><a id="cli-12"></a>
-### 練習 8：交給另一個人試試
-
-規則、Skill 和檢查都存在專案裡，拿到專案的人就有同一套。
-
-請家人或同事幫忙，先在 GitHub 專案的 **Settings → Collaborators** 邀請他。只有自己一個人？先執行 `cd ..` 離開這個資料夾，再假裝是新來的人。
-
-```bash
-git clone 你的網址 new-friend
-cd new-friend
-git config core.hooksPath hooks
-```
-
-第三行要自己執行一次。Git 不會自動打開別人的檢查檔，這是為了保護你。
-
-開啟助手，設成唯讀，問它：
-
-```text
-我第一次用這個專案。
-請讀專案規則和說明檔，
-告訴我：
-1. 這個專案做什麼
-2. 改檔要遵守什麼
-3. 怎麼確認沒改壞
-只回答，不要改檔。
-```
-
-三題都答得出來，交接就完成了。答不出來，代表說明還缺了什麼，回去補上。
+換成別的題目，也可以照這個順序走一次。想練手的話，試試[記帳本](../../examples/ledger/README.md)，或想一個你自己的麻煩。
 
 <a id="先走安全階梯"></a><a id="只記得這個-production-安全迴圈"></a><a id="要多開一項權限嗎先問三個問題"></a>
 ## 🔑 想讓它做更多？先問三個問題
 
 - **它能碰到什麼？** 多開一個資料夾、一個帳號，都算。
-- **從哪裡查它做過什麼？** 差異、測試結果和 PR 都是紀錄。
+- **從哪裡查它做過什麼？** 紀錄、考題結果和前一版的檔案，都查得到。
 - **做錯了怎麼還原？**
 
-有一題答不出來，就先維持原來的權限。助手升級後，也建議先在練習專案重跑一次練習 5，確認檢查還擋得住，再看看[規則能不能刪短](../../stages/review-and-trim.md#trim)。
+有一題答不出來，就先維持原來的權限。助手升級後，也建議先重跑一次六題，再看看[規則能不能刪短](../../stages/review-and-trim.md#trim)。
 
-<a id="動手練習-cli-10讓-pr-多一個只讀檢查員"></a><a id="ai-in-ci"></a>
-### 選做：讓 AI 也看一次 PR
-
-測試只會抓到考過的題目。可以再請另一個助手讀差異，挑出可疑的地方。它只提供意見，決定的還是你。
-
-最簡單的做法，是另開一個唯讀的新對話，跟[上一頁的練習 1](../../stages/review-and-trim.md#review) 一樣。
-
-```text
-請看 use-soon 分支
-和 main 的差異。
-找出可能出錯的地方，
-附上檔名和行號。
-沒有把握就說沒把握。
-不要改檔。
-```
-
-<details markdown="1">
-<summary>想讓 AI 在 GitHub 上自動審查？先看風險</summary>
-
-Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。設定方式請看 [Claude Code 官方文件](https://code.claude.com/docs/en/github-actions)或 [Codex 官方文件](https://learn.chatgpt.com/docs/github-action)。用 GitHub Copilot 或 Grok Build 的話，入口在[上一頁](../../stages/review-and-trim.md#review)。動手前先確認這幾件事。
-
-- 只在自己的練習專案和自己開的分支測試。別人送來的 PR 可能藏著要助手照做的指令。
-- 金鑰存在 GitHub 的 **Secrets**，不寫進檔案、提示詞或紀錄。
-- 工作流程只給 `contents: read`。需要留言時，再單獨加上那一項權限。
-- 不要用 `pull_request_target` 去下載陌生人的程式來執行。
-- 把第三方 Action 固定在完整的 commit SHA。版本標籤可能會被移到別的內容。
-- 設定時間上限和每月花費上限。模型費用和 GitHub Actions 分鐘數要分開看。
-
-</details>
-
-<a id="-playbook-4派遣-subagent-跑獨立任務"></a>
-<a id="動手練習-cli-9只連一個-mcp-server"></a><a id="cli-9"></a>
+<a id="先試試第二份早餐"></a><a id="練習-1把專案放上-github"></a><a id="練習-2請-github-也跑一次測試"></a><a id="練習-3先看計畫再同意動手"></a><a id="練習-4放手讓它做完再交給你"></a><a id="練習-5開-pr確認檢查真的有用"></a><a id="練習-6由你決定要不要合併"></a><a id="練習-7這次請助手幫忙花了多少時間"></a><a id="選做用另一個專案練習程式測試"></a><a id="選做讓-ai-也看一次-pr"></a><a id="選做跟別人一起改程式"></a><a id="github-practice"></a><a id="put-online"></a><a id="cli-10"></a><a id="plan-first"></a><a id="run-the-flow"></a><a id="open-pr"></a><a id="you-decide"></a><a id="cli-11"></a><a id="cli-12"></a><a id="ai-in-ci"></a><a id="cli-9"></a><a id="verify-list"></a><a id="borrow-accounts"></a><a id="動手練習-cli-11看一次執行的收據"></a><a id="練習-7留一張收據"></a><a id="動手練習-cli-12把-skill-安全交給隊友"></a><a id="動手練習-cli-10讓-pr-多一個只讀檢查員"></a><a id="-playbook-4派遣-subagent-跑獨立任務"></a><a id="動手練習-cli-9只連一個-mcp-server"></a><a id="-先認識三個核心詞"></a><a id="ledger-options"></a>
 ### 還想學什麼？
 
-- **接外部資料**　回到 [B4](../../stages/05-claude-code-ecosystem.md#connect-recipes)，練習只讀一個資料夾。
-- **請兩個助手分工**　一個查資料、一個改檔案，看 [B4 的 5.5](../../stages/05-claude-code-ecosystem.md#track-b-start) 和[派工範例集](../../resources/subagent-cookbook.md)。
-- **比較很多次的結果**　先看 [C4 的評測和紀錄](../../stages/07-multi-agent-production.md)，再挑下面的工具。
-- **用手機接著看**　做法收在下面。小螢幕上看不懂的指令，先不要按同意。
+- [用 GitHub 跟別人一起改](github-lab.md)　每次有人送出修改，就自動跑測試，由你決定要不要收。
+- [兩個助手怎麼分工](../../resources/coding-agent-reference.md#track-b-start) · [派工範例集](../../resources/subagent-cookbook.md)
+- [比較多次執行的結果](../../stages/07-multi-agent-production.md)
+- <a id="from-your-phone"></a>[離開電腦，用手機接著看](../../resources/coding-agent-reference.md#from-your-phone)
 
-<a id="from-your-phone"></a>
-<details markdown="1">
-<summary>想離開電腦，用手機接著看？</summary>
+## 📖 想多懂一點？這些都免費
 
-助手還在做，你可以先離開座位。用手機就能看進度、補一句話，或決定要不要讓它執行。
+先挑一個就好。論文是英文的，看開頭的摘要就夠。
 
-- **Claude Code**　在 Claude Code 的對話裡輸入 `/remote-control`，用手機的 Claude App 掃 QR code。要有付費方案，只有 API 金鑰不能用。[官方說明](https://code.claude.com/docs/en/remote-control)
-- **Codex**　打開 ChatGPT 桌面版的 **Settings → Connections → Control this Mac or PC**，用手機掃 QR code。官方步驟寫的是 iOS 版 ChatGPT。[官方說明](https://learn.chatgpt.com/docs/mobile)
-- **Antigravity**　用桌面版，到 **Settings → Environments → Remote Control** 打開，再用手機 App 掃 QR code。用 CLI，輸入 `/remote-control`，再用手機打開它印出的連結，終端機視窗不要關。手機和電腦要登入同一個 Google 帳號。手機 App 在歐洲經濟區、英國和瑞士還不能用。[設定步驟](https://antigravity.google/docs/remote-control/) · [適用地區](https://antigravity.google/docs/mobile/overview/)
+<table align="center">
+<thead><tr><th scope="col">你可能會想問</th><th scope="col">可以看這個</th></tr></thead>
+<tbody>
+<tr><th scope="row">考題要從哪裡找？</th><td>文章　<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic：怎麼評測 AI Agent</a><br>英文。先看「Going from zero to one」那段。</td></tr>
+<tr><th scope="row">考題可以自動跑嗎？</th><td>GitHub　<a href="https://github.com/promptfoo/promptfoo#readme">promptfoo 的入門說明</a><br>用文字檔寫題目，一次全部跑完。</td></tr>
+<tr><th scope="row">別人說某個助手很強，是怎麼考的？</th><td>論文　<a href="https://arxiv.org/abs/2310.06770">SWE-bench</a><br>從 12 個開源專案，收集 2,294 個真實問題當考題。</td></tr>
+</tbody>
+</table>
 
-**電腦要開著，也要連網。** 上面三種都是在你的電腦上做事，電腦一睡著就停住。想關掉電腦，就改用它們的雲端版，工作會在廠商的機器上跑。用公司帳號的話，可能要管理員先開啟。
+<small>內容查核 · 2026-12-30 UTC</small>
 
-**小螢幕上，看清楚再按同意。** 指令看不懂，或差異沒看完，就先不要同意，回到電腦再決定。合併 PR 也一樣。
-
-<small>官方文件查核 · 2026-12-26 UTC · 未實測</small>
-
-</details>
-
+<a id="b5-resources"></a>
 ## 🎯 精選 Projects
 
 星號代表本教材的推薦度。五星是優先閱讀的入口。安裝前先確認來源和權限。
@@ -350,20 +244,6 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="CLI 工具與學習資源">
 <table align="center">
 <thead><tr><th scope="col">分類</th><th scope="col">專案／文件</th><th scope="col">評分</th><th scope="col">用途</th><th scope="col">來源</th></tr></thead>
-<tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">安全連接 MCP</th><td><div data-field="entry"><strong>MCP Connect to local servers</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 怎麼只開放指定的資料夾</div><div data-field="when"><strong>適用：</strong> 第一次接自己電腦上的工具</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers">官方文件</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>MCP Security Best Practices</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 只給需要的權限，保護登入憑證</div><div data-field="when"><strong>適用：</strong> 要連帳號或遠端服務前</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices">官方文件</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>github-mcp-server</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> <code>--read-only</code>，還有怎麼挑要開的工具</div><div data-field="when"><strong>適用：</strong> 讓助手讀 GitHub 的 PR 和 issue</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://github.com/github/github-mcp-server">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>servers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 官方示範用的伺服器，寫明不適合直接上線</div><div data-field="when"><strong>適用：</strong> 想看 MCP 伺服器怎麼寫</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://github.com/modelcontextprotocol/servers">GitHub repo</a></div></td></tr>
-</tbody>
-<tbody>
-<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="80">驗證與審查</th><td><div data-field="entry"><strong>GitHub Actions Secure Use</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 權限給最少、小心外人寫的內容、固定版本</div><div data-field="when"><strong>適用：</strong> 檢查流程要用到金鑰前</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://docs.github.com/en/actions/reference/security/secure-use">官方文件</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>Claude Code GitHub Actions</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 怎麼設定、要給哪些權限</div><div data-field="when"><strong>適用：</strong> 在 GitHub 上用 Claude Code 檢查</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://code.claude.com/docs/en/github-actions">官方文件</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>claude-code-action</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 官方範例和可以填的欄位</div><div data-field="when"><strong>適用：</strong> 想從現成範本開始</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://github.com/anthropics/claude-code-action">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>Codex GitHub Action</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 權限、什麼時候啟動、結果在哪裡看</div><div data-field="when"><strong>適用：</strong> 在 GitHub 上用 Codex 檢查</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://learn.chatgpt.com/docs/github-action">OpenAI 官方文件</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>codex-action</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> <code>:read-only</code> 和安全設定</div><div data-field="when"><strong>適用：</strong> 查最新的欄位和範例</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://github.com/openai/codex-action">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>Playwright CLI</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 從終端機開網頁、點按鈕、截圖</div><div data-field="when"><strong>適用：</strong> 改完網頁，確認按鈕還能用</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://github.com/microsoft/playwright-cli">GitHub repo</a> · Apache-2.0<br><small>查核：2026-11-19 UTC</small></div></td></tr>
-</tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">觀察與評估</th><td><div data-field="entry"><strong><code>langfuse</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 每次執行的步驟、用量和分數</div><div data-field="when"><strong>適用：</strong> 想把多次執行放在一起看</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://github.com/langfuse/langfuse">GitHub repo</a></div></td></tr>
 <tr><td><div data-field="entry"><strong><code>phoenix</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>先看：</strong> 怎麼記錄步驟、怎麼打分數</div><div data-field="when"><strong>適用：</strong> 想在本機觀察執行過程</div></td><td><div data-field="sources"><strong>來源：</strong> <a href="https://github.com/Arize-ai/phoenix">GitHub repo</a></div></td></tr>
@@ -382,19 +262,19 @@ Claude Code 和 Codex 都有官方的 GitHub Action，可以在 PR 上留言。�
 </table>
 </div>
 
-找到想用的工具後，先別急著安裝。先確認來源、需要的權限、最近有沒有更新，以及怎麼移除。
-
 <a id="a3-check"></a>
 
 <a id="-track-a-完成檢查"></a>
+
+<a id="b5-check"></a>
+
 ## ✅ 路線 B 完成檢查
 
-- [ ] 我先看過計畫才同意動手，最後的差異也跟計畫一樣。
-- [ ] 我看過 PR 亮紅燈，也看過它變回綠燈。
-- [ ] 合併是我按的，不是助手按的。
-- [ ] 換一個資料夾，新的對話說得出專案規則和檢查方法。
+- [ ] 六題考題全部通過，改版後也重跑過。
+- [ ] 朋友沒有問我，就用網頁說出該約哪一天。
+- [ ] 我說得出測試、評測和審查各在做什麼。
 
-四項都做到，路線 B 就走完了。
+接下來可以選一個方向。
 
 - 想把整套流程用在工作上，就做[結業專題](../../CAPSTONE.md#track-a-project)「用助手比價」。
 - 想讓助手操作網頁，看[選修：操作網頁](../../stages/08-agent-interfaces.md)。

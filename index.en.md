@@ -12,21 +12,25 @@ hide:
 
 <div class="aaz-project-id" markdown="1">
 
-[awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh){ .aaz-project }
+<a class="aaz-project" href="https://github.com/WenyuChiou/awesome-agentic-ai-zh">awesome-agentic-ai-zh</a>
 
 </div>
 
 # The AI Agent learning map
 
-Use a ready-made **AI Agent**, change a project with a **coding agent**, or write your own workflow. Find your first exercise and next step in plain language.
+Use an **AI Agent**, edit with a **coding agent**, or build your own. Each starts with a plain language exercise.
+
+New here? <a href="stages/00-foundations.en.md#expense-practice" target="_self">Check a meal claim in Stage 0</a> on your phone in about 5&nbsp;minutes.
 
 <div class="aaz-start-actions" markdown="1">
 
-[<span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · Use a personal agent</strong> <span class="aaz-choice-task">Let a ready-made assistant write a reminder, no code.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.en.md#reminder-practice){ .aaz-primary }
-[<span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · Use a coding agent</strong> <span class="aaz-choice-task">Ask an assistant that edits files to change one line.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](tracks/cli/A1-cli-intro.en.md){ .aaz-coding }
-[<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · Build your own agent</strong> <span class="aaz-choice-task">Start at C1: write code that lets it check the temperature.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.en.md){ .aaz-build }
+<a class="aaz-primary" href="tracks/personal/A1-read-messages.en.md"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · Use a personal agent</strong> <span class="aaz-choice-task">Sort a week of messages, no code needed.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
+<a class="aaz-coding" href="tracks/cli/A1-cli-intro.en.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · Use a coding agent</strong> <span class="aaz-choice-task">Build a dinner page on a computer. No coding.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
+<a class="aaz-build" href="stages/03-tool-use-and-hello-agent.en.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · Build your own agent</strong> <span class="aaz-choice-task">In C1, write code to check the weather.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
-At 5–8 hours a week: A takes about 2 weeks, B 8–10 and C 16–22.
+Read Stage 0 before A, or Stages 0–3 before B or C.<br>
+Exercises only, not setup: A1 takes about 30&nbsp;minutes, B1&nbsp;40&nbsp;minutes and C1&nbsp;2&nbsp;hours.<br>
+At 5–8 hours a week: A takes about 2&nbsp;weeks, B&nbsp;8–10 and C&nbsp;16–22.
 
 [View the map](#course-map)
 [Practice with AI](resources/study-plan.en.md)
@@ -34,9 +38,14 @@ At 5–8 hours a week: A takes about 2 weeks, B 8–10 and C 16–22.
 </div>
 </div>
 
+<div class="aaz-showcase">
+<a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/"><img src="examples/dinner/screens/B2.en.png" alt="The finished dinner page. Three people are free on Saturday and three on Sunday, so it suggests both days and leaves the choice to you."></a>
+<p><strong>See a finished page first</strong><br>Track B builds this dinner page. Tap Free or Busy beside a name, then see which day it suggests.<br><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/">Open it and try</a></p>
+</div>
+
 ## Course map
 
-Stages 0–3 are the shared foundation. Choose A to hand over small tasks on your phone, B to have an assistant edit files or write code, or C to build your own agent. You can also [pick a role exercise](#role-exercises).<a id="shared-foundations"></a>
+Stages 0–3 are the shared foundation. Choose A to hand over small tasks on your phone (you can start right after Stage 0), B to have an assistant edit files or write code, or C to build your own agent. You can also [pick a role exercise](#role-exercises).<a id="shared-foundations"></a>
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -56,16 +65,16 @@ Stages 0–3 are the shared foundation. Choose A to hand over small tasks on you
 ## Pick a learning track
 
 <div class="aaz-map-lane aaz-map-lane-a">
-<a href="branches/for-everyday-users.en.md#reminder-practice" class="aaz-map-track">
+<a href="tracks/personal/A1-read-messages.en.md" class="aaz-map-track">
   <span class="aaz-map-letter">Track A</span>
   <strong>Use a personal agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="branches/for-everyday-users.en.md#reminder-practice"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">A1</span> Hand over</span></a></li>
-<li><a href="branches/for-everyday-users.en.md#agent-permissions"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">A2</span> Connect</span></a></li>
-<li><a href="branches/for-everyday-users.en.md#make-a-skill"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">A3</span> Skill</span></a></li>
-<li><a href="branches/for-everyday-users.en.md#build-a-workflow"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span><span class="aaz-map-number">A4</span> Workflow</span></a></li>
+<li><a href="tracks/personal/A1-read-messages.en.md"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">A1</span> Hand over</span></a></li>
+<li><a href="tracks/personal/A2-check-calendar.en.md"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">A2</span> Connect</span></a></li>
+<li><a href="tracks/personal/A3-save-the-method.en.md"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">A3</span> Skill</span></a></li>
+<li><a href="tracks/personal/A4-every-sunday.en.md"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span><span class="aaz-map-number">A4</span> Workflow</span></a></li>
 <li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-reading"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span><span class="aaz-map-number">Optional</span> Web pages</span></a></li>
 </ol>
 </div>
@@ -76,12 +85,12 @@ Stages 0–3 are the shared foundation. Choose A to hand over small tasks on you
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="tracks/cli/A1-cli-intro.en.md"><span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span><span><span class="aaz-map-number">B1</span> Change one line</span></a></li>
-<li><a href="tracks/cli/code-and-test.en.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span><span class="aaz-map-number">B2</span> Run tests</span></a></li>
-<li><a href="tracks/cli/A2-cli-workflow.en.md"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">B3</span> Save rules</span></a></li>
-<li><a href="stages/05-claude-code-ecosystem.en.md"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span><span class="aaz-map-number">B4</span> Connect a tool</span></a></li>
+<li><a href="tracks/cli/A1-cli-intro.en.md"><span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span><span><span class="aaz-map-number">B1</span> Plan it</span></a></li>
+<li><a href="tracks/cli/A2-cli-workflow.en.md"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">B2</span> Keep the rules</span></a></li>
+<li><a href="stages/05-claude-code-ecosystem.en.md"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span><span class="aaz-map-number">B3</span> Connect tools</span></a></li>
+<li><a href="tracks/cli/code-and-test.en.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span><span class="aaz-map-number">B4</span> Build a workflow</span></a></li>
 <li><a href="stages/harness-and-loop.en.md"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">B + C</span> Shared</span></a></li>
-<li><a href="tracks/cli/A3-cli-production.en.md"><span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span><span><span class="aaz-map-number">B5</span> Request to merge</span></a></li>
+<li><a href="tracks/cli/A3-cli-production.en.md"><span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span><span><span class="aaz-map-number">B5</span> Finish it</span></a></li>
 <li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-reading"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span><span class="aaz-map-number">Optional</span> Web pages</span></a></li>
 </ol>
 </div>
@@ -111,13 +120,13 @@ Stages 0–3 are the shared foundation. Choose A to hand over small tasks on you
 
 ## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> First: what is an AI agent?
 
-An **AI Agent** works toward your goal in steps. It picks the next step and uses tools as needed. Each result tells it to keep going, try another approach or stop and ask you.
+An **AI Agent** uses tools to reach a goal. Each result guides its next step. It can keep going, try another approach or stop and ask you.
 
-Rain ruins your park plans. The agent can check museum hours and prices. Even with permission to buy tickets, it should ask you first.
+Rain changed your plans? It can check museum hours and prices. With permission to buy tickets, it should still ask first.
 
-**New here?** [Meet AI agents in Stage 0](stages/00-foundations.en.md){ target="_self" }. Choose A to use a **personal agent**, such as the [Meta Muse](https://muse.ai/) app. Choose B to have a **coding agent** edit files or write code. Choose C to build your own agent and join its steps into an **agentic workflow**.
+**New here?** <a href="stages/00-foundations.en.md" target="_self">Meet AI agents in Stage 0</a>. Choose A to use a **personal agent**, such as the <a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="20" height="20" align="absmiddle"> Meta Muse</a> app. Choose B to have a **coding agent** edit files or write code. Choose C to build your own agent and join its steps into an **agentic workflow**.
 
-[Try a meal expense report](stages/00-foundations.en.md#expense-practice){ target="_self" }　Give the agent three meal costs. Check what you spent and what you can claim.
+<a href="stages/00-foundations.en.md#expense-practice" target="_self">Try a meal expense report</a>　Give your assistant three meal costs. Ask for the total spent and the total you can claim.
 
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> What comes first on each track?
 
@@ -127,27 +136,27 @@ See the first exercise on each track, and when you can start a capstone project.
 
 <div class="aaz-next-a" markdown="1">
 
-**An app is enough to finish Track A.** A friend invites you to dinner and wants a reply by Friday, but doesn’t say what time. [Check the draft reminder](branches/for-everyday-users.en.md#reminder-practice). Is the missing time marked “needs confirmation”? Is the message still unsent?
+**A chat app is enough for Track A.** The dentist needs a new time and a friend wants dinner. [Turn the messages into one list](tracks/personal/A1-read-messages.en.md).
 
-Next, [review calendar permissions](branches/for-everyday-users.en.md#agent-permissions), then [turn your dinner-planning steps into a Skill](branches/for-everyday-users.en.md#make-a-skill). Finally, [connect them into a workflow](branches/for-everyday-users.en.md#build-a-workflow), from reading the message to setting a reminder.
+Next, [check it against your calendar](tracks/personal/A2-check-calendar.en.md), then [save the method as a Skill](tracks/personal/A3-save-the-method.en.md). In the end it [starts on its own every Sunday](tracks/personal/A4-every-sunday.en.md). You still decide what to send.
 
-[Track A · Use an assistant to compare quotes](CAPSTONE.en.md#track-a-project)　You can start once you finish the reminder exercise. A computer is easier than a phone here.
+[Track A · Compare quotes with an assistant](CAPSTONE.en.md#track-a-project)　Try it after A1. A computer makes it easier to check email attachments against Excel.
 
 </div>
 
 <div class="aaz-next-b" markdown="1">
 
-**Want an assistant to edit files?** [Fix the shopping list’s instructions in B1](tracks/cli/A1-cli-intro.en.md). Try changing one line, then undo it. A desktop app, an editor or a terminal all work.
+**Want to make a small tool of your own?** In [B1](tracks/cli/A1-cli-intro.en.md), have the assistant ask you a few questions, work out together what you want, then make a first draft of a dinner page. A desktop app, editor or terminal all work.
 
-[Track B · Use an assistant to compare quotes](CAPSTONE.en.md#track-a-project)　Pass the self-checks for the shared foundation, B1–B5 and the part shared by B and C first. Operate web pages is optional.
+[Track B · Use an assistant to compare quotes](CAPSTONE.en.md#track-a-project)　You can start after you pass the self-checks for Stages 0–3, B1–B5 and the two chapters shared by B and C. “Operate web pages and computers” is optional.
 
 </div>
 
 <div class="aaz-next-c" markdown="1">
 
-**New to coding?** [Meet the tools](resources/first-python.en.md#developer-tools){ target="_self" }, then [run the Python example](resources/first-python.en.md#first-local-exercise){ target="_self" }.
+**New to coding?** <a href="resources/first-python.en.md#developer-tools" target="_self">See what you’ll need</a>, then <a href="resources/first-python.en.md#first-local-exercise" target="_self">run the Python example</a>.
 
-[Track C · Build a price comparison tool](CAPSTONE.en.md#track-b-project)　You can start once you finish Stages 0–3, C1–C4 and the part shared by B and C. Advanced design and Operate web pages are optional.
+[Track C · Build a price comparison tool](CAPSTONE.en.md#track-b-project)　You can start after you pass the self-checks for Stages 0–3, C1–C4 and the two chapters shared by B and C. “Advanced design” and “Operate web pages and computers” are optional.
 
 </div>
 
@@ -159,7 +168,7 @@ Next, [review calendar permissions](branches/for-everyday-users.en.md#agent-perm
 
 Look up a new word, or see how other people did it.
 
-Also here: [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and [**free courses**](resources/courses.en.md).
+Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and [**free courses**](resources/courses.en.md).
 
 Read the learning goal. Try the example. Change one thing and try again. Look up unfamiliar terms in the [glossary](resources/glossary.en.md).
 
@@ -189,9 +198,9 @@ Try a task from your own work at any point.
     <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span>
     <span><strong>Knowledge Workers</strong> <span class="aaz-role-task">Turn meeting notes into a to-do list.</span></span>
   </a></li>
-<li><a href="branches/for-everyday-users.en.md#reminder-practice">
+<li><a href="tracks/personal/A1-read-messages.en.md">
     <span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span>
-    <span><strong>Everyday Users</strong> <span class="aaz-role-task">Turn a message into a draft reminder.</span></span>
+    <span><strong>Everyday Users</strong> <span class="aaz-role-task">Turn messages into one list.</span></span>
   </a></li>
 </ul>
 </div>
@@ -203,7 +212,7 @@ Compare the answer with the source. For example, if the meeting notes don’t sa
 
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> What will you do in each chapter?
 
-Try the shared Stages 0–3 first, then pick a track to follow.
+Read Stage 0 before Track A, or Stages 0–3 before Track B or C.
 
 ### Stages 0–3 · Shared foundation
 
@@ -233,7 +242,7 @@ Try the shared Stages 0–3 first, then pick a track to follow.
     <span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 3</span>
     <span class="aaz-route-title">Tools, connections, skills, and memory</span>
-    <span class="aaz-route-result">Cook dinner to learn about tools, connections, Skills and memory, then use a step card once.</span>
+    <span class="aaz-route-result">Cook dinner to learn about tools, connections, Skills and memory, then use a checklist once.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>
@@ -242,32 +251,32 @@ Try the shared Stages 0–3 first, then pick a track to follow.
 ### Track A · Use a personal agent
 
 <ul class="aaz-route-list aaz-catalog" role="list">
-<li><a href="branches/for-everyday-users.en.md#reminder-practice" class="aaz-route-link">
+<li><a href="tracks/personal/A1-read-messages.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span>
     <span class="aaz-route-label">A1</span>
     <span class="aaz-route-title">Hand over a task</span>
-    <span class="aaz-route-result">Your friend didn’t say what time. Will the assistant guess? Check the draft and confirm nothing was sent.</span>
+    <span class="aaz-route-result">Turn a pile of messages into one list. Mark what’s “to confirm”.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
-<li><a href="branches/for-everyday-users.en.md#agent-permissions" class="aaz-route-link">
+<li><a href="tracks/personal/A2-check-calendar.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span>
     <span class="aaz-route-label">A2</span>
     <span class="aaz-route-title">Connections and permissions</span>
-    <span class="aaz-route-result">Find a dinner time for two. Skip permissions you don’t need.</span>
+    <span class="aaz-route-result">Check your calendar for clashes, then take the access back.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
-<li><a href="branches/for-everyday-users.en.md#make-a-skill" class="aaz-route-link">
+<li><a href="tracks/personal/A3-save-the-method.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span>
     <span class="aaz-route-label">A3</span>
     <span class="aaz-route-title">Make a Skill</span>
-    <span class="aaz-route-result">Save your dinner-planning steps as a Skill, then change the people and times.</span>
+    <span class="aaz-route-result">Reply in your own tone and save the method as a Skill.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
-<li><a href="branches/for-everyday-users.en.md#build-a-workflow" class="aaz-route-link">
+<li><a href="tracks/personal/A4-every-sunday.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span>
     <span class="aaz-route-label">A4</span>
     <span class="aaz-route-title">Build a workflow</span>
-    <span class="aaz-route-result">Link four small steps, from reading the message to setting a reminder. It stops when it should ask you.</span>
+    <span class="aaz-route-result">Every Sunday it lists your week. You decide what to send.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>
@@ -279,36 +288,36 @@ Try the shared Stages 0–3 first, then pick a track to follow.
 <li><a href="tracks/cli/A1-cli-intro.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span>
     <span class="aaz-route-label">B1</span>
-    <span class="aaz-route-title">Change one line, then undo it</span>
-    <span class="aaz-route-result">Let the assistant find a wrong file name in a folder. Change one line, then put it back.</span>
-    <span class="aaz-route-arrow" aria-hidden="true">→</span>
-  </a></li>
-<li><a href="tracks/cli/code-and-test.en.md" class="aaz-route-link">
-    <span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span>
-    <span class="aaz-route-label">B2</span>
-    <span class="aaz-route-title">Change code, run tests</span>
-    <span class="aaz-route-result">The shopping list missed expired eggs. Get it fixed, then check with tests and Git.</span>
+    <span class="aaz-route-title">Plan it</span>
+    <span class="aaz-route-result">Have the assistant ask you questions first. Turn the answers into a plan and a draft of the dinner page.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="tracks/cli/A2-cli-workflow.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span>
-    <span class="aaz-route-label">B3</span>
-    <span class="aaz-route-title">Save rules, make a Skill</span>
-    <span class="aaz-route-result">Save “run the tests” as a rule, so you don’t repeat it in every new chat.</span>
+    <span class="aaz-route-label">B2</span>
+    <span class="aaz-route-title">Keep the rules</span>
+    <span class="aaz-route-result">Save what you agreed in a rules file, turn your checks into a Skill, and add one feature at a time.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/05-claude-code-ecosystem.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span>
+    <span class="aaz-route-label">B3</span>
+    <span class="aaz-route-title">Connect tools</span>
+    <span class="aaz-route-result">Import Google Forms replies into the page, then let the assistant read them itself, without editing.</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="tracks/cli/code-and-test.en.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span>
     <span class="aaz-route-label">B4</span>
-    <span class="aaz-route-title">Connect a tool</span>
-    <span class="aaz-route-result">Connect your family’s recipes and allow reading only. Then confirm it can’t read the diary next to them.</span>
+    <span class="aaz-route-title">Build a workflow</span>
+    <span class="aaz-route-result">Ask once, from reading replies to writing the message. It stops and asks when the decision is yours.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/harness-and-loop.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span>
     <span class="aaz-route-label">Shared by B and C</span>
     <span class="aaz-route-title">Boundaries, harness, and loop</span>
-    <span class="aaz-route-result">Decide what it should ask you first, add a check and set how many tries to allow before it stops.</span>
+    <span class="aaz-route-result">Set the limits and add an automatic check. If it fails, try again, three times at most.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/review-and-trim.en.md" class="aaz-route-link">
@@ -321,8 +330,8 @@ Try the shared Stages 0–3 first, then pick a track to follow.
 <li><a href="tracks/cli/A3-cli-production.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span>
     <span class="aaz-route-label">B5</span>
-    <span class="aaz-route-title">From request to merge</span>
-    <span class="aaz-route-result">Approve a plan, let GitHub test the change, then decide whether to merge.</span>
+    <span class="aaz-route-title">Finish it</span>
+    <span class="aaz-route-result">Fix it until six test cases pass, then let a friend be the organizer. GitHub is optional.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>
@@ -335,35 +344,42 @@ Try the shared Stages 0–3 first, then pick a track to follow.
     <span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span>
     <span class="aaz-route-label">C1</span>
     <span class="aaz-route-title">Tools and the loop</span>
-    <span class="aaz-route-result">Check the city and units against a practice response of 26°C.</span>
+    <span class="aaz-route-result">Which day is good for a trip? Write an assistant that checks.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/06-memory-rag.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span>
     <span class="aaz-route-label">C2</span>
     <span class="aaz-route-title">Look things up and remember preferences</span>
-    <span class="aaz-route-result">Answer from a notice. Ask before saving preferences.</span>
+    <span class="aaz-route-result">When does the hall open? Read the notices before answering.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/04-agent-frameworks.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--branches" aria-hidden="true"></span>
     <span class="aaz-route-label">C3</span>
     <span class="aaz-route-title">Arrange the workflow</span>
-    <span class="aaz-route-result">Plan when to look up facts, draft and wait for approval.</span>
+    <span class="aaz-route-result">List the steps, look things up, then wait for your OK.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/harness-and-loop.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span>
     <span class="aaz-route-label">Shared by B and C</span>
     <span class="aaz-route-title">Boundaries, harness, and loop</span>
-    <span class="aaz-route-result">After C3, set boundaries, checks and a stop, then ask a second assistant to find mistakes.</span>
+    <span class="aaz-route-result">Once the workflow starts, who checks the result? When should it stop retrying?</span>
+    <span class="aaz-route-arrow" aria-hidden="true">→</span>
+  </a></li>
+<li><a href="stages/review-and-trim.en.md" class="aaz-route-link">
+    <span class="aaz-glyph aaz-glyph--check" aria-hidden="true"></span>
+    <span class="aaz-route-label">Shared by B and C</span>
+    <span class="aaz-route-title">Reviews and shorter rules</span>
+    <span class="aaz-route-result">Ask a second assistant to find mistakes, turn them into tests, and delete old rules.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07-multi-agent-production.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span>
     <span class="aaz-route-label">C4</span>
     <span class="aaz-route-title">Go live</span>
-    <span class="aaz-route-result">Test results, trace errors, ask for approval and resume.</span>
+    <span class="aaz-route-result">Right for your friends’ questions too? Retest every change.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>
@@ -394,11 +410,12 @@ See a name you don’t know? Go to its official site from here.
 <ul class="aaz-brand-links" role="list">
 <li><a href="https://code.claude.com/docs/en/overview"><img class="aaz-brand-icon" src="resources/ui/brands/claude.svg" alt="" width="24" height="24"> <strong>Anthropic · Claude Code</strong></a> · Terminal coding assistant.</li>
 <li><a href="https://antigravity.google/"><img class="aaz-brand-icon" src="resources/ui/brands/antigravity.svg" alt="" width="24" height="24"> <strong>Google Antigravity</strong></a> · AI coding workspace.</li>
+<li><a href="https://gemini.google.com/"><img class="aaz-brand-icon" src="resources/ui/brands/gemini.svg" alt="" width="24" height="24"> <strong>Gemini</strong></a> · Google’s AI assistant and model family.</li>
 <li><a href="https://openai.com/codex/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24"></picture> <strong>OpenAI</strong></a> · GPT models and Codex.</li>
-<li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24"> <strong>DeepSeek</strong></a> · Language models your code can call.</li>
+<li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24"> <strong>DeepSeek</strong></a> · Call models in code.</li>
 <li><a href="https://hermesagent.com/docs/"><img class="aaz-brand-icon" src="resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24"> <strong>Hermes Agent</strong></a> · Local AI assistant.</li>
-<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · A personal assistant that connects to other apps.</li>
-<li><a href="https://grok.com/product/bot"><img class="aaz-brand-icon" src="resources/ui/brands/grok-bot.png" alt="" width="24" height="24" /> <strong>Grok Bot</strong></a> · Agent for multi-step work.</li>
+<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · Connects to your apps.</li>
+<li><a href="https://grok.com/product/bot"><img class="aaz-brand-icon" src="resources/ui/brands/grok-bot.png" alt="" width="24" height="24" /> <strong>Grok Bot</strong></a> · Multi-step agent.</li>
 </ul>
 
 </div>

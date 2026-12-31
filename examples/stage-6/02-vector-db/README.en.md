@@ -29,7 +29,7 @@ Can you find the same document if you rephrase a question? Save the documents an
 - ★★★★★ [Chroma Clients official docs](https://docs.trychroma.com/reference/python/client): tells in-memory and on-disk storage apart.
 - ★★★★★ [Chroma Embedding Functions official docs](https://docs.trychroma.com/docs/embeddings/embedding-functions): see how a collection builds its vectors.
 - ★★★★☆ [VectorDBBench](https://github.com/zilliztech/VectorDBBench): once you need to compare larger deployments, benchmark them with your own workload.
-- ★★★★☆ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): a fuller course on vector stores.
+- ★★★★☆ [hello-agents](https://github.com/datawhalechina/hello-agents) explains how vectors are stored and retrieved in **Section 8.3**. Can you find the sentence you saved if you change the wording of the question?
 
 <sub>Data verified: 2026-08-30 UTC.</sub>
 
@@ -45,10 +45,12 @@ python starter.py
 
 This exercise uses local Chroma, so the API cost is **$0**. The first run may download a local embedding model.
 
+Find `Semantic search` and `Keyword search` in the output. Both searches look for places to get coffee. Which document IDs appear in both lists? Do they appear in the same order?
+
 <details markdown="1">
 <summary>Optional version (preview: how this step feeds into Claude later)</summary>
 
-The vector DB step only stores and searches data — it doesn't care which model generates the final answer later. Running `starter_anthropic.py` here just shows you the same storage and search code that will plug in, unchanged, right before the Claude generation step in [Exercise 4](../04-full-rag-pipeline/README.en.md). This step makes no API call, so the cost is **$0**.
+`starter_anthropic.py` also searches Chroma locally. It shows two semantic matches for `coffee in Asian cities`. The API cost is **$0**. In [Exercise 4](../04-full-rag-pipeline/README.en.md), you’ll give retrieved passages to Ollama or Claude to answer a question.
 
 ```powershell
 python starter_anthropic.py
@@ -56,7 +58,7 @@ python starter_anthropic.py
 
 </details>
 
-**Total C2 budget**: Running the local version of all five exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud versions are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
+**What do the five optional C2 exercises cost?** Running all five locally costs **$0** in model API fees. You still need time for downloads, disk space and electricity. If you want to try a cloud version, start with one exercise and check what you spent on embeddings or model replies before deciding whether to continue.
 
 ```powershell
 python test.py
@@ -72,9 +74,11 @@ The tests don't download a model. The vector DB isn't tied to Claude, OpenAI, or
 | Find an exact ID or name | A great fit | Can get confused |
 | Find content phrased differently | Easy to miss | A great fit |
 | Simple and fast | A great fit | Needs embedding first |
-| Real-world RAG | Often paired with BM25 | Often merged with keyword results |
+| What this example does | Lists substring matches in document order | Sorts by vector distance, closest first |
 
-Merging keyword and vector results is called **hybrid search**. This exercise keeps the two separate first so the difference is clear; the C2 main chapter links out to Qdrant's and Weaviate's official hybrid search docs.
+When looking up [the warranty for AB-123](../../../resources/advanced-rag.en.md#-start-with-the-symptom-then-choose-a-method), you may want to rank documents by how well they match your keywords. **BM25** is one way to do that. The starter uses simple substring matching, so there’s nothing extra to install.
+
+Combining keyword and vector results is called **hybrid search**. If you’d like to try other tools, [C2’s project list](../../../stages/06-memory-rag.en.md#-curated-projects-and-learning-resources) links to Qdrant and Weaviate.
 
 ## Chroma's two storage modes
 
@@ -103,11 +107,11 @@ results = semantic_query(collection, "where to drink coffee", top_k=3)
 <details markdown="1">
 <summary>Common pitfalls and advanced practice</summary>
 
-- `.add()` fails on a duplicate `id`; use `.upsert()` when updating data.
+- `index_docs()` skips an `id` it has already stored. Use `.upsert()` to update an existing document.
 - Indexing and querying must use the same embedding function.
 - Too large a `top_k` brings back noise; test `3`, `5`, and `10` with real questions first.
 - When you need the data to persist on disk, pass `build_collection(path="./chroma_db")` a clear folder.
-- When you need real BM25 + vector hybrid search, see C2's Qdrant or Weaviate path.
+- Try the same questions with both methods. Which missing documents turn up when you combine the results?
 
 </details>
 

@@ -4,12 +4,12 @@
 
 # Exercise 1: One task, two frameworks (LangGraph and CrewAI)
 
-Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 1.
+An optional exercise in [C3 — Arrange the workflow](../../../stages/04-agent-frameworks.en.md).
 > 🎓 First run both offline tests. Then change exactly one thing and run the existing tests again. You do not need to rename the file or rewrite the whole solution. To compare the two summaries, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **Want to go deeper?** This folder shows only the main idea. For full chapters, continue with:
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **To see more frameworks, read Chapter 6: it compares AutoGen, AgentScope, CAMEL and LangGraph with four small projects**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) compares AutoGen, AgentScope, CAMEL and LangGraph through four small projects in **Chapter 6**.
 > - [LangGraph Quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart) + [CrewAI official docs](https://docs.crewai.com/)
 > - More resources: [C3 curated projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
 
@@ -18,16 +18,16 @@ Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-
 
 Build an assistant that **looks up information and summarizes it**.
 
-- Enter a request such as “summarize Taipei.”
-- The assistant calls `search` to look up information in the knowledge base.
+- Both versions ask the same question, `summarize what you know about Taipei`.
+- The assistant can call `search` to look up information in the sample knowledge base.
 - The model summarizes what it found in 1–2 sentences.
 
-Try this in **LangGraph** and **CrewAI**. Compare how each framework organizes the steps.
+Run both **LangGraph** and **CrewAI**. Find the `taipei` entry in each starter. Which details in the two summaries can you trace to that entry? Which would you need to check elsewhere?
 
 <a id="how-to-run--two-paths--two-frameworks"></a>
 ## How to run — two versions + two frameworks
 
-> ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not install all five `requirements.txt` files together. They use different frameworks, and their package requirements can conflict.
+> ⚠️ **Each exercise needs its own Python 3.11 virtual environment (`.venv`).** Frameworks may need different package versions. Install only this exercise’s `requirements.txt`. Do not combine it with the files from other exercises.
 
 <a id="local-comparison"></a>
 
@@ -52,17 +52,26 @@ ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter_crewai.py # CrewAI + Ollama comparison
 ```
 
-Budget: the model API costs **$0**. Your computer, memory, electricity, and download time are not free.
+**C3 costs** Running one exercise or all five locally costs **$0** in model API fees. The download takes time. Running the model uses memory and electricity.
 
 <a id="path-b-anthropic-compare-a-cloud-result"></a>
 ### Cloud version (Anthropic, for comparison)
 
+The cloud version uses `claude-haiku-4-5-20251001` by default. At [standard rates](https://platform.claude.com/docs/en/about-claude/pricing), a million input tokens cost US$1 and a million output tokens cost US$5. One call with 2,000 input tokens and 1,000 output tokens would cost `(2,000 × 1 + 1,000 × 5) ÷ 1,000,000 = US$0.007`.
+
+The framework can call the model several times in one run. You could budget **US$0.05** for a first run. Actual costs depend on usage. To see how much the whole chapter cost, add up the cloud charges for all five exercises, including retries.
+
+<small>Model and rates checked · 2026-12-29 UTC</small>
+
+**PowerShell** At the prompt, paste your key and press Enter. Your input stays hidden.
+
 ```powershell
-$env:ANTHROPIC_API_KEY="sk-ant-..."
-.\.venv\Scripts\python.exe starter_anthropic.py # LangGraph + Claude
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-Pinned default: `claude-haiku-4-5-20251001`. Haiku 4.5 costs **$1** per million input tokens and **$5** per million output tokens. A request with 2,000 input + 1,000 output tokens costs `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`. The framework may call the model several times, so first set your provider's spending limit to **$0.05**. This is an estimate, not a bill.
+```powershell
+.\.venv\Scripts\python.exe starter_anthropic.py # LangGraph + Claude
+```
 
 <details markdown="1">
 <summary>macOS/Linux commands and verification information</summary>
@@ -75,15 +84,21 @@ uv venv --python 3.11 --seed .venv
 ollama pull qwen2.5:3b
 ./.venv/bin/python starter.py
 ./.venv/bin/python starter_crewai.py
+```
 
-# Only if you want to compare Claude
-export ANTHROPIC_API_KEY="sk-ant-..."
+On a Mac, type `bash` and press Enter to start Bash. To try Claude instead, run the next two commands in Bash. At the prompt, paste your key and press Enter. Your input stays hidden.
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 ./.venv/bin/python starter_anthropic.py
 ```
 
 Official sources: [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview) | [CrewAI docs](https://docs.crewai.com/) | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>Packages, model IDs, prices, and official links verified: 2026-08-28 UTC.</small>
+<small>Packages and official links verified: 2026-08-28 UTC.</small>
 </details>
 
 <a id="validate-the-logic-mock-based"></a>
@@ -102,7 +117,7 @@ Official sources: [LangGraph overview](https://docs.langchain.com/oss/python/lan
 | Main parts | `StateGraph`, nodes, edges | `Agent`, `Task`, `Crew` |
 | What you think about first | "Which step does the data go to next?" | "Who is in charge of what?" |
 | Who controls the loop | You draw every branch yourself | `Crew.kickoff()` handles it for you |
-| Where to look when it breaks | The state and checkpoint of each step | The output of each task and the detailed log |
+| Where to check a mistake in the summary | How `tool_node` in `starter.py` adds search results to `messages` | What the `Task` in `starter_crewai.py` tells the assistant to base its summary on |
 | Good for | Flows with branches where you want to see every step | Saying first who plays which role and does which task |
 | How hard it is to start | Medium to high | Low |
 

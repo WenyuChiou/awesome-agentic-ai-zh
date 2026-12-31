@@ -448,12 +448,30 @@ def test_site_copy_of_the_readme_does_not_send_readers_to_the_site(suffix: str) 
     page = SimpleNamespace(file=SimpleNamespace(src_path=f"about{suffix}.md"))
     copy = hooks.on_page_markdown(source, page=page, config=None, files=None)
     pointers = [line for line in source.splitlines() if line.startswith("> ")]
-    assert len(pointers) == 2
-    assert pointers[0] not in copy, "this line only helps GitHub visitors"
-    assert pointers[1] in copy, "the runnable examples help readers of both"
+    newcomers, site_link, examples = pointers
+    assert newcomers in copy, "a first exercise helps readers of both"
+    assert site_link not in copy, "this line only helps GitHub visitors"
+    assert examples in copy, "the runnable examples help readers of both"
     # Every other page keeps its links to the site.
     other = SimpleNamespace(file=SimpleNamespace(src_path=f"stages/page{suffix}.md"))
-    assert pointers[0] in hooks.on_page_markdown(source, page=other, config=None, files=None)
+    assert site_link in hooks.on_page_markdown(source, page=other, config=None, files=None)
+
+
+@pytest.mark.parametrize(
+    ("page_url", "src", "served"),
+    [
+        ("about/", "examples/dinner/screens/B2.png", "../examples/dinner/screens/B2.png"),
+        ("en/about/", "examples/dinner/screens/B2.en.png", "../examples/dinner/screens/B2.png"),
+        ("zh-Hans/", "examples/dinner/screens/B2.zh-Hans.png", "examples/dinner/screens/B2.png"),
+        ("en/about/", "resources/ui/course/goal.webp", "../../resources/ui/course/goal.webp"),
+    ],
+)
+def test_pictures_in_raw_html_point_at_the_published_file(page_url: str, src: str, served: str) -> None:
+    from types import SimpleNamespace
+
+    page = SimpleNamespace(url=page_url, file=SimpleNamespace(src_path="notes.txt"))
+    html = hooks.on_page_content(f'<p><img src="{src}" alt=""></p>', page=page, config=None, files=None)
+    assert f'src="{served}"' in html
 
 
 def test_only_theme_search_share_placeholder_is_sanitized() -> None:
@@ -519,7 +537,7 @@ def test_diagram_caption_uses_rendered_fallback_locale(page_url: str, label: str
         ("stages/08-agent-interfaces", ".en", "Optional chapter — Agent Interfaces: Browser Use", "Browser Use"),
         ("stages/review-and-trim", ".en", "Shared by B and C — Your model got better", None),
         ("stages/02-prompt-engineering", "", "Stage 2 — 提示詞設計", None),
-        ("tracks/cli/A2-cli-workflow", ".en", "B3 — Reuse a rule", None),
+        ("tracks/cli/A2-cli-workflow", ".en", "B2 — Reuse a rule", None),
     ],
 )
 def test_chapter_heading_keeps_words_and_permalink(stem, suffix, title, subtitle):
@@ -567,7 +585,7 @@ def test_every_title_icon_is_on_disk_and_matches_the_home_page_map():
     for stem, icon in hooks._PAGE_TITLE_ICONS.items():
         assert (ROOT / f"resources/ui/course/{icon}.webp").exists(), stem
         assert f".aaz-glyph--{icon} {{" in css, stem
-        if stem.startswith(("stages/", "tracks/cli/")):
+        if stem.startswith(("stages/", "tracks/")):
             on_map = re.search(rf'<li><a href="{re.escape(stem)}\.md"[^>]*><span class="aaz-glyph aaz-glyph--([a-z-]+)"', home)
             assert on_map is None or on_map[1] == icon, stem
 
@@ -591,15 +609,18 @@ def test_track_tabs_are_short_and_keep_the_full_name_as_a_tooltip():
     ("locale", "name"),
     [("zh-TW", None), ("en", "shopping-list.en.zip"), ("zh-Hans", "shopping-list.zh-Hans.zip")],
 )
-def test_translated_practice_kits_keep_their_source_name_when_saved(locale, name):
-    # The multilingual build serves every translated kit as shopping-list.zip.
-    link = '<a href="../../../examples/shopping-list/shopping-list.zip">kit</a>'
+@pytest.mark.parametrize("kit", ("shopping-list", "ledger"))
+def test_translated_practice_kits_keep_their_source_name_when_saved(locale, name, kit):
+    if name:
+        name = name.replace("shopping-list", kit)
+    # The multilingual build strips the locale suffix from the URL.
+    link = f'<a href="../../../examples/{kit}/{kit}.zip">kit</a>'
     other = '<a href="../examples/capstone/quotation-review/materials/en.zip">kit</a>'
     saved = hooks.name_kit_downloads(link + other, locale=locale)
     assert saved.endswith(other)
     assert (f'.zip" download="{name}">' in saved) if name else saved == link + other
     if name:
-        assert (ROOT / "examples/shopping-list" / name).is_file()
+        assert (ROOT / "examples" / kit / name).is_file()
 
 
 @pytest.mark.parametrize(
@@ -872,6 +893,72 @@ def _titles(html):
     return [(int(level), re.sub("<[^>]+>", "", title), bool(state)) for level, state, title in titles]
 
 
+def test_track_a_short_links_clear_the_fixed_header():
+    # Material can ignore scroll-margin on zero-height legacy targets.
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
+    # A1 and the nested Skill exercise in Stage 3 use the same empty targets
+    # as other lessons. A selector limited to a single ID misses old bookmarks.
+    rule = re.search(
+        r"^\.md-typeset \.aaz-fold > summary > a\[id\]:empty \{([^}]+)",
+        css,
+        re.MULTILINE,
+    )
+    assert rule and "position: relative" in rule[1] and "inset-block-start: -4.6rem" in rule[1]
+    assert "display: block" in rule[1] and "scroll-margin-block-start: 0" in rule[1]
+
+
+@pytest.mark.parametrize(
+    ("locale", "fragment"),
+    [("zh-TW", "如果卡住"), ("zh-Hans", "-卡住了先看是哪一种"), ("en", "if-you-get-stuck")],
+)
+def test_old_help_links_move_with_their_fold_titles(locale, fragment):
+    alias = f'<a id="{fragment}"></a>'
+    page = _lesson("Intro", "Practice", "Help").replace(
+        '<h2 id="s2">', f'<p>{alias}</p>\n<h2 id="s2">'
+    )
+    html = hooks.fold_sections(page, locale=locale)
+    assert f'<summary>{alias}<h2 id="s2">Help</h2></summary>' in html
+    assert html.count(alias) == 1
+
+
+@pytest.mark.parametrize("suffix", ["", ".zh-Hans", ".en"])
+def test_track_a_keeps_the_entire_email_visible_without_opening_optional_examples(suffix):
+    parts = "".join(f"<h3>Step {n}</h3>" + "<p>Practice</p>" * 5 for n in range(3))
+    optional = "<details><summary>Optional</summary><p>Try this later</p></details>"
+    html = _lesson("Start", "A1", "A2", "A3", "A4", "Reading", step=parts) + optional
+    page = SimpleNamespace(file=SimpleNamespace(src_path=f"tracks/personal/A1-read-messages{suffix}.md"),
+                           url="tracks/personal/A1-read-messages/", content=html)
+    hooks.on_page_context({}, page=page, config=None, nav=None)
+    assert _titles(page.content) == [(2, title, True) for title in ("Start", "A1", "A2", "A3", "A4", "Reading")]
+    assert page.content.count(parts) == 6 and optional in page.content
+    assert "aaz-fold--3" in hooks.fold_sections(html, locale="en")
+
+
+@pytest.mark.parametrize("locale,heading", [
+    ("zh-TW", "接下來走哪一條？"), ("zh-Hans", "接下来走哪一条？"), ("en", "Which track is next?"),
+])
+def test_shared_chapters_show_the_route_choice_before_the_footer(locale, heading):
+    page = _lesson("Start", "More", "Examples", "Extra", "🧭 " + heading)
+    assert _titles(hooks.fold_sections(page, locale=locale, foundation=True))[-1] == (2, "🧭 " + heading, True)
+
+
+@pytest.mark.parametrize("locale,heading", [
+    ("zh-TW", "往下走之前的自我檢查"), ("zh-Hans", "往下走之前的自我检查"),
+    ("en", "Self-check before you move on"), ("en", "Self-check before your next stop"),
+])
+def test_routes_after_the_self_check_are_visible_without_expanding(locale, heading):
+    page = _lesson("Start", "More", "Examples", "Extra", "✅ " + heading)
+    assert _titles(hooks.fold_sections(page, locale=locale))[-1] == (2, "✅ " + heading, True)
+
+    # On the site long Chinese headings acquire word breaks before the folds are built.
+    suffix = "" if locale == "zh-TW" else "." + locale
+    src = f"stages/05-claude-code-ecosystem{suffix}.md"
+    lesson = SimpleNamespace(url="stages/05-claude-code-ecosystem/", file=SimpleNamespace(src_path=src))
+    lesson.content = hooks.on_page_content(page, page=lesson, config=None, files=None)
+    hooks.on_page_context({}, page=lesson, config=None, nav=None)
+    assert _titles(lesson.content)[-1] == (2, "✅ " + heading, True)
+
+
 def test_a_long_lesson_opens_with_its_first_section_and_one_line_for_the_others():
     page = _lesson("📌 目標", "🧪 練習", "🛡 安全提醒", "🛑 先停下來", "✅ 檢查")
     html = hooks.fold_sections(page, locale="zh-TW")
@@ -895,12 +982,14 @@ def test_a_long_lesson_opens_with_its_first_section_and_one_line_for_the_others(
 
 
 def test_the_shared_chapters_open_their_core_terms_and_exercises(tmp_path):
-    # All three tracks start with these four chapters. Everything else still waits for a tap.
+    # B3 opens both too. Its last exercise, connecting a server yourself, is optional and stays closed.
     import markdown
     from mkdocs.config import load_config
 
     config = load_config(str(ROOT / "mkdocs.yml"), docs_dir=str(tmp_path))
-    needed = {"": ("核心", "動手練習"), ".zh-Hans": ("核心", "动手练习"), ".en": ("core terms", "hands-on exercises|^practice:")}
+    needed = {"": ("核心|哪一種工具", "動手練習"), ".zh-Hans": ("核心|哪一种工具", "动手练习"),
+              ".en": ("core terms|which kind of tool", "hands-on exercises|^practice:")}
+    optional = {"": "選做", ".zh-Hans": "选做", ".en": "optional"}
     for suffix, words in needed.items():
         for name in ("00-foundations", "01-llm-basics", "02-prompt-engineering", "tools-and-skills", "05-claude-code-ecosystem"):
             src = f"stages/{name}{suffix}.md"
@@ -915,7 +1004,32 @@ def test_the_shared_chapters_open_their_core_terms_and_exercises(tmp_path):
             assert any(not opened for _, opened in sections[1:]), src
             for word in words:
                 found = [opened for title, opened in sections if re.search(word, title, re.I)]
-                assert found == [name != "05-claude-code-ecosystem"], (src, word, sections)
+                assert found == [True], (src, word, sections)
+            if name == "05-claude-code-ecosystem":
+                assert [opened for title, opened in sections if optional[suffix] in title.lower()] == [False], sections
+
+
+@pytest.mark.parametrize("suffix", ["", ".zh-Hans", ".en"])
+@pytest.mark.parametrize("name", ["03-tool-use-and-hello-agent", "06-memory-rag", "04-agent-frameworks", "07-multi-agent-production"])
+def test_track_c_opens_everything_but_the_extra_exercises(name, suffix, tmp_path):
+    import markdown
+    from mkdocs.config import load_config
+
+    config = load_config(str(ROOT / "mkdocs.yml"), docs_dir=str(tmp_path))
+    src = f"stages/{name}{suffix}.md"
+    raw = markdown.markdown(
+        (ROOT / src).read_text(encoding="utf-8"),
+        extensions=config["markdown_extensions"], extension_configs=config["mdx_configs"],
+    )
+    page = SimpleNamespace(url=f"stages/{name}/", content=raw, file=SimpleNamespace(src_path=src))
+    hooks.on_page_context({}, page=page, config=None, nav=None)
+    titles = _titles(page.content)
+    sections = [(title, opened) for level, title, opened in titles if level == 2]
+    assert [title for title, opened in sections if not opened] == [title for title, _ in sections if "🔎" in title]
+    assert all(sum(mark in title for title, _ in sections) == 1 for mark in "📌🚪🧩📚🛠🔎🎯✅")
+    # Exercise 1 is ready to read. The others show what they are about.
+    start = next(index for index, (_, title, _) in enumerate(titles) if "🛠" in title)
+    assert [opened for level, _, opened in titles[start + 1:start + 4]] == [True, False, False]
 
 
 @pytest.mark.parametrize("body,opened", [
@@ -1071,6 +1185,18 @@ def test_a_back_link_opens_the_home_page_of_the_site(suffix):
     )
 
 
+@pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
+def test_nested_examples_keep_their_own_readme_and_link_to_the_root(suffix):
+    source = f"examples/capstone/quotation-review/builder/README{suffix}.md"
+    page = SimpleNamespace(file=SimpleNamespace(src_path=source))
+    guide = f"README{suffix}.md"
+    local = f"[Key](../../../{guide}#cloud-key) [← Examples](../../../{guide}) [Here]({guide})"
+    main = f"[← Home](../../../../{guide}) [License](../../../../{guide}#license)"
+    assert hooks.on_page_markdown(f"{local} {main}", page=page, config=None, files=None) == (
+        f"{local} [← Home](../../../../index{suffix}.md) [License](../../../../about{suffix}.md#license)"
+    )
+
+
 @pytest.mark.parametrize("src,url", [
     ("examples/README.md", "examples/"),
     ("examples/README.en.md", "en/examples/"),
@@ -1092,7 +1218,7 @@ def test_the_back_link_on_the_examples_page_stays_on_the_home_page(src, url):
     ("練習 1：從 100 句話找出意思最接近的 5 句", "[練習 1]：<wbr>從 100~句話找出<wbr>意思最接近的 5~句"),
     ("練習 2：Few-Shot（給例子）", "[練習 2]：<wbr>[Few-Shot]<wbr>（給例子）"),
     ("Exercise 2 (Track C): Check first", "[Exercise 2] ([Track C]): Check first"),
-    ("B4 — 接工具", "B4~— 接工具"),
+    ("B3 — 接工具", "B3~— 接工具"),
     ("路線 A — 用 Personal Agent", "[路線 A]~— [用 Personal Agent]"),
     ("路線 A：用 Personal Agent", "[路線 A]：<wbr>[用 Personal Agent]"),
     ("反思（Reflexion / Self-Refine）", "反思<wbr>（Reflexion~/ [Self-Refine]）"),
@@ -1228,7 +1354,7 @@ def test_tracks_b_and_c_pass_through_the_shared_pages(prefix: str) -> None:
                                previous_page=None, next_page=None)
 
     b3, b4, b5 = (page(path) for path in (
-        "tracks/cli/A2-cli-workflow", "stages/05-claude-code-ecosystem", "tracks/cli/A3-cli-production"))
+        "stages/05-claude-code-ecosystem", "tracks/cli/code-and-test", "tracks/cli/A3-cli-production"))
     c3, c4 = page("stages/04-agent-frameworks"), page("stages/07-multi-agent-production")
     shared, second, security, project = (page(path) for path in (
         "stages/harness-and-loop", "stages/review-and-trim", "resources/agent-security", "CAPSTONE"))
@@ -1262,7 +1388,8 @@ def test_tracks_b_and_c_pass_through_the_shared_pages(prefix: str) -> None:
 def test_core_footers_keep_optional_lessons_in_the_sidebar(prefix: str) -> None:
     paths = [
         "stages/01-llm-basics", "resources/model-training-guide", "stages/02-prompt-engineering",
-        "stages/tools-and-skills", "branches/for-everyday-users", "tracks/cli/A1-cli-intro",
+        "stages/tools-and-skills", "branches/for-everyday-users", "tracks/personal/A1-read-messages",
+        "tracks/personal/A4-every-sunday", "resources/personal-assistant-reference", "tracks/cli/A1-cli-intro",
         "stages/03-tool-use-and-hello-agent", "stages/06-memory-rag", "resources/advanced-rag",
         "resources/agent-memory", "stages/04-agent-frameworks", "stages/07-multi-agent-production",
         "stages/08-agent-interfaces", "stages/07.5-advanced-agentic-concepts",
@@ -1276,17 +1403,24 @@ def test_core_footers_keep_optional_lessons_in_the_sidebar(prefix: str) -> None:
     for current, following in zip(pages, pages[1:]):
         current.next_page = following
         following.previous_page = current
-    nav = SimpleNamespace(pages=pages.copy())
+    home = SimpleNamespace(url=prefix, next_page=SimpleNamespace(url=prefix + "docs/HOW_TO_USE/"))
+    pages.insert(0, home)
+    # A translated index is present in nav.pages even when nav.homepage is unset.
+    nav = SimpleNamespace(pages=pages.copy(), homepage=None if prefix else home)
     hooks.on_nav(nav, config={}, files=[])
-    (_, zero, one, training, two, skills, track_a, b1, c1, c2, rag, memory, c3, c4,
+    (_, _, zero, one, training, two, skills, track_a, a1, a4, settings, b1, c1, c2, rag, memory, c3, c4,
      web, advanced, researcher, project) = pages
     assert nav.pages == pages
     # The course opens at Stage 0, so the roadmap in front of it is not a previous step.
+    assert home.next_page is zero
     assert zero.previous_page is None and zero.next_page is one
     assert one.next_page is two and two.previous_page is one
-    assert two.next_page is skills and skills.next_page is track_a
+    assert two.next_page is skills
+    assert track_a.previous_page is skills and track_a.next_page is a1
+    assert skills.next_page is None  # The lesson offers three choices. The footer must not pick one.
     # Track A ends at the capstone, not at the first lesson of the coding track.
-    assert track_a.next_page.url == project.url + "#track-a-project"
+    assert a1.previous_page is zero and a4.next_page.url == project.url + "#track-a-project"
+    assert settings.previous_page is None and settings.next_page is None  # A look-up page, not a step.
     assert b1.previous_page is skills and c1.previous_page is skills
     assert c1.next_page is c2 and c2.next_page is c3 and c3.previous_page is c2
     # Every track ends at the capstone. Operating web pages stays an elective in the menu.
@@ -1315,3 +1449,39 @@ def test_every_page_tells_the_search_its_language(tmp_path: Path, folder: str, l
     assert "settings of the theme are missing" in problems(good.replace('id="__config"', 'id="other"'))
     (site / "assets/javascripts/workers" / THEME_SEARCH).unlink()
     assert "search cannot start" in problems(good)
+
+
+@pytest.mark.parametrize("locale", ["en", "zh-Hans"])
+def test_ledger_guide_download_keeps_the_locale_on_the_readers_computer(locale):
+    link = '<a href="ledger.zip">Download</a>'
+    html = hooks.rewrite_local_html_links(
+        link, src_path=f"examples/ledger/README.{locale}.md",
+        page_url=f"{locale}/examples/ledger/")
+    assert 'href="ledger.zip"' in html
+    assert f'download="ledger.{locale}.zip"' in hooks.name_kit_downloads(html, locale=locale)
+
+
+@pytest.mark.parametrize("locale", ["zh-TW", "zh-Hans", "en"])
+def test_ledger_opens_the_project_not_the_optional_programming_labs(locale):
+    blocks = "<p>Instructions.</p>" * 14
+    html = (
+        "<h2>Goals</h2><p>Start here.</p><h2>Open a folder</h2>" + blocks
+        + '<h3>Warm-up</h3>' + blocks + '<a id="ledger-b1"></a><h3>Build</h3>' + blocks
+        + '<a id="ledger-options"></a><h2>Other project</h2>' + blocks
+        + '<h2>🎯 Projects</h2>' + blocks + '<h2>✅ Check</h2>' + blocks
+    )
+    result = hooks.fold_sections(html, locale=locale)
+    assert 'class="aaz-fold aaz-fold--3"' not in result
+    states = re.findall(r'<details class="aaz-fold aaz-fold--2"( open)?>', result)
+    assert states == [" open", " open", "", " open", " open"]
+
+
+def test_a_lesson_tool_needs_no_theme_but_its_links_must_work(tmp_path: Path) -> None:
+    site = _good_site(tmp_path)
+    tool = site / "examples" / "dinner" / "B1" / "index.html"
+    tool.parent.mkdir(parents=True)
+    tool.write_text('<html lang="zh-TW"><body><a href="#top">Top</a></body></html>', encoding="utf-8")
+    assert audit.audit_site(site, base_path="/docs/", site_url=SITE_URL) == []
+    tool.write_text('<html lang="en"><body><a href="missing.html">Missing</a></body></html>', encoding="utf-8")
+    problems = "\n".join(audit.audit_site(site, base_path="/docs/", site_url=SITE_URL))
+    assert "html lang='en'" in problems and "broken rendered target 'missing.html'" in problems

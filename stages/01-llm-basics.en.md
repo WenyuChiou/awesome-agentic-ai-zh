@@ -4,7 +4,9 @@
 
 <a id="stage-1--llm-basics" name="user-content-stage-1--llm-basics"></a>
 
-If you ask <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> <strong>Meta Muse</strong></a> “It’s going to rain in Tokyo. What should I pack?” it might suggest an umbrella.
+“I got lunch wrong. It was TWD 130.” How does the assistant know to replace the 120 you listed for lunch? It can refer back to the three meals in the conversation.
+
+The same idea helps with travel plans. If you ask <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> <strong>Meta Muse</strong></a> “It’s going to rain in Tokyo. What should I pack?” it might suggest an umbrella.
 
 A **Large Language Model (LLM)** helps the assistant answer. Think of it as the assistant’s brain. How does it get from “rain” to “umbrella”?
 
@@ -28,7 +30,7 @@ You might finish that sentence with “your keys,” “your phone” or “your
 
 A model generates text a bit like finishing that sentence. Each piece of text the model handles is called a **token**. Given the text so far, the model estimates the probability of each possible next token. The system picks one, adds it to the text and repeats the process.
 
-**On Track A, stop at “Required reading”. On Track B, read its first two items too.** Then try the first four questions in the [self-check](#self-check) and go to Stage 2. On Track C, go on to the coding exercises and start with [the first one](#how-do-i-start-the-first-exercise).
+**Using an assistant (A)?** Read up to “Required reading”, try the first four [self-check](#self-check) questions, then go to Stage 2. **Having an assistant edit code (B)?** Read the first two required items too. **Writing code yourself (C)?** Do [the first exercise](#how-do-i-start-the-first-exercise). You’ll need it for C1.
 
 <a id="three-core-terms" name="user-content-three-core-terms"></a>
 <a id="1-token" name="user-content-1-token"></a>
@@ -38,7 +40,7 @@ A model generates text a bit like finishing that sentence. Each piece of text th
 <a id="six-core-terms"></a>
 ## 🧩 Six core terms
 
-If someone says “Change it to 130,” which expense should you edit? It helps if the line above says “I got the lunch amount wrong.”
+Start a fresh chat and say only “Change it to 130.” Without the list of meals, can the assistant tell you mean lunch?
 
 Start with the first three terms. Get the idea of the fourth. Save the last two for when you write code.
 
@@ -148,6 +150,8 @@ See <a href="00-foundations.en.md#agent-types" target="_self">what other assista
 
 Your program sends a question and receives the answer through an **Application Programming Interface (API)**. Pick one path.
 
+**Do I pay API fees to chat in the app?** Your plan usually covers the app’s built-in chat. The API prices below apply when a program calls the model.
+
 - **Local Ollama** runs on your computer with no model API fees.
 - **Anthropic cloud** needs an API key. Check prices first.
 
@@ -168,7 +172,7 @@ New to Python? [Try the first Python example](../resources/first-python.en.md#fi
 The programming exercises take about 5–8 hours and can be spread across a week. Prepare only the version you choose.
 
 - **Local version** Install Ollama and open it. Then run `ollama pull gemma4:e4b` in a terminal to download the model. It takes several GB of disk space. If your computer lacks memory, try `gemma4:e2b` and change the model name in the code too.
-- **Cloud version** Set the key in the terminal window where you will run the code. In PowerShell, use `$env:ANTHROPIC_API_KEY = "your key"`. On macOS or Linux, use `export ANTHROPIC_API_KEY="your key"`. Set it again after you close the window.
+- **Cloud version** Follow the [key setup example](../examples/README.en.md#cloud-key) to set `ANTHROPIC_API_KEY`. Run the code in that terminal. Set the key again if you close the window.
 - **Made a `.env` file with the setup guide?** Save the exercise in the same folder and start the command with `uv run --env-file .env`.
 
 Never paste the key into a conversation or code. You don’t need to install Python or packages yourself. `uv` gets them ready when it runs.
@@ -199,7 +203,7 @@ uv run --python 3.12 --with openai python practice_1.py
 - Already have your own Python environment? Run `python -m pip install openai` once. After that, `python practice_1.py` is enough.
 - Using the cloud version? Change `openai` to `anthropic` and the file name to `practice_1_anthropic.py`.
 - Exercises 2, 3 and 6 run the same way. Just change the file name.
-- If you see an error, open [“Stuck? See which kind of problem it is”](#-stuck-see-which-kind-of-problem-it-is), just below Exercise 3.
+- If you see an error, look it up in the [list of common errors](#-stuck-see-which-kind-of-problem-it-is) after Exercise 3.
 
 **Check the usage.** Local input and output counts are in `prompt_tokens` and `completion_tokens`. Cloud counts are in `input_tokens` and `output_tokens`.
 
@@ -371,7 +375,7 @@ print(f"input_total={total_in} output_total={total_out}")
 print(f"Estimated USD: {(total_in + 5 * total_out) / 1_000_000:.6f}")
 ```
 
-At [standard Haiku 4.5 rates](https://platform.claude.com/docs/en/about-claude/pricing), a million tokens cost US$1 for input or US$5 for output. The last two lines show usage and estimated cost for both languages combined.
+This exercise uses Haiku 4.5. Exercise 1 uses 5.5. If you switch models, update the rates in the calculation too. At [standard Haiku 4.5 rates](https://platform.claude.com/docs/en/about-claude/pricing), a million tokens cost US$1 for input or US$5 for output. The last two lines show usage and estimated cost for both languages combined.
 
 <small>Rates checked · 2026-12-18 UTC</small>
 
@@ -479,7 +483,9 @@ print(f"\n✅ Exercise 3 passed (Anthropic) — this call is costed; cross-model
 
 </details>
 
-## 🙋 Stuck? See which kind of problem it is
+<a id="-stuck-see-which-kind-of-problem-it-is"></a>
+
+## 🙋 Trouble connecting, getting an answer or checking costs?
 
 - **It cannot connect (`Connection error`, `Connection refused`).** Make sure Ollama is running, then check that `base_url` uses port `11434`. If it is not running, execute `ollama serve`.
 - **It cannot find the model.** Run `ollama list` to see what is installed. If this chapter’s default model is missing, run `ollama pull gemma4:e4b`.
@@ -579,7 +585,7 @@ For code, try the official examples. For training, pick a Chinese tutorial or En
 
 ## 🧪 Optional exercises 4–6
 
-Want a little more practice? Pick any of the next three. If you see an error, the same list helps: [“Stuck? See which kind of problem it is”](#-stuck-see-which-kind-of-problem-it-is).
+For more practice, pick any of the next three exercises. If the program won’t run, check the [list of common errors](#-stuck-see-which-kind-of-problem-it-is).
 
 Exercises 4 and 5 use files from this project. Need them? On [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh), choose **Code → Download ZIP** and unzip the file.
 
@@ -1075,7 +1081,7 @@ Want to interrupt the assistant while it speaks? [Gemini Live Duplex 1](https://
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Price or license</th><td>TypeSafe direct costs US$0.042 per million input tokens. Output is unmetered. Check the Cloudflare route separately.</td></tr>
-    <tr><td>Only Jev 1.16 has an introductory rate of US$0.021 through 2026-12-31 UTC. It returns to US$0.042 on 2027-01-01 UTC.</td></tr>
+    <tr><td>Jev 1.16 costs US$0.021 per million input tokens through 2026-12-31 UTC and US$0.042 from 2027-01-01 UTC. Output stays free.</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">Good for</th><td>Sort mail into returns, exchanges and other requests for the right team (routing). Score messages against a rubric to flag those needing human review (a guardrail).</td></tr>
@@ -1357,30 +1363,28 @@ A **Typed Decision Model** works with predefined answers. Which team should hand
 <table data-model-family="Hunyuan" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Models</th><td>Hy4 · <code>hy4</code></td></tr>
-    <tr><td>Hy4 Flash · <code>hy4-flash</code></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Models</th><td>Hy4 · <code>hy4</code></td></tr>
+    <tr><td>Hy4.1 Flash · <code>hy4-flash</code></td></tr>
     <tr><td>Hy3 · <code>hy3</code></td></tr>
-    <tr><td>Hy4.1 Flash · downloadable weights</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Status</th><td>Hy4, Hy4 Flash and Hy3 are available through Tencent TokenHub.</td></tr>
-    <tr><td>Hy4.1 Flash weights came out on 2026-12-22. It reads text and images. To call it by API, check the TokenHub model list first.</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Status</th><td>Hy4, Hy4.1 Flash and Hy3 are available through Tencent TokenHub.</td></tr>
+    <tr><td>Hy4.1 Flash reads text and images. To run it locally, you can download the weights released on 2026-12-22.</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Context</th><td>Hy4 / Hy4 Flash · 1M (960K input, 64K output)</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Context</th><td>Hy4 / Hy4.1 Flash · 1M (960K input, 64K output)</td></tr>
     <tr><td>Hy3 · 256K</td></tr>
-    <tr><td>Hy4.1 Flash · 1M</td></tr>
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Price or license</th><td>Guangzhou list prices in CNY per million tokens, in input / cache hit / output order.</td></tr>
     <tr><td>Hy4 · 6/0.30/18</td></tr>
     <tr><td>Hy4 alone receives a 50% discount through 2026-12-31 23:59:59 Beijing time. List prices apply afterwards.</td></tr>
-    <tr><td>Hy4 Flash · 0.50/0.02/2</td></tr>
+    <tr><td>Hy4.1 Flash · 0.50/0.02/2</td></tr>
     <tr><td>Hy3 · 1/0.25/4</td></tr>
     <tr><td>Hy4.1 Flash weights · Tencent Hy License 1.0</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Try the same image with Hy4 and Hy4 Flash to compare the fields they extract.</td></tr>
+    <tr><th scope="row">Good for</th><td>Try the same image with Hy4 and Hy4.1 Flash to compare the fields they extract.</td></tr>
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Limits</th><td>Legacy versions <code>hy4-preview</code> and <code>hy3-preview</code> shut down on 2026-12-07 and 2026-08-31 respectively.</td></tr>
@@ -1391,7 +1395,7 @@ A **Typed Decision Model** works with predefined answers. Which team should hand
   </tbody>
 </table>
 
-<small>Checked · 2026-12-20 UTC · Hy4.1 Flash 2026-12-26 UTC</small>
+<small>Checked · 2026-12-20 UTC · Hy4.1 Flash model card 2026-12-26 UTC · TokenHub API 2026-12-28 UTC</small>
 
 </details>
 

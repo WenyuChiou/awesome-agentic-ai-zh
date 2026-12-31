@@ -27,19 +27,19 @@
 <a id="choose-your-route"></a>
 ### 接下來走哪一條？
 
-先做[第一個練習](#first-exercise)，查出 51.5% 在算什麼。想再往下學，照你要做的事挑一條。
+可以先做[第一個練習](#first-exercise)，查清楚 51.5% 在算什麼，再按需求選路線。
 
 <div class="reader-table-picker" align="center" markdown="1">
 
 | 你想做的事 | 走哪一條 | 從這裡開始 |
 |:---|:---|:---|
-| 找論文、做筆記 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
-| 整理資料檔、改分析程式 | **路線 B** | [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
+| 整理開會訊息、投稿期限 | **路線 A** | [A1 交代事情](../tracks/personal/A1-read-messages.md) |
+| 整理資料檔、改分析程式 | **路線 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.md) |
 | 對幾百篇論文提問 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md)，再到 [C2](../stages/06-memory-rag.md) |
 
 </div>
 
-第一次用 AI 助手？先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
+第一次用 AI 助手？讀完 [Stage 0](../stages/00-foundations.md)，就能先試路線 A。走路線 B、C，建議先讀完[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
 
 ## 🎯 學習目標
 
@@ -74,19 +74,23 @@
 
 ### 2. 查書目，確認找對了論文
 
-**書目**就像書的版權頁，記著篇名、作者和年份。**DOI（數位物件識別碼）** 是作品的固定編號。
+**書目**會列出論文的篇名、作者和出版年。**DOI（數位物件識別碼）** 是論文的固定編號。沒有 DOI？用篇名和作者查 [Google Scholar](https://scholar.google.com/)。
 
-把 `10.18653/v1/2023.findings-emnlp.467` 貼到 [Crossref](https://search.crossref.org/)，對照出版頁。第一作者是 Nelson Liu，年份是 2023。查不到 DOI 時，改用篇名和作者再找一次。
+可以對照上表 Liu 的論文和 [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467) 的紀錄。請核對篇名（`title`）、第一位作者（`author` 中的 `given` Nelson、`family` Liu）和出版年（`published` → `date-parts`，2023）。
 
 <a id="research-notes"></a>
 
 ### 3. 做兩張能回查的筆記
 
-書目對了，還要看作者怎麼做。先讀摘要，再到原文找方法和結果。只有摘要時，把還不能確認的細節標為「待查」。
+讀完摘要，再找方法和結果。只有摘要時，無法核對的細節先記「待查」。
 
-**Skill（技能）** 是助手能重複使用的一套步驟。試試維護者的 [AI Research Skills 與 Zotero Skills](../resources/mcp-skills-catalog.md#13-研究工作流-skills學術--paper--文獻)。裝好後，助手才認得下面 `paper-summarize` 這類名稱。沒裝也能做，照著貼提示詞就好。文獻已存進 Zotero，就用 `zotero-skills` 找出來。
+下方提示詞適用於一般聊天工具。
 
-先確認授權和工具條款允許分享。未公開的資料只留在獲准的環境。把允許分享的段落交給 `paper-summarize` 做單篇筆記，或在一般聊天工具貼上這段。
+**Skill（技能）** 讓助手重用步驟。支援時可依 [技能目錄](../resources/mcp-skills-catalog.md#13-研究工作流-skills學術--paper--文獻) 的說明安裝或載入 `paper-summarize` 整理摘要。
+
+查本機文獻需載入 `zotero-skills`，開啟 Zotero 並允許本機存取。
+
+先看授權和工具條款，只貼能分享的段落。未公開的資料只留在獲准的環境。
 
 ```text
 只讀我提供的段落。
@@ -169,11 +173,9 @@ AI 的說法有沒有
 <a id="文獻-rag--qa"></a><a id="-第一個練習核對一篇-paper-的三個答案"></a>
 ## 🛠 再練一次：核對一篇 paper 的三個答案
 
-想複習「51.5% 在算什麼」，可以[回看兩篇研究](#research-question)。這次換一篇論文。助手答了三題，你能替每個回答找到原文嗎？
+想複習「51.5% 在算什麼」，可以[回看兩篇研究](#research-question)。這次用瀏覽器打開 [Attention Is All You Need](https://arxiv.org/abs/1706.03762)，點開 PDF，找出作者報告實驗結果的段落。
 
-上傳前先確認**授權或著作權**與**工具條款**都允許。論文公開可讀，不等於可以交給另一個服務。
-
-這次用 [Attention Is All You Need](https://arxiv.org/abs/1706.03762)。把論文加進工具後，貼上這段。
+想請助手一起讀？從下表挑一個能回答論文問題的工具。論文公開可讀，不等於可以交給另一個服務。先確認**授權或著作權**和**工具條款**都允許，再把論文加進你選的工具，貼上這段。
 
 ```text
 只根據這篇論文回答。
@@ -183,11 +185,10 @@ AI 的說法有沒有
 
 1. 作者想解決什麼問題？
 2. 方法有哪些主要部分？
-3. 哪些實驗支持結果？
-   作者提到哪些限制？
+3. 各項實驗的結果如何？
 ```
 
-點開引用，對照數字、資料集和適用範圍。第三題要分開查。實驗結果在哪裡？作者真的提過助手列出的限制嗎？原文沒說的部分，標為**未支持**。
+點開引用，核對數字、資料集和適用範圍。再問「作者提到哪些限制？請附原句。」回到論文逐一查證。找不到依據的地方，標為**未支持**。
 
 <a id="層級建議"></a>
 ## 📚 先選一個入口
@@ -232,12 +233,12 @@ AI 的說法有沒有
 
 上傳檔案前，建議先讀前兩份。
 
-1. [Gemini Notebook citation 說明](https://support.google.com/gemininotebook/answer/16179559)：點 citation 回到原文，讀完整上下文。
-2. [Gemini Notebook 隱私與使用條款](https://support.google.com/gemininotebook/answer/17004255)：上傳前先知道資料會怎麼被處理。
+1. [Gemini Notebook citation 說明](https://support.google.com/gemininotebook/answer/16179559)：點引用回原文讀上下文。
+2. [Gemini Notebook 隱私與使用條款](https://support.google.com/gemininotebook/answer/17004255)：上傳前了解資料用途。
 3. [Zotero 快速入門](https://www.zotero.org/support/quick_start_guide)：先把作者、年份、PDF 與筆記整理好。
-4. [PaperQA2 README](https://github.com/Future-House/paper-qa)：看程式化 literature RAG 怎麼把回答連回文件。
-5. [DVC 常用流程](https://doc.dvc.org/command-reference)：用 Git 搭配資料版本與可重跑 pipeline。
-6. [Zenodo 快速入門](https://help.zenodo.org/docs/get-started/quickstart/)：把可公開的資料、程式或材料保存成可引用的版本。
+4. [PaperQA2 README](https://github.com/Future-House/paper-qa)：看文獻 RAG 如何連回原文。
+5. [DVC 常用流程](https://doc.dvc.org/command-reference)：搭配 Git 追蹤資料版本、重跑流程。
+6. [Zenodo 快速入門](https://help.zenodo.org/docs/get-started/quickstart/)：讓公開資料與程式有可引用的版本。
 
 <a id="精選-projects"></a>
 <a id="大綱與寫作"></a>
@@ -349,7 +350,7 @@ AI 的說法有沒有
 
 **下一站，挑一個。**
 
-- 每週都有新論文：把核對步驟[做成 Skill](./for-everyday-users.md#make-a-skill)。
+- 每週都有新論文：把核對步驟[做成 Skill](../tracks/personal/A3-save-the-method.md)。
 - 文獻太多：走路線 C，從 [C1](../stages/03-tool-use-and-hello-agent.md) 學到 [C2](../stages/06-memory-rag.md)。
 - 想知道答對幾題：看 [C4 的評測](../stages/07-multi-agent-production.md)。
 - 想接書目軟體：先問[五個問題](../stages/05-claude-code-ecosystem.md#before-you-connect)，再查 [MCP／Skills 目錄](../resources/mcp-skills-catalog.md)。

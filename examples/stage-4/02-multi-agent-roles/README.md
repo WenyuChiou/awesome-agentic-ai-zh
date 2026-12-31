@@ -4,12 +4,12 @@
 
 # 練習 2：一個查、一個寫、一個審稿（CrewAI）
 
-對應 [C3 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 2。
+這是 [C3 — 排流程](../../../stages/04-agent-frameworks.md) 的選做練習。
 > 🎓 在專案的 `examples/stage-4/02-multi-agent-roles` 資料夾開終端機，照下面的指令裝好套件，先執行離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看模型怎麼回答，再啟動本機模型。[怎麼用這份教材](../../../docs/HOW_TO_USE.md)
 
 > 📚 **想學得更深？** 這裡只示範重點。想看分章節的教材，可以接著讀：
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**想看更多分工的例子，讀第六章的 6.2 節（AutoGen 的軟體開發團隊）和 6.4 節（CAMEL 的兩人合寫）**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 有兩個分工的例子。**6.2 節**用 AutoGen 組成軟體開發團隊，**6.4 節**用 CAMEL 讓兩個助手合寫一本電子書。
 > - [CrewAI Examples repo](https://github.com/crewAIInc/crewAI-examples)（官方範例，有照順序做和由主管分派兩種；⚠️ 2026-04 已封存，仍可參考）
 > - 更多教材看 [C3 精選 Projects](../../../stages/04-agent-frameworks.md#-精選-projects)
 
@@ -23,12 +23,12 @@ Researcher → Writer → Critic
   (找資料) (寫稿) (審稿、PASS/ISSUES)
 ```
 
-這叫 **role-based pipeline（角色分工的流水線）**：你寫下每個角色、目標和任務，CrewAI 照順序把結果往下傳。
+CrewAI 會把找到的資料交給第二個助手，請它寫兩句開頭。**第三個助手同時看得到資料和草稿**，可以逐句核對，指出哪些說法在資料裡找不到。
 
 <a id="怎麼跑--兩條路徑"></a>
 ## 怎麼跑 — 兩種版本
 
-> ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 不要把 C3 五個 `requirements.txt` 混裝。
+> ⚠️ **每個練習都需要自己的 Python 3.11 虛擬環境（`.venv`）。** 不同框架可能需要不同版本的套件。請只安裝這一題的 `requirements.txt`，不要合併其他練習的套件清單。
 
 <a id="path-a默認本機免費"></a>
 ### 本機版（預設、免費）
@@ -43,17 +43,26 @@ ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter.py
 ```
 
-預算：模型 API 是 **$0**。要跑多久，看你的電腦、模型和提示詞，請自己量一次。
+**C3 的費用**　在本機做這一題或做完五題選做練習，模型 API 費用都是 **$0**。如果想知道這三個角色在自己的電腦上要跑多久，可以計時看看。電腦、模型和提示詞都會影響速度。
 
 <a id="path-banthropic比較雲端結果"></a>
 ### 雲端版（Anthropic、拿來比較）
 
+如果改用雲端版，這題預設用的是 `anthropic/claude-haiku-4-5-20251001`。按[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)，每百萬個輸入 token 收 1 美元，每百萬個輸出 token 收 5 美元。假設一次輸入 2,000 個 token、輸出 1,000 個，這次約花 `(2,000 × 1 + 1,000 × 5) ÷ 1,000,000 = US$0.007`。
+
+找資料、寫稿和審稿都可能用到模型。如果重試，費用還會增加。第一次試這題，可以先預留 **US$0.10**，實際費用依用量而定。想算整章花了多少錢，可以把五題的雲端費用加起來，重試也要算進去。
+
+<small>模型與費率查核 · 2026-12-29 UTC</small>
+
+**PowerShell** 看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
+
 ```powershell
-$env:ANTHROPIC_API_KEY="sk-ant-..."
-.\.venv\Scripts\python.exe starter_anthropic.py
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-預設固定型號：`anthropic/claude-haiku-4-5-20251001`。一次請求用 2,000 個輸入、1,000 個輸出 tokens，費用是 `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。三個角色可能各呼叫一次，也可能重試，所以先把供應商的花費上限設為 **$0.10**。
+```powershell
+.\.venv\Scripts\python.exe starter_anthropic.py
+```
 
 <details markdown="1">
 <summary>macOS／Linux 指令與查核資訊</summary>
@@ -64,15 +73,21 @@ uv venv --python 3.11 --seed .venv
 ./.venv/bin/python test.py
 ollama pull qwen2.5:3b
 ./.venv/bin/python starter.py
+```
 
-# 只有想比較 Claude 時才需要下面兩行
-export ANTHROPIC_API_KEY="sk-ant-..."
+用 Mac 的話，可以先輸入 `bash` 再按 Enter，切換到 Bash。 想換成 Claude 試試看，可以在 Bash 依序執行下面兩行。看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 ./.venv/bin/python starter_anthropic.py
 ```
 
 官方來源：[CrewAI docs](https://docs.crewai.com/)｜[LiteLLM docs](https://docs.litellm.ai/)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>套件、模型型號、價格與官方連結查核：2026-08-28 UTC。</small>
+<small>套件與官方連結查核：2026-08-28 UTC。</small>
 </details>
 
 ## 不花錢驗證程式邏輯
@@ -82,7 +97,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 .\.venv\Scripts\python.exe test_anthropic.py # 雲端版的行為
 ```
 
-離線測試不呼叫真的模型。它會確認有 3 個角色、3 件任務，照順序做，結果有往下傳，做完會停。寫得好不好，要接上模型才知道。
+離線測試用範例資料模擬交接，檢查 3 個角色、3 件任務的順序和停止條件。模型寫的開頭好不好，要另外讀過才知道。
 
 <a id="crewai-multi-agent-核心觀念"></a>
 ## CrewAI 怎麼安排三個助手
@@ -138,15 +153,26 @@ Crew(..., process=Process.hierarchical) # 一個主管分派工作，要設 mana
 <a id="兩個-path-觀察重點"></a>
 ## 兩種版本的觀察重點
 
-| 看什麼 | Anthropic Claude haiku | Ollama qwen2.5:3b |
-|---|---|---|
-| 查資料的有沒有用 `search` | 看執行紀錄和輸出 | 看執行紀錄和輸出 |
-| 寫稿的有沒有用查到的資料 | 用測試題檢查 | 用同一組測試題檢查 |
-| 審稿的有沒有抓到錯 | 不一定抓得到 | 不一定抓得到 |
-| 要等多久 | 在自己的網路上量 | 在自己的電腦上量 |
-| 模型 API 費用 | 看 tokens 和呼叫次數 | $0 |
+**怎麼知道審稿的助手有沒有漏看？** 本機版和雲端版預設只印出最後的審稿結果。如果結果以 `ISSUES` 開頭，畫面上可能只有問題清單，沒有草稿。
 
-**這題的重點**：多個 Agent 就多了交接點。任何角色漏掉資訊，錯誤都可能往後傳。換大一點的模型不是唯一答案，還要測角色的提示詞、工具結果、交接內容和停止條件。
+想自己核對，可以打開 `starter.py`，在 `run()` 裡的 `result = crew.kickoff()` 下一行加上這兩行。縮排照下面的範例就好。本機版和雲端版共用這個 `run()`，改一次就可以了。
+
+```python
+    for task in result.tasks_output:
+        print(task.raw)
+```
+
+再跑一次，就能依序看到查到的資料、草稿和審稿結果。雲端版重跑會另外計費。
+
+| 想確認什麼？ | 可以怎麼查？ |
+|:---|:---|
+| 第一個助手真的用過 `search` 嗎？ | 光看這三份文字還無法確定。要確認，還得另外記錄工具呼叫。 |
+| 草稿有根據嗎？ | 把草稿的兩句話逐句對照第一個助手查到的資料。 |
+| 審稿時漏掉什麼？ | 你在資料裡找不到的說法，審稿的助手有指出來嗎？ |
+| 要等多久？ | 用同一個題目，分別記下本機和雲端等了多久。 |
+| 模型 API 費用怎麼算？ | 本機版的 API 費用是 $0。雲端版要把每次呼叫的輸入和輸出用量都算進去。 |
+
+假設第一個助手漏查了一個數字，後面兩個助手可能都沒注意到。這時可以先看它查到了什麼、交給下一個助手哪些資料，再決定要改提示詞、工具或停止條件。
 
 ## 常見坑
 

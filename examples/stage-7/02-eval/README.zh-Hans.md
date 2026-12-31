@@ -2,11 +2,11 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 核心练习：用 Eval 检查 Agent
+# 选做练习：用 Eval 检查 Agent
 
 **Eval（评测）** 像一张固定考卷：每次改 Prompt、模型或程序后，都用同一批题目再考一次。
 
-对应 [C4 — Agent 上线工程：可测、可看、可停、可恢复](../../../stages/07-multi-agent-production.zh-Hans.md) 核心练习 1。
+这是 [C4 — 上线](../../../stages/07-multi-agent-production.zh-Hans.md) 的选做练习。
 
 ## 🎯 学习目标
 
@@ -17,7 +17,9 @@
 
 ## 先跑不花模型费的测试
 
-在项目的 `examples/stage-7/02-eval` 文件夹打开 PowerShell，直接复制。macOS／Linux 用[另一组指令](#macos-linux)。
+第一行用 `uv` 为这道题创建独立的 Python 3.11 环境。如果还没装过 `uv`，先按[环境准备](../../../resources/setup-guide.zh-Hans.md#install-python)里的步骤安装，重新打开终端后运行 `uv --version`，看看有没有显示版本号。
+
+在 `examples/stage-7/02-eval` 文件夹打开 PowerShell，依次运行以下命令。macOS／Linux 请用[另一组命令](#macos-linux)。
 
 ```powershell
 uv venv --python 3.11 --seed .venv
@@ -26,10 +28,12 @@ uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe test_anthropic.py
 ```
 
-看到两份 `🎉` 就过关。这代表 8 题版本化数据、5／3 分组、多次 trials、baseline 比较、空回复与 Judge parser 都通过。这一步只用假回复，不联网也不需要 API key。
+两份测试都出现 `🎉`，说明 8 道题的数据格式和 5／3 分组都符合预期。重复评测、基线比较、空白回复处理和 Judge 格式检查也都通过了。这一步只用模拟回复，不需要 API 密钥。要看模型答对几道题，再运行下面的本地版。
+
+**C4 的费用**　在本地做这道题或做完全部六道题，模型 API 费用都是 **$0**。如果也试了云端版，这一章的费用就是每次调用的费用总和，重复运行的也算。
 
 <details markdown="1">
-<summary>本地版：用 Ollama 跑 Eval</summary>
+<summary>本地版｜用 Ollama 回答测试题</summary>
 
 先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
@@ -63,22 +67,31 @@ Ollama 不收模型 API 费，但电力、硬件、下载与等待时间仍有�
 </details>
 
 <details markdown="1">
-<summary>云端版：用 Anthropic 跑同一份考卷</summary>
+<summary>云端版｜用 Anthropic 回答同一组题目</summary>
+
+默认会问五道题。如果想把同一组题目试两轮，加上 `--trials 2` 就会问十次，两轮都会计费。
+
+这道题默认用 `claude-haiku-4-5-20251001`。按[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，每百万个输入 token 收 1 美元，每百万个输出 token 收 5 美元。
+
+如果这个账号只用来练习，建议先设置较低的[每月支出上限](https://platform.claude.com/docs/en/api/rate-limits)。例如账号允许的话，可以先设为 1 美元。如果用的是共享账号，建议先和管理员确认预算，以免调整上限影响其他人。
+
+<small>模型与费率核查 · 2026-12-29 UTC</small>
+
+**PowerShell** 看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
 
 ```powershell
-$env:ANTHROPIC_API_KEY = "粘贴你的密钥"
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+```powershell
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
 云端版也支持上面的 `--split`、`--trials`、`--save-report` 与 `--baseline`。
 
-程序默认用 `claude-haiku-4-5-20251001`。Haiku 4.5 的单价是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
-
 ```text
 估算费用 = (input_tokens × $1 / 1M) + (output_tokens × $5 / 1M)
 ```
-
-实际费用取决于每题的 token。先在供应商 Console 设置 `$1` spend limit，再用实际 usage 计算；不要把示例估算当账单。
 
 </details>
 
@@ -97,10 +110,15 @@ ollama pull qwen3.5:4b
 ./.venv/bin/python starter.py
 ```
 
-想比较 Claude，再执行这两行，会按用量计费。
+想换成 Claude 试试，可以接着用下面的命令。这一步会按用量计费，费率见上面的云端版说明。
+
+**Bash** 如果用 Mac，可以先输入 `bash` 再按 Enter，切换到 Bash。 看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
 
 ```bash
-export ANTHROPIC_API_KEY="粘贴你的密钥"
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 ./.venv/bin/python starter_anthropic.py
 ```
 
@@ -110,28 +128,30 @@ export ANTHROPIC_API_KEY="粘贴你的密钥"
 
 ## 五个重要词
 
-- **Golden／Reference Set（黄金／参考集）**：一盒经过人工确认的好题目，包含输入、成功条件与评分方法；不是拿来训练模型或塞进 few-shot 的例句库。
+- **Golden／Reference Set（黄金／参考集）** 是一组经过人工核对的评测题。每题记录输入、成功条件和评分方法。把这些题目留给评测，不要拿来训练模型或用作 few-shot 提示示例。
 - **Development split（开发组）**：改 Prompt 或程序时反复使用的题目；失败可以帮你修东西。
 - **Holdout Set（保留集）**：像最后一张考卷。开发时先不看、不反复跑；准备发布时才用来检查是否只背熟开发题。
 - **Baseline（基线）**：改东西以前保存的成绩单，而且要记住数据版本、split、模型与每题结果。
 - **Regression（退步）**：新版本在同一份考卷上比基线差；先看失败题与多次 trials，再决定是否阻挡发布。
 
-**Deterministic evaluator（固定规则评分器）** 每次都按同一套规则评分。假设标准答案是“台北”，助手答“台北今天晴天”。只要包含“台北”就给分（substring），它会通过。要求整句完全相同（exact match），它就不会通过。要检查特定格式，也可以用正则表达式。
+表格只收城市名称。标准答案是“台北”，助手填了“台北今天晴天”。你会给分吗？
+
+**Deterministic evaluator（固定规则评分器）** 每次都按同一套规则评分。只要提到“台北”就算对（`substring`），这句话会通过。表格只收城市名，就要比对整个答案（`exact`），多了天气就不通过。要检查格式，也可以用正则表达式。
 
 先决定要检查什么，再选评分规则。**LLM-as-judge** 能评开放式答案，但可能有偏差或格式错误，仍要人工抽查。
 
-| 题目形状 | 先用什么 | 为什么 |
+| 要检查什么 | 先用什么 | 为什么 |
 |---|---|---|
 | 答案必须提到 `9 a.m.`（上午 9 点开馆） | substring | 快、便宜、结果固定 |
 | 公告没写票价，要回 `NOT STATED`（没写） | exact | 先讲好怎么答，对错就不用猜 |
 | 必须符合 JSON schema | schema validator | 直接检查结构 |
 | 语气是否清楚 | LLM-as-judge + 人工抽查 | 没有单一固定字符串 |
 
-这份练习的 Judge 只接受整份回复等于 `PASS` 或 `FAIL`。若它回“PASS because...”，程序会要求重试或停止。
+使用 Judge 时，程序只接受单独的 `PASS` 或 `FAIL`，会忽略大小写和首尾空白。回复 `PASS because...` 时，评测会停止并显示 `Eval stopped`。
 
 ## 只改一件事
 
-打开 `eval_cases.json`，每一题的 `note` 用中文写着在考什么。前两题是你在 C2 留下的星光馆开馆时间和票价。
+打开 `eval_cases.json`，先看 C2 星光馆的两道题。开馆时间只要提到 `9 a.m.` 就算答对。票价那道题只能答 `NOT STATED`，多加一句解释就不算。逐题对照题目（`input`）、成功条件（`success_criteria`）和评分规则（`grader`）。`note` 用中文说明考什么，`source` 记录题目来源。
 
 看完后，挑一题 `dev_` 开头的，换成你的助手真的答错过的问题。字段照原来的填，`id` 别和其他题重复，也别放机密。题目改了，就把 `dataset_version` 也改掉。再跑：
 
@@ -141,7 +161,7 @@ export ANTHROPIC_API_KEY="粘贴你的密钥"
 
 看到 `🎉` 表示格式写对了。出现错误时，先看最后一行，它会说哪里没写对。
 
-想知道助手答得对不对，照上面的本地版跑 `starter.py`。没过的题会列出 `id`。
+想看模型答得对不对，可以按上面的本地版步骤运行 `starter.py`。没通过的题会列出 `id`。换过题目后，建议用新文件名另存一份基线，之后只比较同一版题目。
 
 ## 成功检查
 
@@ -178,11 +198,11 @@ export ANTHROPIC_API_KEY="粘贴你的密钥"
 
 - ⭐⭐⭐⭐⭐ [promptfoo](https://github.com/promptfoo/promptfoo)：可把 cases、providers 和 assertions 放进版本控制。
 - ⭐⭐⭐⭐⭐ [Anthropic Console Evals](https://console.anthropic.com/workbench/evals)：用官方界面创建与比较测试集。
-- ⭐⭐⭐⭐⭐ [datawhalechina/hello-agents](https://github.com/datawhalechina/hello-agents)：章节式中文 Agent 教材，适合补完整背景。
+- ⭐⭐⭐⭐⭐ [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **12.1 节** 介绍怎么评估助手的表现。打分前可以想想，答案里有正确的城市名称就够了吗？
 - ⭐⭐⭐⭐ [LangSmith](https://smith.langchain.com/)：适合已使用 LangChain／LangGraph 的团队。
 - ⭐⭐⭐⭐ [Weights & Biases Weave](https://wandb.ai/site/weave)：把 traces、数据与评测放在同一套工作流。
 - ⭐⭐⭐⭐ [Braintrust](https://www.braintrust.dev/)：适合做多版本实验与结果追踪。
 
 完整清单见 [C4 精选 Projects](../../../stages/07-multi-agent-production.zh-Hans.md#-精选-projects)。
 
-<small>模型、价格、依赖包与链接核查：2026-09-13 UTC。</small>
+<small>依赖包与链接核查：2026-09-13 UTC。</small>

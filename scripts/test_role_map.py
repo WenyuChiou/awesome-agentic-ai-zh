@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib.util
 import io
+import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -68,3 +69,15 @@ def test_role_fallbacks_are_budgeted_and_counted_as_references():
         assert delivery['_image_targets'](f'![Role]({stem}.svg)') == [stem+'.svg', stem+'.png']
         assert locale.BANNER_FALLBACK_RE.search(f'[Static]({stem}.png)')
     assert not locale.BANNER_FALLBACK_RE.search('[Other](resources/diagrams/branch-decision-tree-custom.png)')
+
+
+@pytest.mark.parametrize(('locale', 'term'), [
+    ('zh-TW', '下週清單'), ('zh-Hans', '下周清单'), ('en', 'list for next week'),
+])
+def test_everyday_role_starts_with_the_same_request_as_a1(locale, term):
+    source = json.loads((ROOT / 'scripts/lesson-diagrams.json').read_text(encoding='utf-8'))
+    task = source['branch-decision-tree'][locale]['roles'][-1][1]
+    assert term in task.replace('<br>', ' ')
+    assert term in role_map.LOCALES[locale][2]
+    svg = ET.parse(role_map.asset_path(locale, 'svg'))
+    assert term in svg.findtext('{http://www.w3.org/2000/svg}desc', default='')

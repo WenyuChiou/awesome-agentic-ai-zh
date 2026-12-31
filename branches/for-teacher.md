@@ -22,14 +22,14 @@
 
 | 你想做的事 | 走哪一條 | 從這裡開始 |
 |:---|:---|:---|
-| 備課、出題、改寫說明 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
-| 每週都要出的作業單，做成固定步驟 | **路線 A** | [A3 做成 Skill](./for-everyday-users.md#make-a-skill) |
-| 一次整理很多份檔案 | **路線 B** | [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
+| 備課、出題、改寫說明 | **路線 A** | [A1 交代事情](../tracks/personal/A1-read-messages.md) |
+| 每週都要出的作業單，做成固定步驟 | **路線 A** | [A3 做成 Skill](../tracks/personal/A3-save-the-method.md) |
+| 一次整理很多份檔案 | **路線 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.md) |
 | 讓學生對著教材提問 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md)，再到 [C2](../stages/06-memory-rag.md) |
 
 </div>
 
-第一次用 AI 助手？三條路都建議先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
+第一次用 AI 助手？讀完 [Stage 0](../stages/00-foundations.md)，就能先試路線 A。走路線 B、C，建議先讀完[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
 
 ## 🎯 學習目標
 
@@ -81,7 +81,7 @@
 2. 列出兩次觀察的步驟。
    哪些東西不動？
    移動哪一樣？
-3. 學生卡住時，
+3. 學生想不出來時，
    先給一點提示，
    再給更具體的提示。
    先別說答案。
@@ -96,9 +96,9 @@
 或需求。
 ```
 
-拿起手電筒，照著草稿試一次。上課前，請你親自檢查（**Human Review**）。
+上課前，建議你拿手電筒，照著教案做一次實驗。**人工審查（Human Review）** 時，可以留意這幾點。
 
-- [ ] 學生能說出移動了什麼，影子怎麼變。
+- [ ] 學生能說出移動了什麼，影子怎麼變。如果學生只說「變長了」，可以追問「你剛才移動了哪一樣東西？哪些東西留在原位？」
 - [ ] 我能用課本或可靠資料核對三個科學事實。
 - [ ] 兩個提示都留給學生自己思考的機會。
 - [ ] 材料、步驟和用詞適合班上的學生。
@@ -134,7 +134,7 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">需由學校核准的教師雲端工具</th><td><div data-field="entry"><strong><a href="https://www.anthropic.com/news/claude-for-teachers">Claude for Teachers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">備課、標準對照與教師工作流</div></td><td><div data-field="status">限區可用；雲端服務</div><div data-field="limits">目前面向通過驗證的美國 K-12 教師；不能把產品方案當全球通用</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://openai.com/index/chatgpt-for-teachers/">ChatGPT for Teachers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">在學校管理的 workspace 草擬教材</div></td><td><div data-field="status">限區可用；雲端服務</div><div data-field="limits">目前面向通過驗證的美國 K-12 教育工作者；仍須遵守校方 Student Data 規則</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemininotebook/answer/16337734?hl=en">Gemini Notebook（原 NotebookLM）</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">用指定來源做摘要、提問與 citation 回查</div></td><td><div data-field="status">正式可用；雲端服務</div><div data-field="limits">分享、保存與資料使用依帳號而異；先看學校政策和 Workspace for Education 條款</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemininotebook/answer/16337734">Gemini Notebook（原 NotebookLM）</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">用指定來源做摘要、提問與 citation 回查</div></td><td><div data-field="status">正式可用；雲端服務</div><div data-field="limits">分享、保存與資料使用依帳號而異；先看學校政策和 Workspace for Education 條款</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">可改編課程</th><td><div data-field="entry"><strong><a href="https://github.com/huggingface/agents-course">agents-course</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">改編成 Agent 入門課或工作坊</div></td><td><div data-field="status">活躍；Apache-2.0</div><div data-field="limits">它教人建立 Agent，不是教師日常工具</div></td></tr>
@@ -217,7 +217,7 @@ AI 可以草擬家長信、會議摘要與常見問題。寄出前刪除不必�
 
 - 只做一次備課：停在網頁工具即可。
 - 需要用自己的來源：先確認學校帳號的檔案、分享、保存與訓練條款，再使用來源型 notebook。
-- 每週重跑相同流程：先用 [A3 做成 Skill](./for-everyday-users.md#make-a-skill) 和 [A4 串成流程](./for-everyday-users.md#build-a-workflow) 練習，再和校方資訊人員確認帳號、權限和資料範圍。
+- 每週重跑相同流程：先用 [A3 做成 Skill](../tracks/personal/A3-save-the-method.md) 和 [A4 串成流程](../tracks/personal/A4-every-sunday.md) 練習，再和校方資訊人員確認帳號、權限和資料範圍。
 - 價格與方案會變，請以官方頁面為準。上面的時間也只是估計。
 
 </details>
@@ -253,7 +253,7 @@ AI 可以草擬家長信、會議摘要與常見問題。寄出前刪除不必�
 
 **下一站，挑一個。**
 
-- 下次換單元還要再做一次：把活動草稿的步驟[做成 Skill](./for-everyday-users.md#make-a-skill)。
-- 想連學校的行事曆或雲端硬碟：先看[連接與權限](./for-everyday-users.md#agent-permissions)，再問校方能不能開。
+- 下次換單元還要再做一次：把活動草稿的步驟[做成 Skill](../tracks/personal/A3-save-the-method.md)。
+- 想連學校的行事曆或雲端硬碟：先看[連接與權限](../tracks/personal/A2-check-calendar.md)，再問校方能不能開。
 - 想讓學生對著教材提問：走路線 C，從 [C1](../stages/03-tool-use-and-hello-agent.md) 學到 [C2](../stages/06-memory-rag.md)。
 - 也做研究：看[研究人員路線](./for-researcher.md)。

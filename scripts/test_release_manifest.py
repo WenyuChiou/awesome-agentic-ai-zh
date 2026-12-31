@@ -29,16 +29,19 @@ def test_calendar_version_contract() -> None:
 
 def test_page_manifest_has_one_ordered_trilingual_source() -> None:
     manifest = rm.validate_pages_manifest(strict_urls=True)
-    assert len(manifest["pages"]) == 32
+    assert len(manifest["pages"]) == 40
     ids = [row["id"] for row in manifest["pages"]]
     # Every track builds on the shared foundation, so the PDF opens with all of it.
     assert ids[:5] == ["readme", "stage-00", "stage-01", "stage-02", "stage-tools-and-skills"]
     assert {"cli-code-and-test", "harness-and-loop", "review-and-trim"} <= set(ids)
+    # The two pages that Track B sends readers to come right after its last station.
+    last = ids.index("cli-a3")
+    assert ids[last + 1:last + 3] == ["cli-github-lab", "coding-agent-reference"]
     assert set(manifest["pages"][-1]["localized"]) == set(rm.LOCALES)
     assert rm.REQUIRED_PAGE_IDS <= set(ids)
     for locale in rm.LOCALES:
         markers = [page["body_markers"][locale] for page in manifest["pages"]]
-        assert len(markers) == len(set(markers)) == 32
+        assert len(markers) == len(set(markers)) == 40
         for page in manifest["pages"]:
             marker = page["body_markers"][locale]
             other_sources = [
@@ -59,6 +62,14 @@ def test_release_notes_are_trilingual_mirrors() -> None:
     for change in manifest["changes"]:
         for locale in rm.LOCALES:
             assert change[locale] in rendered
+    sections = rendered.partition("\n---\n")[0].split("\n## ")[1:]
+    for section, label in zip(sections, ("來源", "来源", "source"), strict=True):
+        expected = [
+            (f"{label} {index}", url)
+            for change in manifest["changes"]
+            for index, url in enumerate(change["links"], start=1)
+        ]
+        assert re.findall(r"\[([^\]]+)\]\((https://[^)]+)\)", section) == expected
     link_counts = Counter(link for change in manifest["changes"] for link in change["links"])
     for link, count in link_counts.items():
         assert rendered.count(f"]({link})") == count * len(rm.LOCALES)
@@ -78,15 +89,17 @@ def test_current_model_reference_keeps_public_api_ids(locale: str) -> None:
 @pytest.mark.parametrize("locale", rm.LOCALES)
 def test_current_notes_cover_the_release_window(locale: str) -> None:
     notes = rm.validate_notes_manifest()
-    assert notes["release_version"] == "v2026.12.26"
+    assert notes["release_version"] == "v2026.12.29"
     expected_changes = [
-        ("search-by-language", (513,), ("Claude",)),
-        ("share-the-map", (515,), ("Personal Agent", "Coding Agent")),
-        ("local-models-and-tools", (518,), ("Rapid-MLX", "Apple Silicon", "cli-printing-press", "Skill", "MCP", "1,000")),
-        ("december-models", (520,), ("Gemini Decision 2", "Hy4.1 Flash", "GLM-5.4", "MiniMax M3.1 Flash", "TokenHub", "MiMo")),
-        ("check-from-your-phone", (520,), ("B5", "Claude Code", "Codex", "Antigravity")),
-        ("review-agent-work", (520,), ("Codex CLI", "C4", "OpenAI Agents API", "Outcomes")),
-        ("pages-upload", (491,), ("upload-pages-artifact", "5.0.1", "GitHub Pages")),
+        ("reply-to-a-client", (532,), ("A1", "A4")),
+        ("review-a-code-change", (534,), ("B1", "shopping.py", "shoping.py")),
+        ("check-the-tool-result", (535,), ("C1", "32", "89.6")),
+        ("find-the-next-exercise", (536,), ("A1",)),
+        ("remember-a-preference", (537,), ("Stage 3", "Skill")),
+        ("check-the-original", (538,), ("51.5%",)),
+        ("compare-model-usage", (539,), ("Stage 1", "token")),
+        ("check-a-delivery-date", (540,), ("Q28",)),
+        ("estimate-cloud-costs", (541,), ("C1", "API")),
     ]
     assert [change["id"] for change in notes["changes"]] == [row[0] for row in expected_changes]
     for change, (_, prs, terms) in zip(notes["changes"], expected_changes, strict=True):
@@ -118,14 +131,34 @@ def test_release_notes_reject_a_different_dispatch_version() -> None:
 
 def test_assembled_pdf_source_expands_secondary_details() -> None:
     assembled = rm.assemble_markdown("zh-TW", "v2026.08.31")
-    assert assembled.count("<!-- release-page:") == 32
+    assert assembled.count("<!-- release-page:") == 40
     assert "<details" not in assembled.lower()
     assert "<summary" not in assembled.lower()
     assert '<div class="release-cover">' in assembled
     assert 'pagetitle: "awesome-agentic-ai-zh — AI Agent 學習地圖 — v2026.08.31"' in assembled
-    assert '<div class="release-page-break"></div>' in assembled
+    assert '<div class="release-page-break" id="release-personal-a1"></div>' in assembled
     assert "https://img.shields.io/" not in assembled
     assert "https://contrib.rocks/image" not in assembled
+
+
+@pytest.mark.parametrize("locale", rm.LOCALES)
+def test_pdf_links_stay_in_the_pdf_or_go_online(locale: str) -> None:
+    """Whoever downloads the PDF has no source files, so no link may point at one."""
+    assembled = rm.assemble_markdown(locale, "v2026.08.31")
+    entry = assembled.split('id="release-role-everyday-user"')[1].split("release-page-break")[0]
+    for station in range(1, 5):
+        assert f'href="#release-personal-a{station}"' in entry
+    assert re.search(r"!\[[^\]]*\]\([^:)]*week-roadmap[^)]*\.png\)|<img\b[^>]*\bsrc=\"[^:\"]*week-roadmap", assembled)
+    # A fragment is kept only when its id sits in the chapter that the link names.
+    pages = {"a.md": "release-a", "b.md": "release-b"}
+    owners = {"only-b": ["b.md"], "both": ["a.md", "b.md"]}
+    for link, target in (("b.md#only-b", "#only-b"), ("b.md#both", "#release-b"), ("a.md#only-b", "#release-a"),
+                         ("b.md#heading", "#release-b"), ("c.md#x", f"{rm.SOURCE_ROOT}c.md#x")):
+        assert rm._link_inside_pdf(f"[x]({link})", "a.md", pages, owners) == f"[x]({target})"
+    prose = rm.strip_code_blocks(assembled)
+    links = re.findall(r'(?<!`)\]\(([^)\s]+)|<a\b[^>]*\bhref="([^"]+)"', prose)
+    local = {url for pair in links for url in pair if url and not re.match(r"#|https?:|mailto:", url)}
+    assert not {url for url in local if not re.search(r"\.(?:png|svg|webp|jpg|gif)$", url)}
 
 
 def test_asset_names_are_exact_and_locale_specific() -> None:
@@ -215,8 +248,8 @@ def test_pdf_validator_checks_every_heading_and_all_three_assets(
     monkeypatch.setattr(rm.subprocess, "run", fake_run)
     payload = rm.validate_pdfs("v2026.08.31", tmp_path)
     assert set(payload["assets"]) == set(rm.LOCALES)
-    assert all(row["headings_verified"] == 32 for row in payload["assets"].values())
-    assert all(row["body_markers_verified"] == 32 for row in payload["assets"].values())
+    assert all(row["headings_verified"] == 40 for row in payload["assets"].values())
+    assert all(row["body_markers_verified"] == 40 for row in payload["assets"].values())
     assert all(row["geometry_pages_verified"] == 1 for row in payload["assets"].values())
 
 

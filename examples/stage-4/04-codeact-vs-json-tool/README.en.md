@@ -4,12 +4,12 @@
 
 # Exercise 4: Let it write code, or only use tools? (Smolagents)
 
-Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 4.
+An optional exercise in [C3 — Arrange the workflow](../../../stages/04-agent-frameworks.en.md).
 > 🎓 Open a terminal in the project folder `examples/stage-4/04-codeact-vs-json-tool`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **Want to go deeper?** This folder shows only the main idea. For full chapters, continue with:
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **For calling tools with JSON, read Section 7.4.5 (FunctionCallAgent); for CodeAct, use the next link**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) shows how FunctionCallAgent calls tools with JSON in **Section 7.4.5**. You can compare that approach with CodeAct in the smolagents examples below.
 > - [Smolagents official examples](https://github.com/huggingface/smolagents/tree/main/examples)
 > - More resources: [C3 curated projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
 
@@ -22,12 +22,16 @@ Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-
 | **JSON tool** | Returns a piece of JSON: `{"name": "tool_x", "arguments": {...}}` | OpenAI function calling, LangGraph, CrewAI |
 | **CodeAct** | Writes a piece of Python, and the framework runs it | Hugging Face Smolagents |
 
-**Use CodeAct to calculate a population ratio.** Compare this approach with Exercises 1 and 3. How does having the model write code differ from calling a tool with JSON?
+In [the C1 ReAct exercise](../../stage-3/03-react-from-scratch/README.en.md), the model used JSON to request two population figures and divide Taipei’s by New York’s. With **CodeAct**, it writes Python to solve the same problem. Before you run that code, consider which files on your computer it needs to read.
 
 <a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
-> ⚠️ **Give each exercise its own Python 3.11 `.venv`.** This one also requires Docker. Never run model-generated code directly on the host. This teaching container may still access the network, so do not put secrets or private data inside it.
+> ⚠️ **Each exercise needs its own Python 3.11 virtual environment (`.venv`).** Frameworks may need different package versions. Install only this exercise’s `requirements.txt`. Do not combine it with the files from other exercises.
+
+The offline checks `test.py` and `test_anthropic.py` run without Docker. Before running either the local or cloud starter, start Docker, check that `docker version` succeeds and run `test_docker_smoke.py` to check the container.
+>
+> Run model-generated code only inside the container. Never run it directly on the host. The demo container may still have network access, so keep secrets and private data out of it.
 
 <a id="path-a-default-free-local"></a>
 ### Local version (default, free)
@@ -44,17 +48,26 @@ docker version
 .\.venv\Scripts\python.exe starter.py
 ```
 
-Budget: the model API costs **$0**. Local hardware, electricity, and Docker resources still have a cost. A smaller model may need correction steps, so the starter limits `max_steps` to 4.
+**C3 costs** Running one exercise or all five locally costs **$0** in model API fees. Docker also uses local resources. Smaller models may need several attempts, so the example sets `max_steps` to 4.
 
 <a id="path-b-anthropic-compare-a-cloud-result"></a>
 ### Cloud version (Anthropic, for comparison)
 
+The cloud version uses `anthropic/claude-haiku-4-5-20251001` by default. At [standard rates](https://platform.claude.com/docs/en/about-claude/pricing), a million input tokens cost US$1 and a million output tokens cost US$5. One call with 2,000 input tokens and 1,000 output tokens would cost `(2,000 × 1 + 1,000 × 5) ÷ 1,000,000 = US$0.007`.
+
+CodeAct may take several steps. Each model call adds to the cost. You could budget **US$0.10** for a first run. Actual costs depend on usage. To see how much the whole chapter cost, add up the cloud charges for all five exercises, including retries.
+
+<small>Model and rates checked · 2026-12-29 UTC</small>
+
+**PowerShell** At the prompt, paste your key and press Enter. Your input stays hidden.
+
 ```powershell
-$env:ANTHROPIC_API_KEY="sk-ant-..."
-.\.venv\Scripts\python.exe starter_anthropic.py
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-Pinned default: `anthropic/claude-haiku-4-5-20251001`. A request with 2,000 input + 1,000 output tokens costs `$0.007`. CodeAct may call the model several times, so first set your provider's spending limit to **$0.10**. The real cost depends on tokens and steps.
+```powershell
+.\.venv\Scripts\python.exe starter_anthropic.py
+```
 
 <details markdown="1">
 <summary>macOS/Linux commands and verification information</summary>
@@ -67,9 +80,15 @@ docker version
 ./.venv/bin/python test_docker_smoke.py
 ollama pull qwen2.5:3b
 ./.venv/bin/python starter.py
+```
 
-# Only if you want to compare Claude
-export ANTHROPIC_API_KEY="sk-ant-..."
+On a Mac, type `bash` and press Enter to start Bash. To try Claude instead, run the next two commands in Bash. At the prompt, paste your key and press Enter. Your input stays hidden.
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 ./.venv/bin/python starter_anthropic.py
 ```
 
@@ -77,7 +96,7 @@ Price formula: `input_tokens / 1,000,000 × $1 + output_tokens / 1,000,000 × $5
 
 Official sources: [Secure code execution](https://huggingface.co/docs/smolagents/tutorials/secure_code_execution) | [Python executors](https://huggingface.co/docs/smolagents/reference/python_executors) | [Docker port publishing](https://docs.docker.com/engine/network/port-publishing/) | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>Packages, model IDs, prices, and official links verified: 2026-08-28 UTC.</small>
+<small>Packages and official links verified: 2026-08-28 UTC.</small>
 </details>
 
 ## Validate the logic
@@ -114,8 +133,8 @@ This example runs the code in a Docker container and adds several limits. The co
 | What to compare | JSON tool | CodeAct |
 |---|---|---|
 | What the model returns | A piece of JSON | A piece of Python |
-| How it keeps results along the way | The model has to remember them or look them up again | Saved in a variable (`pop_taipei = ...`) |
-| Several calculation steps | Asks the model once per step | Writes several lines at once |
+| How it keeps intermediate results | The program adds tool results to the conversation | The code stores them in variables (`pop_taipei = ...`) |
+| Several calculation steps | The model reads tool results before deciding what to do next | The model can write several lines at once |
 | Tokens per round | Fewer | More, because the code is longer |
 | Can a small model do it? | Easier: the format is fixed | Harder: the Python has to run |
 | Where to look when it breaks | Each tool call | The log of the code that ran |
@@ -141,7 +160,7 @@ This example runs the code in a Docker container and adds several limits. The co
 
 - **The docstring of a function is part of the prompt**: Smolagents shows the docstring of each `@tool` function to the model. If it is unclear, the model does not know when to use the tool
 - **Thinking that Docker alone makes it safe**: this example only narrows what the code can do. Before production, also check what is inside the container, its permissions, what it can connect to, its resource limits and its logs
-- **`max_steps` runs out**: find out which step it got stuck on instead of only raising the number. A higher limit costs more and makes endless loops more likely
+- **You reach `max_steps`.** Check whether the program is repeating a step. Raising the limit could cost more without solving the problem.
 - **The code from the model has a syntax error**: Smolagents hands the error back so the model can fix it, but that uses extra steps. Check your test results before you switch models
 
 ## Want smarter answers?

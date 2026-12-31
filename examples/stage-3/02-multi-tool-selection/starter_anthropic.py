@@ -5,7 +5,7 @@
 
 跑法：
     pip install -r requirements.txt
-    $env:ANTHROPIC_API_KEY = "your-key"
+    # 依同一個資料夾的 README 設定 ANTHROPIC_API_KEY。
     python starter_anthropic.py
 
 預算：每次先保留 $0.05；實際費用依 token 數計算。

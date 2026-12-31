@@ -802,22 +802,22 @@ body :is(.md-header, .md-tabs) {
     column-gap: clamp(1.4rem, 5vw, 3.5rem);
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(16rem, 42%);
-    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto auto 1fr;
   }
 
   .md-typeset .aaz-intro > :is(h1, p, .aaz-project-id) { grid-column: 1; }
 
-  /* Routes on the right; the weekly hours, then the two smaller links, on the left. */
+  /* Routes on the right. On the left, the first exercise, the hours, then the two smaller links. */
   .md-typeset .aaz-intro .aaz-start-actions { display: contents; }
   .md-typeset .aaz-intro .aaz-start-actions > p:first-child {
     align-self: center;
-    grid-area: 1 / 2 / 6 / 3;
+    grid-area: 1 / 2 / 7 / 3;
     margin-block: 1.4rem 0;
   }
-  .md-typeset .aaz-intro .aaz-start-actions > p:nth-child(2) { grid-area: 4 / 1; }
+  .md-typeset .aaz-intro .aaz-start-actions > p:nth-child(2) { grid-area: 5 / 1; }
   .md-typeset .aaz-intro .aaz-start-actions > p:nth-child(3) {
     align-self: start;
-    grid-area: 5 / 1;
+    grid-area: 6 / 1;
   }
 }
 
@@ -889,6 +889,9 @@ body :is(.md-header, .md-tabs) {
   padding: .2rem .7rem;
   text-decoration: none;
 }
+
+/* GitHub needs a line break between links. The site places them in a grid. */
+.md-typeset .aaz-start-actions > p:first-child > br { display: none; }
 
 /* The three home page choices use the colors of their routes on the map. */
 .md-typeset .aaz-intro .aaz-start-actions > p:first-child {
@@ -1010,6 +1013,37 @@ body :is(.md-header, .md-tabs) {
 .md-typeset :is(.aaz-landing, .aaz-stage-start) a:focus-visible {
   outline: 2px solid var(--aaz-link);
   outline-offset: 3px;
+}
+
+/* One finished result, so a visitor sees what a track leads to before choosing. */
+.md-typeset .aaz-showcase {
+  align-items: center;
+  background: var(--aaz-track-b);
+  border: 1px solid var(--aaz-track-b-edge);
+  border-radius: .5rem;
+  display: grid;
+  gap: .6rem 1.4rem;
+  margin-block: 1.4rem 0;
+  padding: .8rem;
+}
+.md-typeset .aaz-showcase > p { margin: 0; }
+/* Show the answer at the top of the page: which day to pick. */
+.md-typeset .aaz-showcase img {
+  aspect-ratio: 1120 / 488;
+  border: 1px solid var(--aaz-track-b-edge);
+  border-radius: .4rem;
+  display: block;
+  object-fit: cover;
+  object-position: top;
+  width: 100%;
+}
+.md-typeset .aaz-showcase p a {
+  align-items: center;
+  display: inline-flex;
+  min-block-size: 44px;
+}
+@media (min-width: 48rem) {
+  .md-typeset .aaz-showcase { grid-template-columns: 20rem minmax(0, 1fr); }
 }
 
 .md-typeset .aaz-landing > h2 { margin: clamp(1.8rem, 4vw, 2.6rem) 0 .6rem; }
@@ -1287,6 +1321,7 @@ body :is(.md-header, .md-tabs) {
 }
 
 /* Phones: keep the words readable and let the picture slide sideways. */
+.aaz-diagram__zoom { display: none; }
 .aaz-diagram__swipe { display: none; }
 @media screen and (max-width: 600px) {
   .md-typeset .aaz-diagram__image-link { overflow-x: auto; }
@@ -1294,6 +1329,38 @@ body :is(.md-header, .md-tabs) {
   .md-typeset .aaz-diagram__swipe {
     display: block;
     color: var(--md-default-fg-color--light);
+  }
+  /* Keep the default swipe view if the browser cannot toggle the zoom. */
+  @supports selector(:has(input:checked)) {
+    .md-typeset .aaz-diagram__zoom {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      min-height: 44px;
+      padding-inline: .7rem;
+      color: var(--md-typeset-a-color);
+      cursor: pointer;
+    }
+    .md-typeset .aaz-diagram__zoom input {
+      width: 1rem;
+      height: 1rem;
+      appearance: auto;
+      accent-color: currentColor;
+    }
+    .md-typeset .aaz-diagram__zoom:focus-within {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+    .md-typeset .aaz-diagram__image-link[href*="/diagrams/dinner-"] img { width: 100%; }
+    .md-typeset .aaz-diagram__image-link[href*="/diagrams/dinner-"] + .aaz-diagram__caption .aaz-diagram__swipe {
+      display: none;
+    }
+    .md-typeset .aaz-diagram__zoom:has(input:checked) + .aaz-diagram__image-link img {
+      width: 45rem;
+    }
+    .md-typeset .aaz-diagram__zoom:has(input:checked) ~ .aaz-diagram__caption .aaz-diagram__swipe {
+      display: block;
+    }
   }
 }
 .md-typeset .aaz-diagram__caption {
@@ -1406,6 +1473,13 @@ body :is(.md-header, .md-tabs) {
 .md-typeset details.aaz-fold[open] > summary { background: none; margin: 0; }
 /* A link opens the section first, so the title has to clear the top bar on its own. */
 .md-typeset .aaz-fold [id] { scroll-margin-block-start: 3.6rem; }
+/* Material jumps to the position of these empty links, ignoring scroll-margin. */
+.md-typeset .aaz-fold > summary > a[id]:empty {
+  display: block;
+  position: relative;
+  inset-block-start: -4.6rem;
+  scroll-margin-block-start: 0;
+}
 .md-typeset details.aaz-fold > summary:hover { background: var(--aaz-nav-active); }
 .md-typeset .aaz-fold__body { padding-block: .1rem 1.6rem; }
 .md-typeset .aaz-fold__body > :first-child { margin-block-start: 0; }
@@ -1773,11 +1847,6 @@ body :is(.md-header, .md-tabs) {
 .md-typeset details.model-family table[data-model-family] thead th:first-child {
   width: 25%;
 }
-@media (min-width: 375px) and (max-width: 700px) {
-  /* Wide enough for 目前推薦型號 on one line. Narrower phones and English pages
-     keep 25%, or the content column gets too narrow for a whole English word. */
-  :lang(zh) .md-typeset details.model-family table[data-model-family] thead th:first-child { width: 7.6em; }
-}
 .md-typeset details.model-family table[data-model-family] th {
   min-width: 4rem;
 }
@@ -1918,6 +1987,20 @@ body :is(.md-header, .md-tabs) {
 @media screen and (max-width: 700px) {
   .md-typeset table[data-reading-table]:not([class]) :is(th, td, td a, th a) { overflow-wrap: anywhere; }
   .md-typeset table[data-reading-table]:not([class]) th[scope="rowgroup"] { min-inline-size: 0; }
+  /* A model has one field name per group, no empty gutter beside long IDs. */
+  .md-typeset details.model-family table[data-model-family][data-reading-table="2"],
+  .md-typeset details.model-family table[data-model-family][data-reading-table="2"] :is(tbody, tr, th, td) {
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    text-align: start;
+  }
+  .md-typeset details.model-family table[data-model-family][data-reading-table="2"] th[scope] {
+    background: var(--aaz-paper, var(--md-code-bg-color));
+  }
+  .md-typeset table[data-reading-catalog][data-reading-table="5"] td:first-of-type:has(a) > [data-reading-label] {
+    display: none;
+  }
   /* Every table is as wide as the text around it, even when its cells are short. */
   .md-typeset .md-typeset__table:has(> table[data-reading-table]) {
     box-sizing: border-box;
@@ -1945,6 +2028,7 @@ body :is(.md-header, .md-tabs) {
     inline-size: 100%;
     text-align: start;
   }
+  .md-typeset table[data-model-family][data-reading-table="2"] thead,
   .md-typeset table[data-reading-table]:not([data-reading-table="2"]) thead {
     position: absolute;
     width: 1px;
@@ -2464,4 +2548,16 @@ body :is(.md-header, .md-tabs) {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   padding-inline-end: 2.5rem;
+}
+
+/* The finished dinner planner runs inside the lesson. Tall enough to need no second scroll bar. */
+.md-typeset iframe.aaz-live-demo {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: 745px;
+  margin: 1rem 0;
+  border: 1px solid #e4dccb;
+  border-radius: 14px;
+  background: #fbf7ef;
 }

@@ -56,8 +56,18 @@ def test_each_screenshot_has_a_visible_source_and_numbered_explanation(suffix: s
             assert number in explanation
 
 
-def test_three_guides_keep_same_targets_and_real_localized_images() -> None:
-    assert [len(guide["annotations"]) for guide in GUIDES["guides"]] == [6, 5, 4]
+@pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
+def test_commit_and_issue_link_to_the_page_and_explain_each_part(suffix: str) -> None:
+    source = (ROOT / f"resources/github-guide{suffix}.md").read_text(encoding="utf-8")
+    commit, rest = source.split("**1. Commit", 1)[1].split("**2. PR", 1)
+    issue = rest.split("**3. Issue", 1)[1].split("<details", 1)[0]
+    for part, url, count in ((commit, "/commit/2956dc0b", 6), (issue, "/issues/314", 4)):
+        assert url in part.splitlines()[0]
+        assert len(re.findall(r"^- <strong>", part, re.MULTILINE)) == count
+
+
+def test_screenshot_keeps_same_targets_and_real_localized_images() -> None:
+    assert [len(guide["annotations"]) for guide in GUIDES["guides"]] == [5]
     for guide in GUIDES["guides"]:
         x, y, width, height = guide["crop"]
         assert len(guide["titles"]) == 3
@@ -231,12 +241,12 @@ def test_stage0_explains_agents_then_checks_meal_costs(suffix, terms, bank, repo
 def test_cli_lessons_send_development_questions_to_the_right_guides(suffix: str) -> None:
     folder = ROOT / "tracks/cli"
     first = (folder / f"A1-cli-intro{suffix}.md").read_text(encoding="utf-8")
-    last = (folder / f"A3-cli-production{suffix}.md").read_text(encoding="utf-8")
+    lab = (folder / f"github-lab{suffix}.md").read_text(encoding="utf-8")
     # Terminal users must enter the practice folder before they start an assistant.
     step = first.split('<a id="permission-modes"></a>', 1)[1].split("```", 1)[0]
     assert step.index("`cd`") < step.index("`claude --permission-mode plan`")
     link = f"](../../resources/github-guide{suffix}.md)"
-    assert last.index(link) < last.index("git push -u origin main")
+    assert lab.index(link) < lab.index("git push -u origin main")
 
 
 def test_book_and_contributor_list_match_the_stage_zero_title() -> None:

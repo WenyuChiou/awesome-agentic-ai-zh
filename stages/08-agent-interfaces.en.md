@@ -28,7 +28,7 @@ Register now
 
 Look for “Saturday at 2 pm” and the line that says so. A button doesn’t mean you have registered.
 
-Start a new chat. Paste the same prompt, replacing “Saturday at 2 pm” with “Time to be announced”. This time the reply should say “Time not listed”.
+In a new chat, repeat the prompt with “Time to be announced” in place of “Saturday at 2 pm”. Expect “Time not listed”.
 
 **What if the site only shows times after you pick a date?** Now the assistant needs to interact with the page.
 
@@ -48,8 +48,8 @@ Start a new chat. Paste the same prompt, replacing “Saturday at 2 pm” with �
 
 ## 🚪 Entry requirements
 
-- **Track A · Use a personal agent**　Start after [A2](../branches/for-everyday-users.en.md#agent-permissions). Try both prompts above, then read the [four safety checks](#s8-checks). If your assistant can operate web pages, try [Exercise 1](#s8-read).
-- **Track B · Use a coding agent**　Start after [B4](05-claude-code-ecosystem.en.md). Read the core terms and [safety checks](#s8-checks), then try [Exercise 1](#s8-read).
+- **Track A · Use a personal agent**　Start after [A2](../tracks/personal/A2-check-calendar.en.md). Try both prompts above, then read the [four safety checks](#s8-checks). If your assistant can operate web pages, try [Exercise 1](#s8-read).
+- **Track B · Use a coding agent**　In [B3](05-claude-code-ecosystem.en.md), it read a sheet. After B5, try the [four safety checks](#s8-checks) and [Exercise 1](#s8-read).
 - **Track C · Build your own agent**　Start after [C4](07-multi-agent-production.en.md). Read the limits in Exercise 1. Run [Exercise 2](#s8-decide) offline with Python 3.10 or later. [Advanced design](./07.5-advanced-agentic-concepts.en.md) is optional.
 
 **Chat only?** Try both prompts above, then read the examples. Exercises 3 and 4 are optional.
@@ -264,7 +264,7 @@ Along with startup time, check files, networking, how secrets are supplied, envi
 - Start with built-in search. For a date picker, use a tool with site restrictions, action previews and confirmation.
 - Use test data and isolation for work across apps. Define stop conditions and evidence before letting work continue in the background.
 
-Official help still describes Gemini in Chrome as a **gradual rollout**, so it is not available to everyone. Desktop, mobile, region, language, account, and administrator settings also differ. [Google Chrome Help](https://support.google.com/chrome/answer/16283624?hl=en)
+Official help still describes Gemini in Chrome as a **gradual rollout**, so it is not available to everyone. Desktop, mobile, region, language, account, and administrator settings also differ. [Google Chrome Help](https://support.google.com/chrome/answer/16283624)
 
 Do not bypass region, account, or organizational policy when a product is unavailable. Choose another tool at the same layer or return to Search / Fetch.
 
@@ -302,7 +302,7 @@ before any redirect
 or other action.
 ~~~
 
-**Check the result.** Expect the tab title `Example Domain` and the address <https://example.com/>. Does the first sentence the assistant quoted match the screenshot? Check that the log shows only the allowed visit. If any evidence is missing, mark “Unconfirmed”. If it goes out of bounds, stop and note why.
+**Right title, right site?** Look for the title `Example Domain` and the address <https://example.com/>. Does the first sentence the assistant quoted match the screenshot? Check that the log shows only the allowed visit. If any evidence is missing, mark “Unconfirmed”. If it goes out of bounds, stop and note why.
 
 **Cost** Existing free credits may cover this run. For metered tools, check prices and set a limit first.
 
@@ -385,7 +385,9 @@ Check versions and permissions. Set timeouts, step limits and approval rules. Re
 
 <a id="exercise-3-both-tracks-run-agent-code-with-e2b"></a>
 
-**Optional.** Give the sandbox only a read-only timetable in **comma-separated values (CSV)** format, a plotting script and an output folder. Omit credentials and turn off networking. Check the log to confirm the run. Keep only the plot and log.
+**Optional.** No script yet? What files would it need to plot a timetable? Would it need to go online?
+
+In an offline sandbox, use only your script, a read-only **comma-separated values (CSV)** timetable and an output folder. No credentials. Check the log to confirm the script ran in the sandbox. Keep only the plot and log.
 
 <a id="exercise-4-complete-action-loop"></a>
 
@@ -395,9 +397,9 @@ Check versions and permissions. Set timeouts, step limits and approval rules. Re
 
 **Optional.** Use a test page and fake data. **No real logins, payments, emails or Slack messages.**
 
-Check the class time again. Read the screen, suggest a step, check the rules and get approval if needed. Act and verify. Try a mock link to another site. Check the log to confirm it was blocked before connecting.
+Recheck the time. Read the screen, propose a step, check the rules and get any needed approval. Act and verify. Test a mock external link. Does the log show it was blocked before connecting?
 
-Exercises 3–4 can run offline for free. Cloud fees may apply. Set a budget. Stop if you can’t cap costs.
+Exercises 3–4 are free offline. Cloud fees may apply. Set a budget. Stop if you can’t cap costs.
 
 <a id="-hands-on-exercises-one-for-each-track"></a>
 <a id="exercise-1-track-a-cross-app-workflow-with-computer-use"></a>
@@ -448,7 +450,7 @@ Two “Register now” buttons? [Locate](https://playwright.dev/python/docs/loca
 <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool">Anthropic Browser Use tool</a></td><td>Interact with controls on a site.</td><td>Supply a browser whose permissions you can restrict.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://developers.openai.com/api/docs/guides/tools-computer-use">OpenAI Computer Use guide</a></td><td>Run on-screen actions.</td><td>Avoid the old preview format.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://openai.github.io/openai-agents-python/sandbox/guide/">OpenAI Agents SDK Sandbox guide</a></td><td>Reuse files in a later session.</td><td>Isolation depends on the backend and settings.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://support.google.com/chrome/answer/16283624?hl=en">Google Chrome Help: Gemini in Chrome</a></td><td>Check account eligibility.</td><td>Gradual rollout varies by platform and region.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+<tr><td><a href="https://support.google.com/chrome/answer/16283624">Google Chrome Help: Gemini in Chrome</a></td><td>Check account eligibility.</td><td>Gradual rollout varies by platform and region.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Executor / framework</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>Study the official desktop demo.</td><td>Check account access and networking in the container.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>

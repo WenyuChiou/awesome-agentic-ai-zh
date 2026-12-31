@@ -27,19 +27,19 @@ The number is real. What did the authors count?
 <a id="choose-your-route"></a>
 ### Which track next?
 
-Try the [first exercise](#first-exercise): find out what 51.5% counts. To learn more, pick a track.
+First, [see what 51.5% counts](#first-exercise). Then pick a track.
 
 <div class="reader-table-picker" align="center" markdown="1">
 
 | What you want to do | Track | Start here |
 |:---|:---|:---|
-| Find papers, take notes | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
-| Organize data files or change analysis code | **Track B** | [B1 Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md) |
+| Sort meeting messages and deadlines | **Track A** | [A1 Hand over a task](../tracks/personal/A1-read-messages.en.md) |
+| Organize data files or change analysis code | **Track B** | [B1 Plan it](../tracks/cli/A1-cli-intro.en.md) |
 | Question hundreds of papers | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md), then [C2](../stages/06-memory-rag.en.md) |
 
 </div>
 
-New to AI assistants? Start with the [shared foundation, Stages 0–3](../README.en.md#shared-foundation-stages-03). It takes about a week.
+New to AI assistants? Read [Stage 0](../stages/00-foundations.en.md), then try A. B and C need [Stages 0–3](../README.en.md#shared-foundation-stages-03) (about a week).
 
 ## 🎯 Learning goals
 
@@ -57,7 +57,7 @@ New to AI assistants? Start with the [shared foundation, Stages 0–3](../README
 - **Literature RAG**: retrieve permitted passages for a model to answer from.
 - **Reproducibility**: others can repeat your steps with the same data and settings.
 - **Private Data**: material you cannot freely share, such as unpublished drafts.
-- **Human Review**: a person checks the work and takes responsibility.
+- **Human Review**: a person checks and takes responsibility.
 
 <a id="research-question"></a>
 
@@ -74,17 +74,23 @@ Both are free.
 
 ### 2. Check the record
 
-A **bibliographic record** lists a title, authors and year. A **Digital Object Identifier (DOI)** identifies a work. Look up `10.18653/v1/2023.findings-emnlp.467` in [Crossref](https://search.crossref.org/). Match the title, first author (Nelson Liu) and year (2023) to the publisher’s page. No DOI? Search by title and author.
+A **bibliographic record** lists a paper’s title, authors and year. A **Digital Object Identifier (DOI)** identifies a paper. No DOI? Try [Google Scholar](https://scholar.google.com/) with the title and author.
+
+Compare Liu’s paper above with [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467). Do the `title`, first `author` (`given` Nelson, `family` Liu) and year (`published` → `date-parts`, 2023) match?
 
 <a id="research-notes"></a>
 
 ### 3. Take notes
 
-Read beyond the abstract. Mark details you can't check as unverified.
+Check methods and results. With only an abstract, flag what you can’t verify.
 
-A **Skill** gives an assistant repeatable steps. Try the maintainer’s [AI Research Skills and Zotero Skills](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit). Once installed, your assistant knows names like `paper-summarize`. Or paste the prompts. Use `zotero-skills` to find saved papers.
+Paste the prompt into a chat.
 
-Check licenses and tool terms first. Keep private data in approved systems. Use `paper-summarize` per paper, or paste this into a chat with text you may share.
+A **Skill** lets you reuse steps. If supported, install or load `paper-summarize` for summaries (see [Skills catalog](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit)).
+
+Local searches need `zotero-skills` loaded, Zotero open and local access enabled.
+
+Check licenses and tool terms. Share only permitted text. Keep private data in approved systems.
 
 ```text
 Use only my passages.
@@ -156,7 +162,7 @@ mark it unverified.
 
 > Liu et al. (2023) asked people to check four generative search engines. On average, citations fully supported 51.5% of statements. Gao et al. (2023) used a model to compare sentences with cited passages.
 
-This covers only those four systems, not AI accuracy today.
+This covers only four systems, not AI accuracy today.
 
 <a id="want-help-organizing-your-notes"></a>
 
@@ -171,34 +177,28 @@ Check for prior work. `gap-to-topic` finds open questions. `research-design-help
 <a id="literature-rag--qa"></a><a id="-first-exercise-verify-three-answers-about-one-paper"></a>
 ## 🛠 Practice again: verify three answers about one paper
 
-[Revisit both studies](#research-question) or try a new paper.
+[Revisit what 51.5% measures](#research-question). Then open [Attention Is All You Need](https://arxiv.org/abs/1706.03762) in your browser. Find the results in the PDF.
 
-Before uploading, confirm that the **license or copyright** and the **tool's terms** allow it. Public access is not permission to upload it.
-
-Try [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Add the paper to the tool and paste this prompt.
+Want help? Pick a Q&A tool below. Public access is not permission to upload. Check the **license or copyright** and **tool's terms** first. Add the paper only if both allow it, then ask.
 
 ```text
 Use only this paper.
 Give a citation and
-the original sentence
-for each answer.
-Without evidence,
-write “unsupported.”
-Separate the authors'
-claims from your own
-inferences.
+original sentence for
+each answer. Label
+inferences. Without
+evidence, write
+“unsupported.”
 
 1. What problem do
    the authors tackle?
 2. What are the main
    parts of the method?
-3. Which experiments
-   support the results?
-   What limits do the
-   authors mention?
+3. What did each
+   experiment show?
 ```
 
-Check numbers, datasets and scope. For question 3, find the results. Did the authors also state those limits? Mark anything you can’t find **unsupported**.
+Open the citations. Check numbers, datasets and scope. Then ask “What limits do the authors mention? Quote them.” Check each claim against the paper. Mark any you can’t verify **unsupported**.
 
 <a id="tier-recommendations"></a>
 ## 📚 Choose an entry point
@@ -241,12 +241,12 @@ A citation is only a start. Open it and check.
 ## 📖 Required reading
 Read the first two before you upload files.
 
-1. [Gemini Notebook citation help](https://support.google.com/gemininotebook/answer/16179559): open citations and read context.
-2. [Gemini Notebook privacy and terms](https://support.google.com/gemininotebook/answer/17004255): see how your data is used.
+1. [Gemini Notebook citation help](https://support.google.com/gemininotebook/answer/16179559): read the cited passage in context.
+2. [Gemini Notebook privacy and terms](https://support.google.com/gemininotebook/answer/17004255): check data use before uploading.
 3. [Zotero quick start](https://www.zotero.org/support/quick_start_guide): organize authors, years, PDFs, and notes.
-4. [PaperQA2 README](https://github.com/Future-House/paper-qa): connect literature RAG answers to documents.
-5. [DVC command reference](https://doc.dvc.org/command-reference): version data and rerunnable pipelines with Git.
-6. [Zenodo quickstart](https://help.zenodo.org/docs/get-started/quickstart/): save data and code in a citable version.
+4. [PaperQA2 README](https://github.com/Future-House/paper-qa): trace answers to papers.
+5. [DVC command reference](https://doc.dvc.org/command-reference): track data and rerun steps with Git.
+6. [Zenodo quickstart](https://help.zenodo.org/docs/get-started/quickstart/): cite a version of your public data or code.
 
 <a id="curated-projects"></a><a id="outline--writing"></a><a id="citation-manager-integrations"></a>
 ## ⭐ Curated research tools and projects
@@ -319,7 +319,7 @@ Tools can help organize the evidence. You still need to follow IRB and data gove
 
 **Next stop: pick one.**
 
-- New papers every week? [Turn the checking steps into a Skill](./for-everyday-users.en.md#make-a-skill).
+- New papers every week? [Turn the checking steps into a Skill](../tracks/personal/A3-save-the-method.en.md).
 - Too many papers? Take Track C, from [C1](../stages/03-tool-use-and-hello-agent.en.md) to [C2](../stages/06-memory-rag.en.md).
 - How many answers were right? See [evaluation in C4](../stages/07-multi-agent-production.en.md).
 - Connecting a reference manager? Ask [five questions](../stages/05-claude-code-ecosystem.en.md#before-you-connect) first, then see the [MCP / Skills catalog](../resources/mcp-skills-catalog.en.md).

@@ -22,6 +22,8 @@ If you open an assistant on your computer, do your files stay there? Check what 
 
 Moving from a terminal to an editor changes the **Surface**. Switching from a cloud model to a local one changes the **Deployment**. The **Identity** stays the same: it still helps you write code.
 
+Can an assistant on your own computer still send data elsewhere? Yes. The table below shows where each tool runs. Also check which model it uses and what data it sends to external services.
+
 ## 🎯 What you will learn
 
 - Separate OpenCode, Pi, OpenRouter, and Ollama instead of treating them as the same kind of tool.
@@ -43,9 +45,7 @@ Moving from a terminal to an editor changes the **Surface**. Switching from a cl
 
 </div>
 
-Read the examples along the bottom. OpenCode or Pi can edit files. You can route requests through OpenRouter or run a model locally with Ollama. Check which model your assistant actually calls.
-
-![Ask three things about a new tool. What does it do, where do you use it, and where does it run? Below, OpenCode and Pi edit files, OpenRouter routes requests and Ollama runs models locally.](diagrams/agent-tool-axes.en.png)
+Here’s an example. OpenCode or Pi can edit files. You can route requests through OpenRouter or run a model locally with Ollama. Check which model your assistant actually calls.
 
 ## 🧭 Where common tools fit
 
@@ -67,9 +67,9 @@ Read the examples along the bottom. OpenCode or Pi can edit files. You can route
 ## 📚 Required reading
 
 1. [CLI agents guide](cli-agents-guide.en.md): compare sign-in, Providers, Sandboxes, project rules, and permissions.
-2. [C3: Workflow Graphs & Agent Frameworks](../stages/04-agent-frameworks.en.md): learn Frameworks and Workflow Graphs.
-3. [B4: Connect a tool](../stages/05-claude-code-ecosystem.en.md): learn Skills, MCP, Hooks, and Subagents.
-4. [C4: Agent Production Engineering](../stages/07-multi-agent-production.en.md): learn Harnesses, Loops, Graphs, system-wide Eval, and production boundaries.
+2. [C3: Arrange the workflow](../stages/04-agent-frameworks.en.md): plan the steps first, then meet Workflow Graphs and frameworks.
+3. [B3: Connect a tool](../stages/05-claude-code-ecosystem.en.md): learn Skills, MCP, Hooks, and Subagents.
+4. [C4: Go live](../stages/07-multi-agent-production.en.md): compare versions with test questions, keep records, and resume safely after a crash.
 
 ## 🪜 A three-step choice
 
@@ -90,7 +90,7 @@ The Coding Agent still controls files and commands. OpenRouter only forwards mod
 
 <a id="receive-a-routine-summary-on-your-phone"></a>**Receive a routine summary on your phone**
 
-Tools such as Hermes Agent can attach a Messaging Gateway. You still manage host updates, secrets, allowed tools, retry behavior, and messaging-platform permissions.
+Tools such as Hermes Agent can connect to chat platforms through a Messaging Gateway. You still update the host, protect keys, choose allowed tools, configure retries and manage permissions on the chat platform.
 
 <a id="process-sensitive-data-on-an-edge-device"></a>**Process sensitive data on an edge device**
 
@@ -115,7 +115,7 @@ A **Subagent** is an isolated worker that receives one small part of a task from
 
 For either path, give the Subagent a precise scope, output format, budget, stop condition, and verification method. The main Agent must still read the result. “Used multiple Agents” is not evidence of correctness.
 
-Continue with [B4 Subagents](../stages/05-claude-code-ecosystem.en.md) and the [Subagent cookbook](subagent-cookbook.en.md).
+Continue with [B3 Subagents](../stages/05-claude-code-ecosystem.en.md) and the [Subagent cookbook](subagent-cookbook.en.md).
 
 ## 🎯 Curated projects and learning resources
 

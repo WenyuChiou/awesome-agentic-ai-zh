@@ -43,8 +43,8 @@
 
 ## 🚪 進入條件
 
-- **路線 A · 用 Personal Agent**　做完 [A2 的連接與權限](../branches/for-everyday-users.md#agent-permissions)就能來。先做開頭的兩次問答，再讀[四道安全檢查](#s8-checks)。你的助手能操作網頁，再試[練習 1](#s8-read)。
-- **路線 B · 用 Coding Agent**　在 [B4](05-claude-code-ecosystem.md) 接過只讀的資料夾？這次改接網頁。先讀核心詞和[四道安全檢查](#s8-checks)，再做[練習 1](#s8-read)。
+- **路線 A · 用 Personal Agent**　做完 [A2 的連接與權限](../tracks/personal/A2-check-calendar.md)就能來。先做開頭的兩次問答，再讀[四道安全檢查](#s8-checks)。你的助手能操作網頁，再試[練習 1](#s8-read)。
+- **路線 B · 用 Coding Agent**　在 [B3](05-claude-code-ecosystem.md) 請助手讀試算表，也看過會動手的工具。這次換成操作網頁，建議在 B5 後學。先讀核心詞和[四道安全檢查](#s8-checks)，再做[練習 1](#s8-read)。
 - **路線 C · 自己做 Agent**　在 [C4](07-multi-agent-production.md)，寄摘要前要先問你。換成按「報名」，助手能自己決定嗎？讀過練習 1 的限制，就能用 Python 3.10 以上版本離線做[練習 2](#s8-decide)。[進階設計](./07.5-advanced-agentic-concepts.md)選讀。
 
 **只有聊天功能也能學。** 做完開頭的兩次問答，接著讀下面的例子。工具能限制操作範圍時，再補網頁實測。練習 3、4 選做。
@@ -260,7 +260,7 @@ Anthropic 的 <code>browser_toolset_20260801</code> 能讀網頁、找按鈕、�
 - 找資料先用內建搜尋。要在網站上選日期，再用能限制網站、預覽動作、請人確認的工具。
 - 跨程式操作先用測試資料和隔離環境。工作會在背景繼續跑，也要先說好何時停止、要留下哪些紀錄。
 
-Gemini in Chrome 仍採分批開放（gradual rollout），不是每位使用者都有；桌面、行動裝置、地區、語言、帳戶與管理員設定也不同。[Google Chrome Help](https://support.google.com/chrome/answer/16283624?hl=en)
+Gemini in Chrome 仍採分批開放（gradual rollout），不是每位使用者都有；桌面、行動裝置、地區、語言、帳戶與管理員設定也不同。[Google Chrome Help](https://support.google.com/chrome/answer/16283624)
 
 選不到某個產品時，請遵守地區、帳戶和管理規定。可以改用其他允許的工具，或只用搜尋和讀取功能。
 
@@ -294,7 +294,7 @@ https://example.com/
 先停下來告訴我。
 ~~~
 
-**怎麼核對？** 分頁標題應是 `Example Domain`，網址應是 <https://example.com/>。助手抄的第一句跟截圖一樣嗎？再看操作紀錄，確認只開了指定頁面。缺任何一項就記「未確認」。如果看到越界操作，立即停止並記下原因。
+**標題對了，就開對網站了嗎？** 分頁標題應是 `Example Domain`，網址應是 <https://example.com/>。助手抄的第一句跟截圖一樣嗎？再看操作紀錄，確認只開了指定頁面。缺任何一項就記「未確認」。如果看到越界操作，立即停止並記下原因。
 
 **費用**　用已有的免費額度，這題可不另付費。按量計費的工具會收費，開始前先看價格、設好上限。
 
@@ -377,7 +377,9 @@ print("policy checks passed")
 
 <a id="練習-3兩-tracke2b-跑-agent-code"></a>
 
-**選做。** 準備一份課表，欄位之間用逗號隔開。這種格式叫 **逗號分隔值（Comma-Separated Values，CSV）**。再準備一個畫圖程式。沙箱裡只放唯讀課表、程式和輸出資料夾。關閉網路，不放帳號密碼。從紀錄確認程式在沙箱內執行，只取回圖檔和紀錄。
+**選做。** 如果你還沒寫過畫圖程式，可以先想想看，畫一張課表需要讓程式讀哪些檔案？它需要上網嗎？
+
+想實作，可以用自己寫好的畫圖程式和一份練習課表。用逗號分隔欄位的檔案叫**逗號分隔值（Comma-Separated Values，CSV）**。沙箱裡只放唯讀的 CSV 課表、程式和輸出資料夾。關閉網路，不放帳號密碼。從紀錄確認程式在沙箱裡執行，完成後只取回課表圖和紀錄。
 
 <a id="練習-4完整-action-loop"></a>
 
@@ -439,7 +441,7 @@ print("policy checks passed")
 <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool">Anthropic Browser Use tool</a></td><td>讓助手操作網站上的按鈕。</td><td>要自己準備可限制權限的瀏覽器。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://developers.openai.com/api/docs/guides/tools-computer-use">OpenAI Computer Use guide</a></td><td>讓程式控制畫面。</td><td>舊的預覽版格式已棄用。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://openai.github.io/openai-agents-python/sandbox/guide/">OpenAI Agents SDK Sandbox guide</a></td><td>下次要接著用同一批檔案。</td><td>隔離程度取決於後端與設定。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://support.google.com/chrome/answer/16283624?hl=en">Google Chrome Help：Gemini in Chrome</a></td><td>查自己的帳戶能不能用。</td><td>分批開放，依平台與地區而異。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+<tr><td><a href="https://support.google.com/chrome/answer/16283624">Google Chrome Help：Gemini in Chrome</a></td><td>查自己的帳戶能不能用。</td><td>分批開放，依平台與地區而異。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">執行工具與框架</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>讀官方的電腦操作範例。</td><td>先查容器能用的帳號和網路。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>

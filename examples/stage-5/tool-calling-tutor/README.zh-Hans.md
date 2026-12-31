@@ -6,11 +6,11 @@
 
 > 你问台北多少度，模型却没查天气就回答了？先按下方步骤安装助教，再到 Claude Code 输入 `/tool-calling-tutor`，告诉它你看到了什么。
 
-对应 [C1 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md)，也可以在 [B4](../../../stages/05-claude-code-ecosystem.zh-Hans.md) 的 5.3 节学怎么写自己的 Skill。
+对应 [C1 — 工具与循环](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md)，也可以在 [B3](../../../stages/05-claude-code-ecosystem.zh-Hans.md) 的 5.3 节学怎么写自己的 Skill。
 
 ## 为什么这个 skill 存在
 
-先说你卡在哪里。助教会根据下面四种情况，带你检查下一步。
+你可以先说说遇到了什么问题。助教会根据下面四种情况，建议你从哪里查起。
 
 - 模型直接回答，没有调用工具。
 - 工具选对了，但收到的数据有错，例如少了城市名称。
@@ -20,7 +20,7 @@
 ## 双重用途
 
 - **想找出练习哪里出错**：安装后输入 `/tool-calling-tutor`，粘贴你看到的结果。
-- **想写自己的助教**：打开 [SKILL.md](./translations/SKILL.zh-Hans.md)，看它怎么说明何时使用、何时跳过。`references/` 放补充资料，`evals/evals.json` 放检查案例。
+- **想看一份完整的 Skill**　不用安装，直接打开 [SKILL.md](./translations/SKILL.zh-Hans.md)。先读开头的四种情况，再看助教怎么决定下一步。`references/` 里有补充资料，`evals/evals.json` 里有检查案例。
 
 ## 怎么安装
 
@@ -86,9 +86,11 @@ cp -R "$skill_source/references" "$skill_source/evals" .claude/skills/tool-calli
 /tool-calling-tutor
 ```
 
-预期：skill 会打开，并询问或确认对应的 symptom 路线。这是确定性的安装检查。自动载入取决于上下文，不能作为安装成功的证明。
+如果助教问你遇到了什么问题，可以试着说“查天气时，模型漏传了城市名称”。接下来，看看助教有没有带你检查发给工具的参数。如果你一开始就说清楚了，它通常会先跟你确认，再往下查。
 
-Claude Code 会在当前 session 中侦测已有 personal 或 project skills 目录里的变更。只有在 session 开始时顶层 skills 目录不存在时，才需要重启。
+请用上面的命令确认安装。助教是否自动打开，还要看当时的对话内容。
+
+打开 Claude Code 前，个人或项目的 `skills` 文件夹就已经存在了吗？如果有，Claude Code 可以检测到新添加的助教。如果这次才创建最上层的 `skills` 文件夹，请重新启动 Claude Code。
 
 ## 包含什么
 
@@ -142,7 +144,7 @@ python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 
 - **换成你习惯的说法**：在 SKILL.md 最上面的 `description` 加上你常用的句子，它会更容易被叫出来。
 - **记下你碰到的怪情况**：在 `references/` 的 debug-flowchart 里新增一节。
-- **改成你的版本**：这个 Skill 就是 B4 5.3 的示范，欢迎复制一份来改。
+- **改成你的版本**：这个 Skill 就是 B3 5.3 的示范，欢迎复制一份来改。
 
 <details markdown="1">
 <summary>当前来源</summary>

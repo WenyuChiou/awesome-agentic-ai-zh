@@ -22,6 +22,8 @@
 
 例如，程式開發助手從終端機換到編輯器，改變的是**操作介面**（Surface）。從雲端模型換成本機模型，改變的是**部署位置**（Deployment）。它的**身分**（Identity）仍然是幫你寫程式的助手。
 
+所以，助手裝在自己的電腦上，資料還會送出去嗎？有可能。下方表格列出工具在哪裡執行。還要查它用哪個模型、會把哪些資料送給外部服務。
+
 ## 🎯 你會學會什麼
 
 - 分清 OpenCode、Pi、OpenRouter 與 Ollama，不再把它們當同一類。
@@ -43,9 +45,7 @@
 
 </div>
 
-看圖下方的例子。你可以用 OpenCode 或 Pi 改檔，透過 OpenRouter 選雲端服務，也可以搭配 Ollama 在本機執行模型。選好助手後，還要確認它實際連到哪個模型。
-
-![遇到新工具，先問三件事。它負責什麼，從哪裡使用，在哪裡執行。下方是例子，OpenCode 和 Pi 會改檔案，OpenRouter 轉送請求，Ollama 在本機跑模型。](diagrams/agent-tool-axes.png)
+舉個例子。你可以用 OpenCode 或 Pi 改檔，透過 OpenRouter 選雲端服務，也可以搭配 Ollama 在本機執行模型。選好助手後，還要確認它實際連到哪個模型。
 
 ## 🧭 常見工具放在哪裡
 
@@ -68,9 +68,9 @@
 ## 📚 必修閱讀
 
 1. [CLI 助手指南](cli-agents-guide.md)：比較登入、Provider、Sandbox、project rules 與權限。
-2. [C3：Workflow Graph 與 Agent 框架](../stages/04-agent-frameworks.md)：學 Framework 與 Workflow Graph。
-3. [B4：接工具](../stages/05-claude-code-ecosystem.md)：學 Skills、MCP、Hooks 與 Subagents。
-4. [C4：Agent 上線工程](../stages/07-multi-agent-production.md)：學 Harness、Loop、Graph、跨系統 Eval 與上線邊界。
+2. [C3：排流程](../stages/04-agent-frameworks.md)：先列步驟再做，再認識 Workflow Graph 和框架。
+3. [B3：接工具](../stages/05-claude-code-ecosystem.md)：學 Skills、MCP、Hooks 與 Subagents。
+4. [C4：上線](../stages/07-multi-agent-production.md)：用考題比較新舊版本，留下紀錄，中斷後也能安全接續。
 
 ## 🪜 三步選擇法
 
@@ -91,7 +91,7 @@ Coding Agent 仍負責檔案與命令；OpenRouter 只負責把模型請求轉�
 
 <a id="手機收到例行整理"></a>**手機收到例行整理**
 
-Hermes Agent 這類工具可以接 Messaging Gateway。你仍要處理主機更新、密鑰、允許的工具、失敗重試與訊息平台權限。
+Hermes Agent 這類工具可透過訊息閘道（Messaging Gateway）連接聊天平台。你仍要更新主機、保管金鑰、決定能用哪些工具、設定失敗時如何重試，並管理聊天平台的權限。
 
 <a id="在-edge-裝置處理敏感資料"></a>**在 edge 裝置處理敏感資料**
 
@@ -116,7 +116,7 @@ Hermes Agent 這類工具可以接 Messaging Gateway。你仍要處理主機更�
 
 不論哪條路，都要給子助手明確範圍、輸出格式、預算、停止條件與驗證方式。主助手仍要讀結果；「用了多個 Agent」不是正確性的證明。
 
-延伸：[B4 的 Subagents](../stages/05-claude-code-ecosystem.md) 與[派工範例集](subagent-cookbook.md)。
+延伸：[B3 的 Subagents](../stages/05-claude-code-ecosystem.md) 與[派工範例集](subagent-cookbook.md)。
 
 ## 🎯 精選 Projects 與學習資源
 

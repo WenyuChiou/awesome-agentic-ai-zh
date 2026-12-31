@@ -2,89 +2,91 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 核心练习：先停下、存好，再安全地继续
+# 选做练习：先停下、存好，再安全地继续
 
 你按下拒绝后，助手还会发送消息吗？这题不用模型，也不会真的发邮件或修改外部数据。程序会把模拟动作记在本机的 JSON 文件，让你核对执行了哪些操作。
 
-对应 [C4 — Agent 上线工程：可测、可看、可停、可恢复](../../../stages/07-multi-agent-production.zh-Hans.md) 核心练习 3。
+这是 [C4 — 上线](../../../stages/07-multi-agent-production.zh-Hans.md) 的选做练习。
 
 ## 🎯 学习目标
 
-- **Human Approval（人工批准）**：敏感动作先暂停；人可以 approve 或 reject。
-- **Checkpoint（检查点）**：在等待批准时保存工作状态。
-- **Resume（续跑）**：程序重开后，从同一个 task ID 接着做。
-- **Recovery（恢复）**：状态损坏或不相符时 fail closed，不猜下一步。
-- **Idempotency（幂等）**：同一个 key 重跑很多次，假动作仍只执行一次。
+- **Human Approval（人工批准）** 让程序在重要操作前先暂停。你可以批准（`approve`）或拒绝（`reject`）。
+- **Checkpoint（检查点）** 会把当前进度保存到文件里，等你批准。
+- **Resume（继续运行）** 是重启程序后，用原来的任务编号（task ID）接着做。
+- **Recovery（恢复）** 时，如果进度文件损坏，或同一个编号对应了不同操作，程序会先停下来，等你查清楚上次做了什么。这种做法叫 `fail closed`。
+- **Idempotency（幂等）** 表示重试同一个操作，结果和做一次一样。这里批准后用同一个编号（`key`）继续运行，这个操作的执行记录仍然只有一条。
 
 <a id="先跑不花模型费用的测试"></a>
 
+**C4 的费用**　在本地做这道题或做完全部六道题，模型 API 费用都是 **$0**。如果也试了云端版，这一章的费用就是每次调用的费用总和，重复运行的也算。
+
 ## 先跑不花模型费的测试
 
-在项目的 `examples/stage-7/06-safe-execution` 文件夹打开终端，直接复制。Windows、macOS、Linux 都一样：
+在 `examples/stage-7/06-safe-execution` 文件夹打开终端。还没装过 `uv`，先看[环境准备](../../../resources/setup-guide.zh-Hans.md#install-python)。Windows、macOS 和 Linux 都用下面这条命令。
 
 ```powershell
 uv run --python 3.11 python test.py
 ```
 
-看到 `8/8 passed`，代表暂停、拒绝、批准、重开续跑、ledger 对账、损坏状态与“最多执行一次”都有离线测试。
+看到 `8/8 passed`，说明八项离线测试都通过了。它们会检查程序能否暂停等你决定、读取进度文件后继续、核对执行记录（ledger），以及遇到损坏的进度文件时能否停下来。用同一个编号批准同一个操作两次，程序也只会执行一次。
 
 ## 亲手走一次 pause → approve → resume
 
-第一步只建立 checkpoint，**不执行假动作**：
+第一步会创建进度文件，**还不会模拟发布**。
 
 ```powershell
 uv run --python 3.11 python starter.py start --action "publish draft" --key demo-001
 ```
 
-你会看到 `status` 是 `waiting_for_approval`。现在关掉终端也没关系；状态在 `.cache/safe-execution-state.json`。
+看到 `status` 显示 `waiting_for_approval`，就可以关闭终端。进度已经保存在 `.cache/safe-execution-state.json`。
 
-第二步由人决定。批准：
+这一轮先试试批准。如果刚才关闭了终端，重新打开后记得回到同一个练习文件夹。
 
 ```powershell
 uv run --python 3.11 python starter.py resume --decision approve
 ```
 
-再次执行同一行，再打开执行记录（ledger）`.cache/safe-execution-ledger.json`，仍只有一笔 `demo-001`。这就是最小的 idempotency 证据。
+确认屏幕上的 `status` 是 `completed`。再运行一次相同的批准命令。接着打开执行记录（ledger）`.cache/safe-execution-ledger.json`。在 `executed` 里应该只会看到一条 `demo-001`，操作是 `publish draft`。
 
-要练拒绝，先删掉上一轮的进度文件。ledger 留着，才看得出有没有多一笔。
+确认上一轮已完成，接着只删除这次练习的进度文件。保留执行记录，才能看出拒绝后有没有多一条。看到 `STOPPED` 时先核对两个文件，不要删文件重跑。
 
 ```powershell
 Remove-Item .cache\safe-execution-state.json
 ```
 
-macOS／Linux 用 `rm .cache/safe-execution-state.json`。再换一个新的 key，最后拒绝：
+macOS 或 Linux 可以用 `rm .cache/safe-execution-state.json`。接着换一个编号，这次试试拒绝。
 
 ```powershell
 uv run --python 3.11 python starter.py start --action "publish draft" --key demo-002
 uv run --python 3.11 python starter.py resume --decision reject
 ```
 
-再打开同一份执行记录，里面没有 `demo-002`，表示拒绝后什么都没做。
+这次进度文件的 `status` 应该是 `cancelled`。再看执行记录，`demo-001` 还在，`demo-002` 没有出现。程序记下了你的拒绝，没有执行第二次模拟发布。
 
 ## 看懂两份文件
 
 | 文件 | 它保存什么 | 不应该放什么 |
 |---|---|---|
 | checkpoint state | task ID、动作、状态、批准结果、schema version | API key、密码、未遮罩的客户资料 |
-| side-effect ledger | 已执行的 idempotency key 与假动作 | 把“写入成功”当成业务 Outcome 已正确 |
+| 执行记录（ledger） | 已执行的操作和对应的 `idempotency_key` | 还在等批准或已拒绝的操作 |
 
-真实系统通常把 state 放进有权限、备份、保留期限与版本控制的数据库或 queue。这个 JSON 示例只教责任边界，不是 production 存储方案。
+这份记录只能证明本地模拟做了什么。真正发邮件时，还要向邮件服务核对结果。正式系统也要为进度文件设置访问权限、备份、保存期限和版本管理。
 
 ## 只改一件事
 
-把 `publish draft` 改成 `send reviewed summary`，做两轮。每一轮都先删掉进度文件，再换新的 key。
+这次把 `publish draft` 改成 `send reviewed summary`，再试两轮。确认上一轮已完成或取消，再按上面的方法删除练习用的进度文件。每轮都换个编号，保留执行记录。
 
-1. 用 `demo-003` start，再 reject。打开 `.cache/safe-execution-ledger.json`，应该没有 `demo-003`。
-2. 用 `demo-004` start，再 approve。这次只多一笔 `demo-004`。
+1. 用 `demo-003` 开始，这次选择拒绝。打开 `.cache/safe-execution-ledger.json`，应该找不到 `demo-003`。
+2. 换成 `demo-004`，这次选择批准。执行记录里应该只多一条 `demo-004`。
 
 ## 成功检查
 
-- [ ] 没有人批准时，ledger 不会出现假动作。
-- [ ] reject 后状态是 `cancelled`，而且没有副作用。
-- [ ] approve 后状态是 `completed`。
-- [ ] 同一个 key resume 两次，ledger 仍只有一笔。
-- [ ] ledger 与 checkpoint 冲突时，程序会修复可证明的完成状态，或停止请人处理；不会把已执行的动作标成 `cancelled`。
-- [ ] JSON 损坏或 key／action 不相符时，程序停止而不是猜测。
+- [ ] 等待批准时，执行记录里还没有这个操作。
+- [ ] 拒绝后，状态变成 `cancelled`，这个操作没有执行。
+- [ ] 批准并执行后，状态变成 `completed`。
+- [ ] 用相同的编号继续运行两次，这个操作仍然只有一条执行记录。
+- [ ] 进度文件还在等批准，执行记录却已有相同编号和操作时，程序会补记 `completed`。这时才拒绝，也无法取消已完成的操作。
+- [ ] JSON 文件损坏，或同一个编号对应不同操作时，程序会停下来。
 
 ## 📚 必读与学习资源
 
@@ -96,21 +98,21 @@ uv run --python 3.11 python starter.py resume --decision reject
 <small>官方文档与链接核查：2026-08-31 UTC。</small>
 
 <details markdown="1">
-<summary>展开：为什么 ledger 要先写，checkpoint 才标成完成？</summary>
+<summary>为什么要先写下执行记录，再把进度标为已完成？</summary>
 
-如果程序在两次写入中间中断，下次 resume 会先在 ledger 找同一个 idempotency key。找到就不重做假动作，只补上 `completed` checkpoint。这是教学用的最小 write-ahead 想法；真实跨服务交易仍要依数据库、queue 或供应商 API 的一致性保证设计。
+如果程序写完执行记录，还没来得及把进度改成 `completed` 就中断，下一次 `resume` 会先核对编号和操作。两者都相符，就只补上完成状态。如果进度显示已完成，执行记录却少了这一条，程序会显示 `STOPPED`。这时先查清楚上次有没有执行，不要直接重试。
 
 </details>
 
 <details markdown="1">
 <summary>展开：常见错误与安全边界</summary>
 
-- 把 approval 写在工具执行后：已经发出或付款，再问人就太晚了。
-- 只有 retry，没有 idempotency key：网络 timeout 后重试可能重复副作用。
-- checkpoint 没有 schema／程序版本：隔天部署新程序，旧 state 可能无法安全读取。
-- 把完整 Prompt、token 或客户资料塞进 state：state 也要做最小化、加密、权限与删除设计。
-- 只看 `status=completed`：仍要用 Outcome Eval 确认外部结果真的正确。
+- 如果先发邮件或付款，事后才问你，即使你拒绝也来不及了。
+- 网络超时后，如果直接重试，没有用同一个编号（`idempotency key`）核对，可能把同一封邮件发两次。
+- 如果进度文件没有记录数据格式和程序版本，更新后可能就无法读取旧文件。
+- 进度文件只需要保存下次继续时会用到的信息。完整提示词、访问令牌（access token）和客户数据都不该放进去。还要规划加密方式、谁能读取，以及何时删除。
+- `status=completed` 只表示程序已完成这一步。还要核对事情是否真的办妥，例如到邮件服务查看这封邮件有没有发出。这就是**结果评测（Outcome Eval）**。
 
 </details>
 
-下一步：回到 [C4 上线四步](../../../stages/07-multi-agent-production.zh-Hans.md#-上线四步eval--observability--approvalrecovery--deploy)，再做 Deploy 练习。
+下一步：做[放进 FastAPI 和 Docker](../05-deploy/README.zh-Hans.md)，或回到 [C4](../../../stages/07-multi-agent-production.zh-Hans.md)。

@@ -27,7 +27,7 @@
 
 - ★★★★★ [Sentence Transformers 官方文件](https://www.sbert.net/)：本機 embedding 的第一手說明與範例。
 - ★★★★★ [OpenAI `text-embedding-3-small` 官方模型頁](https://developers.openai.com/api/docs/models/text-embedding-3-small)：雲端模型、用途與現行價格。
-- ★★★★☆ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：適合讀完本練習後，再看較完整的 embedding 與 RAG 章節。
+- ★★★★☆ [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **8.3 節** 說明文字怎麼轉成向量。你可以對照這題，看看兩句話用詞不同，意思卻很接近時，程式怎麼把它們找出來。
 
 <sub>資料查核：2026-08-30 UTC。</sub>
 
@@ -43,18 +43,12 @@ python starter.py
 
 第一次執行會下載 `sentence-transformers/all-MiniLM-L6-v2`。模型在你的電腦執行，API 費用是 **$0**。
 
+看 `I love programming in Python` 下方的 5 筆結果。`sim=` 後面是相似度，第一句和第五句的意思差在哪裡？
+
 <details markdown="1">
 <summary>雲端版（OpenAI embedding）</summary>
 
-```powershell
-pip install -r requirements.txt
-$env:OPENAI_API_KEY = Read-Host "OpenAI API key"
-python starter_anthropic.py
-```
-
-一行一行執行。macOS／Linux 把第二行換成 `read -s OPENAI_API_KEY && export OPENAI_API_KEY`，貼上金鑰再按 Enter。畫面不會顯示你貼的字，這是正常的。
-
-Anthropic 目前沒有自家的 embedding API；[Anthropic 官方 embedding 指南](https://platform.claude.com/docs/en/build-with-claude/embeddings)以 Voyage AI 為主要示例。這份入門程式用 OpenAI，讓你能跟本機結果做簡單對照。
+這題只用 **OpenAI** 金鑰。雲端版沿用其他練習的檔名 `starter_anthropic.py`。程式會把 100 句範例和查詢句送到 OpenAI。
 
 `text-embedding-3-small` 的費用按輸入 token 計算：
 
@@ -62,11 +56,42 @@ Anthropic 目前沒有自家的 embedding API；[Anthropic 官方 embedding 指�
 費用 = 輸入 token 數 ÷ 1,000,000 × 每百萬 token 價格
 ```
 
-執行前先到官方模型頁確認價格，並為 API 帳戶設定小額使用上限。
+執行前可以到官方模型頁確認單價。
+
+```powershell
+pip install -r requirements.txt
+```
+
+依你用的終端機選一組。看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
+
+**PowerShell**
+
+```powershell
+$env:OPENAI_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'OpenAI API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>macOS／Linux 怎麼用 Bash 設定金鑰？</summary>
+
+用 Mac 的話，可以先輸入 `bash` 再按 Enter，切換到 Bash。
+
+```bash
+read -r -s -p 'OpenAI API key: ' OPENAI_API_KEY && export OPENAI_API_KEY
+```
 
 </details>
 
-**C2 總預算**：五題的本機版全部跑完，API 費用仍是 **$0**（不含下載、磁碟與電費）。選跑雲端版時，費用依 embedding／輸入／輸出 token 實際用量計算；先設小額帳戶上限，成功跑一次就停。
+在同一個終端機視窗執行練習。
+
+```powershell
+python starter_anthropic.py
+```
+
+對照兩份結果的前 5 句，哪些句子換了位置？想了解其他選擇，可以看 [Anthropic 官方 embedding 指南](https://platform.claude.com/docs/en/build-with-claude/embeddings)裡的 Voyage AI 範例。
+
+</details>
+
+**C2 的五個選做練習要花多少錢？** 在自己的電腦上做完五題，模型 API 費用都是 **$0**，但要預留下載時間、硬碟空間和電費。想試雲端版，可以先選一題，看看把文字轉成向量或請模型回答花了多少錢，再決定要不要繼續。
 
 ## ✅ 不下載模型也能驗證
 

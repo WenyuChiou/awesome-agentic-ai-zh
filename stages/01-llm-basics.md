@@ -4,7 +4,9 @@
 
 <a id="stage-1--llm-基礎llm-basics" name="user-content-stage-1--llm-基礎llm-basics"></a>
 
-如果你問 <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> <strong>Meta Muse</strong></a>「東京今天會下雨，出門要帶什麼？」它可能會提醒你帶傘。
+「午餐我記錯了，是 130 元。」助手怎麼知道要把午餐的 120 元換掉？它回答時，能參考你前面列的三筆餐費。
+
+換個例子。如果你問 <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> <strong>Meta Muse</strong></a>「東京今天會下雨，出門要帶什麼？」它可能會提醒你帶傘。
 
 助手回答問題時，靠的是**大型語言模型（Large Language Model，LLM）**。你可以把它想成助手的「大腦」。可是，它怎麼會從「下雨」想到「傘」？
 
@@ -28,7 +30,7 @@
 
 模型產生文字也有點像接話。文字會先分成一小段一小段，每一段叫作**詞元（Token）**。模型根據前面的內容，估計下一個詞元有哪些可能、各有多大機率。系統選出一個，接到原來的文字後面，再繼續選下一個。
 
-**走路線 A，讀到「必修閱讀」前面就好。走路線 B，多看必修閱讀的前兩份。** 接著回答[自我檢查](#自我檢查)的前四題，再去 Stage 2。後面的程式練習給路線 C，建議先做完[第一個](#第一次練習怎麼開始)。
+**用現成的助手（A）**，讀到「必修閱讀」前，試答[自我檢查](#自我檢查)前四題，就能接著讀 Stage 2。**請助手改程式（B）**，再看必修閱讀前兩份。**自己寫程式（C）**，先做[第一個練習](#第一次練習怎麼開始)，C1 會用到。
 
 <a id="三個核心詞" name="user-content-三個核心詞"></a>
 <a id="1-token詞元" name="user-content-1-token詞元"></a>
@@ -38,7 +40,7 @@
 <a id="先認識六個核心詞"></a>
 ## 🧩 先認識六個核心詞
 
-整理餐費時，光看「改成 130 元」，很難知道要改哪一筆。如果前面還有「午餐記錯了」，意思就清楚多了。
+試著開一個新對話，只說「改成 130 元」。少了前面的餐費明細，助手還知道你指的是午餐嗎？
 
 建議先看懂前三個詞。第四個知道意思就好，最後兩個等寫程式時再回來看。
 
@@ -148,6 +150,8 @@
 
 程式透過**應用程式介面（Application Programming Interface，API）** 向模型提問、接收回答。想試寫程式時，選一條路就好。
 
+**只用 App 聊天，也要付 API 費用嗎？** App 內建的聊天功能通常已經包含在你的方案裡。用程式呼叫模型時，才需要看下面的 API 價格。
+
 - 想在自己的電腦上跑，選**本機 Ollama**。免付模型 API 費用。
 - 已經有 Anthropic 的 API 金鑰，可以選**雲端 Anthropic**。先看費率再執行。
 
@@ -167,7 +171,7 @@
 程式練習約需 5–8 小時，可以分一週做完。只要準備你選的那一種。
 
 - **本機版** 裝好 Ollama 並打開它，再到終端機執行 `ollama pull gemma4:e4b` 下載模型。檔案有好幾 GB，先看看硬碟空間夠不夠。如果電腦記憶體不夠，可以試 `gemma4:e2b`，程式裡的型號也要一起換。
-- **雲端版** 在要跑程式的終端機視窗，先設定金鑰。PowerShell 用 `$env:ANTHROPIC_API_KEY = "你的金鑰"`，macOS／Linux 用 `export ANTHROPIC_API_KEY="你的金鑰"`。關掉視窗後要重設。
+- **雲端版** 可以先照[金鑰設定範例](../examples/README.md#cloud-key)設定 `ANTHROPIC_API_KEY`。在同一個終端機視窗執行程式。關掉視窗後要重設。
 - **照設定指南建過 `.env`？** 把練習的程式存在同一個資料夾，指令開頭改成 `uv run --env-file .env` 就好。
 
 別把金鑰貼進對話或寫進程式碼。Python 和套件不用另外裝，`uv` 執行時會準備好。
@@ -198,7 +202,7 @@ uv run --python 3.12 --with openai python practice_1.py
 - 已經有自己的 Python 環境？先執行一次 `python -m pip install openai`，之後執行 `python practice_1.py` 就好。
 - 選雲端版的話，把 `openai` 換成 `anthropic`，檔名換成 `practice_1_anthropic.py`。
 - 練習 2、3、6 的執行方式一樣，換掉檔名就好。
-- 出現錯誤的話，看練習 3 後面的[「卡住了？先看是哪一種」](#-卡住了先看是哪一種)。
+- 出現錯誤時，可以先對照練習 3 後面的[常見錯誤訊息](#-卡住了先看是哪一種)。
 
 **看用量。** 本機的輸入和輸出詞元數寫在 `prompt_tokens`、`completion_tokens`。雲端寫在 `input_tokens`、`output_tokens`。
 
@@ -370,7 +374,7 @@ print(f"input_total={total_in} output_total={total_out}")
 print(f"Estimated USD: {(total_in + 5 * total_out) / 1_000_000:.6f}")
 ```
 
-按 [Haiku 4.5 標準費率](https://platform.claude.com/docs/en/about-claude/pricing)試算，每百萬詞元輸入 US$1、輸出 US$5。最後兩行是兩種語言合計的用量和費用。
+這一題用 Haiku 4.5，和練習 1 的 5.5 不同。換模型時，記得更新計費公式裡的單價。按 [Haiku 4.5 標準費率](https://platform.claude.com/docs/en/about-claude/pricing)試算，每百萬詞元輸入 US$1、輸出 US$5。最後兩行是兩種語言合計的用量和費用。
 
 <small>費率查核 · 2026-12-18 UTC</small>
 
@@ -478,7 +482,9 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 
 </details>
 
-## 🙋 卡住了？先看是哪一種
+<a id="-卡住了先看是哪一種"></a>
+
+## 🙋 連線、回答或費用有問題？
 
 - **連不上（`Connection error`、`Connection refused`）**　先確認 Ollama 已啟動，再看 `base_url` 的連接埠是不是 `11434`。還沒啟動可以執行 `ollama serve`。
 - **找不到模型**　執行 `ollama list`，看看電腦裡有哪些型號。少了這章的預設模型，就執行 `ollama pull gemma4:e4b`。
@@ -573,7 +579,7 @@ print(f"\n✅ 練習 3 通過（Anthropic）— 已計算本次成本；跨模�
 
 ## 🧪 選做練習 4–6
 
-還想多練一點嗎？下面三題選你用得到的就好。出現錯誤的話，一樣看[「卡住了？先看是哪一種」](#-卡住了先看是哪一種)。
+想多練一點？可以從下面三題挑一題。如果程式跑不起來，也可以查[常見錯誤訊息](#-卡住了先看是哪一種)。
 
 練習 4、5 會用到專案裡的檔案。還沒有的話，到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 選 **Code → Download ZIP** 並解壓縮。
 
@@ -1069,7 +1075,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">價格或授權</th><td>TypeSafe direct 每百萬輸入 token US$0.042，輸出不計費。Cloudflare route 以該平台價格為準。</td></tr>
-    <tr><td>只有 Jev 1.16 享限時優惠。至 2026-12-31 UTC 為 US$0.021，2027-01-01 UTC 起為 US$0.042。</td></tr>
+    <tr><td>Jev 1.16 每百萬輸入 token 優惠價 US$0.021，至 2026-12-31 UTC 止。2027-01-01 UTC 起恢復 US$0.042，輸出仍免費。</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">適合做什麼</th><td>例如把來信分成退貨、換貨或其他，再分給對應的人（routing）。也能照評分表（rubric）打分，標出需要人工複查的信（guardrail）。</td></tr>
@@ -1351,30 +1357,28 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 <table data-model-family="Hunyuan" align="center">
   <thead><tr><th scope="col">欄位</th><th scope="col">內容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">目前推薦型號</th><td>Hy4 · <code>hy4</code></td></tr>
-    <tr><td>Hy4 Flash · <code>hy4-flash</code></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">目前推薦型號</th><td>Hy4 · <code>hy4</code></td></tr>
+    <tr><td>Hy4.1 Flash · <code>hy4-flash</code></td></tr>
     <tr><td>Hy3 · <code>hy3</code></td></tr>
-    <tr><td>Hy4.1 Flash · 可下載權重</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">狀態</th><td>Hy4、Hy4 Flash 和 Hy3 可透過騰訊 TokenHub 使用。</td></tr>
-    <tr><td>Hy4.1 Flash 在 2026-12-22 釋出權重，可以讀文字和圖片。想用 API 呼叫，先查 TokenHub 模型列表有沒有它。</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">狀態</th><td>Hy4、Hy4.1 Flash 和 Hy3 可透過騰訊 TokenHub 使用。</td></tr>
+    <tr><td>Hy4.1 Flash 可以讀文字和圖片。想在自己的設備上跑，也可以下載 2026-12-22 釋出的權重。</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Context</th><td>Hy4 / Hy4 Flash · 1M（輸入 960K，輸出 64K）</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Context</th><td>Hy4 / Hy4.1 Flash · 1M（輸入 960K，輸出 64K）</td></tr>
     <tr><td>Hy3 · 256K</td></tr>
-    <tr><td>Hy4.1 Flash · 1M</td></tr>
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">價格或授權</th><td>廣州區牌價，每百萬 token 人民幣（CNY）。依序是輸入、快取命中和輸出。</td></tr>
     <tr><td>Hy4 · 6/0.30/18</td></tr>
     <tr><td>只有 Hy4 享 50% 折扣。至 2026-12-31 23:59:59（北京時間）止，之後恢復牌價。</td></tr>
-    <tr><td>Hy4 Flash · 0.50/0.02/2</td></tr>
+    <tr><td>Hy4.1 Flash · 0.50/0.02/2</td></tr>
     <tr><td>Hy3 · 1/0.25/4</td></tr>
     <tr><td>Hy4.1 Flash 權重 · Tencent Hy License 1.0</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">適合做什麼</th><td>從圖片擷取欄位時，用同一張圖比較 Hy4 和 Hy4 Flash 的結果。</td></tr>
+    <tr><th scope="row">適合做什麼</th><td>從圖片擷取欄位時，用同一張圖比較 Hy4 和 Hy4.1 Flash 的結果。</td></tr>
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">限制</th><td>舊版 <code>hy4-preview</code> 已於 2026-12-07 下線，<code>hy3-preview</code> 已於 2026-08-31 下線。</td></tr>
@@ -1385,7 +1389,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
   </tbody>
 </table>
 
-<small>查核日期 · 2026-12-20 UTC · Hy4.1 Flash 2026-12-26 UTC</small>
+<small>查核日期 · 2026-12-20 UTC · Hy4.1 Flash 模型卡 2026-12-26 UTC · TokenHub API 2026-12-28 UTC</small>
 
 </details>
 

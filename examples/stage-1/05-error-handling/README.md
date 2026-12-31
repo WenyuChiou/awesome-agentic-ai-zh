@@ -27,29 +27,58 @@
 
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
-```bash
+`starter.py` 會先試著連到一個沒人回應的連接埠。看到 `APIConnectionError` 是預期結果。接著，程式會連到 Ollama，請模型回一個表情符號。這次有收到回覆嗎？
+
+```powershell
 pip install -r requirements.txt
 python test.py
 ollama pull gemma4:e4b
 python starter.py
 ```
 
-**單次與整章預算**　每次和整章都是 $0。本機版可以看到連不上 Ollama 和內容太長時的反應。
+**預算**　程式最後會把一段很長的文字交給 Ollama，看看它怎麼處理。這一章如果只用本機的 Ollama，模型 API 費用是 US$0，仍會用到電腦資源和電力。如果也試了雲端版，整章的費用要把各家的請求和重試都算進去。
 
 用 `uv` 裝 Python 的話，跳過 `pip` 那行，把 `python` 都換成 `uv run --python 3.12 --with-requirements requirements.txt python`。
 
 <a id="path-banthropic想看真實-cloud-錯誤"></a>
 ### 雲端版（Anthropic，看真的出錯時的樣子）
 
-```bash
+雲端版先故意用錯誤的金鑰。看到 `AuthenticationError` 後，程式才會用你設定的金鑰請模型回一個表情符號。最後再測試過長的輸入。
+
+**預算**　情境 2 會請 `claude-haiku-4-5` 回一個表情符號。[Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) 的[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)是每百萬個輸入 token 1 美元、每百萬個輸出 token 5 美元。
+
+假設這次輸入 100 個 token、輸出 30 個，費用約為 `(100 × 1 + 30 × 5) ÷ 1,000,000 = US$0.00025`。同樣用量跑兩次約 US$0.0005。這只算情境 2。整次練習的費用，要把每一筆收費加起來，重試時產生的費用也算。
+
+<small>模型 ID 與標準費率核對 · 2026-12-29 UTC</small>
+
+```powershell
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=sk-ant-...
-python starter_anthropic.py
 ```
 
-用 PowerShell 的話，金鑰改成這樣設：`$env:ANTHROPIC_API_KEY = "sk-ant-..."`。
+依你用的終端機選一組。看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
 
-**單次與整章預算**　只有情境 2 會產生回答，用 `claude-haiku-4-5` 每次不到 $0.0005。先跑 1–2 次就好，整章不到 $0.001。
+**PowerShell**
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>macOS／Linux 怎麼用 Bash 設定金鑰？</summary>
+
+用 Mac 的話，可以先輸入 `bash` 再按 Enter，切換到 Bash。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+</details>
+
+在同一個終端機視窗執行練習。
+
+```powershell
+python starter_anthropic.py
+```
 
 本機版會印出類似這樣的結果：
 
@@ -70,7 +99,7 @@ python starter_anthropic.py
 <a id="不花錢驗證程式邏輯不需真的斷網"></a>
 ## 不花錢測試（不用真的斷網）
 
-```bash
+```powershell
 python test.py            # 測本機版
 python test_anthropic.py  # 測雲端版
 ```

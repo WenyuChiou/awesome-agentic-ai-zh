@@ -9,7 +9,7 @@
 <a id="使用场景开发场景-ai-怎么帮"></a>
 ## 📌 这条路帮你做什么
 
-新同事照着项目的说明文件 `README.md` 安装，读到一半就卡住了。你可以请程序开发助手找出容易让人误会的地方。这次只改一句，看看改完有没有更清楚，也检查命令有没有被改动。
+新同事读到项目说明文件 `README.md` 里的安装步骤，问你“这一步做完，接下来呢？”你可以请编程助手找出没说清楚的地方。试着只改一句，让同事知道下一步怎么做，并确认命令都没变。
 
 <a id="choose-your-route"></a>
 ### 接下来走哪一条？
@@ -20,16 +20,16 @@
 
 | 你想做的事 | 走哪一条 | 从这里开始 |
 |:---|:---|:---|
-| 请助手改程序、修错、写测试 | **路线 B** | [B1 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md) |
-| 让助手照团队的规则做事 | **路线 B** | [B3 存规则](../tracks/cli/A2-cli-workflow.zh-Hans.md)，再到 [B、C 共用](../stages/harness-and-loop.zh-Hans.md) |
+| 请助手改程序、修错、写测试 | **路线 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.zh-Hans.md) |
+| 让助手照团队的规则做事 | **路线 B** | [B2 存规则](../tracks/cli/A2-cli-workflow.zh-Hans.md)，再到 [B、C 共用](../stages/harness-and-loop.zh-Hans.md) |
 | 自己写一个 Agent 给别人用 | **路线 C** | [C1 工具与循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md) |
-| 只想先写好消息和文件 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |
+| 只想先写好消息和文件 | **路线 A** | [A1 交代事情](../tracks/personal/A1-read-messages.zh-Hans.md) |
 
 </div>
 
-第一次用 AI 助手？三条路都建议先读[共用基础 Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，约一周。
+第一次用 AI 助手？读完 [Stage 0](../stages/00-foundations.zh-Hans.md)，就能先试路线 A。走路线 B、C，建议先读完[共用基础 Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，约一周。
 
-已经天天在用 Coding Agent？直接看[加一道检查](../stages/harness-and-loop.zh-Hans.md#harness)和 [B5 的完整流程](../tracks/cli/A3-cli-production.zh-Hans.md)。
+已经天天在用 Coding Agent？直接看[加一道检查](../stages/harness-and-loop.zh-Hans.md#harness)和 [B5 的结果核对方法](../tracks/cli/A3-cli-production.zh-Hans.md)。
 
 ## 🎯 学习目标
 
@@ -59,7 +59,7 @@
 | 名称 | 核心身份 | 白话说法 |
 |:---|:---|:---|
 | OpenCode | Coding Agent／Harness | 在代码项目中读取、修改并测试 |
-| Pi | Coding Agent／Harness | 从小核心加入 extensions、skills 或 RPC |
+| Pi | Coding Agent／Harness | 先用基本功能，再按需添加扩展 |
 | OpenRouter | API Router | 把模型请求发送给 Provider；不会修改 repo |
 | Ollama | Local Model Runtime | 在本机运行模型和 API；本身不是 Coding Agent |
 
@@ -72,9 +72,11 @@
 <a id="first-exercise"></a>
 ## 🛠 第一个练习：完成一次可回滚的小改
 
-**手边没有项目或助手？** 先装 [Git](https://git-scm.com/install/)，在新文件夹写一份 `README.md`，放两三句安装说明。再依次运行 `git init`、`git add README.md`、`git commit -m "Start"`。看到 `Author identity unknown`，先[设置作者名称](../resources/first-python.zh-Hans.md#first-commit-author)。助手可以从[下面的表](#推荐工具)挑一个。
+**没有练习项目？** 可以先安装 [Git](https://git-scm.com/install/)，在新文件夹里创建 `README.md`，写两三句安装说明。接着在这个文件夹里依次运行 `git init`、`git add README.md`、`git commit -m "Start"`。如果出现 `Author identity unknown`，可以先[设置作者姓名和邮箱](../resources/first-python.zh-Hans.md#first-commit-author)，再运行一次 `git commit -m "Start"`。
 
-找一个练习用的 Git 项目，确认 `README.md` 已经纳入版本管理。在项目文件夹里运行 `git status --short`。如果列出任何文件，先换一份干净的练习项目。再把这段贴给助手。
+选一个已用 Git 管理 `README.md` 的练习项目。在项目文件夹里运行 `git status --short`。如果列出任何文件，先换一份干净的练习项目。
+
+从[下表](#推荐工具)挑一个助手。按 [B1 的方法](../tracks/cli/A1-cli-intro.zh-Hans.md#permission-modes)只打开这个文件夹，设为只读，再粘贴这段。
 
 ```text
 先只读 README.md。
@@ -91,7 +93,7 @@
 或 deploy。
 ```
 
-先由人工检查助手的**修改计划**（read-only plan）。觉得改法合适，再回复“同意，只改刚才那一句”。改完后，自己运行这三行。
+**人工确认。** 先看助手的**修改计划**（read-only plan）。同意的话，允许编辑后回复“好，只改刚才那一句”。想保留只读模式，也可以自己改。改完后，自己运行这三行。
 
 ```powershell
 git status --short
@@ -171,7 +173,7 @@ git diff --check
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="资源表（分类、用途与限制）">
 <table align="center"><thead><tr><th scope="col">分类</th><th scope="col">项目／文档</th><th scope="col">评分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
 <tbody><tr><th scope="rowgroup" rowspan="5" align="center" valign="middle" width="80">官方／商业 Coding Agents</th><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://code.claude.com/docs/en/overview">Claude Code</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> coding agent</div><div data-field="surface"><strong>主要 Surface：</strong> CLI／IDE／desktop／cloud</div><div data-field="use">学习 permission、sandbox、project rules 与完整 workflow</div></td><td><div data-field="status">商业；保留 permission prompt，从小 repo 开始</div></td></tr><tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/openai/codex">codex</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> coding agent</div><div data-field="surface"><strong>主要 Surface：</strong> app／CLI／IDE／cloud</div><div data-field="use">比较本机与远端的工作方式</div></td><td><div data-field="status">活跃；repo 代码为 Apache-2.0，app／cloud 依服务条款；不要关闭必要 Approval 或扩大 workspace 权限</div></td></tr><tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github">GitHub Copilot</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> coding agent／code assistant</div><div data-field="surface"><strong>主要 Surface：</strong> GitHub／IDE／CLI／app</div><div data-field="use">从 IDE 协作走到 issue、branch 与 PR</div></td><td><div data-field="status">商业；云端和编辑器里的权限不同，产出仍需人工 review</div></td></tr><tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://docs.grok.com/build">Grok Build（原 Cursor）</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> coding agent + AI editor</div><div data-field="surface"><strong>主要 Surface：</strong> IDE／CLI／cloud／SDK</div><div data-field="use">比较 editor、background agent 与其他 Surface</div></td><td><div data-field="status">商业；分别确认各 Surface 的权限与数据边界</div></td></tr><tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://antigravity.google/docs/getting-started/">Google Antigravity</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> coding agent</div><div data-field="surface"><strong>主要 Surface：</strong> app／IDE／CLI／cloud</div><div data-field="use">先看计划再改文件，也能让多个助手分工</div></td><td><div data-field="status">商业；CLI 和云端版默认可能不问就改文件，先查权限设置</div></td></tr></tbody>
-<tbody><tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="80">开源 Coding Agents／Harnesses</th><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/anomalyco/opencode">opencode</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> coding agent／harness</div><div data-field="surface"><strong>主要 Surface：</strong> terminal／desktop</div><div data-field="use">切换 Provider 或兼容 endpoint</div></td><td><div data-field="status">活跃；MIT；<code>AGENTS.md</code> 优先，缺少时才用 <code>CLAUDE.md</code></div></td></tr><tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/pi.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/earendil-works/pi">pi</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> coding agent／harness</div><div data-field="surface"><strong>主要 Surface：</strong> terminal／SDK／RPC</div><div data-field="use">从小核心加入 extensions、skills 与自定义流程</div></td><td><div data-field="status">活跃；MIT；没有内置 sandbox，需自行隔离</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/Aider-AI/aider">aider</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> coding agent／pair programmer</div><div data-field="surface"><strong>主要 Surface：</strong> CLI</div><div data-field="use">用 Git diff、commit 与 undo 管理小改</div></td><td><div data-field="status">可用，更新较慢。Apache-2.0。自动提交时仍要保留 Git hook 和人工审核</div></td></tr><tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/goose.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/aaif-goose/goose">goose</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> coding／general agent</div><div data-field="surface"><strong>主要 Surface：</strong> CLI／desktop／API</div><div data-field="use">连接 Providers、MCP 与 extensions</div></td><td><div data-field="status">活跃；Apache-2.0；先从低权限 extension 开始</div></td></tr><tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/cline.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/cline/cline">cline</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> coding agent</div><div data-field="surface"><strong>主要 Surface：</strong> IDE／CLI／SDK</div><div data-field="use">逐步批准工具、文件与 browser 操作</div></td><td><div data-field="status">活跃；Apache-2.0；IDE Surface 不是安全保证</div></td></tr><tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/openhands.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/OpenHands/OpenHands">OpenHands</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> software-development agent platform</div><div data-field="surface"><strong>主要 Surface：</strong> web／CLI／SDK／cloud</div><div data-field="use">在隔离环境中处理较完整的 issue</div></td><td><div data-field="status">活跃；MIT；任务越大越需要 checkpoint 与人工 review</div></td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="80">开源 Coding Agents／Harnesses</th><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/anomalyco/opencode">opencode</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> coding agent／harness</div><div data-field="surface"><strong>主要 Surface：</strong> terminal／desktop</div><div data-field="use">切换 Provider 或兼容 endpoint</div></td><td><div data-field="status">活跃；MIT；<code>AGENTS.md</code> 优先，缺少时才用 <code>CLAUDE.md</code></div></td></tr><tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/pi.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/earendil-works/pi">pi</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> coding agent／harness</div><div data-field="surface"><strong>主要 Surface：</strong> terminal／SDK／RPC</div><div data-field="use">按需添加扩展（extensions）、技能（skills）和自定义流程</div></td><td><div data-field="status">活跃；MIT；没有内置 sandbox，需自行隔离</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/Aider-AI/aider">aider</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> coding agent／pair programmer</div><div data-field="surface"><strong>主要 Surface：</strong> CLI</div><div data-field="use">用 Git diff、commit 与 undo 管理小改</div></td><td><div data-field="status">可用，更新较慢。Apache-2.0。自动提交时仍要保留 Git hook 和人工审核</div></td></tr><tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/goose.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/aaif-goose/goose">goose</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> coding／general agent</div><div data-field="surface"><strong>主要 Surface：</strong> CLI／desktop／API</div><div data-field="use">连接 Providers、MCP 与 extensions</div></td><td><div data-field="status">活跃；Apache-2.0；先从低权限 extension 开始</div></td></tr><tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/cline.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/cline/cline">cline</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> coding agent</div><div data-field="surface"><strong>主要 Surface：</strong> IDE／CLI／SDK</div><div data-field="use">逐步批准工具、文件与 browser 操作</div></td><td><div data-field="status">活跃；Apache-2.0；IDE Surface 不是安全保证</div></td></tr><tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/openhands.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/OpenHands/OpenHands">OpenHands</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> software-development agent platform</div><div data-field="surface"><strong>主要 Surface：</strong> web／CLI／SDK／cloud</div><div data-field="use">在隔离环境中处理较完整的 issue</div></td><td><div data-field="status">活跃；MIT；任务越大越需要 checkpoint 与人工 review</div></td></tr></tbody>
 <tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Workflow 支持</th><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> workflow collection</div><div data-field="surface"><strong>主要 Surface：</strong> agent plugin／skills</div><div data-field="use">参考 planning、TDD、debug 与 review 流程</div></td><td><div data-field="status">活跃；MIT；模板要配合你项目自己的检查关卡</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/yamadashy/repomix">repomix</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> repo context packer</div><div data-field="surface"><strong>主要 Surface：</strong> CLI／MCP</div><div data-field="use">整理一次性的 codebase context</div></td><td><div data-field="status">活跃；MIT；输出前排除 secrets 与不必要文件</div></td></tr></tbody>
 <tbody><tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">维护／历史</th><td><div data-field="entry"><strong><a href="https://github.com/continuedev/continue">continue</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身份：</strong> coding agent</div><div data-field="surface"><strong>主要 Surface：</strong> CLI／VS Code／JetBrains</div><div data-field="use">阅读开源 editor-agent 集成的历史设计</div></td><td><div data-field="status">read-only；Apache-2.0；官方 2.0.0 是最后版本，不再积极维护</div></td></tr></tbody></table>
 </div>
@@ -187,24 +189,24 @@ git diff --check
 
 <a id="pr-review"></a>**PR review**
 
-把助手的意见当作候选 finding；要求文件、行为、复现方式与建议 Test。没有证据的猜测不能直接阻挡。
+助手说有问题时，可以请它指出问题在哪个文件、哪里不符合预期、怎么复现，以及该补哪个测试。还没查到证据，先别只凭猜测挡下 PR。
 
 <a id="ci"></a>**CI**
 
-CI agent 使用只读 token、最小 repo 权限与固定输入。Issue、PR 或网页文字不能直接变成可执行命令。发布、merge 与 secrets 保留额外批准。
+让助手参与自动检查（CI）时，建议固定输入，使用只读令牌（token），只开放必要的项目权限。Issue、PR 和网页上的文字都当作数据，不能直接当命令执行。发布、合并或使用机密数据都要另外批准。
 
 <a id="批量重构"></a>**批量重构**
 
-先建立基准测试，再按模块分批。每批都有 checkpoint、Diff 与 Rollback；不要因为工具能改很多文件，就一次交出整个 repo。
+可以先运行测试，记下原来的结果。接着一次改一个模块，每改完一批就看差异（Diff）、保存进度（Checkpoint），再确认能回到上一版（Rollback）。
 </details>
 
 ## 🙋 时间、费用与常见问题
 
 <details markdown="1"><summary>⏱ 时间、环境、费用与 secret 边界</summary>
 
-第一个练习约需 20–40 分钟。使用可丢弃 repo 或新 branch，先看 `git status`，不要让助手覆盖同事或其他工具正在修改的文件。
+第一个练习约需 20–40 分钟。可以用练习项目或新分支。先看 `git status`，避免覆盖同事或其他工具正在修改的文件。
 
-- API key 放环境变量或工具支持的 secret store，不贴进 prompt、README 或 commit。
+- API 密钥可以保存在环境变量或工具提供的安全存储空间里。提示词、README 和 Git 提交记录里都不该出现密钥。
 - 先关闭不需要的网络、外部目录与 shell 权限。
 - 费用随 Model、Provider、输入量和重试次数变化；不要保存固定的单次价格猜测。
 - 沙箱（Sandbox）可以限制程序能读写哪些文件。再检查它能连接哪些服务、能用谁的账号和凭证，以及哪些操作要等人批准。
@@ -240,8 +242,8 @@ CI agent 使用只读 token、最小 repo 权限与固定输入。Issue、PR 或
 
 **下一站，挑一个。**
 
-- 每次都要重讲规则：到 [B3](../tracks/cli/A2-cli-workflow.zh-Hans.md) 存规则、做 Skill。
-- 想接数据库或文件：到 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md)，先练只读的连接。
+- 每次都要重讲规则：到 [B2](../tracks/cli/A2-cli-workflow.zh-Hans.md) 存规则、做 Skill。
+- 想接数据库或文件：到 [B3](../stages/05-claude-code-ecosystem.zh-Hans.md)，先练只读的连接。
 - 怕它改坏却没人发现：到 [B、C 共用](../stages/harness-and-loop.zh-Hans.md#harness)，加存档前检查，再[请另一个助手挑错](../stages/review-and-trim.zh-Hans.md#review)。
 - 自己做的 Agent 要给别人用：到 [C4](../stages/07-multi-agent-production.zh-Hans.md) 做评测、记录和恢复。
 - 还在挑工具：看 [CLI 助手指南](../resources/cli-agents-guide.zh-Hans.md)。

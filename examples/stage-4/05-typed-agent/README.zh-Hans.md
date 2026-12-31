@@ -4,12 +4,12 @@
 
 # 练习 5：答案格式不对，就挡下来（Pydantic AI）
 
-对应 [C3 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 5。
+这是 [C3 — 排流程](../../../stages/04-agent-frameworks.zh-Hans.md) 的选做练习。
 > 🎓 在项目的 `examples/stage-4/05-typed-agent` 文件夹打开终端，按下面的命令装好依赖包，先运行离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看模型怎么回答，再启动本地模型。[怎么用这份教材](../../../docs/HOW_TO_USE.zh-Hans.md)
 
 > 📚 **想学得更深？** 这里只示范重点。想看分章节的教材，可以接着读：
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**想看另一个例子，读第六章的 6.3 节：AgentScope 的狼人杀规定每个角色按固定格式回答**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **6.3 节** 用 AgentScope 做了一个狼人杀游戏。你可以看看程序怎么规定每个角色要用什么格式回答。
 > - [Pydantic AI 官方文档](https://ai.pydantic.dev/) + [Instructor library](https://github.com/567-labs/instructor)（另一个让模型按格式回答的库）
 > - 更多教材看 [C3 精选 Projects](../../../stages/04-agent-frameworks.zh-Hans.md#-精选-projects)
 
@@ -25,12 +25,12 @@ class AnswerWithConfidence(BaseModel):
     sources: list[str]
 ```
 
-Pydantic AI 把**格式检查**（schema validation）写进程序里。模型没按格式回答，就挡下来，或请它重答。它只检查格式，**不能证明答案内容是真的**。
+Pydantic AI 会做 **格式检查**（schema validation）。`test.py` 里有一题把 `confidence` 填成 `1.1`，超过上限 1，程序就会拦下来。要是填 `0.9`，却把台北写成另一个城市呢？**格式可以通过，城市名称还得自己核对。**
 
 <a id="怎么跑--两条路径"></a>
 ## 怎么跑 — 两种版本
 
-> ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 不要把这题的 Pydantic 需求与 CrewAI 练习混装。
+> ⚠️ **每个练习都需要单独的 Python 3.11 虚拟环境（`.venv`）。** 不同框架可能需要不同版本的依赖包。请只安装这道题的 `requirements.txt`，不要合并其他练习的依赖清单。
 
 <a id="path-a默认本机免费"></a>
 ### 本地版（默认、免费）
@@ -45,17 +45,26 @@ ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter.py
 ```
 
-预算：模型 API 是 **$0**；本机硬件、电力与重试时间仍有成本。
+**C3 的费用**　在本地做这一道题或做完全部五道题，模型 API 费用都是 **$0**。如果程序需要重试，你会多等一会儿，电脑也会多耗一些电。
 
 <a id="path-banthropic比较云端结果"></a>
 ### 云端版（Anthropic、拿来比较）
 
+如果改用云端版，这道题默认用的是 `claude-haiku-4-5-20251001`。按[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，每百万个输入 token 收 1 美元，每百万个输出 token 收 5 美元。假设一次输入 2,000 个 token、输出 1,000 个，这次约花 `(2,000 × 1 + 1,000 × 5) ÷ 1,000,000 = US$0.007`。
+
+回答的格式不符合要求时，程序可能再问一次。第一次试这道题，可以先预留 **US$0.05**，实际费用取决于用量。想算这一章花了多少钱，可以把五道题的云端费用加起来，重试也要算进去。
+
+<small>模型与费率核查 · 2026-12-29 UTC</small>
+
+**PowerShell** 看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
+
 ```powershell
-$env:ANTHROPIC_API_KEY="sk-ant-..."
-.\.venv\Scripts\python.exe starter_anthropic.py
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-默认固定型号：`claude-haiku-4-5-20251001`。一次请求用 2,000 个输入、1,000 个输出 tokens，费用是 `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。格式不对可能重试，所以先把供应商的花费上限设为 **$0.05**。
+```powershell
+.\.venv\Scripts\python.exe starter_anthropic.py
+```
 
 <details markdown="1">
 <summary>macOS／Linux 命令与核查信息</summary>
@@ -66,15 +75,21 @@ uv venv --python 3.11 --seed .venv
 ./.venv/bin/python test.py
 ollama pull qwen2.5:3b
 ./.venv/bin/python starter.py
+```
 
-# 只有想比较 Claude 时才需要下面两行
-export ANTHROPIC_API_KEY="sk-ant-..."
+如果用 Mac，可以先输入 `bash` 再按 Enter，切换到 Bash。 想换成 Claude 试试，可以在 Bash 依次运行下面两行。看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 ./.venv/bin/python starter_anthropic.py
 ```
 
 官方来源：[Pydantic AI output](https://ai.pydantic.dev/output/)｜[Pydantic AI testing](https://ai.pydantic.dev/testing/)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>依赖包、模型型号、价格与官方链接查核：2026-08-28 UTC。</small>
+<small>依赖包与官方链接查核：2026-08-28 UTC。</small>
 </details>
 
 ## 不花钱验证程序逻辑
@@ -90,10 +105,10 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 ## 为什么要规定答案的格式
 
 ```
-C1 练习 6：格式写在工具规格里，给模型看
+C1 的工具说明练习：格式写在工具规格里，给模型看
     模型看得到，但不一定照做
 
-C3 练习 5：格式写在程序里，由程序检查
+这一题：格式写在程序里，由程序检查
     没按格式 → 挡下来 → 请模型重答
     最后收到的答案，格式都合格
     内容对不对，还是要另外查
@@ -108,7 +123,7 @@ C3 练习 5：格式写在程序里，由程序检查
 | 超出范围（`confidence=1.5`） | 后面的程序拿到错的数字 | 挡下来，再试一次 |
 | 多了字段 | 看你的程序怎么读 | 看 Pydantic 的格式怎么设置 |
 
-**什么时候用**：后面的程序要读固定字段时，就规定格式。C1 练习 6 教你怎么写规格，这一题让程序按规格检查。内容是不是真的，还是要查证。
+**什么时候用**：后面的程序要读固定字段时，就规定格式。C1 的工具说明练习教你怎么写规格，这一题让程序按规格检查。内容是不是真的，还是要查证。
 
 ## Pydantic AI 核心观念
 
@@ -125,7 +140,7 @@ result = agent.run_sync(question)
 answer: AnswerWithConfidence = result.output # 已经通过检查
 ```
 
-**重点**：框架会把格式告诉模型，收到答案就检查，不合格就按设置重试。重试成功只代表格式对了。
+**重试成功，答案就一定对吗？** 框架会把格式告诉模型，收到答案后检查格式，必要时按设置重试。通过格式检查，还是不能证明答案正确。
 
 <a id="field-constraints"></a>
 ### 规定数字的范围（`Field`）
@@ -140,17 +155,19 @@ confidence: float = Field(ge=0.0, le=1.0, description="...")
 ### 格式不对就重试（`retries`）
 
 ```python
-Agent(..., retries=3) # 默认是 1，可以调
+Agent(..., retries=2) # 第一次回答后，最多再试 2 次
 ```
 
-格式不对时，Pydantic AI 会把错误消息交回给模型，请它重答。
+格式不对时，Pydantic AI 会把错误消息交回模型，请它重答。两个版本都用 `starter.py` 里的 `build_agent()`。想多给一次机会，可以把 `retries=2` 改成 `retries=3`。
 
 <a id="两个-path-观察重点"></a>
 ## 两种版本的观察重点
 
+示例只打印最后的答案。要比较第一次回答就符合格式的比例和实际重试次数，还需要另外记录每次请求。
+
 | 看什么 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
-| 第一次就按格式回答 | 用同一组题目测 | 用同一组题目测 |
+| 第一次回答就符合格式 | 用同一组题目测 | 用同一组题目测 |
 | 重试了几次 | 记下实际次数 | 记下实际次数 |
 | 信心分数在 0–1 之间 | Pydantic 会检查 | Pydantic 会检查 |
 | 来源是一份清单 | Pydantic 会检查 | Pydantic 会检查 |

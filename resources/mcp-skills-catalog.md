@@ -10,15 +10,15 @@
 2. 先看官方代管的服務或參考範例，再查誰在維護、授權怎麼規定，以及工具需要哪些權限。
 3. 先用測試資料，只開放必要的讀取權限（read-only）。要寫入、傳送或刪除資料時，必須先讓人核准。
 
-完整安裝與測試放在 [B4](../stages/05-claude-code-ecosystem.md)；這一頁只幫你找到候選項目。
+想看助手怎麼照著技能整理下週的訊息，請看 [A3](../tracks/personal/A3-save-the-method.md)。想練習接上工具，請看 [B3 的示範](../stages/05-claude-code-ecosystem.md)。選好專案後，請依該專案的說明安裝和測試。
 
 ## 🧩 先分清五個詞
 
-- **MCP Server**：把資料或動作變成 MCP 工具的程式或 hosted service。
-- **Skill**：可重複使用的指令、腳本、範本與參考資料；不同 host 的載入方式可能不同。
-- **Plugin**：某個 host 的安裝包，可以一起帶入 Skill、指令、hook 或 MCP 設定；不是 MCP 規格本身。
-- **Remote MCP**：由服務商運行的 MCP Server。通常用 OAuth 登入，不需要你在本機啟動程式。
-- **Permission Boundary（權限邊界）**：Agent 真正能讀、寫、傳送或刪除的範圍。工具能做，不代表每次都應該做。
+- **MCP Server** 是讓助手透過 MCP 讀取資料或使用工具的程式，可以在自己的電腦上執行，也可以由別人代管。
+- 一份 **Skill**（技能）列出助手可以重複使用的步驟，還能附上腳本、範本和參考資料。不同助手讀取技能的方式可能不同。
+- **Plugin**（外掛）能一次加入技能、指令、自動觸發的動作（hook）或 MCP 設定。外掛的格式由各個助手決定，MCP 規格沒有統一規定。
+- **Remote MCP** 指的是由服務商代管的 MCP Server。通常用 OAuth 登入，你不必在自己的電腦上啟動伺服器。
+- **Permission Boundary（權限邊界）** 決定助手能讀取、寫入、傳送或刪除哪些資料。每次執行前，還是要確認這次操作是否合適。
 
 ## 📚 五個安全起點
 
@@ -425,7 +425,7 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 **教什麼**：GitHub 官方 MCP——issue / PR / repo / Actions / Codespaces 操作。
 **適合誰**：需要查 repository、整理 issue 或協助 PR review 的 GitHub 使用者。
-**備註**：優先使用 OAuth 或最小權限 token；建立 issue、修改 PR 與觸發 workflow 前保留人工核准。想先練習接 MCP，可以從[路線 B 的 B4](../stages/05-claude-code-ecosystem.md) 開始。
+**備註**：優先使用 OAuth 或最小權限 token；建立 issue、修改 PR 與觸發 workflow 前保留人工核准。想先練習接 MCP，可以從[路線 B 的 B3](../stages/05-claude-code-ecosystem.md) 開始。
 
 ### [sooperset/mcp-atlassian](https://github.com/sooperset/mcp-atlassian) ⭐⭐⭐⭐⭐
 
@@ -1322,7 +1322,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 **教什麼**：用一組研究 Skills 涵蓋文獻分流、研究設計、project context、論文撰寫與 multi-AI delegation，並以 marketplace 方式提供。
 **適合誰**：研究生 / 博後想一次取得「研究全流程」skill set。
-**備註**：marketplace 形式，跟 B4 的 5.4 教的 plugin/marketplace 概念對位。
+**備註**：marketplace 形式，跟 B3 的 5.4 教的 plugin/marketplace 概念對位。
 
 ### [WenyuChiou/academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills) ⭐⭐⭐
 
@@ -1590,7 +1590,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 </div>
 
-**教什麼**：給自動化 agent 用的沙箱化執行環境，用宣告式政策管住檔案、網路與行程；Claude Code 與 Codex 不改任何程式碼就能跑在裡面（OpenClaw 要另外透過下面那則 NemoClaw）。
+**教什麼**　在隔離的環境（沙箱）裡執行指令。可以用規則限制助手讀寫哪些檔案、連上哪些網路、執行哪些程式。以 [OpenShell 的支援清單](https://docs.nvidia.com/openshell/v0.0.116/about/supported-agents)為例，Claude Code 和 Codex 需要的設定不同。用 Codex 時，還得指定可以連到的 OpenAI 服務和可以執行的程式路徑。
 **適合誰**：要讓 agent 真的能執行指令、但不想把整台機器交出去的人。
 **備註**：需要 Docker、Podman 或主機虛擬化。Windows 的 WSL 2 路徑仍標為實驗性。上線前先用測試環境確認隔離範圍。與 `toolhive` 的分工是：toolhive 管 MCP server，這個管 Agent 本身的執行邊界。
 

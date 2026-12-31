@@ -2,11 +2,11 @@
 
 > [繁體中文](./schema-evolution.md) | [简体中文](./schema-evolution.zh-Hans.md) | **English**
 
-> Repair the same temperature-conversion tool in four steps. A schema helps the model fill in a form; the application must still validate every value.
+> The temperature converter needs a value and a unit. Revise the tool schema in four steps to show the model how to supply both. The application still needs to check each value.
 
 ## Iteration 0: The broken schema
 
-```python
+```json
 {
     "name": "convert",
     "description": "Convert a value.",
@@ -22,11 +22,13 @@
 
 It has four problems: the job is vague, a number is treated as text, fields can be omitted, and unit values are unconstrained.
 
-Use the fixed prompt “Convert 32 Celsius to Fahrenheit” and record: whether a tool was called, whether args parse, whether types are correct, whether required fields exist, and whether the application accepts the values.
+Try the same prompt each time. “Convert 32 Celsius to Fahrenheit.” Did the model call the tool? Could the program parse the arguments? Check the types and required fields, then record whether the input passed validation.
+
+Each step shows only the fields being edited. The complete JSON follows step 4.
 
 ## Iteration 1: say when to use it
 
-```python
+```text
 "description": "Use this when the user asks to convert temperatures between Fahrenheit and Celsius."
 ```
 
@@ -34,7 +36,7 @@ This narrows the tool’s job, but does not constrain the args yet.
 
 ## Iteration 2: use the correct type
 
-```python
+```text
 "value": {
     "type": "number",
     "description": "Temperature value to convert"
@@ -45,7 +47,7 @@ This narrows the tool’s job, but does not constrain the args yet.
 
 ## Iteration 3: mark required fields
 
-```python
+```text
 "required": ["value", "unit"]
 ```
 
@@ -53,7 +55,7 @@ This tells the model that both fields are needed. The application must still han
 
 ## Iteration 4: constrain accepted values
 
-```python
+```text
 "unit": {
     "type": "string",
     "enum": ["celsius", "fahrenheit"],
@@ -63,7 +65,9 @@ This tells the model that both fields are needed. The application must still han
 
 ### Final schema
 
-```python
+Here is the complete tool schema in JSON. Setting `additionalProperties` to `false` rules out extra fields.
+
+```json
 {
     "name": "convert_temperature",
     "description": "Use this when the user asks to convert temperatures between Fahrenheit and Celsius.",

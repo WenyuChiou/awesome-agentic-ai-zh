@@ -26,29 +26,58 @@ In the chapters from C1 onward, an assistant may call an API several times. If a
 
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
-```bash
+`starter.py` first tries a port where nothing is listening. Expect an `APIConnectionError` here. Next it connects to Ollama and asks for one emoji. Did you get a reply?
+
+```powershell
 pip install -r requirements.txt
 python test.py
 ollama pull gemma4:e4b
 python starter.py
 ```
 
-**Budget** Local runs cost $0, each time and for the whole chapter. This version shows what happens when Ollama can’t be reached and when the input is too long.
+**Budget** At the end, the program sends a long passage to Ollama to see how it handles it. Using only local Ollama models for this chapter costs US$0 in model API fees, though it still takes computing resources and electricity. If you also try cloud models, you can estimate the chapter total by adding the charges for all calls and retries across providers.
 
 If you installed Python with `uv`, skip the `pip` line and replace each `python` with `uv run --python 3.12 --with-requirements requirements.txt python`.
 
 <a id="path-b-anthropic-real-cloud-errors"></a>
 ### Cloud version (Anthropic, real errors)
 
-```bash
+The cloud version deliberately uses a bad key first. After the expected `AuthenticationError`, it uses your key to ask for one emoji, then tests an oversized input.
+
+**Budget** Scenario 2 asks `claude-haiku-4-5` for one emoji. [Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) costs US$1 per million input tokens and US$5 per million output tokens at [standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
+
+For example, 100 input and 30 output tokens cost about `(100 × 1 + 30 × 5) ÷ 1,000,000 = US$0.00025`. Two runs at that usage cost about US$0.0005 for scenario 2 alone. The total for the exercise includes every billed request, including any retries you’re charged for.
+
+<small>Model ID and standard rates checked · 2026-12-29 UTC</small>
+
+```powershell
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=sk-ant-...
-python starter_anthropic.py
 ```
 
-In PowerShell, set the key like this instead: `$env:ANTHROPIC_API_KEY = "sk-ant-..."`.
+Choose the command for your shell. At the prompt, paste your key and press Enter. Your input stays hidden.
 
-**Budget** Only scenario 2 produces an answer, so a run with `claude-haiku-4-5` costs less than $0.0005. One or two runs are enough, which keeps the chapter under $0.001.
+**PowerShell**
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>How do I set a key in Bash on macOS or Linux?</summary>
+
+On a Mac, type `bash` and press Enter to start Bash.
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+</details>
+
+Run the exercise in the same terminal.
+
+```powershell
+python starter_anthropic.py
+```
 
 The local version prints something like this (translated from Chinese):
 
@@ -69,7 +98,7 @@ The local version prints something like this (translated from Chinese):
 <a id="validate-the-logic-without-network-failures-mock-based"></a>
 ## Test it for free, without disconnecting
 
-```bash
+```powershell
 python test.py            # the local version
 python test_anthropic.py  # the cloud version
 ```

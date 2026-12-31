@@ -48,6 +48,10 @@ const octagon = "M62 12h68l48 48v68l-48 48H62l-48-48V60z";
 const art = {
   "robot": robot("blue"), "robot-green": robot("teal"), "robot-orange": robot("orange"), "robot-purple": robot("purple"),
   "you": person(), "teacher-person": person({ shirt: "blue", hair: "#3b2a22", glasses: true, long: true }), "student": person({ shirt: "green", hair: "#6b4226", cap: "teal" }),
+  "tooth": o("M96 46q-22-20-46-12q-30 10-26 50q3 26 13 44q5 46 21 46q14 0 18-36q4-20 20-20t20 20q4 36 18 36q16 0 21-46q10-18 13-44q4-40-26-50q-24-8-46 12z", C.white[0]) + f("M146 40q18 12 16 44q-3 26-13 44q-4 36-13 40q-2-30-6-52q22-34 16-76z", C.white[1]) + f("M52 48q-14 8-12 32q8-20 26-28q-6-6-14-4z", "#ffffff") + l("M80 56q16 12 32 0", C.white[1], 6),
+  "pot": l("M66 44q-10-12 0-24M96 40q-10-12 0-24M126 44q-10-12 0-24", C.grey[0], 7) + o("M10 92h26v24H18q-8-2-8-24zM182 92h-26v24h18q8-2 8-24z", C.brown[0], 7) + o("M28 78h136v40q0 48-48 48H76q-48 0-48-48z", C.red[0]) + f("M140 84h18v34q0 38-34 43q18-24 16-77z", C.red[1], 'opacity=".7"')
+    + o(oval(96, 78, 70, 17), C.orange[2], 7) + o(oval(72, 74, 13, 8), C.cream[0], 5) + o(oval(112, 79, 14, 8), C.green[2], 5) + o(oval(94, 68, 9, 5), C.red[2], 4) + f("M42 104q0 30 16 42q-6-22-4-40z", C.red[2]),
+  "milk": o("M46 66l22-34h56l22 34v108q0 6-6 6H52q-6 0-6-6z", C.white[0]) + f("M118 70h22v104h-22z", C.white[1]) + o("M46 66h100v0l-22-34H68z", C.blue[0]) + o(box(62, 14, 68, 20, 6), C.blue[2], 7) + o("M46 96h100v46H46z", C.blue[0], 7) + f("M118 100h24v38h-24z", C.blue[1], 'opacity=".6"') + o("M82 106q10 14 10 20t-10 6t-10-6t10-20z", C.white[0], 5),
   "calendar": turn(-4, o(box(18, 30, 156, 146, 18), C.cream[0]) + f("M24 150h144v8q0 12-13 12H37q-13 0-13-12z", C.cream[1]) + o("M18 72V48q0-18 18-18h120q18 0 18 18v24z", C.red[0]) + f("M150 36h8q10 2 10 14v17h-18z", C.red[1])
     + l("M58 18v28M134 18v28", INK, 12) + l("M58 20v24M134 20v24", C.grey[2], 5)
     + [[44, 90], [84, 90], [124, 90], [44, 124], [84, 124]].map(([x, y]) => f(box(x, y, 24, 20, 5), "#cdb58d")).join("") + o(box(120, 118, 34, 32, 8), C.green[0], 6) + l("M128 134l7 7l12-14", "#fff", 6)),
@@ -94,7 +98,6 @@ const art = {
   "cloud-down": o("M52 146q-38-2-38-38q2-34 40-34q12-48 60-46q46 4 50 48q30 4 30 36q-2 32-34 34z", C.blue[2]) + f("M20 122q8 20 32 21h108q26-2 30-26q-18 14-42 12H58q-24 2-38-7z", C.blue[0], 'opacity=".75"') + l("M96 92v78M74 150l22 22l22-22", INK, 21) + l("M96 93v76M75 150l21 21l21-21", C.gold[0], 11),
   "merge": o(box(14, 18, 164, 156, 20), "#24505c") + f("M20 152h152v4q0 13-13 13H33q-13 0-13-13z", "#17353f") + l("M46 60C94 60 84 96 118 96H140M46 132C94 132 84 96 118 96", C.cream[0], 11) + o(oval(46, 60, 14), C.blue[2], 6) + o(oval(46, 132, 14), C.orange[0], 6) + o("M128 72l30 24l-30 24z", C.gold[0], 6),
   "trash": o("M38 58h116l-10 112q-1 12-13 12H61q-12 0-13-12z", C.grey[0]) + f("M126 62h24l-10 106q-1 10-11 10h-12z", C.grey[1], 'opacity=".6"') + l("M74 82l5 76M96 82v76M118 82l-5 76", INK, 7) + o(box(26, 34, 140, 26, 10), C.red[0]) + o("M74 34q0-18 14-18h16q14 0 14 18z", C.red[2], 7),
-  "team": put(74, -2, .62, robot("orange")) + put(-4, 34, .62, robot("purple")) + put(52, 62, .68, robot("blue")),
 };
 const filter = `<filter id="grain" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".16 .22" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" values="0 0 0 0 .28  0 0 0 0 .18  0 0 0 0 .06  0 0 0 .62 -.27" result="d"/><feComposite in="d" in2="SourceAlpha" operator="in" result="g"/><feBlend in="SourceGraphic" in2="g" mode="multiply" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/></filter>`;
 module.exports = { art, filter };

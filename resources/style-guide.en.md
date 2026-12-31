@@ -221,10 +221,14 @@ Technical writing has terms that **read more naturally in English** than transla
 
 ## 6. Stage page template
 
+**What might readers not know to ask? (Unknown Unknowns)**
+
+In each chapter, pick one assumption a beginner could miss. Use the example at hand. “Does deleting the chat erase a saved memory?” Try looking in memory settings. If the entry is still there, you can remove it there. Keep the question, check and next step visible beside the relevant action in all three languages. Offer options with “you can” or “try”. State costs, required permissions and safety limits directly.
+
 > The same template applies to two locations:
 >
-> - `stages/0X-*.md` — shared foundation (`00`–`02`, `tools-and-skills`), B4 (`05`), Track C (`03`, `04`, `06`, `07`), the two pages shared by B and C (`harness-and-loop`, `review-and-trim`) and the optional chapters (`07.5`, `08`)
-> - `tracks/cli/AX-*.md` — Track B pages (B1, B3 and B5) also follow this template, with a higher proportion of cross-links (most entries reference existing B4 / C4 / cli-agents-guide content)
+> - `stages/` — shared foundation (`00`–`02`, `tools-and-skills`), B3 (`05`), Track C (`03`, `04`, `06`, `07`), the two pages shared by B and C (`harness-and-loop`, `review-and-trim`) and the optional chapters (`07.5`, `08`)
+> - `tracks/cli/` — B1, B2, B4 and B5 follow the same template. B4 uses `code-and-test.md`. The other files keep their old `A1`–`A3` prefixes. Use the page titles for chapter numbers.
 
 Every stage (except Stage 0) should have:
 
@@ -338,7 +342,7 @@ This rule applies to the entire learning map. The goal is for a five-year-old to
 
 - Every Stage/Track that has completed a retrospective must put a visible core-term section before the first exercise. Core-term names and their shortest explanations must not go inside `<details>`.
 - Each core term must answer four questions on its own: **what it is**, **what it is like**, **what this chapter uses it for**, and **what the correct term is**. Put deeper theory in a collapsed section when needed.
-- For a new page, or when a chapter reaches its reader-experience revision, do not stack a long series of mini-headings when there are four or more core terms or at least two meaningful groups. Use one visible HTML table with columns for “problem to handle / core term / plain-language picture / how this page uses it.” Give each group its own `<tbody>` and merge its label with a real `<th scope="rowgroup" rowspan="N">`. Detailed boundaries may follow the table, but do not copy the same content into a second quick-reference list. Existing pages that have not reached their revision migrate in stacked-PR order instead of being rewritten all at once by this rule.
+- For a new page, or when a chapter reaches its reader-experience revision, do not stack a long series of mini-headings when there are four or more core terms or at least two meaningful groups. Use one visible HTML table with columns for “problem to handle / core term / plain-language picture / how this page uses it.” Give each group its own `<tbody>` and merge its label with a real `<th scope="rowgroup" rowspan="N">`. Detailed boundaries may follow the table, but do not copy the same content into a second quick-reference list. Existing pages that have not reached their revision migrate in stacked-PR order instead of being rewritten all at once by this rule. Track A’s A1–A4 each have exactly four terms and most readers use a phone, so their tables have three columns and no groups.
 - Collect only key concepts used later in the text, exercises, or self-check. Do not pull out every ordinary noun just to fill a quota, and do not delete necessary terms such as Zero-Shot, Token, or MCP because they seem “too detailed.”
 - Keep the concept, order, purpose, and limits consistent across the three languages. Keep English names, abbreviations, commands, and specification names exact.
 - `scripts/reader-ux-pages.yml` uses `core_terms` to record the core section, first exercise, terms/labels in all three languages, their order, and the minimum explanation length. Once added, it may only be maintained or strengthened; it must not be silently removed.

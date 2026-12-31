@@ -29,7 +29,7 @@
 - ★★★★★ [Chroma Clients 官方文件](https://docs.trychroma.com/reference/python/client)：分清楚記憶體與磁碟儲存。
 - ★★★★★ [Chroma Embedding Functions 官方文件](https://docs.trychroma.com/docs/embeddings/embedding-functions)：看 collection 如何建立向量。
 - ★★★★☆ [VectorDBBench](https://github.com/zilliztech/VectorDBBench)：需要比較大型部署時，再用自己的負載做 benchmark。
-- ★★★★☆ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：較完整的 vector store 教材。
+- ★★★★☆ [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **8.3 節** 介紹向量怎麼存、怎麼查。你可以想想，換個問法，還找得到剛才存的那句話嗎？
 
 <sub>資料查核：2026-08-30 UTC。</sub>
 
@@ -45,10 +45,12 @@ python starter.py
 
 本練習使用本機 Chroma，API 費用是 **$0**。第一次執行可能會下載本機 embedding 模型。
 
+在畫面上找到 `Semantic search` 和 `Keyword search`。兩邊都在找喝咖啡的地方。哪些文件編號兩邊都有？順序一樣嗎？
+
 <details markdown="1">
 <summary>選用版（預覽：這一步之後怎麼接到 Claude）</summary>
 
-Vector DB 這一步只負責「存資料、找資料」，跟之後用哪一家模型生成答案無關。這裡跑一次 `starter_anthropic.py`，只是先讓你看到同一套儲存與搜尋程式，之後會原封不動接到[練習 4](../04-full-rag-pipeline/README.md) 的 Claude 生成步驟前面。這一步沒有呼叫任何 API，費用是 **$0**。
+`starter_anthropic.py` 也在本機查 Chroma。它用 `coffee in Asian cities` 搜尋，列出兩筆語意搜尋結果，API 費用是 **$0**。[練習 4](../04-full-rag-pipeline/README.md) 才會把找到的段落交給 Ollama 或 Claude 回答。
 
 ```powershell
 python starter_anthropic.py
@@ -56,7 +58,7 @@ python starter_anthropic.py
 
 </details>
 
-**C2 總預算**：五題的本機版全部跑完，API 費用仍是 **$0**（不含下載、磁碟與電費）。選跑雲端版時，費用依 embedding／輸入／輸出 token 實際用量計算；先設小額帳戶上限，成功跑一次就停。
+**C2 的五個選做練習要花多少錢？** 在自己的電腦上做完五題，模型 API 費用都是 **$0**，但要預留下載時間、硬碟空間和電費。想試雲端版，可以先選一題，看看把文字轉成向量或請模型回答花了多少錢，再決定要不要繼續。
 
 ```powershell
 python test.py
@@ -72,9 +74,11 @@ python test_anthropic.py
 | 找完全相同的編號或名稱 | 很適合 | 可能混淆 |
 | 找換句話說的內容 | 容易漏 | 很適合 |
 | 要簡單、快速 | 很適合 | 要先做 embedding |
-| 實際 RAG | 常和 BM25 搭配 | 常和 keyword 結果合併 |
+| 這題怎麼找 | 比對字串，依文件原本的順序列出符合的項目 | 按向量距離由近到遠排列 |
 
-把 keyword 與 vector 結果合併，叫做 **hybrid search（混合搜尋）**。這份練習先把兩者分開，讓差別看得清楚；C2 主章再連到 Qdrant 與 Weaviate 的正式 hybrid search 文件。
+如果想查[產品 AB-123 的保固](../../../resources/advanced-rag.md#-先看症狀再選方法)，可以按關鍵字的符合程度替文件排名。**BM25** 是其中一種排名方法，這題只做簡單的字串比對，不用另外安裝。
+
+把關鍵字和向量搜尋的結果合在一起，就是 **hybrid search（混合搜尋）**。想試其他工具，可以到 [C2 的精選專案](../../../stages/06-memory-rag.md#-精選-projects-與學習資源)看看 Qdrant 和 Weaviate。
 
 ## Chroma 的兩種儲存方式
 
@@ -103,11 +107,11 @@ results = semantic_query(collection, "where to drink coffee", top_k=3)
 <details markdown="1">
 <summary>常見問題與進階做法</summary>
 
-- `.add()` 遇到重複 `id` 會失敗；要更新資料時用 `.upsert()`。
+- `index_docs()` 會略過已經存過的 `id`。想更新同一份文件時，可以用 `.upsert()`。
 - 建立與查詢必須使用相同 embedding function。
 - `top_k` 太大會帶回雜訊；先用真實問題測 `3`、`5`、`10`。
 - 需要磁碟保存時，把 `build_collection(path="./chroma_db")` 傳入清楚的資料夾。
-- 需要真正的 BM25 + vector hybrid search 時，參考 C2 的 Qdrant 或 Weaviate 路徑。
+- 比較搜尋方法時，用同一組問題看看合併結果後找回了哪些原本漏掉的文件。
 
 </details>
 

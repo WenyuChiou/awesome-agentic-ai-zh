@@ -24,7 +24,11 @@ ARROW = re.compile(
 # mdBook lists each chapter once, so its arrows run straight from one track into the
 # next. These follow the lesson order of each track instead, as mkdocs_hooks.on_nav does.
 ARROWS = {
-    ("branches/for-everyday-users.html", "next"): "CAPSTONE.html#track-a-project",
+    ("tracks/personal/A1-read-messages.html", "prev"): "stages/00-foundations.html",
+    ("tracks/personal/A4-every-sunday.html", "next"): "CAPSTONE.html#track-a-project",
+    # The settings page sits after A4 in the menu. It is not a step of the track.
+    ("resources/personal-assistant-reference.html", "prev"): None,
+    ("resources/personal-assistant-reference.html", "next"): None,
     ("tracks/cli/A1-cli-intro.html", "prev"): "stages/tools-and-skills.html",
     ("tracks/cli/A3-cli-production.html", "next"): "CAPSTONE.html#track-a-project",
     ("stages/03-tool-use-and-hello-agent.html", "prev"): "stages/tools-and-skills.html",
@@ -77,9 +81,15 @@ def resolve_url(
 
     asset = repo / relative
     destination = output / relative
-    if relative.startswith(("resources/", "stages/", "branches/", "walkthroughs/")) and suffix in {
+    image = relative.startswith((
+        "resources/", "stages/", "branches/", "walkthroughs/", "examples/ledger/screens/",
+        "examples/dinner/screens/",
+    )) and suffix in {
         ".png", ".svg", ".webp", ".jpg", ".jpeg", ".gif",
-    } and asset.is_file():
+    }
+    # The local exercise links straight to the ZIP. Never send <img> to a GitHub HTML viewer.
+    kit = re.fullmatch(r"examples/(ledger|dinner)/\1(?:\.en|\.zh-Hans)?\.zip", relative)
+    if (image or kit) and asset.is_file():
         destination.parent.mkdir(parents=True, exist_ok=True)
         if not destination.is_file():
             shutil.copyfile(asset, destination)

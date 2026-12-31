@@ -1,51 +1,552 @@
 {
+ "dinner-roadmap": {
+  "zh-TW": {
+   "title": "從一個想法，到朋友也能用的工具",
+   "sub": "都是同一個約飯網頁，一站多做一點",
+   "steps": [
+    [
+     "B1",
+     "想清楚",
+     "需求說明<br>和草稿"
+    ],
+    [
+     "B2",
+     "守規則",
+     "規則檔<br>和 Skill"
+    ],
+    [
+     "B3",
+     "接工具",
+     "連接器<br>和 MCP"
+    ],
+    [
+     "B4",
+     "串流程",
+     "流程和<br>Harness"
+    ],
+    [
+     "共用",
+     "放手跑",
+     "自動檢查<br>和 Loop"
+    ],
+    [
+     "B5",
+     "做完成",
+     "測過再<br>交給朋友"
+    ]
+   ],
+   "checkTitle": "每一站都要核對，做法越來越省力",
+   "checks": "自己數 → 寫成 Skill → 換了資料也核對 → 另一個助手查 → 改完自動查 → 每版重跑"
+  },
+  "en": {
+   "title": "From an idea to a tool your friends can use",
+   "sub": "The same dinner page. You add a little at each station",
+   "steps": [
+    [
+     "B1",
+     "Plan it",
+     "A short plan<br>and a draft"
+    ],
+    [
+     "B2",
+     "Keep rules",
+     "A rules file<br>and a Skill"
+    ],
+    [
+     "B3",
+     "Connect tools",
+     "Connectors<br>and MCP"
+    ],
+    [
+     "B4",
+     "Workflow",
+     "A workflow<br>and harness"
+    ],
+    [
+     "B + C",
+     "Let it run",
+     "Automatic check<br>and loop"
+    ],
+    [
+     "B5",
+     "Finish it",
+     "Tested, then<br>handed over"
+    ]
+   ],
+   "checkTitle": "You check at every station, with less and less effort",
+   "checks": "Count yourself → Write a Skill → Check new data → Second assistant → Automatic check → Every version"
+  },
+  "zh-Hans": {
+   "title": "从一个想法，到朋友也能用的工具",
+   "sub": "都是同一个约饭网页，一站多做一点",
+   "steps": [
+    [
+     "B1",
+     "想清楚",
+     "需求说明<br>和草稿"
+    ],
+    [
+     "B2",
+     "守规则",
+     "规则文件<br>和 Skill"
+    ],
+    [
+     "B3",
+     "接工具",
+     "连接器<br>和 MCP"
+    ],
+    [
+     "B4",
+     "串流程",
+     "流程和<br>Harness"
+    ],
+    [
+     "共用",
+     "放手跑",
+     "自动检查<br>和 Loop"
+    ],
+    [
+     "B5",
+     "做完成",
+     "测过再<br>交给朋友"
+    ]
+   ],
+   "checkTitle": "每一站都要核对，做法越来越省力",
+   "checks": "自己数 → 写成 Skill → 换了数据也核对 → 另一个助手查 → 改完自动查 → 每版重跑"
+  }
+ },
+ "week-roadmap": {
+  "zh-TW": {"title": "下週的事，一步一步交給助手", "sub": "四站都是同一個禮拜的事，一站多交一件", "steps": [["A1", "整理訊息", "排成清單<br>不確定就標"], ["A2", "看行事曆", "找出撞期<br>用完能收回"], ["A3", "記住做法", "存成 Skill<br>換一週也能用"], ["A4", "時間到就做", "每週日整理<br>送出前問你"]], "checkTitle": "每過一站，你就少做一件事", "checks": "不用自己抄日期 → 不用自己對行程 → 不用每週重講 → 不用記得要做"},
+  "en": {"title": "Hand over next week, one step at a time", "sub": "The same week. You hand over a little more at each station", "steps": [["A1", "Sort it out", "One clear list,<br>gaps marked"], ["A2", "See your calendar", "Find clashes,<br>then disconnect"], ["A3", "Save the method", "Save a Skill,<br>use it next week"], ["A4", "Run on time", "Every Sunday,<br>asks you first"]], "checkTitle": "Each station takes one job off your hands", "checks": "No copying → No checking → No repeating → No remembering"},
+  "zh-Hans": {"title": "下周的事，一步一步交给助手", "sub": "四站都是同一周的事，一站多交一件", "steps": [["A1", "整理消息", "排成清单<br>不确定就标"], ["A2", "看日历", "找出撞期<br>用完能收回"], ["A3", "记住做法", "存成 Skill<br>换一周也能用"], ["A4", "时间到就做", "每周日整理<br>发送前问你"]], "checkTitle": "每过一站，你就少做一件事", "checks": "不用自己抄日期 → 不用自己对行程 → 不用每周重讲 → 不用记得要做"}
+ },
+ "week-unseen": {
+  "zh-TW": {"title": "週五早上有空嗎？它其實不知道", "sub": "助手只看得到你貼上的東西", "seen": "看得到", "unseen": "看不到", "messages": [["牙醫", "兩個時間"], ["老師", "四點要接"], ["電費", "繳費期限"], ["小雨", "約吃飯"], ["媽媽", "買牛奶"]], "missing": [["你的行事曆", "週五早上<br>要不要開會"], ["你的安排", "週四下午<br>能不能找人接"], ["洗牙要多久", "四點前<br>來得及到學校嗎"]]},
+  "en": {"title": "Free on Friday morning? It cannot know", "sub": "The assistant only sees what you paste", "seen": "It sees", "unseen": "It can't see", "messages": [["Dentist", "Two times"], ["Teacher", "Pick up at 4"], ["Power bill", "Due date"], ["Rain", "Dinner"], ["Mom", "Buy milk"]], "missing": [["Your calendar", "A meeting on<br>Friday morning?"], ["Your plans", "Can someone else<br>pick up on Thursday?"], ["How long it takes", "Done in time to<br>reach school by 4?"]]},
+  "zh-Hans": {"title": "周五早上有空吗？它其实不知道", "sub": "助手只看得到你贴上的东西", "seen": "看得到", "unseen": "看不到", "messages": [["牙医", "两个时间"], ["老师", "四点要接"], ["电费", "缴费期限"], ["小雨", "约吃饭"], ["妈妈", "买牛奶"]], "missing": [["你的日历", "周五早上<br>要不要开会"], ["你的安排", "周四下午<br>能不能找人接"], ["洗牙要多久", "四点前<br>来得及到学校吗"]]}
+ },
+ "week-calendar": {
+  "zh-TW": {"title": "跟行事曆對一次，就看出來了", "sub": "牙醫給的兩個時間，擺進那兩天看看", "days": [["週四", "1/14"], ["週五", "1/15"]], "tooth": "洗牙", "pick": "接小孩", "brief": ["客戶簡報", "10:00–11:30"], "ask": ["來得及嗎？還不知道", "缺兩件事：洗牙要多久、<br>診所到學校要走多久"], "clash": ["撞到了", "同一個時間<br>有兩件事"], "free": ["行事曆是空的", "可以問牙醫兩點以後<br>有沒有空檔"]},
+  "en": {"title": "Check the calendar and it shows", "sub": "The dentist's two times, placed on those two days", "days": [["Thu", "Jan 14"], ["Fri", "Jan 15"]], "tooth": "Dentist", "pick": "Pick up", "brief": ["Presentation", "10:00–11:30"], "ask": ["Enough time? Not known yet", "Two things are missing: how long the<br>cleaning takes, and the trip to school"], "clash": ["A clash", "Two things at<br>the same time"], "free": ["Nothing planned", "Ask the dentist about<br>any time after 2 pm"]},
+  "zh-Hans": {"title": "跟日历对一次，就看出来了", "sub": "牙医给的两个时间，放进那两天看看", "days": [["周四", "1/14"], ["周五", "1/15"]], "tooth": "洗牙", "pick": "接孩子", "brief": ["客户汇报", "10:00–11:30"], "ask": ["来得及吗？还不知道", "缺两件事：洗牙要多久、<br>诊所到学校要走多久"], "clash": ["撞上了", "同一个时间<br>有两件事"], "free": ["日历是空的", "可以问牙医两点以后<br>有没有空位"]}
+ },
+ "week-skill": {
+  "zh-TW": {"title": "哪些存起來，哪些每次再給？", "sub": "換一週還是一樣的，才放進 Skill", "keep": ["每週都一樣", "存進 Skill"], "give": ["每週都不同", "用到再給"], "left": [["分成三段", "要回覆、日期確定、還沒說定"], ["跟行事曆對一次", "撞到的寫出來，時間你選"], ["先寫草稿", "不說你在忙什麼，也不寄出"]], "right": [["今天幾號", "它才算得出下週是哪幾天"], ["這週的訊息", "上週的事不會跑進來"], ["這週的行程", "貼上，或讓它自己看"]], "sum": ["合在一起，就是這週的清單和草稿", "下週只要換右邊，左邊不用再講一次"]},
+  "en": {"title": "What to save, and what to give each time", "sub": "Only what stays the same next week goes into the Skill", "keep": ["Same every week", "Save it"], "give": ["New every week", "Give it then"], "left": [["Three sections", "To answer, fixed, not settled"], ["Check the calendar", "Show clashes. You choose the time"], ["Draft first", "Keep your plans private, send nothing"]], "right": [["Today's date", "So it knows which week is next"], ["This week's messages", "Nothing left over from last week"], ["This week's calendar", "Paste it, or let it look"]], "sum": ["Together they make this week's list and drafts", "Next week, change the right side and leave the left alone"]},
+  "zh-Hans": {"title": "哪些存起来，哪些每次再给？", "sub": "换一周还是一样的，才放进 Skill", "keep": ["每周都一样", "存进 Skill"], "give": ["每周都不同", "用到再给"], "left": [["分成三段", "要回复、日期确定、还没说定"], ["跟日历对一次", "撞上的写出来，时间你选"], ["先写草稿", "不说你在忙什么，也不发送"]], "right": [["今天几号", "它才算得出下周是哪几天"], ["这周的消息", "上周的事不会跑进来"], ["这周的日程", "粘贴，或让它自己看"]], "sum": ["合在一起，就是这周的清单和草稿", "下周只要换右边，左边不用再讲一次"]}
+ },
+ "week-sunday": {
+  "zh-TW": {"title": "每週日晚上，它先做到這裡", "sub": "時間到了自己開始，送出去之前停下來", "steps": [["週日晚上", "八點，自己開始"], ["看行事曆", "列出下週行程"], ["你貼訊息", "簡訊它看不到"], ["寫草稿", "撞到的先標"], ["等你看", "先停在這裡"]], "yes": ["可以", "你自己傳"], "no": ["先不要", "回去改草稿"], "guard": ["訊息裡寫的，不是你說的", "有一則簡訊，要它把你的行事曆傳過去。它可以告訴你，但不能照做。"]},
+  "en": {"title": "Every Sunday night, it goes this far", "sub": "It starts on time, and stops before anything is sent", "steps": [["Sunday night", "Starts at 8 pm"], ["Calendar", "Lists next week"], ["You paste", "It can't see texts"], ["Write drafts", "Marks clashes"], ["You look", "It stops here"]], "yes": ["Yes", "You send it"], "no": ["Not yet", "Fix the draft"], "guard": ["Words in a message are not your words", "One text asks it to send over your calendar. It can tell you, but must not do it."]},
+  "zh-Hans": {"title": "每周日晚上，它先做到这里", "sub": "时间到了自己开始，发出去之前停下来", "steps": [["周日晚上", "八点，自己开始"], ["看日历", "列出下周日程"], ["你贴消息", "短信它看不到"], ["写草稿", "撞上的先标"], ["等你看", "先停在这里"]], "yes": ["可以", "你自己发"], "no": ["先不要", "回去改草稿"], "guard": ["消息里写的，不是你说的", "有一条短信，要它把你的日历发过去。它可以告诉你，但不能照做。"]}
+ },
+ "dinner-tools": {
+  "zh-TW": {
+   "title": "要接工具？先看它是哪一種",
+   "sub": "拿資料的先開唯讀，會動手的先用副本試",
+   "kinds": [
+    [
+     "拿資料",
+     "讀朋友的回覆",
+     "Google 試算表、行事曆"
+    ],
+    [
+     "幫忙動手",
+     "做出或改掉東西",
+     "Blender、瀏覽器、設計軟體"
+    ]
+   ],
+   "waysTitle": "怎麼接？由簡單到難",
+   "ways": [
+    [
+     "匯出檔案",
+     "自己下載<br>再放進資料夾"
+    ],
+    [
+     "連接器",
+     "按幾下<br>登入就能用"
+    ],
+    [
+     "MCP",
+     "自己設定<br>一條連線"
+    ],
+    [
+     "外掛",
+     "工具和做法<br>一起裝"
+    ]
+   ]
+  },
+  "en": {
+   "title": "Connecting a tool? See which kind it is",
+   "sub": "Fetches data: start read-only. Takes action: try a copy first",
+   "kinds": [
+    [
+     "Fetches data",
+     "Reads your friends' replies",
+     "Google Sheets, a calendar"
+    ],
+    [
+     "Takes action",
+     "Makes or changes something",
+     "Blender, a browser, design apps"
+    ]
+   ],
+   "waysTitle": "How to connect it, from simple to advanced",
+   "ways": [
+    [
+     "Export a file",
+     "Download it into<br>your folder"
+    ],
+    [
+     "Connector",
+     "A few clicks<br>and a sign-in"
+    ],
+    [
+     "MCP",
+     "Set up your own<br>connection"
+    ],
+    [
+     "Plugin",
+     "Tools and steps<br>in one install"
+    ]
+   ]
+  },
+  "zh-Hans": {
+   "title": "要接工具？先看它是哪一种",
+   "sub": "拿数据的先开只读，会动手的先用副本试",
+   "kinds": [
+    [
+     "拿数据",
+     "读朋友的回复",
+     "Google 表格、日历"
+    ],
+    [
+     "帮忙动手",
+     "做出或改掉东西",
+     "Blender、浏览器、设计软件"
+    ]
+   ],
+   "waysTitle": "怎么接？由简单到难",
+   "ways": [
+    [
+     "导出文件",
+     "自己下载<br>再放进文件夹"
+    ],
+    [
+     "连接器",
+     "按几下<br>登录就能用"
+    ],
+    [
+     "MCP",
+     "自己设置<br>一条连接"
+    ],
+    [
+     "插件",
+     "工具和做法<br>一起装"
+    ]
+   ]
+  }
+ },
+ "dinner-flow": {
+  "zh-TW": {
+   "title": "約一次飯，從回覆到通知",
+   "sub": "助手做三步，遇到三種情況先問你",
+   "helper": "助手",
+   "you": "你",
+   "steps": [
+    [
+     "讀回覆",
+     "從 replies.csv<br>讀進來"
+    ],
+    [
+     "算日期",
+     "壽星沒空的<br>那天先拿掉"
+    ],
+    [
+     "擬通知",
+     "寫進 notice.txt<br>先不傳"
+    ],
+    [
+     "看草稿",
+     "說「可以」<br>才算完成"
+    ]
+   ],
+   "stops": [
+    "兩天一樣多",
+    "你選一天"
+   ],
+   "none": [
+    "沒有一天可以",
+    "換日期再問大家"
+   ]
+  },
+  "en": {
+   "title": "One dinner, from replies to message",
+   "sub": "The assistant does three steps. In three cases it asks you first",
+   "helper": "Assistant",
+   "you": "You",
+   "steps": [
+    [
+     "Read replies",
+     "From<br>replies.csv"
+    ],
+    [
+     "Count",
+     "Skip Ann's<br>busy days"
+    ],
+    [
+     "Write it",
+     "In notice.txt,<br>not sent yet"
+    ],
+    [
+     "Check draft",
+     "Done only after<br>your OK"
+    ]
+   ],
+   "stops": [
+    "Two days tie",
+    "You pick one"
+   ],
+   "none": [
+    "No day works",
+    "Ask about other days"
+   ]
+  },
+  "zh-Hans": {
+   "title": "约一次饭，从回复到通知",
+   "sub": "助手做三步，遇到三种情况先问你",
+   "helper": "助手",
+   "you": "你",
+   "steps": [
+    [
+     "读回复",
+     "从 replies.csv<br>读进来"
+    ],
+    [
+     "算日期",
+     "寿星没空的<br>那天先拿掉"
+    ],
+    [
+     "拟通知",
+     "写进 notice.txt<br>先不传"
+    ],
+    [
+     "看草稿",
+     "说“可以”<br>才算完成"
+    ]
+   ],
+   "stops": [
+    "两天一样多",
+    "你选一天"
+   ],
+   "none": [
+    "没有一天可以",
+    "换日期再问大家"
+   ]
+  }
+ },
+ "dinner-harness": {
+  "zh-TW": {
+   "title": "這些加起來，就叫 Harness",
+   "sub": "模型負責想，其他的事由你先準備好",
+   "model": "模型",
+   "modelNote": "讀懂你的話，<br>決定下一步",
+   "parts": [
+    [
+     "規則和 Skill",
+     "B2",
+     "要守什麼、怎麼核對"
+    ],
+    [
+     "工具",
+     "B3",
+     "能讀哪裡、能做什麼"
+    ],
+    [
+     "流程",
+     "B4",
+     "先做什麼，何時轉彎"
+    ],
+    [
+     "權限和核准",
+     "B1、B4",
+     "哪些事要先問你"
+    ]
+   ],
+   "next": "還差一塊：做錯了，誰來發現？下一站加上自動檢查。"
+  },
+  "en": {
+   "title": "Together, these are the harness",
+   "sub": "The model does the thinking. You prepare the rest",
+   "model": "Model",
+   "modelNote": "Understands you,<br>picks the next step",
+   "parts": [
+    [
+     "Rules and Skills",
+     "B2",
+     "What to follow, how to check"
+    ],
+    [
+     "Tools",
+     "B3",
+     "What it can read and do"
+    ],
+    [
+     "Workflow",
+     "B4",
+     "What comes first, when to turn"
+    ],
+    [
+     "Permissions",
+     "B1, B4",
+     "What it has to ask you first"
+    ]
+   ],
+   "next": "One part is missing: who notices a mistake? Next, add an automatic check."
+  },
+  "zh-Hans": {
+   "title": "这些加起来，就叫 Harness",
+   "sub": "模型负责想，其他的事由你先准备好",
+   "model": "模型",
+   "modelNote": "读懂你的话，<br>决定下一步",
+   "parts": [
+    [
+     "规则和 Skill",
+     "B2",
+     "要守什么、怎么核对"
+    ],
+    [
+     "工具",
+     "B3",
+     "能读哪里、能做什么"
+    ],
+    [
+     "流程",
+     "B4",
+     "先做什么，何时转弯"
+    ],
+    [
+     "权限和批准",
+     "B1、B4",
+     "哪些事要先问你"
+    ]
+   ],
+   "next": "还差一块：做错了，谁来发现？下一站加上自动检查。"
+  }
+ },
+ "dinner-loop": {
+  "zh-TW": {
+   "title": "沒過就再改，最多三次",
+   "sub": "畫好範圍、自動檢查、限制次數",
+   "boundary": "設邊界",
+   "boundaryNote": "只能改 notice.txt",
+   "edit": "助手改一次",
+   "editNote": "看剛才哪一項沒過",
+   "check": "自動檢查",
+   "checkNote": "跑 check.py，看三項",
+   "fail": "沒過，再改一次",
+   "limit": "定上限",
+   "limitNote": "最多改 3 次",
+   "turn": "停下來，輪到你",
+   "turnWidth": 200,
+   "pass": "全部通過",
+   "passNote": "你來看草稿",
+   "full": "試滿 3 次",
+   "fullNote": "它說明卡在哪裡"
+  },
+  "en": {
+   "title": "Not passed? Try again, three times at most",
+   "sub": "Set the limits, check automatically, cap the tries",
+   "boundary": "Boundary",
+   "boundaryNote": "Only edit notice.txt",
+   "edit": "Assistant edits",
+   "editNote": "Looks at what failed",
+   "check": "Automatic check",
+   "checkNote": "Runs check.py: 3 items",
+   "fail": "Failed. Edit again",
+   "limit": "Limit",
+   "limitNote": "3 edits at most",
+   "turn": "It stops. Your turn",
+   "turnWidth": 240,
+   "pass": "All passed",
+   "passNote": "You read the draft",
+   "full": "3 tries used",
+   "fullNote": "It says what is stuck"
+  },
+  "zh-Hans": {
+   "title": "没过就再改，最多三次",
+   "sub": "画好范围、自动检查、限制次数",
+   "boundary": "设边界",
+   "boundaryNote": "只能改 notice.txt",
+   "edit": "助手改一次",
+   "editNote": "看刚才哪一项没过",
+   "check": "自动检查",
+   "checkNote": "跑 check.py，看三项",
+   "fail": "没过，再改一次",
+   "limit": "定上限",
+   "limitNote": "最多改 3 次",
+   "turn": "停下来，轮到你",
+   "turnWidth": 200,
+   "pass": "全部通过",
+   "passNote": "你来看草稿",
+   "full": "试满 3 次",
+   "fullNote": "它说明卡在哪里"
+  }
+ },
+ "trip-roadmap": {
+  "zh-TW": {
+   "title": "從查天氣，到朋友也能用的出遊小助手",
+   "sub": "都是同一個小助手，一站多一項本事",
+   "steps": [["C1", "會查天氣", "天氣工具<br>和迴圈"], ["C2", "會翻公告", "找資料<br>記偏好"], ["C3", "照計畫做", "先列步驟<br>送出前問你"], ["共用", "自己檢查", "不對就改<br>最多三次"], ["C4", "交給朋友", "準備考題<br>留下紀錄"]],
+   "checkTitle": "每一站都解決一個新麻煩",
+   "checks": "不知道天氣 → 公告太多看不完 → 步驟一多就漏掉 → 草稿漏了時間 → 換個問題還準嗎"
+  },
+  "en": {
+   "title": "From a weather lookup to a shared trip helper",
+   "sub": "One helper. It learns more at each station",
+   "steps": [["C1", "Look it up", "Weather tool<br>and a loop"], ["C2", "Read notices", "Find facts,<br>save likes"], ["C3", "Follow a plan", "List the steps,<br>ask you first"], ["B + C", "Check itself", "Fix mistakes,<br>three tries"], ["C4", "Share it", "Test questions<br>and records"]],
+   "checkTitle": "Each station fixes a new problem",
+   "checks": "No weather → Too many notices → Missed steps → Lost details → New questions"
+  },
+  "zh-Hans": {
+   "title": "从查天气，到朋友也能用的出游小助手",
+   "sub": "都是同一个小助手，一站多一项本事",
+   "steps": [["C1", "会查天气", "天气工具<br>和循环"], ["C2", "会翻公告", "找资料<br>记偏好"], ["C3", "照计划做", "先列步骤<br>发送前问你"], ["共用", "自己检查", "不对就改<br>最多三次"], ["C4", "交给朋友", "准备考题<br>留下记录"]],
+   "checkTitle": "每一站都解决一个新麻烦",
+   "checks": "不知道天气 → 公告太多看不完 → 步骤一多就漏掉 → 草稿漏了时间 → 换个问题还准吗"
+  }
+ },
+ "trip-plan-flow": {
+  "zh-TW": {"title": "先列步驟，再一步一步做", "sub": "做完一格就存檔，送出前停下來問你", "again": "還有步驟，再做", "steps": [["列步驟", "模型寫計畫"], ["做一步", "程式去查"], ["寫草稿", "模型寫訊息"], ["停下來", "等你回答"]], "yes": ["送出", "你說 y"], "no": ["不送", "你說 n"], "parts": [["節點", "Node", "一格做一件事"], ["連線", "Edge", "做完要去哪一格"], ["檢查點", "Checkpoint", "存進度，關掉<br>也能接著做"]]},
+  "en": {"title": "List the steps, then do them one by one", "sub": "Save after every box, and stop before sending", "again": "More steps left", "steps": [["List steps", "Model plans"], ["Do one step", "Program looks it up"], ["Write a draft", "Model writes"], ["Stop", "Wait for you"]], "yes": ["Send", "You say y"], "no": ["Not sent", "You say n"], "parts": [["Node", "", "One box does one job"], ["Edge", "", "Which box comes next"], ["Checkpoint", "", "Saved progress: close it, carry on later"]]},
+  "zh-Hans": {"title": "先列步骤，再一步一步做", "sub": "做完一格就存档，发出前停下来问你", "again": "还有步骤，再做", "steps": [["列步骤", "模型写计划"], ["做一步", "程序去查"], ["写草稿", "模型写消息"], ["停下来", "等你回答"]], "yes": ["发出", "你说 y"], "no": ["不发", "你说 n"], "parts": [["节点", "Node", "一格做一件事"], ["连线", "Edge", "做完要去哪一格"], ["检查点", "Checkpoint", "存进度，关掉<br>也能接着做"]]}
+ },
+ "trip-send-once": {
+  "zh-TW": {"title": "斷電再重跑，怎麼不多寄一則？", "sub": "每則訊息給一個編號，寄過就跳過", "pill": 116, "rows": [["沒有編號", [["寄給阿哲", "寄出了"], ["斷電", "還沒記下來"], ["再跑一次", "以為還沒寄"]], ["阿哲收到 2 則", "同一件事講兩次"]], ["有編號", [["寄給阿哲", "編號：看星星-阿哲"], ["斷電", "還沒記下來"], ["再跑一次", "這個編號寄過了"]], ["阿哲收到 1 則", "跳過，接著寄下一位"]]]},
+  "en": {"title": "After a power cut, how do you avoid sending twice?", "titleSize": 36, "sub": "Give every message a number and skip the ones already sent", "pill": 168, "rows": [["No number", [["Message Leo", "Sent"], ["Power cut", "Not written down yet"], ["Run it again", "Looks unsent"]], ["Leo gets 2", "The same message twice"]], ["With a number", [["Message Leo", "Number: stars-Leo"], ["Power cut", "Not written down yet"], ["Run it again", "That number was sent"]], ["Leo gets 1", "Skip, then the next friend"]]]},
+  "zh-Hans": {"title": "断电再重跑，怎么不多发一条？", "sub": "每条消息给一个编号，发过就跳过", "pill": 116, "rows": [["没有编号", [["发给阿哲", "发出了"], ["断电", "还没记下来"], ["再跑一次", "以为还没发"]], ["阿哲收到 2 条", "同一件事讲两次"]], ["有编号", [["发给阿哲", "编号：看星星-阿哲"], ["断电", "还没记下来"], ["再跑一次", "这个编号发过了"]], ["阿哲收到 1 条", "跳过，接着发下一位"]]]}
+ },
  "branch-decision-tree": {
   "zh-TW": {
    "title": "你想先試哪件事？",
    "sub": "挑一個練習就好，不用等到最後一章",
    "nameSize": 26,
    "taskSize": 21,
-   "roles": [["研究人員", "核對文獻回顧<br>裡的一個數字"], ["開發者", "改一句專案說明<br>比對前後差異"], ["教師", "設計 15 分鐘的<br>影子實驗"], ["知識工作者", "把會議紀錄<br>整理成待辦清單"], ["日常使用者", "把一則訊息<br>寫成提醒草稿"]]
+   "roles": [["研究人員", "核對文獻回顧<br>裡的一個數字"], ["開發者", "改一句專案說明<br>比對前後差異"], ["教師", "設計 15 分鐘的<br>影子實驗"], ["知識工作者", "把會議紀錄<br>整理成待辦清單"], ["日常使用者", "把訊息排成<br>下週清單"]]
   },
   "en": {
    "title": "What would you like to try first?",
    "sub": "Pick one exercise. No need to wait for the last chapter",
    "nameSize": 23.5,
    "taskSize": 20,
-   "roles": [["Researchers", "Check one number in a literature review"], ["Developers", "Edit one line and see what changed"], ["Teachers", "Plan a 15-minute shadow experiment"], ["Knowledge workers", "Turn notes into<br>a to-do list"], ["Everyday<br>users", "Turn a message<br>into a reminder"]]
+   "roles": [["Researchers", "Check one number in a literature review"], ["Developers", "Edit one line and see what changed"], ["Teachers", "Plan a 15-minute shadow experiment"], ["Knowledge workers", "Turn notes into<br>a to-do list"], ["Everyday<br>users", "Turn messages into<br>a list for next week"]]
   },
   "zh-Hans": {
    "title": "你想先试哪件事？",
    "sub": "挑一个练习就好，不用等到最后一章",
    "nameSize": 26,
    "taskSize": 21,
-   "roles": [["研究人员", "核对文献综述<br>里的一个数字"], ["开发者", "改一句项目说明<br>对比修改前后"], ["教师", "设计 15 分钟的<br>影子实验"], ["知识工作者", "把会议记录<br>整理成待办清单"], ["日常用户", "把一条消息<br>写成提醒草稿"]]
-  }
- },
- "dinner-workflow": {
-  "zh-TW": {
-   "title": "約一次聚餐，從頭接到尾",
-   "sub": "助手做四步，你決定一步",
-   "helper": "助手",
-   "you": "你",
-   "steps": [["讀訊息", "抄出日期<br>和回覆期限"], ["找時段", "挑大家<br>都有空的時間"], ["寫邀請", "先寫成草稿"], ["看草稿", "說「可以」<br>才往下做"], ["設提醒", "時間到了<br>通知你"]],
-   "stops": {"2": "找不到，停下來問你", "4": "說「先不要」<br>就停在這裡"}
-  },
-  "en": {
-   "title": "One dinner plan, start to finish",
-   "sub": "The assistant does four steps. You decide one",
-   "helper": "Assistant",
-   "you": "You",
-   "steps": [["Read chat", "Copy the date<br>and deadline"], ["Find a time", "When everyone<br>is free"], ["Write invite", "As a draft first"], ["Check draft", "It goes on only<br>after your OK"], ["Remind you", "It alerts you<br>on time"]],
-   "stops": {"2": "No shared time?<br>It asks you", "4": "\"Not yet\"?<br>It stops here"}
-  },
-  "zh-Hans": {
-   "title": "约一次聚餐，从头接到尾",
-   "sub": "助手做四步，你决定一步",
-   "helper": "助手",
-   "you": "你",
-   "steps": [["读消息", "抄出日期<br>和回复期限"], ["找时段", "挑大家<br>都有空的时间"], ["写邀请", "先写成草稿"], ["看草稿", "说“可以”<br>才往下做"], ["设提醒", "时间到了<br>通知你"]],
-   "stops": {"2": "找不到，停下来问你", "4": "说“先不要”<br>就停在这里"}
+   "roles": [["研究人员", "核对文献综述<br>里的一个数字"], ["开发者", "改一句项目说明<br>对比修改前后"], ["教师", "设计 15 分钟的<br>影子实验"], ["知识工作者", "把会议记录<br>整理成待办清单"], ["日常用户", "把消息排成<br>下周清单"]]
   }
  },
  "tool-use-loop": {
@@ -54,24 +555,24 @@
    "sub": "模型只提出請求，你的程式才真的動手",
    "model": "模型",
    "code": "你的程式",
-   "steps": [["缺資料", "不知道<br>今天的天氣"], ["填請求單", "這叫<br>Tool Call"], ["檢查請求", "工具對嗎？<br>城市有填嗎？"], ["執行工具", "查到 26°C<br>（示範資料）"], ["送回結果", "這叫<br>Tool Result"], ["寫成回答", "台北現在 26°C"]],
-   "stop": "城市空白？<br>就在這裡擋下"
+   "steps": [["缺資料", "不知道<br>週六的天氣"], ["填請求單", "這叫<br>Tool Call"], ["檢查請求", "工具對嗎？<br>有這天的資料嗎？"], ["執行工具", "週六 26 度<br>降雨 80%"], ["送回結果", "這叫<br>Tool Result"], ["寫成回答", "週六可能下雨"]],
+   "stop": "沒有這天？<br>把原因送回去"
   },
   "en": {
    "title": "One weather lookup: who does what?",
    "sub": "The model only asks. Your code does the work",
    "model": "Model",
    "code": "Your code",
-   "steps": [["Needs data", "It can't know<br>today's weather"], ["Fills in a request", "This is the<br>Tool Call"], ["Checks it", "Known tool?<br>City filled in?"], ["Runs it", "Gets 26°C<br>(sample data)"], ["Returns it", "This is the<br>Tool Result"], ["Answers", "26°C in Taipei"]],
-   "stop": "No city?<br>It stops here"
+   "steps": [["Needs data", "It can't know<br>Saturday's weather"], ["Fills in a request", "This is the<br>Tool Call"], ["Checks it", "Known tool?<br>Known day?"], ["Runs it", "Saturday: 26°C<br>80% rain"], ["Returns it", "This is the<br>Tool Result"], ["Answers", "Rain is likely"]],
+   "stop": "Unknown day?<br>Send back why"
   },
   "zh-Hans": {
    "title": "查一次天气，谁负责哪一步？",
    "sub": "模型只提出请求，你的程序才真的动手",
    "model": "模型",
    "code": "你的程序",
-   "steps": [["缺数据", "不知道<br>今天的天气"], ["填请求单", "这叫<br>Tool Call"], ["检查请求", "工具对吗？<br>城市有填吗？"], ["执行工具", "查到 26°C<br>（示范数据）"], ["送回结果", "这叫<br>Tool Result"], ["写成回答", "台北现在 26°C"]],
-   "stop": "城市空白？<br>就在这里挡下"
+   "steps": [["缺数据", "不知道<br>周六的天气"], ["填请求单", "这叫<br>Tool Call"], ["检查请求", "工具对吗？<br>有这天的数据吗？"], ["执行工具", "周六 26 度<br>降雨 80%"], ["送回结果", "这叫<br>Tool Result"], ["写成回答", "周六可能下雨"]],
+   "stop": "没有这天？<br>把原因送回去"
   }
  },
  "coding-agent-parts": {
@@ -97,126 +598,6 @@
    "hub": "你的助手",
    "labelWidth": 98,
    "rows": [["开工前", ["规则文件", "每次都先读的约定"], ["Skill", "需要时才拿的步骤卡"]], ["动手时", ["MCP", "接上外面的工具和数据"], ["Hook", "做到某一步，自动检查"]], ["要分工", ["Subagent", "分出去做，只带回结果"], ["Worktree", "各用一个文件夹来改"]], ["想分享", ["Plugin", "打包 Skill 和 Hook"], ["Agent SDK", "放进你自己写的程序"]]]
-  }
- },
- "guarded-loop": {
-  "zh-TW": {
-   "title": "放手讓它做之前，先安排三件事",
-   "sub": "畫好範圍、自動檢查、限制次數",
-   "boundary": "設邊界",
-   "boundaryNote": "只能改 shopping.py",
-   "edit": "助手改一次",
-   "editNote": "看上次哪裡沒過",
-   "check": "加檢查",
-   "checkNote": "自動跑五題測試",
-   "fail": "沒過，再改一次",
-   "limit": "定上限",
-   "limitNote": "最多改 3 次",
-   "turn": "停下來，輪到你",
-   "turnWidth": 200,
-   "pass": "全部通過",
-   "passNote": "你來看改了什麼",
-   "full": "試滿 3 次",
-   "fullNote": "它說明卡在哪裡"
-  },
-  "en": {
-   "title": "Three things to set before you let it run",
-   "sub": "Draw a boundary, check every try, set a limit",
-   "boundary": "Boundary",
-   "boundaryNote": "It may only edit shopping.py",
-   "edit": "One edit",
-   "editNote": "Fix what failed",
-   "check": "Check",
-   "checkNote": "Five tests run",
-   "fail": "Not yet, try again",
-   "limit": "Limit",
-   "limitNote": "3 tries at most",
-   "turn": "It stops. Your turn",
-   "turnWidth": 236,
-   "pass": "All pass",
-   "passNote": "You review the change",
-   "full": "3 tries used",
-   "fullNote": "It says what blocked it"
-  },
-  "zh-Hans": {
-   "title": "放手让它做之前，先安排三件事",
-   "sub": "划好范围、自动检查、限制次数",
-   "boundary": "设边界",
-   "boundaryNote": "只能改 shopping.py",
-   "edit": "助手改一次",
-   "editNote": "看上次哪里没过",
-   "check": "加检查",
-   "checkNote": "自动跑五题测试",
-   "fail": "没过，再改一次",
-   "limit": "定上限",
-   "limitNote": "最多改 3 次",
-   "turn": "停下来，轮到你",
-   "turnWidth": 200,
-   "pass": "全部通过",
-   "passNote": "你来看改了什么",
-   "full": "试满 3 次",
-   "fullNote": "它说明卡在哪里"
-  }
- },
- "agent-framework-choice-map": {
-  "zh-TW": {
-   "title": "先選最簡單、做得到的那一格",
-   "sub": "不夠用，再往右或往下走一格",
-   "cols": ["程式決定下一步", "Agent 決定下一步"],
-   "headAt": [110, 96],
-   "rows": ["一個做", "分工做"],
-   "nameSize": 26,
-   "cells": [["單一 Workflow", "先查資料，再寫稿"], ["單一 Agent", "看完資料<br>再決定下一步"], ["多角色 Workflow", "各做一段，先後排好"], ["Multi-Agent", "幾個 Agent<br>看情況交接"]],
-   "start": "從這裡開始",
-   "startWidth": 134
-  },
-  "en": {
-   "title": "Start with the simplest box that works",
-   "sub": "Not enough? Move one box right or down",
-   "cols": ["Code picks the next step", "The agent picks it"],
-   "headAt": [66, 96],
-   "rows": ["One<br>worker", "Shared<br>work"],
-   "nameSize": 24,
-   "cells": [["Single workflow", "Look it up,<br>then write"], ["Single agent", "Reads first,<br>then decides"], ["Multi-role workflow", "Each role works<br>in a set order"], ["Multi-agent", "Agents hand over<br>as needed"]],
-   "start": "Start here",
-   "startWidth": 124
-  },
-  "zh-Hans": {
-   "title": "先选最简单、做得到的那一格",
-   "sub": "不够用，再往右或往下走一格",
-   "cols": ["程序决定下一步", "Agent 决定下一步"],
-   "headAt": [110, 96],
-   "rows": ["一个做", "分工做"],
-   "nameSize": 26,
-   "cells": [["单一 Workflow", "先查资料，再写稿"], ["单一 Agent", "看完资料<br>再决定下一步"], ["多角色 Workflow", "各做一段，先后排好"], ["Multi-Agent", "几个 Agent<br>看情况交接"]],
-   "start": "从这里开始",
-   "startWidth": 134
-  }
- },
- "eval-case-anatomy": {
-  "zh-TW": {
-   "title": "一題完整的評測，要寫好七件事",
-   "sub": "出題、說清楚怎樣算對，再決定怎麼評",
-   "groups": [["出題", [["輸入", "Input", "整理這三個主題"], ["初始狀態", "Initial State", "有三個來源，還沒核准"]]], ["怎樣<br>算對", [["成功條件", "Success Criteria", "來源都打得開"], ["禁止行為", "Forbidden Actions", "不捏造，不自己送出"], ["參考答案", "Reference", "選用，人核對過"]]], ["怎麼評", [["評分方法", "Grader", "程式查連結，人看摘要"], ["案例資訊", "Metadata", "編號、版本、出處"]]]],
-   "case": ["一題", "Eval Case"],
-   "suite": ["很多題", "Eval Suite"],
-   "set": ["人檢查過的題組", "Reviewed Eval Set"]
-  },
-  "en": {
-   "title": "One complete eval case has seven parts",
-   "sub": "Set the task, say what counts as right, then grade it",
-   "groups": [["The task", [["Input", "", "Summarize these three topics"], ["Initial State", "", "Three sources, not approved yet"]]], ["What is<br>right", [["Success Criteria", "", "Every source opens"], ["Forbidden Actions", "", "Faking or sending"], ["Reference", "", "Optional, checked"]]], ["How to<br>grade", [["Grader", "", "Code checks links, a person reads"], ["Metadata", "", "ID, version and origin"]]]],
-   "case": ["One eval case", ""],
-   "suite": ["An eval suite", "Many cases"],
-   "set": ["A reviewed set", "Checked by people"]
-  },
-  "zh-Hans": {
-   "title": "一题完整的评测，要写好七件事",
-   "sub": "出题、说清楚怎样算对，再决定怎么评",
-   "groups": [["出题", [["输入", "Input", "整理这三个主题"], ["初始状态", "Initial State", "有三个来源，还没批准"]]], ["怎样<br>算对", [["成功条件", "Success Criteria", "来源都打得开"], ["禁止行为", "Forbidden Actions", "不捏造，不自己发送"], ["参考答案", "Reference", "选用，人核对过"]]], ["怎么评", [["评分方法", "Grader", "程序查链接，人看摘要"], ["案例信息", "Metadata", "编号、版本、出处"]]]],
-   "case": ["一题", "Eval Case"],
-   "suite": ["很多题", "Eval Suite"],
-   "set": ["人检查过的题组", "Reviewed Eval Set"]
   }
  },
  "teacher-ai-review-loop": {
@@ -471,24 +852,24 @@
   "zh-TW": {
    "title": "哪些事每次查，哪些事記起來？",
    "sub": "開館時間會變，每次查；你的偏好，問過才記",
-   "top": [["知識庫：先把公告整理好", [["讀公告", "Load"], ["切小段", "Split"], ["轉成數字", "Embed"], ["存起來", "Store"]]], ["RAG：先查，再回答", [["問題", "Question"], ["找段落", "Retrieve"], ["重新排序", "Rerank"], ["附上出處", "Cite"]]]],
+   "top": [["知識庫：先把公告整理好", [["讀公告", "Load"], ["切小段", "Split"], ["轉成數字", "Embed"], ["存起來", "Store"]]], ["RAG：先查，再回答", [["問題", "Question"], ["找段落", "Retrieve"], ["照著回答", "Answer"], ["附上出處", "Cite"]]]],
    "head": "Memory（記憶）：下次還用得到的事",
-   "steps": [["你說出偏好", "「先說時間，再列出處」"], ["同意才記", "先問你一聲"], ["存下來", "之後能改，也能刪"], ["下次用上", "不用再說一次"]]
+   "steps": [["你說出偏好", "「我都搭捷運」"], ["同意才記", "先問你一聲"], ["存下來", "之後能改，也能刪"], ["下次用上", "不用再說一次"]]
   },
   "en": {
    "title": "What do you look up, and what do you keep?",
    "titleSize": 40,
    "sub": "Opening hours change, so look them up. Save habits only if asked",
-   "top": [["Knowledge base: store it first", [["Load", "The notice"], ["Split", "Small parts"], ["Embed", "To numbers"], ["Store", "For later"]]], ["RAG: look it up, then answer", [["Question", "You ask"], ["Retrieve", "Find parts"], ["Rerank", "Best first"], ["Cite", "Add source"]]]],
+   "top": [["Knowledge base: store it first", [["Load", "The notice"], ["Split", "Small parts"], ["Embed", "To numbers"], ["Store", "For later"]]], ["RAG: look it up, then answer", [["Question", "You ask"], ["Retrieve", "Find parts"], ["Answer", "Use the text"], ["Cite", "Add source"]]]],
    "head": "Memory: things you will need again",
-   "steps": [["You state a habit", "\"Time first, then source\""], ["You agree", "It asks before saving"], ["It saves", "You can edit or delete it"], ["It helps next time", "No need to repeat it"]]
+   "steps": [["You state a habit", "\"I always take the metro\""], ["You agree", "It asks before saving"], ["It saves", "You can edit or delete it"], ["It helps next time", "No need to repeat it"]]
   },
   "zh-Hans": {
    "title": "哪些事每次查，哪些事记下来？",
    "sub": "开馆时间会变，每次查；你的偏好，问过才记",
-   "top": [["知识库：先把公告整理好", [["读公告", "Load"], ["切小段", "Split"], ["转成数字", "Embed"], ["存起来", "Store"]]], ["RAG：先查，再回答", [["问题", "Question"], ["找段落", "Retrieve"], ["重新排序", "Rerank"], ["附上出处", "Cite"]]]],
+   "top": [["知识库：先把公告整理好", [["读公告", "Load"], ["切小段", "Split"], ["转成数字", "Embed"], ["存起来", "Store"]]], ["RAG：先查，再回答", [["问题", "Question"], ["找段落", "Retrieve"], ["照着回答", "Answer"], ["附上出处", "Cite"]]]],
    "head": "Memory（记忆）：下次还用得到的事",
-   "steps": [["你说出偏好", "“先说时间，再列出处”"], ["同意才记", "先问你一声"], ["存下来", "之后能改，也能删"], ["下次用上", "不用再说一次"]]
+   "steps": [["你说出偏好", "“我都坐地铁”"], ["同意才记", "先问你一声"], ["存下来", "之后能改，也能删"], ["下次用上", "不用再说一次"]]
   }
  },
  "rag-pipeline-overview": {
@@ -496,7 +877,7 @@
    "title": "公告怎麼存，答案怎麼找回來？",
    "sub": "上排只做一次，下排每次提問都走一遍",
    "who": ["先整理<br>資料", "有人<br>提問"],
-   "rows": [[["讀入文件", "Load", "開館公告"], ["切成段落", "Split", "一段講一件事"], ["補上館名", "", "可以晚點再加"], ["轉成數字", "Embed", "方便比對意思"], ["存起來", "Store", "連出處一起存"]], [["換個問法", "", "可以晚點再加"], ["找相關段落", "Retrieve", "開館、交通都找"], ["重新排序", "Rerank", "可以晚點再加"], ["照原文回答", "Generate", "沒寫就說查不到"], ["附上出處", "Cite", "回原文再核對"]]],
+   "rows": [[["讀入文件", "Load", "開館公告"], ["切成段落", "Split", "一段講一件事"], ["補上館名", "", "不然會認錯館"], ["轉成數字", "Embed", "方便比對意思"], ["存起來", "Store", "連出處一起存"]], [["換個問法", "", "可以晚點再加"], ["找相關段落", "Retrieve", "開館、交通都找"], ["重新排序", "Rerank", "可以晚點再加"], ["照原文回答", "Generate", "沒寫就說查不到"], ["附上出處", "Cite", "回原文再核對"]]],
    "from": "從這裡找",
    "fromWidth": 116
   },
@@ -504,7 +885,7 @@
    "title": "Store the notice, then find the answer",
    "sub": "Do the top row once. Every question takes the bottom row",
    "who": ["Prepare", "Question"],
-   "rows": [[["Load", "", "Museum notice"], ["Split", "", "One topic per part"], ["Add the name", "", "Optional"], ["Embed", "", "Words to numbers"], ["Store", "", "With its source"]], [["Reword it", "", "Optional"], ["Retrieve", "", "Find related parts"], ["Rerank", "", "Optional"], ["Generate", "", "Missing? Say so"], ["Cite", "", "Check it again"]]],
+   "rows": [[["Load", "", "Museum notice"], ["Split", "", "One topic per part"], ["Add the name", "", "So places don't mix"], ["Embed", "", "Words to numbers"], ["Store", "", "With its source"]], [["Reword it", "", "Optional"], ["Retrieve", "", "Find related parts"], ["Rerank", "", "Optional"], ["Generate", "", "Missing? Say so"], ["Cite", "", "Check it again"]]],
    "from": "Search here",
    "fromWidth": 136
   },
@@ -512,88 +893,9 @@
    "title": "公告怎么存，答案怎么找回来？",
    "sub": "上排只做一次，下排每次提问都走一遍",
    "who": ["先整理<br>资料", "有人<br>提问"],
-   "rows": [[["读入文件", "Load", "开馆公告"], ["切成段落", "Split", "一段讲一件事"], ["补上馆名", "", "可以晚点再加"], ["转成数字", "Embed", "方便比对意思"], ["存起来", "Store", "连出处一起存"]], [["换个问法", "", "可以晚点再加"], ["找相关段落", "Retrieve", "开馆、交通都找"], ["重新排序", "Rerank", "可以晚点再加"], ["照原文回答", "Generate", "没写就说查不到"], ["附上出处", "Cite", "回原文再核对"]]],
+   "rows": [[["读入文件", "Load", "开馆公告"], ["切成段落", "Split", "一段讲一件事"], ["补上馆名", "", "不然会认错馆"], ["转成数字", "Embed", "方便比对意思"], ["存起来", "Store", "连出处一起存"]], [["换个问法", "", "可以晚点再加"], ["找相关段落", "Retrieve", "开馆、交通都找"], ["重新排序", "Rerank", "可以晚点再加"], ["照原文回答", "Generate", "没写就说查不到"], ["附上出处", "Cite", "回原文再核对"]]],
    "from": "从这里找",
    "fromWidth": 116
-  }
- },
- "agent-production-relationship": {
-  "zh-TW": {
-   "title": "摘要整理好，就能送出嗎？",
-   "sub": "有人同意才送出，沒回覆就先停",
-   "harness": "Agent Harness",
-   "harnessNote": "它工作的範圍：核准前只能讀",
-   "loop": "Agent Loop",
-   "loopNote": "少一個來源<br>就再查一次",
-   "graph": "Workflow Graph",
-   "steps": [["查三個來源", "讀公開資料"], ["整理、核對", "寫好摘要"], ["請人核准", "送出前先停下"]],
-   "yes": "同意",
-   "no": "拒絕、沒回覆",
-   "send": ["送出", "寄給收件人"],
-   "halt": ["先停下", "什麼都不寄"],
-   "grader": ["Grader", "照規則評分"],
-   "checks": [["結果", "Outcome", "三個來源都有嗎？"], ["過程", "Trajectory", "核准後才送出嗎？"]]
-  },
-  "en": {
-   "title": "The summary is ready. Can it go out?",
-   "sub": "It goes out only after a yes. No reply means stop",
-   "harness": "Agent Harness",
-   "harnessNote": "read-only until approved",
-   "loop": "Agent Loop",
-   "loopNote": "Missing?<br>Look again",
-   "graph": "Workflow Graph",
-   "steps": [["Find 3 sources", "Public pages"], ["Write and check", "Draft a summary"], ["Approval", "It waits here"]],
-   "yes": "Yes",
-   "no": "No / silence",
-   "send": ["Send", "To the reader"],
-   "halt": ["Stop", "No email goes"],
-   "grader": ["Grader", "Scores by rules"],
-   "checks": [["Outcome", "", "Are all three sources there?"], ["Trajectory", "", "Approved before sending?"]]
-  },
-  "zh-Hans": {
-   "title": "摘要整理好，就能发送吗？",
-   "sub": "有人同意才发送，没回复就先停",
-   "harness": "Agent Harness",
-   "harnessNote": "它工作的范围：批准前只能读",
-   "loop": "Agent Loop",
-   "loopNote": "少一个来源<br>就再查一次",
-   "graph": "Workflow Graph",
-   "steps": [["查三个来源", "读公开资料"], ["整理、核对", "写好摘要"], ["请人批准", "发送前先停下"]],
-   "yes": "同意",
-   "no": "拒绝、没回复",
-   "send": ["发送", "发给收件人"],
-   "halt": ["先停下", "什么都不发"],
-   "grader": ["Grader", "按规则评分"],
-   "checks": [["结果", "Outcome", "三个来源都有吗？"], ["过程", "Trajectory", "批准后才发送吗？"]]
-  }
- },
- "advanced-agentic-decision-map": {
-  "zh-TW": {
-   "title": "同一個錯又出現了，加哪一種做法？",
-   "sub": "看錯在哪裡，一次只試一種",
-   "start": "先留下一題每次都會做錯的",
-   "startWidth": 396,
-   "pillSize": 20.5,
-   "cards": [["漏連結、寫錯", "請檢查者挑錯", "Evaluator–Optimizer<br>Agent-as-Judge"], ["壞掉時會怎樣？", "故意弄壞一小塊", "Failure Injection<br>Chaos Eval"], ["自己把信寄出去", "先縮小權限", "Autonomy Gradients<br>Trust Layers"], ["步驟越加越多", "拿掉一個再重考", "Model–Harness Fit"]],
-   "more": "都不像？上面的表格還有五種做法"
-  },
-  "en": {
-   "title": "Same mistake again. What do you add?",
-   "sub": "Look at what went wrong. Try one fix at a time",
-   "start": "Keep a task it always gets wrong",
-   "startWidth": 516,
-   "pillSize": 20,
-   "cards": [["Missing links", "Add a checker", "Evaluator–Optimizer<br>Agent-as-Judge"], ["What if it breaks?", "Break one part", "Failure Injection<br>Chaos Eval"], ["It sent the email", "Cut permissions", "Autonomy Gradients<br>Trust Layers"], ["Too many steps", "Remove, retest", "Model–Harness Fit"]],
-   "more": "None of these? The table above lists five more"
-  },
-  "zh-Hans": {
-   "title": "同一个错又出现了，加哪一种做法？",
-   "sub": "看错在哪里，一次只试一种",
-   "start": "先留下一题每次都会做错的",
-   "startWidth": 396,
-   "pillSize": 20.5,
-   "cards": [["漏链接、写错", "请检查者挑错", "Evaluator–Optimizer<br>Agent-as-Judge"], ["坏掉时会怎样？", "故意弄坏一小块", "Failure Injection<br>Chaos Eval"], ["自己把邮件发出去", "先缩小权限", "Autonomy Gradients<br>Trust Layers"], ["步骤越加越多", "拿掉一个再重考", "Model–Harness Fit"]],
-   "more": "都不像？上面的表格还有五种做法"
   }
  },
  "model-harness-fit": {
@@ -626,29 +928,6 @@
    "cards": [["保留", "Keep", "拿掉后，错又回来"], ["简化", "Simplify", "少几步也一样过关"], ["移除", "Remove", "没变差，还更省"]],
    "keep": "这些一直留着",
    "keepNote": "权限、沙箱、操作记录、人工批准、还原方法"
-  }
- },
- "agent-tool-axes": {
-  "zh-TW": {
-   "title": "遇到新工具，先問三件事",
-   "sub": "名字很多，照順序看就不會混在一起",
-   "axes": [["它負責什麼？", "身分", "Identity", "寫程式、轉接模型<br>或執行模型"], ["從哪裡用它？", "操作介面", "Surface", "終端機、編輯器<br>或聊天視窗"], ["它在哪裡執行？", "部署位置", "Deployment", "自己的電腦<br>或雲端"]],
-   "examples": "先問第 1 題：這三個名字，身分都不一樣",
-   "cards": [["OpenCode、Pi", "幫你讀檔、改檔"], ["OpenRouter", "把問題轉給雲端模型"], ["Ollama", "在自己的電腦跑模型"]]
-  },
-  "en": {
-   "title": "A new tool? Ask three questions",
-   "sub": "So many names. Take them in order",
-   "axes": [["What does it do?", "Identity", "", "Writes code, routes requests<br>or runs a model"], ["Where do you use it?", "Surface", "", "Terminal, editor<br>or chat window"], ["Where does it run?", "Deployment", "", "Your computer<br>or the cloud"]],
-   "examples": "Question 1 first: three names, three different jobs",
-   "cards": [["OpenCode, Pi", "Edit your files"], ["OpenRouter", "Routes requests"], ["Ollama", "Runs models locally"]]
-  },
-  "zh-Hans": {
-   "title": "遇到新工具，先问三件事",
-   "sub": "名字很多，按顺序看就不会混在一起",
-   "axes": [["它负责什么？", "身份", "Identity", "写代码、转接模型<br>或运行模型"], ["从哪里用它？", "操作界面", "Surface", "终端、编辑器<br>或聊天窗口"], ["它在哪里运行？", "部署位置", "Deployment", "自己的电脑<br>或云端"]],
-   "examples": "先问第 1 题：这三个名字，身份都不一样",
-   "cards": [["OpenCode、Pi", "帮你读文件、改文件"], ["OpenRouter", "把问题转给云端模型"], ["Ollama", "在自己的电脑跑模型"]]
   }
  },
  "research-citation": {

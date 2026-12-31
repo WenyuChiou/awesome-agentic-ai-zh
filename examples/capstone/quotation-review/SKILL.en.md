@@ -5,7 +5,7 @@ description: Compare vendor quotes and delivery promises for one purchase. Use w
 
 # Review quotes
 
-Use the reader's language and the units in the request. Use only supplied,
+Use the user's language and the units in the request. Use only supplied,
 authorized files. If a source is missing, ask for the relevant excerpt. Do not
 connect to accounts, open arbitrary links, modify a file, send mail or order.
 
@@ -22,10 +22,13 @@ connect to accounts, open arbitrary links, modify a file, send mail or order.
    shipping is not zero. Keep the public price, page and lookup time separate
    from the negotiated offer and last purchase. Flag failed checks. Never
    assign a fresh date to an old price.
-4. Show only changed cells. For each give sheet, field, old value, proposed
-   value, source ID, exact supporting words and check time. Do not propose
-   changing formulas or human notes. Replaying a forward or an unchanged
-   batch adds no rows. A delivery promise alone adds no price revision.
+4. List only the cells you propose to change. Give the sheet, field, old value,
+   proposed value, source ID, exact supporting words and check time for each.
+   Leave formulas and colleagues’ notes alone. When reviewing the same email
+   or batch again, never suggest adding a duplicate row. If only the delivery
+   promise changed, ask the user to review updates to the existing row without
+   adding a revision. If the supplier explicitly changed the price, keep the
+   old revision and propose the new one for review.
 5. List unanswered questions. Draft three lines for the manager with arrival
    conditions, total cost, savings and what still needs a decision. State
    unknowns. Stop here. A person checks the original sources and applies any

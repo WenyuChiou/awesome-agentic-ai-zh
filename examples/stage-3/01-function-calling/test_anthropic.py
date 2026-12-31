@@ -31,6 +31,7 @@ def test_valid_call_completes_round_trip():
         response("end_turn", text_block("26 C")),
     ]
     result = run_once("Weather?", client=client)
+    assert client.messages.create.call_count == 2
     assert result["tool_result"]["data"]["temperature"] == 26
     assert result["result_block"]["tool_use_id"] == "toolu_1"
     assert "is_error" not in result["result_block"]

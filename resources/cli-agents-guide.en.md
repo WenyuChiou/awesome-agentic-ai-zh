@@ -2,9 +2,9 @@
 
 # CLI agents guide
 
-> [← Back to the main route](../README.en.md) · [B1: Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md)
+> [← Back to the main route](../README.en.md) · [B1: Plan it](../tracks/cli/A1-cli-intro.en.md)
 
-Want help writing code in a terminal? This guide uses official docs to compare 11 command-line tools (CLIs) by task. Check which model providers each supports, how you sign in and which actions you can restrict. The tools are grouped by use, not by popularity.
+Compare 11 command-line tools (CLIs) by task. Check the official docs for supported providers, sign-in options and permissions.
 
 ## First separate the roles: an agent is not a model or API
 
@@ -92,17 +92,18 @@ A line in a rules file is only a reminder, and the assistant may miss it. To rea
 <li><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> <strong>Gemini CLI</strong>　<a href="https://geminicli.com/docs/reference/policy-engine/">Command rules</a></li>
 </ul>
 
-## Keep four things when moving a prompt between CLIs
+<a id="keep-four-things-when-moving-a-prompt-between-clis"></a>
+## How can I try the same task in two CLIs?
 
-1. Write down the file paths, allowed scope, and the order “list a plan first, then change after confirmation.”
-2. Record the model, provider, API key and approval / sandbox settings separately; they may change with the CLI.
-3. Describe the goal in ordinary language; use slash commands such as `/login` and `/permissions` only in the relevant tool’s section.
-4. Ask for `git diff`, test results, and unfinished items, and restore the worktree before using another CLI.
+1. Start with two copies of the same clean Git project, including `.git`. Note the starting commit ID from `git log -1 --oneline`.
+2. Note the model, provider, sign-in method, approvals and file permissions. **Never copy keys into notes or chat.**
+3. Give both the same goal and files to edit. Ask for a plan before approving edits. Use `/login` and `/permissions` only where supported.
+4. Compare edits with `git diff START` (replace `START` with that ID). Check `git status --short` for new files. Compare tests and unfinished work.
 
 <details markdown="1">
 <summary>Expand rules files, sandbox, and common questions</summary>
 
-- Claude Code’s project rules are in `CLAUDE.md`; Codex uses `AGENTS.md`. OpenCode gives `AGENTS.md` priority and uses `CLAUDE.md` as a compatibility fallback when it is absent; do not treat a nonexistent `OPENCODE.md` as a common format.
+- Claude Code’s project rules are in `CLAUDE.md`. Since [version 2.1.277](https://code.claude.com/docs/en/memory#agents-md), it reads `AGENTS.md` when there is no `CLAUDE.md` (checked 2026-12-31 UTC). Codex uses `AGENTS.md`. OpenCode gives `AGENTS.md` priority and uses `CLAUDE.md` as a compatibility fallback when it is absent; do not treat a nonexistent `OPENCODE.md` as a common format.
 - Gemini CLI’s project context and `.gemini/` settings follow its official docs; `--sandbox`, approval mode, and `--yolo` have different risks, so do not skip confirmation on your first try.
 - Since Codex CLI 0.180.0, some sessions that allow file edits (`workspace-write`) default to AI review. If policy allows, set `approvals_reviewer = "user"` in `config.toml` to review approval requests yourself. [Official guide](https://learn.chatgpt.com/docs/agent-approvals-security#automatic-approval-reviews) · checked 2026-12-26 UTC
 - Pi’s project trust is not a sandbox. Its official safety docs explicitly warn that it runs with the permissions of the user who starts it; use a container or another OS-level boundary when isolation is needed.
@@ -129,10 +130,11 @@ A line in a rules file is only a reminder, and the assistant may miss it. To rea
 <a id="return-to-track-a"></a>
 ## Return to Track B
 
-- For your first safe try, go to [B1](../tracks/cli/A1-cli-intro.en.md).
-- To change code and run tests, go to [B2](../tracks/cli/code-and-test.en.md).
-- To save rules, go to [B3](../tracks/cli/A2-cli-workflow.en.md).
-- To connect an MCP tool, go to [B4](../stages/05-claude-code-ecosystem.en.md).
-- To have GitHub run checks and see your usage, go to [B5](../tracks/cli/A3-cli-production.en.md).
+- [B1](../tracks/cli/A1-cli-intro.en.md) Plan it and make a draft
+- [B2](../tracks/cli/A2-cli-workflow.en.md) Rules and Skills
+- [B3](../stages/05-claude-code-ecosystem.en.md) Connect tools
+- [B4](../tracks/cli/code-and-test.en.md) Build a workflow
+- [Shared by B and C](../stages/harness-and-loop.en.md) Automatic checks and the loop
+- [B5](../tracks/cli/A3-cli-production.en.md) Test cases and handing it over
 
 > For maintainers: tools, sign-in, prices and providers change. Recheck the official docs and update the checked-on date before editing the table. Keep it factual, with no popularity or personal ratings.

@@ -1,0 +1,4 @@
+openai>=3.5,<4
+langgraph>=1.2,<2
+langgraph-checkpoint-sqlite>=3.2,<4
+anthropic>=1.1,<2  # Only starter_anthropic.py needs this package.

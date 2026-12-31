@@ -54,7 +54,7 @@ def test_book_keeps_chapters_and_assets_working(tmp_path: Path) -> None:
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
 def test_book_links_the_practice_download_to_the_repository(tmp_path: Path, suffix: str) -> None:
     repo = Path(__file__).resolve().parents[1]
-    chapter = Path(f"tracks/cli/A1-cli-intro{suffix}.md")
+    chapter = Path(f"tracks/cli/shopping-list-lab{suffix}.md")
     kit = f"examples/shopping-list/shopping-list{suffix}.zip"
     assert f"](../../{kit})" in (repo / chapter).read_text(encoding="utf-8")
     assert (repo / kit).is_file()
@@ -67,7 +67,7 @@ def test_book_links_the_practice_download_to_the_repository(tmp_path: Path, suff
     )
     book_links.finish_book(tmp_path, repo)
     rendered = page.read_text(encoding="utf-8")
-    # The book carries images only, so any other file has to open from the repository.
+    # The optional Git project and repository config still open on GitHub.
     for relative in (kit, "mkdocs.yml"):
         assert not (tmp_path / relative).exists()
         assert f'href="{book_links._GITHUB_BLOB_ROOT}{relative}"' in rendered
@@ -86,7 +86,10 @@ def test_book_arrows_follow_each_track() -> None:
         return dict(found)
 
     project = "CAPSTONE.html#track-a-project"
-    assert arrows("branches/for-everyday-users") == {"prev": "../before.html", "next": f"../{project}"}
+    assert arrows("tracks/personal/A1-read-messages")["prev"] == "../../stages/00-foundations.html"
+    assert arrows("tracks/personal/A2-check-calendar") == {"prev": "../../before.html", "next": "../../after.html"}
+    assert arrows("tracks/personal/A4-every-sunday")["next"] == f"../../{project}"
+    assert arrows("resources/personal-assistant-reference") == {}
     assert arrows("tracks/cli/A1-cli-intro")["prev"] == "../../stages/tools-and-skills.html"
     assert arrows("tracks/cli/A3-cli-production")["next"] == f"../../{project}"
     assert arrows("stages/03-tool-use-and-hello-agent")["prev"] == "tools-and-skills.html"
@@ -147,15 +150,15 @@ def test_every_lesson_in_the_menu_has_three_languages() -> None:
 def test_quick_guide_keeps_locale_and_existing_fragments() -> None:
     html = (
         '<h1 id="guide">Guide</h1><p>Introduction.</p>'
-        '<h2 id="meet-starterpy">Starter</h2>'
-        '<h2 id="six-steps-to-learn">Steps</h2>'
-        '<h2 id="if-you-get-stuck">Troubleshooting</h2>'
+        '<h2 id="where-should-i-start">Choose a track</h2>'
+        '<h2 id="whats-for-dinner">Try it</h2>'
+        '<h2 id="optional-practice-for-track-c">Code</h2>'
     )
     english = _quick_guide(html, locale="en", page_url="en/docs/HOW_TO_USE/")
-    assert '<h1 id="guide">How to use this curriculum</h1>' in english
-    assert 'href="#six-steps-to-learn">Six steps</a>' in english
-    assert 'href="../../PROGRESS/">Personal checklist</a>' in english
-    missing_section = html.replace("if-you-get-stuck", "other")
+    assert '<h1 id="guide">Guide</h1>' in english
+    assert 'href="#whats-for-dinner">Try the dinner example</a>' in english
+    assert 'href="../../PROGRESS/">Progress checklist</a>' in english
+    missing_section = html.replace("optional-practice-for-track-c", "other")
     assert _quick_guide(missing_section, locale="en", page_url="en/docs/HOW_TO_USE/") == missing_section
 
 
@@ -247,3 +250,32 @@ def test_illustrated_notes_preserve_code_status_and_ratings() -> None:
     assert 'aaz-glyph--goal"' in result
     assert result.endswith(status)
     assert illustrate_sections(result) == result
+
+
+def test_book_and_contributor_list_follow_the_same_track_b_as_the_site() -> None:
+    root = Path(__file__).resolve().parents[1]
+    source = (root / "scripts/build-mdbook.sh").read_text(encoding="utf-8")
+    book = source.split("# 路線 B", 1)[1].split("# 路線 C", 1)[0]
+    site = (root / "mkdocs.yml").read_text(encoding="utf-8")
+    expected = re.findall(r"^      - (B[1-5] — .+?): (.+?\.md)$", site, re.M)
+    assert len(expected) == 5
+    assert re.findall(r"^- \[(B[1-5] — [^]]+)\]\(([^)]+)\)", book, re.M) == expected
+    contributors = (root / "CONTRIBUTORS.md").read_text(encoding="utf-8")
+    assert re.findall(r"^\| (B[1-5] — [^|]+) \|", contributors, re.M) == [k for k, _ in expected]
+    assert book.index("B4 —") < book.index("harness-and-loop.md") < book.index("review-and-trim.md") < book.index("B5 —")
+
+
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+def test_book_serves_the_practice_kits_and_images_as_files(tmp_path: Path, suffix: str) -> None:
+    repo = Path(__file__).resolve().parents[1]
+    assets = [
+        f"dinner/dinner{suffix}.zip", *(f"dinner/screens/B{i}{suffix}.png" for i in (1, 2, 3, 5)),
+        f"ledger/ledger{suffix}.zip", *(f"ledger/screens/B{i}{suffix}.png" for i in range(1, 6)),
+    ]
+    for item in assets:
+        url = f"../../examples/{item}"
+        result = book_links.resolve_url(
+            url, page="tracks/cli/A1-cli-intro.html", output=tmp_path, repo=repo, ids={})
+        assert result == url
+        asset = Path("examples") / item
+        assert (tmp_path / asset).read_bytes() == (repo / asset).read_bytes()

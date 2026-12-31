@@ -2,7 +2,7 @@
 
 PowerShell:
     python -m pip install -r requirements.txt
-    $env:ANTHROPIC_API_KEY = "your-key"
+    # 依同一個資料夾的 README 設定 ANTHROPIC_API_KEY。
     python starter_anthropic.py
 
 Reserve $0.05 before a live run; tests use mocks and cost $0.

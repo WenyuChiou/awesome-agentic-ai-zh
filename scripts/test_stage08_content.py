@@ -87,7 +87,7 @@ RESOURCE_PAIRS = (
     ("https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool", "⭐⭐⭐⭐⭐"),
     ("https://developers.openai.com/api/docs/guides/tools-computer-use", "⭐⭐⭐⭐⭐"),
     ("https://openai.github.io/openai-agents-python/sandbox/guide/", "⭐⭐⭐⭐"),
-    ("https://support.google.com/chrome/answer/16283624?hl=en", "⭐⭐⭐"),
+    ("https://support.google.com/chrome/answer/16283624", "⭐⭐⭐"),
     ("https://github.com/anthropics/claude-quickstarts", "⭐⭐⭐⭐"),
     ("https://github.com/browser-use/browser-use", "⭐⭐⭐⭐⭐"),
     ("https://github.com/microsoft/playwright-mcp", "⭐⭐⭐⭐⭐"),

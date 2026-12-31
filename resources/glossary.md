@@ -56,7 +56,7 @@
 <tr><td>Graph Engineering</td><td>Workflow Graph 工程</td><td>C3／C4</td></tr>
 <tr><td>Tool Use</td><td>工具使用</td><td>C1</td></tr>
 <tr><td>Function Calling</td><td>函式／工具呼叫</td><td>C1</td></tr>
-<tr><td>Tool Schema</td><td>工具綱要／工具說明卡</td><td>C1</td></tr>
+<tr><td>Tool Schema</td><td>工具規格</td><td>C1</td></tr>
 <tr><td>Tool Call</td><td>工具請求</td><td>C1</td></tr>
 <tr><td>Tool Result</td><td>工具結果</td><td>C1</td></tr>
 <tr><td>Structured Output</td><td>結構化輸出</td><td>C1</td></tr>
@@ -247,7 +247,7 @@
 
 ### Tool Schema（工具綱要）
 
-**Tool Schema** 是工具說明卡，列出名稱、用途、輸入欄位、型別與必填條件。Schema 可以限制格式，但不能保證模型給的內容安全或真實。
+查天氣時，城市必填，溫度單位可以選填。**Tool Schema**（工具規格）列出工具名稱、用途、輸入欄位、資料型別和哪些欄位必填。它能限制格式，無法保證模型填的內容安全或正確。
 
 ### Tool Call（工具請求）
 
@@ -363,7 +363,7 @@
 
 ### Rules（規則）
 
-**Rules** 是每次都要遵守的事，例如份量一律用公克。寫進設定一次，不用每次提醒。
+**Rules（規則）** 是你希望助手每次都遵守的做法。例如，你可以把「食材重量都用公克表示」寫進自訂指示。
 
 ### Schedule（排程）
 
@@ -373,29 +373,29 @@
 
 ### MCP（Model Context Protocol）
 
-**MCP** 是很多連接器背後共用的接頭規格，讓 AI 應用接上外部資料與工具。Server 可提供 **Prompts**、**Resources** 與 **Tools**；Host／Client 決定如何呈現、授權與傳遞。完整欄位、transport 與安全規則以<a href="https://modelcontextprotocol.io/specification">現行規格</a>為準。
+許多連接器都用 **MCP** 這套規格，讓 AI 助手連接外部資料和工具。伺服器（Server）可以提供提示範本（**Prompts**）、資料（**Resources**）和工具（**Tools**）。使用者看到什麼、如何授權和傳輸資料，還要看主程式（Host）和用戶端（Client）的設計。欄位、傳輸方式和安全規則可查<a href="https://modelcontextprotocol.io/specification">現行規格</a>。
 
-📍 先看 [Stage 3](../stages/tools-and-skills.md)，要自己設定再看 [B4 的 5.2](../stages/05-claude-code-ecosystem.md#52--mcpmodel-context-protocol-基礎)
+📍 先看 [Stage 3](../stages/tools-and-skills.md)，要自己設定再看 [B3 的 5.2](coding-agent-reference.md#52--mcpmodel-context-protocol-基礎)
 
 ### Project Instructions（專案規則）
 
 **Project Instructions** 是工具在專案中讀取的共同守則，適合放用途、禁止事項、驗證指令與交付格式。各工具的檔名和載入順序不同。
 
-📍 入門：[B3](../tracks/cli/A2-cli-workflow.md)
+📍 入門：[B2](../tracks/cli/A2-cli-workflow.md)
 
 ### Skills / SKILL.md
 
-**Skill** 是需要時才讀取的操作指引。依 [Agent Skills 規格](https://agentskills.io/specification)，技能資料夾的 `SKILL.md` 開頭須有 `name` 和 `description`。安裝前先查權限、腳本與附件。
+**Skill**（技能）把一件事的做法寫成步驟，助手需要時才讀取。依 [Agent Skills 規格](https://agentskills.io/specification)，技能資料夾的 `SKILL.md` 開頭須有 `name` 和 `description`。安裝前先查權限、腳本與附件。
 
-📍 先看 [Stage 3 的例子](../stages/tools-and-skills.md#step-card)，再到 [B3](../tracks/cli/A2-cli-workflow.md) 自己做一個
+📍 看 [A3 怎麼整理下週](../tracks/personal/A3-save-the-method.md)，或看 [Stage 3 的例子](../stages/tools-and-skills.md#step-card)。想自己寫 `SKILL.md`，請看 [B2](../tracks/cli/A2-cli-workflow.md)。
 
 ### One-off Prompt（單次提示）
 
-**One-off Prompt** 是只服務眼前任務的一次性交代。每次都要遵守的規則放 Project Instructions；重複使用的流程才整理成 Skill。
+「這次只看午餐」是 **One-off Prompt（單次提示）**。在 B2，「沒回覆的人不算有空」寫進專案規則（Project Instructions）。每次改完網頁，再用 `check-dinner` 這個 Skill 逐項核對。
 
 ### Plugin / Marketplace
 
-**Plugin** 是把 Skills、commands、hooks 或 MCP 設定等元件包在一起的發布單位；**Marketplace** 是找到與安裝這些套件的目錄。
+**Plugin**（外掛）可一次安裝技能、指令、事件發生時自動執行的動作（hook）或 MCP 設定。你可以到 **Marketplace**（外掛市集）找外掛並安裝。
 
 ### Slash Command
 
@@ -419,7 +419,7 @@
 
 **Subagent** 是主 Agent 委派出去的隔離工作者，通常有自己的 context，完成後把結果交回。Claude Code 的現行設定、繼承與權限邊界見<a href="https://code.claude.com/docs/en/sub-agents">官方文件</a>；Subagent 不是自動正確，也要有明確任務與驗證。
 
-📍 教學：[B4 的 5.5](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) · [派工範例集](./subagent-cookbook.md) · [子助手進階使用](./subagent-advanced.md)
+📍 教學：[B3 的 5.5](coding-agent-reference.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) · [派工範例集](./subagent-cookbook.md) · [子助手進階使用](./subagent-advanced.md)
 
 <a id="6-production--eval--cost"></a>
 ## 6. 上線、評測與費用（Production、Eval、Cost）
@@ -542,7 +542,7 @@
 
 **Agent Production Engineering** 是本學習地圖對「讓 Agent 可以長期、安全、可觀察地運作」的上位名稱。它把 Harness、Loop、Workflow Graph、Eval、Guardrails、成本、復原與人工核准放在同一章討論。
 
-學習順序是 [C1 的 Agent Loop](../stages/03-tool-use-and-hello-agent.md) → [C3 的 Workflow Graph／Agent Framework](../stages/04-agent-frameworks.md) → [B、C 共用的 Harness 與 Loop](../stages/harness-and-loop.md) → [C4 的 Agent Production Engineering](../stages/07-multi-agent-production.md)。Prompt、Context、Harness、Loop、Graph 會一起工作；它們不是五層，也不會互相取代。
+學習順序是 [C1 的 Agent Loop](../stages/03-tool-use-and-hello-agent.md) → [C2 的 RAG 與 Memory](../stages/06-memory-rag.md) → [C3 的 Workflow Graph／Agent Framework](../stages/04-agent-frameworks.md) → [B、C 共用的 Harness 與 Loop](../stages/harness-and-loop.md) → [C4 的 Agent Production Engineering](../stages/07-multi-agent-production.md)。Prompt、Context、Harness、Loop、Graph 會一起工作；它們不是五層，也不會互相取代。
 
 <a id="agent-harness執行工作台"></a>
 ### Harness（執行架構）

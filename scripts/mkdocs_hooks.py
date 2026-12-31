@@ -50,9 +50,8 @@ _LANGUAGE_SWITCHER_LINE = re.compile(
     r"[^\n]*\n?"
 )
 
-# Rewrite in-content links to the root README (now `about.md`) -> about, so
-# they resolve on the site. A leading `examples/` breaks the `(?:\.\./)*`
-# prefix match, so examples/.../README.md links are left untouched.
+# Only the root README moves to about.md. A relative link can also point to
+# a parent directory's README, so check the source depth before rewriting.
 _README_LINK = re.compile(r'(\]\((?:\.\./)*)README((?:\.en|\.zh-Hans)?\.md)')
 # "← Back to the main route" means the front page: the README on GitHub, the home page here.
 _BACK_LINK = re.compile(r"(\[← [^\]]+\]\((?:\.\./)*)README((?:\.en|\.zh-Hans)?\.md\))")
@@ -63,7 +62,7 @@ _HTML_LINK = re.compile(
 )
 _UI_ASSET = re.compile(
     r'(?P<attr>\b(?:src|srcset)=")(?:\.\./)*'
-    r'(?P<path>resources/ui/(?:brands|course)/[a-z-]+\.(?:svg|png|webp))(?=")'
+    r'(?P<path>resources/ui/(?:brands|course)/[a-z-]+\.(?:svg|png|webp)|examples/dinner/screens/[\w.-]+\.png)(?=")'
 )
 _GITHUB_BLOB_ROOT = "https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/"
 _THEME_SEARCH_SHARE = re.compile(
@@ -93,10 +92,18 @@ _PAGE_TITLE_ICONS = {
     "stages/07-multi-agent-production": "launch",
     "stages/07.5-advanced-agentic-concepts": "reading",
     "stages/08-agent-interfaces": "interface",
+    "tracks/personal/A1-read-messages": "prompt",
+    "tracks/personal/A2-check-calendar": "key",
+    "tracks/personal/A3-save-the-method": "reading",
+    "tracks/personal/A4-every-sunday": "workflow",
     "tracks/cli/A1-cli-intro": "knowledge-worker",
     "tracks/cli/code-and-test": "terminal",
     "tracks/cli/A2-cli-workflow": "reading",
     "tracks/cli/A3-cli-production": "check",
+    "tracks/cli/github-lab": "branches",
+    "resources/personal-assistant-reference": "reading",
+    "resources/coding-agent-reference": "reading",
+    "resources/agent-build-reference": "reading",
     "branches/for-researcher": "researcher",
     "branches/for-developer": "developer",
     "branches/for-teacher": "teacher",
@@ -135,6 +142,10 @@ _FULL_SIZE_LABELS = {
     "zh-Hans": "打开原图（新标签页）",
 }
 # On a phone the words in a picture stay readable because it keeps its width and slides sideways.
+_LEDGER_ZOOM_LABELS = {"zh-TW": "放大閱讀", "zh-Hans": "放大阅读", "en": "Zoom in"}
+_LEDGER_DIAGRAM = re.compile(
+    r"dinner-(?:roadmap|tools|flow|harness|loop)(?:\.en|\.zh-Hans)?\.png"
+)
 _SWIPE_LABELS = {
     "zh-TW": "左右滑動，看完整張圖",
     "en": "Swipe sideways to see it all",
@@ -357,6 +368,7 @@ def _resolve_source_target(src_path: str, href_path: str) -> str:
 
 
 _HOW_TO_USE = re.compile(r"docs/HOW_TO_USE(?:\.en|\.zh-Hans)?\.md")
+_LOCALIZED_KIT_DIRS = ("examples/shopping-list/", "examples/ledger/", "examples/dinner/")
 
 
 def _is_public_markdown(path: str) -> bool:
@@ -457,7 +469,7 @@ def rewrite_local_html_links(
         elif (
             source_locale != "zh-TW"
             and repo_target.is_file()
-            and target.startswith("examples/shopping-list/")
+            and target.startswith(_LOCALIZED_KIT_DIRS)
             and repo_target.suffix == ".zip"
         ):
             # Each language has its own kit, and MkDocs already points this link at it.
@@ -465,7 +477,7 @@ def rewrite_local_html_links(
             return match.group(0)
         elif (
             repo_target.is_file()
-            and target.startswith(("examples/capstone/quotation-review/", "examples/shopping-list/"))
+            and target.startswith(("examples/capstone/quotation-review/", *_LOCALIZED_KIT_DIRS))
             and repo_target.suffix in {".zip", ".txt"}
         ):
             # These lesson downloads ship once at the root of the multilingual
@@ -622,8 +634,13 @@ def enhance_diagram_html(content: str, *, locale: str) -> str:
         alt = _attribute(image, "alt") or "diagram"
         aria_label = html_lib.escape(f"{label}: {alt}", quote=True)
         swipe = _SWIPE_LABELS.get(locale, _SWIPE_LABELS["zh-TW"])
+        zoom = ""
+        if _LEDGER_DIAGRAM.fullmatch(basename):
+            zoom_label = _LEDGER_ZOOM_LABELS.get(locale, _LEDGER_ZOOM_LABELS["zh-TW"])
+            zoom = f'<label class="aaz-diagram__zoom"><input type="checkbox"> {zoom_label}</label>\n'
         return (
             '<figure class="aaz-diagram">\n'
+            f'{zoom}'
             f'<a class="aaz-diagram__image-link" href="{src}" target="_blank" '
             f'rel="noopener" aria-label="{aria_label}">{image}</a>\n'
             f'<figcaption class="aaz-diagram__caption"><span class="aaz-diagram__swipe">{swipe}</span>'
@@ -691,15 +708,22 @@ def on_nav(nav, *, config, files):
             pages[source].next_page = pages[target]
             pages[target].previous_page = pages[source]
 
-    # Every track starts after Stage 3, and the capstone serves them all, so only
-    # change one direction.
-    for first in ("A1-cli-intro", "03-tool-use-and-hello-agent"):
-        if first in pages and "tools-and-skills" in pages:
-            pages[first].previous_page = pages["tools-and-skills"]
+    # Track A starts after Stage 0, tracks B and C after Stage 3. The capstone serves
+    # them all. So only change one direction.
+    if "tools-and-skills" in pages:
+        # Let readers choose A, B or C in the lesson instead of sending everyone to A.
+        pages["tools-and-skills"].next_page = None
+    for first, before in (
+        ("A1-read-messages", "00-foundations"),
+        ("A1-cli-intro", "tools-and-skills"),
+        ("03-tool-use-and-hello-agent", "tools-and-skills"),
+    ):
+        if first in pages and before in pages:
+            pages[first].previous_page = pages[before]
     if "08-agent-interfaces" in pages and "CAPSTONE" in pages:
         pages["08-agent-interfaces"].next_page = pages["CAPSTONE"]
     for last, section in (
-        ("for-everyday-users", "track-a-project"),
+        ("A4-every-sunday", "track-a-project"),
         ("A3-cli-production", "track-a-project"),
         ("07-multi-agent-production", "track-b-project"),
     ):
@@ -711,9 +735,20 @@ def on_nav(nav, *, config, files):
     # Stage 0 opens the course, and advanced design is optional. The pages next to them
     # in the menu (the roadmap and a role guide) are not a step before or after.
     if "00-foundations" in pages:
-        pages["00-foundations"].previous_page = None
+        start = pages["00-foundations"]
+        start.previous_page = None
+        # Translated indexes may not be marked as the MkDocs homepage.
+        home_url = start.url.partition("stages/")[0]
+        for page in nav.pages:
+            if page.url == home_url:
+                page.next_page = start
+                break
     if "07.5-advanced-agentic-concepts" in pages:
         pages["07.5-advanced-agentic-concepts"].next_page = None
+    # Track A's look-up page sits after A4 in the menu. It is not a step of the track.
+    if "personal-assistant-reference" in pages:
+        lookup = pages["personal-assistant-reference"]
+        lookup.previous_page = lookup.next_page = None
 
     # Tracks B and C both pass through the shared pages: B4 to B5, and C3 to C4.
     shared = [pages[name] for name in _SHARED_BC_TITLES if name in pages]
@@ -724,7 +759,7 @@ def on_nav(nav, *, config, files):
         for page, titles in zip(shared, _SHARED_BC_TITLES.values(), strict=True)
     ]
     for before, after in (
-        ("05-claude-code-ecosystem", "A3-cli-production"),
+        ("code-and-test", "A3-cli-production"),
         ("04-agent-frameworks", "07-multi-agent-production"),
     ):
         if before not in pages or after not in pages:
@@ -744,8 +779,16 @@ def on_nav(nav, *, config, files):
 def on_page_markdown(markdown: str, *, page, config, files) -> str:
     src = (getattr(page.file, "src_path", "") or "").replace("\\", "/")
     basename = src.rsplit("/", 1)[-1]
-    markdown = _BACK_LINK.sub(r"\1index\2", markdown)
-    markdown = _README_LINK.sub(r"\1about\2", markdown)
+    root_link = "](" + "../" * src.count("/")
+
+    def root_readme(match: re.Match[str], stem: str) -> str:
+        prefix, suffix = match.groups()
+        if not prefix.endswith(root_link):
+            return match.group(0)
+        return f"{prefix}{stem}{suffix}"
+
+    markdown = _BACK_LINK.sub(lambda match: root_readme(match, "index"), markdown)
+    markdown = _README_LINK.sub(lambda match: root_readme(match, "about"), markdown)
     if src in {"about.md", "about.en.md", "about.zh-Hans.md"}:
         markdown = drop_docs_site_pointer(markdown)
     if basename == "CHANGELOG.md":
@@ -755,16 +798,15 @@ def on_page_markdown(markdown: str, *, page, config, files) -> str:
     return strip_github_language_switcher(markdown)
 
 
-_GUIDE_TITLES = {"zh-TW": "怎麼用這份教材", "zh-Hans": "怎么用这份教材", "en": "How to use this curriculum"}
 _GUIDE_LINKS = {
-    "zh-TW": ("快速掃讀", "先跑範例", "六步練習", "卡住時", "個人進度清單"),
-    "zh-Hans": ("快速浏览", "先跑示例", "六步练习", "卡住时", "个人进度清单"),
-    "en": ("Quick guide", "Run the starter", "Six steps", "Get unstuck", "Personal checklist"),
+    "zh-TW": ("快速導覽", "選起點", "試試晚餐的例子", "路線 C 選讀", "學習進度表"),
+    "zh-Hans": ("快速导航", "选起点", "试试晚餐的例子", "路线 C 选读", "学习进度表"),
+    "en": ("Quick guide", "Choose a track", "Try the dinner example", "Optional code", "Progress checklist"),
 }
 _GUIDE_FRAGMENTS = {
-    "zh-TW": ("先認識-starterpy", "六步學習循環", "如果卡住"),
-    "zh-Hans": ("先认识-starterpy", "六步学习循环", "如果卡住"),
-    "en": ("meet-starterpy", "six-steps-to-learn", "if-you-get-stuck"),
+    "zh-TW": ("從哪裡開始", "今晚吃什麼", "路線-c-選讀"),
+    "zh-Hans": ("从哪里开始", "今晚吃什么", "路线-c-选读"),
+    "en": ("where-should-i-start", "whats-for-dinner", "optional-practice-for-track-c"),
 }
 
 
@@ -772,7 +814,10 @@ def _quick_guide(content: str, *, locale: str, page_url: str) -> str:
     """Place jump links after the introduction without changing heading IDs."""
     from mkdocs.utils import get_relative_url
 
-    opening = re.match(r"\s*<h1\b[^>]*>.*?</h1>\s*<p>.*?</p>", content, re.DOTALL)
+    # A previous page title may still have an explicit bookmark above the H1.
+    opening = re.match(
+        rf"\s*(?:<p>{_ANCHOR}</p>\s*)?<h1\b[^>]*>.*?</h1>\s*<p>.*?</p>", content, re.DOTALL
+    )
     fragments = _GUIDE_FRAGMENTS[locale]
     if not opening or not all(f'id="{key}"' in content for key in fragments):
         return content
@@ -782,12 +827,7 @@ def _quick_guide(content: str, *, locale: str, page_url: str) -> str:
     links = [*jump_links, (progress, checklist)]
     items = "".join(f'<li><a href="{href}">{label}</a></li>' for href, label in links)
     panel = f'<nav class="aaz-quick-guide" aria-label="{title}"><strong>{title}</strong><ul>{items}</ul></nav>'
-    intro = re.sub(
-        r"(<h1\b[^>]*>)[^<]+(?=<a\b|</h1>)",
-        lambda match: match[1] + _GUIDE_TITLES[locale],
-        opening[0],
-        count=1,
-    )
+    intro = opening[0]
     return f"{intro}\n{panel}\n{content[opening.end():]}"
 
 
@@ -818,13 +858,37 @@ def _role_title(match: re.Match) -> str:
 def name_kit_downloads(html: str, *, locale: str) -> str:
     """Save a translated practice kit under the name its lesson tells readers to keep.
 
-    The multilingual build serves shopping-list.en.zip as en/…/shopping-list.zip.
+    MkDocs serves translated ZIPs under a locale prefix and drops the locale
+    from the file name. A kit linked from its own README has no directory prefix.
     """
     if locale == "zh-TW":
         return html
     return re.sub(
-        r'(<a href="(?:[^"]*/)?shopping-list/shopping-list\.zip")',
-        rf'\1 download="shopping-list.{locale}.zip"',
+        r'(<a href="(?:[^":]*/)?(shopping-list|ledger)\.zip")',
+        rf'\1 download="\2.{locale}.zip"',
+        html,
+    )
+
+
+_LIVE_DEMO = re.compile(
+    r'<a class="aaz-live-demo" href="https://wenyuchiou\.github\.io/awesome-agentic-ai-zh/([^"]+)">'
+    r'\s*<img\b[^>]*?alt="([^"]*)"[^>]*>\s*</a>'
+)
+
+
+def embed_live_demos(html: str, *, url: str) -> str:
+    """Let readers use the finished tool inside the lesson.
+
+    GitHub drops frames, so the Markdown keeps a picture that links to the published
+    page. The site already serves that page, so it can show the real thing instead.
+    """
+    from mkdocs.utils import get_relative_url
+
+    return _LIVE_DEMO.sub(
+        lambda match: (
+            f'<iframe class="aaz-live-demo" src="{get_relative_url(match[1], url)}" '
+            f'title="{match[2]}" loading="lazy"></iframe>'
+        ),
         html,
     )
 
@@ -1087,6 +1151,39 @@ def break_menu_labels_between_phrases(output: str) -> str:
     return _MENU_LABEL.sub(replace, output)
 
 
+_SHORT_TERMS = re.compile(
+    r'<div class="reader-core-terms reader-terms-list">\s*<table\b.*?</table>\s*</div>', re.S
+)
+
+
+def list_short_terms(html: str, *, locale: str) -> str:
+    """Show a table of a few core terms as a list: **Workspace** what it is. How this page uses it.
+
+    The Markdown keeps the table, which reads best on GitHub. On the site four to six short
+    terms fit one phone screen as a list. The column names and the groups stay on GitHub.
+    """
+    english = locale == "en"
+
+    def replace(match: re.Match[str]) -> str:
+        items = []
+        rows = re.findall(r"<tr>(.*?)</tr>", match[0], re.S)
+        # A row this step cannot read would vanish from the site without a word.
+        if len(rows) < 2 or len(rows) != match[0].count("<tr") or "<td" in rows[0]:
+            raise ValueError("reader-terms-list needs a header row, then plain <tr> rows")
+        for row in rows[1:]:
+            term, meaning, use = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
+            items.append(f"<li>{term}{' — ' if english else ' '}{meaning}{' ' if english else ''}{use}</li>")
+        return "<ul>\n" + "\n".join(items) + "\n</ul>"
+
+    return _SHORT_TERMS.sub(replace, html)
+
+
+def _served_path(path: str) -> str:
+    """`screens/B2.en.png` is published as `en/…/screens/B2.png`; other files keep their path."""
+    localized = re.fullmatch(r"(.+)\.(en|zh-Hans)(\.png)", path)
+    return f"{localized[2]}/{localized[1]}{localized[3]}" if localized else path
+
+
 def on_page_content(html: str, *, page, config, files) -> str:
     from mkdocs.utils import get_relative_url
 
@@ -1095,10 +1192,11 @@ def on_page_content(html: str, *, page, config, files) -> str:
     html = rewrite_local_html_links(html, src_path=src, page_url=page.url)
     html = re.sub(r"<p>\s*</p>\s*(?=<h[1-6]\b)", "", _ANCHOR_OF_THE_TITLE.sub("", html))
     html = _UI_ASSET.sub(
-        lambda match: match["attr"] + get_relative_url(match["path"], page.url), html
+        lambda match: match["attr"] + get_relative_url(_served_path(match["path"]), page.url), html
     )
     locale = _locale_for_page(src, page.url)
     html = name_kit_downloads(html, locale=locale)
+    html = list_short_terms(embed_live_demos(html, url=page.url), locale=locale)
     if _HOW_TO_USE.fullmatch(src):
         html = _quick_guide(html, locale=locale, page_url=page.url)
     if src.endswith(".md"):
@@ -1117,10 +1215,14 @@ def on_page_content(html: str, *, page, config, files) -> str:
                 flags=re.S,
             )
         if stem in {
+            "tracks/personal/A1-read-messages",
+            "tracks/personal/A2-check-calendar",
+            "tracks/personal/A3-save-the-method",
+            "tracks/personal/A4-every-sunday",
             "tracks/cli/A1-cli-intro",
-            "tracks/cli/code-and-test",
             "tracks/cli/A2-cli-workflow",
             "stages/05-claude-code-ecosystem",
+            "tracks/cli/code-and-test",
             "stages/harness-and-loop",
             "stages/review-and-trim",
             "tracks/cli/A3-cli-production",
@@ -1132,7 +1234,7 @@ def on_page_content(html: str, *, page, config, files) -> str:
             # These links name an <a name>, and instant navigation looks for an id. Let the
             # browser follow them; sections.js opens the closed details around the target.
             html = re.sub(r'<a href="(#user-content-[^"]+)">', r'<a href="\1" target="_self">', html)
-        if stem.startswith(("stages/", "tracks/cli/")):
+        if stem.startswith(("stages/", "tracks/")):
             # The station comes first: "Stage 2", "B4", "Shared by B and C", "Optional".
             # Leave headings with inline markup alone. Material owns their permalink.
             html = re.sub(
@@ -1190,7 +1292,8 @@ _NOTE_MARK = re.compile(
 # ---- Sections that open on demand -------------------------------------------------
 # A lesson used to show 10 to 30 phone screens at once. The site now shows the opening,
 # the first section, and one line for each later title. Readers open what they need.
-# The chapters that all tracks share also show their core terms and exercises.
+# The chapters that all tracks share also show their core terms and exercises. In C1–C4 only the extra
+# exercises are closed, and the second and third main exercise show their titles.
 # This runs after the search plugin has read the page, so results still name a section.
 _FOLD_LABELS = {
     "zh-TW": ("展開全部段落", "收合全部段落"),
@@ -1207,13 +1310,17 @@ _ANCHORS_ABOVE = re.compile(rf"(?:\s*(?:<p>(?:\s*{_ANCHOR})+\s*</p>|{_ANCHOR}))+
 _ANCHOR_OF_THE_TITLE = re.compile(
     rf'<a id="([^"]+)"></a>(?=(?:\s|</?p>|{_ANCHOR})*<h[1-6]\b[^>]*\bid="\1")'
 )
+_EXIT_HEADING = re.compile(r"往下走之前的自我[檢检]查|Self-check before (?:you move on|your next stop)", re.I)
 _SAFETY_HEADING = re.compile(r"<h2\b[^>]*>\s*[🛡⚠🛑]")
 _TERMS_HEADING = re.compile(r"<h2\b[^>]*>\s*🧩")
 # All three tracks start with these four chapters, so everyone needs their terms and exercises.
 _FOUNDATION_PAGE = re.compile(r"stages/(?:00-foundations|01-llm-basics|02-prompt-engineering|tools-and-skills)\.")
 _FOUNDATION_HEADING = re.compile(
-    r"核心名?[詞词]|[動动]手[練练][習习]|\bcore terms\b|\bhands-on exercises\b|^practice:", re.I
+    r"接下[來来]走哪一[條条]|Which track is next|核心名?[詞词]|[動动]手[練练][習习]|\bcore terms\b|\bhands-on exercises\b|^practice:", re.I
 )
+# C1–C4 build one assistant. Only their extra exercises are optional, so only those stay closed.
+_TRIP_PAGE = re.compile(r"stages/(?:03-tool-use-and-hello-agent|04-agent-frameworks|06-memory-rag|07-multi-agent-production)\.")
+_EXTRA_EXERCISES = "🔎"
 # Policies and other one-minute pages stay whole.
 _FOLD_MIN_BLOCKS = 32
 # An old anchor on its own line makes a paragraph that shows nothing, so it does not count.
@@ -1343,14 +1450,17 @@ def _fold_steps(body: str) -> str:
     )
 
 
-def _everyone_needs(title: str) -> bool:
-    """Tell whether a section of a shared chapter holds its core terms or its exercises."""
+def _everyone_needs(title: str, *, foundation: bool) -> bool:
+    """Match visible heading text even when a word break splits a phrase."""
     text = html_lib.unescape(re.sub(r'<a class="headerlink".*?</a>|<[^>]+>', "", title))
-    return bool(_FOUNDATION_HEADING.search(_PICTOGRAPH.sub("", text).strip()))
+    text = _PICTOGRAPH.sub("", text).strip()
+    return bool(_EXIT_HEADING.search(text) or (foundation and _FOUNDATION_HEADING.search(text)))
 
 
-def fold_sections(content: str, *, locale: str, foundation: bool = False) -> str:
-    """Show the opening, the first section and every other title of a long page."""
+def fold_sections(
+    content: str, *, locale: str, foundation: bool = False, continuous: bool = False, trip: bool = False
+) -> str:
+    """Keep a continuous lesson open while retaining navigation and author-supplied details."""
     head, landing, page = content.partition(_LANDING)
     if landing:
         page, tail = page.rsplit("</div>", 1)
@@ -1365,14 +1475,27 @@ def fold_sections(content: str, *, locale: str, foundation: bool = False) -> str
         f'<p class="aaz-fold-tools"><button type="button" data-show="{show}" data-hide="{hide}" hidden>'
         f"{show}</button></p>\n"
     )
+    # In the learning guide, leave the no-code examples visible up to Track C.
+    guide_intro = 'class="aaz-quick-guide"' in opening
+    # The Track B lessons and the Loop page between them share a hands-on path. Keep every step
+    # on that path accessible without opening nested boxes. The separate labs retain normal folding.
+    ledger = bool(re.search(r'id="(?:ledger-b[1-5]|dinner-loop|dinner-review)"', page))
+    on_path = ledger
     folds = []
     for index, (title, body) in enumerate(sections):
+        if 'id="ledger-options"' in title:
+            on_path = False
+        readable = continuous or on_path or (
+            ledger and any(marker in title for marker in ("🎯", "✅", "📚", "📖"))
+        )
+        if guide_intro and f'id="{_GUIDE_FRAGMENTS[locale][-1]}"' in title:
+            guide_intro = False
         opened = (
-            index == 0 or bool(_SAFETY_HEADING.search(title)) or _holds_little(body)
-            or (foundation and _everyone_needs(title))
+            readable or guide_intro or index == 0 or bool(_SAFETY_HEADING.search(title)) or _holds_little(body)
+            or _everyone_needs(title, foundation=foundation) or (trip and _EXTRA_EXERCISES not in title)
         )
         folds.append(_folded(
-            title, _fold_steps(body), level=2, opened=opened, hinted=bool(landing),
+            title, body if readable else _fold_steps(body), level=2, opened=opened, hinted=bool(landing),
             # A list of core terms is not a list of exercises, and its title already says what it holds.
             steps="" if opened or landing or _TERMS_HEADING.search(title) else _preview(body, locale=locale),
         ))
@@ -1386,6 +1509,9 @@ def on_page_context(context, *, page, config, nav):
         try:
             page.content = fold_sections(
                 page.content, locale=_locale_for_page(src, page.url), foundation=bool(_FOUNDATION_PAGE.match(src)),
+                trip=bool(_TRIP_PAGE.match(src)),
+                # Track A keeps one conversation going, so a folded exercise would hide the next message to send.
+                continuous=src.startswith(("branches/for-everyday-users.", "tracks/personal/")),
             )
         except ValueError as error:
             # The line number counts lines of the built page, so name the source file.

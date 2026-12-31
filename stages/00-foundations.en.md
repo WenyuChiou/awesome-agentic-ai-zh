@@ -6,9 +6,11 @@
 
 <div class="aaz-stage-start" markdown="1">
 
-You and a friend are planning five days and four nights in Tokyo. Suppose it rains on day three. What could you do instead of going to the park?
+You and a friend have five days and four nights in Tokyo. If it rains on day three, what could replace the park visit?
 
 An **AI agent** is a system that works toward a goal you give it. After each step, it looks at the result and decides whether to continue, try something else, or stop and ask you.
+
+What if you got one meal wrong? Check the math yourself.
 
 <div class="aaz-start-actions">
 <a class="aaz-primary" href="#expense-practice" target="_self">Try a meal expense report</a>
@@ -20,7 +22,7 @@ An **AI agent** is a system that works toward a goal you give it. After each ste
 
 ## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Where should I start?
 
-New here? Read on. Used AI before? <a href="../branches/for-everyday-users.en.md#reminder-practice">Draft a reminder</a> or <a href="01-llm-basics.en.md"><strong>explore language models</strong></a>.
+New here? Read on. Used AI before? <a href="../tracks/personal/A1-read-messages.en.md">Sort a week of messages</a> or <a href="01-llm-basics.en.md"><strong>explore language models</strong></a>.
 
 <a id="-learning-goals"></a>
 
@@ -64,8 +66,6 @@ Take a step, look at the result, decide what’s next. That’s an **agent loop*
 
 ## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> Core terms
 
-Five words come up along the way.
-
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="Five terms for planning a trip">
 <table align="center">
   <thead><tr><th scope="col">First question</th><th scope="col">Core term</th><th scope="col">Plain meaning</th><th scope="col">In this example</th></tr></thead>
@@ -106,7 +106,7 @@ Want it to remember your preferences? See the <a href="tools-and-skills.en.md#re
 
 ### Does the assistant need my files?
 
-The venue and date are enough to look up hours. Before you hand over your itinerary, check which files it can read.
+The venue and date are enough to look up hours. Before you share your itinerary, check which files it can read.
 
 <a id="expense-practice"></a>
 <a id="practice-with-a-meal-expense-report"></a>
@@ -115,7 +115,7 @@ The venue and date are enough to look up hours. Before you hand over your itiner
 
 ## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Practice: Meal costs
 
-After a work trip, you need to know what you spent and what you can claim. Paste this into a new chat with your usual assistant. New to this? Use the free plan of ChatGPT, Gemini or Claude. No receipts or bank account needed.
+If you correct lunch, will the total be right? Paste this into a free chat app like ChatGPT or Gemini. About 5 minutes. No receipts or bank account.
 
 ```text
 Meals on my work trip
@@ -126,7 +126,7 @@ Dinner TWD 150
 Show a table and total.
 ```
 
-80 + 120 + 150 = **TWD 350**. Note the answer, then paste this into the same chat.
+80 + 120 + 150 = **TWD 350**. Now paste this into the same chat.
 
 ```text
 I got lunch wrong.
@@ -149,9 +149,9 @@ How much can I claim?
 | Total spent | 80 + 130 + 150 = **TWD 360** |
 | Amount to claim | 80 + 130 = **TWD 210** |
 
-Dinner’s TWD 150 stays in total spent.
+**Got TWD 210?** Check that dinner still counts as spending.
 
-If you haven’t said whether you can claim dinner, the assistant should ask or mark it as unconfirmed.
+If you haven’t said whether you can claim dinner, it should ask or mark it as unconfirmed.
 
 <a id="-completion-check"></a>
 
@@ -166,7 +166,8 @@ If you haven’t said whether you can claim dinner, the assistant should ask or 
 
 ## <img class="course-symbol" src="../resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> What’s next?
 
-Calculators can add. If you say “I got lunch wrong,” how does the assistant know which number to change? Explore language models in <a href="01-llm-basics.en.md" target="_self">Stage 1</a>.
+- **Use one first:** On <a href="../tracks/personal/A1-read-messages.en.md">Track A</a>, sort next week’s messages on your phone (about 30 min).
+- **Understand it first:** If you say “I got lunch wrong,” how does it know which one to change? See <a href="01-llm-basics.en.md" target="_self">Stage 1</a>. Tracks B and C start there too.
 
 <a id="find-a-project"></a>
 <a id="-find-an-open-source-tool"></a>

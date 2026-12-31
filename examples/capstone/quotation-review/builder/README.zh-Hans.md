@@ -8,7 +8,7 @@
 
 在 GitHub 打开这份教材的项目主页，选择正在阅读的分支，再点 **Code → Download ZIP**。解压后找到 `examples/capstone/quotation-review`。`materials` 和 `builder` 两个文件夹要放在同一级。路线 A、B 的练习包只有数据。
 
-三个语言版本的程序都读 `materials/zh-TW` 里的模拟邮件和丙家商品页。Q17 原始条件由人工录入。读不到商品页就标记 `unavailable`。写入示范只改甲家四格，历史、周报、乙家的写入与异常恢复记录留给你完成。程序没有邮箱、定时运行、发信或下单功能。
+三个语言版本共用同一个程序。它读取 `materials/zh-TW` 里的繁体中文练习邮件和丙家商品页。想看简体中文，可以在 `materials/zh-Hans` 里按邮件编号对照。甲家 Q17 的原始条件已由人工录入。读不到丙家商品页时，预览会显示 `unavailable`。
 
 在 `builder` 文件夹打开终端，用 Python 3.11 以上版本运行第一批。预览和评分只用标准库，无需账号，离线即可运行。
 
@@ -29,13 +29,13 @@ python3 starter.py score --save
 
 用 `uv` 装 Python 的话，把 `python` 或 `python3` 换成 `uv run --python 3.12 python`。下一节的命令也一样。
 
-对照 [E08](../materials/zh-Hans/batch-1/E08.txt)。甲家每个 U 盘从 90 降到 85 元，120 个含运费共 **10,500 元新台币**。乙家的 `B_total` 还是 `null`，这正是第一题要补的地方。直接沿用上周表格答对 **2/5**，初始程序答对 **4/5**。
+先看 [E08](../materials/zh-Hans/batch-1/E08.txt)。甲家每个 U 盘从 90 降到 85 元，120 个含运费共 **10,500 元新台币**。再找乙家的 `B_total`，屏幕上还是 `null`，说明程序还没算出总额。这就是初始程序答错的第 `D2` 题。沿用上周的表格答对 **2/5**，初始程序答对 **4/5**。
 
 `--save` 会把每题的答案存到 `.cache/dev-before.json`。改程序前存一次就够了。如果文件已经存在，程序会保留原文件。
 
 ## 先补乙家的报价
 
-1. 在 `quote_rules.py` 找到两个 `TODO`。读 [E10](../materials/zh-Hans/batch-1/E10.txt)，计算整盒数和含运费的总额。只说发货时，到货栏留空。
+1. 在 `quote_rules.py` 找到两个 `TODO`。对照 [E10](../materials/zh-Hans/batch-1/E10.txt)，原文里的 `10 支一盒` 就是每盒 10 个，每盒 800 元，免运费。要买 120 个，得买几盒？算出含运费的总额 `B_total`。邮件里只说今天可以发货，所以 `B_arrival` 先留 `null`。
 2. 再运行 `python starter.py preview --batch 2`（macOS / Linux 用 `python3 starter.py preview --batch 2`）。这条命令会一起读取两批邮件。打开 [E18](../materials/zh-Hans/batch-2/E18.txt)。乙家后来保证几点能送到？让新版保留原价，更新到货时间。日期用台北时间 `YYYY-MM-DD HH:MM`。
 3. 改好 `VERSION`，运行 `python starter.py score --compare --trials 2`（macOS / Linux 用 `python3 starter.py score --compare --trials 2`）。程序会运行两次，每题都跟刚保存的答案比。记下哪题答错了、为什么、怎么改。
 
@@ -68,7 +68,9 @@ python3 starter.py approve
 
 </details>
 
-这个练习同时只让一个人操作。`stage` 会把甲家的版本、单价、来源和核对时间列在 `.cache/review.json`。清单里的 `E8 版本` 是表格的一格，`E08` 才是邮件编号。
+建议一次只让一个人编辑这个文件。运行 `stage` 后，可以打开 `.cache/review.json`。里面列出甲家的版本（E8）、单价（G8）、来源（M8）和核对时间（N8）。`E8` 是单元格，`E08` 是邮件编号。
+
+批准后，示例只会把这四个单元格写入练习副本。刚才算出的乙家总额和到货时间仍然只在预览里。接下来需要你补上乙家的写入、历史报价和周报，并记录中断后如何恢复。程序没有连接邮箱，也不会定时运行、发邮件或下单。
 
 1. 先按 Enter 拒绝。检查原表有没有变。
 2. **试一次中断。** 把 `.cache/review.json` 改名为 `paused.json`，再运行 `python starter.py approve`。找不到原清单时，程序应该停下来，不能写表。记下错误信息。
@@ -117,13 +119,13 @@ python3 starter.py suggest
 <details markdown="1">
 <summary>云端版｜选用 Anthropic 比较</summary>
 
-先安装 `requirements.txt`，在环境变量设置 `ANTHROPIC_API_KEY`。只在同意将这段虚构文字传到云端后，才运行 `python starter_anthropic.py`。每次调用 `claude-haiku-5-5` 一次，最多 512 个输出 token，无自动重试。完整比较运行一次云端，按账号的实际输入与输出计费，重跑另计。
+这项比较只会发送示例中的一段虚构文字。每运行一次，程序会向 `claude-haiku-5-5` 发送一次请求，最多输出 512 个 token。失败时不会自动重试。实际费用按账号的输入和输出用量计算，重新运行会另外计费。
 
 **费用估算**　一轮只调用一次。假设输入 500、输出 512 个 token，单次约 US$0.000306，整轮也是 US$0.000306。按 [Anthropic 标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，输入不超过 100,000 个 token 时，每百万输入 US$0.10、输出 US$0.50。
 
 <small>Anthropic 模型代号与费率核查 · 2026-12-19 UTC</small>
 
-只有你同意发送练习文本，也已设置好环境变量时，才执行这两行。
+如果你愿意把这段练习文本发送给 Anthropic，可以先按[密钥设置示例](../../../README.zh-Hans.md#cloud-key)设置 `ANTHROPIC_API_KEY`。然后在同一个终端窗口运行下面两行，第一行安装依赖包，第二行运行比较。
 
 ```powershell
 python -m pip install -r requirements.txt

@@ -4,12 +4,12 @@
 
 # 练习 4：再多几步，把倍数换成百分比
 
-对应 [C1 — 工具使用与第一个 Agent Loop](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 练习 4。
+这是 [C1 — 工具与循环](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md) 的选做练习。
 > 🎓 在项目最外层打开终端，先[激活 `.venv`](../../../resources/setup-guide.zh-Hans.md#stage-3)，再输入 `cd examples/stage-3/04-multi-step-reasoning`。按下面的命令装好依赖包，先运行离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看模型怎么回答，再启动本地模型。[怎么用这份教材](../../../docs/HOW_TO_USE.zh-Hans.md)
 
 > 📚 **先跟踪两个人口数字。** 找到 `lookup_population` 的两次查询结果，再看传给 `divide` 的是哪两个数字。哪个是分母？
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**这一题对应第四章的 4.3 节（Plan-and-Solve：先列计划，再一步一步做）**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **4.3 节** 介绍先列计划、再一步步执行的做法（Plan-and-Solve）。你也可以先列出这道题的计算步骤，再一步步算。
 > - [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)（什么时候该拆步骤、什么时候不要）
 > - 更多教材看 [C1 精选 Projects](../../../stages/03-tool-use-and-hello-agent.zh-Hans.md#-精选-projects)
 
@@ -17,6 +17,8 @@
 ## 为什么这题重要
 
 台北的人口是纽约的百分之几？沿用练习 3 的 ReAct 循环，让模型把任务拆成 **3–5 步**。例如，先用工具分别查两地人口，再相除、换算成百分比。
+
+先用小数字试算。假设两地的人口分别是 2 人和 8 人，`divide` 算出 `2 ÷ 8 = 0.25`。要知道每 100 人相当于多少人，`to_percentage` 会把 0.25 乘以 100，得到 25，也就是 25%。
 
 比较不同模型时，请用相同的题目、提示词和工具。逐步记录哪里成功、哪里失败，有没有漏掉步骤或提早停止。这就是这一题的评测（Eval）。
 
@@ -40,15 +42,44 @@ python starter.py
 <a id="path-banthropic云端比较"></a>
 ### 云端版（Anthropic、拿来比较）
 
+**预算提醒**　运行一次程序，可以先预留 US$0.10。[Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) 的[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)是每百万个输入 token 1 美元、每百万个输出 token 5 美元。
+
+按照上面的单价，一次请求的费用（美元）约为 `(输入 token 数 × 1 + 输出 token 数 × 5) ÷ 1,000,000`。工具说明和系统提示也算输入。
+
+查人口、算比例、换算成百分比，可能要分好几轮。程序每轮调用模型 1 次，默认最多运行 8 轮。把实际运行的每一轮费用加起来，就是这次的花费。
+
+C1 的选做练习如果只用本地模型，API 费用是 US$0。把天气工具接成 MCP 那一题，不会调用模型。想知道这一章花了多少钱，可以把各题的云端费用加起来，重试也要算进去。换模型时，记得用新模型的单价。
+
+<small>模型 ID 与标准费率核对 · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
-$env:ANTHROPIC_API_KEY = "your-key"
-python starter_anthropic.py
 ```
 
-macOS／Linux 把第二行换成 `export ANTHROPIC_API_KEY="your-key"`。
+根据你使用的终端选择一组。看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
 
-预算：每次先预留 **$0.10**。实际费用按 `输入 tokens × $1 / 1,000,000 + 输出 tokens × $5 / 1,000,000` 计算，Tool Use 还会加入 prompt tokens；价格核查日：`2026-08-27`。
+**PowerShell**
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>macOS／Linux 怎么用 Bash 设置密钥？</summary>
+
+如果用 Mac，可以先输入 `bash` 再按 Enter，切换到 Bash。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+</details>
+
+在同一个窗口运行练习。
+
+```powershell
+python starter_anthropic.py
+```
 
 预期看到（本地版，刚好 4 步做完时）。程序显示繁体字：
 
@@ -87,18 +118,19 @@ python test_anthropic.py  # 测云端版 starter_anthropic.py
 <a id="两个-path-观察重点"></a>
 ## 两种版本的观察重点
 
-两种版本各跑一次，用这张表记下结果：
+先用这张表核对本地版。想比较云端版，再用同一张表记录结果。
 
 | 看什么 | 怎么判断 |
 |---|---|
-| 有没有走完 4 步 | 数一数 `tool:` 那几行，少了就记下少哪一步 |
+| 有没有走完 4 步 | 本地版看 `tool:` 那几行，云端版看 `trace` 里的工具名称。少了哪一步？ |
 | 顺序对不对 | 先查两地人口，再相除，最后换成百分比 |
 | 有没有自己停下来 | 打印了最终答案，不是做到第 8 轮才停 |
 | 花多少钱 | 本地版是 $0 API 费用；云端版每次先保留 $0.10 |
 
-**同一个循环，换了模型，会在哪一步开始出错？** 这就是练习 4 想让你看到的。真的要挑模型上线时，也是用同一组题目比结果和花费。
+能指出两个人口数字怎么变成百分比，就完成了这道题。想比较不同模型，可以用同一组题目，看看从哪一步开始出现差异，再比较费用。
 
-## 想看更聪明的答案？
+<a id="想看更聪明的答案"></a>
+## 选做：用另一个模型试试看
 
 默认用固定的型号 `claude-haiku-4-5-20251001`。想比较 Sonnet 时：
 
@@ -106,7 +138,7 @@ python test_anthropic.py  # 测云端版 starter_anthropic.py
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```
 
-或在本地版换大一点的模型：
+如果电脑空间足够，也可以先用 `ollama pull` 下载下列其中一个模型，再运行对应的那一行。
 
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py

@@ -144,11 +144,10 @@ def test_pdf_assembly_replaces_only_exact_local_banner_embeds(tmp_path, monkeypa
         "![Lesson](resources/diagrams/lesson.svg)",
         "![Other](resources/diagrams/banner-custom.svg)",
         "![Other role](resources/diagrams/branch-decision-tree-custom.svg)",
-        f"[Original]({local}.svg)",
         f"![Elsewhere](other/{local}.svg)",
     ]
     (tmp_path / "README.md").write_text(
-        f"# Example\n![Banner]({local}.svg)\n" + "\n".join(untouched), encoding="utf-8"
+        f"# Example\n![Banner]({local}.svg)\n[Original]({local}.svg)\n" + "\n".join(untouched), encoding="utf-8"
     )
     manifest = {
         "locales": {locale: {"title": "Example", "subtitle": "Example", "html_lang": locale}},
@@ -160,6 +159,8 @@ def test_pdf_assembly_replaces_only_exact_local_banner_embeds(tmp_path, monkeypa
     assert f"![Banner]({local}.png)" in assembled
     assert f"![Banner]({local}.svg)" not in assembled
     assert all(image in assembled for image in untouched)
+    # A link still opens the SVG. It goes to GitHub, since whoever has the PDF has no source files.
+    assert f"[Original]({release.SOURCE_ROOT}{local}.svg)" in assembled
 
 
 def test_site_script_is_registered_and_staged():

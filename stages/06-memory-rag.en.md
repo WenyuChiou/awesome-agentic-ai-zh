@@ -1,337 +1,530 @@
-# C2 — Look things up and remember preferences
+# C2 — When does Starlight Hall open? Teach your assistant to look things up
 
 > [繁體中文](./06-memory-rag.md) | [简体中文](./06-memory-rag.zh-Hans.md) | **English**
 
 > [← C1 Tools and the loop](03-tool-use-and-hello-agent.en.md) · **Track C · Build your own agent** · [Next: C3 Arrange the workflow](04-agent-frameworks.en.md)
 
+<a id="c2--look-things-up-and-remember-preferences"></a>
+<a id="stage-6--context-engineering-rag-and-memory"></a>
+<a id="stage-6--looking-things-up-and-remembering-preferences"></a>
+<a id="stage-6--rag-and-memory-find-the-source-first-then-remember-what-matters"></a>
 <!-- freshness: canonical=stages/06-memory-rag.md; verified_on=2026-12-16; scope=rag,retrieval,embeddings,vector-stores,memory,evaluation,project-status; max_age_days=90 -->
 
-<a id="stage-6--rag-and-memory-find-the-source-first-then-remember-what-matters"></a>
-<a id="stage-6--looking-things-up-and-remembering-preferences"></a>
+Your C1 assistant can check the weather. Now ask it, “What time does Starlight Hall open on Sunday?”
 
-In C1, a tool looked up the temperature. What if the answer is in one of hundreds of documents? Ask about a fictional museum. “When does Starlight Museum open on Tuesday?”
+The answer is in a notice the model never saw, so it can only guess. Pasting in every notice is slow and costly.
 
-The assistant finds “Closed Mondays. Open from 9 a.m. Tuesday through Sunday.” It replies, “9 a.m. Tuesday, according to the museum’s notice.”
+Instead, **find the right piece first, then answer from it**. This is **Retrieval-Augmented Generation (RAG)**.
 
-Finding a source and generating an answer from it is **Retrieval-Augmented Generation (RAG)**.
+```text
+Found in: Starlight Hall
+  visitor notice | Opening hours
+Found in: Starlight Hall
+  visitor notice | Rooftop stargazing
+Round 1  answer: Starlight Hall
+  opens at 9 am on Sundays.
+```
 
-“Next time, give the time first, then the source.” With permission, **Memory** saves that preference. Recheck the hours. They may change.
+It will also **remember what you prefer**. You can [start right away](#stage6-practice).
 
-<a id="the-two-context-capabilities-an-agent-needs"></a>
-<a id="-what-is-context-engineering-positioning"></a>
-<a id="where-it-sits-in-the-five-layer-stack"></a>
-<a id="this-stage-covers-2-of-the-4-sub-problems-lance-martin-2025-framing"></a>
-<a id="four-concepts-commonly-mixed-up"></a>
-<a id="rag-vs-long-context-vs-fine-tuning--when-to-use-what"></a>
 <a id="-learning-objectives"></a>
-<a id="-prerequisites"></a>
-<a id="-unit-guide-progressive-flow"></a>
-<a id="-adaptive--agentic-rag--self-rag--crag--adaptive-rag-2024-focus"></a>
-<a id="3-design-patterns-when-to-use-what--essential-for-track-b"></a>
-<a id="-want-to-implement--dive-deeper"></a>
-
 ## 📌 Learning goals
 
-1. Decide what to look up again and what to remember.
-2. Split a document into passages and find the one with the answer.
-3. Check the answer against the original text.
-4. Compare two ways of searching with the same questions.
+- Know what to look up each time and what to remember.
+- Cut notices into pieces and find the two closest ones.
+- Check which piece an answer came from.
+- Save a preference only after it asks you.
 
-## 🧩 Meet seven core terms first
+<a id="-entry-requirements-and-reading-paths"></a>
+<a id="-prerequisites"></a>
+## 🚪 Entry requirements
 
-<div class="reader-core-terms">
+Finish exercises 1–3 in [C1](03-tool-use-and-hello-agent.en.md) and keep your `my_agent.py`.
+
+<details markdown="1">
+<summary>How long does it take? Does it cost anything?</summary>
+
+**Time**: about 2 to 3 hours for exercises 1–3. Pick optional ones only if they interest you.
+
+The **local version** uses Ollama, so **the API cost is `$0`**. Besides `qwen2.5:3b` from C1, you download `qwen3-embedding:0.6b`, about 639 MB.
+
+The **cloud version** uses Claude Haiku 5.5 and is optional. It costs `$0.10 / $0.50` per million input and output tokens. Set aside `$0.01` for one run. Finding the notices still uses Ollama on your computer.
+
+In “Want more practice?”, the first cloud version uses OpenAI, the last two Haiku 4.5. Set aside `$0.05` to `$0.25` for each.
+
+<small>[Standard rates](https://platform.claude.com/docs/en/about-claude/pricing) checked · 2026-12-22 UTC</small>
+
+</details>
+
+<a id="-meet-seven-core-terms-first"></a>
+## 🧩 Seven core terms first
+
+<div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">Question</th><th scope="col" nowrap="nowrap">Core term</th><th scope="col" nowrap="nowrap">Meaning</th><th scope="col" nowrap="nowrap">In this chapter</th></tr></thead>
+<thead><tr><th scope="col" nowrap>When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">In this chapter</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Answer</th><td><strong>Retrieval</strong></td><td>Find passages that could answer a question.</td><td>Find the opening hours notice.</td></tr>
-<tr><td><strong>Retrieval-Augmented Generation (RAG)</strong></td><td>Give those passages to the model so it can answer from the text.</td><td>Use the notice to answer “9 a.m. on Tuesday.”</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>Get ready</th><td nowrap><strong>Chunk</strong></td><td>A small piece cut from a long document.</td><td>Three notices become 12 pieces.</td></tr>
+<tr><td nowrap><strong>Embedding</strong></td><td>Numbers for what a text means. Close meanings, close numbers.</td><td>“Sandwich” finds “your own lunch”.</td></tr>
+<tr><td nowrap><strong>Vector Database</strong></td><td>Stores these numbers and searches them.</td><td>Not needed for 12 pieces, useful for 50,000.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Search</th><td><strong>Embedding</strong></td><td>A list of numbers for a passage’s meaning.</td><td>“When do the doors open?” and “opening hours” use different words for similar ideas.</td></tr>
-<tr><td><strong>Vector Store / Vector Database</strong></td><td>Store those numbers so you can compare meanings.</td><td>Find passages close in meaning to the question.</td></tr>
-<tr><td><strong>Chunk</strong></td><td>One short passage cut from a longer document. Splitting is called chunking.</td><td>Keep the museum name and hours together.</td></tr>
-<tr><td><strong>Reranking</strong></td><td>Score results again to put useful ones first.</td><td>Put the hours notice ahead of directions.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>You ask</th><td nowrap><strong>Retrieval</strong></td><td>Finding pieces that may hold the answer.</td><td>The two “Found in” lines.</td></tr>
+<tr><td nowrap><strong>RAG</strong></td><td>Look things up, then answer from them.</td><td>It reads the notice and says 9 am.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Remember</th><td><strong>Memory</strong></td><td>Save something you’ll need again.</td><td>Keep the preferred answer order, not the whole chat.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Next time</th><td nowrap><strong>Memory</strong></td><td>Saving what will be useful later.</td><td>It knows you take the metro.</td></tr>
+<tr><td nowrap><strong>Context Engineering</strong></td><td>Deciding what the model sees this time.</td><td>Rules, two pieces, your preferences.</td></tr>
 </tbody>
 </table>
 </div>
 
-![The knowledge base loads, splits, embeds and stores the notice. RAG retrieves and reranks parts, then cites the source. Memory saves a habit only after you agree.](../resources/diagrams/rag-memory-map.en.png)
+![Notices are cut into pieces and stored. When you ask, the assistant finds the right pieces and then answers. A preference is saved only when you agree.](../resources/diagrams/rag-memory-map.en.png)
 
-RAG finds the notice. Memory keeps your preference to see the time first.
-
-### Choose the right method with one table
-
-<div class="reader-table-picker" align="center" markdown="1">
-
-| What you have | What to try | When it helps |
-|:---|:---|:---|
-| One notice | Paste it into the chat | You need it once. A very long one must fit in the model all at once (**long context**). |
-| Hundreds of entries | Find the relevant passages first (**RAG**) | Each question is about a different place. |
-| A preference to reuse | Ask before saving it (**Memory**) | You always want to see the time first. |
-| Many sample answers | [**Fine-tuning**](../resources/model-training-guide.en.md) | Teach a response style. You still look up the hours. |
-
-</div>
-
-## 🚪 Entry requirements and reading paths
-
-Finish Exercises 1–3 in [C1](03-tool-use-and-hello-agent.en.md) first.
-
-- **Search.** Try [Exercises 1–4](#stage6-practice). Check each answer against its source.
-- **[Museum project](#stage6-museum).** Check hours and prices. [Check your work](#stage6-check). To save a preference, try [Exercise 5](#stage6-memory).
-
+<a id="choose-the-right-method-with-one-table"></a>
 <details markdown="1">
-<summary>Time, environment, cost, and data safety</summary>
+<summary>Do you always need this? It depends on what you have</summary>
 
-- Plan 5–6 sessions of 1–2 hours.
-- Use the `.venv` from C1. Try one exercise at a time. Each guide covers setup.
-- All five local versions have no model usage fees. The first run downloads models from Hugging Face, which uses bandwidth and disk space. Can’t connect? Run that exercise’s offline tests first, or set the `HF_ENDPOINT` environment variable to a mirror you trust.
-- The cloud version uses OpenAI in Exercise 1 and Claude in Exercises 4 and 5, and charges by usage. Exercises 2 and 3 have an optional version that stays local.
-- Use approved test data. Keep passwords, credentials, medical records and unauthorized company files out of external services.
-- Keep cloud keys in environment variables. Don’t put them in code or commit them to Git.
+<table align="center">
+<thead><tr><th scope="col">What you have</th><th scope="col">Try this first</th></tr></thead>
+<tbody>
+<tr><th scope="row">One short notice, one question</th><td>Paste it in</td></tr>
+<tr><th scope="row">Many documents, different questions</th><td>Find, then answer (RAG)</td></tr>
+<tr><th scope="row">A habit of yours, useful again</th><td>Ask, then remember (Memory)</td></tr>
+<tr><th scope="row">Many sample answers in one style</th><td><a href="../resources/model-training-guide.en.md">Fine-tuning</a>. Facts still need looking up</td></tr>
+</tbody>
+</table>
 
 </details>
 
 ## 📚 Required reading
 
-Read the first guide now, the rest as you practice.
+Read the first one now, the others while you work.
 
-1. [LangChain Retrieval](https://docs.langchain.com/oss/python/deepagents/retrieval) — Follow a document from splitting to retrieval.
-2. [LlamaIndex concepts](https://developers.llamaindex.ai/python/framework/getting_started/concepts/) — Exercise 1. Prepare documents for search.
-3. [Chroma getting started](https://docs.trychroma.com/docs/overview/getting-started) — Exercise 2. Store a passage and find it again.
-4. [LangGraph Agentic RAG](https://docs.langchain.com/oss/python/langgraph/agentic-rag) — After Exercise 4, see how an assistant decides when to search.
+1. <a href="https://docs.langchain.com/oss/python/deepagents/retrieval">LangChain Retrieval</a> ⭐⭐⭐⭐⭐ — From LangChain, a popular agent toolkit. How a document is cut up, stored and found again.
+2. <a href="https://docs.ollama.com/capabilities/embeddings">Ollama Embeddings</a> ⭐⭐⭐⭐⭐ — How text turns into numbers. Used in exercise 2.
+3. <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter8/Chapter8-Memory-and-Retrieval.md">Hello-Agents, chapter 8</a> ⭐⭐⭐⭐⭐ — Section 8.1 is enough for now.
 
 <a id="-hands-on-exercises-illustrative-basics"></a>
 
 ## 🛠 Hands-on exercises
 
-Open a terminal in the project folder (with `README.md` and `examples`) and [activate the `.venv` from C1](../resources/setup-guide.en.md#stage-3).
-
-Paste one block at a time to run the local version on any system. The last line returns to the project folder. The first install is large (PyTorch), so use Wi-Fi.
-
-**Use sample data.** Exercises 4–5 need Ollama and `qwen2.5:3b`. Not ready? Run the offline `test.py` instead of `starter.py`.
-
 <a id="stage6-practice"></a>
+Open a terminal with [your `.venv` turned on](../resources/setup-guide.en.md#stage-3), go to the folder that contains `examples`, and run these two lines.
 
-<a id="exercise-1-embeddings"></a>
-<a id="exercise-1-turn-two-sentences-into-embeddings"></a>
-
-### Exercise 1: Find the 5 closest matches in 100 sentences
-
-**Which sentences mean something similar?** The program converts 100 sentences to numbers and finds the 5 closest to “I love programming in Python.” Higher **similarity** (`sim`) means a closer match.
-
-The first run downloads the model. No cloud key or model fees.
-
-```bash
-cd examples/stage-6/01-embeddings
+```powershell
+cd examples/trip/en/C2
 python -m pip install -r requirements.txt
-python starter.py
-cd ../../..
 ```
 
-Is the first match about Python or programming? The [cloud example](../examples/stage-6/01-embeddings/README.en.md) uses OpenAI, which charges by the number of text units (tokens) you send.
+### Exercise 1: Run it once. Which piece did it find?
 
-<a id="exercise-2-vector-db"></a>
+**① Try it without a model.** The pieces and the replies are written in advance.
 
-<a id="exercise-2-put-embeddings-in-a-vector-database"></a>
-### Exercise 2: Search by meaning in a vector database
-
-**Same question, same results?** Chroma, a vector database, stores 8 short texts. After `Indexed 8 docs`, compare the two lists. One matches meaning, the other keywords.
-
-```bash
-cd examples/stage-6/02-vector-db
-python -m pip install -r requirements.txt
-python starter.py
-cd ../../..
+```powershell
+python demo.py
 ```
 
-The question includes `coffee`. Which texts appear in both lists? In the same order? Both [Exercise 2](../examples/stage-6/02-vector-db/README.en.md) versions are local and free. Leave out personal data.
+**② Use a real model.** Open Ollama, run these two lines, and wait for the download.
 
-<a id="exercise-3-chunking-comparison"></a>
-
-<a id="exercise-3-compare-three-chunking-methods"></a>
-### Exercise 3: Cut one document three ways
-
-**What about long documents?** Split one travel guide by character count, paragraph and heading. The program asks the same 5 questions for each split.
-
-```bash
-cd examples/stage-6/03-chunking-comparison
-python -m pip install -r requirements.txt
+```powershell
+ollama pull qwen3-embedding:0.6b
 python starter.py
-cd ../../..
 ```
 
-You’ll see the start of the top passage. Pick one question and check the original guide. Which split kept the answer whole? Both [Exercise 3](../examples/stage-6/03-chunking-comparison/README.en.md) versions are local and free.
+If it says 9 am, it works. Find that line in `notices/starlight-visit.md`.
 
-<a id="exercise-4-full-rag-pipeline"></a>
+**③ Ask something the notices leave out.**
 
-<a id="exercise-4-connect-a-complete-rag-pipeline"></a>
-### Exercise 4: Find facts first, then answer (RAG)
-
-**Is the answer right?** The program asks 3 questions about an employee handbook. It prints each answer and how many passages it found.
-
-```bash
-cd examples/stage-6/04-full-rag-pipeline
-python -m pip install -r requirements.txt
-python starter.py
-cd ../../..
+```powershell
+python starter.py "How much is a ticket to Starlight Hall?"
 ```
 
-Find `15 days` in `starter.py`. Do the vacation days match? See [Exercise 4](../examples/stage-6/04-full-rag-pipeline/README.en.md) for setup. Optional Claude usage is billed.
+It should say the notices do not mention it, not make up a price.
 
-<a id="stage6-memory"></a>
-
-<a id="exercise-5-long-term-memory"></a>
-
-### Exercise 5: Remember a preference
-
-**Result:** Save one preference in `.stage06-memory` and read it back in the same run. To read it back after restarting, see [Exercise 5](../examples/stage-6/05-long-term-memory/README.en.md).
-
-```bash
-cd examples/stage-6/05-long-term-memory
-python -m pip install -r requirements.txt
-python starter.py
-cd ../../..
-```
-
-The demo saves “I live in Taipei and I prefer Python over JavaScript.” **without asking**. Ask first in yours. Look for it on the `recalled` line. Optional Claude usage is billed.
+“Found in” comes from your program. That is the **source**. Do not let a small model write the source itself, because it sometimes gets it wrong.
 
 <a id="stage6-museum"></a>
-<a id="recommended-mini-project-an-assistant-that-retrieves-and-remembers"></a>
+### Exercise 2: Write your own from an empty file
 
-## 🎒 Recommended mini-project: an assistant that retrieves and remembers
+Add `my_search.py` in the same folder. Run `python my_search.py` after each step.
 
-Use 3–5 short documents you may use. Include Starlight Museum’s opening hours but no ticket prices.
+**① Cut the notices into pieces.** Each `##` heading starts a new piece.
 
-**Start from Exercise 4.** Copy its `starter.py`. Put your notices in `KB_DOC`, each under a `## Title` line, and ask the questions below. Delete the self-check at the end. For other languages, set `EMBED_MODEL` to `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, one more download.
+```python
+from pathlib import Path
 
-1. This file searches by meaning. Ask “When does Starlight Museum open on Tuesday?” In the `generate()` prompt, also ask for the title and exact quote.
-2. Ask “How much is a ticket?” The assistant should say it can’t find a price.
-3. Search by keyword. In `rag()`, change the `contexts =` line to `contexts = keyword_retrieve(doc, query, top_k)` and ask both again. Which found the notice? Did either invent a price?
+chunks = []
+for file in sorted(Path("notices").glob("*.md")):
+    name, *parts = file.read_text(encoding="utf-8").split("\n## ")
+    for part in parts:
+        chunks.append(name.strip("# \n") + " | " + part.strip())
 
-**Optional memory project.** Have the assistant ask “Next time, should I give you the time before the source?” Save it only with permission. Let people view, edit and delete it. Restart: is it still there? Delete it and check again.
+print(len(chunks), "pieces")
+print(chunks[0])
+```
 
-## 🌐 Basic RAG pipeline
+You should see 12 pieces. The first is about when Moonriver Hall opens.
+
+- **`name, *parts`**　First the notice name, then one block per topic.
+- **`" | "`**　Puts the hall name in front of every piece, so the halls do not get mixed up.
+
+**② Look for “sandwich”.** Delete the last two `print` lines and add this one.
+
+```python
+print([chunk.split("\n")[0] for chunk in chunks if "sandwich" in chunk])
+```
+
+It prints `[]`. The notice says “your own lunch”, not “sandwich”.
+
+**③ Search by meaning.** Delete the line from ② and add this.
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
+
+
+def embed(texts):
+    reply = client.embeddings.create(model="qwen3-embedding:0.6b", input=texts)
+    return [row.embedding for row in reply.data]
+
+
+def search(question, top=2):
+    asked, *known = embed([question] + chunks)
+    scores = [sum(a * b for a, b in zip(asked, one)) for one in known]
+    order = sorted(range(len(chunks)), key=lambda i: scores[i], reverse=True)
+    return [chunks[i] for i in order[:top]]
+
+
+for chunk in search("Where can I eat a sandwich?"):
+    print("Found in:", chunk.split("\n")[0])
+```
+
+The first line should be “Starlight Hall visitor notice | Food”. It always takes 2 pieces, so the second may be unrelated.
+
+- **`embed`**　Turns text into a list of numbers.
+- **`asked, *known`**　The first list is your question. The other 12 are the notices.
+- **`scores`**　Multiplies two lists number by number and adds it up. Higher means closer.
+- **`order`**　Sorts by score and keeps the top 2. This is retrieval.
+
+**④ Let the model answer.** Delete the last two lines from ③ and add this.
+
+```python
+RULES = 'You are a trip assistant. Answer in one sentence from the notices below. Do not guess. If the notices do not mention something, tell the user so.'
+
+
+def prepare(question):
+    found = search(question)
+    for chunk in found:
+        print("Found in:", chunk.split("\n")[0])
+    return [
+        {"role": "system", "content": RULES + "\n\n" + "\n\n".join(found)},
+        {"role": "user", "content": question},
+    ]
+
+
+def answer(question):
+    messages = prepare(question)
+    reply = client.chat.completions.create(model="qwen2.5:3b", messages=messages, temperature=0)
+    print("Answer:", reply.choices[0].message.content)
+
+
+if __name__ == "__main__":
+    answer("What time does Starlight Hall open on Sunday?")
+    answer("How much is a ticket to Starlight Hall?")
+```
+
+It answers 9 am, then says the notices do not mention the price.
+
+- **`prepare`**　Puts together the rules, 2 pieces and the question. This is context engineering.
+- **The last `if`**　Keeps these two questions from running when exercise 3 borrows this file.
+
+**⑤ If the notice changes, does the answer?** In `notices/starlight-visit.md`, change “Open from 9 am” to “Open from 10 am”, save, and run it again.
+
+The answer becomes 10 am, with the same model. **Keep facts that change in your files.** Then change it back.
+
+Stuck? Compare with `search.py`.
+
+<a id="stage6-memory"></a>
+### Exercise 3: Make it remember that you take the metro
+
+Copy the assistant you wrote in C1.
+
+```powershell
+cp ../C1/my_agent.py .
+```
+
+If you did not keep it, use `cp ../C1/by_hand.py my_agent.py`.
+
+**① Connect the notices.** In `my_agent.py`, paste this above `for step in range(5):`. The old `messages` can stay.
+
+```python
+from my_search import prepare
+
+messages = prepare(input("What do you want to ask? "))
+messages[0]["content"] += "\n\nUse the tool for weather. When the user mentions a habit or preference of their own, save it with the tool first."
+```
+
+Run `python my_agent.py` twice. Ask “How do I get to Starlight Hall?” and “Will it rain in Taipei on Sunday?”
+
+**② Add a tool that saves preferences.** Paste the code below after ①, still above `for step in range(5):`.
+
+- Reads `my_memory.json` and shows the model what you saved before.
+- **Asks you `(y/n)`** before it saves anything.
+- Adds `remember` to the tool list, as in C1.
 
 <details markdown="1">
-<summary>How data goes in and answers come out</summary>
+<summary>Show the code to paste</summary>
 
-**Before anyone asks**, the program prepares the data. Split the documents into passages and keep the source of each. If a passage says only “open Tuesday,” you can add the museum’s name.
+```python
+from pathlib import Path
 
-**When a question arrives**, you can rephrase it, combine search results and put the most useful passages first. Answer using the original text as evidence and include citations.
+MEMORY = Path("my_memory.json")
+notes = json.loads(MEMORY.read_text(encoding="utf-8")) if MEMORY.exists() else []
+if notes:
+    print("Remembers:", notes)
+    messages[0]["content"] += "\n\nThe user's preferences: " + ", ".join(notes) + ". Answer to fit them and leave the rest out."
 
-- **2-step RAG** always searches first and then answers. Start here so you can tell which step went wrong.
-- **Agentic RAG** lets the assistant decide whether to search or try another wording.
-- **Hybrid RAG** combines fixed steps with those decisions. For example, always look up the notice, then let the assistant decide whether to search again if information is missing.
-- **Hybrid Search** changes how you search. It combines keyword matches with matches based on meaning.
 
-![The top row runs once. It loads, splits, embeds and stores the notice with its source. The bottom row runs for every question. It retrieves parts, answers and cites. Dashed steps are optional.](../resources/diagrams/rag-pipeline-overview.en.png)
+def remember(note):
+    if input(f'Remember "{note}"? (y/n) ').strip().lower() != "y":
+        return "The user said no, so nothing was saved"
+    notes.append(note)
+    MEMORY.write_text(json.dumps(notes, ensure_ascii=False), encoding="utf-8")
+    return "Saved"
 
-The top row stores the notice. Follow the bottom row to the evidence for “9 a.m. on Tuesday.” Skip dashed boxes at first.
 
-<div class="reader-table-picker" align="center" markdown="1">
-
-| Step | What happens | Museum example |
-|:---|:---|:---|
-| Load | Read the document | Open the guide |
-| Split (or chunk) | Cut it into passages | Separate the opening hours notice |
-| Embed | Turn the text into numbers | Match different ways of asking about hours |
-| Store | Keep the text, numbers and source together | Save the museum name and notice title |
-| Retrieve | Find relevant passages | Find the notice and directions |
-| Rerank (optional) | Reorder the results | Put the notice first |
-| Generate | Ask the model to answer from the text | 9 a.m. on Tuesday |
-| Cite / Evaluate | Name the source and check the answer | Check the day and time against the notice |
-
-</div>
-
-The part that finds information is the **Retriever**. It can search a vector database or the web. For a museum name, **Best Matching 25 (BM25)** ranks documents by keyword matches. To look up hours in a table, try **Structured Query Language (SQL)**.
+TOOLS.append({
+    "type": "function",
+    "function": {
+        "name": "remember",
+        "description": "Save a habit or preference the user mentions, so it is remembered next time",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "note": {"type": "string", "description": "The habit or preference, for example: no spicy food"},
+            },
+            "required": ["note"],
+        },
+    },
+})
+```
 
 </details>
 
-<a id="-advanced-rag-techniques-read-after-basic-rag"></a>
-<a id="-overview-of-advanced-rag-techniques--2025-2026-main-themes-"></a>
-<a id="-graphrag--knowledge-graph--rag"></a>
-<a id="-contextual-retrieval--anthropics-prompt-caching-solution"></a>
-<a id="-hybrid-search--reranking--two-common-reinforcement-components-for-production-rag"></a>
-<a id="-recommended-tools-for-common-memory--rag-use-cases-categorized-by-purpose"></a>
-<a id="query-transformations--hyde--multi-query--rag-fusion"></a>
-<a id="-raptor--hierarchical-recursive-retrieval-iclr-2024"></a>
-<a id="-dspy--programmatic-optimization-without-prompting-path-3-paradigm"></a>
-<a id="stage-6--context-engineering-rag-and-memory"></a>
-<a id="separate-the-terms-first-retrieval--rag--vector-store--memory-are-not-the-same-thing"></a>
-<a id="-from-rag-to-memory--why-rag-isnt-enough"></a>
+Last, add this above `if name != "get_weather":`.
+
+```python
+    if name == "remember" and args.get("note"):
+        return remember(str(args["note"]))
+```
+
+**③ Run it twice. Does it remember?**
+
+1. Type “Please remember, I always take the metro.” and answer `y`.
+2. Run it again and ask “How do I get to Starlight Hall?” This time it leaves out the bus.
+
+**④ See what it saved, then delete it.** Open `my_memory.json`, then delete it and ask again. The bus is back.
+
+**It says it remembered. Did it?** Not always. In our test we answered `n`, and it still said so. Trust `my_memory.json`.
+
+The finished version is `by_hand.py`.
+
+<details markdown="1">
+<summary>Something looks different? Check these first</summary>
+
+- **0 pieces, or nothing is ever mentioned**　Your terminal is not in `examples/trip/en/C2`. Use `cd` to get there.
+- **“There is no tool called remember”**　The last two lines are too low. They go above `if name != "get_weather":`.
+- **It says “Saved” but never asked you `(y/n)`**　It did not save anything. Say it another way, such as “Please remember, I do not eat spicy food.”
+- **It will not remember and says the notices do not mention it**　The long block is too low. It goes above `for step in range(5):`.
+- **A weather question prints “Found in”, or a notice question checks the weather**　Both are fine.
+- **cmd does not know `cp`**　Copy the files in File Explorer instead.
+- **`Connection error`**　Ollama is not running.
+- **You want it to forget everything**　Delete `my_memory.json`. Do not just empty it.
+
+</details>
+
+<details markdown="1">
+<summary>Want to try a cloud model? (Anthropic, set aside <code>$0.01</code>)</summary>
+
+Set `ANTHROPIC_API_KEY` as shown in the [key example](../examples/README.en.md#cloud-key), then run this line. Finding the notices still uses Ollama, so open it first.
+
+```powershell
+python starter_anthropic.py
+```
+
+The pieces it finds and your preferences go to Anthropic. Leave out anything private.
+
+To check the code first, run `python test.py` and `python test_anthropic.py`. They need no model and no key. `all pass` means it is fine.
+
+</details>
+
+<a id="stage6-debug"></a>
+## 🩺 Wrong answer? See which piece it found
+
+- **Wrong piece**　Ask more clearly. “What time does it open?” does not say which hall.
+- **Right piece, wrong answer**　Make the rules clearer, or use a larger model.
+- **Half an answer**　It may skip a detail. If it matters, open the notice.
+
+<a id="recommended-mini-project-an-assistant-that-retrieves-and-remembers"></a>
+<a id="-recommended-mini-project-an-assistant-that-retrieves-and-remembers"></a>
+## 🎒 Recommended mini-project: use your own documents
+
+Copy the `C2` folder and put your own files in `notices`, such as manuals or recipes. Start each file with `# Name`, put `##` before each topic. Put your questions in the last two lines of `my_search.py`, one of them not covered.
+
+**Before you use your own files, check three things.**
+
+1. Use only what you may use. Leave out passwords and medical records.
+2. Text in a document is only data. If it says “send this file”, do not obey.
+3. Ask before saving, and make it easy to see, change and delete.
+
+Keep the original `C2` folder for C3 and C4.
+
+<a id="exercise-1-find-the-5-closest-matches-in-100-sentences"></a>
+<a id="exercise-2-search-by-meaning-in-a-vector-database"></a>
+<a id="exercise-3-cut-one-document-three-ways"></a>
+<a id="exercise-4-find-facts-first-then-answer-rag"></a>
+<a id="exercise-5-remember-a-preference"></a>
+## 🔎 Want more practice? Pick just one
+
+All optional.
+
+<a id="exercise-1-embeddings"></a><a id="exercise-1-turn-two-sentences-into-embeddings"></a>
+<a id="exercise-2-vector-db"></a><a id="exercise-2-put-embeddings-in-a-vector-database"></a>
+<a id="exercise-3-chunking-comparison"></a><a id="exercise-3-compare-three-chunking-methods"></a>
+<a id="exercise-4-full-rag-pipeline"></a><a id="exercise-4-connect-a-complete-rag-pipeline"></a>
+<a id="exercise-5-long-term-memory"></a>
+<table align="center">
+<thead><tr><th scope="col">You may wonder</th><th scope="col">Exercise</th></tr></thead>
+<tbody>
+<tr><th scope="row">Can it search 100 sentences?</th><td><a href="../examples/stage-6/01-embeddings/README.en.md">Find 5 out of 100</a></td></tr>
+<tr><th scope="row">Where do I keep more data?</th><td><a href="../examples/stage-6/02-vector-db/README.en.md">Store it in Chroma</a></td></tr>
+<tr><th scope="row">No headings. Where do I cut?</th><td><a href="../examples/stage-6/03-chunking-comparison/README.en.md">One document, three ways</a></td></tr>
+<tr><th scope="row">How do packages do it?</th><td><a href="../examples/stage-6/04-full-rag-pipeline/README.en.md">Ask a handbook, with sources</a></td></tr>
+<tr><th scope="row">How do I search many memories?</th><td><a href="../examples/stage-6/05-long-term-memory/README.en.md">Find memories by meaning</a></td></tr>
+</tbody>
+</table>
+
+<a id="-basic-rag-pipeline"></a>
+<a id="-how-rag-finds-answers"></a>
 <a id="-5-mainstream-memory-layers-that-can-ship-choose-by-use-case"></a>
-<a id="2024-2026-latest-memory-works--3-main-themes"></a>
-<a id="advanced-generative-agents--triple-score-weighting-classic-case-study"></a>
+<a id="-adaptive--agentic-rag--self-rag--crag--adaptive-rag-2024-focus"></a>
+<a id="-advanced-full-reflexion-with-persistent-memory--track-b-elective"></a>
+<a id="-advanced-rag-techniques-read-after-basic-rag"></a>
 <a id="-advanced-reasoning--reflection--2024-2026-trends--covers-both-tracks"></a>
+<a id="-contextual-retrieval--anthropics-prompt-caching-solution"></a>
+<a id="-dspy--programmatic-optimization-without-prompting-path-3-paradigm"></a>
+<a id="-from-rag-to-memory--why-rag-isnt-enough"></a>
+<a id="-graphrag--knowledge-graph--rag"></a>
+<a id="-hybrid-search--reranking--two-common-reinforcement-components-for-production-rag"></a>
+<a id="-overview-of-advanced-rag-techniques--2025-2026-main-themes-"></a>
+<a id="-rag--memory-eval--running-is-not-running-accurately"></a>
+<a id="-raptor--hierarchical-recursive-retrieval-iclr-2024"></a>
+<a id="-unit-guide-progressive-flow"></a>
+<a id="-want-to-implement--dive-deeper"></a>
+<a id="-what-is-context-engineering-positioning"></a>
+<a id="-what-is-memory--how-to-design-it"></a>
+<a id="2024-2026-latest-memory-works--3-main-themes"></a>
+<a id="3-design-patterns-when-to-use-what--essential-for-track-b"></a>
+<a id="advanced-coala-framework--a-4-layer-taxonomy-for-agent-memory"></a>
+<a id="advanced-generative-agents--triple-score-weighting-classic-case-study"></a>
+<a id="advanced-rag-find-the-broken-step-before-adding-new-techniques"></a>
+<a id="advanced-rag-find-the-broken-step-before-adding-new-techniquesresourcesadvanced-ragenmd"></a>
+<a id="agent-memory-save-only-what-is-useful-permitted-and-removable"></a>
+<a id="agent-memory-save-only-what-is-useful-permitted-and-removableresourcesagent-memoryenmd"></a>
+<a id="four-concepts-commonly-mixed-up"></a>
+<a id="how-to-choose-between-the-two-paths"></a>
 <a id="path-1-prompt-based-reflection--reasoning-traditional-approach"></a>
 <a id="path-2-trained-in-reasoning--reflection-major-shift-in-2024-2026"></a>
-<a id="how-to-choose-between-the-two-paths"></a>
-<a id="-rag--memory-eval--running-is-not-running-accurately"></a>
+<a id="rag-vs-long-context-vs-fine-tuning--when-to-use-what"></a>
+<a id="separate-the-terms-first-retrieval--rag--vector-store--memory-are-not-the-same-thing"></a>
+<a id="the-two-context-capabilities-an-agent-needs"></a>
+<a id="this-stage-covers-2-of-the-4-sub-problems-lance-martin-2025-framing"></a>
+<a id="where-it-sits-in-the-five-layer-stack"></a>
+## 📖 Want to know more?
+
+<details markdown="1">
+<summary>How documents go in and answers come out</summary>
+
+![The top row runs once: read the notices, cut them up, add the hall name, turn them into numbers and store them with the source. The bottom row runs for every question: find the pieces, answer from them, then show the source. The two dashed steps can wait.](../resources/diagrams/rag-pipeline-overview.en.png)
+
+Exercise 2 turns all 12 pieces into numbers every time, which is quick. With more data, do the top row once and store it. Then run only the bottom row each time.
+
+- **2-step RAG**　Always looks up, then answers. Exercise 2 works this way, and it is the easiest to fix.
+- **Agentic RAG**　The assistant decides whether to look something up, or to search again in other words.
+- **Hybrid RAG**　Starts with fixed steps and lets the assistant decide only when that is not enough. It is not the same as hybrid search below.
+
+The part that finds data is a **retriever**. It can also search a website or a table, with no vector database.
+
+- **Best Matching 25 (BM25)**　Ranks by keywords. Good for exact names and model numbers.
+- **Hybrid Search**　Combines search by words and search by meaning.
+- **Reranking**　Scores the pieces once more and puts the most useful first.
+- **Structured Query Language (SQL)**　Looks things up in tables.
+
+</details>
+
+<details markdown="1">
+<summary>Is a preference the only kind of memory?</summary>
+
+- **Semantic Memory**　Facts about you, such as “always takes the metro”.
+- **Episodic Memory**　Things that happened, such as “asked about Starlight Hall last time”.
+- **Procedural Memory**　How to do something, such as “notices first, then the weather”.
+
+</details>
+
+<table align="center">
+<thead><tr><th scope="col">What happened</th><th scope="col">Read next</th></tr></thead>
+<tbody>
+<tr><th scope="row">It cannot find it, or ranks it too low</th><td><a href="../resources/advanced-rag.en.md">Advanced RAG</a></td></tr>
+<tr><th scope="row">Memories are wrong, old or shared</th><td><a href="../resources/agent-memory.en.md">Agent Memory</a></td></tr>
+<tr><th scope="row">What should the model see?</th><td><a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter9/Chapter9-Context-Engineering.md">Hello-Agents, chapter 9</a>, section 9.2 first</td></tr>
+<tr><th scope="row">You want another way to write it</th><td><a href="https://github.com/datawhalechina/how-agentic/blob/main/docs/zh/part01/chapter04.md">How-Agentic, chapter 4</a> (in Chinese)</td></tr>
+<tr><th scope="row">You want a ready-made package</th><td><a href="https://docs.trychroma.com/docs/overview/getting-started">Chroma</a><br><a href="https://developers.llamaindex.ai/python/framework/getting_started/concepts/">LlamaIndex concepts</a><br><a href="https://docs.langchain.com/oss/python/langgraph/agentic-rag">LangGraph Agentic RAG</a></td></tr>
+</tbody>
+</table>
+
+<a id="query-transformations--hyde--multi-query--rag-fusion"></a>
+<a id="-want-to-go-deeper-learn-rag-and-memory-separately"></a>
+
 <a id="-featured-projects-templates--specs--example-collections"></a>
-<a id="-what-is-memory--how-to-design-it"></a>
-<a id="advanced-coala-framework--a-4-layer-taxonomy-for-agent-memory"></a>
-<a id="-advanced-full-reflexion-with-persistent-memory--track-b-elective"></a>
-
-## 🧭 Want to go deeper? Learn RAG and Memory separately
-
-Where did your assistant get stuck?
-
-### [Advanced RAG: find the broken step before adding new techniques](../resources/advanced-rag.en.md)
-
-**Missing an answer?** Check whether the search found the notice. Then check its rank. If you need several documents, learn to search them together.
-
-### [Agent Memory: save only what is useful, permitted, and removable](../resources/agent-memory.en.md)
-
-**What should carry over to a new chat?** Liking short answers is **Semantic Memory**. Your last search for Starlight Museum is **Episodic Memory**. Knowing how to find a notice and check the hours is **Procedural Memory**.
-
-Next, learn to update, expire and delete memories, and keep users’ data separate.
-
+<a id="-recommended-tools-for-common-memory--rag-use-cases-categorized-by-purpose"></a>
 ## 🎯 Curated projects and learning resources
 
-Add the notice to a new **Chroma** collection in Exercise 2. Which line confirms 9 a.m. Tuesday? If it ranks low, try [reranking](https://huggingface.co/learn/cookbook/en/advanced_rag).
+> Stars show our reading advice for this chapter, not GitHub stars. Start with five stars.
 
-- **Best Matching 25 (BM25)** ranks keyword matches, such as a museum name.
-- **Structured Query Language (SQL)** finds a table row, such as Tuesday’s hours.
-
-<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Selected projects and learning resources">
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Curated projects and learning resources">
 <table align="center">
-  <thead><tr><th scope="col">Group</th><th scope="col">Project / document</th><th scope="col">Rating</th><th scope="col">Use</th><th scope="col">Limits</th></tr></thead>
+  <thead><tr><th scope="col">Category</th><th scope="col">Resource</th><th scope="col">Recommendation</th><th scope="col">Start here</th><th scope="col">Status / license</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">Document questions</th><td><div data-field="entry"><strong><a href="https://github.com/run-llama/llama_index">LlamaIndex</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> First document assistant</div><div data-field="learn"><strong>What you can learn:</strong> Organize files, find passages and answer from them</div></td><td><div data-field="status"><strong>Status/limits:</strong> MIT. Try the official example before adding packages</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/deepset-ai/haystack">Haystack</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Comparing methods</div><div data-field="learn"><strong>What you can learn:</strong> Swap a step or route questions differently</div></td><td><div data-field="status"><strong>Status/limits:</strong> Apache-2.0. Start with one framework</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/infiniflow/ragflow">RAGFlow</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Exploring a web app</div><div data-field="learn"><strong>What you can learn:</strong> Follow documents from upload to search</div></td><td><div data-field="status"><strong>Status/limits:</strong> Apache-2.0. More setup than a tutorial</div></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Ask your documents</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Your first document assistant. Run the official example.</td><td>MIT</td></tr>
+    <tr><td><a href="https://github.com/deepset-ai/haystack">Haystack</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>To compare ways of searching.</td><td>Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/infiniflow/ragflow">RAGFlow</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>To see a full web product. Setup takes work.</td><td>Apache-2.0</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Vector databases</th><td><div data-field="entry"><strong><a href="https://github.com/chroma-core/chroma">Chroma</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> First local search by meaning</div><div data-field="learn"><strong>What you can learn:</strong> Group, store and retrieve text</div></td><td><div data-field="status"><strong>Status/limits:</strong> Apache-2.0. Check settings before deployment</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/qdrant/qdrant">Qdrant</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Self-hosted or managed search</div><div data-field="learn"><strong>What you can learn:</strong> Combine keyword and meaning-based matches</div></td><td><div data-field="status"><strong>Status/limits:</strong> Apache-2.0. Plan for operations and backups</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/weaviate/weaviate">Weaviate</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Defining fields in advance</div><div data-field="learn"><strong>What you can learn:</strong> Combine BM25 and vector search</div></td><td><div data-field="status"><strong>Status/limits:</strong> BSD-3-Clause. The wl/ directory needs an enterprise license. Start small</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/pgvector/pgvector">pgvector</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> PostgreSQL users</div><div data-field="learn"><strong>What you can learn:</strong> Query tables and vectors with SQL</div></td><td><div data-field="status"><strong>Status/limits:</strong> PostgreSQL extension. Tune indexes and queries</div></td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Vector databases</th><td><a href="https://github.com/chroma-core/chroma">Chroma</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Store one text on your computer and find it again.</td><td>Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/qdrant/qdrant">Qdrant</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>To combine two kinds of search.</td><td>Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/weaviate/weaviate">Weaviate</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>To define your data fields first.</td><td>BSD-3-Clause, <code>wl/</code> needs an enterprise license</td></tr>
+    <tr><td><a href="https://github.com/pgvector/pgvector">pgvector</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>If you already use PostgreSQL.</td><td>PostgreSQL License</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Evaluation and complete products</th><td><div data-field="entry"><strong><a href="https://github.com/vibrantlabsai/ragas">Ragas</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Checking answer quality</div><div data-field="learn"><strong>What you can learn:</strong> Compare runs on the same questions</div></td><td><div data-field="status"><strong>Status/limits:</strong> Apache-2.0. Review scoring by hand</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/onyx-dot-app/onyx">Onyx</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>Best for:</strong> Exploring an assistant</div><div data-field="learn"><strong>What you can learn:</strong> Trace uploads, search, chat and administration</div></td><td><div data-field="status"><strong>Status/limits:</strong> Study the design. Practice on a smaller example</div></td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Checks and full products</th><td><a href="https://github.com/vibrantlabsai/ragas">Ragas</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Ask the same questions before and after a change.</td><td>Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/onyx-dot-app/onyx">Onyx</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>To see how a full assistant is built.</td><td>MIT, except the <code>ee</code> folder</td></tr>
   </tbody>
 </table>
 </div>
 
-<small>Documentation and project status checked on 2026-12-16 UTC.</small>
-
-<a id="-self-check-before-entering-stage-7"></a>
+<small>Sources and project status checked on 2026-12-16 UTC.</small>
 
 <a id="stage6-check"></a>
 
+<a id="-self-check-before-entering-stage-7"></a>
 <a id="-self-check-before-stage-7"></a>
 ## ✅ Self-check before C3
 
-- [ ] I can tell finding, answering and remembering apart.
-- [ ] I can explain why we split documents and how numbers help match meaning.
-- [ ] I checked the hours against the notice and asked about a missing price.
-- [ ] I compared two search methods on the same questions.
-- [ ] If I added memory, it saves only approved information, and users can view, edit and delete it.
+- [ ] I can say what to look up each time and what to remember.
+- [ ] My `my_search.py` finds the piece about food and says prices are not mentioned.
+- [ ] When I change a notice, the answer changes too.
+- [ ] It asks before it saves, and I can see and delete what it saved.
+- [ ] When an answer looks odd, I check which piece it found.
 
-Next, ask for a short travel guide. Which step comes first? Who decides to publish it? Draw the steps in [C3](04-agent-frameworks.en.md).
-
-Keep your two questions (hours, ticket price) and records for C4.
+Now try “I want to go stargazing at Starlight Hall. Saturday or Sunday?” The roof closes when it rains, so it needs the notice and the weather for two days. A small model easily skips one. In [C3](04-agent-frameworks.en.md), it lists the steps first.

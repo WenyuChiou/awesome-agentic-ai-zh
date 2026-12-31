@@ -31,20 +31,34 @@ pages:
     path: stages/tools-and-skills.md
   - id: role-everyday-user
     path: branches/for-everyday-users.md
+  - id: personal-a1
+    path: tracks/personal/A1-read-messages.md
+  - id: personal-a2
+    path: tracks/personal/A2-check-calendar.md
+  - id: personal-a3
+    path: tracks/personal/A3-save-the-method.md
+  - id: personal-a4
+    path: tracks/personal/A4-every-sunday.md
+  - id: personal-assistant-reference
+    path: resources/personal-assistant-reference.md
   - id: cli-a1
     path: tracks/cli/A1-cli-intro.md
-  - id: cli-code-and-test
-    path: tracks/cli/code-and-test.md
   - id: cli-a2
     path: tracks/cli/A2-cli-workflow.md
   - id: stage-05
     path: stages/05-claude-code-ecosystem.md
+  - id: cli-code-and-test
+    path: tracks/cli/code-and-test.md
   - id: harness-and-loop
     path: stages/harness-and-loop.md
   - id: review-and-trim
     path: stages/review-and-trim.md
   - id: cli-a3
     path: tracks/cli/A3-cli-production.md
+  - id: cli-github-lab
+    path: tracks/cli/github-lab.md
+  - id: coding-agent-reference
+    path: resources/coding-agent-reference.md
   - id: stage-03
     path: stages/03-tool-use-and-hello-agent.md
   - id: stage-06
@@ -53,6 +67,8 @@ pages:
     path: stages/04-agent-frameworks.md
   - id: stage-07
     path: stages/07-multi-agent-production.md
+  - id: agent-build-reference
+    path: resources/agent-build-reference.md
   - id: stage-08
     path: stages/08-agent-interfaces.md
   - id: stage-07-5

@@ -13,6 +13,7 @@
 
 from __future__ import annotations
 
+import argparse
 import os
 import re
 import sys
@@ -52,7 +53,7 @@ def llm_call(system: str, user: str, llm: Any = None) -> str:
     return require_text(resp.choices[0].message.content, "LLM")
 
 
-def debate(question: str, llm: Any = None) -> dict:
+def debate(question: str, llm: Any = None, *, compare_order: bool = False) -> dict:
     """3-agent debate：pro / con / judge。"""
     pro_argument = llm_call(
         system="You argue the PRO position on the user's question. Be concise (2-3 sentences).",
@@ -62,14 +63,21 @@ def debate(question: str, llm: Any = None) -> dict:
         system="You argue the CON position on the user's question. Be concise (2-3 sentences).",
         user=question, llm=llm,
     )
-    judge_verdict = llm_call(
-        system="You are a neutral judge. Read both arguments below and pick the stronger one. "
-               "Reply with: WINNER=PRO or WINNER=CON, then 1-sentence reasoning.",
-        user=f"Question: {question}\n\nPRO: {pro_argument}\n\nCON: {con_argument}",
-        llm=llm,
-    )
-    winner, reason = parse_winner(judge_verdict)
-    return {
+
+    def judge(first: str, second: str) -> tuple[str, str, str]:
+        verdict = llm_call(
+            system="You are a neutral judge. Read both arguments below and pick the stronger one. "
+                   "Reply with: WINNER=PRO or WINNER=CON, then 1-sentence reasoning.",
+            user=f"Question: {question}\n\n{first}\n\n{second}",
+            llm=llm,
+        )
+        winner, reason = parse_winner(verdict)
+        return verdict, winner, reason
+
+    pro = f"PRO: {pro_argument}"
+    con = f"CON: {con_argument}"
+    judge_verdict, winner, reason = judge(pro, con)
+    result = {
         "question": question,
         "pro": pro_argument,
         "con": con_argument,
@@ -77,15 +85,29 @@ def debate(question: str, llm: Any = None) -> dict:
         "winner": winner,
         "reason": reason,
     }
+    if compare_order:
+        reply, choice, explanation = judge(con, pro)
+        result.update(reversed_judge=reply, reversed_winner=choice, reversed_reason=explanation)
+    return result
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Compare two sides of a debate using Ollama.")
+    parser.add_argument(
+        "--compare-order", action="store_true",
+        help="ask the judge again with the same arguments in reverse order",
+    )
+    args = parser.parse_args()
     q = "Should small teams use a framework (LangGraph/CrewAI) or build agents from scratch?"
     print(f"❓ Question: {q}\n")
-    result = debate(q)
+    result = debate(q, compare_order=args.compare_order)
     print(f"PRO:    {result['pro']}\n")
     print(f"CON:    {result['con']}\n")
-    print(f"Judge:  {result['judge']}")
+    if args.compare_order:
+        print(f"PRO → CON: {result['judge']}")
+        print(f"CON → PRO: {result['reversed_judge']}")
+    else:
+        print(f"Judge:  {result['judge']}")
     assert result["winner"] in {"PRO", "CON"}
     assert result["reason"]
     print("\n✅ 選修 A 通過 — 三個角色都回覆，Judge 格式也正確")

@@ -1,0 +1,15 @@
+---
+name: check-ledger
+description: After an edit to the expense tracker, check entries, refunds and reimbursements using fictional statements in the designated practice copy only.
+---
+# Check the ledger
+1. Use only the practice copy and fictional data. Leave reference files intact. Do not commit, upload or open private statements.
+2. Add, edit and delete one entry. Check that the original total returns.
+3. In January, claim breakfast (80) and lunch (130) but not dinner (150). Exclude the book (300) and refund (-100) from the claim. Check net spending of 560 and a claim of 210.
+4. If imports are available, first look for the second breakfast (F03). Import A.csv, B.csv and A.csv in order.
+   - Without F03, February should total 180. Importing another.csv should raise it to 240.
+   - With F03 already present (e.g. after a restore), February should total 240. Reimporting another.csv should leave it at 240.
+   - In both cases, reject missing.csv for its blank date. Totals must not change.
+5. When available, check the categories, report and restored entries.
+   On a fresh B4 or B5 example, January claims are 210 and February claims are 0. Only breakfast and lunch belong in the January list.
+6. List expected and actual results with evidence. Mark unsupported or unrun checks as untested and say why.

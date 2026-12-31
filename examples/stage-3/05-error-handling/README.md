@@ -4,12 +4,12 @@
 
 # 練習 5：工具逾時了，怎麼辦？
 
-對應 [C1 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 5。
+這是 [C1 — 工具與迴圈](../../../stages/03-tool-use-and-hello-agent.md) 的選做練習。
 > 🎓 在專案最外層開終端機，先[啟用 `.venv`](../../../resources/setup-guide.md#stage-3)，再輸入 `cd examples/stage-3/05-error-handling`。照下面的指令裝好套件，先執行離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看模型怎麼回答，再啟動本機模型。[怎麼用這份教材](../../../docs/HOW_TO_USE.md)
 
 > 📚 **先找第一次查天氣的結果。** 讀讀 `error` 和 `retry_hint`，再看助手下一步做了什麼。
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**想看真實的失敗經驗，讀附加章節 Extra09（作者的踩坑紀錄，有一段講工具連續失敗就先停用）**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **Extra09** 記錄了作者遇過的問題。例如，工具連續失敗時，可以暫時停用，以免助手一直重試。
 > - [規則 5 結構化錯誤回傳](../../../resources/schema-design-cheatsheet.md)（本專案的速查表）
 > - 更多教材看 [C1 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)
 
@@ -40,15 +40,44 @@ python starter.py
 <a id="path-banthropic雲端比較"></a>
 ### 雲端版（Anthropic、拿來比較）
 
+**預算提醒**　跑一次程式，可以先預留 US$0.10。[Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) 的[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)是每百萬個輸入 token 1 美元、每百萬個輸出 token 5 美元。
+
+按上面的單價，一次請求的費用（美元）約為 `(輸入 token 數 × 1 + 輸出 token 數 × 5) ÷ 1,000,000`。工具說明和系統提示也算輸入。
+
+這題刻意讓天氣工具第一次查詢失敗。程式會把錯誤交給模型，請它決定下一步。每輪問模型 1 次，預設最多跑 5 輪。估算這次花費時，也要算進處理錯誤的那一輪。
+
+C1 的選做練習如果只用本機模型，API 費用是 US$0。把天氣工具接成 MCP 那一題，不會呼叫模型。想知道整章花了多少錢，可以把各題的雲端費用加起來，重試也要算進去。換模型時，記得用新模型的單價。
+
+<small>模型 ID 與標準費率核對 · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
-$env:ANTHROPIC_API_KEY = "your-key"
-python starter_anthropic.py
 ```
 
-macOS／Linux 把第二行換成 `export ANTHROPIC_API_KEY="your-key"`。
+依你用的終端機選一組。看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
 
-預算：每次先保留 **$0.10**。實際費用依 `輸入 tokens × $1 / 1,000,000 + 輸出 tokens × $5 / 1,000,000` 計算，Tool Use 還會加入 prompt tokens；價格查核日：`2026-08-27`。
+**PowerShell**
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>macOS／Linux 怎麼用 Bash 設定金鑰？</summary>
+
+用 Mac 的話，可以先輸入 `bash` 再按 Enter，切換到 Bash。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+</details>
+
+在同一個終端機視窗執行練習。
+
+```powershell
+python starter_anthropic.py
+```
 
 預期看到（本機版，模型有照建議重試時）：
 
@@ -93,7 +122,9 @@ python test_anthropic.py # 測雲端版 starter_anthropic.py
 |---|---|
 | 會不會照 `retry_hint` 重試 | 直接跑一次，看第一次失敗後有沒有再查 |
 | 一直失敗時會不會停 | 把 `starter.py` 最下面的 `[True, False]` 改成五個 `True`，看它會老實說查不到，還是編一個天氣 |
-| 分不分得出兩種錯誤 | 把 `network timeout` 改成 `permission denied`，再拿掉 `retry_hint`，看它還會不會一直重試 |
+| 分不分得出兩種錯誤 | 先改回 `[True, False]`，再把 `network timeout` 改成 `permission denied`，拿掉 `retry_hint`，看它還會不會重試 |
+
+比較前兩次執行的 `tool:` 紀錄。哪一次真的查到了 `temperature_c`？如果只看到錯誤，助手能根據什麼報出氣溫？
 
 ## 想看更聰明的答案？
 

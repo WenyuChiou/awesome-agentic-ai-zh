@@ -1,96 +1,143 @@
 > [繁體中文](./HOW_TO_USE.md) | [简体中文](./HOW_TO_USE.zh-Hans.md) | **English**
 
-# How to use this curriculum — Change one thing at a time
+<a id="how-to-use-this-curriculum--change-one-thing-at-a-time"></a>
 
-This page is for readers who run the code examples. If you only use an app, start at [A1](../branches/for-everyday-users.en.md#reminder-practice).
+# How to use this roadmap
 
-For your first exercise, use the example as it is. **Run it once, change one thing, then run the tests and see what is different.**
+If you’re new to AI agents, you might start with something familiar, like planning dinner with friends or checking what you need to buy.
 
-## Meet `starter.py`
+<a id="where-should-i-start"></a>
 
-Each exercise folder has a **`starter.py`** that runs as it is. See what it does first. Then try changing one input.
+## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Where should I start?
 
-No project files yet? Open [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh), choose **Code → Download ZIP** and unzip the file.
+| Start | What would you like to try? |
+| :---: | --- |
+| [<img class="course-symbol" src="../resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""><br>Stage&nbsp;0](../stages/00-foundations.en.md) | **Stages 0–3** How does an AI agent check a meal expense? |
+| [<img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""><br>A1](../tracks/personal/A1-read-messages.en.md) | **Track A** Turn a week of messages into one list on your phone. |
+| [<img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""><br>B1](../tracks/cli/A1-cli-intro.en.md) | **Track B** Build a small dinner page with Codex or Antigravity. No coding needed. |
+| [<img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""><br>C1](../stages/03-tool-use-and-hello-agent.en.md) | **Track C** When you build an agent, how does your program pass a tool’s result back to the model? |
 
-Here is an exercise from C1. Open a terminal in the top folder of the project. No Python yet? First [install uv and Python 3.12](../resources/setup-guide.en.md#install-python). If you installed Python with `uv`, then [create and activate the virtual environment](../resources/setup-guide.en.md#stage-3).
+If you already use ChatGPT or Meta Muse, you can try the next example on your phone.
 
-Then go into the exercise folder:
+<a id="whats-for-dinner"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> What's for dinner?
+
+Here’s a question you could ask your assistant before you go shopping.
+
+```text
+I’m making scrambled
+eggs with tomatoes.
+I only have eggs.
+What should I buy?
+List seasonings
+separately, please.
+```
+
+Are tomatoes on the list? What would you buy if you only had tomatoes instead?
+
+With a different dish, you’d still compare the recipe with what you have at home to see what’s missing. Once you write that method down for your assistant to reuse, you have a simple **Skill**. You can see this in [Stage 3](../stages/tools-and-skills.en.md#step-card).
+
+<a id="what-if-a-passage-is-hard-to-follow"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> What if a passage is hard to follow?
+
+You can paste a passage you’re struggling with into the chat along with this question. Only public or fictional material belongs in this exercise.
+
+```text
+I’m new to AI agents.
+When would I use this
+in everyday life?
+Could you show me an
+example and give me
+one question to try?
+Can I try first?
+If I need a hint,
+I’ll ask for one.
+```
+
+Want more practice? [Practice with AI](../resources/study-plan.en.md) takes 10 minutes for one step or 20 for two. You can save your place on the [progress checklist](../PROGRESS.en.md).
+
+<a id="how-can-i-tell-if-ive-got-it"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> How can I tell if I’ve got it?
+
+Imagine you’re going camping this weekend. A friend is bringing a tent, but your assistant has put one on your shopping list. What would you ask it to check?
+
+If you thought of finding out what everyone is bringing and comparing that with the camping checklist, you’ve just used the dinner idea in a new setting.
+
+<a id="optional-practice-for-track-c"></a>
+
+## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> Optional practice for Track C
+
+In C1, you’ll build a tool that returns a fixed temperature. This page uses a different exercise from C1. The assistant looks up sample populations for Taipei and New York, then divides one by the other.
+
+### Meet `starter.py`
+
+You can run `starter.py` as it is. If you need the files, you can download them from [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) under **Code → Download ZIP** and unzip them on your computer.
+
+You can open a terminal in the project’s root folder (the top folder). If you don’t have Python yet, you can [install uv and Python 3.12](../resources/setup-guide.en.md#install-python) and then [create and activate a virtual environment](../resources/setup-guide.en.md#stage-3).
 
 ```powershell
 cd examples/stage-3/03-react-from-scratch
+pip install -r requirements.txt
+python test.py
 ```
 
-Follow [the exercise README](../examples/stage-3/03-react-from-scratch/README.en.md) to install what it needs. Run the offline tests on the first line. They need no model. To see how a model answers, open Ollama (get it from [ollama.com](https://ollama.com/) if you do not have it) and run the next two lines. The model is about 1.9 GB, so the first download takes a while:
+The offline tests work without a model. If you’d like to see how the model responds, you can open [Ollama](https://ollama.com/) and run these two commands. The first download is about 1.9 GB. There’s no API fee for a local run.
 
 ```powershell
-python test.py
 ollama pull qwen2.5:3b
 python starter.py
 ```
 
-Some exercises also have `test_anthropic.py` or other offline tests. Run the original version first, as that README explains. Then you can compare the results before and after your change.
+The [exercise README](../examples/stage-3/03-react-from-scratch/README.en.md) also describes the cloud version and its costs. Some exercises include a separate `test_anthropic.py`.
 
-## Six steps to learn
+<a id="six-steps-to-learn"></a>
+### Change one line and see what happens
 
-1. **See the result**: Read what you will get and how to tell it worked in the README.
-2. **Run it**: Copy the first commands and let the original tests pass.
-3. **Pick one small change**: Change only one input, rule, tool or stop condition.
-4. **Guess first**: Write one sentence about what you think will happen.
-5. **Run the tests again**: See if the result matches your guess. If not, read the error message.
-6. **Say why**: Explain in your own words why that line changed the result.
+1. Once the assistant has both population figures, it divides Taipei’s by New York’s. How do you know its calculator works? Take a look at `test_calculator_basic` in `test.py`.
+2. You can run `python test.py` before changing the code. If all the tests pass, the last line will say `all pass`.
+3. This time you could change just one number, replacing `2 + 3` with `2 + 4` while leaving the expected answer at `5`.
+4. Which line do you think will fail?
+5. Once you save the file and rerun the tests, does the error point to the line you expected?
+6. What happens if you restore `2 + 3` and rerun the tests? Can you explain why the test failed before?
 
-You can repeat these steps as often as you like. Change one thing at a time, like swapping one block in a tower. If it falls, you know which block did it.
+### What can you change?
 
-## What can you change?
+You could try looking up a city the tool has no data for, or lower the limit on how many times the assistant can try (`max_iter`). Changing one thing at a time makes it easier to tell what happened.
 
-Start with the smallest change you can undo:
+<a id="ask-yourself-three-questions-after-each-exercise"></a>
+### Look back at what the assistant did
 
-- Replace a test input with an empty string, a very long text or an unknown value.
-- Add one tool parameter, then add a test that fails.
-- Lower `max_iter` and see how the Agent Loop stops.
-- Take out one field for now and see what the schema check reports.
-- Change one prompt rule, then compare the results before and after with the same cases.
+The program puts the population figures in the conversation history (`messages`) so the model can see them. If the lookup keeps failing, when will the program stop? Even if the tests pass, where would you check which year those figures came from?
 
-Don't switch the model, edit the prompt, add a tool and change the tests all at once. When four things move together, it is hard to tell which one caused a failure.
+### How the chapters connect
 
-## Ask yourself three questions after each exercise
+In [C1](../stages/03-tool-use-and-hello-agent.en.md), the assistant uses a tool and decides what to do next based on the result. That’s the **agent loop**. In [C2](../stages/06-memory-rag.en.md), you’ll help it look through documents before answering and remember preferences you agree to save.
 
-1. **Why is it written this way?** After checking the weather, why put the temperature back into the conversation (`messages`)?
-2. **What happens without this step?** With no limit on the number of tries (`max_iter`), will the assistant keep trying when it can't find the temperature?
-3. **What else would you check before real use?** For example, does the program stop and wait for your OK before it sends the weather notice?
-
-Tests only check the conditions you wrote down. Pick one exercise and try to answer these three questions. See which step you still want to understand.
-
-## How the chapters connect
-
-- **C1** lets the program check a request before it calls a tool. The model sees the result and picks the next step. That is the **Agent Loop**.
-- **C2** lets the assistant look things up before it answers (**RAG**). It can also remember preferences you agreed to save (**Memory**).
-- **C3 (Workflow Graph / Agent Framework)** first draws which step each case should take, then connects the steps with a framework.
-- **C4** checks what the assistant did inside its **Harness** and scores the results (**Eval**). Then you practice carrying on after a run stops halfway.
-- **B3** turns steps you repeat into a **Skill**, so the assistant can follow them next time.
-
-You don't need every exercise to be perfect before you move on. If the first key term in the next chapter makes no sense, go back and redo one exercise from the chapter before.
+If a lookup fails, should the agent try again or ask you for help? [C3 (Workflow Graphs and Agent Frameworks)](../stages/04-agent-frameworks.en.md) shows how to draw the different paths and connect them with a framework. Next, you can learn how to [set limits on what the assistant can do](../stages/harness-and-loop.en.md) and [look for unnecessary steps](../stages/review-and-trim.en.md). In [C4](../stages/07-multi-agent-production.en.md), you’ll check the result and practice resuming an interrupted task.
 
 <details markdown="1">
-<summary>⏱️ Plan your practice time</summary>
+<summary><img class="course-symbol" src="../resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> Plan your practice time</summary>
 
-Don't judge your progress by a fixed number of hours. Set aside one quiet hour and finish one round: run → small change → test → explain. If an exercise is too big, do only the first success check and carry on next time.
-
-Short on time? Finish one exercise in each chapter. For the others, just read the results and success checks. One finished exercise usually helps more than rushing through five.
+You can go at your own pace. If you only have time to run the original tests today, jot down which line you’d like to change next time.
 
 </details>
 
-## If you get stuck
+<a id="if-you-get-stuck"></a>
+<a id="-if-you-get-stuck"></a>
+<a id="unclear-answer-or-a-program-that-wont-run"></a>
 
-Work through this list in order:
+## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> Unclear answer or a program that won’t run?
 
-1. Find the first error in the terminal. The messages after it may all come from that one.
-2. Use `git diff` to see what you just changed. If you downloaded the ZIP, compare your file with the original. Undo only your last change, then run the tests again.
-3. Read the success checks and common problems in the README, and the names of that exercise's tests.
-4. If the assistant picks the wrong tool, see `examples/stage-5/tool-calling-tutor/`.
-5. Still can't find the reason? Open an issue on GitHub. Include the command, the error message, your versions and the lines you changed. Don't paste API keys or private data.
+If an answer is hard to follow, you could ask which sentence the assistant relied on. That gives you a place to check in the original text.
 
-When you change only one place at a time, a new result tells you where to look.
+If the program won’t run, the first error in the terminal is a good place to start. It may explain the messages that follow.
+
+1. You can see what changed with `git diff`. If you downloaded a ZIP, you can compare your file with the original. Does the test pass again if you undo your last edit?
+2. The exercise README lists the success criteria, common problems and test names. Did your assistant give a temperature for Taipei without checking the weather? The [tool calling tutor for Claude Code](../examples/stage-5/tool-calling-tutor/README.en.md) can help you find out why.
+3. If that doesn’t help, you can open an issue on GitHub. The command, error message, software versions and the lines you changed help others figure out what happened. Never post API keys or private data.
 
 <a id="for-maintainers"></a>
 

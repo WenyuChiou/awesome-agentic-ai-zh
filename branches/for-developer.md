@@ -10,7 +10,7 @@
 
 ## 📌 這條路幫你做什麼
 
-新同事照著專案的說明檔 `README.md` 安裝，讀到一半就卡住了。你可以請程式開發助手找出容易讓人誤會的地方。這次只改一句，看看改完有沒有更清楚，也檢查指令有沒有被改動。
+新同事讀到專案說明檔 `README.md` 裡的安裝步驟，問你「這一步做完，接下來呢？」你可以請程式開發助手找出沒說清楚的地方。試著只改一句，讓同事知道下一步怎麼做，並確認指令都沒變。
 
 <a id="choose-your-route"></a>
 ### 接下來走哪一條？
@@ -21,16 +21,16 @@
 
 | 你想做的事 | 走哪一條 | 從這裡開始 |
 |:---|:---|:---|
-| 請助手改程式、修錯、寫測試 | **路線 B** | [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
-| 讓助手照團隊的規則做事 | **路線 B** | [B3 存規則](../tracks/cli/A2-cli-workflow.md)，再到 [B、C 共用](../stages/harness-and-loop.md) |
+| 請助手改程式、修錯、寫測試 | **路線 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.md) |
+| 讓助手照團隊的規則做事 | **路線 B** | [B2 存規則](../tracks/cli/A2-cli-workflow.md)，再到 [B、C 共用](../stages/harness-and-loop.md) |
 | 自己寫一個 Agent 給別人用 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md) |
-| 只想先寫好訊息和文件 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
+| 只想先寫好訊息和文件 | **路線 A** | [A1 交代事情](../tracks/personal/A1-read-messages.md) |
 
 </div>
 
-第一次用 AI 助手？三條路都建議先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
+第一次用 AI 助手？讀完 [Stage 0](../stages/00-foundations.md)，就能先試路線 A。走路線 B、C，建議先讀完[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
 
-已經天天在用 Coding Agent？直接看[加一道檢查](../stages/harness-and-loop.md#harness)和 [B5 的完整流程](../tracks/cli/A3-cli-production.md)。
+已經天天在用 Coding Agent？直接看[加一道檢查](../stages/harness-and-loop.md#harness)和 [B5 的結果核對方法](../tracks/cli/A3-cli-production.md)。
 
 ## 🎯 學習目標
 
@@ -61,7 +61,7 @@
 | 名稱 | 核心身分 | 白話說法 |
 |:---|:---|:---|
 | OpenCode | Coding Agent／Harness | 會在程式專案裡讀、改、測 |
-| Pi | Coding Agent／Harness | 從小核心加 extensions、skills 或 RPC |
+| Pi | Coding Agent／Harness | 先用基本功能，再挑自己需要的擴充功能 |
 | OpenRouter | API Router | 把模型請求送到 Provider；不會替你改 repo |
 | Ollama | Local Model Runtime | 在本機提供模型執行與 API；本身不是 Coding Agent |
 
@@ -75,9 +75,11 @@
 <a id="-第一個練習完成一次可回復的小改"></a>
 ## 🛠 第一個練習：完成一次可還原的小改
 
-**手邊沒有專案或助手？** 先裝 [Git](https://git-scm.com/install/)，在新資料夾寫一份 `README.md`，放兩三句安裝說明。再依序執行 `git init`、`git add README.md`、`git commit -m "Start"`。看到 `Author identity unknown`，先[設定作者名稱](../resources/first-python.md#first-commit-author)。助手可以從[下面的表](#推薦工具)挑一個。
+**沒有練習專案？** 可以先裝 [Git](https://git-scm.com/install/)，在新資料夾裡建立 `README.md`，寫兩三句安裝說明。接著在這個資料夾依序執行 `git init`、`git add README.md`、`git commit -m "Start"`。如果出現 `Author identity unknown`，可以先[設定作者名稱和信箱](../resources/first-python.md#first-commit-author)，再執行一次 `git commit -m "Start"`。
 
-找一個練習用的 Git 專案，確認 `README.md` 已經納入版本管理。在專案資料夾執行 `git status --short`。如果列出任何檔案，先換一份乾淨的練習專案。再把這段貼給助手。
+選一個已用 Git 管理 `README.md` 的練習專案。在專案資料夾執行 `git status --short`。如果列出任何檔案，先換一份乾淨的練習專案。
+
+從[下表](#推薦工具)挑一個助手。照 [B1 的方法](../tracks/cli/A1-cli-intro.md#permission-modes)只開這個資料夾，設成唯讀，再貼上這段。
 
 ```text
 先只讀 README.md。
@@ -94,7 +96,7 @@
 或 deploy。
 ```
 
-先由人工確認助手的**修改計畫**（read-only plan）。覺得改法合適，再回覆「同意，只改剛才那一句」。改完後，自己跑這三行。
+**人工確認。** 先看助手的**修改計畫**（read-only plan）。同意的話，開放編輯後回覆「好，只改剛才那一句」。想維持唯讀，也可以自己改。改完後，自己跑這三行。
 
 ```powershell
 git status --short
@@ -187,7 +189,7 @@ git diff --check
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="80">開源 Coding Agents／Harnesses</th><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/anomalyco/opencode">opencode</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／harness</div><div data-field="surface"><strong>主要 Surface：</strong>terminal／desktop</div><div data-field="use">切換 Provider 或相容 endpoint</div></td><td><div data-field="status">活躍；MIT；<code>AGENTS.md</code> 優先，缺少時才用 <code>CLAUDE.md</code></div></td></tr>
-<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/pi.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/earendil-works/pi">pi</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／harness</div><div data-field="surface"><strong>主要 Surface：</strong>terminal／SDK／RPC</div><div data-field="use">從小核心加 extensions、skills 與自訂流程</div></td><td><div data-field="status">活躍；MIT；沒有內建 sandbox，要自行隔離</div></td></tr>
+<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/pi.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/earendil-works/pi">pi</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／harness</div><div data-field="surface"><strong>主要 Surface：</strong>terminal／SDK／RPC</div><div data-field="use">依需要加入擴充功能（extensions）、技能（skills）和自訂流程</div></td><td><div data-field="status">活躍；MIT；沒有內建 sandbox，要自行隔離</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/Aider-AI/aider">aider</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／pair programmer</div><div data-field="surface"><strong>主要 Surface：</strong>CLI</div><div data-field="use">用 Git diff、commit 與 undo 管理小改</div></td><td><div data-field="status">可用，更新較慢。Apache-2.0。自動提交時仍要保留 Git hook 和人工審查</div></td></tr>
 <tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/goose.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/aaif-goose/goose">goose</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding／general agent</div><div data-field="surface"><strong>主要 Surface：</strong>CLI／desktop／API</div><div data-field="use">連接 Providers、MCP 與 extensions</div></td><td><div data-field="status">活躍；Apache-2.0；先從低權限 extension 開始</div></td></tr>
 <tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/cline.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/cline/cline">cline</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>IDE／CLI／SDK</div><div data-field="use">逐步核准工具、檔案與 browser 操作</div></td><td><div data-field="status">活躍；Apache-2.0；IDE Surface 本身不是安全保證</div></td></tr>
@@ -216,15 +218,15 @@ git diff --check
 
 <a id="pr-review"></a>**PR review**
 
-把助手的意見當成候選 finding。要求它指出檔案、行為、重現方式與建議 Test；沒有證據的猜測不能直接變成阻擋理由。
+助手說有問題時，可以請它指出問題在哪個檔案、哪裡不符合預期、怎麼重現，以及該補哪個測試。還沒查到證據，先別只憑猜測擋下 PR。
 
 <a id="ci"></a>**CI**
 
-CI agent 使用唯讀 token、最小 repository 權限與固定輸入。Issue、PR 或網頁文字不能直接變成可執行命令。發布、merge 與 secrets 保留額外核准。
+讓助手參與自動檢查（CI）時，建議固定輸入，給它只能讀取資料的權杖（token），只開放必要的專案權限。Issue、PR 和網頁上的文字都當資料讀，不能直接當指令執行。發布、合併或使用機密資料都要另外核准。
 
 <a id="批次重構"></a>**批次重構**
 
-先建立基準測試，再按模組分批。每批都有 checkpoint、Diff 與 Rollback；不要因為工具能改很多檔案，就一次交出整個 repo。
+可以先跑測試，記下原本的結果。接著一次改一個模組，每改完一批就看差異（Diff）、儲存進度（Checkpoint），並確認能回到上一版（Rollback）。
 
 </details>
 
@@ -233,9 +235,9 @@ CI agent 使用唯讀 token、最小 repository 權限與固定輸入。Issue、
 <details markdown="1">
 <summary>⏱ 時間、環境、費用與 secret 邊界</summary>
 
-第一個練習約需 20–40 分鐘。使用可丟棄 repo 或新 branch，先看 `git status`，不要讓助手覆蓋同事或另一個工具正在修改的檔案。
+第一個練習約需 20–40 分鐘。可以用練習專案或新分支。先看 `git status`，避免蓋掉同事或其他工具正在改的檔案。
 
-- API key 放環境變數或工具支援的 secret store，不貼進 prompt、README 或 commit。
+- API 金鑰可以放在環境變數或工具提供的機密儲存空間。提示詞、README 和 Git 提交紀錄都不該出現金鑰。
 - 先關閉不需要的網路、外部目錄與 shell 權限。
 - 費用依 Model、Provider、輸入量與重試次數變動；不要保存固定單次價格猜測。
 - 沙箱（Sandbox）可以限制程式能讀寫哪些檔案。再檢查它能連哪些服務、能用誰的帳號和憑證，以及哪些動作要等人核准。
@@ -275,8 +277,8 @@ CI agent 使用唯讀 token、最小 repository 權限與固定輸入。Issue、
 
 **下一站，挑一個。**
 
-- 每次都要重講規則：到 [B3](../tracks/cli/A2-cli-workflow.md) 存規則、做 Skill。
-- 想接資料庫或文件：到 [B4](../stages/05-claude-code-ecosystem.md)，先練只讀的連接。
+- 每次都要重講規則：到 [B2](../tracks/cli/A2-cli-workflow.md) 存規則、做 Skill。
+- 想接資料庫或文件：到 [B3](../stages/05-claude-code-ecosystem.md)，先練只讀的連接。
 - 怕它改壞卻沒人發現：到 [B、C 共用](../stages/harness-and-loop.md#harness)，加存檔前檢查，再[請另一個助手挑錯](../stages/review-and-trim.md#review)。
 - 自己做的 Agent 要給別人用：到 [C4](../stages/07-multi-agent-production.md) 做評測、紀錄和復原。
 - 還在挑工具：看 [CLI 助手指南](../resources/cli-agents-guide.md)。

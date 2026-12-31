@@ -9,33 +9,66 @@
 
 ## 为什么要比较
 
-请 Claude、GPT 和 Gemini 回答同一题：“通用人工智能（AGI）和只能处理特定任务的 AI（narrow AI）有什么不同？”看完三份回答，再比一比。
+请 Claude、GPT 和 Gemini 回答同一个问题。通用人工智能（AGI）和只能处理特定任务的 AI（narrow AI）有什么不同？收到至少两份回答，就可以比较。
 
 - 哪一份先给定义？哪一份先举例？
 - 哪一句最能说清楚两者的差别？
 - 哪些例子有帮助？哪里还看不懂？
 
-再比较这次用了多少 token、花了多少钱，以及等多久才收到回答（延迟，latency）。换个问题，结果也可能不同。
+再看每份回答上方的三个数字。`latency` 是等待的毫秒数，`in` 和 `out` 分别是输入和输出的 token 数。换个问题，结果也可能不同。
 
 ## 怎么跑
 
-**单次与整章预算**　本地每次和整章都是 $0。云端每家先跑 1 次短问答，按各家用量计费。先看官方价格页，设一个自己能接受的上限。
+**预算**　这个程序会向所有已设置密钥的服务各提问一次。只想比较两家，可以先确认当前终端窗口只设置了这两个服务的密钥。这一章如果只用本地的 Ollama，模型 API 费用是 US$0，仍会占用电脑资源、消耗电力。如果也试了云端版，整章的费用要把各家的请求和重试都算进去。
 
 下面用云端模型。没有云端密钥的话，可以先做后面的[本地版](#path-a)，用自己电脑上的 Ollama。
 
-```bash
+```powershell
 pip install -r requirements.txt
 python test.py
+```
 
-# 至少设一个。没设密钥的那一家会跳过
-export ANTHROPIC_API_KEY=sk-ant-...
-export OPENAI_API_KEY=sk-...
-export GOOGLE_API_KEY=...
+有一家的密钥就能试跑。想比较两家的回答，可以分别运行这两家的命令。程序会跳过没设置密钥的服务。看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
 
+**PowerShell**
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+```powershell
+$env:OPENAI_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'OpenAI API key' -AsSecureString)).Password
+```
+
+```powershell
+$env:GOOGLE_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Google API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>macOS／Linux 怎么用 Bash 设置密钥？</summary>
+
+如果用 Mac，可以先输入 `bash` 再按 Enter，切换到 Bash。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
+read -r -s -p 'OpenAI API key: ' OPENAI_API_KEY && export OPENAI_API_KEY
+```
+
+```bash
+read -r -s -p 'Google API key: ' GOOGLE_API_KEY && export GOOGLE_API_KEY
+```
+
+</details>
+
+在同一个窗口运行练习。
+
+```powershell
 python starter.py
 ```
 
-- **用 PowerShell** 密钥改成这样设：`$env:ANTHROPIC_API_KEY = "sk-ant-..."`。其他两家把名称换掉就好。
 - **用 `uv` 装 Python** 跳过 `pip` 那行，把 `python` 都换成 `uv run --python 3.12 --with-requirements requirements.txt python`。
 
 预期看到（样本）：
@@ -51,16 +84,22 @@ AGI（通用人工智能）能跨领域学习与解题；narrow AI 只擅长单�
 [OpenAI / gpt-5-mini]  latency=612ms  in=24 out=49
 Narrow AI 专精于特定任务（如下棋、辨识）、AGI 则具备...
 
-✅ 练习 4 完成：收到 2 家的回答，可以比较说法、长度和费用
+✅ 练习 4 完成：收到 2 份回答。可以看看回答内容、等待时间和用量。
 ```
+
+想估算这次花了多少钱？可以按[比较费用](#延伸)的方法，把 `in` 和 `out` 的用量换算成美元。
+
+这道题用 [Gemini 3.6 Flash](https://aistudio.google.com/docs/models/gemini-3.6-flash) 时，[回答和思考的用量](https://aistudio.google.com/docs/thinking)都算输出。假设回答用了 50 个 token，思考用了 30 个，程序会显示 `out=80`。用[输出单价](https://aistudio.google.com/docs/pricing#gemini-3.6-flash)估算时，这 30 个已经算进去了。如果看到 `out=?`，说明用量不完整，这次就先不估算。
+
+<small>Gemini 3.6 Flash 型号与输出计费核对 · 2026-12-29 UTC</small>
 
 ## 不花钱验证程序逻辑
 
-```bash
+```powershell
 python test.py
 ```
 
-5 个 test 都用 `unittest.mock.patch` 取代 SDK。中间几行 `⚠ skip` 是测试故意不给密钥，不用处理。
+这 6 项测试都能离线运行。需要模型回答的地方会用模拟数据。有些测试会特意不设置密钥，所以看到 `⚠ skip` 很正常。下面列出通过的项目，最后一行会显示 `🎉 all pass`。
 
 ```
 ✅ test_skip_when_no_key
@@ -68,8 +107,7 @@ python test.py
 ✅ test_reply_dataclass_shape
 ✅ test_compare_one_provider_set
 ✅ test_openai_request_uses_reasoning_model_limit
-
-🎉 all pass — 沒設金鑰的那家會跳過，其他家照樣比較
+✅ test_gemini_output_includes_thinking_once
 ```
 
 <a id="程序结构走查"></a>
@@ -85,7 +123,7 @@ python test.py
 ## 常见坑
 
 1. **三家的写法不一样**：Anthropic 用 `messages.create`、OpenAI 用 `chat.completions.create`、Google 用 `models.generate_content`。先整理成同样的字段，才能放在一起比。
-2. **词元（token）的字段名称不同**：Anthropic 是 `input_tokens / output_tokens`，OpenAI 是 `prompt_tokens / completion_tokens`，Google 是 `prompt_token_count / candidates_token_count`。
+2. **词元（token）的字段名称不同**：Anthropic 是 `input_tokens / output_tokens`，OpenAI 是 `prompt_tokens / completion_tokens`，Google 是 `prompt_token_count / (candidates_token_count + thoughts_token_count)`。
 3. **少一把密钥就整个停掉**：没设密钥的那家跳过就好。正式上线时也一样，一家连不上，其他家还要能回答。
 4. **没记下等待时间**：跑完才想比谁快，已经来不及。正式上线后，可以靠这个数字决定先问哪一家。
 
@@ -144,6 +182,6 @@ def call_ollama(prompt: str) -> Reply | None:
 
 ## 延伸
 
-- **比较费用**：拿 [Stage 1 计价练习](../../../stages/01-llm-basics.zh-Hans.md)里的 `PRICING`，多打印一列花了多少美元。
+- **比较费用**　可以参考 [Stage 1 计价练习](../../../stages/01-llm-basics.zh-Hans.md#练习-3pricing--latency) 里的 `PRICING`。填入各模型的输入和输出单价，再加一列显示预估费用（美元）。
 - **多跑几次再比**：在 `compare()` 里加一个循环，同一题问五次，看等待时间差多少。
-- **请另一个模型打分**：让第四个模型给每份回答打分。做法在 [C4 核心练习 1](../../stage-7/02-eval/README.zh-Hans.md)。
+- **请另一个模型打分**：让第四个模型给每份回答打分。做法在 [C4 的选做练习](../../stage-7/02-eval/README.zh-Hans.md)。

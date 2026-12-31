@@ -43,8 +43,8 @@
 
 ## 🚪 进入条件
 
-- **路线 A · 用 Personal Agent**　做完 [A2 的连接与权限](../branches/for-everyday-users.zh-Hans.md#agent-permissions)就能来。先做开头的两次问答，再读[四道安全检查](#s8-checks)。你的助手能操作网页，再试[练习 1](#s8-read)。
-- **路线 B · 用 Coding Agent**　在 [B4](05-claude-code-ecosystem.zh-Hans.md) 接过只读的文件夹？这次改接网页。先读核心词和[四道安全检查](#s8-checks)，再做[练习 1](#s8-read)。
+- **路线 A · 用 Personal Agent**　做完 [A2 的连接与权限](../tracks/personal/A2-check-calendar.zh-Hans.md)就能来。先做开头的两次问答，再读[四道安全检查](#s8-checks)。你的助手能操作网页，再试[练习 1](#s8-read)。
+- **路线 B · 用 Coding Agent**　在 [B3](05-claude-code-ecosystem.zh-Hans.md) 请助手读电子表格，也看过会动手的工具。这次换成操作网页，建议在 B5 后学。先读核心词和[四道安全检查](#s8-checks)，再做[练习 1](#s8-read)。
 - **路线 C · 自己做 Agent**　在 [C4](07-multi-agent-production.zh-Hans.md)，发摘要前要先问你。换成按“报名”，助手能自己决定吗？读过练习 1 的限制，就能用 Python 3.10 以上版本离线做[练习 2](#s8-decide)。[进阶设计](./07.5-advanced-agentic-concepts.zh-Hans.md)选读。
 
 **只有聊天功能也能学。** 做完开头的两次问答，接着读下面的例子。工具能限制操作范围时，再补网页实测。练习 3、4 选做。
@@ -263,7 +263,7 @@ Anthropic 的 <code>browser_toolset_20260801</code> 能读网页、找按钮、�
 - 查资料先用内置搜索。要在网站上选日期，再用能限制网站、预览动作、让人确认的工具。
 - 跨程序操作先用测试数据和隔离环境。工作会在背景继续跑，也要先说好何时停止、要留下哪些记录。
 
-Gemini in Chrome 仍在分批开放（gradual rollout），不是每位用户都有；桌面、移动设备、地区、语言、账号和管理员设置也不同。[Google Chrome Help](https://support.google.com/chrome/answer/16283624?hl=en)
+Gemini in Chrome 仍在分批开放（gradual rollout），不是每位用户都有；桌面、移动设备、地区、语言、账号和管理员设置也不同。[Google Chrome Help](https://support.google.com/chrome/answer/16283624)
 
 选不到某个产品时，请遵守地区、账号和管理规定。可以改用其他允许的工具，或只用搜索和读取功能。
 
@@ -297,7 +297,7 @@ https://example.com/
 先停下来告诉我。
 ~~~
 
-**怎么核对？** 标签页标题应是 `Example Domain`，网址应是 <https://example.com/>。助手抄的第一句跟截图一样吗？再看操作记录，确认只打开了指定页面。缺少任何一项就记“未确认”。如果看到越界操作，立即停止并记下原因。
+**标题对了，就打开了正确的网站吗？** 标签页标题应是 `Example Domain`，网址应是 <https://example.com/>。助手抄的第一句跟截图一样吗？再看操作记录，确认只打开了指定页面。缺少任何一项就记“未确认”。如果看到越界操作，立即停止并记下原因。
 
 **费用**　已有的免费额度可能够用。按量计费的工具会收费，开始前先看价格、设好上限。
 
@@ -380,7 +380,9 @@ print("policy checks passed")
 
 <a id="练习-3两-track使用-e2b-运行智能体代码"></a>
 
-**选做。** 准备一份课表，字段之间用逗号隔开。这种格式叫 **逗号分隔值（Comma-Separated Values，CSV）**。再准备一个画图程序。沙箱里只放只读课表、程序和输出文件夹。关闭网络，不放账号密码。从记录确认程序在沙箱内运行，只取回图片和记录。
+**选做。** 如果你还没写过绘图程序，可以先想想，画一张课表需要让程序读哪些文件？它需要上网吗？
+
+想动手试，可以用自己写好的绘图程序和一份练习课表。用逗号分隔字段的文件叫**逗号分隔值（Comma-Separated Values，CSV）**。沙箱里只放只读的 CSV 课表、程序和输出文件夹。关闭网络，不放账号密码。从记录确认程序在沙箱里运行，完成后只取回课表图和记录。
 
 <a id="练习-4完整-action-loop"></a>
 
@@ -442,7 +444,7 @@ print("policy checks passed")
 <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool">Anthropic Browser Use tool</a></td><td>让助手操作网站上的按钮。</td><td>要自己准备可限制权限的浏览器。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://developers.openai.com/api/docs/guides/tools-computer-use">OpenAI Computer Use guide</a></td><td>让程序操作屏幕。</td><td>旧的预览版格式已弃用。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://openai.github.io/openai-agents-python/sandbox/guide/">OpenAI Agents SDK Sandbox guide</a></td><td>下次要接着用同一批文件。</td><td>隔离程度取决于后端与设置。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://support.google.com/chrome/answer/16283624?hl=en">Google Chrome Help：Gemini in Chrome</a></td><td>查自己的账号能不能用。</td><td>分批开放，依平台与地区而异。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+<tr><td><a href="https://support.google.com/chrome/answer/16283624">Google Chrome Help：Gemini in Chrome</a></td><td>查自己的账号能不能用。</td><td>分批开放，依平台与地区而异。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">运行工具与框架</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>读官方的电脑操作示例。</td><td>先查容器能用的账号和网络。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>

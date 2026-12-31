@@ -22,15 +22,15 @@
 
 | 你想做的事 | 走哪一條 | 從這裡開始 |
 |:---|:---|:---|
-| 整理會議紀錄、信件和週報 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
-| 連上行事曆或雲端硬碟 | **路線 A** | [A2 連接與權限](./for-everyday-users.md#agent-permissions) |
-| 每週都做的事，串成一套流程 | **路線 A** | [A3 做成 Skill](./for-everyday-users.md#make-a-skill)，再到 [A4 串成流程](./for-everyday-users.md#build-a-workflow) |
-| 一次改很多份檔案，或改小工具 | **路線 B** | [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
+| 整理會議紀錄、信件和週報 | **路線 A** | [A1 交代事情](../tracks/personal/A1-read-messages.md) |
+| 連上行事曆或雲端硬碟 | **路線 A** | [A2 連接與權限](../tracks/personal/A2-check-calendar.md) |
+| 每週都做的事，串成一套流程 | **路線 A** | [A3 做成 Skill](../tracks/personal/A3-save-the-method.md)，再到 [A4 串成流程](../tracks/personal/A4-every-sunday.md) |
+| 一次改很多份檔案，或改小工具 | **路線 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.md) |
 | 做一個同事也能用的工具 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md) |
 
 </div>
 
-第一次用 AI 助手？三條路都建議先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
+第一次用 AI 助手？讀完 [Stage 0](../stages/00-foundations.md)，就能先試路線 A。走路線 B、C，建議先讀完[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
 
 ## 🎯 學習目標
 
@@ -127,19 +127,17 @@
 </table>
 </div>
 
-不要因為看見 MCP 就先裝 MCP。先問：「現有服務內的 App／Connector 能不能安全完成？」只有需要自訂工具，或要換助手也能用時，才走路線 B，在 [B4](../stages/05-claude-code-ecosystem.md) 練習接 MCP。
+不要因為看見 MCP 就先裝 MCP。先問：「現有服務內的 App／Connector 能不能安全完成？」只有需要自訂工具，或要換助手也能用時，才走路線 B，在 [B3](../stages/05-claude-code-ecosystem.md) 練習接 MCP。
 
 <a id="閱讀"></a>
 ## 📖 必修閱讀
 
 1. [OpenAI — Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connectors-in)：認識 App 能搜尋、同步與執行哪些動作，以及方案、地區與管理員限制。
 2. [Anthropic — Skills、Connectors 與 Plugins 統一目錄](https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory)：先分清三種東西，不把安裝視為安全核准。
-3. [Google — 工作／學校帳號的 Gemini Connected Apps](https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop&hl=en)：確認管理員、帳號與 Source 限制，並核對可能過時的回答。
+3. [Google — 工作／學校帳號的 Gemini Connected Apps](https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop)：確認管理員、帳號與 Source 限制，並核對可能過時的回答。
 4. [Microsoft — Understand Copilot connectors](https://support.microsoft.com/en-us/microsoft-365-copilot/understand-copilot-connectors)：確認 connector 只會看到使用者原本有權限的內容。
 5. [Model Context Protocol — 官方 MCP Registry](https://modelcontextprotocol.io/registry/about)：官方的 MCP Server 目錄，還在預覽（Preview）。上架只核對名稱和基本資料，不代表程式碼通過安全審查。
 6. [Zapier — Classic Zaps quick start guide](https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide)：用 trigger、action、測試與發布理解自動化的基本形狀。
-
-**選讀 · Gemini agent for business** 可從 Google Workspace 啟動多步任務。例如，先把 Gmail 裡的待辦整理進 Sheets，再由你核對。2026-12-09 起分批擴大到全球，開放時間依帳號與組織而異。可設定來處理重複任務的 **minis** 仍是預覽（[Google Cloud 說明](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)）。<small>可用性查核 · 2026-12-11 UTC</small>
 
 <a id="精選-projects"></a>
 ## ⭐ 精選工具、專案與官方入口
@@ -166,7 +164,7 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">AI 工作空間與組織內 App</th><td><div data-field="entry"><strong><a href="https://help.openai.com/en/articles/11487775-connectors-in">ChatGPT Apps</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">在 ChatGPT 內搜尋來源或執行已允許的動作</div></td><td><div data-field="status">商業；商業雲端服務</div><div data-field="limits">功能依方案、地區與管理員而異；外部動作保留人工確認</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory">Claude directory</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">尋找 Skills、Connectors 與 Plugins</div></td><td><div data-field="status">商業；商業雲端服務</div><div data-field="limits">三者用途不同；組織資料先由管理員核准</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop&hl=en">Gemini Connected Apps</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">在 Gemini 使用 Gmail、Drive、Calendar 等工作來源</div></td><td><div data-field="status">商業；商業雲端服務</div><div data-field="limits">可用性依帳號與管理員；回答仍要回到來源核對</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop">Gemini Connected Apps</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">在 Gemini 使用 Gmail、Drive、Calendar 等工作來源</div></td><td><div data-field="status">商業；商業雲端服務</div><div data-field="limits">可用性依帳號與管理員；回答仍要回到來源核對</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://support.microsoft.com/en-us/microsoft-365-copilot/understand-copilot-connectors">Microsoft 365 Copilot connectors</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">搜尋 Microsoft 365 與組織核准的外部內容</div></td><td><div data-field="status">商業；商業雲端服務</div><div data-field="limits">只應看到原本有權限的內容；需授權與管理員設定</div></td></tr>
 </tbody>
 <tbody>
@@ -193,6 +191,10 @@
 
 <a id="可以建的流程按使用頻率"></a>
 ## 🧪 更多辦公用法
+
+**選讀 · Gemini agent for business** 可從 Google Workspace 啟動多步任務。例如，先把 Gmail 裡的待辦整理進 Sheets，再由你核對。2026-12-09 起分批擴大到全球，開放時間依帳號與組織而異。可設定來處理重複任務的 **minis** 仍是預覽（[Google Cloud 說明](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)）。
+
+<small>可用性查核 · 2026-12-11 UTC</small>
 
 <details markdown="1">
 <summary>進階辦公流程與產品經理用法</summary>
@@ -229,7 +231,7 @@
 <summary>🧯 替代方案與排錯</summary>
 
 - 找不到資料：先確認自己能否直接打開 Source，再查帳號、日期範圍、同步與管理員設定。
-- 重複建立任務：檢查 trigger 是否會被自己的 action 再次觸發，加入唯一 ID 或去重條件。
+- 同一份會議紀錄整理兩次，小林的「整理常見問題」出現了兩次嗎？先比對負責人和工作內容。有會議日期或唯一編號（ID），也一起比對。不確定就先請人確認。用自動化流程時，再查「新增待辦」這個動作（action）會不會又符合觸發條件（trigger），讓流程重跑。
 - AI 補猜 Owner／Due date：要求每列附 Source sentence；缺資料就填 Needs confirmation。
 - 不確定要不要 MCP：先用服務內 App／Connector；只有現成橋接做不到時再評估 MCP Server。
 - 自架太重：先使用組織已核准的雲端服務；自架不是隱私與安全的捷徑。
@@ -243,11 +245,11 @@
 - [ ] 我查過資料能不能用，也知道怎麼讓助手在改動資料前先等人核准。
 - [ ] 我知道這次要用哪個工具，也知道哪些可以先不裝。
 
-**想用手機接著練嗎？** 挑小林的待辦，[請助手寫成提醒草稿](./for-everyday-users.md#reminder-practice)。期限還沒定，請助手先問你。想一次核對多封信，就試試結業專題[用助手比價](../CAPSTONE.md#track-a-project)。
+**想用手機接著練嗎？** 會議沒提到期限，朋友約吃飯也常忘了說時間。你可以到 [A1](../tracks/personal/A1-read-messages.md) 練習找出還要確認的事。想一次核對多封信，可以試試[用助手比價](../CAPSTONE.md#track-a-project)。
 
 **下一站，挑一個。**
 
-- 每週會議都要整理一次：把步驟[做成 Skill](./for-everyday-users.md#make-a-skill)。
-- 想從信件一路做到行事曆：先做 A3，再看 [A4 串成流程](./for-everyday-users.md#build-a-workflow)。寄出前會先停下來問你。
-- 想接公司的資料：先問[五個問題](../stages/05-claude-code-ecosystem.md#before-you-connect)。要自己動手接，得先做完路線 B 的 B1–B3，再到 [B4](../stages/05-claude-code-ecosystem.md) 練只讀的連接。
+- 每週會議都要整理一次：把步驟[做成 Skill](../tracks/personal/A3-save-the-method.md)。
+- 想讓它每週自己開始：先做 A3，再看 [A4 串成流程](../tracks/personal/A4-every-sunday.md)。寄出前會先停下來問你。
+- 想接公司的資料：先問[五個問題](../stages/05-claude-code-ecosystem.md#before-you-connect)。要自己動手接，得先做完路線 B 的 B1–B2，再到 [B3](../stages/05-claude-code-ecosystem.md) 練只讀的連接。
 - 想做成同事也能用的工具：走路線 C，從 [C1](../stages/03-tool-use-and-hello-agent.md) 開始。

@@ -21,7 +21,7 @@ def visible_text(text: str) -> str:
 
 @pytest.mark.parametrize("locale", LOCALES)
 def test_duet_access_and_memory_limits_are_visible(locale: str) -> None:
-    text = (ROOT / f"branches/for-everyday-users{locale}.md").read_text(encoding="utf-8")
+    text = (ROOT / f"resources/personal-assistant-reference{locale}.md").read_text(encoding="utf-8")
     visible = visible_text(text)
     row = next(row for row in re.findall(r"<tr>.*?</tr>", visible, re.S) if DUET in row and "⭐" in row)
     assert "Claude Duet" in row and row.count("⭐") == 3
@@ -39,7 +39,7 @@ def test_duet_access_and_memory_limits_are_visible(locale: str) -> None:
 
 @pytest.mark.parametrize("locale", LOCALES)
 def test_connector_questions_precede_first_connector_action(locale: str) -> None:
-    text = (ROOT / f"branches/for-everyday-users{locale}.md").read_text(encoding="utf-8")
+    text = (ROOT / f"tracks/personal/A2-check-calendar{locale}.md").read_text(encoding="utf-8")
     visible = visible_text(text)
     block = re.search(r'<!-- connector-safety:start -->(.*?)<!-- connector-safety:end -->', visible, re.S)
     assert block is not None
@@ -48,14 +48,13 @@ def test_connector_questions_precede_first_connector_action(locale: str) -> None
     gate = {"": "人工核准關卡", ".en": "Approval Gate", ".zh-Hans": "人工批准关卡"}[locale]
     assert f"**{gate}**" in block[1]
     assert visible.index("Approval Gate") < block.start()
-    # The four questions come before any link that opens a connector, and before the optional try-out.
-    assert "https://" not in visible[: block.start()]
-    try_out = {"": "選做：真的連一次行事曆", ".en": "Optional: try a real connection", ".zh-Hans": "选做：真的连一次日历"}[locale]
-    assert text.index("<!-- connector-safety:end -->") < text.index(f"<summary>{try_out}</summary>")
-    # The practice prompt above them runs without any connected account.
-    practice = visible[visible.index('<a id="agent-permissions"></a>') : block.start()]
-    stay_offline = {"": "**先不要連帳號。**", ".en": "**Don’t connect an account yet.**", ".zh-Hans": "**先不要连账号。**"}[locale]
-    assert practice.index(stay_offline) < practice.index("```text")
+    # The four questions come before the steps that open a connector in any assistant.
+    steps = {"": "**③ 找到連接的地方。**", ".en": "**③ Find the place to connect.**", ".zh-Hans": "**③ 找到连接的地方。**"}[locale]
+    assert block.end() < visible.index(steps) < visible.index("Manage connectors")
+    # The first exercise runs without any connected account, and the last one takes the access back.
+    practice = visible[visible.index("## 🛠"):visible.index('<a id="calendar-connect"></a>')]
+    assert "```text" in practice and "Connectors" not in practice
+    assert visible.index('<a id="calendar-connect"></a>') < block.start() < visible.index('<a id="calendar-revoke"></a>')
 
 
 @pytest.mark.parametrize("locale", LOCALES)
@@ -106,7 +105,7 @@ def test_scoped_facts_and_cross_locale_numbers_match() -> None:
     assert pack["official_sources"]["cloudflare_clef"] == CLEF
     for marker in ("decision-electives", "connector-safety"):
         signatures = []
-        section = "stages/01-llm-basics" if marker == "decision-electives" else "branches/for-everyday-users"
+        section = "stages/01-llm-basics" if marker == "decision-electives" else "tracks/personal/A2-check-calendar"
         for locale in LOCALES:
             text = (ROOT / f"{section}{locale}.md").read_text(encoding="utf-8")
             block = re.search(rf"<!-- {marker}:start -->(.*?)<!-- {marker}:end -->", text, re.S)

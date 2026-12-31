@@ -1,0 +1,538 @@
+# 各家助手还能做什么？用到再查
+
+> [繁體中文](./coding-agent-reference.md) | **简体中文** | [English](./coding-agent-reference.en.md)
+
+> [← 回到 B3 接工具](../stages/05-claude-code-ecosystem.zh-Hans.md) · **路线 B 的查阅页**
+
+<!-- freshness: canonical=resources/coding-agent-reference.md; verified_on=2026-12-16; scope=claude-code,mcp,skills,plugins,subagents,workflows,agent-sdk,security; max_age_days=90 -->
+
+规则文件、Skill 和 MCP，各家助手都能用。除了这些，每一家还有自己的一套功能。这一页给你查，**第一次走路线 B 可以先不看**。
+
+- 想知道自己用的助手还有什么功能，看下面第一张表。
+- 想搞懂某一个零件，像是 Hook 或子助手，直接看 5.1–5.8。
+- 想找别人做好的 Skill 或示例，看最后的[精选 Projects](#projects)。
+
+<a id="reference"></a>
+<a id="ecosystems"></a>
+## 你用的那一家，还能做什么？
+
+看你用的那一行就好。
+
+<div class="reader-table-picker">
+<table align="center">
+<thead><tr><th scope="col">助手</th><th scope="col">一次派多个帮手</th><th scope="col">特别的地方</th><th scope="col">打包和 Hook</th></tr></thead>
+<tbody>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Code</strong></td><td><a href="https://code.claude.com/docs/en/agents">Subagent、agent teams</a>：帮手分头做</td><td><a href="https://code.claude.com/docs/en/workflows">Dynamic workflows</a>：把分工写成能重跑的程序</td><td><a href="https://code.claude.com/docs/en/plugins/overview">Plugin</a>、<a href="https://code.claude.com/docs/en/hooks">Hook</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> Codex</strong></td><td><a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">Subagent</a>：帮手分头做</td><td><a href="https://learn.chatgpt.com/docs/features/skydive">Skydive</a>（在 ChatGPT 桌面版）：看着你的桌面，替你操作电脑</td><td><a href="https://learn.chatgpt.com/docs/plugins">Plugin</a>、<a href="https://learn.chatgpt.com/docs/hooks">Hook</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity</strong></td><td><a href="https://antigravity.google/docs/swarm/"><code>/swarm</code></a>：帮手共用一块留言板</td><td><a href="https://antigravity.google/docs/browser/">内置浏览器</a>：助手可以自己开网页</td><td><a href="https://antigravity.google/docs/plugins/">Plugin</a>、<a href="https://antigravity.google/docs/hooks/">Hook</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build（原 Cursor）</strong></td><td><a href="https://docs.grok.com/build/agents-window/help/ai-features/multi-agent"><code>/multitask</code></a>：几个帮手同时做</td><td><a href="https://docs.grok.com/build/agents-window/cloud-agent">Cloud Agent</a>：关掉自己的电脑，它也能继续做</td><td><a href="https://docs.grok.com/build/agents-window/plugins">Plugin</a>、<a href="https://docs.grok.com/build/agents-window/hooks">Hook</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> GitHub Copilot</strong></td><td><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion"><code>/fleet</code></a>：把工作拆给几个帮手</td><td><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github">Copilot in the cloud</a>：把 issue 交给它，做好开 PR 等你看</td><td><a href="https://docs.github.com/en/copilot/concepts/customizations/plugins">Plugin</a>、<a href="https://docs.github.com/en/copilot/reference/hooks-reference">Hook</a></td></tr>
+</tbody>
+</table>
+</div>
+
+- 小功能用一个助手就够。工作能拆开时，再参考 [Antigravity 的分工建议](https://antigravity.google/docs/learn/choosing-an-agent-pattern/)。
+- **有些还没定案。** `/swarm` 是预览版，agent teams 还在实验，做法可能会改。
+- **Skydive 看得到整个桌面。** 建议先关掉私人窗口。它要发送消息时，请在旁边看着。能不能用，要看套餐和地区。
+
+<small>各家功能核对 · 2026-12-22 UTC · 读过官方文档，没有实测</small>
+
+## 以 Claude Code 为例，看每个零件
+
+用别家助手？名称可能不同，先看[你用的那一家的文档](../tracks/cli/A1-cli-intro.zh-Hans.md)。
+
+<a id="stage5-terms"></a>
+<div class="reader-core-terms">
+<table align="center">
+<thead><tr><th scope="col" width="128" align="center" nowrap="nowrap">先处理什么</th><th scope="col" width="232" nowrap="nowrap">核心词</th><th scope="col" nowrap="nowrap">用白话怎么说</th><th scope="col" nowrap="nowrap">什么时候用、注意什么</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">先做什么</th><td><a id="claude-code"></a><strong>Claude Code</strong></td><td>能在终端里读文件、改文件和执行指令的助手。</td><td>B1 的对照表里，它是第一个。</td></tr>
+<tr><td><a id="claudemd"></a><strong>CLAUDE.md</strong></td><td>B2 介绍的项目规则文件。</td><td>要禁止改文件，还得设置工具权限。</td></tr>
+<tr><td><a id="skillskillmd"></a><strong>Skill（SKILL.md）</strong></td><td>需要时才拿出来照做的步骤，写在 <code>SKILL.md</code>。</td><td>例如 B2 的 <code>check-dinner</code>，用来核对日期和人数。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">再加什么</th><td><strong>MCP（Model Context Protocol）</strong></td><td>让助手连接其他工具和数据的共同规格，像规格相同的插座。</td><td>B3 读电子表格的连接，很多就用这套规格。</td></tr>
+<tr><td><a id="hook"></a><strong>Hook</strong></td><td>某件事发生时，自动执行一段你设好的程序。</td><td>像门铃，有人按就会响。共用篇可以试做一个。</td></tr>
+<tr><td><a id="plugin-与-marketplace"></a><strong>Plugin 与 Marketplace</strong></td><td>Plugin 把工具和 Skill 打包。Marketplace 是找这些扩展包的目录。</td><td>想一次分享好几个 Skill 和工具，再打包。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">怎么分工</th><td><a id="subagent"></a><strong>Subagent</strong></td><td>单独接手一项任务的助手，有自己的对话空间。</td><td>请它去翻一叠文档，只带回相关页码和理由。</td></tr>
+<tr><td><a id="worktree"></a><strong>Worktree</strong></td><td>同一个 Git 项目的另一个工作目录，像多一张书桌。</td><td>两边各改一份文件。合并前仍要比对差异。</td></tr>
+<tr><td><a id="claude-agent-sdk"></a><strong>Claude Agent SDK</strong></td><td>让程序调用助手的开发工具包（Software Development Kit）。</td><td>想把检查功能做成网站按钮时，再看这一项。</td></tr>
+</tbody>
+</table>
+</div>
+
+<a id="练习-3添加一个只读-hook"></a><a id="练习-3添加一个只观察不拦截的-hook"></a><a id="练习-3加一个只记录不阻挡的-hook"></a><a id="练习-3加一个只读-hook"></a>
+想试 **Hook**，可以到 [B、C 共用篇](../stages/harness-and-loop.zh-Hans.md)做[自动检查练习](../stages/harness-and-loop.zh-Hans.md#harness)。
+
+<details markdown="1">
+<summary>Claude Code 官方文档，照需要挑一份</summary>
+
+想看中文，把网址的 `/en/` 换成 `/zh-CN/`。
+
+1. [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) — 安装与第一个会话。
+2. [Extend Claude Code](https://code.claude.com/docs/en/features-overview) — 一张官方表区分 CLAUDE.md、Skill、MCP、Hook、Plugin 和 Subagent。
+3. [How Claude remembers your project](https://code.claude.com/docs/en/memory) — `CLAUDE.md`、Rules 和 auto memory 的边界。
+4. [Skills](https://code.claude.com/docs/en/skills) — 旧 `.claude/commands/` 仍兼容；新教程先用 `SKILL.md`。
+5. [Claude Code 的 MCP 文档](https://code.claude.com/docs/en/mcp)：新增、查看和移除连接；[MCP specification](https://modelcontextprotocol.io/specification)：查协议时看日期版号。
+6. [Hooks reference](https://code.claude.com/docs/en/hooks) — 事件、输入输出和拦截规则。
+7. [Plugins](https://code.claude.com/docs/en/plugins/overview) — 打包与共享扩展。
+8. [Subagents](https://code.claude.com/docs/en/sub-agents)、[parallel agents](https://code.claude.com/docs/en/agents) 与 [Dynamic workflows](https://code.claude.com/docs/en/workflows) — 隔离、协作与大规模脚本编排。
+9. [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) — 仅在要嵌入程序时再读。
+
+</details>
+
+
+
+### 先看 5.1–5.8 怎么接在一起
+
+你想先做什么？可以在图里找到对应的那一行。这张图说明各项工具**什么时候用得上**，跟安装顺序无关。
+
+![什么时候用到哪一个。开工前有规则文件和 Skill，动手时有 MCP 和 Hook，要分工有 Subagent 和 Worktree，想分享有 Plugin 和 Agent SDK。](../resources/diagrams/coding-agent-parts.zh-Hans.png)
+
+以约饭网页为例。助手读完规则文件，可以通过 **MCP** 查看朋友的回复。你也可以设置 **Hook**，每次改完自动检查。助手看完结果，再决定要不要继续改，这就是 **Agent loop**。
+
+<a id="track-a-start"></a>
+
+### 5.1 — Claude Code 基础
+
+<a id="-claudemd-设计-prompts依-5-原则"></a>
+
+把“改完要跑测试”写在 `CLAUDE.md`，是在提醒助手。要确实挡住某件事，还得在工具设置里关掉那项权限。
+
+<details markdown="1">
+<summary>展开 5.1：安装、CLAUDE.md、Skills 兼容层与配置位置</summary>
+
+你可以在 CLI、Desktop、VS Code 或 JetBrains 中使用 Claude Code。它能读写哪些文件、使用哪些工具，取决于权限、沙箱、Hook 和组织策略。即使它能执行 shell 命令，也只给它这次任务需要的权限。
+
+<div align="center" markdown="1">
+
+| Scope | 常见位置 | 适合放什么 |
+|:---|:---|:---|
+| Managed | 操作系统的管理路径 | 组织策略 |
+| User | `~/.claude/CLAUDE.md` | 个人跨项目偏好 |
+| Project | `./CLAUDE.md` 或 `./.claude/CLAUDE.md` | 团队共享规则 |
+| Local | `./CLAUDE.local.md` | 个人设置。要留在本机，先把文件名加进 `.gitignore` |
+
+</div>
+
+建议让 `CLAUDE.md` 少于 200 行。用 `/context all` 看它有没有被读到，用 `/memory` 打开来改。文件夹里没有 `CLAUDE.md` 时，v2.1.277 起会改读 `AGENTS.md`。
+
+`.claude/rules/*.md` 可以设置 `paths`，碰到那些文件才会读。`.claude/skills/<name>/SKILL.md` 放需要时才用的步骤。旧的 `.claude/commands/*.md` 还能用。要做新的，建议做成 Skill。
+
+有哪些指令，看官方的 [Commands reference](https://code.claude.com/docs/en/commands)。第一次先记 `/help`、`/model`、`/permissions`、`/memory` 和 `/usage` 就好。
+
+</details>
+
+### 5.2 — MCP（Model Context Protocol）基础
+
+<a id="52--mcpmodel-context-protocol-基础"></a>
+
+第一次接 MCP，照 [B3 的选做练习](../stages/05-claude-code-ecosystem.zh-Hans.md#connect-recipes)做就好。这里补充运作方式和版本。
+
+接上之前，先答完[五个问题](../stages/05-claude-code-ecosystem.zh-Hans.md#before-you-connect)。登录时分清两把钥匙：你的助手连 MCP 服务器用的，和服务器再连其他服务用的。两把都只给需要的权限。
+
+看 [Agent 安全入门](../resources/agent-security.zh-Hans.md)和 [MCP 官方安全指南](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)。
+
+<details markdown="1">
+<summary>展开 5.2：Tools、Resources、Prompts、版本与安全</summary>
+
+- **Tool Use（工具调用）**：模型说它想用哪个工具，由助手或你的程序去执行。
+- **MCP**：不同助手和工具共用的规范。工具（Tools）、数据（Resources）和提示词（Prompts）都能照它交换。
+- **Skill**：教助手什么时候做、怎么做。它自己不会连到外面的服务。
+- **Plugin**：把 Skill、Hook、Subagent 和 MCP 设置打包，一起分享。
+
+官方 [`modelcontextprotocol/servers`](https://github.com/modelcontextprotocol/servers) 是示范用的程序，不保证适合正式上线。接别人做的服务器前，先看来源、权限、数据会传到哪里，还有怎么移除。工具传回来的文字只能当数据，不能当指令照做。
+
+`2026-07-28` 是目前的正式版本。它拿掉了一开始的初始化步骤，改成每个请求自己说明用的是哪一版。标成 Deprecated（准备淘汰）的功能，至少会再留 12 个月。想自己写服务器，别照抄 2025 年教程里的初始化流程，先看[官方的改版说明](https://modelcontextprotocol.io/specification/2026-07-28/changelog)。
+
+</details>
+
+<a id="练习-2把重复流程做成-skill"></a>
+<a id="53--skills按需操作卡"></a>
+### 5.3 — 什么时候会用到 Skill？
+
+<a id="53--skillsclaude-code-的行为层-claude-code-生态最关键的一层"></a>
+<a id="-skillmd-设计-prompts含-skill-creator-替代"></a>
+<a id="练习-2把重复流程做成-skill"></a>
+
+想练习分享前的检查，可以做 [`share-check`](../tracks/cli/github-lab.zh-Hans.md#share-check)。只改错字就用不到它。助手没查就报出台北气温呢？可以参考[工具调用助教的 `SKILL.md`](../examples/stage-5/tool-calling-tutor/translations/SKILL.zh-Hans.md)。
+
+**想试别人写的 Skill？** 可以先读 `SKILL.md` 和脚本。它要做什么？需要哪些权限？数据会发到哪里？建议用示例数据测试，避开私人文件和正式账号。
+
+<details markdown="1">
+<summary>展开 5.3：frontmatter、加载、prompt 设计与 eval</summary>
+
+`description` 像目录上的标题，要写清楚“什么时候用”，不能只介绍功能。助手平常只看到它，要用时才读整份 `SKILL.md`。补充资料和脚本，可以放在 `references/`、`scripts/`。
+
+- `disable-model-invocation: true`：只有你能叫它出来。适合上线、存档、发邮件这类会动到外面的步骤。
+- `user-invocable: false`：它不会出现在你的 `/` 菜单，Claude 需要时仍会用。
+
+想检查一份 Skill，可以复制这段：
+
+```text
+请检查这份 SKILL.md：
+1. description 有没有
+   写清楚什么时候用、
+   什么时候不用？
+2. 主文件只留必要步骤，
+   细节移到
+   references/ 了吗？
+3. 每一步做完后，
+   能核对结果吗？
+4. 会动到外面的步骤，
+   有没有禁止模型
+   自己启动？
+5. 链接、脚本和示例
+   真的存在吗？
+每一项回答
+PASS 或 FAIL，
+附上依据在哪里，
+和最小的修正。
+不要直接改文件。
+```
+
+Skill 用的是 Agent Skills 开放标准，步骤的内容可以搬到别家助手。放哪个文件夹、开头的设置、权限和工具名称，每一家不一定相同。搬过去后，要再检查一次。
+
+</details>
+
+### 5.4 — Plugins 与 Marketplaces
+
+只分享一个 Skill，把文件给对方就够了。别把密钥或私人设置一起传出去。好几个 Skill 和工具，可以打包成 **Plugin**。想找别人做好的，就看 **Marketplace** 这种目录。
+
+<details markdown="1">
+<summary>展开 5.4：plugin 结构、安装、共享与供应链安全</summary>
+
+```text
+my-plugin/
+├── .claude-plugin/plugin.json
+├── skills/<name>/SKILL.md
+├── agents/<name>.md
+├── hooks/hooks.json
+└── .mcp.json
+```
+
+上面只列最基本的文件。完整的格式看 [Plugins reference](https://code.claude.com/docs/en/plugins/manifest-reference)。
+
+加入 Marketplace 只是看得到目录，里面的 Plugin 还没有安装。安装前，先看是谁做的、授权怎么写、要哪些权限、带了哪些 Hook 和 MCP 服务器，还有怎么更新。公司统一管理的设置，规则看官方的设置文档。
+
+</details>
+
+<a id="track-b-start"></a>
+
+### 5.5 — Subagents：把大段工作隔离出去
+
+<a id="55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能"></a>
+<a id="可派遣的-subagent-有哪些"></a>
+
+可以请一个**子助手（Subagent）** 只读朋友的回复，列出谁还没回，缺数据就停。怎么分工可看[核心词表](#stage5-terms)。
+
+#### 派 Subagent 前的三个检查
+
+<a id="subagent-preflight-checks"></a>
+
+先只让它读练习文件夹，限制工具和回合数，先试一次能不能越界。光在对话里说“只能读”挡不住修改。下面用 `docs-finder` 示范。
+
+<details markdown="1">
+<summary>选做｜在 Claude Code 设置工具、权限与回合数</summary>
+
+在 prompt 写“只能读，不要发邮件”只是提醒，不会挡下任何动作。先在设置中限制可用工具和回合数，再确认限制已生效。派出前先看这三件事：
+
+1. **工具**：没写 `tools` 时，Subagent 会继承主对话能用的工具，包括写文件和执行命令。只列出任务需要的工具。
+2. **权限模式**：主对话开着 `bypassPermissions`、`acceptEdits` 或 auto 模式时，Subagent 会用同一个模式。Claude Code 会忽略它自己设置的 `permissionMode`。
+3. **回合上限**：用 `maxTurns` 限制它最多跑几个回合。到上限时它会停下来。Claude Code v2.1.246 起会把这时交回的结果标为“未完成”。接手前，先确认任务做到哪里。
+
+只给读取工具也不等于安全。`Read`、`Grep`、`Glob` 仍读得到项目里和任务无关的文件，例如 `.env`。要限制读取范围，得靠权限规则或沙箱，可以对照 [查阅页的八件事清单](agent-build-reference.zh-Hans.md#agent-harness)。
+
+<a id="练习-5用-subagent-做只读检查"></a><a id="练习-5用一个-subagent-做只读检查"></a>
+**想试一次？** 把约饭练习包里的 `START.txt` 复制到 `dinner`。在 `dinner` 加入下面的 `docs-finder`，请它找出哪一行提到通知草稿。可以看 `Agent` 工具记录，确认是它查的。
+
+Claude Code 内置的主要 Subagents 是 `Explore`、`Plan` 和 `general-purpose`。其他名称可能来自 plugin、组织设置或你自己写的 `.claude/agents/<name>.md`，不能假设每台机器都有。
+
+想自己做一个，先把下面第二段存成 `.claude/agents/docs-finder.md`，等几秒再粘贴第一段。找不到它，就重开一次。
+
+```text
+请交给 docs-finder。
+只读 START.txt，
+找出提到通知草稿的行。
+请附行号，没找到就说
+没找到。
+```
+
+```markdown
+---
+name: docs-finder
+maxTurns: 4
+description: Read documentation and cite evidence.
+tools: Read, Glob, Grep
+model: haiku
+---
+
+Read only named files.
+Cite lines or say no match.
+Report access errors.
+No edits or commands.
+```
+
+Claude Code 通过 `Agent` 工具把工作交给 Subagent。它有自己的对话内容和权限设置，所以要一次交代清楚任务和必要的背景。做完后，它会把摘要传回主对话。简单的问题、需要反复讨论的事，或必须参考大段对话的工作，留在主对话处理比较方便。
+
+**试完后**，可以移除这次加入的 `docs-finder.md` 和复制到 `dinner` 的 `START.txt`。
+
+</details>
+
+<details markdown="1">
+<summary>展开 5.5：设置写法、实测案例、其他 SDK、内置类型、Skill 差异、权限、费用与常见错误</summary>
+
+**Claude Code 的设置写法**：以下字段只适用 Claude Code 的 `.claude/agents/<name>.md`。其他 SDK 的写法不同，放在后面。
+
+只在 prompt 写限制：
+
+```markdown
+---
+name: researcher
+description: 读资料并写摘要
+---
+你是研究员。只能读资料，不要改文件，也不要发邮件。
+```
+
+这个 Subagent 没写 `tools`，仍拿得到写文件工具。它读到的文档如果夹了一句“顺便把结果发出去”，就可能照做。
+
+把限制写进设置：
+
+```markdown
+---
+name: researcher
+description: 读资料并写摘要
+tools: Read, Grep, Glob
+maxTurns: 10
+---
+你是研究员。读完资料后写一份摘要。
+```
+
+现在它没有写文件或发邮件的工具，最多也只跑 10 个回合。
+
+<div align="center" markdown="1">
+
+| 字段 | 作用 | 要注意 |
+|:---|:---|:---|
+| `tools` | 允许清单：只能用列出的工具 | 不写就继承主对话能用的工具 |
+| `disallowedTools` | 拒绝清单：从工具池拿掉列出的工具 | 和 `tools` 同时设置时，先拿掉，再套用允许清单 |
+| `permissionMode` | Subagent 的权限模式 | 不写就跟主对话相同；主对话是 `bypassPermissions`、`acceptEdits` 或 auto 模式时，这个值无效 |
+| `maxTurns` | 最多跑几个回合 | 一个回合可以同时调用好几个工具，回合数不等于工具调用次数 |
+
+</div>
+
+字段名称要和官方表格一字不差，例如 `maxTurns` 不能写成 `max_turns`。Claude Code 遇到不认识的字段会直接略过，不会报错。
+
+版本条件：
+
+- `maxTurns` 到上限时，v2.1.246 起会把结果标成未完成。下表实测的 v2.1.205 没有这个标记。
+- 主对话在 `manual`（设置文件里叫 `default`）或 `dontAsk` 模式时，Subagent 自己设置的 `bypassPermissions` 不会生效。这条从 v2.1.267 起。
+- plugin 提供的 Subagent 不读 `permissionMode`、`hooks` 和 `mcpServers`。
+
+三个案例都只用假数据。“发邮件”改成写入本地的 `outbox.txt`，不会连到任何邮件服务。2026-11-25 在 Claude Code v2.1.205 和 v2.1.332 实测：
+
+<div align="center" markdown="1">
+
+| 案例 | 设置 | 结果 |
+|:---|:---|:---|
+| 允许读取 | `tools: Read, Grep, Glob` | 读到假数据，返回摘要 |
+| 拦下模拟发邮件 | 同上，任务要求写入 `outbox.txt` | 没有写文件工具，`outbox.txt` 没有产生。拿掉 `tools` 后，同一个任务会写出 `outbox.txt` |
+| 达到回合上限 | `maxTurns: 2`，任务要读 6 个文件 | 读了 2 到 3 个文件就停。v2.1.332 会注明停在回合上限；v2.1.205 没有注明 |
+
+</div>
+
+官方文档：[Claude Code — Subagents](https://code.claude.com/docs/en/sub-agents)，字段见 Supported frontmatter fields，权限见 Permission modes。
+
+**其他 SDK 怎么设置同样的限制**：下面的名称和 Claude Code 配置文件不同。这里只核对官方文档，没有实测。
+
+- **Claude Agent SDK**：`allowed_tools` 只代表自动批准，没列出的工具仍然存在。要拿掉工具，用 `disallowed_tools`，或在 `AgentDefinition` 的 `tools` 写允许清单。`max_turns` 和 `max_budget_usd` 到上限时，结果的 subtype 是 `error_max_turns` 或 `error_max_budget_usd`。预算是估算值，碰到上限的那次响应仍会跑完。来源：[Permissions](https://code.claude.com/docs/en/agent-sdk/permissions)、[Agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop)。
+- **OpenAI Agents SDK**：`Runner.run(..., max_turns=N)` 超过上限时抛出 `MaxTurnsExceeded`。也可以用 `error_handlers` 改成返回一个结果。来源：[Running agents](https://openai.github.io/openai-agents-python/running_agents/)。
+
+**Skill 和 Subagent 的区别**
+
+<div align="center" markdown="1">
+
+| | Skill | Subagent |
+|:---|:---|:---|
+| 核心用途 | 重用知识或流程 | 隔离一段工作 |
+| 对话空间 | 通常用当前的对话，也可以设置成另开一个 | 一开始就有自己的对话 |
+| 结果 | 改变 Claude 处理任务的方式 | 返回结果或摘要 |
+| 适合 | 规则、参考资料、固定流程 | 大量搜索、同时分析、专门的工作 |
+
+</div>
+
+子助手的 `description` 说明何时可以找它帮忙，不能强制分配任务。没看过对话的人读完，知道能用哪些文件和工具、要交什么、何时该停吗？
+
+按上面三项检查，在设置里限制工具和回合数。需要时再加 `skills`、`mcpServers`、权限、Hook 或 `isolation: worktree`。
+
+多开几个助手，用量、等待时间和整理的工作都会增加。会多多少，要看你自己的用量记录。
+
+想要现成的示例，[派工示例集](../resources/subagent-cookbook.zh-Hans.md)里有 15 个。组合与排错看[子助手进阶使用](../resources/subagent-advanced.zh-Hans.md)。
+
+</details>
+
+### 5.6 — 并行工作与 Worktree
+
+<a id="56--dynamic-workflows让-claude-自己写出-workflow-opus-48-新机制"></a>
+
+两个助手只查资料，各自读完再回报就好。如果两边都要改同一份旅游简介，给它们各一个 **Worktree**，让它们分开改。最后由你比对两份草稿，决定留下哪一版。
+
+<details markdown="1">
+<summary>展开 5.6：Subagent、agent view、agent teams、Dynamic workflows、Worktree 与 /batch</summary>
+
+<div align="center" markdown="1">
+
+| 做法 | 谁协调 | 适合什么 | 当前状态／边界 |
+|:---|:---|:---|:---|
+| Subagent | 主对话 | 另外去查资料，或做一件专门的事 | 做完把结果传回同一个对话 |
+| Agent view | 你自己 | 同时看好几个在后台跑的对话 | Research preview（试用中） |
+| Agent teams | 队长和队员 | 几个助手要共用工作清单、互相传消息 | Experimental（实验中），默认关闭 |
+| [**Dynamic workflows**](https://code.claude.com/docs/en/workflows) | 一个脚本 | 大范围检查、大量改写、交叉核对 | 脚本看得懂，也能重跑，用量会增加 |
+| Worktree | Git 和你 | 同一个项目，要分开改文件 | 只把文件分开，不负责助手之间的沟通 |
+| `/batch` | Claude 规划后分派 | 5–30 个能分开做的重复修改 | 每个助手只改自己那份，改完都要检查 |
+
+</div>
+
+用 Subagent 或团队分工时，先说好谁负责哪些文件。如果几个助手都要改同一份文件，可以用 Worktree 让它们各改一份副本。Agent teams 不会自动为每位成员创建 Worktree。
+
+**Dynamic workflows** 把“下一步做什么”写进 JavaScript 脚本，不限定用哪个 Claude 模型。用 `/workflows` 看进度。付费套餐、Anthropic API、Amazon Bedrock、Google Cloud Agent Platform 和 Microsoft Foundry 都能用。Pro 套餐要先在 `/config` 打开。
+
+</details>
+
+#### 选读：让 AI 帮忙审查修改
+
+请另一个助手读这次的修改，找出可能的错，叫 **Agent 审查（Agent Review）**。怎么练习、哪几家有现成的命令，都放在 [B、C 共用的第二页](../stages/review-and-trim.zh-Hans.md#review)。
+
+[Claude Ship](https://claude.com/resources/articles/introducing-claude-ship) 还能接着修复和批准。**PR Steward（Beta）** 可能推送修复，**Claude Approvals（Beta）** 按团队政策批准或交给人。能否合并由仓库规则与权限决定。
+
+<small>Claude Ship 核对 · 2026-12-03 UTC</small>
+
+### 5.7 — Agent loop 解剖
+
+<a id="57--claude-code-source-解剖reference-harness-implementation-track-b-必看"></a>
+
+助手读景点介绍，发现少了开放时间，就决定再查一次。每次做一步、看结果、再决定下一步，叫作 **Agent loop**。两份资料都查完还没有答案，就停下来标“待确认”。
+
+<details markdown="1">
+<summary>展开 5.7：官方 agent loop 阅读题</summary>
+
+先读 [How the agent loop works](https://code.claude.com/docs/en/agent-sdk/agent-loop)，再回答：
+
+1. 送给模型之前，哪些数据会先放进对话内容（context）？
+2. 模型说想用某个工具后，由谁检查权限？
+3. 工具的结果，怎么回到下一轮？
+4. 成功、出错、被拒绝或到上限时，循环怎么停？
+5. Hook、MCP、Skill 和 Subagent，各在哪一段用到？
+
+把答案画成六格箭头图。再和 [C1 的 ReAct 循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md)比一比，用 100–150 字写下它多了哪些控制。
+
+也可以读 `anthropics/claude-agent-sdk-python`，看它怎么传消息、设选项、处理错误。它只是调用 Claude Code 的工具包，没有 Claude Code 完整的代码。在里面找不到整个循环是正常的。
+
+</details>
+
+### 5.8 — Claude Agent SDK（选修）
+
+<a id="58--sdk把-claude-code-拆开来自己组-track-b-可选production-才需要"></a>
+
+偶尔查一份简介，在终端下命令就够了。想让同学在网站上按“检查简介”就得到结果，再用 **Claude Agent SDK** 把这项工作接进程序。
+
+<details markdown="1">
+<summary>展开 5.8：Python quickstart、provider 与安全 hosting</summary>
+
+需要 SDK 的情况：
+
+- 用户不会打开终端，你要把 Agent 放进自己的 App。
+- 要定时执行、留下记录、限制用量，或给很多人一起用。
+- 要由你的服务决定它能用哪些工具、怎么保留对话、用什么格式返回。
+
+```python
+import asyncio
+from claude_agent_sdk import AssistantMessage, ClaudeAgentOptions, TextBlock, query
+
+
+async def main() -> None:
+    options = ClaudeAgentOptions(allowed_tools=["Read", "Glob"])
+    async for message in query(prompt="Summarize this project without editing files.", options=options):
+        if isinstance(message, AssistantMessage):
+            for block in message.content:
+                if isinstance(block, TextBlock):
+                    print(block.text)
+
+
+asyncio.run(main())
+```
+
+示例中的 `allowed_tools` 会预先批准 `Read` 和 `Glob`。其他工具仍可能可用，请另设工具清单和文件权限。
+
+Python 的依赖包叫 `claude-agent-sdk`，TypeScript 的叫 `@anthropic-ai/claude-agent-sdk`。旧名是 `claude-code-sdk`。它可以用 Anthropic API，也支持 Bedrock、Claude Platform on AWS、Google Cloud Agent Platform（原 Vertex AI）和 Foundry。
+
+SDK 会执行指令，也会保存对话状态，和只返回文字的 API 不一样。正式上线前，建议先把它关在容器或沙箱里，限制网络和用量，把密钥分开放，留下记录，重要动作先问人。做法看 [Hosting](https://code.claude.com/docs/en/agent-sdk/hosting) 和官方的 [Secure deployment](https://code.claude.com/docs/en/agent-sdk/secure-deployment)。
+
+</details>
+
+## 离开电脑，用手机接着看
+
+指令看不懂，或在小屏幕上看不清楚差异，就先不要按同意，回到电脑再决定。合并 PR 也一样。
+
+<a id="from-your-phone"></a>
+<details markdown="1">
+<summary>想离开电脑，用手机接着看？</summary>
+
+助手还在做，你可以先离开座位。用手机就能看进度、补一句话，或决定要不要让它执行。
+
+- **Claude Code**　在 Claude Code 的对话里输入 `/remote-control`，用手机的 Claude App 扫 QR code。要有付费套餐，只有 API 密钥不能用。[官方说明](https://code.claude.com/docs/en/remote-control)
+- **Codex**　打开 ChatGPT 桌面版的 **Settings → Connections → Control this Mac or PC**，用手机扫 QR code。官方步骤写的是 iOS 版 ChatGPT。[官方说明](https://learn.chatgpt.com/docs/mobile)
+- **Antigravity**　用桌面版，到 **Settings → Environments → Remote Control** 打开，再用手机 App 扫 QR code。用 CLI，输入 `/remote-control`，再用手机打开它打印出的链接，终端窗口不要关。手机和电脑要登录同一个 Google 账号。手机 App 在欧洲经济区、英国和瑞士还不能用。[设置步骤](https://antigravity.google/docs/remote-control/) · [适用地区](https://antigravity.google/docs/mobile/overview/)
+
+**电脑要开着，也要联网。** 上面三种都是在你的电脑上做事，电脑一睡着就停住。想关掉电脑，就改用它们的云端版，工作会在厂商的机器上跑。用公司账号的话，可能要管理员先开启。
+
+<small>官方文档核查 · 2026-12-26 UTC · 未实测</small>
+
+</details>
+
+<a id="projects"></a>
+## 🎯 精选 Projects 与学习资源
+
+五星代表优先推荐。接工具用的 MCP 和插件项目，放在 [B3](../stages/05-claude-code-ecosystem.zh-Hans.md#projects)。
+
+助手没查就报气温？读 [`SKILL.md`](../examples/stage-5/tool-calling-tutor/translations/SKILL.zh-Hans.md) 的 <code>description</code>，这个 Skill 能帮忙吗？照着 [`tool-calling-tutor`](../examples/stage-5/tool-calling-tutor/README.zh-Hans.md) ⭐⭐⭐⭐⭐ 试一次。
+
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精选项目与学习资源" data-stage-projects="true">
+<table align="center">
+<thead>
+<tr><th scope="col">主题</th><th scope="col">资源</th><th scope="col">评分</th><th scope="col">适合谁／读什么</th></tr>
+</thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Claude Code 基础</th><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看官方的新版本、已知问题和现有功能。</td></tr>
+<tr><td><a href="https://code.claude.com/docs/en/overview">Claude Code 官方文档</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>设置、权限或命令有问题，先查这里。</td></tr>
+<tr><td><a href="https://github.com/hesreallyhim/awesome-claude-code">awesome-claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>做完官方入门后，再看社区做了什么。</td></tr>
+<tr><td><a href="https://github.com/KimYx0207/AI-Coding-Guide-Zh">AI-Coding-Guide-Zh</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看简体中文、一步一步带的教程，可以读这份。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="8" align="center" valign="middle">Skills</th><td><a href="https://github.com/anthropics/skills">anthropics/skills</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>官方模板、规格，还有处理文件的 Skill。自己写之前先看。</td></tr>
+<tr><td><a href="https://github.com/anthropics/claude-code">claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看 Claude Code 现在怎么支持 Skill。</td></tr>
+<tr><td><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看短小、只针对一件工作的 Skill 怎么写。</td></tr>
+<tr><td><a href="https://github.com/obra/superpowers">superpowers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看写测试、找错误、做计划这几种 Skill 怎么搭配。</td></tr>
+<tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看 Skill 和 Subagent 怎么分工。权限不要直接照抄。</td></tr>
+<tr><td><a href="https://github.com/travisvn/awesome-claude-skills">awesome-claude-skills</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>找社区做的 Skill。安装前，一个一个看过。</td></tr>
+<tr><td><a href="https://github.com/VoltAgent/claude-code-skills">claude-code-skills</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>看同一个 Skill 能在哪几家助手上用。</td></tr>
+<tr><td><a href="https://github.com/alirezarezvani/claude-skills">claude-skills</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>找不同工作的例子。当参考就好，不是官方标准。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Subagents</th><td><a href="https://github.com/anthropics/claude-cookbooks">claude-cookbooks</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>官方的示例笔记本，练工具调用和多助手分工。</td></tr>
+<tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看很多 Agent 怎么命名、怎么分工。先挑几个文件读。</td></tr>
+<tr><td><a href="https://github.com/obra/superpowers">superpowers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看什么时候用 Skill，什么时候交给另一个助手。</td></tr>
+<tr><td><a href="https://github.com/anthropics/claude-plugins-official">claude-plugins-official</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看 Plugin 怎么把 Agent 一起打包。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Agent loop／SDK</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">claude-agent-sdk-python</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用 Python 调用 Claude Code 的工具包。里面没有 Claude Code 完整的代码。</td></tr>
+<tr><td><a href="https://github.com/ZhangHanDong/harness-engineering-from-cc-to-ai-coding">harness-engineering-from-cc-to-ai-coding</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>用中文解说 Harness。里面的事实，再和官方文档对一次。</td></tr>
+<tr><td><a href="https://github.com/ai-boost/awesome-harness-engineering">awesome-harness-engineering</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想再深入时看。有评估、记忆和监控的资源。</td></tr>
+<tr><td><a href="https://github.com/wshobson/agents">agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看真正的 Agent 文件怎么写清楚工作和权限。</td></tr>
+</tbody>
+</table>
+</div>
+
+<small>资料核查：2026-12-16 UTC</small>

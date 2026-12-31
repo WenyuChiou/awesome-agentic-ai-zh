@@ -56,10 +56,10 @@ def test_evidence_has_specific_sources_without_overriding_metadata():
     expected = {
         "ai-boost/awesome-harness-engineering", "anthropics/courses", "anthropics/skills",
         "arize-ai/phoenix", "berriai/litellm", "cloudflare/sandbox-sdk",
-        "datawhalechina/hello-agents", "excalidraw/excalidraw-mcp", "f/prompts.chat",
-        "getsentry/toolkit", "heymrun/heym", "kaixindelele/chatpaper", "langfuse/langfuse",
+        "datawhalechina/hello-agents", "datawhalechina/how-agentic", "excalidraw/excalidraw-mcp", "f/prompts.chat",
+        "getsentry/toolkit", "heymrun/heym", "humanlayer/12-factor-agents", "kaixindelele/chatpaper", "langfuse/langfuse",
         "langgenius/dify", "moonshotai/kimi-k2", "n8n-io/n8n", "nirdiamant/prompt_engineering",
-        "nirdiamant/rag_techniques", "ryaker/outlook-mcp",
+        "nirdiamant/rag_techniques", "onyx-dot-app/onyx", "ryaker/outlook-mcp",
         "tencentcloud/tencentdb-agent-memory", "weaviate/weaviate",
     }
     repositories = [item["repository"] for item in evidence]

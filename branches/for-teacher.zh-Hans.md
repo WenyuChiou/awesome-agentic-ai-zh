@@ -23,14 +23,14 @@
 
 | 你想做的事 | 走哪一条 | 从这里开始 |
 |:---|:---|:---|
-| 备课、出题、改写说明 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |
-| 每周都要出的作业单，做成固定步骤 | **路线 A** | [A3 做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill) |
-| 一次整理很多份文件 | **路线 B** | [B1 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md) |
+| 备课、出题、改写说明 | **路线 A** | [A1 交代事情](../tracks/personal/A1-read-messages.zh-Hans.md) |
+| 每周都要出的作业单，做成固定步骤 | **路线 A** | [A3 做成 Skill](../tracks/personal/A3-save-the-method.zh-Hans.md) |
+| 一次整理很多份文件 | **路线 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.zh-Hans.md) |
 | 让学生对着教材提问 | **路线 C** | [C1 工具与循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md)，再到 [C2](../stages/06-memory-rag.zh-Hans.md) |
 
 </div>
 
-第一次用 AI 助手？三条路都建议先读[共用基础 Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，约一周。
+第一次用 AI 助手？读完 [Stage 0](../stages/00-foundations.zh-Hans.md)，就能先试路线 A。走路线 B、C，建议先读完[共用基础 Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，约一周。
 
 ## 🎯 学习目标
 
@@ -83,7 +83,7 @@
 2. 列出两次观察的步骤。
    哪些东西不动？
    移动哪一样？
-3. 学生卡住时，
+3. 学生想不出来时，
    先给一点提示，
    再给更具体的提示。
    先别说答案。
@@ -98,9 +98,9 @@
 或需求。
 ```
 
-拿起手电筒，照着草稿试一次。上课前，请你亲自检查（**Human Review**）。
+上课前，建议你拿手电筒，照着教案做一次实验。**人工审查（Human Review）** 时，可以留意这几点。
 
-- [ ] 学生能说出移动了什么，影子怎么变。
+- [ ] 学生能说出移动了什么，影子怎么变。如果学生只说“变长了”，可以追问“你刚才移动了什么？哪些东西留在原位？”
 - [ ] 我能用课本或可靠资料核对三个科学事实。
 - [ ] 两个提示都留给学生自己思考的机会。
 - [ ] 材料、步骤和用词适合班上的学生。
@@ -138,7 +138,7 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">需由学校批准的教师云工具</th><td><div data-field="entry"><strong><a href="https://www.anthropic.com/news/claude-for-teachers">Claude for Teachers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">备课、标准对照与教师工作流</div></td><td><div data-field="status">限区可用；云服务</div><div data-field="limits">目前面向通过验证的美国 K-12 教师；不能把产品方案当全球通用</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://openai.com/index/chatgpt-for-teachers/">ChatGPT for Teachers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">在学校管理的 workspace 草拟教材</div></td><td><div data-field="status">限区可用；云服务</div><div data-field="limits">目前面向通过验证的美国 K-12 教育工作者；仍须遵守校方 Student Data 规则</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemininotebook/answer/16337734?hl=en">Gemini Notebook（原 NotebookLM）</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">用指定来源做摘要、提问与 citation 回查</div></td><td><div data-field="status">正式可用；云服务</div><div data-field="limits">分享、保存与数据使用依账号而异；先看学校政策和 Workspace for Education 条款</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemininotebook/answer/16337734">Gemini Notebook（原 NotebookLM）</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">用指定来源做摘要、提问与 citation 回查</div></td><td><div data-field="status">正式可用；云服务</div><div data-field="limits">分享、保存与数据使用依账号而异；先看学校政策和 Workspace for Education 条款</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">可改编课程</th><td><div data-field="entry"><strong><a href="https://github.com/huggingface/agents-course">agents-course</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">改编成 Agent 入门课或工作坊</div></td><td><div data-field="status">活跃；Apache-2.0</div><div data-field="limits">它教人建立 Agent，不是教师日常工具</div></td></tr>
@@ -226,7 +226,7 @@ AI 可以草拟家长信、会议摘要与常见问题。发出前删除不必�
 
 - 只做一次备课：停留在网页工具即可。
 - 需要用自己的来源：先确认学校账号的文件、分享、保存与训练条款，再使用来源型 notebook。
-- 每周重跑相同流程：先用 [A3 做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill) 和 [A4 串成流程](./for-everyday-users.zh-Hans.md#build-a-workflow) 练习，再和校方信息技术人员确认账号、权限和数据范围。
+- 每周重跑相同流程：先用 [A3 做成 Skill](../tracks/personal/A3-save-the-method.zh-Hans.md) 和 [A4 串成流程](../tracks/personal/A4-every-sunday.zh-Hans.md) 练习，再和校方信息技术人员确认账号、权限和数据范围。
 - 价格与方案会变化，请以官方页面为准。上面的时间也只是估计。
 
 </details>
@@ -262,7 +262,7 @@ AI 可以草拟家长信、会议摘要与常见问题。发出前删除不必�
 
 **下一站，挑一个。**
 
-- 下次换单元还要再做一次：把活动草稿的步骤[做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill)。
-- 想连学校的日历或网盘：先看[连接与权限](./for-everyday-users.zh-Hans.md#agent-permissions)，再问校方能不能开。
+- 下次换单元还要再做一次：把活动草稿的步骤[做成 Skill](../tracks/personal/A3-save-the-method.zh-Hans.md)。
+- 想连学校的日历或网盘：先看[连接与权限](../tracks/personal/A2-check-calendar.zh-Hans.md)，再问校方能不能开。
 - 想让学生对着教材提问：走路线 C，从 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 学到 [C2](../stages/06-memory-rag.zh-Hans.md)。
 - 也做研究：看[研究人员路线](./for-researcher.zh-Hans.md)。

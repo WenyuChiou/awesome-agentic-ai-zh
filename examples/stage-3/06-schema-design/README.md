@@ -4,12 +4,12 @@
 
 # 練習 6：工具說明寫清楚，差多少？
 
-對應 [C1 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 6。
+這是 [C1 — 工具與迴圈](../../../stages/03-tool-use-and-hello-agent.md) 的選做練習。
 > 🎓 在專案最外層開終端機，先[啟用 `.venv`](../../../resources/setup-guide.md#stage-3)，再輸入 `cd examples/stage-3/06-schema-design`。照下面的指令裝好套件，先執行離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看模型怎麼回答，再啟動本機模型。[怎麼用這份教材](../../../docs/HOW_TO_USE.md)
 
 > 📚 **先比較兩份工具說明。** 在 `starter_bad.py` 和 `starter_good.py` 找到 `convert_temperature`。哪一份寫清楚了要傳入的溫度和單位？
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**寫 Skill 也一樣要把說明寫清楚，讀 [Extra08 — 如何寫出好的 Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md)**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 [Extra08 — 如何寫出好的 Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md) 也談到說明怎麼寫。你可以比較一下，助手怎麼知道何時該用某個工具或技能？
 > - [OpenAI 的 Function Calling 說明](https://developers.openai.com/api/docs/guides/function-calling) + [工具規格速查表](../../../resources/schema-design-cheatsheet.md)
 > - 更多教材看 [C1 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)
 
@@ -22,7 +22,7 @@
 2. 看必填欄位（`required`）有沒有列出溫度 `value` 和單位 `unit`。再看 `enum` 是否把單位限於 `celsius` 和 `fahrenheit`。
 3. 檢查 `value` 的型別。溫度要用數字（`number`），寫成字串（`string`）就成了文字。
 
-用同一組題目測試兩個版本，比較助手選到 `convert_temperature` 的次數。
+兩個版本都可能選對 `convert_temperature`。再看看 `observation`。`starter_bad.py` 的工具只回一句文字，`starter_good.py` 的工具才會換算溫度。攝氏 32 度應該是華氏 89.6 度。
 
 <a id="怎麼跑--兩條路徑"></a>
 ## 怎麼跑 — 兩種版本
@@ -37,8 +37,8 @@ pip install -r requirements.txt
 python test.py
 ollama pull qwen2.5:3b
 
-python starter_bad.py # 規格寫得不清楚，看 qwen 會不會選錯
-python starter_good.py # 規格寫清楚，看 qwen 選得對不對
+python starter_bad.py # 先看選了哪個工具
+python starter_good.py # 再看傳入的溫度、單位和換算結果
 ```
 
 預算：**$0 API 費用**；不包含硬體、記憶體與電力成本。
@@ -46,17 +46,46 @@ python starter_good.py # 規格寫清楚，看 qwen 選得對不對
 <a id="path-banthropic雲端比較"></a>
 ### 雲端版（Anthropic、拿來比較）
 
+**預算提醒**　跑一次程式，可以先預留 US$0.05。[Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) 的[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)是每百萬個輸入 token 1 美元、每百萬個輸出 token 5 美元。
+
+按上面的單價，一次請求的費用（美元）約為 `(輸入 token 數 × 1 + 輸出 token 數 × 5) ÷ 1,000,000`。工具說明和系統提示也算輸入。
+
+兩個版本各請模型選 1 次工具。各跑一遍就有 2 次請求，兩筆費用加起來，就是這次比較的花費。
+
+C1 的選做練習如果只用本機模型，API 費用是 US$0。把天氣工具接成 MCP 那一題，不會呼叫模型。想知道整章花了多少錢，可以把各題的雲端費用加起來，重試也要算進去。換模型時，記得用新模型的單價。
+
+<small>模型 ID 與標準費率核對 · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
-$env:ANTHROPIC_API_KEY = "your-key"
+```
+
+依你用的終端機選一組。看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
+
+**PowerShell**
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>macOS／Linux 怎麼用 Bash 設定金鑰？</summary>
+
+用 Mac 的話，可以先輸入 `bash` 再按 Enter，切換到 Bash。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+</details>
+
+在同一個終端機視窗執行練習。
+
+```powershell
 
 python starter_bad_anthropic.py
 python starter_good_anthropic.py
 ```
-
-macOS／Linux 把第二行換成 `export ANTHROPIC_API_KEY="your-key"`。
-
-預算：每次先保留 **$0.05**。實際費用依 `輸入 tokens × $1 / 1,000,000 + 輸出 tokens × $5 / 1,000,000` 計算，Tool Use 還會加入 prompt tokens；價格查核日：`2026-08-27`。
 
 <a id="不花錢驗證程式邏輯mock-based"></a>
 ## 不花錢驗證程式邏輯
@@ -77,7 +106,11 @@ python test_anthropic.py # 測雲端版 starter_*_anthropic
 | 參數的型別 | 全部是文字（`string`） | 照實際內容用 `number`、`array` |
 | 必填欄位（`required`） | 沒寫 | `["value", "unit"]` |
 | 可以填的值（`enum`） | 沒限制 | `["celsius", "fahrenheit"]` |
-| 失敗時回什麼 | 只有一句錯誤 | 錯誤加上怎麼改（`retry_hint`） |
+| 程式檢查完參數後，`convert_temperature` 函式收到什麼？ | 只有 `value` | `value` 和 `unit` |
+
+**兩個版本都要傳 `value` 和 `unit`。** 假設模型只傳了 `32`，沒說是攝氏還是華氏，兩邊的程式都會擋下來。差別在於 `bad` 版沒在工具規格裡寫明這兩項必填。就算模型兩項都填對了，`bad` 版的程式也只把 `value` 傳給換算函式。
+
+如果單位填錯，程式會在呼叫函式前回傳 `error`。所以這時看不到 `starter_good.py` 和 `starter_good_anthropic.py` 寫在函式裡的 `retry_hint`（重試建議）。
 
 <a id="兩個-path-的觀察重點教學重點"></a>
 ## 兩種版本的觀察重點
