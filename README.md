@@ -43,7 +43,7 @@
 </tbody>
 </table>
 </div>
-<p align="center"><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B5/index.html"><img src="examples/dinner/screens/B2.png" width="240" alt="做好的約飯網頁。週六、週日都有三個人有空，網頁兩天都推薦，由你決定。"><br>點點看做好的約飯網頁</a></p>
+<p align="center"><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B5/"><img src="examples/dinner/screens/B2.png" width="240" alt="做好的約飯網頁。週六、週日都有三個人有空，網頁兩天都推薦，由你決定。"><br>點點看做好的約飯網頁</a></p>
 
 ## <img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> 什麼是 AI Agent？
 

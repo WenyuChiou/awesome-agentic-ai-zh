@@ -39,8 +39,8 @@ At 5–8 hours a week: A takes about 2&nbsp;weeks, B&nbsp;8–10 and C&nbsp;16�
 </div>
 
 <div class="aaz-showcase">
-<a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/index.html"><img src="examples/dinner/screens/B2.en.png" alt="The finished dinner page. Three people are free on Saturday and three on Sunday, so it suggests both days and leaves the choice to you."></a>
-<p><strong>See a finished page first</strong><br>Track B builds this dinner page. Tap Free or Busy beside a name, then see which day it suggests.<br><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/index.html">Open it and try</a></p>
+<a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/"><img src="examples/dinner/screens/B2.en.png" alt="The finished dinner page. Three people are free on Saturday and three on Sunday, so it suggests both days and leaves the choice to you."></a>
+<p><strong>See a finished page first</strong><br>Track B builds this dinner page. Tap Free or Busy beside a name, then see which day it suggests.<br><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/">Open it and try</a></p>
 </div>
 
 ## Course map

@@ -8,7 +8,7 @@
 
 分成三段、注明谁发的、没写的标“待确认”、跟日历对一次。这些话都讲过了，下周还要从头再输一遍吗？
 
-这一站先用你的语气回牙医，再把整套做法写下来，换一周的消息试试。好用的话，就存成 **Skill**。
+这一站先用你的语气回牙医，再把整套做法写下来，换一周的消息试试。好用就存成 **Skill**。
 
 <table align="center">
 <tbody>
@@ -17,7 +17,7 @@
 </tbody>
 </table>
 
-**要存哪些，看这张表。** 可以直接[开始练习](#skill-tone)。
+**哪些要存、哪些不要存，看这张表。** 可直接[开始练习](#skill-tone)。
 
 ## 📌 学习目标
 
@@ -32,12 +32,12 @@
 
 做过 [A1](./A1-read-messages.zh-Hans.md) 和 [A2](./A2-check-calendar.zh-Hans.md)。不用连日历，也不用真的发消息。
 
-第一次听到 Skill？先看 [Stage 3](../../stages/tools-and-skills.zh-Hans.md#step-card)。
+没听过 Skill？看 [Stage 3](../../stages/tools-and-skills.zh-Hans.md#step-card)。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
 
-- 大约 30 分钟，发五六次消息。
+- 约 30 分钟，发五六次消息。
 - Gemini 和 Claude 的免费版可以存 Skill，Claude 要用电脑上传。没有这个功能，存成手机备忘录也可以。
 
 </details>

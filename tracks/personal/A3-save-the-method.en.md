@@ -17,13 +17,13 @@ Here you’ll first reply to the dentist in your own voice. Then you’ll write 
 </tbody>
 </table>
 
-**This table shows what to save.** You can [start right away](#skill-tone).
+**This table shows what to save and what not to.** You can [start right away](#skill-tone).
 
 ## 📌 Learning goals
 
-- Show the assistant how you write, without letting old details slip in.
+- Show the assistant how you write, without old details slipping in.
 - Ask it not to tell other people about your plans.
-- Write down the steps that are the same every time.
+- Write down the steps that stay the same.
 - Try another week’s messages to check that the steps still work.
 
 ![On the left, save it in the Skill: three sections, check the calendar, draft first. On the right, give it each time: today’s date, this week’s messages, this week’s calendar.](../../resources/diagrams/week-skill.en.png)

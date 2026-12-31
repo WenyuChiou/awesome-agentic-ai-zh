@@ -708,14 +708,18 @@ def on_nav(nav, *, config, files):
             pages[source].next_page = pages[target]
             pages[target].previous_page = pages[source]
 
-    # Every track starts after Stage 3, and the capstone serves them all, so only
-    # change one direction.
+    # Track A starts after Stage 0, tracks B and C after Stage 3. The capstone serves
+    # them all. So only change one direction.
     if "tools-and-skills" in pages:
         # Let readers choose A, B or C in the lesson instead of sending everyone to A.
         pages["tools-and-skills"].next_page = None
-    for first in ("A1-read-messages", "A1-cli-intro", "03-tool-use-and-hello-agent"):
-        if first in pages and "tools-and-skills" in pages:
-            pages[first].previous_page = pages["tools-and-skills"]
+    for first, before in (
+        ("A1-read-messages", "00-foundations"),
+        ("A1-cli-intro", "tools-and-skills"),
+        ("03-tool-use-and-hello-agent", "tools-and-skills"),
+    ):
+        if first in pages and before in pages:
+            pages[first].previous_page = pages[before]
     if "08-agent-interfaces" in pages and "CAPSTONE" in pages:
         pages["08-agent-interfaces"].next_page = pages["CAPSTONE"]
     for last, section in (

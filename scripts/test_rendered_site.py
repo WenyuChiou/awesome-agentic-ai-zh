@@ -1419,7 +1419,7 @@ def test_core_footers_keep_optional_lessons_in_the_sidebar(prefix: str) -> None:
     assert track_a.previous_page is skills and track_a.next_page is a1
     assert skills.next_page is None  # The lesson offers three choices. The footer must not pick one.
     # Track A ends at the capstone, not at the first lesson of the coding track.
-    assert a1.previous_page is skills and a4.next_page.url == project.url + "#track-a-project"
+    assert a1.previous_page is zero and a4.next_page.url == project.url + "#track-a-project"
     assert settings.previous_page is None and settings.next_page is None  # A look-up page, not a step.
     assert b1.previous_page is skills and c1.previous_page is skills
     assert c1.next_page is c2 and c2.next_page is c3 and c3.previous_page is c2

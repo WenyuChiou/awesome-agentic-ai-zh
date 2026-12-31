@@ -40,8 +40,8 @@ B、C 建議先讀完 Stage 0–3。<br>
 </div>
 
 <div class="aaz-showcase">
-<a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B5/index.html"><img src="examples/dinner/screens/B2.png" alt="做好的約飯網頁。週六、週日都有三個人有空，網頁兩天都推薦，由你決定。"></a>
-<p><strong>先看看做好的樣子</strong><br>路線 B 會做出這個約飯網頁。點名字旁的「有空」或「沒空」，看它推薦哪一天。<br><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B5/index.html">打開來點點看</a></p>
+<a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B5/"><img src="examples/dinner/screens/B2.png" alt="做好的約飯網頁。週六、週日都有三個人有空，網頁兩天都推薦，由你決定。"></a>
+<p><strong>先看看做好的樣子</strong><br>路線 B 會做出這個約飯網頁。點名字旁的「有空」或「沒空」，看它推薦哪一天。<br><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B5/">打開來點點看</a></p>
 </div>
 
 <a id="course-map"></a>

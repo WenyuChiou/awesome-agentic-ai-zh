@@ -74,7 +74,7 @@ LANDING_AGENT_HEADINGS = {
 }
 # One finished result, shown on both home pages before a visitor picks a track.
 FINISHED_EXAMPLE = {
-    locale: f"https://wenyuchiou.github.io/awesome-agentic-ai-zh/{prefix}examples/dinner/B5/index.html"
+    locale: f"https://wenyuchiou.github.io/awesome-agentic-ai-zh/{prefix}examples/dinner/B5/"
     for locale, prefix in {"zh-TW": "", "en": "en/", "zh-Hans": "zh-Hans/"}.items()
 }
 FINISHED_PICTURE = {

@@ -17,7 +17,7 @@
 
 </div>
 
-> <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> **New to AI assistants?** [Check a meal claim](stages/00-foundations.en.md#expense-practice) in 5 minutes.<br>
+> <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> **New to AI assistants?** [Check a meal claim](stages/00-foundations.en.md#expense-practice), about 5 min.<br>
 > <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" align="absmiddle" alt=""> **[Docs site](https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/)** on mobile or desktop.<br>
 > <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> **Run an [example](examples/README.en.md#first-run)** with free offline tests.
 
@@ -42,7 +42,7 @@ Read [Stage 0](stages/00-foundations.en.md) before A, or Stages 0–3 before B o
 </tbody>
 </table>
 </div>
-<p align="center"><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/index.html"><img src="examples/dinner/screens/B2.en.png" width="240" alt="Saturday and Sunday tie, so you choose."><br>Try the finished dinner page</a></p>
+<p align="center"><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/"><img src="examples/dinner/screens/B2.en.png" width="240" alt="Saturday and Sunday tie, so you choose."><br>Try the finished dinner page</a></p>
 
 ## <img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> What is an AI agent?
 An **AI Agent** uses tools to reach a goal. Each result guides its next step. It can keep going, try another approach or stop and ask you.
@@ -54,7 +54,7 @@ Rain changed your plans? It can check museum hours and prices. With permission t
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Course map
 Every track uses Stages 0–3. For A1, Stage 0 is enough. Skip what you know, [pick a task by role](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
 
-**How long?** At 5–8 hours/week, **Track A takes about 2 weeks, B 8–10 and C 16–22** with foundations and retries.
+**How long?** At 5–8 hours/week, **Track A takes about 2 weeks, B 8–10 and C 16–22** with foundations, reading and retries. Chapter times cover one pass.
 
 <a id="shared-foundations-stages-02"></a>
 ### Shared foundation: Stages 0–3
@@ -108,7 +108,7 @@ A **coding agent** reads and edits files and runs commands. Start at [B1](tracks
 <tr><td><a href="stages/05-claude-code-ecosystem.en.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>Connect tools</a></td><td><strong>Copy each reply from Google Sheets?</strong><br>A connector reads it. Model Context Protocol (<strong>MCP</strong>) is the standard for tools.</td></tr>
 <tr><td><a href="tracks/cli/code-and-test.en.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>Build a workflow</a></td><td><strong>Ask again at every step?</strong><br>Tell it once. If two days tie, it asks you. This setup is a <strong>harness</strong>.</td></tr>
 <tr><td><a href="stages/harness-and-loop.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>Shared by B and C</strong><br>Boundaries, harness, and loop</a></td><td><strong>Can it check and fix its own work?</strong><br>Set limits, add a check, and allow three tries.</td></tr>
-<tr><td><a href="tracks/cli/A3-cli-production.en.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>Finish it</a></td><td><strong>Will it work for a friend?</strong><br>Pass six tests, then let a friend try it.</td></tr>
+<tr><td><a href="tracks/cli/A3-cli-production.en.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>Finish it</a></td><td><strong>Will it work for a friend?</strong><br>Pass six tests, then let them try it.</td></tr>
 </tbody>
 </table>
 </div>
@@ -128,7 +128,7 @@ Your **workflow** checks the weather, reads notices and drafts an invite. It sen
 <thead><tr><th scope="col" width="31%">Chapter</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
 <tr><td><a href="stages/03-tool-use-and-hello-agent.en.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C1</strong><br>Tools and the loop</a></td><td><strong>Which day is good for a trip?</strong><br>Write an assistant that checks the weather, then stops.</td></tr>
-<tr><td><a href="stages/06-memory-rag.en.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>Look up and remember</a></td><td><strong>When does Starlight Hall open?</strong><br>It reads the notices first. That is Retrieval-Augmented Generation (<strong>RAG</strong>).</td></tr>
+<tr><td><a href="stages/06-memory-rag.en.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>Look up and remember</a></td><td><strong>When does Starlight Hall open?</strong><br>It reads the notices first: Retrieval-Augmented Generation (<strong>RAG</strong>).</td></tr>
 <tr><td><a href="stages/04-agent-frameworks.en.md"><img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C3</strong><br>Arrange the workflow</a></td><td><strong>Stargazing on Saturday or Sunday?</strong><br>List the steps, look things up, and wait for your OK before sending.</td></tr>
 <tr><td><a href="stages/harness-and-loop.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>Shared by B and C</strong><br>Boundaries, harness, and loop</a></td><td><strong>It keeps retrying. When should it stop?</strong><br>If the invite has no time, it rewrites. Three tries at most.</td></tr>
 <tr><td><a href="stages/07-multi-agent-production.en.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>Go live</a></td><td><strong>Is it still right with other questions?</strong><br>Test every change (<strong>Eval</strong>). A power cut won’t send a message twice.</td></tr>
@@ -155,12 +155,12 @@ After B4 or C3, **B adjusts settings. C writes code.**
 - <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> [Advanced design](stages/07.5-advanced-agentic-concepts.en.md): for B and C.
 
 <details markdown="1">
-<summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> Learn the terms by inviting a friend out</summary>
+<summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> Learn the terms by inviting a friend</summary>
 
 - [Stage 2](stages/02-prompt-engineering.en.md) · A **Prompt** is a request. “Taipei’s temperature in °C?” has no examples (Zero-Shot). Add one (One-Shot) or a few (Few-Shot).
 - [C1](stages/03-tool-use-and-hello-agent.en.md) · In an **Agent Loop**, act, check, then decide.
-- [C2](stages/06-memory-rag.en.md) · **Context Engineering** picks what a model sees. Long-term memory can keep “I take the metro.” For contextual retrieval, add the hall’s name to each passage.
-- [C3](stages/04-agent-frameworks.en.md) · Draw the **Workflow Graph**, then use a framework. Ask a person before sending (Human-in-the-loop).
+- [C2](stages/06-memory-rag.en.md) · **Context Engineering** picks what a model sees. Long-term memory can keep “I take the metro.” For contextual retrieval, add the hall’s name to passages.
+- [C3](stages/04-agent-frameworks.en.md) · Draw the **Workflow Graph**, then use a framework. Ask before sending (Human-in-the-loop).
 - [Shared by B and C](stages/harness-and-loop.en.md#harness) · The **Harness** sets up tools and rules.
 - [C4](stages/07-multi-agent-production.en.md) · A **Trace** records each step.
 - [Advanced design](stages/07.5-advanced-agentic-concepts.en.md) · Plan, act, reflect (PAR loop), or use an agent-as-judge.
@@ -173,8 +173,8 @@ They work together, not as layers.
 <details class="readme-fold" markdown="1">
 <summary>What to finish first</summary>
 
-- **Track A** A phone is enough for A1–A4. After the A1 list, try [comparing quotes](CAPSTONE.en.md#track-a-project).
-- **Track B** Stages 0–3, B1–B5 and the shared part, then do the same project.
+- **Track A** A1–A4 work on a phone. After the A1 list, try [comparing quotes](CAPSTONE.en.md#track-a-project).
+- **Track B** Stages 0–3, B1–B5 and the shared part, then the same project.
 - **Track C** Stages 0–3, C1–C4 and the shared part, then [build a price comparison tool](CAPSTONE.en.md#track-b-project).
 </details>
 
@@ -288,7 +288,7 @@ Use the text to explain any mistakes.
 
 <a id="-support-and-contact"></a>
 ## <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Support and contact
-Always free. Stars and issues welcome.
+Always free under MIT. Stars and issues welcome.
 
 [Buy Me a Coffee](https://buymeacoffee.com/wenyuchiou) (voluntary, no perks) · [Corporate or conditional offers](mailto:wenyuchiou1234@gmail.com?subject=Sponsorship%20and%20collaboration) · [Terms](resources/sponsorship.en.md)
 
