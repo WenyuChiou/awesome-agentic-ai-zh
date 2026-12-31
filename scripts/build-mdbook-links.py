@@ -26,6 +26,9 @@ ARROW = re.compile(
 ARROWS = {
     ("tracks/personal/A1-read-messages.html", "prev"): "stages/tools-and-skills.html",
     ("tracks/personal/A4-every-sunday.html", "next"): "CAPSTONE.html#track-a-project",
+    # The settings page sits after A4 in the menu. It is not a step of the track.
+    ("resources/personal-assistant-reference.html", "prev"): None,
+    ("resources/personal-assistant-reference.html", "next"): None,
     ("tracks/cli/A1-cli-intro.html", "prev"): "stages/tools-and-skills.html",
     ("tracks/cli/A3-cli-production.html", "next"): "CAPSTONE.html#track-a-project",
     ("stages/03-tool-use-and-hello-agent.html", "prev"): "stages/tools-and-skills.html",

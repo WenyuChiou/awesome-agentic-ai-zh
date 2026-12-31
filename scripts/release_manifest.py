@@ -7,12 +7,14 @@ import argparse
 import html
 import json
 import math
+import posixpath
 import re
 import shutil
 import subprocess
 import sys
 import unicodedata
 import xml.etree.ElementTree as ET
+from collections import Counter
 from datetime import UTC, date, datetime
 from pathlib import Path, PurePosixPath
 from html.parser import HTMLParser
@@ -79,6 +81,14 @@ LOCAL_BANNER_IMAGE_RE = re.compile(
     r'(?P<embed>!\[[^\]\n]*\]\()'
     r'(resources/diagrams/(?:banner|branch-decision-tree)(?:\.en|\.zh-Hans)?)\.svg(?=\))'
 )
+# A code block or an image, which stay as they are, or one link to another file of this repository.
+LOCAL_LINK_RE = re.compile(
+    r"(?P<keep>^[ \t]*(?P<fence>`{3,}|~{3,}).*?^[ \t]*(?P=fence)[`~]*[ \t]*$|!\[[^\]]*\]\([^)]*\))"
+    r"|(?P<open>\]\(|\bhref=\")(?![a-z][a-z0-9+.-]*:|[#/])(?P<path>[^)\s\"#]+)(?:#(?P<fragment>[^)\s\"]*))?(?=[)\"])",
+    re.MULTILINE | re.DOTALL | re.IGNORECASE,
+)
+HTML_ID_RE = re.compile(r"\bid=\"([^\"]+)\"")
+SOURCE_ROOT = "https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/"
 
 
 class ReleaseManifestError(ValueError):
@@ -331,6 +341,22 @@ def _strip_remote_images(text: str) -> str:
     return REMOTE_HTML_IMAGE_RE.sub("", REMOTE_MARKDOWN_IMAGE_RE.sub("", text))
 
 
+def _link_inside_pdf(text: str, source: str, chapters: dict[str, str], ids: Counter[str]) -> str:
+    """Send links to a chapter of this PDF, or to GitHub. Readers have no source files."""
+
+    def replace(match: re.Match[str]) -> str:
+        if match["keep"]:
+            return match[0]
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(source), match["path"]))
+        fragment = match["fragment"]
+        if target not in chapters:
+            return match["open"] + SOURCE_ROOT + target + (f"#{fragment}" if fragment else "")
+        # The same id can appear in two chapters. Then the start of the right chapter is safer.
+        return f"{match['open']}#{fragment if ids[fragment] == 1 else chapters[target]}"
+
+    return LOCAL_LINK_RE.sub(replace, text)
+
+
 def assemble_markdown(locale: str, version: str) -> str:
     validate_version(version)
     manifest = validate_pages_manifest()
@@ -354,14 +380,17 @@ def assemble_markdown(locale: str, version: str) -> str:
         "</div>",
         "",
     ]
+    chapters = {page["localized"][locale]: f"release-{page['id']}" for page in manifest["pages"]}
+    sources = {path: (ROOT / path).read_text(encoding="utf-8") for path in chapters}
+    ids = Counter(name for text in sources.values() for name in set(HTML_ID_RE.findall(text)))
     for page in manifest["pages"]:
         relative = page["localized"][locale]
-        text = (ROOT / relative).read_text(encoding="utf-8")
+        text = _link_inside_pdf(sources[relative], relative, chapters, ids)
         text = _strip_remote_images(_expand_details(_strip_front_matter(text))).strip()
         text = LOCAL_BANNER_IMAGE_RE.sub(r"\g<embed>\2.png", text)
         lines.extend(
             [
-                '<div class="release-page-break"></div>',
+                f'<div class="release-page-break" id="{chapters[relative]}"></div>',
                 "",
                 f"<!-- release-page:{page['id']} source:{relative} -->",
                 "",

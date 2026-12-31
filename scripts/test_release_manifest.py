@@ -136,9 +136,23 @@ def test_assembled_pdf_source_expands_secondary_details() -> None:
     assert "<summary" not in assembled.lower()
     assert '<div class="release-cover">' in assembled
     assert 'pagetitle: "awesome-agentic-ai-zh — AI Agent 學習地圖 — v2026.08.31"' in assembled
-    assert '<div class="release-page-break"></div>' in assembled
+    assert '<div class="release-page-break" id="release-personal-a1"></div>' in assembled
     assert "https://img.shields.io/" not in assembled
     assert "https://contrib.rocks/image" not in assembled
+
+
+@pytest.mark.parametrize("locale", rm.LOCALES)
+def test_pdf_links_stay_in_the_pdf_or_go_online(locale: str) -> None:
+    """Whoever downloads the PDF has no source files, so no link may point at one."""
+    assembled = rm.assemble_markdown(locale, "v2026.08.31")
+    entry = assembled.split('id="release-role-everyday-user"')[1].split("release-page-break")[0]
+    for station in range(1, 5):
+        assert f'href="#release-personal-a{station}"' in entry
+    assert re.search(r"!\[[^\]]*\]\([^:)]*week-roadmap[^)]*\.png\)|<img\b[^>]*\bsrc=\"[^:\"]*week-roadmap", assembled)
+    prose = rm.strip_code_blocks(assembled)
+    links = re.findall(r'(?<!`)\]\(([^)\s]+)|<a\b[^>]*\bhref="([^"]+)"', prose)
+    local = {url for pair in links for url in pair if url and not re.match(r"#|https?:|mailto:", url)}
+    assert not {url for url in local if not re.search(r"\.(?:png|svg|webp|jpg|gif)$", url)}
 
 
 def test_asset_names_are_exact_and_locale_specific() -> None:

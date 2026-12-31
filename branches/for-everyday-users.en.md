@@ -12,7 +12,7 @@
 
 The dentist needs to move your appointment. School has a trip. The power bill is due, and a friend wants dinner. Each message is easy. When they all land in one week, something slips.
 
-Track A works through that one week from start to finish. You begin by pasting messages into a chat and asking for a list. By the end, the assistant checks your calendar every Sunday night and asks what else came in. **You still pick the time and decide what to send.**
+Track A works through that one week from start to finish. You begin by pasting messages into a chat and asking for a list. By the end, you get a reminder every Sunday night. If your calendar is connected, the assistant checks it first. **You still pick the time and decide what to send.**
 
 An assistant that can keep working on things for you is called a **personal agent**. Meta Muse and Grok Bot are two examples. You can also practice in a chat app like Gemini, Claude or ChatGPT.
 

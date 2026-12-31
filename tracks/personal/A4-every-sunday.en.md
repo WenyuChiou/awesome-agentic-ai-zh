@@ -74,7 +74,9 @@ Read only the one for your assistant. It takes about five minutes. First, find o
 
 If you start with every Sunday, you may wait days to see if it works. Try it once today first.
 
-**① Tell your assistant.** Change “___” to a time one or two hours from now. You can’t pick a time on ChatGPT’s free plan, so write “tonight” instead. If it can’t schedule, set a phone alarm instead.
+**① Tell your assistant.** Change “___” to a time one or two hours from now. You can’t pick a time on ChatGPT’s free plan, so write “tonight” instead.
+
+**No schedules?** Set a phone alarm today. When it rings, go to Exercise 2.
 
 ```text
 Please set up
@@ -125,7 +127,7 @@ Don't guess my events.
 
 </details>
 
-**② Find it in your list of schedules.** Your assistant may say “All set” when it isn’t. Make sure you can see it in the list, with the right time.
+**② Find it in your list of schedules.** It may say “All set” when it isn’t. Check that it’s listed, with the right time.
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> **Gemini:** Menu → Scheduled
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude:** Scheduled, in the menu on the left
@@ -137,7 +139,7 @@ Don't guess my events.
 - It lists the team meeting, picking up your kid and the client presentation, all on the right dates. If your calendar isn’t connected, it just asks you to paste your events.
 - It asked if you have more messages, and it didn’t change your calendar.
 
-If it says it can’t open your calendar, that’s a good answer too. It’s better than making one up.
+If it says it can’t open your calendar, that’s a good answer too. Better than making one up.
 
 **While you wait, you can do Exercise 2.**
 
