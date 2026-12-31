@@ -44,7 +44,7 @@ Do [A1](./A1-read-messages.en.md) and [A2](./A2-check-calendar.en.md) first. You
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
+<thead><tr><th scope="col">Core term</th><th scope="col" width="32%">In plain words</th><th scope="col" width="32%">Here</th></tr></thead>
 <tbody>
 <tr><td><strong>Skill</strong></td><td>Instructions you write once. The assistant follows them next time.</td><td>Save the five steps for sorting next week.</td></tr>
 <tr><td><strong>Style Example</strong></td><td>Something you’ve written before.</td><td>Show it two old messages. It copies only how you write.</td></tr>
@@ -220,7 +220,7 @@ My calendar:
 
 Tue, Jan 19,
 6:30–8:00 p.m.
-Parent evening
+Parents' night
 
 Thu, Jan 21,
 2:00–3:00 p.m.
@@ -234,7 +234,7 @@ Project meeting
 <tbody>
 <tr><th scope="row">To answer</th><td>The piano teacher and Jay, with a draft for each.</td></tr>
 <tr><th scope="row">Date is fixed</th><td>No water on Wed, Jan 20. Return the books by Fri, Jan 22.</td></tr>
-<tr><th scope="row">Clashes</th><td>Basketball on Tue, Jan 19 clashes with the parent evening.</td></tr>
+<tr><th scope="row">Clashes</th><td>Basketball on Tue, Jan 19 clashes with parents’ night.</td></tr>
 <tr><th scope="row">Time for the lesson</th><td>The day is left for you to choose. For example: “Hi there, could we do the lesson next ____ at 5:00 p.m.? Thank you!”</td></tr>
 <tr><th scope="row">The draft to Jay</th><td>It may already say “I can’t make it that day.” It’s still up to you whether to suggest another day.</td></tr>
 <tr><th scope="row">Last week’s things</th><td>Nothing about the dentist, the electricity bill or Rain.</td></tr>
@@ -301,7 +301,7 @@ steps here)
 
 **③ Start two new chats, and run one test in each.** These are your **test cases**. The first should use the Skill, and the second shouldn’t. If you’re using a note, you can skip this step.
 
-For the first test, paste all the new messages from Exercise 2 again. **Don’t paste the steps this time.** It should sort them into three sections by itself.
+For the first test, paste all the new messages from Exercise 2 again. **Don’t paste the steps this time.** It should make the three sections by itself, with the names you wrote, and add drafts.
 
 For the second test, ask about something unrelated.
 
@@ -389,7 +389,7 @@ Come back to this table when you want to write more Skills. Stars are this cours
 - [ ] The draft to the dentist sounds like me. It doesn’t mention working late or what I’m busy with.
 - [ ] I’ve saved “Sort next week” as a Skill or as a note on my phone.
 - [ ] Another week’s messages still came out in three sections, with nothing from last week.
-- [ ] It saw that basketball clashes with the parent evening. It also let me choose the time for the lesson.
+- [ ] It saw that basketball clashes with parents’ night. It also let me choose the time for the lesson.
 - [ ] If I saved a Skill, I asked how long milk keeps, and the answer didn’t use three sections.
 
 You’ve saved the steps, but you still have to remember to start. [In A4, it starts by itself on Sunday night](./A4-every-sunday.en.md). It still stops when it needs to ask you something.

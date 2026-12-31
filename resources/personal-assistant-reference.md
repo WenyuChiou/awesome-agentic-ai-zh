@@ -66,7 +66,7 @@ A1–A4 只用到一個助手。這一頁把各家的設定位置、方案限制
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">聊天介面</th><td><div data-field="entry"><strong><a href="https://claude.ai"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="absmiddle" /> Claude</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">雲端聊天助手</div><div data-field="use">閱讀、寫作與反覆討論</div></td><td><div data-field="status">正式可用；商業雲端服務</div><div data-field="limits">功能依方案與地區；重要內容仍要對照原文</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://chatgpt.com"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="absmiddle" /></picture> ChatGPT</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">雲端聊天助手</div><div data-field="use">一般問答、語音與多種工作入口</div></td><td><div data-field="status">正式可用；商業雲端服務</div><div data-field="limits">仍會出錯；重要的結果要自己再看一次</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://gemini.google.com"><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="absmiddle" /> Gemini</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity">Google 的雲端聊天助手</div><div data-field="use">問答與符合資格的 Google 服務連接</div></td><td><div data-field="status">正式可用；商業雲端服務</div><div data-field="limits">先看活動紀錄和人工審查設定，不放機密資料</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://perplexity.ai">Perplexity</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity">帶來源入口的雲端搜尋助手</div><div data-field="use">找候選來源與建立查證起點</div></td><td><div data-field="status">正式可用；商業雲端服務</div><div data-field="limits">引用不等於內容正確；要逐一打開來源</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://perplexity.ai">Perplexity</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity">會附上來源的搜尋助手</div><div data-field="use">查資料時，先找幾個來源</div></td><td><div data-field="status">正式可用；商業雲端服務</div><div data-field="limits">引用不等於內容正確；要逐一打開來源</div></td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle" width="80">個人助手</th><td><div data-field="entry"><strong><a href="https://learn.chatgpt.com/docs/dots"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="absmiddle" /></picture> OpenAI dots</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">個人助手產品／官方文件</div><div data-field="use">適合誰：想讓助手在背景接著做事的日常使用者。教什麼：先用虛構資料，練習哪些動作要等你核准。</div></td><td><div data-field="status">依方案開放，部分逐步開放；商業雲端服務</div><div data-field="limits">依方案、年齡、地區與管理員設定；帳號可能尚未開放</div></td></tr>
@@ -100,9 +100,9 @@ A1–A4 只用到一個助手。這一頁把各家的設定位置、方案限制
 <details markdown="1">
 <summary>🔐 帳號、資料、權限與費用</summary>
 
-- App／Connector 是否出現，會受**方案、地區、公司或學校的工作區（workspace）**、裝置與管理員設定影響。沒有看到功能，不代表你操作錯了。
+- 連接器（App／Connector）有沒有出現，要看**方案、地區**和裝置。公司或學校的帳號，還要看管理員有沒有開。沒看到，不代表你操作錯了。
 - 連接前先問：它會讀什麼？會把什麼送給哪個服務？能不能寫回？怎麼撤銷？
-- 搜尋和草擬通常是低影響動作；寄信、改行事曆、刪檔或購買是寫入動作，必須保留人工核准關卡。
+- 查資料、寫草稿，錯了還能重來。寄信、改行事曆、刪檔案、買東西，做了常常收不回來。這幾樣一定要設成**等你按同意**再動。
 - 雲端產品的免費額度、訂閱與 API 費用會變；操作前直接看產品目前顯示的方案，不在教材保存固定價格。
 - 不確定能不能上傳時，先不要上傳。公開可讀也不等於你有權把別人的內容交給第三方服務處理。
 

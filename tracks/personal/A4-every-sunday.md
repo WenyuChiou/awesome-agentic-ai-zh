@@ -47,7 +47,7 @@
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<thead><tr><th scope="col">核心詞</th><th scope="col" width="32%">白話說法</th><th scope="col" width="32%">這次怎麼用</th></tr></thead>
 <tbody>
 <tr><td><strong>排程（Schedule）</strong></td><td>時間到了就自己開始。</td><td>先試跑一次，再改成每週日晚上。</td></tr>
 <tr><td><strong>工作流程（Workflow）</strong></td><td>幾個步驟照順序做，前一步做完，下一步接著用。</td><td>看行事曆、整理訊息、寫草稿、等你看。</td></tr>
@@ -62,7 +62,7 @@
 看你用的那一家就好，大概五分鐘。先找到怎麼暫停和刪除。
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> **Gemini**　<a href="https://support.google.com/gemini/answer/16316416?hl=zh-Hant">排定動作</a>（繁中）
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude**　<a href="https://support.claude.com/en/articles/13854387">排程工作</a>（要付費方案）
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude**　<a href="https://support.claude.com/en/articles/13854387">Cowork 的排程工作</a>（要付費方案）
 - <picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle" /></picture> **ChatGPT**　<a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt">排程工作</a>
 
 ## 🛠 動手練習
@@ -74,7 +74,7 @@
 
 一開始就設成每週日，得等好幾天才知道有沒有設對。先排今天跑一次。
 
-**① 跟助手說。** 把「＿」換成一、兩個小時後的時間。ChatGPT 免費版不能選幾點，可以改寫「今天晚上」。
+**① 跟助手說。** 把「＿」換成一、兩個小時後的時間。ChatGPT 免費版不能選幾點，可以改寫「今天晚上」。它說不能排程的話，就改用手機鬧鐘，設一個今天的。
 
 ```text
 請設一個排程，
@@ -130,7 +130,7 @@
 <a id="sunday-messages"></a>
 ### 練習 2：又來了三則訊息
 
-星期日晚上，清單來了，手機裡也多了三則訊息。簡訊和 LINE 這類訊息，助手通常看不到，要自己貼。
+回到牙醫那一週。1/10 星期日晚上，清單來了，手機裡也多了三則訊息。簡訊和 LINE 這類訊息，助手通常看不到，要自己貼。
 
 **① 開一個新對話，整段貼上。** 行程也寫在裡面，沒連日曆一樣能做。
 
@@ -163,7 +163,7 @@
 傳到這支號碼。
 
 請跟行事曆對一次，
-更新清單。
+整理成清單。
 撞到的先問我。
 要回覆的先寫草稿，
 等我看過再說。
@@ -260,7 +260,7 @@ ChatGPT 免費版改寫「每週日晚上」就好。沒連日曆，就把練習
 <details markdown="1">
 <summary>時間到了沒反應、時間不準，或內容是舊的？</summary>
 
-- **時間到了沒反應**　先看排程清單有沒有這一筆、是不是暫停了，再看手機有沒有開通知。
+- **時間到了沒反應**　先看排程清單有沒有這一筆、是不是暫停了，再看手機有沒有開通知。設在電腦上跑的排程，電腦要開著，不能進入睡眠。
 - **Gemini 說不能設**　說明裡寫，要先打開對話紀錄才能用排程。
 - **時間不準**　有些助手會提早準備。Gemini 會在時間到之前的一小時內先寫好，剛改的行程可能沒算進去。
 - **看不到行事曆**　A2 收回權限以後，要再連一次。

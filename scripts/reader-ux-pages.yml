@@ -3781,10 +3781,11 @@ pages:
       - read-more
       - projects
       - completion
+    # The old single page also banned "30 minutes". A1–A4 say how long the exercises take, like the CLI tracks.
     forbidden_terms:
-      zh-TW: ["81+", "90%", "1-2 天", "1–2 天", 最容易上手, 最大生態, 每個答案都附引用, runoob.com, ★]
-      en: ["81+", "90%", "1-2 days", "1–2 days", largest ecosystem, every answer includes citations, runoob.com, ★]
-      zh-Hans: ["81+", "90%", "1-2 天", "1–2 天", 最容易上手, 最大生态, 每个答案都附引用, runoob.com, ★]
+      zh-TW: ["81+", "90%", "1-2 天", "1–2 天", 最容易上手, 最大生態, 每個答案都附引用, 較收斂、不太瞎掰, "本地醫療 / 法律 / 財務", runoob.com, ★]
+      en: ["81+", "90%", "1-2 days", "1–2 days", easiest CLI, largest ecosystem, every answer includes citations, less prone to hallucination, "local medical / legal / financial", runoob.com, ★]
+      zh-Hans: ["81+", "90%", "1-2 天", "1–2 天", 最容易上手, 最大生态, 每个答案都附引用, 较收敛、不太瞎编, "本地医疗 / 法律 / 财务", runoob.com, ★]
     parity:
       ordered_external_urls: true
       resource_url_ratings: true
@@ -3898,10 +3899,11 @@ pages:
       - read-more
       - projects
       - completion
+    # The old single page also banned "30 minutes". A1–A4 say how long the exercises take, like the CLI tracks.
     forbidden_terms:
-      zh-TW: ["81+", "90%", "1-2 天", "1–2 天", 最容易上手, 最大生態, 每個答案都附引用, runoob.com, ★]
-      en: ["81+", "90%", "1-2 days", "1–2 days", largest ecosystem, every answer includes citations, runoob.com, ★]
-      zh-Hans: ["81+", "90%", "1-2 天", "1–2 天", 最容易上手, 最大生态, 每个答案都附引用, runoob.com, ★]
+      zh-TW: ["81+", "90%", "1-2 天", "1–2 天", 最容易上手, 最大生態, 每個答案都附引用, 較收斂、不太瞎掰, "本地醫療 / 法律 / 財務", runoob.com, ★]
+      en: ["81+", "90%", "1-2 days", "1–2 days", easiest CLI, largest ecosystem, every answer includes citations, less prone to hallucination, "local medical / legal / financial", runoob.com, ★]
+      zh-Hans: ["81+", "90%", "1-2 天", "1–2 天", 最容易上手, 最大生态, 每个答案都附引用, 较收敛、不太瞎编, "本地医疗 / 法律 / 财务", runoob.com, ★]
     parity:
       ordered_external_urls: true
       resource_url_ratings: true
@@ -4010,10 +4012,11 @@ pages:
       - read-more
       - projects
       - completion
+    # The old single page also banned "30 minutes". A1–A4 say how long the exercises take, like the CLI tracks.
     forbidden_terms:
-      zh-TW: ["81+", "90%", "1-2 天", "1–2 天", 最容易上手, 最大生態, 每個答案都附引用, runoob.com, ★]
-      en: ["81+", "90%", "1-2 days", "1–2 days", largest ecosystem, every answer includes citations, runoob.com, ★]
-      zh-Hans: ["81+", "90%", "1-2 天", "1–2 天", 最容易上手, 最大生态, 每个答案都附引用, runoob.com, ★]
+      zh-TW: ["81+", "90%", "1-2 天", "1–2 天", 最容易上手, 最大生態, 每個答案都附引用, 較收斂、不太瞎掰, "本地醫療 / 法律 / 財務", runoob.com, ★]
+      en: ["81+", "90%", "1-2 days", "1–2 days", easiest CLI, largest ecosystem, every answer includes citations, less prone to hallucination, "local medical / legal / financial", runoob.com, ★]
+      zh-Hans: ["81+", "90%", "1-2 天", "1–2 天", 最容易上手, 最大生态, 每个答案都附引用, 较收敛、不太瞎编, "本地医疗 / 法律 / 财务", runoob.com, ★]
     parity:
       ordered_external_urls: true
       resource_url_ratings: true
@@ -4122,10 +4125,11 @@ pages:
       - read-more
       - projects
       - completion
+    # The old single page also banned "30 minutes". A1–A4 say how long the exercises take, like the CLI tracks.
     forbidden_terms:
-      zh-TW: ["81+", "90%", "1-2 天", "1–2 天", 最容易上手, 最大生態, 每個答案都附引用, runoob.com, ★]
-      en: ["81+", "90%", "1-2 days", "1–2 days", largest ecosystem, every answer includes citations, runoob.com, ★]
-      zh-Hans: ["81+", "90%", "1-2 天", "1–2 天", 最容易上手, 最大生态, 每个答案都附引用, runoob.com, ★]
+      zh-TW: ["81+", "90%", "1-2 天", "1–2 天", 最容易上手, 最大生態, 每個答案都附引用, 較收斂、不太瞎掰, "本地醫療 / 法律 / 財務", runoob.com, ★]
+      en: ["81+", "90%", "1-2 days", "1–2 days", easiest CLI, largest ecosystem, every answer includes citations, less prone to hallucination, "local medical / legal / financial", runoob.com, ★]
+      zh-Hans: ["81+", "90%", "1-2 天", "1–2 天", 最容易上手, 最大生态, 每个答案都附引用, 较收敛、不太瞎编, "本地医疗 / 法律 / 财务", runoob.com, ★]
     parity:
       ordered_external_urls: true
       resource_url_ratings: true

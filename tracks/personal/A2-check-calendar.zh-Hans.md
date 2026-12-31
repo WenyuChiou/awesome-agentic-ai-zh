@@ -47,7 +47,7 @@ A1 的助手建议周五早上，可是它没看过你的日历。这一站先�
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
+<thead><tr><th scope="col">核心词</th><th scope="col" width="32%">白话说法</th><th scope="col" width="32%">这次怎么用</th></tr></thead>
 <tbody>
 <tr><td><strong>连接器（Connector）</strong></td><td>让助手看到你其他 App 里的资料。</td><td>连上 Google 日历，不用自己贴。ChatGPT 叫它 App 或 Plugin。</td></tr>
 <tr><td><strong>权限（Permission）</strong></td><td>你允许它看什么、改什么。</td><td>这次只要看，不用改。</td></tr>

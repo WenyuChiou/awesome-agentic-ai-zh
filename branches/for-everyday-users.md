@@ -20,16 +20,16 @@
 ## 🛠 四站怎麼走
 
 <table align="center">
-<thead><tr><th scope="col">這一站</th><th scope="col">你會做什麼</th><th scope="col">做完拿到什麼</th></tr></thead>
+<thead><tr><th scope="col">這一站</th><th scope="col">你會做什麼，拿到什麼</th></tr></thead>
 <tbody>
-<tr><th scope="row" align="center"><a id="reminder-practice"></a><a id="-第一個練習把虛構訊息變成可核對的提醒"></a><a id="a1--朋友沒說幾點助手會自己猜嗎"></a><a id="a1--客戶問了哪兩件事"></a><a href="../tracks/personal/A1-read-messages.md"><img class="course-symbol" src="../resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""><br>A1<br>交代事情</a></th><td><strong>這週好多訊息，先看哪個？</strong><br>把五則訊息貼給助手，整理出日期和待辦。沒寫的，標「待確認」。</td><td>一張下週清單</td></tr>
-<tr><th scope="row" align="center"><a id="agent-permissions"></a><a id="-個人-agent先交代目標與邊界"></a><a id="個人-agent先交代目標與邊界"></a><a id="a2--它想看我的行事曆要按允許嗎"></a><a id="a2--我有空就能答應嗎"></a><a id="每次都要自己查行事曆嗎"></a><a href="../tracks/personal/A2-check-calendar.md"><img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""><br>A2<br>連接與權限</a></th><td><strong>那天有空嗎？</strong><br>跟行事曆對一次，找出撞到的時間。再練習把權限收回來。</td><td>會查行事曆的助手，<br>也知道怎麼收回</td></tr>
-<tr><th scope="row" align="center"><a id="make-a-skill"></a><a id="a3--每次約飯都要從頭講一遍嗎"></a><a id="a3--每次約朋友吃飯都要從頭講一遍嗎"></a><a id="a3--怎麼回才像我"></a><a id="翻兩封以前寄過的信"></a><a id="下週又有客戶想改期呢"></a><a id="換個情況這份說明還管用嗎"></a><a id="想把這個做法存下來"></a><a href="../tracks/personal/A3-save-the-method.md"><img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""><br>A3<br>做成 Skill</a></th><td><strong>每週都要重講一次嗎？</strong><br>用自己的語氣回牙醫，再把做法寫下來，換一週試試看。</td><td>一份能重複用的做法</td></tr>
-<tr><th scope="row" align="center"><a id="build-a-workflow"></a><a id="a4--約一次聚餐怎麼從頭接到尾"></a><a id="a4--客戶答應了就能改嗎"></a><a id="your-own-workflow"></a><a id="還有哪些事可以交給助手"></a><a href="../tracks/personal/A4-every-sunday.md"><img class="course-symbol" src="../resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""><br>A4<br>串成流程</a></th><td><strong>能不能時間到就自己做？</strong><br>先試跑一次，再改成每週日。傳出去之前，先停下來等你。</td><td>每週日晚上<br>收到下週清單</td></tr>
+<tr><th scope="row" align="center"><a id="reminder-practice"></a><a id="-第一個練習把虛構訊息變成可核對的提醒"></a><a id="a1--朋友沒說幾點助手會自己猜嗎"></a><a id="a1--客戶問了哪兩件事"></a><a href="../tracks/personal/A1-read-messages.md"><img class="course-symbol" src="../resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""><br>A1<br>交代事情</a></th><td><strong>這週好多訊息，先看哪個？</strong><br>把五則訊息貼給助手，整理出日期和待辦。沒寫的，標「待確認」。<br>做完有：一張下週清單。</td></tr>
+<tr><th scope="row" align="center"><a id="agent-permissions"></a><a id="-個人-agent先交代目標與邊界"></a><a id="個人-agent先交代目標與邊界"></a><a id="a2--它想看我的行事曆要按允許嗎"></a><a id="a2--我有空就能答應嗎"></a><a id="每次都要自己查行事曆嗎"></a><a href="../tracks/personal/A2-check-calendar.md"><img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""><br>A2<br>連接與權限</a></th><td><strong>那天有空嗎？</strong><br>跟行事曆對一次，找出撞到的時間。再練習把權限收回來。<br>做完有：會查行事曆的助手，也知道怎麼收回。</td></tr>
+<tr><th scope="row" align="center"><a id="make-a-skill"></a><a id="learn-from-source"></a><a id="a3--每次約飯都要從頭講一遍嗎"></a><a id="a3--每次約朋友吃飯都要從頭講一遍嗎"></a><a id="a3--怎麼回才像我"></a><a id="翻兩封以前寄過的信"></a><a id="下週又有客戶想改期呢"></a><a id="換個情況這份說明還管用嗎"></a><a id="想把這個做法存下來"></a><a href="../tracks/personal/A3-save-the-method.md"><img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""><br>A3<br>做成 Skill</a></th><td><strong>每週都要重講一次嗎？</strong><br>用自己的語氣回牙醫，再把做法寫下來，換一週試試看。<br>做完有：一份能重複用的做法。</td></tr>
+<tr><th scope="row" align="center"><a id="build-a-workflow"></a><a id="a4--約一次聚餐怎麼從頭接到尾"></a><a id="a4--客戶答應了就能改嗎"></a><a id="your-own-workflow"></a><a id="還有哪些事可以交給助手"></a><a href="../tracks/personal/A4-every-sunday.md"><img class="course-symbol" src="../resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""><br>A4<br>串成流程</a></th><td><strong>能不能時間到就自己做？</strong><br>先試跑一次，再改成每週日。傳出去之前，先停下來等你。<br>做完有：每週日晚上收到下週清單。</td></tr>
 </tbody>
 </table>
 
-**建議照順序做，** 後一站會用到前一站的清單。四站的練習加起來大約 2 小時。加上 Stage 0–3、閱讀，和換成自己的事再做一次，大約 2 週。
+建議**照順序做**，後一站會用到前一站的清單。四站的練習加起來大約 2 小時。加上 Stage 0–3、閱讀，和換成自己的事再做一次，大約 2 週。
 
 ## 🚪 進入條件
 
@@ -37,7 +37,7 @@
 - **先讀過 [Stage 0–3](../stages/00-foundations.md)**　平常就在用 AI 助手，也可以直接試 [A1](../tracks/personal/A1-read-messages.md)。
 - **不想連帳號也沒關係**　每一站都有貼文字的做法。練習用的訊息和行程都是編的。
 
-<a id="learn-from-source"></a><a id="起步你應該從哪一層進來"></a><a id="給日常使用者的層級建議"></a><a id="-按工作選四扇門"></a><a id="tier-2--cli-agent願意學命令列的進階使用者"></a><a id="-寫草稿查行事曆改檔案各用什麼工具"></a><a id="-你的助手設定在哪裡"></a><a id="product-settings"></a><a id="必修閱讀"></a><a id="-必修閱讀"></a><a id="-精選-projects"></a><a id="-精選-projects-與學習資源"></a><a id="-帳號費用與常見問題"></a><a id="可以建的流程按使用頻率"></a>
+<a id="起步你應該從哪一層進來"></a><a id="給日常使用者的層級建議"></a><a id="-按工作選四扇門"></a><a id="tier-2--cli-agent願意學命令列的進階使用者"></a><a id="-寫草稿查行事曆改檔案各用什麼工具"></a><a id="-你的助手設定在哪裡"></a><a id="product-settings"></a><a id="必修閱讀"></a><a id="-必修閱讀"></a><a id="-精選-projects"></a><a id="-精選-projects-與學習資源"></a><a id="-帳號費用與常見問題"></a><a id="可以建的流程按使用頻率"></a>
 ## 🗺 找設定，或換一個助手
 
 [個人助手的查閱頁](../resources/personal-assistant-reference.md)收著這些，用到再看就好。

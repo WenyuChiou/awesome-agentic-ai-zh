@@ -30,10 +30,10 @@ Button names change. Check the official help.
 <thead><tr><th scope="col">Assistant</th><th scope="col">View and change permissions</th><th scope="col">Add and delete Skills</th><th scope="col">View and stop schedules</th><th scope="col">View and delete memories</th></tr></thead>
 <tbody>
 <tr><td><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="absmiddle" /></picture> ChatGPT</td><td><a href="https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt">A2 permissions</a></td><td><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">A3 Skills</a> (Business, Enterprise or Edu)</td><td><a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt">A4 schedules</a></td><td><a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt">Stage 3 memory</a></td></tr>
-<tr><td><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="absmiddle" /></picture> OpenAI dots</td><td><a href="https://learn.chatgpt.com/docs/dots/controls">A2 permissions</a></td><td>No Skills help page found. Paste the checklist instead</td><td><a href="https://learn.chatgpt.com/docs/dots/tasks-and-memory">A4 schedules</a></td><td><a href="https://learn.chatgpt.com/docs/dots/tasks-and-memory">Stage 3 memory</a></td></tr>
+<tr><td><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="absmiddle" /></picture> OpenAI dots</td><td><a href="https://learn.chatgpt.com/docs/dots/controls">A2 permissions</a></td><td>No Skills help page found. Paste your steps instead</td><td><a href="https://learn.chatgpt.com/docs/dots/tasks-and-memory">A4 schedules</a></td><td><a href="https://learn.chatgpt.com/docs/dots/tasks-and-memory">Stage 3 memory</a></td></tr>
 <tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="absmiddle" /> Claude, Claude Duet</td><td><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">A2 permissions</a></td><td><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">A3 Skills</a> (free plan too)</td><td><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">A4 schedules</a> (paid plans)</td><td><a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Stage 3 memory</a></td></tr>
 <tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="absmiddle" /> Gemini</td><td><a href="https://support.google.com/gemini/answer/19051148">A2 permissions</a></td><td><a href="https://support.google.com/gemini/answer/17094296">A3 Skills</a></td><td><a href="https://support.google.com/gemini/answer/16316416">A4 schedules</a></td><td><a href="https://support.google.com/gemini/answer/16598625">Stage 3 memory</a></td></tr>
-<tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt='' width="24" height="24" align="absmiddle" /> Meta Muse</td><td><a href="https://www.meta.com/help/superintelligence/1385290430137537/">A2 permissions</a></td><td>No Skills help page found. Paste the checklist instead</td><td><a href="https://www.meta.com/help/superintelligence/1484325780075655/">A4 schedules</a></td><td><a href="https://www.meta.com/help/superintelligence/995796179982326/">Stage 3 memory</a></td></tr>
+<tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt='' width="24" height="24" align="absmiddle" /> Meta Muse</td><td><a href="https://www.meta.com/help/superintelligence/1385290430137537/">A2 permissions</a></td><td>No Skills help page found. Paste your steps instead</td><td><a href="https://www.meta.com/help/superintelligence/1484325780075655/">A4 schedules</a></td><td><a href="https://www.meta.com/help/superintelligence/995796179982326/">Stage 3 memory</a></td></tr>
 <tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt='' width="24" height="24" align="absmiddle" /> Grok Bot</td><td><a href="https://docs.grok.com/grok-bot/security/approvals-and-auto-review">A2 permissions</a></td><td><a href="https://docs.grok.com/grok-bot/skills-routines-and-automations">A3 Skills</a></td><td><a href="https://docs.grok.com/grok-bot/skills-routines-and-automations">A4 schedules</a></td><td><a href="https://docs.grok.com/grok-bot/bots">Stage 3 memory</a></td></tr>
 </tbody>
 </table>
@@ -100,9 +100,9 @@ Optional · [QwenPaw](https://github.com/agentscope-ai/QwenPaw) ⭐⭐⭐ (Apach
 <details markdown="1">
 <summary>🔐 Accounts, data, permissions, and cost</summary>
 
-- Whether an App/Connector appears depends on the **plan, region, and workspace**, device, and administrator settings. A missing feature does not mean you did something wrong.
+- Whether a connector (also called an app) shows up depends on your **plan, region** and device. On a work or school account, the administrator may also have to turn it on. If you don’t see it, that doesn’t mean you did something wrong.
 - Before connecting, ask: what can it read, what does it send to which service, can it write back, and how do I revoke access?
-- Search and drafting are usually lower-impact. Sending mail, changing a calendar, deleting files, or purchasing is a write action and must keep an Approval Gate plus human confirmation.
+- If a search or a draft goes wrong, you can try again. Sending email, changing a calendar, deleting files and buying things are often hard to undo. These must always **wait for your OK**.
 - Free quotas, subscriptions, and API prices change. Check the current plan shown by the product instead of relying on a fixed price in this guide.
 - If you are unsure whether you may upload something, do not upload it. Publicly readable does not mean you have permission to give someone else's content to a third-party service for processing.
 
@@ -135,9 +135,9 @@ Low-risk workflows you can add slowly:
 
 Common problems:
 
-- The answer invents missing facts: make the job smaller and say, “If it is unknown, put it under Needs confirmation.”
+- The answer invents missing facts: make the job smaller and say, “If you don’t know, write ‘to confirm’.”
 - A connector cannot find data: check the permissions in the original service, then whether your plan includes this feature. With a company account, ask the administrator.
-- Not sure which tool to use, or none of them is available where you live? Start A1 with a chat app you can open. For A2–A4, follow the manual steps at each stop.
+- Not sure which tool to use, or none of them is available where you live? Start A1 with a chat app you can open. For A2–A4, follow the manual steps at each station.
 
 </details>
 
@@ -151,9 +151,10 @@ Common problems:
 Ask me one question
 about this line.
 Wait for my answer.
-Quote the line. What
-did I get right?
-What lacks support?
+Then quote the line
+and tell me what
+I got right and
+what lacks support.
 ```
 
 The line says the prompts work with different assistants. It doesn’t promise the same answer from each.

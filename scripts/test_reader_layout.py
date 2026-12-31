@@ -335,8 +335,12 @@ def test_core_terms_are_a_table_on_github_and_a_list_on_the_site(stem: str, suff
     table = terms.split('<div class="reader-core-terms', 1)[1].split("</div>", 1)[0]
     # On GitHub, `nowrap` keeps a short group name such as 動手前 on one line.
     grouped = not stem.startswith("tracks/personal/")
-    group_head = r'<th scope="col" nowrap>[^<]+</th>' if grouped else ""
-    assert re.search(rf'<tr>{group_head}(?:<th scope="col">[^<]+</th>){{3}}</tr>', table)
+    head = (
+        r'<th scope="col" nowrap>[^<]+</th>(?:<th scope="col">[^<]+</th>){3}' if grouped
+        # Without widths, a phone squeezes the plain-words column to two or three characters a line.
+        else r'<th scope="col">[^<]+</th>(?:<th scope="col" width="32%">[^<]+</th>){2}'
+    )
+    assert re.search(rf"<tr>{head}</tr>", table)
     rows = []
     for group, size in zip(re.findall(r"<tbody>(.*?)</tbody>", table, re.S), TERM_LISTS[stem], strict=True):
         assert grouped == (f'<th scope="rowgroup" rowspan="{size}" align="center" valign="middle" nowrap>' in group)

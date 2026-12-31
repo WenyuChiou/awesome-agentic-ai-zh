@@ -47,7 +47,7 @@ A1 的助手建議週五早上，可是它沒看過你的行事曆。這一站�
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<thead><tr><th scope="col">核心詞</th><th scope="col" width="32%">白話說法</th><th scope="col" width="32%">這次怎麼用</th></tr></thead>
 <tbody>
 <tr><td><strong>連接器（Connector）</strong></td><td>讓助手看到你其他 App 裡的資料。</td><td>連上 Google 日曆，不用自己貼。ChatGPT 叫它 App 或 Plugin。</td></tr>
 <tr><td><strong>權限（Permission）</strong></td><td>你准它看什麼、改什麼。</td><td>這次只要看，不用改。</td></tr>

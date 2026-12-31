@@ -47,7 +47,7 @@ Do you want it to check your calendar by itself? Connect it again, as you did in
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
+<thead><tr><th scope="col">Core term</th><th scope="col" width="32%">In plain words</th><th scope="col" width="32%">Here</th></tr></thead>
 <tbody>
 <tr><td><strong>Schedule</strong></td><td>It starts by itself at the time you set.</td><td>Do one test run, then change it to every Sunday night.</td></tr>
 <tr><td><strong>Workflow</strong></td><td>A few steps done in order. Each step uses the result of the one before.</td><td>Check the calendar, sort messages, write drafts, wait for you.</td></tr>
@@ -72,9 +72,9 @@ Read only the one for your assistant. It takes about five minutes. First, find o
 <a id="sunday-try"></a>
 ### Exercise 1: Do one test run first
 
-If you set it for every Sunday right away, you may wait days to find out whether it works. Try one run today first.
+If you start with every Sunday, you may wait days to see if it works. Try it once today first.
 
-**① Tell your assistant.** Change “___” to a time one or two hours from now. ChatGPT’s free plan doesn’t let you choose an exact time, so write “tonight” instead of “today at ___”.
+**① Tell your assistant.** Change “___” to a time one or two hours from now. You can’t pick a time on ChatGPT’s free plan, so write “tonight” instead. If it can’t schedule, set a phone alarm instead.
 
 ```text
 Please set up
@@ -144,7 +144,7 @@ If it says it can’t open your calendar, that’s a good answer too. It’s bet
 <a id="sunday-messages"></a>
 ### Exercise 2: Three more messages come in
 
-It’s Sunday night. You have your list, and three more messages on your phone. Assistants usually can’t see your texts or chat apps like WhatsApp, so you paste the messages in yourself.
+Back to the week with the dentist. It’s Sunday night, January 10. Your list is ready, plus three more messages. Assistants usually can’t see your texts or chat apps like WhatsApp, so you paste the messages in yourself.
 
 **① Start a new chat, then copy and paste all of this.** Your events are in there too, so it works without a connected calendar.
 
@@ -170,10 +170,10 @@ Three more
 messages came in.
 
 [Dentist] January 10
-Fri, Jan 15
-at 2:30 p.m. is OK.
+We can do Fri, Jan 15,
+2:30 p.m.
 Please reply
-to confirm.
+to book it.
 
 [Kai] January 10
 Friday's client
@@ -191,7 +191,7 @@ to this number.
 
 Please check these
 against my calendar
-and update the list.
+and make a list.
 If anything clashes,
 ask me first.
 For each item
@@ -304,7 +304,7 @@ If an app has an “Always ask” setting, turn it on in the app’s permissions
 <details markdown="1">
 <summary>Nothing happened, the time was off, or the list was out of date?</summary>
 
-- **Nothing happened when the time came.** Check that it’s in your list of schedules and isn’t paused. Then check that your phone allows notifications from the app.
+- **Nothing happened when the time came.** Check that it’s in your list of schedules and isn’t paused. Then check that your phone allows notifications from the app. If the schedule runs on your computer, the computer must stay on and awake.
 - **Gemini says it can’t set a schedule.** The help page says you have to turn on History first.
 - **The time was off.** Some assistants get ready early. Gemini writes its answer within the hour before the set time, so it may miss a last-minute change to your calendar.
 - **It can’t see your calendar.** You took away its access in A2, so you need to connect it again.
@@ -353,7 +353,7 @@ For permissions, schedules and deleting memory in other assistants, see [where t
 ## ✅ Track A completion check
 
 - [ ] I can see it in my list of schedules, or I’ve set a phone alarm for every Sunday.
-- [ ] I got it at least once when the time came.
+- [ ] The list or reminder reached me at least once when the time came.
 - [ ] When the presentation moved, I saw that it clashed with the dentist at 2:30 p.m. I didn’t just say yes.
 - [ ] The unknown number asked for my calendar, and the assistant didn’t send it.
 - [ ] I know how to pause a schedule and disconnect my calendar. I’ve deleted the practice events too.

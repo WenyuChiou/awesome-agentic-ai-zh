@@ -47,7 +47,7 @@
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
+<thead><tr><th scope="col">核心词</th><th scope="col" width="32%">白话说法</th><th scope="col" width="32%">这次怎么用</th></tr></thead>
 <tbody>
 <tr><td><strong>定时任务（Schedule）</strong></td><td>时间到了就自己开始。</td><td>先试跑一次，再改成每周日晚上。</td></tr>
 <tr><td><strong>工作流程（Workflow）</strong></td><td>几个步骤照顺序做，前一步做完，下一步接着用。</td><td>看日历、整理消息、写草稿、等你看。</td></tr>
@@ -62,7 +62,7 @@
 看你用的那一家就好，大概五分钟。先找到怎么暂停和删除。
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> **Gemini**　<a href="https://support.google.com/gemini/answer/16316416?hl=zh-Hans">定时操作</a>（简中）
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude**　<a href="https://support.claude.com/en/articles/13854387">定时任务</a>（要付费套餐）
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude**　<a href="https://support.claude.com/en/articles/13854387">Cowork 的定时任务</a>（要付费套餐）
 - <picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle" /></picture> **ChatGPT**　<a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt">定时任务</a>
 
 ## 🛠 动手练习
@@ -74,7 +74,7 @@
 
 一开始就设成每周日，得等好几天才知道有没有设对。先排今天跑一次。
 
-**① 跟助手说。** 把“＿”换成一两个小时后的时间。ChatGPT 免费版不能选几点，可以改写“今天晚上”。
+**① 跟助手说。** 把“＿”换成一两个小时后的时间。ChatGPT 免费版不能选几点，可以改写“今天晚上”。它说不能定时的话，就改用手机闹钟，设一个今天的。
 
 ```text
 请设一个定时任务，
@@ -130,7 +130,7 @@
 <a id="sunday-messages"></a>
 ### 练习 2：又来了三条消息
 
-星期日晚上，清单来了，手机里也多了三条消息。短信和微信这类消息，助手通常看不到，要自己贴。
+回到牙医那一周。1/10 星期日晚上，清单来了，手机里也多了三条消息。短信和微信这类消息，助手通常看不到，要自己贴。
 
 **① 开一个新对话，整段粘贴。** 日程也写在里面，没连日历一样能做。
 
@@ -163,7 +163,7 @@
 发到这个号码。
 
 请跟日历对一次，
-更新清单。
+整理成清单。
 撞上的先问我。
 要回复的先写草稿，
 等我看过再说。
@@ -260,7 +260,7 @@ ChatGPT 免费版改写“每周日晚上”就好。没连日历，就把练习
 <details markdown="1">
 <summary>时间到了没反应、时间不准，或内容是旧的？</summary>
 
-- **时间到了没反应**　先看定时任务清单有没有这一条、是不是暂停了，再看手机有没有开通知。
+- **时间到了没反应**　先看定时任务清单有没有这一条、是不是暂停了，再看手机有没有开通知。设在电脑上跑的定时任务，电脑要开着，不能进入睡眠。
 - **Gemini 说不能设**　说明里写，要先打开对话记录才能用定时任务。
 - **时间不准**　有些助手会提早准备。Gemini 会在时间到之前的一小时内先写好，刚改的日程可能没算进去。
 - **看不到日历**　A2 收回权限以后，要再连一次。

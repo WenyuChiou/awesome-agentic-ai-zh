@@ -1345,7 +1345,7 @@ def test_everyday_user_finds_settings_and_chooses_the_next_stop_by_task(locale: 
     assert f"](../../resources/{page.name}#product-settings)" in _track_a(2, locale).read_text(encoding="utf-8")
     rows = re.findall(r"<tr><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td></tr>", settings)
     assert len(rows) == 6 and settings.count('<th scope="col">') == 5
-    no_skill_page = {"zh-TW": "先貼步驟清單", "en": "Paste the checklist instead", "zh-Hans": "先贴步骤清单"}[locale]
+    no_skill_page = {"zh-TW": "先貼步驟清單", "en": "Paste your steps instead", "zh-Hans": "先贴步骤清单"}[locale]
     for _name, permissions, skills, schedules, memory in rows:
         for cell in (permissions, schedules, memory):
             assert re.match(r'<a href="https://[^"]+">', cell), cell
@@ -1628,9 +1628,9 @@ def test_introduced_personal_agent_chinese_sentences_stay_within_sixty_visible_c
 def test_everyday_user_teaches_permission_and_local_cloud_boundaries(locale: str) -> None:
     text = PAGES["everyday-user"][locale].read_text(encoding="utf-8")
     required = {
-        "zh-TW": ("方案、地區、公司或學校的工作區（workspace）", "寫入動作", "人工確認"),
-        "en": ("plan, region, and workspace", "write action", "human confirmation"),
-        "zh-Hans": ("方案、地区、公司或学校的工作区（workspace）", "写入动作", "人工确认"),
+        "zh-TW": ("方案、地區", "管理員有沒有開", "寄信、改行事曆、刪檔案、買東西", "一定要設成**等你按同意**"),
+        "en": ("plan, region", "administrator", "Sending email, changing a calendar, deleting files and buying things", "must always **wait for your OK**"),
+        "zh-Hans": ("套餐、地区", "管理员有没有开", "发邮件、改日历、删文件、买东西", "一定要设成**等你点同意**"),
     }[locale]
     for token in required:
         assert token.casefold() in text.casefold(), (locale, token)
@@ -1684,6 +1684,12 @@ def test_everyday_user_drops_stale_rankings_counts_times_and_high_risk_starters(
         text = page.read_text(encoding="utf-8")
         assert not any(token.casefold() in text.casefold() for token in forbidden)
         assert not re.search(r"★\s*[\d,.]+[kKmM]?\+?", text)
+    # A1–A4 say how long the exercises take, as the other tracks do. Nothing else is allowed back.
+    durations = {"30 分鐘", "30 minutes", "半小時", "half an hour"}
+    for page in (_track_a(number, locale) for number in (1, 2, 3, 4) for locale in ("zh-TW", "en", "zh-Hans")):
+        text = page.read_text(encoding="utf-8")
+        assert not any(token.casefold() in text.casefold() for token in forbidden if token not in durations), page
+        assert not re.search(r"★\s*[\d,.]+[kKmM]?\+?", text), page
 
 
 @pytest.mark.parametrize("role", PAGES)

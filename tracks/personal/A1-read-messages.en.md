@@ -33,7 +33,7 @@ All four stations on Track A deal with the same week. Here, you start by copying
 
 ## 🚪 Entry requirements
 
-Finish Stages 0–3 first. You need a phone or a computer, and an AI assistant you can chat with.
+Finish [Stages 0–3](../../stages/00-foundations.en.md) first. You need a phone or a computer, and an AI assistant you can chat with.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
@@ -67,7 +67,7 @@ If your free plan doesn’t have a feature, you can still do every station by pa
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
+<thead><tr><th scope="col">Core term</th><th scope="col" width="32%">In plain words</th><th scope="col" width="32%">Here</th></tr></thead>
 <tbody>
 <tr><td><strong>Personal Agent</strong></td><td>An AI assistant that can see your calendar and do things on its own at a set time.</td><td>Start with chat. Each later station adds one thing.</td></tr>
 <tr><td><strong>Action Item</strong></td><td>One thing to do, and the day it’s due.</td><td>Find them in the five messages.</td></tr>
@@ -387,4 +387,4 @@ Already picked an assistant? You can skip this table for now. Stars are this cou
 - [ ] After Rain’s new message, I checked what changed in the list. “Reply to Rain” is still there.
 - [ ] I’ve saved the list as a note called “Next week list”.
 
-The dentist needs an answer by Monday. Thursday or Friday? You’d have to open your calendar and check each time yourself. [In A2, you’ll ask the assistant to look](./A2-check-calendar.en.md), then take back its access.
+The dentist needs an answer by Monday. Thursday or Friday? You’d have to open your calendar and check each slot yourself. [In A2, you’ll ask the assistant to look](./A2-check-calendar.en.md), then take back its access.

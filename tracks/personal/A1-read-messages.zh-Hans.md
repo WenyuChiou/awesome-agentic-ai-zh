@@ -33,7 +33,7 @@
 
 ## 🚪 进入条件
 
-做完 Stage 0–3，准备一部手机或一台电脑，还有一个能聊天的 AI 助手。
+做完 [Stage 0–3](../../stages/00-foundations.zh-Hans.md)，准备一部手机或一台电脑，还有一个能聊天的 AI 助手。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
@@ -67,7 +67,7 @@
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
+<thead><tr><th scope="col">核心词</th><th scope="col" width="32%">白话说法</th><th scope="col" width="32%">这次怎么用</th></tr></thead>
 <tbody>
 <tr><td><strong>个人助手（Personal Agent）</strong></td><td>能看你的日历，时间到就自己做事的 AI 助手。</td><td>先从聊天开始，后面一站加一样。</td></tr>
 <tr><td><strong>待办事项（Action Item）</strong></td><td>要做的一件事，加上哪天以前做完。</td><td>从五条消息里找出来。</td></tr>

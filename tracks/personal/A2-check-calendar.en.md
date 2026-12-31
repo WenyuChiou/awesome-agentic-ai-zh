@@ -47,7 +47,7 @@ For Exercises 2 and 3, you need Google Calendar and an assistant that can connec
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
+<thead><tr><th scope="col">Core term</th><th scope="col" width="32%">In plain words</th><th scope="col" width="32%">Here</th></tr></thead>
 <tbody>
 <tr><td><strong>Connector</strong></td><td>Lets the assistant see information in your other apps.</td><td>Connect Google Calendar, so you don’t have to paste. ChatGPT calls it an app or a plugin.</td></tr>
 <tr><td><strong>Permission</strong></td><td>What you allow it to see and change.</td><td>This time it only needs to look, not change anything.</td></tr>
@@ -226,7 +226,7 @@ Work and school calendars often include the names of coworkers and clients. Ask 
 ## 🙋 Need help?
 
 <details markdown="1">
-<summary>Can’t find the button, no events showing, or times hours off?</summary>
+<summary>Can’t find the button, no events showing, or the times are hours off?</summary>
 
 - **You can’t find Connectors.** Update the app first, or sign in from a browser on a computer. Still not there? Your account may not have it yet. Pasting your schedule, as in Exercise 1, works fine.
 - **It says it can’t see any events.** Check that the practice events are in 2027. Also check that they’re in the same Google account.

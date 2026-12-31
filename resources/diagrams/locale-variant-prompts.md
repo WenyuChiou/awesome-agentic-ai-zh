@@ -134,6 +134,8 @@ verification 混成同一件事。箭頭表示每次 action 會依序接受檢�
 
 ## 2026-09-13：Stage 7.5 進階選擇圖
 
+2026-12-31 已從教材移除，圖檔可以從 Git 歷史找回。以下保留當時的製作紀錄。
+
 以 Codex 內建圖片生成工具建立 `advanced-agentic-decision-map.{png,en.png,zh-Hans.png}`。
 工具未提供可驗證的引擎版本，因此紀錄不宣稱特定 Image 型號。三語使用同一個
 `1672×941` 構圖：上方是已重現的失敗，中間四張平行概念卡，底部是五個只有出現
@@ -408,6 +410,8 @@ PNG 僅進行無損 IDAT 重壓縮，驗證解壓後掃描列位元組完全相�
 
 
 ### 真實 Commit 截圖（同批追加）
+
+2026-12-31 已移除 `github-commit-example*` 和 `github-issue-example*`，教材只留 PR 這一組。以下保留當時的製作紀錄。
 
 `github-commit-example.png`、`.en.png`、`.zh-Hans.png` 使用 PR #343 的合併 Commit `2956dc0b4960f6fecf5d3ab00f8b89bacc886e18`。2026-10-29 重新用 Chromium 擷取本專案公開頁面，改成直接圈選欄位的紅框與編號；新增 `github-pr-example*`（PR #343）與 `github-issue-example*`（Issue #314）各三語。九張圖用同一份 `github-screenshot-guides.json` 保存來源 URL、取景、框的位置、編號與三語標註；採 HTML/CSS 疊加標記後截圖，未用生成式工具重製 GitHub 介面。2026-12-23 把 `github-pr-example*` 的 ③ 改成和其他標記一樣大，移到 ② 右邊，用紅線接到 `main`；截圖內容沒有改。
 

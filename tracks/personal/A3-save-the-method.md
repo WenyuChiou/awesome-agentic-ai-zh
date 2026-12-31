@@ -44,7 +44,7 @@
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<thead><tr><th scope="col">核心詞</th><th scope="col" width="32%">白話說法</th><th scope="col" width="32%">這次怎麼用</th></tr></thead>
 <tbody>
 <tr><td><strong>技能（Skill）</strong></td><td>寫好一次，下次照著做的說明。</td><td>把「整理下週」的五個步驟存起來。</td></tr>
 <tr><td><strong>語氣範例（Style Example）</strong></td><td>你以前寫過的句子。</td><td>給它看兩則舊訊息，只學怎麼說話。</td></tr>
@@ -255,7 +255,7 @@ next-week
 
 **③ 開兩個新對話，各試一次。** 這兩次就是**測試案例**，一次該用到，一次不該用到。用筆記的話，這一步可以跳過。
 
-第一次，把練習 2 那批新訊息整段再貼一次，**這次不貼做法**。它應該自己分成三段。
+第一次，把練習 2 那批新訊息整段再貼一次，**這次不貼做法**。它應該自己分成三段，段名跟你寫的一樣，也附上草稿。
 
 第二次，問一件不相干的事。
 

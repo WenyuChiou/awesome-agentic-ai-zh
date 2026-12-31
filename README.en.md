@@ -74,10 +74,10 @@ Start with Stages 0–3, skip what you know, [pick a task by role](#choose-an-ex
 
 <a id="track-a-use-an-existing-agent"></a><a id="-track-a-use-an-ai-agent-directly"></a>
 ### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Track A: Use a personal agent
-A **personal agent** is a ready-made helper like Meta Muse or <a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a>. ChatGPT works too. Use a phone or browser. [See the four stations first](branches/for-everyday-users.en.md).
+Too many messages this week? A **personal agent** like Meta Muse or <a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a> can sort them, then do it every Sunday. ChatGPT works too. [See the four stations](branches/for-everyday-users.en.md).
 
 <details class="readme-fold" markdown="1">
-<summary>See stops A1–A4</summary>
+<summary>See stations A1–A4</summary>
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A chapters">
 <table align="center">

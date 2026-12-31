@@ -127,7 +127,7 @@
  },
  "week-calendar": {
   "zh-TW": {"title": "跟行事曆對一次，就看出來了", "sub": "牙醫給的兩個時間，擺進那兩天看看", "days": [["週四", "1/14"], ["週五", "1/15"]], "tooth": "洗牙", "pick": "接小孩", "brief": ["客戶簡報", "10:00–11:30"], "ask": ["來得及嗎？還不知道", "缺兩件事：洗牙要多久、<br>診所到學校要走多久"], "clash": ["撞到了", "同一個時間<br>有兩件事"], "free": ["行事曆是空的", "可以問牙醫兩點以後<br>有沒有空檔"]},
-  "en": {"title": "Check the calendar and it shows", "sub": "The dentist's two times, placed on those two days", "days": [["Thu", "Jan 14"], ["Fri", "Jan 15"]], "tooth": "Dentist", "pick": "Pick up", "brief": ["Client talk", "10:00–11:30"], "ask": ["Enough time? Not known yet", "Two things are missing: how long the<br>cleaning takes, and the trip to school"], "clash": ["A clash", "Two things at<br>the same time"], "free": ["Nothing planned", "Ask the dentist about<br>any time after 2 pm"]},
+  "en": {"title": "Check the calendar and it shows", "sub": "The dentist's two times, placed on those two days", "days": [["Thu", "Jan 14"], ["Fri", "Jan 15"]], "tooth": "Dentist", "pick": "Pick up", "brief": ["Presentation", "10:00–11:30"], "ask": ["Enough time? Not known yet", "Two things are missing: how long the<br>cleaning takes, and the trip to school"], "clash": ["A clash", "Two things at<br>the same time"], "free": ["Nothing planned", "Ask the dentist about<br>any time after 2 pm"]},
   "zh-Hans": {"title": "跟日历对一次，就看出来了", "sub": "牙医给的两个时间，放进那两天看看", "days": [["周四", "1/14"], ["周五", "1/15"]], "tooth": "洗牙", "pick": "接孩子", "brief": ["客户汇报", "10:00–11:30"], "ask": ["来得及吗？还不知道", "缺两件事：洗牙要多久、<br>诊所到学校要走多久"], "clash": ["撞上了", "同一个时间<br>有两件事"], "free": ["日历是空的", "可以问牙医两点以后<br>有没有空位"]}
  },
  "week-skill": {

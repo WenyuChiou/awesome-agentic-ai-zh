@@ -20,16 +20,16 @@
 ## 🛠 四站怎么走
 
 <table align="center">
-<thead><tr><th scope="col">这一站</th><th scope="col">你会做什么</th><th scope="col">做完拿到什么</th></tr></thead>
+<thead><tr><th scope="col">这一站</th><th scope="col">你会做什么，拿到什么</th></tr></thead>
 <tbody>
-<tr><th scope="row" align="center"><a id="reminder-practice"></a><a id="-第一个练习把虚构消息变成可核对的提醒"></a><a id="a1--朋友没说几点助手会自己猜吗"></a><a id="a1--客户问了哪两件事"></a><a href="../tracks/personal/A1-read-messages.zh-Hans.md"><img class="course-symbol" src="../resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""><br>A1<br>交代事情</a></th><td><strong>这周好多消息，先看哪个？</strong><br>把五条消息贴给助手，整理出日期和待办。没写的，标“待确认”。</td><td>一张下周清单</td></tr>
-<tr><th scope="row" align="center"><a id="agent-permissions"></a><a id="-个人-agent先说明目标与边界"></a><a id="-个人-agent先交代目标与边界"></a><a id="个人-agent先说明目标与边界"></a><a id="个人-agent先交代目标与边界"></a><a id="a2--它想看我的日历要按允许吗"></a><a id="a2--我有空就能答应吗"></a><a id="每次都要自己查日历吗"></a><a href="../tracks/personal/A2-check-calendar.zh-Hans.md"><img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""><br>A2<br>连接与权限</a></th><td><strong>那天有空吗？</strong><br>跟日历对一次，找出撞上的时间。再练习把权限收回来。</td><td>会查日历的助手，<br>也知道怎么收回</td></tr>
-<tr><th scope="row" align="center"><a id="make-a-skill"></a><a id="a3--每次约饭都要从头讲一遍吗"></a><a id="a3--怎么回才像我"></a><a id="翻两封以前寄过的信"></a><a id="下周又有客户想改期呢"></a><a id="换个情况这份说明还管用吗"></a><a id="想把这个做法存下来"></a><a href="../tracks/personal/A3-save-the-method.zh-Hans.md"><img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""><br>A3<br>做成 Skill</a></th><td><strong>每周都要重讲一次吗？</strong><br>用自己的语气回牙医，再把做法写下来，换一周试试看。</td><td>一份能重复用的做法</td></tr>
-<tr><th scope="row" align="center"><a id="build-a-workflow"></a><a id="a4--约一次聚餐怎么从头接到尾"></a><a id="a4--客户答应了就能改吗"></a><a id="your-own-workflow"></a><a id="还有哪些事可以交给助手"></a><a href="../tracks/personal/A4-every-sunday.zh-Hans.md"><img class="course-symbol" src="../resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""><br>A4<br>串成流程</a></th><td><strong>能不能时间到就自己做？</strong><br>先试跑一次，再改成每周日。发出去之前，先停下来等你。</td><td>每周日晚上<br>收到下周清单</td></tr>
+<tr><th scope="row" align="center"><a id="reminder-practice"></a><a id="-第一个练习把虚构消息变成可核对的提醒"></a><a id="a1--朋友没说几点助手会自己猜吗"></a><a id="a1--客户问了哪两件事"></a><a href="../tracks/personal/A1-read-messages.zh-Hans.md"><img class="course-symbol" src="../resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""><br>A1<br>交代事情</a></th><td><strong>这周好多消息，先看哪个？</strong><br>把五条消息贴给助手，整理出日期和待办。没写的，标“待确认”。<br>做完有：一张下周清单。</td></tr>
+<tr><th scope="row" align="center"><a id="agent-permissions"></a><a id="-个人-agent先说明目标与边界"></a><a id="-个人-agent先交代目标与边界"></a><a id="个人-agent先说明目标与边界"></a><a id="个人-agent先交代目标与边界"></a><a id="a2--它想看我的日历要按允许吗"></a><a id="a2--我有空就能答应吗"></a><a id="每次都要自己查日历吗"></a><a href="../tracks/personal/A2-check-calendar.zh-Hans.md"><img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""><br>A2<br>连接与权限</a></th><td><strong>那天有空吗？</strong><br>跟日历对一次，找出撞上的时间。再练习把权限收回来。<br>做完有：会查日历的助手，也知道怎么收回。</td></tr>
+<tr><th scope="row" align="center"><a id="make-a-skill"></a><a id="learn-from-source"></a><a id="a3--每次约饭都要从头讲一遍吗"></a><a id="a3--怎么回才像我"></a><a id="翻两封以前寄过的信"></a><a id="下周又有客户想改期呢"></a><a id="换个情况这份说明还管用吗"></a><a id="想把这个做法存下来"></a><a href="../tracks/personal/A3-save-the-method.zh-Hans.md"><img class="course-symbol" src="../resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""><br>A3<br>做成 Skill</a></th><td><strong>每周都要重讲一次吗？</strong><br>用自己的语气回牙医，再把做法写下来，换一周试试看。<br>做完有：一份能重复用的做法。</td></tr>
+<tr><th scope="row" align="center"><a id="build-a-workflow"></a><a id="a4--约一次聚餐怎么从头接到尾"></a><a id="a4--客户答应了就能改吗"></a><a id="your-own-workflow"></a><a id="还有哪些事可以交给助手"></a><a href="../tracks/personal/A4-every-sunday.zh-Hans.md"><img class="course-symbol" src="../resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""><br>A4<br>串成流程</a></th><td><strong>能不能时间到就自己做？</strong><br>先试跑一次，再改成每周日。发出去之前，先停下来等你。<br>做完有：每周日晚上收到下周清单。</td></tr>
 </tbody>
 </table>
 
-**建议照顺序做，** 后一站会用到前一站的清单。四站的练习加起来大约 2 小时。加上 Stage 0–3、阅读，和换成自己的事再做一次，大约 2 周。
+建议**照顺序做**，后一站会用到前一站的清单。四站的练习加起来大约 2 小时。加上 Stage 0–3、阅读，和换成自己的事再做一次，大约 2 周。
 
 ## 🚪 进入条件
 
@@ -37,7 +37,7 @@
 - **先读过 [Stage 0–3](../stages/00-foundations.zh-Hans.md)**　平常就在用 AI 助手，也可以直接试 [A1](../tracks/personal/A1-read-messages.zh-Hans.md)。
 - **不想连账号也没关系**　每一站都有贴文字的做法。练习用的消息和日程都是编的。
 
-<a id="learn-from-source"></a><a id="起步你应该从哪一层进入"></a><a id="起步你应该从哪一层进来"></a><a id="给日常用户的层级建议"></a><a id="-按工作选四扇门"></a><a id="tier-2--cli-agent愿意学命令行的进阶用户"></a><a id="-写草稿查日历改文件分别用什么工具"></a><a id="-写草稿查日历改文件各用什么工具"></a><a id="-你的助手设置在哪里"></a><a id="product-settings"></a><a id="必修阅读"></a><a id="-必读"></a><a id="-精选-projects"></a><a id="-精选-projects-与学习资源"></a><a id="-账号费用与常见问题"></a><a id="可以建的流程按使用频率"></a>
+<a id="起步你应该从哪一层进入"></a><a id="起步你应该从哪一层进来"></a><a id="给日常用户的层级建议"></a><a id="-按工作选四扇门"></a><a id="tier-2--cli-agent愿意学命令行的进阶用户"></a><a id="-写草稿查日历改文件分别用什么工具"></a><a id="-写草稿查日历改文件各用什么工具"></a><a id="-你的助手设置在哪里"></a><a id="product-settings"></a><a id="必修阅读"></a><a id="-必读"></a><a id="-精选-projects"></a><a id="-精选-projects-与学习资源"></a><a id="-账号费用与常见问题"></a><a id="可以建的流程按使用频率"></a>
 ## 🗺 找设置，或换一个助手
 
 [个人助手的查阅页](../resources/personal-assistant-reference.zh-Hans.md)收着这些，用到再看就好。

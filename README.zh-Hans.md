@@ -75,7 +75,7 @@
 
 <a id="track-a使用现成的-agent"></a><a id="track-a直接使用-ai-agent"></a><a id="-路线-a直接用-ai-agent"></a>
 ### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> 路线 A：用 Personal Agent
-**Personal Agent** 是现成的个人助手，例如 Meta Muse、<a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a>。用 ChatGPT 这类聊天 App 也能练。手机或网页就能做，不用学终端。[先看四站怎么走](branches/for-everyday-users.zh-Hans.md)。
+牙医要改时间，学校有校外活动，电费又快到期，全挤在同一周。路线 A 从这些消息练起：先请助手排成下周清单，最后让它每周日晚上自己开始整理。这种现成的助手叫 **Personal Agent**，例如 Meta Muse、<a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a>，用 ChatGPT 这类聊天 App 也能练。手机或网页就能做，不用写程序。[先看四站怎么走](branches/for-everyday-users.zh-Hans.md)。
 
 <details class="readme-fold" markdown="1">
 <summary>看 A1–A4 各站学什么</summary>
