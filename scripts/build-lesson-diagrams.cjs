@@ -26,7 +26,7 @@ const T = {
   rose: { line: "#c77d70", ink: "#963f36", paper: "#fbede7" },
   blue: { line: "#0668ff", ink: "#07559e", paper: "#f3f8ff" }, green: { line: "#00965a", ink: "#00693f", paper: "#f0faf5" },
   orange: { line: "#ff8500", ink: "#984605", paper: "#fff8ef" }, purple: { line: "#5820bd", ink: "#4216a8", paper: "#f8f6ff" },
-  red: { line: "#e5264b", ink: "#a8132f", paper: "#fff5f6" }, grey: { line: "#626b79", ink: "#33435c", paper: "#f7f9fc" },
+  red: { line: "#e5264b", ink: "#a8132f", paper: "#fff5f6" }, teal: { line: "#0097a7", ink: "#00626e", paper: "#effafb" }, grey: { line: "#626b79", ink: "#33435c", paper: "#f7f9fc" },
 };
 const NAVY = "#0b1138", TEXT = "#33435c";
 const course = {};
@@ -483,16 +483,16 @@ const layouts = {
     b.line(`M${x[4] + s} ${top}H995Q1009 ${top} 1009 ${top + 14}V333Q1009 347 995 347H${x[1] + 14}Q${x[1]} 347 ${x[1]} 361V${low - s - 11}`, "orange");
     b.pill(706, 347, t.from, "orange", { w: t.fromWidth, h: 32, size: 20.5 });
   },
-  // Five roles leave one start point, each with a first exercise. They have no order.
+  // Six roles leave one start point, each with a first exercise. They have no order.
   "branch-decision-tree": (b, t) => {
-    const w = 188, top = 266, h = 306, x = [0, 1, 2, 3, 4].map(i => 26 + w / 2 + i * 201.25), tones = ["blue", "green", "red", "purple", "orange"];
-    b.station(522, 168, "you", "grey", { size: 92, art: .86 });
-    x.forEach((at, i) => {
-      const from = 522 + (i - 2) * 15, y = i % 4 ? 242 : 230, turn = i < 2 ? 14 : -14;
-      b.line(i === 2 ? `M${at} 215V${top - 12}` : `M${from} 215V${y - 10}Q${from} ${y} ${from - Math.sign(turn) * 10} ${y}H${at + turn}Q${at} ${y} ${at} ${y + 10}V${top - 12}`, tones[i]);
-      b.plain(at - w / 2, top, w, h, tones[i], { r: 22 }); b.icon(["researcher", "developer", "teacher", "knowledge-worker", "everyday-users"][i], at, top + 76, 116);
-      b.words.push(`<div style="left:${at - w / 2 + 6}px;top:${top + 140}px;width:${w - 12}px;height:62px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:${t.nameSize}px;line-height:1.2;font-weight:700;color:${T[tones[i]].ink}"><span>${t.roles[i][0]}</span></div>`);
-      b.text(at, top + 212, w - 14, t.roles[i][1], { size: t.taskSize });
+    const w = 287, h = 184, x = [136, 434, 732], y = [134, 390], mid = 354, you = 68;
+    const tones = ["blue", "green", "teal", "red", "purple", "orange"], art = ["researcher", "developer", "reading", "teacher", "knowledge-worker", "everyday-users"];
+    b.station(you, mid, "you", "grey", { size: 86, art: .86 });
+    b.line(`M${you + 45} ${mid}H${x[2] + w / 2}`, "grey", { head: false });
+    t.roles.forEach(([name, task], i) => {
+      const left = x[i % 3], top = y[Math.floor(i / 3)], at = left + w / 2;
+      b.line(i < 3 ? `M${at} ${mid}V${top + h + 12}` : `M${at} ${mid}V${top - 12}`, tones[i]);
+      b.card(left, top, w, h, art[i], tones[i], name, task, { art: 92, big: t.nameSize, small: t.taskSize, r: 22 });
     });
   },
   // Five steps on one line. Papers can go missing in the first, claims can fail in the fourth.

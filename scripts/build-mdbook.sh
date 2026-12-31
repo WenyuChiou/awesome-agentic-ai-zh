@@ -66,6 +66,7 @@ cat > "$SRC_DIR/SUMMARY.md" <<'EOF'
 
 - [研究人員](branches/for-researcher.md)
 - [開發者](branches/for-developer.md)
+- [學生](branches/for-student.md)
 - [教師](branches/for-teacher.md)
 - [知識工作者](branches/for-knowledge-worker.md)
 

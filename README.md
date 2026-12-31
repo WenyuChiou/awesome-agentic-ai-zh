@@ -181,17 +181,18 @@
 
 <a id="依你的身分繼續走"></a>
 ### 依工作或日常需要挑練習
-![你想先試哪件事？五種角色各有一個練習，挑一個就好，不用等到最後一章。](resources/diagrams/branch-decision-tree.svg)
+![你想先試哪件事？六種角色各有一個練習，挑一個就好，不用等到最後一章。](resources/diagrams/branch-decision-tree.svg)
 
 <details class="readme-fold" markdown="1">
-<summary>看五個練習，挑一個開始</summary>
+<summary>看六個練習，挑一個開始</summary>
 
-<div class="reader-route-table" role="region" tabindex="0" aria-label="五種角色的練習">
+<div class="reader-route-table" role="region" tabindex="0" aria-label="六種角色的練習">
 <table align="center">
 <thead><tr><th scope="col" width="31%">角色</th><th scope="col">第一個練習，做完檢查什麼？</th></tr></thead>
 <tbody>
 <tr><td>研究人員</td><td><a href="branches/for-researcher.md#-這條路幫你做什麼">核對文獻回顧裡的一個數字</a><br>原文的數字代表什麼？</td></tr>
 <tr><td>開發者</td><td><a href="branches/for-developer.md#first-exercise">改一句專案說明</a><br>只改了那一句嗎？</td></tr>
+<tr><td>學生、自學的人</td><td><a href="branches/for-student.md#first-exercise">準備一題小考</a><br>不看課本，講得出來嗎？</td></tr>
 <tr><td>教師</td><td><a href="branches/for-teacher.md#first-exercise">設計 15 分鐘的影子實驗</a><br>科學解釋正確嗎？</td></tr>
 <tr><td nowrap>知識工作者</td><td><a href="branches/for-knowledge-worker.md#first-exercise">從會議紀錄列出待辦事項</a><br>誰負責？何時完成？</td></tr>
 <tr><td>日常使用者</td><td><a href="tracks/personal/A1-read-messages.md">整理下週的訊息</a><br>也能設一個每週提醒（A4）</td></tr>
