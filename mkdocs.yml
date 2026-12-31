@@ -106,7 +106,12 @@ plugins:
             書本版: Book (Traditional Chinese)
             共用基礎: Foundations
             路線 A — 用 Personal Agent: Track A — Use a personal agent
-            A1–A4 — 交代、連接、Skill、流程: A1–A4 — Hand over, connect, Skill, workflow
+            路線 A 怎麼走: Track A at a glance
+            A1 — 整理訊息: A1 — Sort it out
+            A2 — 看行事曆: A2 — See your calendar
+            A3 — 存成 Skill: A3 — Save the method
+            A4 — 時間到就做: A4 — Run on time
+            各家個人助手的設定（查閱）: Settings in each assistant (look-up)
             路線 B — 用 Coding Agent: Track B — Use a coding agent
             B1 — 想清楚: B1 — Plan it
             B4 — 串流程: B4 — Build a workflow
@@ -168,7 +173,12 @@ plugins:
             書本版: 书本版（繁体中文）
             共用基礎: 共用基础
             路線 A — 用 Personal Agent: 路线 A — 用 Personal Agent
-            A1–A4 — 交代、連接、Skill、流程: A1–A4 — 交代、连接、Skill、流程
+            路線 A 怎麼走: 路线 A 怎么走
+            A1 — 整理訊息: A1 — 整理消息
+            A2 — 看行事曆: A2 — 看日历
+            A3 — 存成 Skill: A3 — 存成 Skill
+            A4 — 時間到就做: A4 — 时间到就做
+            各家個人助手的設定（查閱）: 各家个人助手的设置（查阅）
             路線 B — 用 Coding Agent: 路线 B — 用 Coding Agent
             B1 — 想清楚: B1 — 想清楚
             B4 — 串流程: B4 — 串流程
@@ -274,7 +284,12 @@ nav:
       - Stage 2 — 提示詞設計: stages/02-prompt-engineering.md
       - Stage 3 — 工具、連接、技能與記憶: stages/tools-and-skills.md
   - 路線 A — 用 Personal Agent:
-      - A1–A4 — 交代、連接、Skill、流程: branches/for-everyday-users.md
+      - 路線 A 怎麼走: branches/for-everyday-users.md
+      - A1 — 整理訊息: tracks/personal/A1-read-messages.md
+      - A2 — 看行事曆: tracks/personal/A2-check-calendar.md
+      - A3 — 存成 Skill: tracks/personal/A3-save-the-method.md
+      - A4 — 時間到就做: tracks/personal/A4-every-sunday.md
+      - 各家個人助手的設定（查閱）: resources/personal-assistant-reference.md
   - 路線 B — 用 Coding Agent:
       - B1 — 想清楚: tracks/cli/A1-cli-intro.md
       - B2 — 守規則: tracks/cli/A2-cli-workflow.md

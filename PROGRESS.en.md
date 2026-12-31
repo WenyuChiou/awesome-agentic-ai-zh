@@ -6,7 +6,7 @@ Start with the shared foundation, then choose one track. Choose **Track A** to h
 
 **How to use this checklist**
 
-1. New to AI agents? Start with [Stage 0](stages/00-foundations.en.md). To try an app right away, [read a client email](branches/for-everyday-users.en.md#reminder-practice).
+1. New to AI agents? Start with [Stage 0](stages/00-foundations.en.md). To try an app right away, [sort a week of messages](tracks/personal/A1-read-messages.en.md).
 2. Read the chapter’s **learning goals** and prerequisites, then try the first exercise.
 3. Copy this list into your notes or fork the project on GitHub. After each **self-check**, tick the box in your copy. **This is your own record. You don’t need to submit it.**
 
@@ -33,10 +33,10 @@ You can work through all four chapters on a phone. Try the code examples if you 
 <a id="track-a--use-an-ai-agent-directly"></a>
 ## Track A · Use a personal agent
 
-- [ ] I can [spot both client questions](branches/for-everyday-users.en.md#reminder-practice) and name the missing facts. (A1)
-- [ ] I know [what calendar access I need](branches/for-everyday-users.en.md#agent-permissions) and where to check fees. (A2)
-- [ ] I can [write a Skill](branches/for-everyday-users.en.md#make-a-skill) that borrows my tone without copying old prices. (A3)
-- [ ] I [recheck the time after the reply](branches/for-everyday-users.en.md#build-a-workflow) and keep the booking if there’s a conflict. (A4)
+- [ ] I can [turn a pile of messages into one list](tracks/personal/A1-read-messages.en.md) and mark what’s “to confirm”. (A1)
+- [ ] I can [check my calendar for clashes](tracks/personal/A2-check-calendar.en.md) and take the access back. (A2)
+- [ ] I can [save the method as a Skill](tracks/personal/A3-save-the-method.en.md) and reuse it on another week. (A3)
+- [ ] I [set a schedule or alarm for every Sunday](tracks/personal/A4-every-sunday.en.md) and know how to pause it. (A4)
 
 Once you finish A1, you can [try the quote project](CAPSTONE.en.md#track-a-project). You can skip the terminal lessons.
 

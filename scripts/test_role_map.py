@@ -72,7 +72,7 @@ def test_role_fallbacks_are_budgeted_and_counted_as_references():
 
 
 @pytest.mark.parametrize(('locale', 'term'), [
-    ('zh-TW', '改期信'), ('zh-Hans', '改期邮件'), ('en', 'rescheduling email'),
+    ('zh-TW', '下週清單'), ('zh-Hans', '下周清单'), ('en', 'list for next week'),
 ])
 def test_everyday_role_starts_with_the_same_request_as_a1(locale, term):
     source = json.loads((ROOT / 'scripts/lesson-diagrams.json').read_text(encoding='utf-8'))

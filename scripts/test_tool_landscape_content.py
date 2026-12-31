@@ -29,10 +29,11 @@ RUN_VERSIONS = {
     "en": ("Local version", "Cloud version"),
     "zh-Hans": ("本地版", "云端版"),
 }
-PARADIGM_IMAGES = {
-    "zh-TW": "diagrams/agent-tool-axes.png",
-    "en": "diagrams/agent-tool-axes.en.png",
-    "zh-Hans": "diagrams/agent-tool-axes.zh-Hans.png",
+# Four familiar tools, placed on the three questions the table has just explained.
+PARADIGM_EXAMPLE = {
+    "zh-TW": "舉個例子。你可以用 OpenCode 或 Pi 改檔，透過 OpenRouter",
+    "en": "Here’s an example. OpenCode or Pi can edit files. You can route requests through OpenRouter",
+    "zh-Hans": "举个例子。你可以用 OpenCode 或 Pi 改文件，通过 OpenRouter",
 }
 
 
@@ -169,8 +170,7 @@ def test_paradigms_keep_core_terms_required_reading_subagents_and_resources_visi
     assert required in visible
     assert resources in visible
     assert "## 🤝 Subagent" in visible
-    assert PARADIGM_IMAGES[locale] in visible
-    assert (ROOT / "resources" / PARADIGM_IMAGES[locale]).is_file()
+    assert PARADIGM_EXAMPLE[locale] in visible
     for term in ("**Identity", "**Surface", "**Deployment", "**Coding Agent", "**Router", "**Local Runtime", "**Agent Framework"):
         assert term in visible
     assert _rowspans(visible) == [5, 2, 2, 3]
@@ -220,9 +220,9 @@ def test_paradigms_trilingual_identities_urls_and_freshness_match() -> None:
 
 
 @pytest.mark.parametrize("locale", PARADIGM_PAGES)
-def test_tool_guide_defines_axes_before_diagram(locale):
+def test_tool_guide_defines_axes_before_the_example(locale):
     text = _text(PARADIGM_PAGES[locale])
-    before, after = text.split(PARADIGM_IMAGES[locale], 1)
+    before, after = text.split(PARADIGM_EXAMPLE[locale], 1)
     for term in ("Identity", "Surface", "Deployment"):
         assert f"**{term}" in before
     assert "https://docs.ollama.com/cloud" in after

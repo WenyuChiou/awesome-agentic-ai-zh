@@ -278,7 +278,7 @@ description: >-
 
 - **复制文件有点麻烦**　可以改用 [Git 记下每一版](shopping-list-lab.zh-Hans.md#save-point)。
 - **想做一个分享前检查的 Skill**　看 [GitHub 选做练习](github-lab.zh-Hans.md#share-check)。
-- **想让助手用我的语气写消息**　看[路线 A 的 A3](../../branches/for-everyday-users.zh-Hans.md#learn-from-source)。<a id="style-practice"></a>
+- **想让助手用我的语气写消息**　看[路线 A 的 A3](../personal/A3-save-the-method.zh-Hans.md#skill-tone)。<a id="style-practice"></a>
 - **规则写了，它还是不听**　到 [B、C 共用](../../stages/harness-and-loop.zh-Hans.md#harness)，加一道每次都会跑的检查。
 
 ## 📖 想多懂一点？这些都免费

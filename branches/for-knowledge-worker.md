@@ -22,9 +22,9 @@
 
 | 你想做的事 | 走哪一條 | 從這裡開始 |
 |:---|:---|:---|
-| 整理會議紀錄、信件和週報 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
-| 連上行事曆或雲端硬碟 | **路線 A** | [A2 連接與權限](./for-everyday-users.md#agent-permissions) |
-| 每週都做的事，串成一套流程 | **路線 A** | [A3 做成 Skill](./for-everyday-users.md#make-a-skill)，再到 [A4 串成流程](./for-everyday-users.md#build-a-workflow) |
+| 整理會議紀錄、信件和週報 | **路線 A** | [A1 交代事情](../tracks/personal/A1-read-messages.md) |
+| 連上行事曆或雲端硬碟 | **路線 A** | [A2 連接與權限](../tracks/personal/A2-check-calendar.md) |
+| 每週都做的事，串成一套流程 | **路線 A** | [A3 做成 Skill](../tracks/personal/A3-save-the-method.md)，再到 [A4 串成流程](../tracks/personal/A4-every-sunday.md) |
 | 一次改很多份檔案，或改小工具 | **路線 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.md) |
 | 做一個同事也能用的工具 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md) |
 
@@ -245,11 +245,11 @@
 - [ ] 我查過資料能不能用，也知道怎麼讓助手在改動資料前先等人核准。
 - [ ] 我知道這次要用哪個工具，也知道哪些可以先不裝。
 
-**想用手機接著練嗎？** 會議沒提到期限，改期信也沒寫費用。你可以到 [A1](./for-everyday-users.md#reminder-practice) 練習找出還要確認的事。想一次核對多封信，可以試試[用助手比價](../CAPSTONE.md#track-a-project)。
+**想用手機接著練嗎？** 會議沒提到期限，朋友約吃飯也常忘了說時間。你可以到 [A1](../tracks/personal/A1-read-messages.md) 練習找出還要確認的事。想一次核對多封信，可以試試[用助手比價](../CAPSTONE.md#track-a-project)。
 
 **下一站，挑一個。**
 
-- 每週會議都要整理一次：把步驟[做成 Skill](./for-everyday-users.md#make-a-skill)。
-- 想從信件一路做到行事曆：先做 A3，再看 [A4 串成流程](./for-everyday-users.md#build-a-workflow)。寄出前會先停下來問你。
+- 每週會議都要整理一次：把步驟[做成 Skill](../tracks/personal/A3-save-the-method.md)。
+- 想讓它每週自己開始：先做 A3，再看 [A4 串成流程](../tracks/personal/A4-every-sunday.md)。寄出前會先停下來問你。
 - 想接公司的資料：先問[五個問題](../stages/05-claude-code-ecosystem.md#before-you-connect)。要自己動手接，得先做完路線 B 的 B1–B2，再到 [B3](../stages/05-claude-code-ecosystem.md) 練只讀的連接。
 - 想做成同事也能用的工具：走路線 C，從 [C1](../stages/03-tool-use-and-hello-agent.md) 開始。

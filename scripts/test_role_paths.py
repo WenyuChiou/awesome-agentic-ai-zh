@@ -33,11 +33,17 @@ PAGES = {
         "en": ROOT / "branches/for-knowledge-worker.en.md",
         "zh-Hans": ROOT / "branches/for-knowledge-worker.zh-Hans.md",
     },
+    # Track A keeps its settings, plans and full resource table on one look-up page.
     "everyday-user": {
-        "zh-TW": ROOT / "branches/for-everyday-users.md",
-        "en": ROOT / "branches/for-everyday-users.en.md",
-        "zh-Hans": ROOT / "branches/for-everyday-users.zh-Hans.md",
+        "zh-TW": ROOT / "resources/personal-assistant-reference.md",
+        "en": ROOT / "resources/personal-assistant-reference.en.md",
+        "zh-Hans": ROOT / "resources/personal-assistant-reference.zh-Hans.md",
     },
+}
+TRACK_A_ENTRY = {
+    "zh-TW": ROOT / "branches/for-everyday-users.md",
+    "en": ROOT / "branches/for-everyday-users.en.md",
+    "zh-Hans": ROOT / "branches/for-everyday-users.zh-Hans.md",
 }
 
 CORE_TERMS = {
@@ -82,13 +88,13 @@ CORE_TERMS = {
         "Workflow Automation",
         "Approval Gate",
     ),
-    "everyday-user": (
-        "Personal Agent",
-        "Approval Gate",
-        "Prompt Injection",
-        "Trigger",
-    ),
 }
+TRACK_A_TERMS = (
+    ("Personal Agent", "Action Item", "Output Format", "Source"),
+    ("Connector", "Permission", "Approval Gate", "Revoke"),
+    ("Skill", "Style Example", "Description", "Test Case"),
+    ("Schedule", "Workflow", "Run History", "Prompt Injection"),
+)
 
 RESOURCE_PAIRS = {
     "researcher": (
@@ -209,7 +215,7 @@ DETAIL_COUNTS = {
     "developer": 3,
     "teacher": 5,
     "knowledge-worker": 3,
-    "everyday-user": 6,
+    "everyday-user": 3,
 }
 
 RESEARCHER_REQUIRED_READING_URLS = (
@@ -293,17 +299,22 @@ PI_NO_BUILT_IN_SANDBOX = {
     "zh-Hans": "没有内置 sandbox，需自行隔离",
 }
 
+TRACK_A_PAGES = ("A1-read-messages", "A2-check-calendar", "A3-save-the-method", "A4-every-sunday")
+# Old addresses of the four stops. They now land on the matching row of the entry page.
 TRACK_A_STOPS = ("reminder-practice", "agent-permissions", "make-a-skill", "build-a-workflow")
+
+
+def _track_a(number: int, locale: str) -> Path:
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    return ROOT / f"tracks/personal/{TRACK_A_PAGES[number - 1]}{suffix}.md"
+
 
 VISIBLE_LANDMARKS = {
     "researcher": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 📚", "## 📖", "## ⭐", "## ✅"),
     "developer": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 📚", "## 📖", "## ⭐", "## ✅"),
     "teacher": ("## 📌", "## 🎯", "## 🧩", "## 🛡", "## 🛠", "## 📚", "## ⭐", "## ✅"),
     "knowledge-worker": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 📚", "## 📖", "## ⭐", "## ✅"),
-    "everyday-user": (
-        "## 📌", "## 🎯", "## 🧩", "## 🛠", *(f'id="{stop}"' for stop in TRACK_A_STOPS),
-        'id="product-settings"', "## 📖", "## ⭐", "## ✅",
-    ),
+    "everyday-user": ('id="product-settings"', "## 🗺", "## 📖", "## ⭐", "## 🙋"),
 }
 
 RESOURCE_STATUS = {
@@ -583,12 +594,17 @@ FRESHNESS = {
         "max_age_days=90 -->"
     ),
     "everyday-user": (
-        "<!-- freshness: canonical=branches/for-everyday-users.md; "
+        "<!-- freshness: canonical=resources/personal-assistant-reference.md; "
         "verified_on=2026-12-22; "
         "scope=chat-apps,connectors,privacy,project-status; "
         "max_age_days=90 -->"
     ),
 }
+
+ENTRY_FRESHNESS = (
+    "<!-- freshness: canonical=branches/for-everyday-users.md; "
+    "verified_on=2026-12-31; scope=route-overview; max_age_days=90 -->"
+)
 
 LEGACY_ANCHORS = {
     "researcher": {
@@ -856,19 +872,12 @@ def test_visible_path_is_progressive_and_keeps_core_terms(role: str, locale: str
     landmarks = VISIBLE_LANDMARKS[role]
     positions = [visible.index(icon) for icon in landmarks]
     assert positions == sorted(positions)
-    terms = visible.split("## 🧩", 1)[1].split("\n## ", 1)[0]
-    if role == "everyday-user":
-        assert terms.count('scope="col"') == 2
-        assert re.findall(r'scope="rowgroup" rowspan="(\d+)"', terms) == ["1", "2", "1"]
-    for term in CORE_TERMS[role]:
+    terms = visible.split("## 🧩", 1)[1].split("\n## ", 1)[0] if role in CORE_TERMS else ""
+    for term in CORE_TERMS.get(role, ()):
         # English pages use a plain slash, Chinese pages the full-width one.
         term = term.replace("／", "/") if locale == "en" else term
         cell = rf"<td><strong>(?:[\u4e00-\u9fff]+（{re.escape(term)}）|{re.escape(term)})</strong>"
-        if role == "everyday-user":
-            # A single text column keeps definitions legible on GitHub mobile.
-            assert re.search(cell + r"<br>[^<]+</td>", terms), term
-        else:
-            assert f"**{term}" in terms or re.search(cell + "</td>", terms), term
+        assert f"**{term}" in terms or re.search(cell + "</td>", terms), term
     for url in VISIBLE_STARTING_URLS[role]:
         assert url in visible
     assert visible.count("⭐⭐⭐⭐⭐") == VISIBLE_FIVE_STAR_COUNTS[role]
@@ -1056,54 +1065,91 @@ def test_knowledge_worker_page_drops_stale_counts_unsafe_defaults_and_archived_f
         assert not re.search(r"★\s*[\d,.]+[kKmM]?\+?", text)
 
 
+@pytest.mark.parametrize("number", (1, 2, 3, 4))
+@pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
+def test_each_track_a_stop_teaches_four_terms_before_the_first_prompt(number: int, locale: str) -> None:
+    visible = _without_details(_track_a(number, locale).read_text(encoding="utf-8"))
+    order = ("## 📌", "## 🚪", "## 🧩", "## 📚", "## 🛠", "## 🌱", "## 🙋", "## 📖", "## 🎯", "## ✅")
+    positions = [visible.index(icon) for icon in order]
+    assert positions == sorted(positions)
+    terms = visible.split("## 🧩", 1)[1].split("\n## ", 1)[0]
+    found = re.findall(r"<tr><td><strong>([^<]+)</strong></td><td>[^<]+</td><td>.+?</td></tr>", terms)
+    assert [re.sub(r".*（(.+)）", r"\1", name) for name in found] == list(TRACK_A_TERMS[number - 1])
+    assert visible.index("## 🧩") < visible.index("```text")
+    # One official page for each of the three assistants most readers have.
+    reading = visible.split("## 📚", 1)[1].split("\n## ", 1)[0]
+    assert [name for name in ("Gemini", "Claude", "ChatGPT") if f"**{name}" in reading] == ["Gemini", "Claude", "ChatGPT"]
+
+
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
 def test_everyday_user_first_exercise_is_copyable_grounded_and_does_not_act(locale: str) -> None:
-    exercise = _between(PAGES["everyday-user"][locale], "reminder-practice", "agent-permissions")
+    page = _track_a(1, locale)
+    paste, ask = re.findall(r"```text\n(.+?)\n```", _between(page, "week-paste", "week-format"), re.S)
+    layout, = re.findall(r"```text\n(.+?)\n```", _between(page, "week-format", "week-update"), re.S)
     # Copyable examples wrap at phrase boundaries on narrow screens.
-    prompt = " ".join(re.search(r"```text\n(.+?)\n```", exercise, re.S)[1].split())
-    fictional, *rules = {
-        "zh-TW": ("虛構", "只用原文裡的事實", "不要猜", "不要替我傳送", "週五", "1 月 8 日",
-                  "從下午三點改到兩點", "另外付費嗎", "還需要確認"),
-        "en": ("fictional", "Use only facts in the email", "Do not guess or send anything",
-               "Friday", "January 8", "from 3 p.m. to 2 p.m.", "a fee?", "still need to check"),
-        "zh-Hans": ("虚构", "只用原文里的事实", "不要猜", "不要替我发送", "周五", "1 月 8 日",
-                    "从下午三点改到两点", "另外付费吗", "还需要确认"),
+    layout = " ".join(layout.split())
+    made_up, today, unsure, rules = {
+        "zh-TW": ("編的", "今天是 1 月 8 日（五）", "你怎麼知道", ("待確認", "先不要幫我選時間")),
+        "en": ("made up", "Today is Friday, January 8.", "How do you know", ('write "to confirm"', "don't choose a time for me yet")),
+        "zh-Hans": ("编的", "今天是 1 月 8 日（五）", "你怎么知道", ("待确认", "先不要帮我选时间")),
     }[locale]
-    suffix = "" if locale == "zh-TW" else f".{locale}"
-    assert f"../stages/00-foundations{suffix}.md" in exercise
-    assert f"../stages/01-llm-basics{suffix}.md#" in exercise
-    # The meeting mentioned in the A3 example must be in A2's input.
-    schedule = _between(PAGES["everyday-user"][locale], "agent-permissions", "make-a-skill")
-    supplied = re.search(r"```text\n(.+?)\n```", schedule, re.S)[1]
-    assert {"zh-TW": "有會", "zh-Hans": "有会", "en": "meeting"}[locale] in supplied
-    assert f"**{fictional}**" in exercise
-    for token in rules:
-        assert token.casefold() in prompt.casefold(), (locale, token)
-    # The client asks about 2 p.m. A1 must not supply A2's alternative or its fee ruling.
-    assert not re.search(r"13:00|1 p\.m|一點|一点|免費|免费|no fee", prompt, re.I)
+    text = _without_details(page.read_text(encoding="utf-8"))
+    assert text.index(made_up) < text.index(paste)
+    assert today in " ".join(paste.split())
+    assert len(re.findall(r"^[【\[]", paste, re.M)) == 5
+    # The first prompt asks for nothing special, so the reader sees what the assistant guesses.
+    assert unsure in ask and not any(rule in " ".join(paste.split()) for rule in rules)
+    for rule in rules:
+        assert rule in layout, (locale, rule)
+    # Real messages go in only after the private parts are gone.
+    own = text.split('id="week-yours"', 1)[1]
+    assert own.index("- ") < own.index("```text")
+
+
+@pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
+def test_the_same_week_runs_through_all_four_stops(locale: str) -> None:
+    prompts = [
+        " ".join("\n".join(re.findall(r"```text\n(.+?)\n```", _track_a(n, locale).read_text(encoding="utf-8"), re.S)).split())
+        for n in (1, 2, 3, 4)
+    ]
+    dentist, meeting = {
+        "zh-TW": ("牙醫", "客戶簡報"), "en": ("dentist", "client presentation"), "zh-Hans": ("牙医", "客户汇报"),
+    }[locale]
+    assert all(dentist in prompt.lower() for prompt in prompts)
+    # A1 never says the learner is busy on Friday morning. A2's calendar does.
+    assert meeting not in prompts[0].lower()
+    assert all(meeting in prompt.lower() for prompt in prompts[1:])
+    # The Sunday run reads the calendar and stops. It never sends or changes anything.
+    sunday = " ".join(re.search(r"```text\n(.+?)\n```", _between(_track_a(4, locale), "sunday-weekly", "sunday-yours"), re.S)[1].split())
+    for rule in {
+        "zh-TW": ("每週日", "不要寄出任何訊息", "也不要改行事曆"),
+        "en": ("every Sunday", "Don't send any messages.", "Don't change my calendar."),
+        "zh-Hans": ("每周日", "不要发出任何消息", "也不要改日历"),
+    }[locale]:
+        assert rule in sunday, (locale, rule)
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
 def test_app_task_stands_alone_and_b1_plans_before_it_builds(locale: str) -> None:
-    page = PAGES["everyday-user"][locale]
+    page = TRACK_A_ENTRY[locale]
     text = _without_details(page.read_text(encoding="utf-8"))
     suffix = "" if locale == "zh-TW" else f".{locale}"
     cli = ROOT / f"tracks/cli/A1-cli-intro{suffix}.md"
     visible = _without_details(cli.read_text(encoding="utf-8"))
-    goals = text.split("## 📌", 1)[1].split("## 🎯", 1)[0]
-    assert re.findall(r"\]\(#([\w-]+)\)", goals) == list(TRACK_A_STOPS)
-    assert all(text.count(f'id="{stop}"') == 1 for stop in TRACK_A_STOPS)
-    stops = list(re.finditer(r'^<a id="(' + "|".join(TRACK_A_STOPS) + r')"></a>$', text, re.M))
-    assert [match[1] for match in stops] == list(TRACK_A_STOPS)
-    for i, match in enumerate(stops, start=1):
-        body = text[match.end():].split("\n## ", 2)
-        assert body[1].startswith(f"A{i} · ") and "```text" in body[1]
-        assert ("Yi-an" if locale == "en" else "以安") in body[1]
-    skill = _between(page, "make-a-skill", "build-a-workflow")
-    assert f"](../stages/tools-and-skills{suffix}.md#step-card)" in skill
-    assert "reply-like-me/SKILL.md" in skill
+    stops = text.split("## 🛠", 1)[1].split("\n## ", 1)[0]
+    rows = re.findall(r'<tr><th scope="row" align="center">(.*?)</th><td><strong>(.*?)</strong>', stops)
+    assert len(rows) == 4
+    for i, (cell, question) in enumerate(rows, start=1):
+        target = _track_a(i, locale)
+        assert f'<a id="{TRACK_A_STOPS[i - 1]}"></a>' in cell
+        assert f'<a href="../tracks/personal/{target.name}">' in cell and f"<br>A{i}<br>" in cell
+        # The table asks the question that the page then answers.
+        assert target.read_text(encoding="utf-8").splitlines()[0] == f"# A{i} — {question}"
+    skill = _track_a(3, locale).read_text(encoding="utf-8")
+    assert "reply-like-me" in skill
     assert f"](../tracks/cli/{cli.name})" in text.split("## ✅", 1)[1]
-    assert "tracks/cli" not in text.split("## 🛠", 1)[1].split("## 📖", 1)[0]
+    for i in (1, 2, 3, 4):
+        assert "tracks/cli" not in _track_a(i, locale).read_text(encoding="utf-8").split("## ✅", 1)[0]
 
     intro = visible.split("## 📌", 1)[0]
     assert "```text" not in intro
@@ -1148,31 +1194,34 @@ def test_app_task_stands_alone_and_b1_plans_before_it_builds(locale: str) -> Non
 def test_app_learner_can_practice_and_return_without_a_cli(locale: str) -> None:
     page = PAGES["everyday-user"][locale]
     suffix = "" if locale == "zh-TW" else f".{locale}"
-    personal = _personal_agent_section(locale)
-    _, example, after = re.split(r"```(?:text)?\n", personal, maxsplit=2)
-    slot = r"(\d\d:\d\d)–(\d\d:\d\d)"
-    mine, instructor = re.findall(slot, example)
-    shared = re.search(slot, after).groups()
-    assert shared == (max(mine[0], instructor[0]), min(mine[1], instructor[1]))
-    assert shared == ("13:00", "14:00")
-    follow_up = _between(page, "build-a-workflow", "your-own-workflow")
-    meeting, proposed, left = re.findall(slot, follow_up)
-    assert proposed == shared
-    assert meeting == ("13:30", shared[1])
-    assert left == (shared[0], meeting[0])
-    assert left[1] < shared[1]
+    slot = r"(\d{1,2}:\d\d)–(\d{1,2}:\d\d)"
+    # The Friday slot clashes in A2. In A4 the presentation moves, so the free time changes too.
+    calendar = re.search(r"```text\n(.+?)\n```", _between(_track_a(2, locale), "calendar-paste", "calendar-connect"), re.S)[1]
+    before = re.findall(slot, calendar)[-1]
+    update = re.search(r"```text\n(.+?)\n```", _between(_track_a(4, locale), "sunday-messages", "sunday-weekly"), re.S)[1]
+    *week, after = re.findall(slot, update)
+    assert week == re.findall(slot, calendar)
+    assert before == ("10:00", "11:30")
+    assert after == (("2:00", "3:30") if locale == "en" else ("14:00", "15:30"))
+    # Every stop still works for someone who only pastes text.
+    for number, anchor in ((2, "calendar-paste"), (3, "skill-write"), (4, "sunday-messages")):
+        assert f'<a id="{anchor}"></a>' in _track_a(number, locale).read_text(encoding="utf-8")
 
     lesson = page.read_text(encoding="utf-8").split('id="learn-from-source"', 1)[1]
-    lesson = lesson.split('id="product-settings"', 1)[0]
     assert "https://github.com/f/prompts.chat" in lesson
-    prompt, answer = lesson.split("```text", 2)[2].split("```", 1)
-    assert prompt.count("10:00") == 1
-    deadline = "by Friday" if locale == "en" else "星期五前"
-    good = re.search(r"[「“](.+?)[」”]", answer)[1]
-    assert deadline in prompt and deadline in good and "10:00" not in good
+    # The tone exercise shows two old messages. Only the way they sound may be reused.
+    plain, toned = (" ".join(block.split()) for block in re.findall(
+        r"```text\n(.+?)\n```", _between(_track_a(3, locale), "skill-tone", "skill-write"), re.S))
+    greeting, old_fact, only_tone, no_send = {
+        "zh-TW": ("您好，", "加班", "只學語氣", "不要寄出"),
+        "en": ("Hi there,", "work late", "Copy only the way I write.", "Don't send it."),
+        "zh-Hans": ("您好，", "加班", "只学语气", "不要发出"),
+    }[locale]
+    assert toned.count(greeting) == 2 and old_fact in toned and old_fact not in plain
+    assert only_tone in toned and no_send in toned
     a2 = _without_details((ROOT / f"tracks/cli/A2-cli-workflow{suffix}.md").read_text(encoding="utf-8"))
     style = next(line for line in a2.splitlines() if 'id="style-practice"' in line)
-    assert f"](../../branches/{page.name}#learn-from-source)" in style
+    assert f"](../personal/A3-save-the-method{suffix}.md#skill-tone)" in style
     # The saved style needs an official page that says where to keep it.
     assert "https://learn.chatgpt.com/docs/personalize" in lesson
 
@@ -1293,16 +1342,19 @@ def test_everyday_user_finds_settings_and_chooses_the_next_stop_by_task(locale: 
     visible = _without_details(text)
     suffix = "" if locale == "zh-TW" else f".{locale}"
     settings = text.split('id="product-settings"', 1)[1].split("## 📖", 1)[0]
-    assert "](#product-settings)" in _between(page, "make-a-skill", "build-a-workflow")
+    assert f"](../../resources/{page.name}#product-settings)" in _track_a(2, locale).read_text(encoding="utf-8")
     rows = re.findall(r"<tr><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td></tr>", settings)
     assert len(rows) == 6 and settings.count('<th scope="col">') == 5
-    no_skill_page = {"zh-TW": "先貼步驟清單", "en": "Paste the checklist instead", "zh-Hans": "先贴步骤清单"}[locale]
+    no_skill_page = {"zh-TW": "先貼步驟清單", "en": "Paste your steps instead", "zh-Hans": "先贴步骤清单"}[locale]
     for _name, permissions, skills, schedules, memory in rows:
         for cell in (permissions, schedules, memory):
             assert re.match(r'<a href="https://[^"]+">', cell), cell
         assert '<a href="https://' in skills or no_skill_page in skills, skills
 
-    next_stop = visible.split("## ✅", 1)[1]
+    entry = _without_details(TRACK_A_ENTRY[locale].read_text(encoding="utf-8"))
+    for anchor in ("product-settings", "official-guides", "compare-assistants", "accounts-and-cost"):
+        assert f"](../resources/{page.name}#{anchor})" in entry and f'<a id="{anchor}"></a>' in text
+    next_stop = entry.split("## ✅", 1)[1]
     for target in (
         f"../stages/08-agent-interfaces{suffix}.md", f"../CAPSTONE{suffix}.md#track-a-project",
         f"./for-knowledge-worker{suffix}.md", f"../tracks/cli/A1-cli-intro{suffix}.md",
@@ -1311,7 +1363,8 @@ def test_everyday_user_finds_settings_and_chooses_the_next_stop_by_task(locale: 
         assert f"]({target})" in next_stop, target
     # Punctuation just inside ** next to a CJK letter outside leaves visible
     # asterisks in GitHub Markdown.
-    for line in visible.splitlines():
+    pages = [visible, entry, *(_without_details(_track_a(n, locale).read_text(encoding="utf-8")) for n in (1, 2, 3, 4))]
+    for line in "\n".join(pages).splitlines():
         for bold in re.finditer(r"\*\*([^*]+)\*\*", line):
             before, after = line[:bold.start()], line[bold.end():]
             assert not (re.search(r"[）」”。！？：，]$", bold[1]) and re.match(r"[\u4e00-\u9fff]", after)), line
@@ -1322,7 +1375,8 @@ def test_everyday_user_finds_settings_and_chooses_the_next_stop_by_task(locale: 
 
 
 def _personal_agent_section(locale: str) -> str:
-    return _between(PAGES["everyday-user"][locale], "agent-permissions", "make-a-skill")
+    """What a reader sees before and while connecting a calendar."""
+    return _between(_track_a(2, locale), "calendar-paste", "calendar-yours")
 
 
 def _resource_intro(locale: str) -> str:
@@ -1356,7 +1410,7 @@ def test_everyday_user_personal_agents_are_visible_products_with_scoped_verifica
     text = PAGES["everyday-user"][locale].read_text(encoding="utf-8")
     section = _personal_agent_section(locale)
     details = _personal_agent_details(locale)
-    gate = {"zh-TW": "**人工核准關卡**", "en": "**Approval Gate**", "zh-Hans": "**人工批准关卡**"}[locale]
+    gate = {"zh-TW": "**人工核准關卡", "en": "**Approval Gate**", "zh-Hans": "**人工批准关卡"}[locale]
     assert gate in section
     for term in ("2026-10-02 UTC", "2026-10-16 UTC"):
         assert term in _resource_intro(locale), (locale, term)
@@ -1378,14 +1432,15 @@ def test_everyday_user_personal_agents_are_visible_products_with_scoped_verifica
     assert FRESHNESS["everyday-user"] in text
     assert "2026-09-22" not in text
     assert "GraphBOT" not in text and "GraphBot" not in text
-    product, model, fictional, no_account = {
-        "zh-TW": ("Muse 是個人助手", "Muse Spark 是模型", "虛構", "**先不要連帳號。**"),
-        "en": ("Muse is the personal Agent", "Muse Spark is the model", "fictional", "**Don’t connect an account yet.**"),
-        "zh-Hans": ("Muse 是个人助手", "Muse Spark 是模型", "虚构", "**先不要连账号。**"),
+    product, model, made_up, no_account = {
+        "zh-TW": ("Muse 是個人助手", "Muse Spark 是模型", "編的", "練習 1 不用連帳號"),
+        "en": ("Muse is the personal Agent", "Muse Spark is the model", "made up", "Exercise 1 doesn’t need an account"),
+        "zh-Hans": ("Muse 是个人助手", "Muse Spark 是模型", "编的", "练习 1 不用连账号"),
     }[locale]
     assert product in details and model in details
-    assert fictional in visible.split("## 🎯", 1)[0]
-    assert section.index(no_account) < section.index("```text")
+    calendar = _without_details(_track_a(2, locale).read_text(encoding="utf-8"))
+    assert made_up in calendar.split("## 🛠", 1)[1].split("```text", 1)[0]
+    assert calendar.index(no_account) < calendar.index("```text")
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
@@ -1554,14 +1609,18 @@ def test_personal_agent_ratings_disclose_untested_comparisons_and_documented_tea
 @pytest.mark.parametrize("locale", ("zh-TW", "zh-Hans"))
 def test_introduced_personal_agent_chinese_sentences_stay_within_sixty_visible_characters(locale: str) -> None:
     text = PAGES["everyday-user"][locale].read_text(encoding="utf-8")
-    # Prompts in the section are copied, not read as prose.
-    section = re.sub(r"```text\n.*?\n```", "", _personal_agent_section(locale), flags=re.DOTALL)
-    prose = [section, _resource_intro(locale)]
+    # Prompts are copied, and quoted replies show what a model wrote. Neither is our prose.
+    lessons = [
+        re.sub(r"```text\n(?:.|\n)*?\n```|^> .*$", "", _without_details(_track_a(number, locale).read_text(encoding="utf-8")), flags=re.M)
+        for number in (1, 2, 3, 4)
+    ]
+    prose = [*lessons, _resource_intro(locale)]
     for url in PERSONAL_AGENT_RESOURCE_URLS:
         row = _row_for_url(text, url)
         prose.extend(re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row, re.DOTALL))
     for source in prose:
-        for sentence in _visible_chinese_sentences(source):
+        # Every table cell and list item is a block of its own.
+        for sentence in _visible_chinese_sentences(re.sub(r"</t[dh]>|\n(?=\s*(?:[-*]|\d+\.) )", "\n\n", source)):
             assert len(sentence) <= 60, (locale, len(sentence), sentence)
 
 
@@ -1569,9 +1628,9 @@ def test_introduced_personal_agent_chinese_sentences_stay_within_sixty_visible_c
 def test_everyday_user_teaches_permission_and_local_cloud_boundaries(locale: str) -> None:
     text = PAGES["everyday-user"][locale].read_text(encoding="utf-8")
     required = {
-        "zh-TW": ("方案、地區、公司或學校的工作區（workspace）", "寫入動作", "人工確認"),
-        "en": ("plan, region, and workspace", "write action", "human confirmation"),
-        "zh-Hans": ("方案、地区、公司或学校的工作区（workspace）", "写入动作", "人工确认"),
+        "zh-TW": ("方案、地區", "管理員有沒有開", "寄信、改行事曆、刪檔案、買東西", "一定要設成**等你按同意**"),
+        "en": ("plan, region", "administrator", "Sending email, changing a calendar, deleting files and buying things", "must always **wait for your OK**"),
+        "zh-Hans": ("套餐、地区", "管理员有没有开", "发邮件、改日历、删文件、买东西", "一定要设成**等你点同意**"),
     }[locale]
     for token in required:
         assert token.casefold() in text.casefold(), (locale, token)
@@ -1621,10 +1680,16 @@ def test_everyday_user_drops_stale_rankings_counts_times_and_high_risk_starters(
         "local medical / legal / financial",
         "本地医疗 / 法律 / 财务",
     )
-    for page in PAGES["everyday-user"].values():
+    for page in (*PAGES["everyday-user"].values(), *TRACK_A_ENTRY.values()):
         text = page.read_text(encoding="utf-8")
         assert not any(token.casefold() in text.casefold() for token in forbidden)
         assert not re.search(r"★\s*[\d,.]+[kKmM]?\+?", text)
+    # A1–A4 say how long the exercises take, as the other tracks do. Nothing else is allowed back.
+    durations = {"30 分鐘", "30 minutes", "半小時", "half an hour"}
+    for page in (_track_a(number, locale) for number in (1, 2, 3, 4) for locale in ("zh-TW", "en", "zh-Hans")):
+        text = page.read_text(encoding="utf-8")
+        assert not any(token.casefold() in text.casefold() for token in forbidden if token not in durations), page
+        assert not re.search(r"★\s*[\d,.]+[kKmM]?\+?", text), page
 
 
 @pytest.mark.parametrize("role", PAGES)
@@ -1687,9 +1752,13 @@ def test_row_lookup_does_not_borrow_facts_from_an_earlier_row() -> None:
 @pytest.mark.parametrize("role", PAGES)
 def test_freshness_urls_and_legacy_landings_are_mirrored(role: str) -> None:
     expected_urls: list[str] | None = None
-    for locale, page in PAGES[role].items():
+    if role == "everyday-user":
+        for page in PAGES[role].values():
+            assert page.read_text(encoding="utf-8").count(FRESHNESS[role]) == 1
+    pages = TRACK_A_ENTRY if role == "everyday-user" else PAGES[role]
+    for locale, page in pages.items():
         text = page.read_text(encoding="utf-8")
-        assert text.count(FRESHNESS[role]) == 1
+        assert text.count(ENTRY_FRESHNESS if role == "everyday-user" else FRESHNESS[role]) == 1
         landing_markers = {
             "researcher": (
                 "## 📌", "## ⭐", "## 🧪", "## 🛠", "## ⭐",
@@ -1717,10 +1786,8 @@ def test_freshness_urls_and_legacy_landings_are_mirrored(role: str) -> None:
                 "## 📌", "## ⭐", "<strong>工作流", "<strong>知识工作者",
                 "<strong>知识管理", "<strong>MCP", "## 🧪", "## 📚", "## 📖",
             ),
-            "everyday-user": (
-                "## 📌", "## 🗺", "## ⭐", "## 🗺",
-                "## 📖", "<summary>🧰", "## 🗺", "## ✅",
-            ),
+            # The parts that moved out land on the section that links to their new page.
+            "everyday-user": ("## 📌", *("## 🗺",) * 6, "## ✅"),
         }[role]
         anchor_positions = []
         for anchor, marker in zip(LEGACY_ANCHORS[role][locale], landing_markers, strict=True):
@@ -1974,12 +2041,10 @@ def test_role_pages_drop_known_stale_or_unsafe_claims(page: Path) -> None:
 
 
 def _assert_new_personal_agent_english_sentences_fit_written_style(text: str) -> None:
-    start = text.index('<a id="reminder-practice">')
-    end = text.index('<a id="required-reading">', start)
     intro_start = text.index("Stars show teaching value")
     intro_end = text.index("\n\n", intro_start)
-    blocks = [text[start:end], text[intro_start:intro_end]]
-    for block in blocks:
+    lessons = [_track_a(number, "en").read_text(encoding="utf-8") for number in (1, 2, 3, 4)]
+    for block in [text[intro_start:intro_end], *lessons]:
         visible = re.sub(r"```text\n.*?\n```", "", block, flags=re.DOTALL)
         visible = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", visible)
         visible = visible.replace("**", "").replace("`", "")
@@ -2153,20 +2218,19 @@ def test_track_role_and_capstone_prompts_fit_a_phone(suffix: str) -> None:
         *prompts("tracks/cli/github-lab", "## 🎯"),
     ]
     exercises = []
-    for role in ("researcher", "developer", "teacher", "knowledge-worker", "everyday-users"):
+    for role in ("researcher", "developer", "teacher", "knowledge-worker"):
         path = ROOT / f"branches/for-{role}{suffix}.md"
-        text = path.read_text(encoding="utf-8")
-        if role == "everyday-users":
-            # A1–A4 now have separate h2 headings. Include all optional prompts as well.
-            exercise = text.split("## 🛠", 1)[1].split("## 🗺", 1)[0]
-            assert re.findall(r"^## (A[1-4]) · ", exercise, re.M) == ["A1", "A2", "A3", "A4"]
-        else:
-            exercise = _without_details(text).split("## 🛠", 1)[1].split("\n## ", 1)[0]
+        exercise = _without_details(path.read_text(encoding="utf-8")).split("## 🛠", 1)[1].split("\n## ", 1)[0]
         blocks = re.findall(r"```text\n(.*?)\n```", exercise, re.DOTALL)
         assert blocks, path
-        if role == "everyday-users":
-            assert len(blocks) >= 9
         exercises.extend(blocks)
+    # Track A is made for phones, so its folded prompts count as well.
+    for name, count in zip(("tracks/personal/" + page for page in TRACK_A_PAGES), (6, 4, 6, 5), strict=True):
+        blocks = re.findall(r"^```text\n(.*?)\n```", (ROOT / f"{name}{suffix}.md").read_text(encoding="utf-8"), re.DOTALL | re.M)
+        assert len(blocks) >= count, name
+        exercises.extend(blocks)
+    reference = (ROOT / f"resources/personal-assistant-reference{suffix}.md").read_text(encoding="utf-8")
+    exercises.extend(re.findall(r"```text\n(.*?)\n```", reference, re.DOTALL))
 
     capstone = (ROOT / f"CAPSTONE{suffix}.md").read_text(encoding="utf-8")
     quotes = re.findall(r"~~~text\n(.*?)\n~~~", _without_details(capstone), re.DOTALL)

@@ -10,7 +10,7 @@
 2. 先看官方代管的服務或參考範例，再查誰在維護、授權怎麼規定，以及工具需要哪些權限。
 3. 先用測試資料，只開放必要的讀取權限（read-only）。要寫入、傳送或刪除資料時，必須先讓人核准。
 
-想看助手怎麼照著技能回覆改期信，請看 [A3](../branches/for-everyday-users.md#make-a-skill)。想練習接上工具，請看 [B3 的示範](../stages/05-claude-code-ecosystem.md)。選好專案後，請依該專案的說明安裝和測試。
+想看助手怎麼照著技能整理下週的訊息，請看 [A3](../tracks/personal/A3-save-the-method.md)。想練習接上工具，請看 [B3 的示範](../stages/05-claude-code-ecosystem.md)。選好專案後，請依該專案的說明安裝和測試。
 
 ## 🧩 先分清五個詞
 

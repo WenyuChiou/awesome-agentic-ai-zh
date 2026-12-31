@@ -22,7 +22,7 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 我该从哪里开始？
 
-新手请往下读。用过 AI 助手，可以先<a href="../branches/for-everyday-users.zh-Hans.md#reminder-practice">读一封改期邮件</a>，或<a href="01-llm-basics.zh-Hans.md"><strong>认识语言模型</strong></a>。
+新手请往下读。用过 AI 助手，可以先<a href="../tracks/personal/A1-read-messages.zh-Hans.md">整理下周的消息</a>，或<a href="01-llm-basics.zh-Hans.md"><strong>认识语言模型</strong></a>。
 
 <a id="-学习目标"></a>
 

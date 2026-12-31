@@ -173,7 +173,9 @@ LOCALES = {
 }
 
 
-TRACK_A_ANCHORS = ("reminder-practice", "agent-permissions", "make-a-skill", "build-a-workflow")
+TRACK_A_PAGES = tuple(
+    f"tracks/personal/{page}" for page in ("A1-read-messages", "A2-check-calendar", "A3-save-the-method", "A4-every-sunday")
+)
 TRACK_B_PAGES = (
     "tracks/cli/A1-cli-intro",
     "tracks/cli/A2-cli-workflow",
@@ -223,7 +225,7 @@ def test_readme_uses_one_track_a_order(locale: str, config: dict[str, object]) -
     track_a = between(text, str(config["track_a"]), str(config["track_b"]))
     assert_in_order(
         track_a,
-        tuple(f"branches/for-everyday-users{suffix}.md#{anchor}" for anchor in TRACK_A_ANCHORS),
+        tuple(f"{page}{suffix}.md" for page in TRACK_A_PAGES),
     )
     # Phone and browser readers must not be sent to the terminal lessons.
     assert "tracks/cli/" not in track_a
@@ -273,7 +275,7 @@ def test_progress_matches_route_and_marks_stage8_recommended(
     track_c = between(text, section["track_c"], "\n## ")
     assert_in_order(
         track_a,
-        tuple(f"branches/for-everyday-users{suffix}.md#{anchor}" for anchor in TRACK_A_ANCHORS),
+        tuple(f"{page}{suffix}.md" for page in TRACK_A_PAGES),
     )
     assert_in_order(track_b, (*TRACK_B_PAGES, "stages/08-agent-interfaces"))
     assert_in_order(track_c, (*TRACK_C_PAGES, *reversed(OPTIONAL_PAGES)))
@@ -355,7 +357,7 @@ def test_capstone_entry_lists_each_track_and_keeps_stage8_optional(
     text = read(locale_path("CAPSTONE", suffix))
     assistant = between(text, '<a id="track-a-project"></a>', '<a id="track-b-project"></a>')
     entry = assistant.split("\n### ", 1)[0]
-    assert f"branches/for-everyday-users{suffix}.md#reminder-practice" in entry
+    assert f"{TRACK_A_PAGES[0]}{suffix}.md" in entry
     assert "A1–A4" in entry
     assert "Stage 0–3" in entry or "Stages 0–3" in entry
     assert "B1–B5" in entry and f"(stages/harness-and-loop{suffix}.md)" in entry
@@ -412,7 +414,7 @@ def test_roadmap_states_the_exact_canonical_routes(
         design = read(ROOT / "stages/DESIGN.md")
         for route in ("foundation_route", "track_a_route", "track_b_route", "track_c_route"):
             assert str(config[route]) in design, route
-    reminder = f"(branches/for-everyday-users{suffix}.md#reminder-practice)"
+    reminder = f"({TRACK_A_PAGES[0]}{suffix}.md)"
     app_check = f"(CAPSTONE{suffix}.md#track-a-project)"
     tool_check = f"(CAPSTONE{suffix}.md#track-b-project)"
     # Everyone starts with the shared stages, then each track leads to its own project.
@@ -433,7 +435,7 @@ def test_developer_branch_points_to_the_canonical_tracks(
         ("track_b", ("../tracks/cli/A1-cli-intro",)),
         ("track_b", ("../tracks/cli/A2-cli-workflow", "../stages/harness-and-loop")),
         ("track_c", ("../stages/03-tool-use-and-hello-agent",)),
-        ("track_a", ("./for-everyday-users",)),
+        ("track_a", ("../tracks/personal/A1-read-messages",)),
     )
     assert len(rows) == len(expected)
     for row, (track, pages) in zip(rows, expected, strict=True):
@@ -473,7 +475,7 @@ def test_walkthrough_returns_to_stage75_stage8_and_role_paths(
     for target in (
         "../branches/for-researcher",
         "../branches/for-knowledge-worker",
-        "../branches/for-everyday-users",
+        "../tracks/personal/A4-every-sunday",
     ):
         assert target in text, (locale, target)
     for stale in config["walkthrough_stale"]:
@@ -902,8 +904,7 @@ def test_landing_page_shows_every_stop_in_track_order(
         r'<span class="aaz-route-label">([^<]+)</span>',
         route_cards,
     )
-    everyday = f"branches/for-everyday-users{suffix}.md#"
-    track_a = [(everyday + anchor, f"A{number}") for number, anchor in enumerate(TRACK_A_ANCHORS, 1)]
+    track_a = [(f"{page}{suffix}.md", f"A{number}") for number, page in enumerate(TRACK_A_PAGES, 1)]
     assert cards == [
         (f"{page}{suffix}.md", label)
         for page, label in (
@@ -934,7 +935,7 @@ def test_landing_page_shows_every_stop_in_track_order(
     ]
     # The map above the cards carries the full order of each track.
     lanes = {
-        "a": (*(everyday + anchor for anchor in TRACK_A_ANCHORS), f"{OPTIONAL_PAGES[0]}{suffix}.md"),
+        "a": tuple(f"{page}{suffix}.md" for page in (*TRACK_A_PAGES, OPTIONAL_PAGES[0])),
         "b": tuple(f"{page}{suffix}.md" for page in (*TRACK_B_PAGES, OPTIONAL_PAGES[0])),
         "c": tuple(f"{page}{suffix}.md" for page in (*TRACK_C_PAGES, OPTIONAL_PAGES[0])),
     }
@@ -1066,7 +1067,7 @@ def test_how_to_use_teaches_run_change_one_thing_and_retest() -> None:
             intro,
             (
                 f"00-foundations{suffix}.md",
-                f"for-everyday-users{suffix}.md#reminder-practice",
+                f"tracks/personal/A1-read-messages{suffix}.md",
                 f"A1-cli-intro{suffix}.md",
                 f"03-tool-use-and-hello-agent{suffix}.md",
                 f"tools-and-skills{suffix}.md#step-card",
@@ -1175,7 +1176,7 @@ def test_beginner_routes_are_visible_without_opening_code_samples(suffix: str) -
         return re.sub(r"<details\b[^>]*>.*?</details>", "", source, flags=re.S)
 
     start = visible("00-foundations").split("goal.webp", 1)[0]
-    assert f"../branches/for-everyday-users{suffix}.md#reminder-practice" in start
+    assert f"../tracks/personal/A1-read-messages{suffix}.md" in start
     assert f"01-llm-basics{suffix}.md" in start
 
     basics = visible("01-llm-basics").split("## 🚪", 1)[0]

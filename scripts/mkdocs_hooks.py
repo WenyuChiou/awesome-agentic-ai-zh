@@ -92,11 +92,16 @@ _PAGE_TITLE_ICONS = {
     "stages/07-multi-agent-production": "launch",
     "stages/07.5-advanced-agentic-concepts": "reading",
     "stages/08-agent-interfaces": "interface",
+    "tracks/personal/A1-read-messages": "prompt",
+    "tracks/personal/A2-check-calendar": "key",
+    "tracks/personal/A3-save-the-method": "reading",
+    "tracks/personal/A4-every-sunday": "workflow",
     "tracks/cli/A1-cli-intro": "knowledge-worker",
     "tracks/cli/code-and-test": "terminal",
     "tracks/cli/A2-cli-workflow": "reading",
     "tracks/cli/A3-cli-production": "check",
     "tracks/cli/github-lab": "branches",
+    "resources/personal-assistant-reference": "reading",
     "resources/coding-agent-reference": "reading",
     "resources/agent-build-reference": "reading",
     "branches/for-researcher": "researcher",
@@ -708,13 +713,13 @@ def on_nav(nav, *, config, files):
     if "tools-and-skills" in pages:
         # Let readers choose A, B or C in the lesson instead of sending everyone to A.
         pages["tools-and-skills"].next_page = None
-    for first in ("A1-cli-intro", "03-tool-use-and-hello-agent"):
+    for first in ("A1-read-messages", "A1-cli-intro", "03-tool-use-and-hello-agent"):
         if first in pages and "tools-and-skills" in pages:
             pages[first].previous_page = pages["tools-and-skills"]
     if "08-agent-interfaces" in pages and "CAPSTONE" in pages:
         pages["08-agent-interfaces"].next_page = pages["CAPSTONE"]
     for last, section in (
-        ("for-everyday-users", "track-a-project"),
+        ("A4-every-sunday", "track-a-project"),
         ("A3-cli-production", "track-a-project"),
         ("07-multi-agent-production", "track-b-project"),
     ):
@@ -736,6 +741,10 @@ def on_nav(nav, *, config, files):
                 break
     if "07.5-advanced-agentic-concepts" in pages:
         pages["07.5-advanced-agentic-concepts"].next_page = None
+    # Track A's look-up page sits after A4 in the menu. It is not a step of the track.
+    if "personal-assistant-reference" in pages:
+        lookup = pages["personal-assistant-reference"]
+        lookup.previous_page = lookup.next_page = None
 
     # Tracks B and C both pass through the shared pages: B4 to B5, and C3 to C4.
     shared = [pages[name] for name in _SHARED_BC_TITLES if name in pages]
@@ -1196,6 +1205,10 @@ def on_page_content(html: str, *, page, config, files) -> str:
                 flags=re.S,
             )
         if stem in {
+            "tracks/personal/A1-read-messages",
+            "tracks/personal/A2-check-calendar",
+            "tracks/personal/A3-save-the-method",
+            "tracks/personal/A4-every-sunday",
             "tracks/cli/A1-cli-intro",
             "tracks/cli/A2-cli-workflow",
             "stages/05-claude-code-ecosystem",
@@ -1211,7 +1224,7 @@ def on_page_content(html: str, *, page, config, files) -> str:
             # These links name an <a name>, and instant navigation looks for an id. Let the
             # browser follow them; sections.js opens the closed details around the target.
             html = re.sub(r'<a href="(#user-content-[^"]+)">', r'<a href="\1" target="_self">', html)
-        if stem.startswith(("stages/", "tracks/cli/")):
+        if stem.startswith(("stages/", "tracks/")):
             # The station comes first: "Stage 2", "B4", "Shared by B and C", "Optional".
             # Leave headings with inline markup alone. Material owns their permalink.
             html = re.sub(
@@ -1487,8 +1500,8 @@ def on_page_context(context, *, page, config, nav):
             page.content = fold_sections(
                 page.content, locale=_locale_for_page(src, page.url), foundation=bool(_FOUNDATION_PAGE.match(src)),
                 trip=bool(_TRIP_PAGE.match(src)),
-                # A1–A4 follow one email. Folding A3's subheadings hides the reusable instructions.
-                continuous=_strip_locale_suffix(src)[0] == "branches/for-everyday-users",
+                # Track A keeps one conversation going, so a folded exercise would hide the next message to send.
+                continuous=src.startswith(("branches/for-everyday-users.", "tracks/personal/")),
             )
         except ValueError as error:
             # The line number counts lines of the built page, so name the source file.

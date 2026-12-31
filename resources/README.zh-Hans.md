@@ -4,7 +4,7 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-想用平常的聊天窗口试试看？从 A1 读一封改期邮件开始就好。想自己写代码，再看 Python 示例。
+想用平常的聊天窗口试试看？从 A1 整理下周的消息开始就好。想自己写代码，再看 Python 示例。
 
 <a id="-你现在卡在哪里"></a>
 
@@ -14,7 +14,7 @@
 <table align="center">
 <thead><tr><th scope="col">你想做什么</th><th scope="col">从这里开始</th></tr></thead>
 <tbody>
-<tr><td align="left">试用助手</td><td align="left"><a href="../branches/for-everyday-users.zh-Hans.md#reminder-practice">A1 读一封改期邮件</a></td></tr>
+<tr><td align="left">试用助手</td><td align="left"><a href="../tracks/personal/A1-read-messages.zh-Hans.md">A1 整理下周的消息</a></td></tr>
 <tr><td align="left">认识智能体</td><td align="left"><a href="../stages/00-foundations.zh-Hans.md">Stage 0 入门</a></td></tr>
 <tr><td align="left">让助手教我</td><td align="left"><a href="study-plan.zh-Hans.md">用番茄炒蛋练习列购物清单</a></td></tr>
 <tr><td align="left">挑一门课</td><td align="left"><a href="courses.zh-Hans.md">比较课程</a></td></tr>
@@ -74,7 +74,7 @@
 ## 🔁 看完要回哪里？
 
 - 想先弄懂原理，从 [Stage 0](../stages/00-foundations.zh-Hans.md) 开始。
-- 用现成助手，从 [A1 读一封改期邮件](../branches/for-everyday-users.zh-Hans.md#reminder-practice)开始。
+- 用现成助手，从 [A1 整理下周的消息](../tracks/personal/A1-read-messages.zh-Hans.md)开始。
 - 想和 Coding Agent 做一个自己的小工具，从 [B1](../tracks/cli/A1-cli-intro.zh-Hans.md) 开始。
 - 想自己做 Agent，到 [C1 接上第一个工具](../stages/03-tool-use-and-hello-agent.zh-Hans.md)。
 - 想读更完整的中文教材，挑 [Hello-Agents](https://github.com/datawhalechina/hello-agents) 的对应章节。它从基本原理讲到实战。

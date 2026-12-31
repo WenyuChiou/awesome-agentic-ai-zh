@@ -36,7 +36,7 @@ You can paste a passage into the chat and ask your assistant to read it without 
 
 An and May want to have dinner together on Saturday. An is free 17:00–20:00 and May is free 18:00–21:00.
 
-1. In [A2](../branches/for-everyday-users.en.md#agent-permissions), you check whether you and the instructor can both make a new class time. What time works for both An and May for dinner? You can work it out first, then ask your assistant to check the time and draft an invitation without sending it.
+1. In [A2](../tracks/personal/A2-check-calendar.en.md), you check a new time against your calendar. What time works for both An and May for dinner? You can work it out first, then ask your assistant to check the time and draft an invitation without sending it.
 2. What if May is only free 20:30–22:00? Can they still meet? What should the assistant ask you first?
 3. You could try two more pairs of schedules, one with an overlap and one without. Does your assistant get both right? Neither invitation should be sent.
 

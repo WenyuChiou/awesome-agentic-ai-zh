@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=resources/cookbook.md; verified_on=2026-12-16; scope=skills,mcp,documents,gemini-notebook,zotero,local-runtime,cli-tools; max_age_days=90 -->
 
-Want to try the steps in your notes? Paste them into a chat. [A3](../branches/for-everyday-users.en.md#make-a-skill) shows how to reply when a customer asks to reschedule. To save instructions in a project for later use, start with the first example below.
+Want to try the steps in your notes? Paste them into a chat. [A3](../tracks/personal/A3-save-the-method.en.md) shows how, using a week of messages. To save instructions in a project for later use, start with the first example below.
 
 See [B3](../stages/05-claude-code-ecosystem.en.md) for an example of connecting a tool. The [CLI agents guide](cli-agents-guide.en.md) compares OpenRouter, Pi, OpenCode and Ollama.
 

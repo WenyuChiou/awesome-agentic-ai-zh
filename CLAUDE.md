@@ -69,7 +69,7 @@ If unsure, ask the user to run `ollama list` and verify.
      a closed `<details markdown="1">` block for code and troubleshooting.
    - Cloud version (雲端版; Anthropic, `<details markdown="1">`, optional cloud-quality comparison)
    - Never call the two versions A and B: readers mix them up with Track A and Track B
-   - Track A (`branches/for-everyday-users`) uses ready-made apps, so it needs neither version
+   - Track A (`tracks/personal/`) uses ready-made apps, so it needs neither version
 4. **Every exercise must mention budget explicitly** — single-run cost + total stage cost.
 5. **Local LLMs must appear in any model recommendation list** — never list cloud-only options.
 

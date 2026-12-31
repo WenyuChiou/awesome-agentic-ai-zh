@@ -23,8 +23,8 @@ Try the first exercise on this page. To learn more after that, pick a track for 
 
 | What you want to do | Track | Start here |
 |:---|:---|:---|
-| Plan lessons, write questions or reword instructions | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
-| Turn a worksheet you make every week into fixed steps | **Track A** | [A3 Make a Skill](./for-everyday-users.en.md#make-a-skill) |
+| Plan lessons, write questions or reword instructions | **Track A** | [A1 Hand over a task](../tracks/personal/A1-read-messages.en.md) |
+| Turn a worksheet you make every week into fixed steps | **Track A** | [A3 Make a Skill](../tracks/personal/A3-save-the-method.en.md) |
 | Organize many files at once | **Track B** | [B1 Plan it](../tracks/cli/A1-cli-intro.en.md) |
 | Let students ask questions about your materials | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md), then [C2](../stages/06-memory-rag.en.md) |
 
@@ -233,7 +233,7 @@ Allow 20–30 minutes for the first exercise. Want a quick warm-up? In a school-
 
 - For one-off lesson prep: stay with a web tool.
 - When using your own sources: first check your school account’s file, sharing, retention, and training terms, then use a source-based notebook.
-- When repeating the same workflow weekly: practice with [A3 Make a Skill](./for-everyday-users.en.md#make-a-skill) and [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow) first, then confirm accounts, permissions, and data scope with school IT.
+- When repeating the same workflow weekly: practice with [A3 Make a Skill](../tracks/personal/A3-save-the-method.en.md) and [A4 Build a workflow](../tracks/personal/A4-every-sunday.en.md) first, then confirm accounts, permissions, and data scope with school IT.
 - Prices and plans change, so check the official page. The time above is only an estimate.
 
 </details>
@@ -270,7 +270,7 @@ Contributions of subject-specific templates, age-appropriate cases, safe LMS int
 
 **Next stop: pick one.**
 
-- You’ll do this again for the next unit. [Turn the steps for drafting an activity into a Skill](./for-everyday-users.en.md#make-a-skill).
-- You want to connect the school calendar or cloud drive. Read [Connections and permissions](./for-everyday-users.en.md#agent-permissions) first, then ask your school if you can turn it on.
+- You’ll do this again for the next unit. [Turn the steps for drafting an activity into a Skill](../tracks/personal/A3-save-the-method.en.md).
+- You want to connect the school calendar or cloud drive. Read [Connections and permissions](../tracks/personal/A2-check-calendar.en.md) first, then ask your school if you can turn it on.
 - You want students to ask questions about your materials. Take Track C, from [C1](../stages/03-tool-use-and-hello-agent.en.md) to [C2](../stages/06-memory-rag.en.md).
 - You also do research. See the [Researcher path](./for-researcher.en.md).

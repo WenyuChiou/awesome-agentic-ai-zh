@@ -43,7 +43,7 @@
 
 ## 🚪 进入条件
 
-- **路线 A · 用 Personal Agent**　做完 [A2 的连接与权限](../branches/for-everyday-users.zh-Hans.md#agent-permissions)就能来。先做开头的两次问答，再读[四道安全检查](#s8-checks)。你的助手能操作网页，再试[练习 1](#s8-read)。
+- **路线 A · 用 Personal Agent**　做完 [A2 的连接与权限](../tracks/personal/A2-check-calendar.zh-Hans.md)就能来。先做开头的两次问答，再读[四道安全检查](#s8-checks)。你的助手能操作网页，再试[练习 1](#s8-read)。
 - **路线 B · 用 Coding Agent**　在 [B3](05-claude-code-ecosystem.zh-Hans.md) 请助手读电子表格，也看过会动手的工具。这次换成操作网页，建议在 B5 后学。先读核心词和[四道安全检查](#s8-checks)，再做[练习 1](#s8-read)。
 - **路线 C · 自己做 Agent**　在 [C4](07-multi-agent-production.zh-Hans.md)，发摘要前要先问你。换成按“报名”，助手能自己决定吗？读过练习 1 的限制，就能用 Python 3.10 以上版本离线做[练习 2](#s8-decide)。[进阶设计](./07.5-advanced-agentic-concepts.zh-Hans.md)选读。
 

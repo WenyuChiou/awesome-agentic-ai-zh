@@ -31,6 +31,16 @@ pages:
     path: stages/tools-and-skills.md
   - id: role-everyday-user
     path: branches/for-everyday-users.md
+  - id: personal-a1
+    path: tracks/personal/A1-read-messages.md
+  - id: personal-a2
+    path: tracks/personal/A2-check-calendar.md
+  - id: personal-a3
+    path: tracks/personal/A3-save-the-method.md
+  - id: personal-a4
+    path: tracks/personal/A4-every-sunday.md
+  - id: personal-assistant-reference
+    path: resources/personal-assistant-reference.md
   - id: cli-a1
     path: tracks/cli/A1-cli-intro.md
   - id: cli-a2

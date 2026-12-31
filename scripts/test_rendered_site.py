@@ -567,7 +567,7 @@ def test_every_title_icon_is_on_disk_and_matches_the_home_page_map():
     for stem, icon in hooks._PAGE_TITLE_ICONS.items():
         assert (ROOT / f"resources/ui/course/{icon}.webp").exists(), stem
         assert f".aaz-glyph--{icon} {{" in css, stem
-        if stem.startswith(("stages/", "tracks/cli/")):
+        if stem.startswith(("stages/", "tracks/")):
             on_map = re.search(rf'<li><a href="{re.escape(stem)}\.md"[^>]*><span class="aaz-glyph aaz-glyph--([a-z-]+)"', home)
             assert on_map is None or on_map[1] == icon, stem
 
@@ -908,8 +908,8 @@ def test_track_a_keeps_the_entire_email_visible_without_opening_optional_example
     parts = "".join(f"<h3>Step {n}</h3>" + "<p>Practice</p>" * 5 for n in range(3))
     optional = "<details><summary>Optional</summary><p>Try this later</p></details>"
     html = _lesson("Start", "A1", "A2", "A3", "A4", "Reading", step=parts) + optional
-    page = SimpleNamespace(file=SimpleNamespace(src_path=f"branches/for-everyday-users{suffix}.md"),
-                           url="branches/for-everyday-users/", content=html)
+    page = SimpleNamespace(file=SimpleNamespace(src_path=f"tracks/personal/A1-read-messages{suffix}.md"),
+                           url="tracks/personal/A1-read-messages/", content=html)
     hooks.on_page_context({}, page=page, config=None, nav=None)
     assert _titles(page.content) == [(2, title, True) for title in ("Start", "A1", "A2", "A3", "A4", "Reading")]
     assert page.content.count(parts) == 6 and optional in page.content
@@ -1370,7 +1370,8 @@ def test_tracks_b_and_c_pass_through_the_shared_pages(prefix: str) -> None:
 def test_core_footers_keep_optional_lessons_in_the_sidebar(prefix: str) -> None:
     paths = [
         "stages/01-llm-basics", "resources/model-training-guide", "stages/02-prompt-engineering",
-        "stages/tools-and-skills", "branches/for-everyday-users", "tracks/cli/A1-cli-intro",
+        "stages/tools-and-skills", "branches/for-everyday-users", "tracks/personal/A1-read-messages",
+        "tracks/personal/A4-every-sunday", "resources/personal-assistant-reference", "tracks/cli/A1-cli-intro",
         "stages/03-tool-use-and-hello-agent", "stages/06-memory-rag", "resources/advanced-rag",
         "resources/agent-memory", "stages/04-agent-frameworks", "stages/07-multi-agent-production",
         "stages/08-agent-interfaces", "stages/07.5-advanced-agentic-concepts",
@@ -1389,7 +1390,7 @@ def test_core_footers_keep_optional_lessons_in_the_sidebar(prefix: str) -> None:
     # A translated index is present in nav.pages even when nav.homepage is unset.
     nav = SimpleNamespace(pages=pages.copy(), homepage=None if prefix else home)
     hooks.on_nav(nav, config={}, files=[])
-    (_, _, zero, one, training, two, skills, track_a, b1, c1, c2, rag, memory, c3, c4,
+    (_, _, zero, one, training, two, skills, track_a, a1, a4, settings, b1, c1, c2, rag, memory, c3, c4,
      web, advanced, researcher, project) = pages
     assert nav.pages == pages
     # The course opens at Stage 0, so the roadmap in front of it is not a previous step.
@@ -1397,10 +1398,11 @@ def test_core_footers_keep_optional_lessons_in_the_sidebar(prefix: str) -> None:
     assert zero.previous_page is None and zero.next_page is one
     assert one.next_page is two and two.previous_page is one
     assert two.next_page is skills
-    assert track_a.previous_page is skills
+    assert track_a.previous_page is skills and track_a.next_page is a1
     assert skills.next_page is None  # The lesson offers three choices. The footer must not pick one.
     # Track A ends at the capstone, not at the first lesson of the coding track.
-    assert track_a.next_page.url == project.url + "#track-a-project"
+    assert a1.previous_page is skills and a4.next_page.url == project.url + "#track-a-project"
+    assert settings.previous_page is None and settings.next_page is None  # A look-up page, not a step.
     assert b1.previous_page is skills and c1.previous_page is skills
     assert c1.next_page is c2 and c2.next_page is c3 and c3.previous_page is c2
     # Every track ends at the capstone. Operating web pages stays an elective in the menu.

@@ -33,7 +33,7 @@
 
 | 你想做的事 | 走哪一條 | 從這裡開始 |
 |:---|:---|:---|
-| 找論文、做筆記 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
+| 找論文、做筆記 | **路線 A** | [A1 交代事情](../tracks/personal/A1-read-messages.md) |
 | 整理資料檔、改分析程式 | **路線 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.md) |
 | 對幾百篇論文提問 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md)，再到 [C2](../stages/06-memory-rag.md) |
 
@@ -350,7 +350,7 @@ AI 的說法有沒有
 
 **下一站，挑一個。**
 
-- 每週都有新論文：把核對步驟[做成 Skill](./for-everyday-users.md#make-a-skill)。
+- 每週都有新論文：把核對步驟[做成 Skill](../tracks/personal/A3-save-the-method.md)。
 - 文獻太多：走路線 C，從 [C1](../stages/03-tool-use-and-hello-agent.md) 學到 [C2](../stages/06-memory-rag.md)。
 - 想知道答對幾題：看 [C4 的評測](../stages/07-multi-agent-production.md)。
 - 想接書目軟體：先問[五個問題](../stages/05-claude-code-ecosystem.md#before-you-connect)，再查 [MCP／Skills 目錄](../resources/mcp-skills-catalog.md)。

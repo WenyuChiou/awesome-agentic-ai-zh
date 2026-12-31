@@ -24,7 +24,7 @@ New here? <a href="stages/00-foundations.en.md" target="_self">Check a meal clai
 
 <div class="aaz-start-actions" markdown="1">
 
-<a class="aaz-primary" href="branches/for-everyday-users.en.md#reminder-practice"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · Use a personal agent</strong> <span class="aaz-choice-task">Reply to a rescheduling email, no code needed.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
+<a class="aaz-primary" href="tracks/personal/A1-read-messages.en.md"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · Use a personal agent</strong> <span class="aaz-choice-task">Sort a week of messages, no code needed.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
 <a class="aaz-coding" href="tracks/cli/A1-cli-intro.en.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · Use a coding agent</strong> <span class="aaz-choice-task">Build a small dinner page. No coding.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
 <a class="aaz-build" href="stages/03-tool-use-and-hello-agent.en.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · Build your own agent</strong> <span class="aaz-choice-task">In C1, write code to check the weather.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
@@ -58,16 +58,16 @@ Stages 0–3 are the shared foundation. Choose A to hand over small tasks on you
 ## Pick a learning track
 
 <div class="aaz-map-lane aaz-map-lane-a">
-<a href="branches/for-everyday-users.en.md#reminder-practice" class="aaz-map-track">
+<a href="tracks/personal/A1-read-messages.en.md" class="aaz-map-track">
   <span class="aaz-map-letter">Track A</span>
   <strong>Use a personal agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="branches/for-everyday-users.en.md#reminder-practice"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">A1</span> Hand over</span></a></li>
-<li><a href="branches/for-everyday-users.en.md#agent-permissions"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">A2</span> Connect</span></a></li>
-<li><a href="branches/for-everyday-users.en.md#make-a-skill"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">A3</span> Skill</span></a></li>
-<li><a href="branches/for-everyday-users.en.md#build-a-workflow"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span><span class="aaz-map-number">A4</span> Workflow</span></a></li>
+<li><a href="tracks/personal/A1-read-messages.en.md"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">A1</span> Hand over</span></a></li>
+<li><a href="tracks/personal/A2-check-calendar.en.md"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">A2</span> Connect</span></a></li>
+<li><a href="tracks/personal/A3-save-the-method.en.md"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">A3</span> Skill</span></a></li>
+<li><a href="tracks/personal/A4-every-sunday.en.md"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span><span class="aaz-map-number">A4</span> Workflow</span></a></li>
 <li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-reading"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span><span class="aaz-map-number">Optional</span> Web pages</span></a></li>
 </ol>
 </div>
@@ -129,9 +129,9 @@ See the first exercise on each track, and when you can start a capstone project.
 
 <div class="aaz-next-a" markdown="1">
 
-**A chat app is enough for Track A.** A client wants an earlier class. Is there a fee? [Start with the email](branches/for-everyday-users.en.md#reminder-practice).
+**A chat app is enough for Track A.** The dentist needs a new time and a friend wants dinner. [Turn the messages into one list](tracks/personal/A1-read-messages.en.md).
 
-Next, [check the instructor’s schedule and contract](branches/for-everyday-users.en.md#agent-permissions), then [save your reply instructions as a Skill](branches/for-everyday-users.en.md#make-a-skill). The instructor gets a new meeting while you wait. [What happens next?](branches/for-everyday-users.en.md#build-a-workflow)
+Next, [check it against your calendar](tracks/personal/A2-check-calendar.en.md), then [save the method as a Skill](tracks/personal/A3-save-the-method.en.md). In the end it [starts on its own every Sunday](tracks/personal/A4-every-sunday.en.md). You still decide what to send.
 
 [Track A · Compare quotes with an assistant](CAPSTONE.en.md#track-a-project)　Try it after A1. A computer makes it easier to check email attachments against Excel.
 
@@ -191,9 +191,9 @@ Try a task from your own work at any point.
     <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span>
     <span><strong>Knowledge Workers</strong> <span class="aaz-role-task">Turn meeting notes into a to-do list.</span></span>
   </a></li>
-<li><a href="branches/for-everyday-users.en.md#reminder-practice">
+<li><a href="tracks/personal/A1-read-messages.en.md">
     <span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span>
-    <span><strong>Everyday Users</strong> <span class="aaz-role-task">Find two questions in an email.</span></span>
+    <span><strong>Everyday Users</strong> <span class="aaz-role-task">Turn messages into one list.</span></span>
   </a></li>
 </ul>
 </div>
@@ -244,32 +244,32 @@ Try the shared Stages 0–3 first, then pick a track to follow.
 ### Track A · Use a personal agent
 
 <ul class="aaz-route-list aaz-catalog" role="list">
-<li><a href="branches/for-everyday-users.en.md#reminder-practice" class="aaz-route-link">
+<li><a href="tracks/personal/A1-read-messages.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span>
     <span class="aaz-route-label">A1</span>
     <span class="aaz-route-title">Hand over a task</span>
-    <span class="aaz-route-result">Find the two questions about time and cost in a client email.</span>
+    <span class="aaz-route-result">Turn a pile of messages into one list. Mark what’s “to confirm”.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
-<li><a href="branches/for-everyday-users.en.md#agent-permissions" class="aaz-route-link">
+<li><a href="tracks/personal/A2-check-calendar.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span>
     <span class="aaz-route-label">A2</span>
     <span class="aaz-route-title">Connections and permissions</span>
-    <span class="aaz-route-result">Check the instructor’s schedule and contract. Limit calendar access.</span>
+    <span class="aaz-route-result">Check your calendar for clashes, then take the access back.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
-<li><a href="branches/for-everyday-users.en.md#make-a-skill" class="aaz-route-link">
+<li><a href="tracks/personal/A3-save-the-method.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span>
     <span class="aaz-route-label">A3</span>
     <span class="aaz-route-title">Make a Skill</span>
-    <span class="aaz-route-result">Save a Skill. Reuse your tone and check today’s fee.</span>
+    <span class="aaz-route-result">Reply in your own tone and save the method as a Skill.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
-<li><a href="branches/for-everyday-users.en.md#build-a-workflow" class="aaz-route-link">
+<li><a href="tracks/personal/A4-every-sunday.en.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span>
     <span class="aaz-route-label">A4</span>
     <span class="aaz-route-title">Build a workflow</span>
-    <span class="aaz-route-result">Check again after the reply. A new meeting means keeping the original booking.</span>
+    <span class="aaz-route-result">Every Sunday it lists your week. You decide what to send.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>

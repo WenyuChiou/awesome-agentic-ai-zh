@@ -24,7 +24,11 @@ node scripts/build-lesson-diagrams.cjs
 |:---|:---|:---|
 | `model-lifecycle-to-agent` | Stage 1、模型訓練指南 | 模型怎麼學會，又怎麼幫你做事 |
 | `prompt-engineering-map` | Stage 2 | 交代哪四件事，再怎麼一次改一處 |
-| `dinner-workflow` | A4 | 約一次聚餐，助手做哪幾步，你決定哪一步 |
+| `week-roadmap` | A1 | 同一個下週，從 A1 到 A4 每一站多交一件事 |
+| `week-unseen` | A1 | 助手看得到哪些訊息，看不到你的什麼 |
+| `week-calendar` | A2 | 牙醫給的兩個時間放進行事曆：一個不知道來不來得及，一個撞到 |
+| `week-skill` | A3 | 哪些每週一樣要存進 Skill，哪些每週不同要再給 |
+| `week-sunday` | A4 | 週日晚上自己開始，送出去之前停下來等你 |
 | `dinner-roadmap` | B1 | 同一個約飯網頁，從 B1 到 B5 每一站多了什麼 |
 | `dinner-tools` | B3 | 哪些工具拿資料，哪些工具會動手 |
 | `dinner-flow` | B4 | 約一次飯分幾步，哪些事停下來問你 |
@@ -39,11 +43,9 @@ node scripts/build-lesson-diagrams.cjs
 | `trip-plan-flow` | C3 | 先列步驟，再一步一步做，你同意才送出 |
 | `trip-send-once` | C4 | 斷電重跑，有沒有編號差在哪 |
 | `interface-choice-map`、`agent-guardrail-patterns` | 選修：操作網頁 | 先用哪個工具；每一關沒過會怎樣 |
-| `advanced-agentic-decision-map` | 選修：進階設計 | 同一個錯又出現，加哪一種做法 |
 | `research-citation` | 研究人員 | 一句話寫進文獻回顧前要核對什麼 |
 | `teacher-ai-review-loop` | 教師 | AI 幫忙，老師決定 |
 | `github-change-flow` | 開源專案入門 | 改一個錯字，怎麼放上 GitHub |
-| `agent-tool-axes` | Agent 工具怎麼分 | 遇到新工具，先問哪三件事 |
 | `subagent-composition-patterns` | Subagent 進階 | 下一步要不要等結果 |
 | `branch-decision-tree` | 首頁 README | 依角色挑第一個練習 |
 | `quote-to-report` | 結業專題 | 助手對信、查價，你在哪裡確認 |
@@ -51,7 +53,7 @@ node scripts/build-lesson-diagrams.cjs
 改圖時留意這兩件事：
 
 - **Plugin 不連到 Worktree**。Plugin 打包的是 Skill 和 Hook，Worktree 只是另一個資料夾，圖上不能寫成一起打包。
-- `github-commit-example`、`github-pr-example`、`github-issue-example` 是真實畫面的截圖，不用這個產生器。取景和標註在 `github-screenshot-guides.json`。
+- `github-pr-example` 是真實畫面的截圖，不用這個產生器。取景和標註在 `github-screenshot-guides.json`。
 
 ## 首頁動畫與角色練習
 
@@ -131,6 +133,8 @@ verification 混成同一件事。箭頭表示每次 action 會依序接受檢�
 `scripts/check-image-locale.py` 再檢查全站 locale 圖不會串錯。
 
 ## 2026-09-13：Stage 7.5 進階選擇圖
+
+2026-12-31 已從教材移除，圖檔可以從 Git 歷史找回。以下保留當時的製作紀錄。
 
 以 Codex 內建圖片生成工具建立 `advanced-agentic-decision-map.{png,en.png,zh-Hans.png}`。
 工具未提供可驗證的引擎版本，因此紀錄不宣稱特定 Image 型號。三語使用同一個
@@ -407,6 +411,8 @@ PNG 僅進行無損 IDAT 重壓縮，驗證解壓後掃描列位元組完全相�
 
 ### 真實 Commit 截圖（同批追加）
 
+2026-12-31 已移除 `github-commit-example*` 和 `github-issue-example*`，教材只留 PR 這一組。以下保留當時的製作紀錄。
+
 `github-commit-example.png`、`.en.png`、`.zh-Hans.png` 使用 PR #343 的合併 Commit `2956dc0b4960f6fecf5d3ab00f8b89bacc886e18`。2026-10-29 重新用 Chromium 擷取本專案公開頁面，改成直接圈選欄位的紅框與編號；新增 `github-pr-example*`（PR #343）與 `github-issue-example*`（Issue #314）各三語。九張圖用同一份 `github-screenshot-guides.json` 保存來源 URL、取景、框的位置、編號與三語標註；採 HTML/CSS 疊加標記後截圖，未用生成式工具重製 GitHub 介面。2026-12-23 把 `github-pr-example*` 的 ③ 改成和其他標記一樣大，移到 ② 右邊，用紅線接到 `main`；截圖內容沒有改。
 
 原畫面僅裁切；來源文字、作者、時間、狀態與統計不改寫。Commit 畫面保留 10 個變更檔案、+15／-13 及兩個父版本；時間不是 Push 時間。英文／簡中版替換教學標註，公開紀錄原有的中英文仍照原樣保留。Diff 的教學紅框不代表刪除；Closed 不保證已修好，Checks 數量也不代表通過。原始頁面 URL 與逐號說明在三語正文保持可見。
@@ -414,3 +420,9 @@ PNG 僅進行無損 IDAT 重壓縮，驗證解壓後掃描列位元組完全相�
 截圖先作完整尺寸與手機／桌面呈現檢查，再無損重壓縮 IDAT；解壓後的掃描列位元組一致。三份舊 Commit 大圖由精簡取景版本取代；六份新增 PR／Issue 圖使 PNG 數為 79。容量只依本批實測小幅調整總上限，單圖、單頁上限保持原值。
 
 維護者回饋後，九張圖的標註各縮成一句短說明；保留同一取景、紅框與編號。正文七個步驟各一句，操作指令與次要差別預設收合，逐號文字說明仍可見。
+
+## 2026-12-31：路線 A 改用下週的事
+
+新增五組圖：`week-roadmap`、`week-unseen`、`week-calendar`、`week-skill`、`week-sunday`，都由 `scripts/build-lesson-diagrams.cjs` 產生。
+圖片總數維持原上限，所以移掉五組文字已經講清楚的舊圖：`dinner-workflow`、`github-commit-example`、
+`github-issue-example`、`agent-tool-axes`、`advanced-agentic-decision-map`。需要時可以從 Git 歷史找回來。

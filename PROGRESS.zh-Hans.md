@@ -6,7 +6,7 @@
 
 **怎么用这份清单**
 
-1. 第一次接触 AI 智能体？从 [Stage 0](stages/00-foundations.zh-Hans.md) 开始。想直接试用 App？先[读一封改期信](branches/for-everyday-users.zh-Hans.md#reminder-practice)。
+1. 第一次接触 AI 智能体？从 [Stage 0](stages/00-foundations.zh-Hans.md) 开始。想直接试用 App？先[整理下周的消息](tracks/personal/A1-read-messages.zh-Hans.md)。
 2. 看这一章的**学习目标**和前提条件，做第一个练习。
 3. 把清单复制到自己的笔记，或在 GitHub 复制项目（Fork）。通过章末的**自我检查**，就在自己的副本打勾。**进度留给自己看，不用交作业。**
 
@@ -32,10 +32,10 @@
 <a id="路线-a--直接用-ai-agent"></a>
 ## 路线 A · 用 Personal Agent
 
-- [ ] 我能[找出客户的两个问题](branches/for-everyday-users.zh-Hans.md#reminder-practice)，看出还缺哪些资料。（A1）
-- [ ] 我知道[查空闲时间要开哪些权限](branches/for-everyday-users.zh-Hans.md#agent-permissions)，也能从合同查到费用。（A2）
-- [ ] 我能[把回信的做法写成 Skill](branches/for-everyday-users.zh-Hans.md#make-a-skill)，参考语气又不会照抄旧报价。（A3）
-- [ ] 我会在[收到回信后再查时间](branches/for-everyday-users.zh-Hans.md#build-a-workflow)，遇到冲突就保留原预约。（A4）
+- [ ] 我能[把一堆消息整理成下周清单](tracks/personal/A1-read-messages.zh-Hans.md)，没写的标“待确认”。（A1）
+- [ ] 我会[跟日历对时间](tracks/personal/A2-check-calendar.zh-Hans.md)，也知道怎么把权限收回来。（A2）
+- [ ] 我能[把做法存成 Skill](tracks/personal/A3-save-the-method.zh-Hans.md)，换一周的消息也能用。（A3）
+- [ ] 我[设好每周日的定时任务或闹钟](tracks/personal/A4-every-sunday.zh-Hans.md)，也知道怎么暂停。（A4）
 
 做完 A1 就可以做专题，[用助手比价](CAPSTONE.zh-Hans.md#track-a-project)，不用学终端。
 

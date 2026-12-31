@@ -1165,7 +1165,7 @@ If you want to go deeper, this paper-summary-bot can extend into:
 
 - **Review a paper together.** One assistant can identify strengths, another can look for gaps in the evidence and a third can summarize both views. Try the [researcher exercises](../branches/for-researcher.en.md).
 - **Write a conference report.** Start with the proceedings URL and ask for a summary of each track. Try the [knowledge worker exercises](../branches/for-knowledge-worker.en.md).
-- **Topic trend tracker**: scan arXiv weekly, compare new papers with existing Memory, and produce a weekly digest → [the scheduling exercise in A4](../branches/for-everyday-users.en.md#build-a-workflow)
+- **Topic trend tracker**: scan arXiv weekly, compare new papers with existing Memory, and produce a weekly digest → [the scheduling exercise in A4](../tracks/personal/A4-every-sunday.en.md)
 
 The first two each have a role page to practice on. The third uses the scheduling taught in Track A.
 

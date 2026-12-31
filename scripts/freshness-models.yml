@@ -233,7 +233,7 @@ stage01_fact_pack:
     hunyuan: 'https://cloud.tencent.com/announce/detail/2391'
 
 everyday_user_product_updates:
-  canonical: 'branches/for-everyday-users.md'
+  canonical: 'resources/personal-assistant-reference.md'
   claude_duet:
     verified_on: '2026-12-11'
     scope: ['availability', 'permissions', 'memory', 'usage-limits']
@@ -1305,7 +1305,7 @@ stale_patterns:
     note: 'Cookbook commands must stay on MCP v2, current OpenCode, and the current Aider Ollama path'
 
   - pattern: '(?i)(?:OpenCode V2|OpenCode 2 beta|opencode2|opencode\.ai/v2(?!/install(?![\w/-]|\.\w))|v2\.opencode\.ai|opencode\.ai/install|opencode-ai\b)'
-    include_files: ['branches/for-everyday-users.md', 'branches/for-developer.md', 'tracks/cli/A1-cli-intro.md', 'tracks/cli/A2-cli-workflow.md', 'resources/cli-agents-guide.md', 'resources/cookbook.md', 'stages/DESIGN.md']
+    include_files: ['resources/personal-assistant-reference.md', 'branches/for-developer.md', 'tracks/cli/A1-cli-intro.md', 'tracks/cli/A2-cli-workflow.md', 'resources/cli-agents-guide.md', 'resources/cookbook.md', 'stages/DESIGN.md']
     qualifier_terms: []
     note: 'Current learner pages must use the OpenCode name, opencode binary, and canonical docs; the one official installer now lives at opencode.ai/v2/install'
 

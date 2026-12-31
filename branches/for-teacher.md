@@ -22,8 +22,8 @@
 
 | 你想做的事 | 走哪一條 | 從這裡開始 |
 |:---|:---|:---|
-| 備課、出題、改寫說明 | **路線 A** | [A1 交代事情](./for-everyday-users.md#reminder-practice) |
-| 每週都要出的作業單，做成固定步驟 | **路線 A** | [A3 做成 Skill](./for-everyday-users.md#make-a-skill) |
+| 備課、出題、改寫說明 | **路線 A** | [A1 交代事情](../tracks/personal/A1-read-messages.md) |
+| 每週都要出的作業單，做成固定步驟 | **路線 A** | [A3 做成 Skill](../tracks/personal/A3-save-the-method.md) |
 | 一次整理很多份檔案 | **路線 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.md) |
 | 讓學生對著教材提問 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md)，再到 [C2](../stages/06-memory-rag.md) |
 
@@ -217,7 +217,7 @@ AI 可以草擬家長信、會議摘要與常見問題。寄出前刪除不必�
 
 - 只做一次備課：停在網頁工具即可。
 - 需要用自己的來源：先確認學校帳號的檔案、分享、保存與訓練條款，再使用來源型 notebook。
-- 每週重跑相同流程：先用 [A3 做成 Skill](./for-everyday-users.md#make-a-skill) 和 [A4 串成流程](./for-everyday-users.md#build-a-workflow) 練習，再和校方資訊人員確認帳號、權限和資料範圍。
+- 每週重跑相同流程：先用 [A3 做成 Skill](../tracks/personal/A3-save-the-method.md) 和 [A4 串成流程](../tracks/personal/A4-every-sunday.md) 練習，再和校方資訊人員確認帳號、權限和資料範圍。
 - 價格與方案會變，請以官方頁面為準。上面的時間也只是估計。
 
 </details>
@@ -253,7 +253,7 @@ AI 可以草擬家長信、會議摘要與常見問題。寄出前刪除不必�
 
 **下一站，挑一個。**
 
-- 下次換單元還要再做一次：把活動草稿的步驟[做成 Skill](./for-everyday-users.md#make-a-skill)。
-- 想連學校的行事曆或雲端硬碟：先看[連接與權限](./for-everyday-users.md#agent-permissions)，再問校方能不能開。
+- 下次換單元還要再做一次：把活動草稿的步驟[做成 Skill](../tracks/personal/A3-save-the-method.md)。
+- 想連學校的行事曆或雲端硬碟：先看[連接與權限](../tracks/personal/A2-check-calendar.md)，再問校方能不能開。
 - 想讓學生對著教材提問：走路線 C，從 [C1](../stages/03-tool-use-and-hello-agent.md) 學到 [C2](../stages/06-memory-rag.md)。
 - 也做研究：看[研究人員路線](./for-researcher.md)。

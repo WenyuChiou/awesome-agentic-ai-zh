@@ -45,7 +45,7 @@ CORE_LABELS = {
     ),
 }
 QUICK_START = (
-    "../branches/for-everyday-users.md#reminder-practice",
+    "../tracks/personal/A1-read-messages.md",
     "../stages/00-foundations.md",
     "study-plan.md",
     "courses.md",

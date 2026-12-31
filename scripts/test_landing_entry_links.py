@@ -11,18 +11,14 @@ from mkdocs.config import load_config
 from mkdocs_hooks import rewrite_local_html_links
 
 ROOT = Path(__file__).resolve().parents[1]
-ROLES = ("researcher", "developer", "teacher", "knowledge-worker", "everyday-users")
+ROLES = ("researcher", "developer", "teacher", "knowledge-worker")
 
 
 @pytest.mark.parametrize(
-    "suffix, exercise, email, permissions",
-    [
-        ("", "第一個練習", "客戶問了哪", "我有空"),
-        (".zh-Hans", "第一个练习", "客户问了哪", "我有空"),
-        (".en", "First exercise", "What did Yi-an", "Can I say yes"),
-    ],
+    "suffix, exercise",
+    [("", "第一個練習"), (".zh-Hans", "第一个练习"), (".en", "First exercise")],
 )
-def test_landing_entry_destinations(tmp_path, suffix, exercise, email, permissions):
+def test_landing_entry_destinations(tmp_path, suffix, exercise):
     config = load_config(str(ROOT / "mkdocs.yml"), docs_dir=str(tmp_path))
 
     def render(stem):
@@ -52,7 +48,7 @@ def test_landing_entry_destinations(tmp_path, suffix, exercise, email, permissio
         page_url=f"{suffix[1:]}/" if suffix else "",
     )
     assert re.findall(r'<a href="([^"]+)" class="aaz-map-track">', html) == [
-        "branches/for-everyday-users/#reminder-practice",
+        "tracks/personal/A1-read-messages/",
         "tracks/cli/A1-cli-intro/",
         "stages/03-tool-use-and-hello-agent/",
     ]
@@ -65,8 +61,7 @@ def test_landing_entry_destinations(tmp_path, suffix, exercise, email, permissio
     assert route.split('id="role-exercises"', 1)[1].count("<h2 ") == 1
     intro = html.split('class="aaz-map-foundation"', 1)[0]
     primary = re.findall(r'<a class="aaz-primary" href="([^"]+)">', intro)
-    first_email = destination("everyday-users", email, "reminder-practice")
-    assert primary == [first_email]
+    assert primary == ["tracks/personal/A1-read-messages/"]
     assert 'class="aaz-coding" href="tracks/cli/A1-cli-intro/"' in intro
     assert 'class="aaz-build" href="stages/03-tool-use-and-hello-agent/"' in intro
     # The route choice leads. Its explanation and Stage 0 link follow the map.
@@ -83,8 +78,7 @@ def test_landing_entry_destinations(tmp_path, suffix, exercise, email, permissio
     assert all('target="_self"' in link for link in lesson_links)
     assert "Python" not in intro
     assert 'href="resources/first-python/#first-local-exercise"' in html
-    calendar = destination("everyday-users", permissions, "agent-permissions")
-    assert f'href="{calendar}"' in html.split('class="aaz-role-links"', 1)[0]
+    assert 'href="tracks/personal/A2-check-calendar/"' in html.split('class="aaz-role-links"', 1)[0]
     choices = html.split('<div class="aaz-role-links">', 1)[1].split("</div>", 1)[0]
     links = ElementTree.fromstring(choices.strip()).findall("li/a")
     # The researcher's first exercise is the number check in the opening
@@ -107,8 +101,8 @@ def test_landing_entry_destinations(tmp_path, suffix, exercise, email, permissio
     assert f'<a id="{message}"></a>' in render("branches/for-everyday-users")
     assert [link.get("href") for link in links] == [
         destination("researcher", "📌"),
-        *(destination(role, exercise, "first-exercise") for role in ROLES[1:-1]),
-        first_email,
+        *(destination(role, exercise, "first-exercise") for role in ROLES[1:]),
+        "tracks/personal/A1-read-messages/",
     ]
     for link in links:
         assert link.findtext(".//strong")

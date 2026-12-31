@@ -19,9 +19,9 @@ NS = "{http://www.w3.org/2000/svg}"
 SIZE = (1672, 941)
 # The same five cards and icon positions are used for all translations.
 LOCALES = {
-    "zh-TW": ("", "你想先試哪件事？", "依需求選讀。核對文獻回顧裡的數字、改一句專案說明、設計影子實驗、整理會議待辦或找出改期信裡的兩個問題。"),
-    "en": (".en", "What would you like to try first?", "Check a number in a literature review, edit one line, plan a shadow experiment, list meeting tasks or spot two questions in a rescheduling email."),
-    "zh-Hans": (".zh-Hans", "你想先试哪件事？", "按需选读。核对文献回顾里的数字、改一句项目说明、设计影子实验、整理会议待办或找出改期邮件里的两个问题。"),
+    "zh-TW": ("", "你想先試哪件事？", "依需求選讀。核對文獻回顧裡的數字、改一句專案說明、設計影子實驗、整理會議待辦或把訊息排成下週清單。"),
+    "en": (".en", "What would you like to try first?", "Check a number in a literature review, edit one line, plan a shadow experiment, list meeting tasks or sort messages into a list for next week."),
+    "zh-Hans": (".zh-Hans", "你想先试哪件事？", "按需选读。核对文献回顾里的数字、改一句项目说明、设计影子实验、整理会议待办或把消息排成下周清单。"),
 }
 ROLES = ("research", "developer", "teacher", "knowledge", "everyday")
 # Crops include a small white margin, but never the name below or the card border.

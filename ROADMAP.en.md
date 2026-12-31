@@ -22,7 +22,7 @@
 
 All three tracks start with the shared foundation, `Stage 0 → 1 → 2 → 3`, then split.
 
-- **Track A · Use a personal agent** · `A1 → A2 → A3 → A4`. Once you’ve [read the rescheduling email](branches/for-everyday-users.en.md#reminder-practice), you can [compare quotes with an assistant](CAPSTONE.en.md#track-a-project). No terminal needed.
+- **Track A · Use a personal agent** · `A1 → A2 → A3 → A4`. Once you’ve [sorted a week of messages](tracks/personal/A1-read-messages.en.md), you can [compare quotes with an assistant](CAPSTONE.en.md#track-a-project). No terminal needed.
 - **Track B · Use a coding agent** · `B1 → B2 → B3 → B4 → Shared by B and C → B5`. After B5, you can do the same quote project.
 - **Track C · Build your own agent** · `C1 → C2 → C3 → Shared by B and C → C4`. Advanced design is optional. After C4, you can [build a quote comparison tool](CAPSTONE.en.md#track-b-project).
 

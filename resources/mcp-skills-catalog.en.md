@@ -10,7 +10,7 @@
 2. Start with an officially hosted service or reference implementation. Check who maintains it, what the license allows and which permissions it needs.
 3. Use test data and grant only the read-only access you need. Require human approval before writing, sending or deleting data.
 
-See how an assistant follows a Skill to draft a rescheduling email in [A3](../branches/for-everyday-users.en.md#make-a-skill). To practice connecting a tool, follow the [B3 example](../stages/05-claude-code-ecosystem.en.md). For installation and testing, use the instructions for the project you choose.
+See how an assistant follows a Skill to sort a week of messages in [A3](../tracks/personal/A3-save-the-method.en.md). To practice connecting a tool, follow the [B3 example](../stages/05-claude-code-ecosystem.en.md). For installation and testing, use the instructions for the project you choose.
 
 ## 🧩 Five terms to separate first
 

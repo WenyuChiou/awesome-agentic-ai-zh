@@ -87,10 +87,10 @@ FOUNDATION_LINKS = (
     "stages/tools-and-skills{}.md",
 )
 TRACK_A_LINKS = (
-    "branches/for-everyday-users{}.md#reminder-practice",
-    "branches/for-everyday-users{}.md#agent-permissions",
-    "branches/for-everyday-users{}.md#make-a-skill",
-    "branches/for-everyday-users{}.md#build-a-workflow",
+    "tracks/personal/A1-read-messages{}.md",
+    "tracks/personal/A2-check-calendar{}.md",
+    "tracks/personal/A3-save-the-method{}.md",
+    "tracks/personal/A4-every-sunday{}.md",
 )
 TRACK_B_LINKS = (
     "tracks/cli/A1-cli-intro{}.md",
@@ -314,14 +314,14 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
             rf'<a id="{anchor}"></a>(?:<a id="[^"]+"></a>)*\n### {TRACK[locale]} {letter}', visible,
         )
     role_list = landing.split('<div class="aaz-role-links"', 1)[1].split("</ul>", 1)[0]
-    roles = re.findall(r'<a href="(branches/for-[^"]+#[^"]+)">', role_list)
+    roles = re.findall(r'<a href="(branches/for-[^"]+#[^"]+|tracks/personal/[^"]+)">', role_list)
     table = _section(visible, "branch-decision-tree", HEADINGS[locale][3])
     assert len(roles) == 5
     assert re.findall(r'href="([^"]+)"', table) == roles
     assert re.findall(r'href="([^"]+)"', start) == [
         "https://muse.ai/", roles[-1], *tracks[1:], f"resources/first-python{suffix}.md#developer-tools",
     ]
-    personal = f"branches/for-everyday-users{suffix}.md#agent-permissions"
+    personal = TRACK_A_LINKS[1].format(suffix)
     opening = landing.split('class="aaz-map-foundation"', 1)[0]
     site_map = _section(landing, 'class="aaz-start"', 'class="aaz-role-links"')
     assert f"]({personal})" in site_map
@@ -335,14 +335,14 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
         assert opening.count(f'<a class="aaz-{cls}" href="{track}">') == 1
     import markdown
     rendered = markdown.markdown(visible, extensions=["extra"])
-    no_code, contract, conflict = {
-        "zh-TW": ("免寫程式", "合約", "講師"),
-        "zh-Hans": ("不用写代码", "合同", "讲师"),
-        "en": ("no code", "contract", "meeting"),
+    no_code, calendar, weekly = {
+        "zh-TW": ("免寫程式", "行事曆", "每週日"),
+        "zh-Hans": ("不用写代码", "日历", "每周日"),
+        "en": ("no code", "calendar", "every Sunday"),
     }[locale]
     assert no_code in rows[0]
     assert no_code in opening
-    assert all(term in app_track and term in site_map for term in (contract, conflict))
+    assert all(term.lower() in app_track.lower() and term in site_map for term in (calendar, weekly))
     assert "<strong>AI Agent</strong>" in rendered
     assert all("<strong>" in row for row in rows)
     for term in ("CAPSTONE", "PROGRESS"):
@@ -444,7 +444,7 @@ def test_docs_landing_exposes_the_localized_first_steps(locale: str, page: Path)
     assert len(re.findall(r'</a><br\s*/?>\s*<a class="aaz-(?:coding|build)"', links)) == 2
     css = _text(ROOT / "docs/stylesheets/extra.css")
     assert re.search(r'\.aaz-start-actions > p:first-child > br\s*\{\s*display:\s*none;', css)
-    assert f'class="aaz-primary" href="branches/for-everyday-users{suffix}.md#' in actions
+    assert f'class="aaz-primary" href="{TRACK_A_LINKS[0].format(suffix)}"' in actions
     assert f'href="resources/first-python{suffix}.md#first-local-exercise"' in html
     assert f'class="aaz-coding" href="tracks/cli/A1-cli-intro{suffix}.md"' in actions
     assert f'class="aaz-build" href="stages/03-tool-use-and-hello-agent{suffix}.md"' in actions
@@ -494,19 +494,17 @@ def test_cover_uses_the_same_course_and_role_icons_in_each_locale(page: Path) ->
             assert image.getchannel("A").getextrema() == (0, 255)
 
     source = _without_details(_text(page))
-    route_icons = {
-        name: glyph
-        for name, glyph in re.findall(
-            r'<a href="(?:tracks/cli/|branches/for-)(A[123]|code-and-test|researcher|developer|teacher|'
-            r'knowledge-worker|everyday-users)[^"]*">\s*'
-            r'<span class="aaz-glyph aaz-glyph--([^"]+)" aria-hidden="true">',
-            re.sub(r' aria-label="[^"]+"', '', source),
-        )
-    }
     roles = ("researcher", "developer", "teacher", "knowledge-worker", "everyday-users")
+    role_list = source.split('class="aaz-role-links"', 1)[1].split("</ul>", 1)[0]
+    assert tuple(re.findall(r'aaz-glyph--([\w-]+)" aria-hidden="true"', role_list)) == roles
+    route_icons = dict(re.findall(
+        r'<a href="tracks/(personal/A[1-4]|cli/A[1-3]|cli/code-and-test)[^"]*">\s*'
+        r'<span class="aaz-glyph aaz-glyph--([^"]+)" aria-hidden="true">',
+        re.sub(r' aria-label="[^"]+"', '', source.replace(role_list, "")),
+    ))
     assert route_icons == {
-        "A1": "knowledge-worker", "code-and-test": "terminal", "A2": "reading", "A3": "check",
-        **{role: role for role in roles},
+        "personal/A1": "prompt", "personal/A2": "key", "personal/A3": "reading", "personal/A4": "workflow",
+        "cli/A1": "knowledge-worker", "cli/code-and-test": "terminal", "cli/A2": "reading", "cli/A3": "check",
     }
     glyphs = re.findall(r'aaz-glyph--([\w-]+)" aria-hidden="true"', source)
     choices = source.split('class="aaz-start-actions"', 1)[1].split("</div>", 1)[0]
@@ -689,7 +687,9 @@ def test_course_map_links_directly_to_the_first_exercises(locale: str, page: Pat
     foundations = _section(course, 'class="reader-route-table"', "</table>")
     assert not re.search(r"\b(?:Python|JSON|Git|CLI|CoT)\b", foundations)
     assert "branch-decision-tree" in roles
-    assert roles.count('href="branches/') == 5
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    first_steps = re.findall(r'href="((?:branches|tracks)/[^"]+)"', roles)
+    assert len(first_steps) == 5 and first_steps[-1] == TRACK_A_LINKS[0].format(suffix)
 
 
 @pytest.mark.parametrize("locale,page", PAGES.items())
@@ -705,13 +705,13 @@ def test_workflow_branch_and_capstone_requirements_are_visible(locale: str, page
     }[locale]
     positions = [graph.index(term) for term in (plan, lookup, approval)]
     assert positions == sorted(positions)
-    email, shared, same_project = {
-        "zh-TW": ("改期信練習", "B、C 共用", "同一個專題"),
-        "zh-Hans": ("改期信练习", "B、C 共用", "同一个专题"),
-        "en": ("rescheduling email", "the shared part", "the same project"),
+    first_result, shared, same_project = {
+        "zh-TW": ("A1 的下週清單", "B、C 共用", "同一個專題"),
+        "zh-Hans": ("A1 的下周清单", "B、C 共用", "同一个专题"),
+        "en": ("A1 list", "the shared part", "the same project"),
     }[locale]
     rules = dict(re.findall(rf"^- \*\*{name} ([ABC])\*\* (.+)$", text.split("CAPSTONE.", 1)[1], re.M))
-    assert email in rules["A"] and not re.search(r"\b[BC]\d", rules["A"])
+    assert first_result in rules["A"] and not re.search(r"\b[BC]\d", rules["A"])
     assert all(term in rules["B"] for term in ("0–3", "B1–B5", shared, same_project))
     assert all(term in rules["C"] for term in ("0–3", "C1–C4", shared))
     suffix = page.name.removeprefix("README")
@@ -748,12 +748,13 @@ def test_workflow_branch_and_capstone_requirements_are_visible(locale: str, page
     daily_name = "branches/for-everyday-users" + suffix
     daily = _text(ROOT / daily_name)
     brief = _text(page.with_name("CAPSTONE" + suffix))
-    stops = [f"{daily_name}#{anchor}" for anchor in (
-        "reminder-practice", "agent-permissions", "make-a-skill", "build-a-workflow",
-    )]
+    stops = [link.format(suffix.removesuffix(".md")) for link in TRACK_A_LINKS]
     assert f"({stops[0]})" in brief
     assert f"(../{assistant})" in daily
-    assert "tracks/cli/" not in _section(daily, '<a id="reminder-practice"></a>', '<a id="learn-from-source"></a>')
+    for stop in stops:
+        assert f"(../{stop})" in daily or f'href="../{stop}"' in daily
+        assert "tracks/cli" not in _text(ROOT / stop).split("## ✅", 1)[0]
+    assert "tracks/cli/" not in daily.split("## ✅", 1)[0]
     app = progress.split(f"## {name} A · ", 1)[1].split("\n## ", 1)[0]
     assert app.count("- [ ]") == 4
     positions = [app.index(f"({stop})") for stop in (*stops, assistant)]
@@ -967,7 +968,7 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
             # C offers the first tool lesson and an optional programming primer.
             assert len(actions) == rows
             assert [action.count('<a href=') for action in actions] == [2, 1, 2]
-            assert 'href="branches/for-everyday-users' in actions[0]
+            assert 'href="tracks/personal/A1-read-messages' in actions[0]
             assert 'href="tracks/cli/A1-cli-intro' in actions[1]
             assert 'href="resources/first-python' in actions[2] and "#developer-tools" in actions[2]
             assert 'href="stages/03-tool-use-and-hello-agent' in actions[2]

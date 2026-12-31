@@ -21,9 +21,9 @@
 
 | 你想做的事 | 走哪一条 | 从这里开始 |
 |:---|:---|:---|
-| 整理会议记录、邮件和周报 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |
-| 连上日历或网盘 | **路线 A** | [A2 连接与权限](./for-everyday-users.zh-Hans.md#agent-permissions) |
-| 每周都做的事，串成一套流程 | **路线 A** | [A3 做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill)，再到 [A4 串成流程](./for-everyday-users.zh-Hans.md#build-a-workflow) |
+| 整理会议记录、邮件和周报 | **路线 A** | [A1 交代事情](../tracks/personal/A1-read-messages.zh-Hans.md) |
+| 连上日历或网盘 | **路线 A** | [A2 连接与权限](../tracks/personal/A2-check-calendar.zh-Hans.md) |
+| 每周都做的事，串成一套流程 | **路线 A** | [A3 做成 Skill](../tracks/personal/A3-save-the-method.zh-Hans.md)，再到 [A4 串成流程](../tracks/personal/A4-every-sunday.zh-Hans.md) |
 | 一次改很多份文件，或改小工具 | **路线 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.zh-Hans.md) |
 | 做一个同事也能用的工具 | **路线 C** | [C1 工具与循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md) |
 
@@ -195,11 +195,11 @@
 - [ ] 我查过数据能不能用，也知道怎么让助手在改动数据前先等人批准。
 - [ ] 我知道这次要用哪个工具，也知道哪些可以先不装。
 
-**想用手机接着练吗？** 会议没提到期限，改期信也没写费用。你可以到 [A1](./for-everyday-users.zh-Hans.md#reminder-practice) 练习找出还要确认的事。想一次核对多封信，可以试试[用助手比价](../CAPSTONE.zh-Hans.md#track-a-project)。
+**想用手机接着练吗？** 会议没提到期限，朋友约吃饭也常忘了说时间。你可以到 [A1](../tracks/personal/A1-read-messages.zh-Hans.md) 练习找出还要确认的事。想一次核对多封信，可以试试[用助手比价](../CAPSTONE.zh-Hans.md#track-a-project)。
 
 **下一站，挑一个。**
 
-- 每周会议都要整理一次：把步骤[做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill)。
-- 想从邮件一路做到日历：先做 A3，再看 [A4 串成流程](./for-everyday-users.zh-Hans.md#build-a-workflow)。发出前会先停下来问你。
+- 每周会议都要整理一次：把步骤[做成 Skill](../tracks/personal/A3-save-the-method.zh-Hans.md)。
+- 想让它每周自己开始：先做 A3，再看 [A4 串成流程](../tracks/personal/A4-every-sunday.zh-Hans.md)。寄出前会先停下来问你。
 - 想接公司的资料：先问[五个问题](../stages/05-claude-code-ecosystem.zh-Hans.md#before-you-connect)。要自己动手接，得先做完路线 B 的 B1–B2，再到 [B3](../stages/05-claude-code-ecosystem.zh-Hans.md) 练只读的连接。
 - 想做成同事也能用的工具：走路线 C，从 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 开始。

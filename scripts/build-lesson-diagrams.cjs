@@ -97,7 +97,7 @@ function stations(b, t, icons) {
     const x = 96 + step * i, tone = tones[i];
     if (i) b.line(`M${x - step + 57.6} 232h${step - 126.6}`, tone, { width: 3 });
     b.station(x, 232, icons[i], tone, { size: 104 });
-    b.pill(x, 180, n, tone, { w: /^[BC]\d/.test(n) ? 46 : /C/.test(n) ? 74 : 60 });
+    b.pill(x, 180, n, tone, { w: /^[ABC]\d/.test(n) ? 46 : /C/.test(n) ? 74 : 60 });
     b.label(x, 298, Math.min(step - 4.6, 184), label, note, tone, { size: 23.5, small: 19.5 });
   });
   b.lane(34, 428, 977, 128, "sage");
@@ -111,6 +111,79 @@ const layouts = {
   "dinner-roadmap": (b, t) => stations(b, t, ["edit", "rules", "integrate", "branches", "workflow", "package"]),
   // One trip helper all the way. Each stop fixes the trouble the last one left.
   "trip-roadmap": (b, t) => stations(b, t, ["weather", "magnifier", "workflow", "check", "package"]),
+  // One weekly list all the way. Each stop leaves you with one thing less to do.
+  "week-roadmap": (b, t) => stations(b, t, ["envelope", "calendar", "reading", "timer"]),
+  // What you pasted on top. Below, what the assistant would need and never saw.
+  "week-unseen": (b, t) => {
+    paper(b);
+    lanes(b, [t.seen, "robot", "sage"], [t.unseen, "ask", "rose"]);
+    ["tooth", "teacher-person", "bolt", "pot", "milk"].forEach((a, i) => { const x = 238 + 174 * i; b.station(x, UP, a, "sage"); b.label(x, UP + 53, 172, ...t.messages[i], "sage", { size: 24, small: 20 }); });
+    ["calendar", "you", "timer"].forEach((a, i) => { const x = 286 + 298 * i; b.station(x, LOW, a, "rose", { dash: true }); b.label(x, LOW + 53, 280, ...t.missing[i], "rose", { size: 24, small: 20 }); });
+  },
+  // The dentist's two times on the calendar: one leaves an unknown gap, one lands on a meeting.
+  "week-calendar": (b, t) => {
+    paper(b);
+    const at = hour => 172 + (hour - 9) * 102, rows = [LANE.top, LANE.low];
+    rows.forEach((top, r) => {
+      const tone = ["honey", "indigo"][r];
+      b.lane(26, top, 993, LANE.h, tone);
+      b.icon("calendar", 88, top + 78, 84); b.label(88, top + 128, 122, ...t.days[r], tone, { size: 27, small: 21 });
+      for (const hour of [9, 10, 11, 12, 13, 14, 15, 16, 17]) {
+        b.line(`M${at(hour)} ${top + 37}V${top + 45}`, tone, { head: false, width: 2 });
+        b.text(at(hour), top + 12, 60, `${hour}:00`, { size: 18.5, color: T.grey.line });
+      }
+    });
+    const event = (from, to, y, h, art, tone, words, dash = false) => {
+      const x = at(from) + 3, w = at(to) - at(from) - 6;
+      b.plain(x, y, w, h, tone, { dash, r: 14 });
+      if (art) b.icon(art, x + w / 2, y + 42, 58);
+      b.label(x + w / 2, y + (art ? 76 : 8), w - 8, words[0], words[1], tone, { size: 21.5, small: 18.5 });
+    };
+    const [thu, fri] = rows;
+    event(15, 16, thu + 52, 140, "tooth", "honey", [t.tooth, "15:00"], true);
+    event(16, 17, thu + 52, 140, "you", "indigo", [t.pick, "16:00"]);
+    b.card(at(9) + 10, thu + 58, 574, 128, "ask", "honey", ...t.ask, { art: 76, big: 26, small: 21 });
+    event(10, 11.5, fri + 48, 74, "", "indigo", t.brief);
+    event(10, 11, fri + 130, 74, "", "rose", [t.tooth, "10:00"]);
+    b.station(at(12) - 8, fri + 126, "fail", "rose", { size: 66 });
+    b.beside(at(12) + 36, fri + 126, 142, ...t.clash, "rose", { size: 25, small: 20 });
+    b.plain(at(14) + 3, fri + 52, at(17) - at(14) - 6, 148, "sage", { dash: true, r: 14 });
+    b.label(at(15.5), fri + 72, 288, ...t.free, "sage", { size: 25, small: 21 });
+  },
+  // What a Skill holds, and what you still bring each week.
+  "week-skill": (b, t) => {
+    paper(b);
+    [[t.keep, t.left, "sage", ["sheet", "magnifier", "edit"]], [t.give, t.right, "honey", ["timer", "envelope", "calendar"]]].forEach(([[head, tag], items, tone, art], i) => {
+      const x = 26 + 507 * i;
+      b.lane(x, 124, 486, 336, tone, 24);
+      b.text(x + 26, 138, 300, head, { size: 27, align: "left", weight: 700, color: T[tone].ink });
+      b.pill(x + 398, 157, tag, tone, { w: 132, h: 34, size: 20 });
+      items.forEach(([name, note], n) => b.card(x + 16, 184 + 90 * n, 454, 80, art[n], tone, name, note, { art: 58, big: 24, small: 20 }));
+    });
+    b.lane(26, 474, 993, 92, "indigo", 24);
+    b.icon("package", 84, 520, 66);
+    b.text(138, 484, 850, t.sum[0], { size: 25, align: "left", weight: 700, color: T.indigo.ink });
+    b.text(138, 522, 850, t.sum[1], { size: 21, align: "left" });
+  },
+  // Sunday night: five steps on its own clock, then your yes or no.
+  "week-sunday": (b, t) => {
+    paper(b);
+    const y = 248, s = 46, x = [116, 288, 460, 632, 804], end = 945;
+    b.lane(26, 124, 993, 306, "indigo", 24);
+    for (const i of [0, 1, 2, 3]) b.line(`M${x[i] + s} ${y}H${x[i + 1] - s - 11}`, "indigo");
+    ["timer", "calendar", "envelope", "edit", "you"].forEach((a, i) => {
+      const tone = i === 2 || i === 4 ? "honey" : "indigo";
+      b.station(x[i], y, a, tone, { size: 92 }); b.label(x[i], y + 54, 166, ...t.steps[i], tone, { size: 24, small: 20 });
+    });
+    for (const [to, turn, tone, a, words] of [[180, -10, "sage", "launch", t.yes], [320, 10, "rose", "edit", t.no]]) {
+      b.line(`M${x[4] + s} ${y}H868Q876 ${y} 876 ${y + turn}V${to - turn}Q876 ${to} 884 ${to}H${end - 45}`, tone);
+      b.station(end, to, a, tone, { size: 66 }); b.label(end, to + 36, 144, ...words, tone, { size: 22, small: 18.5 });
+    }
+    b.lane(26, 446, 993, 120, "rose", 24);
+    b.icon("shield", 90, 506, 80);
+    b.text(156, 462, 840, t.guard[0], { size: 25, align: "left", weight: 700, color: T.rose.ink });
+    b.text(156, 504, 846, t.guard[1], { size: 21, align: "left" });
+  },
   "trip-plan-flow": (b, t) => {
     // Five stops with one step that repeats, then what the graph calls each part.
     paper(b);
@@ -190,22 +263,6 @@ const layouts = {
     b.text(W / 2, 516, 980, t.next, { size: 23.5, weight: 700, color: T.rose.ink });
   },
 
-  // What the assistant does on top, what you decide below.
-  "dinner-workflow": (b, t) => {
-    const x = [230, 410, 612, 762, 936], s = BOXED / 2, stop = 511;
-    lanes(b, [t.helper, "robot", "blue"], [t.you, "you", "orange"]);
-    b.line(`M${x[0] + s} ${UP}H${x[1] - s - 11}`, "blue"); b.line(`M${x[1] + s} ${UP}H${x[2] - s - 11}`, "blue");
-    b.line(`M${stop} ${UP + 3}V${LOW - 58}`, "orange", { dash: true });
-    b.line(`M${x[2] + s} ${UP}H${x[3] - 18}Q${x[3]} ${UP} ${x[3]} ${UP + 18}V${LOW - s - 24}`, "orange");
-    const mid = (x[3] + x[4]) / 2;
-    b.line(`M${x[3] + s} ${LOW}H${x[4] - 52}`, "orange", { dash: true });
-    b.line(`M${x[3] + s} ${LOW - 22}H${mid - 16}Q${mid} ${LOW - 22} ${mid} ${LOW - 38}V${UP + 18}Q${mid} ${UP} ${mid + 18} ${UP}H${x[4] - s - 11}`, "blue");
-    ["ask", "calendar", "envelope"].forEach((a, i) => { b.station(x[i], UP, a, "blue", { n: i + 1 }); b.label(x[i], UP + 53, 186, t.steps[i][0], t.steps[i][1], "blue"); });
-    b.station(x[3], LOW, "check", "orange", { n: 4 }); b.label(x[3], LOW + 53, 190, t.steps[3][0], t.steps[3][1], "orange");
-    b.station(x[4], UP, "bell", "blue", { n: 5 }); b.label(x[4], UP + 53, 166, t.steps[4][0], t.steps[4][1], "blue");
-    b.icon("stop", stop, LOW, 78); b.text(stop, LOW + 52, 240, t.stops[2], { size: 22, weight: 700, color: T.orange.ink });
-    b.icon("stop", x[4], LOW, 78); b.text(x[4], LOW + 52, 156, t.stops[4], { size: 22, weight: 700, color: T.orange.ink });
-  },
   // The model asks on top; your program works below.
   "tool-use-loop": (b, t) => {
     const x = [232, 446, 596, 766, 936], s = BOXED / 2, stop = 386;
@@ -342,20 +399,6 @@ const layouts = {
     b.icon("stop", stop, LOW, 72); b.text(stop, LOW + 52, 136, t.no, { size: 21.5, weight: 700, color: T.orange.ink });
     x.forEach((at, i) => { b.station(at, y[i], art[i], tones[i], { n: i + 1 }); b.label(at, y[i] + 53, 188, t.steps[i][0], t.steps[i][1], tones[i]); });
   },
-  // A mistake you can repeat comes first. Each column starts from what you see.
-  "advanced-agentic-decision-map": (b, t) => {
-    const w = 239, x = [0, 1, 2, 3].map(i => 26 + i * 251.3), tones = ["blue", "orange", "green", "purple"], art = ["compare", "bolt", "shield", "gear"], y = 254;
-    const left = 522 - t.startWidth / 2; b.plain(left, 120, t.startWidth, 62, "red", { fill: T.red.paper }); b.icon("fail", left + 42, 151, 50); b.beside(left + 78, 151, t.startWidth - 84, t.start, "", "red", { size: 25, h: 56 });
-    b.line("M522 183V198", "grey", { head: false });
-    x.forEach((at, i) => {
-      const c = at + w / 2, side = c < 522 ? 14 : -14;
-      b.line(`M522 198H${c + side}Q${c} 198 ${c} 210V${y - 30}`, tones[i]);
-      b.lane(at, y, w, 244, tones[i], 20); b.pill(c, y, t.cards[i][0], tones[i], { w: 212, h: 38, size: t.pillSize });
-      b.icon(art[i], c, y + 82, 100); b.label(c, y + 140, w - 8, t.cards[i][1], "", tones[i], { size: 26 });
-      b.text(c, y + 180, w - 10, t.cards[i][2], { size: 18.5, color: T.grey.line, lh: 1.3 });
-    });
-    b.plain(26, 512, 993, 62, "grey", { fill: T.grey.paper, dash: true, width: 2.2 }); b.icon("reading", 74, 543, 48); b.beside(112, 543, 880, t.more, "", "grey", { size: 22, h: 54 });
-  },
   // Change one thing, take the same test again, then choose one of three.
   "model-harness-fit": (b, t) => {
     const x = [190, 522, 854], art = ["gear", "tools", "check"], y = 188, s = 45, w = 321, cx = [26, 362, 698], tones = ["green", "orange", "purple"], pic = ["shield", "edit", "trash"];
@@ -366,17 +409,6 @@ const layouts = {
     b.pill(522, 334, t.look, "grey", { w: t.lookWidth, h: 36, size: 22 });
     t.cards.forEach(([head, en, note], i) => { b.plain(cx[i], 386, w, 104, tones[i], { fill: T[tones[i]].paper }); b.icon(pic[i], cx[i] + 56, 438, 74); b.beside(cx[i] + 104, 438, w - 110, `${head}${en ? `<span style="font-size:18.5px;font-weight:400;color:${T.grey.line};margin-left:9px">${en}</span>` : ""}`, note, tones[i]); });
     b.plain(26, 502, 993, 72, "grey", { fill: T.grey.paper, dash: true }); b.icon("key", 78, 538, 54); b.beside(120, 538, 890, `${t.keep}<span style="font-weight:400;font-size:21.5px;color:${TEXT};margin-left:14px">${t.keepNote}</span>`, "", "grey", { size: 23, h: 60 });
-  },
-  // Three questions first, three familiar names after.
-  "agent-tool-axes": (b, t) => {
-    const w = 321, x = [26, 362, 698], tones = ["blue", "green", "orange"], art = ["idcard", "interface", "cloud"], small = ["edit", "integrate", "model"];
-    t.axes.forEach(([ask, name, en, list], i) => {
-      const c = x[i] + w / 2; b.lane(x[i], 134, w, 268, tones[i], 22); b.pill(c, 134, i + 1, tones[i]);
-      b.icon(art[i], c, 204, 96); b.label(c, 254, w - 14, ask, "", tones[i], { size: 27 }); b.text(c, 292, w - 14, `${name}${en ? `<span style="font-size:18.5px;color:${T.grey.line};margin-left:9px">${en}</span>` : ""}`, { size: 20.5 });
-      b.text(c, 330, w - 14, list, { size: 21, weight: 700, lh: 1.42 });
-    });
-    b.text(40, 416, 900, t.examples, { size: 23, weight: 700, color: NAVY, align: "left" });
-    t.cards.forEach(([head, note], i) => b.card(x[i], 458, w, 112, small[i], "grey", head, note, { art: 72, big: 24, small: 20.5 }));
   },
   // Your computer on top, the website below. Push carries the work across.
   "github-change-flow": (b, t) => {

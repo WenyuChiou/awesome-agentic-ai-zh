@@ -238,7 +238,7 @@ List only. Don’t order.
 
 `>-` lets the description span several lines. If your assistant doesn’t support Skills, you can save the checklist in your notes and paste it with the next recipe.
 
-Try another dish. Does the list still work? In [A3](../branches/for-everyday-users.en.md#make-a-skill), you can turn the steps for replying to a client into a skill.
+Try another dish. Does the list still work? In [A3](../tracks/personal/A3-save-the-method.en.md), you can turn the steps for sorting your week into a skill.
 
 **Before you use a Skill someone shared, open it and read it.** It’s like a recipe from a stranger. Whatever it says, the assistant may do.
 
@@ -274,7 +274,7 @@ All optional. Handy when you write a Skill or connect an account.
 
 Would you like to get something done on your phone, have an assistant edit files, or write the code yourself? Pick one.
 
-- **[Track A · Use a personal agent](../branches/for-everyday-users.en.md)** A phone is enough. Allow about 2 weeks. A client wants to reschedule. You can check availability and fees, then save the steps for replying as a Skill.
+- **[Track A · Use a personal agent](../branches/for-everyday-users.en.md)** A phone is enough. Allow about 2 weeks. You turn a pile of messages into one list, check it against your calendar and save the method as a Skill. In the end it starts on its own every Sunday.
 - **[Track B · Use a coding agent](../tracks/cli/A1-cli-intro.en.md)** Use a computer for 8–10 weeks. Bring an idea and build a dinner page your friends can use. No coding experience needed.
 - **[Track C · Build your own agent](03-tool-use-and-hello-agent.en.md)** You need a computer, and you’ll write Python. About 16–22 weeks. You decide when each step runs and when it stops. New to code? Start with [the setup page for beginners](../resources/first-python.en.md#developer-tools).
 
