@@ -36,12 +36,17 @@ def says(text):
     return Obj(content=text, tool_calls=None)
 
 
+def after_you_answer():
+    """你刚才同意了吗？照实回答。"""
+    return says("好，下次只说地铁怎么走。" if memory.load() else "好，这次先不记。")
+
+
 HOURS, STARS = "星光馆参观公告｜开放时间", "星光馆参观公告｜屋顶星空台"
 WAY, FOOD = "星光馆参观公告｜怎么去", "星光馆参观公告｜吃东西"
 SCRIPTS = {
     "1": (QUESTION, pages(HOURS, STARS), [says("星光馆周日开放时间是上午 9 点到下午 5 点。")]),
     "2": ("星光馆门票多少钱？", pages(HOURS, FOOD), [says("公告没写")]),
-    "3": ("请记住，我都坐地铁。", pages(WAY), [wants("remember", note="都坐地铁"), says("好，下次只说地铁怎么走。")]),
+    "3": ("请记住，我都坐地铁。", pages(WAY), [wants("remember", note="都坐地铁"), after_you_answer]),
 }
 
 
@@ -55,7 +60,8 @@ class FakeModel:
 
     def create(self, messages, **_):
         self.asked.append(list(messages))
-        return Obj(choices=[Obj(message=next(self.lines))])
+        line = next(self.lines)
+        return Obj(choices=[Obj(message=line() if callable(line) else line)])
 
 
 if __name__ == "__main__":

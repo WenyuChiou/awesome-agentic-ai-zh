@@ -446,7 +446,7 @@ python starter_anthropic.py
 
 - **語意記憶（Semantic Memory）**　關於你的事，例如「都搭捷運」。
 - **情節記憶（Episodic Memory）**　發生過的事，例如「上次查過星光館」。
-- **程序記憶（Procedural Memory）**　做事的步驟，例如「先查公告，再看天氣」。
+- **做法記憶（Procedural Memory）**　做事的步驟，例如「先查公告，再看天氣」。
 
 </details>
 

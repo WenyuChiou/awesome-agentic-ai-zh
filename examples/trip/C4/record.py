@@ -13,6 +13,9 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path += [str(ROOT / "C3"), str(ROOT / "C2")]  # 用 C3 的小助手
 

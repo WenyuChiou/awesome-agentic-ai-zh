@@ -201,6 +201,35 @@ def test_the_graph_from_the_page_never_sends_a_draft_nobody_saw(suffix: str, tmp
     assert run("y") == (0, nothing_waiting, 1), "already answered"
 
 
+@pytest.mark.parametrize("locale", FOLDERS)
+def test_the_demo_only_promises_what_it_saved(locale: str) -> None:
+    def last_reply(answer: str) -> str:
+        shown = subprocess.run([sys.executable, "-B", "demo.py", "3"], cwd=FOLDERS[locale] / "C2", input=f"{answer}\n", capture_output=True,
+                               text=True, encoding="utf-8", timeout=60, check=True).stdout.splitlines()
+        assert shown[-1].endswith("[]") == (answer == "n")
+        return shown[-2]
+
+    assert last_reply("n") != last_reply("y")
+
+
+@pytest.mark.parametrize("locale", FOLDERS)
+def test_every_script_can_print_on_an_old_windows_screen(locale: str) -> None:
+    """The line may sit in a file it imports. by_hand.py stays exactly what the reader wrote on the page."""
+    scripts = {path.stem: path.read_text(encoding="utf-8") for path in FOLDERS[locale].glob("C*/*.py") if path.stem in {"search", "plan", "memory"}}
+
+    def ready(source: str) -> bool:
+        imported = {node.module for node in ast.parse(source).body if isinstance(node, ast.ImportFrom)}
+        return "sys.stdout.reconfigure(" in source or any(ready(scripts[name]) for name in imported & scripts.keys())
+
+    for station in STATIONS:
+        folder = {path.stem: path.read_text(encoding="utf-8") for path in (FOLDERS[locale] / station).glob("*.py")}
+        for name, source in folder.items():
+            if name.startswith("test") or name == "by_hand":
+                continue
+            through = [folder[other] for other in ("starter", "loop") if re.search(rf"^(from|import) {other}\b", source, re.M)]
+            assert any(map(ready, [source, *through])), f"{station}/{name}.py"
+
+
 def test_the_languages_do_not_share_their_words_by_mistake() -> None:
     """Break one string and one step of the program: only the second may count as a difference."""
     source = 'def hello(name):\n    return f"Hi {name}" + "!"\n'

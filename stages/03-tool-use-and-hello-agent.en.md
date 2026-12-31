@@ -258,8 +258,8 @@ The new lines:
 - **`messages.append(...)`** The model does not remember the last round, so send it the forms and results again.
 - **`tool_call_id`** The number on each form, so the model knows which result belongs to which form.
 - **`range(5)`** Ask 5 times at most.
-- **The last `else`** It lines up with `for`. That is not a typo. It runs only after 5 tries without an answer.
-- **`temperature=0`** From before. Keeps answers stable.
+- **The last `else`** It lines up with `for`. It is not a typo. It runs only after 5 tries without an answer.
+- **`temperature=0`** From before. Makes answers steadier.
 
 <details markdown="1">
 <summary>Not sure what a line does?</summary>

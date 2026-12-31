@@ -49,7 +49,7 @@ Preferences are saved in `my_memory.json`. `python memory.py` shows them, and `p
 
 ### Cloud version (Anthropic, set aside `$0.01` for one run)
 
-Claude Haiku 5.5 costs `$0.10 / $0.50` per million input and output tokens. First set `ANTHROPIC_API_KEY` as in the [key setup example](../../README.en.md#cloud-key), and start Ollama too.
+Claude Haiku 5.5 costs `$0.10 / $0.50` per million input and output tokens. Set aside `$0.10` for ten runs, enough for the whole station. First set `ANTHROPIC_API_KEY` as in the [key setup example](../../README.en.md#cloud-key), and start Ollama too.
 
 ```powershell
 python starter_anthropic.py

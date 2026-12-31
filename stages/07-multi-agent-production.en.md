@@ -350,7 +350,7 @@ Delete `outbox.txt` and `my_sent.json`, then run the two lines from ① again. T
 
 `my_graph.py` from C3 has the same problem. If the power goes out right after sending, LangGraph runs that whole node again, so its `send` needs a number too.
 
-The finished versions are `record.py` and `send_once.py`. Delete your own `outbox.txt` before you run `send_once.py`.
+The finished versions are `record.py` and `send_once.py`. Before you run `send_once.py`, delete your own `outbox.txt`. To start over, delete `progress.json` too.
 
 <details markdown="1">
 <summary>Something looks different? Check these first</summary>
