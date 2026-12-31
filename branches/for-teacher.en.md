@@ -30,7 +30,7 @@ Try the first exercise on this page. To learn more after that, pick a track for 
 
 </div>
 
-New to AI assistants? Whichever track you pick, try the [shared foundation, Stages 0–3](../README.en.md#shared-foundation-stages-03) first. It takes about a week.
+New to AI assistants? Read [Stage 0](../stages/00-foundations.en.md), then try Track A. For Track B or C, finish the [shared foundation, Stages 0–3](../README.en.md#shared-foundation-stages-03) first (about a week).
 
 ## 🎯 Learning goals
 

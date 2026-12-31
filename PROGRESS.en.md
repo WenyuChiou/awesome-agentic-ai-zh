@@ -108,7 +108,7 @@ Choose one track for your capstone. [See the project brief and scoring rubrics](
 
 ## Suggested learning order
 
-Start with the shared foundation, `Stage 0 → 1 → 2 → 3`, then choose a track.
+Start with the shared foundation, `Stage 0 → 1 → 2 → 3`, then choose a track. For Track A, you can start A1 right after Stage 0.
 
 - **Track A** (use a personal agent) · `A1 → A2 → A3 → A4`. You can start the quote comparison project once you finish A1. It goes more smoothly after all four.
 - **Track B** (use a coding agent) · `B1 → B2 → B3 → B4 → Shared by B and C → B5`. You can start the quote comparison project once you pass B5.

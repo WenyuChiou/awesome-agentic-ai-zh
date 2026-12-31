@@ -33,7 +33,7 @@
 
 ## 🚪 进入条件
 
-做完 [Stage 0–3](../../stages/00-foundations.zh-Hans.md)，准备一部手机或一台电脑，还有一个能聊天的 AI 助手。
+读过 [Stage 0](../../stages/00-foundations.zh-Hans.md) 就能开始。准备一部手机或一台电脑，还有一个能聊天的 AI 助手。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>

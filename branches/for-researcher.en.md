@@ -27,19 +27,19 @@ The number is real. What did the authors count?
 <a id="choose-your-route"></a>
 ### Which track next?
 
-Try the [first exercise](#first-exercise) to see what 51.5% counts, then choose a track.
+Try the [first exercise](#first-exercise) first.
 
 <div class="reader-table-picker" align="center" markdown="1">
 
 | What you want to do | Track | Start here |
 |:---|:---|:---|
-| Find papers, take notes | **Track A** | [A1 Hand over a task](../tracks/personal/A1-read-messages.en.md) |
+| Sort meeting messages and deadlines | **Track A** | [A1 Hand over a task](../tracks/personal/A1-read-messages.en.md) |
 | Organize data files or change analysis code | **Track B** | [B1 Plan it](../tracks/cli/A1-cli-intro.en.md) |
 | Question hundreds of papers | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md), then [C2](../stages/06-memory-rag.en.md) |
 
 </div>
 
-New to AI assistants? Try [Stages 0–3](../README.en.md#shared-foundation-stages-03) (about a week).
+New to AI assistants? Read [Stage 0](../stages/00-foundations.en.md), then try A. B and C need [Stages 0–3](../README.en.md#shared-foundation-stages-03) (about a week).
 
 ## 🎯 Learning goals
 

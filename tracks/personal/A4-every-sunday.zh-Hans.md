@@ -316,11 +316,11 @@ ChatGPT 免费版改写“每周日晚上”就好。没连日历，就把练习
 - [ ] 陌生号码要的日历，助手没有发出去。
 - [ ] 我知道怎么暂停定时任务、怎么取消连接，假日程也删掉了。
 
-A1 那天，你一条一条自己对日期。现在每个周日晚上，手机会先来提醒你。你粘贴消息、看过草稿，再决定要不要发。
+A1 那天，你一条一条自己对日期。现在每周日晚上，手机会先提醒你。你粘贴消息、看过草稿，再决定要不要发。
 
-**“整理下周”的做法和定时任务，都可以留着继续用。** 接下来想做什么？
+**做法和定时任务都可以留着用。** 接下来想做什么？
 
-- **工作上的邮件和周报**　看[知识工作者的练习](../../branches/for-knowledge-worker.zh-Hans.md)，或试试[比价专题](../../CAPSTONE.zh-Hans.md#track-a-project)。
-- **看助手操作网页**　[选修：它该按“立即报名”吗？](../../stages/08-agent-interfaces.zh-Hans.md)
+- **工作上的邮件和周报**　看[知识工作者的练习](../../branches/for-knowledge-worker.zh-Hans.md#first-exercise)，或试试[比价专题](../../CAPSTONE.zh-Hans.md#track-a-project)。
+- **看助手操作网页**　[它该按“立即报名”吗？](../../stages/08-agent-interfaces.zh-Hans.md)
 - **做一个自己的小工具**　[路线 B 和助手一起做约饭网页](../cli/A1-cli-intro.zh-Hans.md)，不用先会写代码。
 - **自己写一个助手**　[路线 C 从查天气开始](../../stages/03-tool-use-and-hello-agent.zh-Hans.md)，要会一点 Python。

@@ -29,7 +29,7 @@
 
 </div>
 
-第一次用 AI 助手？三条路都建议先读[共用基础 Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，约一周。
+第一次用 AI 助手？读完 [Stage 0](../stages/00-foundations.zh-Hans.md)，就能先试路线 A。走路线 B、C，建议先读完[共用基础 Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，约一周。
 
 ## 🎯 学习目标
 1. 从原文找出决定、负责人、期限与证据，不让 AI 猜空白。

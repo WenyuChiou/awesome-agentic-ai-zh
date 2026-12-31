@@ -457,6 +457,23 @@ def test_site_copy_of_the_readme_does_not_send_readers_to_the_site(suffix: str) 
     assert site_link in hooks.on_page_markdown(source, page=other, config=None, files=None)
 
 
+@pytest.mark.parametrize(
+    ("page_url", "src", "served"),
+    [
+        ("about/", "examples/dinner/screens/B2.png", "../examples/dinner/screens/B2.png"),
+        ("en/about/", "examples/dinner/screens/B2.en.png", "../examples/dinner/screens/B2.png"),
+        ("zh-Hans/", "examples/dinner/screens/B2.zh-Hans.png", "examples/dinner/screens/B2.png"),
+        ("en/about/", "resources/ui/course/goal.webp", "../../resources/ui/course/goal.webp"),
+    ],
+)
+def test_pictures_in_raw_html_point_at_the_published_file(page_url: str, src: str, served: str) -> None:
+    from types import SimpleNamespace
+
+    page = SimpleNamespace(url=page_url, file=SimpleNamespace(src_path="notes.txt"))
+    html = hooks.on_page_content(f'<p><img src="{src}" alt=""></p>', page=page, config=None, files=None)
+    assert f'src="{served}"' in html
+
+
 def test_only_theme_search_share_placeholder_is_sanitized() -> None:
     html = (
         '<a href="javascript:void(0)" data-md-component="search-share">share</a>'

@@ -66,8 +66,6 @@ Take a step, look at the result, decide what’s next. That’s an **agent loop*
 
 ## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> Core terms
 
-Five words come up along the way.
-
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="Five terms for planning a trip">
 <table align="center">
   <thead><tr><th scope="col">First question</th><th scope="col">Core term</th><th scope="col">Plain meaning</th><th scope="col">In this example</th></tr></thead>
@@ -108,7 +106,7 @@ Want it to remember your preferences? See the <a href="tools-and-skills.en.md#re
 
 ### Does the assistant need my files?
 
-The venue and date are enough to look up hours. Before you hand over your itinerary, check which files it can read.
+The venue and date are enough to look up hours. Before you share your itinerary, check which files it can read.
 
 <a id="expense-practice"></a>
 <a id="practice-with-a-meal-expense-report"></a>
@@ -117,7 +115,7 @@ The venue and date are enough to look up hours. Before you hand over your itiner
 
 ## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Practice: Meal costs
 
-Filing expenses after a trip? If you correct lunch, will the total be right? Try this in a new chat. A free account works. No receipts or bank account needed.
+Filing expenses after a trip? If you correct lunch, will the total be right? Try this in a new chat. A free account works. No receipts or bank account.
 
 ```text
 Meals on my work trip
@@ -128,7 +126,7 @@ Dinner TWD 150
 Show a table and total.
 ```
 
-80 + 120 + 150 = **TWD 350**. Note the answer, then paste this into the same chat.
+80 + 120 + 150 = **TWD 350**. Now paste this into the same chat.
 
 ```text
 I got lunch wrong.
@@ -153,7 +151,7 @@ How much can I claim?
 
 **Got TWD 210?** Check that dinner still counts as spending.
 
-If you haven’t said whether you can claim dinner, the assistant should ask or mark it as unconfirmed.
+If you haven’t said whether you can claim dinner, it should ask or mark it as unconfirmed.
 
 <a id="-completion-check"></a>
 
@@ -168,7 +166,8 @@ If you haven’t said whether you can claim dinner, the assistant should ask or 
 
 ## <img class="course-symbol" src="../resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> What’s next?
 
-Calculators can add. If you say “I got lunch wrong,” how does the assistant know which number to change? Explore language models in <a href="01-llm-basics.en.md" target="_self">Stage 1</a>.
+- **Use one first:** On <a href="../tracks/personal/A1-read-messages.en.md">Track A</a>, sort next week’s messages on your phone (30 minutes).
+- **Understand it first:** If you say “I got lunch wrong,” how does it know which number to change? See <a href="01-llm-basics.en.md" target="_self">Stage 1</a>. Tracks B and C start there too.
 
 <a id="find-a-project"></a>
 <a id="-find-an-open-source-tool"></a>

@@ -28,7 +28,8 @@ New here? <a href="stages/00-foundations.en.md" target="_self">Check a meal clai
 <a class="aaz-coding" href="tracks/cli/A1-cli-intro.en.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · Use a coding agent</strong> <span class="aaz-choice-task">Build a small dinner page. No coding.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
 <a class="aaz-build" href="stages/03-tool-use-and-hello-agent.en.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · Build your own agent</strong> <span class="aaz-choice-task">In C1, write code to check the weather.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
-At 5–8 hours a week: A takes about 2 weeks, B 8–10 and C 16–22.
+First exercise, not counting setup: A takes about 30&nbsp;minutes, B&nbsp;40&nbsp;minutes and C&nbsp;2&nbsp;hours.<br>
+At 5–8 hours a week: A takes about 2&nbsp;weeks, B&nbsp;8–10 and C&nbsp;16–22.
 
 [View the map](#course-map)
 [Practice with AI](resources/study-plan.en.md)
@@ -36,9 +37,14 @@ At 5–8 hours a week: A takes about 2 weeks, B 8–10 and C 16–22.
 </div>
 </div>
 
+<div class="aaz-showcase">
+<a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/index.html"><img src="examples/dinner/screens/B2.en.png" alt="The finished dinner page. Three people are free on Saturday and three on Sunday, so it suggests both days and leaves the choice to you."></a>
+<p><strong>See a finished page first</strong><br>Track B builds this dinner page. Tap a box to change who is free, then see which day it suggests.<br><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/index.html">Open it and try</a></p>
+</div>
+
 ## Course map
 
-Stages 0–3 are the shared foundation. Choose A to hand over small tasks on your phone, B to have an assistant edit files or write code, or C to build your own agent. You can also [pick a role exercise](#role-exercises).<a id="shared-foundations"></a>
+Stages 0–3 are the shared foundation. Choose A to hand over small tasks on your phone (you can start right after Stage 0), B to have an assistant edit files or write code, or C to build your own agent. You can also [pick a role exercise](#role-exercises).<a id="shared-foundations"></a>
 
 <div class="aaz-map-foundation" markdown="1">
 

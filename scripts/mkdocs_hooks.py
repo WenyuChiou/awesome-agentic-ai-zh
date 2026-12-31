@@ -1174,6 +1174,12 @@ def list_short_terms(html: str, *, locale: str) -> str:
     return _SHORT_TERMS.sub(replace, html)
 
 
+def _served_path(path: str) -> str:
+    """`screens/B2.en.png` is published as `en/…/screens/B2.png`; other files keep their path."""
+    localized = re.fullmatch(r"(.+)\.(en|zh-Hans)(\.png)", path)
+    return f"{localized[2]}/{localized[1]}{localized[3]}" if localized else path
+
+
 def on_page_content(html: str, *, page, config, files) -> str:
     from mkdocs.utils import get_relative_url
 
@@ -1182,7 +1188,7 @@ def on_page_content(html: str, *, page, config, files) -> str:
     html = rewrite_local_html_links(html, src_path=src, page_url=page.url)
     html = re.sub(r"<p>\s*</p>\s*(?=<h[1-6]\b)", "", _ANCHOR_OF_THE_TITLE.sub("", html))
     html = _UI_ASSET.sub(
-        lambda match: match["attr"] + get_relative_url(match["path"], page.url), html
+        lambda match: match["attr"] + get_relative_url(_served_path(match["path"]), page.url), html
     )
     locale = _locale_for_page(src, page.url)
     html = name_kit_downloads(html, locale=locale)

@@ -17,7 +17,7 @@ Here you’ll first reply to the dentist in your own voice. Then you’ll write 
 </tbody>
 </table>
 
-**This table shows what to save and what to leave out.** You can [start right away](#skill-tone).
+**This table shows what to save.** You can [start right away](#skill-tone).
 
 ## 📌 Learning goals
 
@@ -30,13 +30,15 @@ Here you’ll first reply to the dentist in your own voice. Then you’ll write 
 
 ## 🚪 Entry requirements
 
-Do [A1](./A1-read-messages.en.md) and [A2](./A2-check-calendar.en.md) first. You don’t need to connect a calendar or send anyone a real message.
+Do [A1](./A1-read-messages.en.md) and [A2](./A2-check-calendar.en.md) first. No need to connect a calendar or send a real message.
+
+New to Skills? See [Stage 3](../../stages/tools-and-skills.en.md#step-card).
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
 
-- About 30 minutes, with five or six messages to your assistant.
-- You can save a Skill on the free plans of Gemini and Claude. For Claude, you upload it from a computer. If your assistant can’t save Skills, a note on your phone works almost as well.
+- About 30 minutes and five or six messages.
+- You can save a Skill on the free plans of Gemini and Claude. For Claude, you upload it from a computer. If yours can’t save Skills, a note on your phone works almost as well.
 
 </details>
 
@@ -56,7 +58,7 @@ Do [A1](./A1-read-messages.en.md) and [A2](./A2-check-calendar.en.md) first. You
 
 ## 📚 Required reading
 
-Read only the one for your assistant. It takes about five minutes.
+Read the one for your assistant. About five minutes.
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> **Gemini:** <a href="https://support.google.com/gemini/answer/17094296?hl=en">Create and manage skills</a>
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude:** <a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">How to create custom skills</a>

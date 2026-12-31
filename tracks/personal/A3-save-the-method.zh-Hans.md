@@ -6,9 +6,9 @@
 
 > <a href="./A2-check-calendar.zh-Hans.md">← A2 看日历</a> · **路线 A · 用 Personal Agent** · <a href="./A4-every-sunday.zh-Hans.md">下一站：A4 时间到就做 →</a>
 
-分成三段、注明谁发的、没写的标“待确认”、跟日历对一次。这些话你都讲过了，下周换一批消息，还要从头再输一遍吗？
+分成三段、注明谁发的、没写的标“待确认”、跟日历对一次。这些话都讲过了，下周还要从头再输一遍吗？
 
-这一站先用你的语气回牙医，再把整套做法写下来，换一周的消息试试看。好用的话，就存成一份 **Skill**。
+这一站先用你的语气回牙医，再把整套做法写下来，换一周的消息试试。好用的话，就存成 **Skill**。
 
 <table align="center">
 <tbody>
@@ -17,26 +17,28 @@
 </tbody>
 </table>
 
-**哪些要存、哪些不要存，就看这张表。** 可以直接[开始练习](#skill-tone)。
+**要存哪些，看这张表。** 可以直接[开始练习](#skill-tone)。
 
 ## 📌 学习目标
 
-- 让助手学你的语气，不把旧的事情写进来。
+- 让助手学你的语气，不写进旧的事情。
 - 请它别把你的日程告诉对方。
-- 把每次都一样的步骤，写成一份说明。
-- 换一周的消息，确认这份说明还能用。
+- 把每次都一样的步骤写下来。
+- 换一周的消息，确认说明还能用。
 
 ![左边存进 Skill：分成三段、对日历、先写草稿。右边每次再给：今天几号、这周的消息、这周的日程。](../../resources/diagrams/week-skill.zh-Hans.png)
 
 ## 🚪 进入条件
 
-做过 [A1](./A1-read-messages.zh-Hans.md) 和 [A2](./A2-check-calendar.zh-Hans.md)。不用连日历，也不用真的发消息给谁。
+做过 [A1](./A1-read-messages.zh-Hans.md) 和 [A2](./A2-check-calendar.zh-Hans.md)。不用连日历，也不用真的发消息。
+
+第一次听到 Skill？先看 [Stage 3](../../stages/tools-and-skills.zh-Hans.md#step-card)。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
 
-- 大约 30 分钟，总共发五六次消息。
-- Gemini 和 Claude 的免费版可以存 Skill，Claude 要用电脑上传。没有这个功能，存成手机备忘录，效果差不多。
+- 大约 30 分钟，发五六次消息。
+- Gemini 和 Claude 的免费版可以存 Skill，Claude 要用电脑上传。没有这个功能，存成手机备忘录也可以。
 
 </details>
 
@@ -48,15 +50,15 @@
 <tbody>
 <tr><td><strong>技能（Skill）</strong></td><td>写好一次，下次照着做的说明。</td><td>把“整理下周”的五个步骤存起来。</td></tr>
 <tr><td><strong>语气示例（Style Example）</strong></td><td>你以前写过的句子。</td><td>给它看两条旧消息，只学怎么说话。</td></tr>
-<tr><td><strong>使用时机（Description）</strong></td><td>告诉助手什么时候该拿出这份说明。</td><td>写“粘贴好几条消息时使用”。</td></tr>
-<tr><td><strong>测试案例（Test Case）</strong></td><td>拿来试试看的例子。</td><td>换一周的消息，再问一个不相干的问题。</td></tr>
+<tr><td><strong>使用时机（Description）</strong></td><td>告诉助手什么时候用这份说明。</td><td>写“粘贴好几条消息时使用”。</td></tr>
+<tr><td><strong>测试案例（Test Case）</strong></td><td>拿来试的例子。</td><td>换一周的消息，再问一个不相干的问题。</td></tr>
 </tbody>
 </table>
 </div>
 
 ## 📚 必读
 
-看你用的那一家就好，大概五分钟。英文的可以用浏览器翻译。
+看你用的那一家就好，约五分钟。英文可用浏览器翻译。
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> **Gemini**　<a href="https://support.google.com/gemini/answer/17094296?hl=zh-Hans">创建和管理 skill</a>（简中）
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude**　<a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">怎么写自己的 Skill</a>
@@ -64,7 +66,7 @@
 
 ## 🛠 动手练习
 
-> **安全提醒**　牙医和朋友都是编的，草稿写完不用发出去。
+> **安全提醒**　牙医和朋友都是编的，草稿不用发出去。
 
 <a id="skill-tone"></a>
 ### 练习 1：用你的语气回牙医

@@ -337,9 +337,9 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     assert re.findall(r'href="([^"]+)"', table) == roles
     assert re.findall(r'href="([^"]+)"', start) == [
         "https://muse.ai/", roles[-1], *tracks[1:], f"resources/first-python{suffix}.md#developer-tools",
-        FINISHED_EXAMPLE[locale], FINISHED_EXAMPLE[locale],
+        FINISHED_EXAMPLE[locale],
     ]
-    finished = _section(landing, 'class="aaz-showcase"', '<a id="course-map"></a>')
+    finished = _section(landing, 'class="aaz-showcase"', "\n## ")
     for copy in (start, finished):
         assert f'src="{FINISHED_PICTURE[locale]}"' in copy
     assert re.findall(r'href="([^"]+)"', finished) == [FINISHED_EXAMPLE[locale]] * 2

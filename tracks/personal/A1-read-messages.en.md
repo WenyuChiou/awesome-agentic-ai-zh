@@ -33,7 +33,7 @@ All four stations on Track A deal with the same week. Here, you start by copying
 
 ## 🚪 Entry requirements
 
-Finish [Stages 0–3](../../stages/00-foundations.en.md) first. You need a phone or a computer, and an AI assistant you can chat with.
+Read [Stage 0](../../stages/00-foundations.en.md) first. You need a phone or a computer, and an AI assistant you can chat with.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>

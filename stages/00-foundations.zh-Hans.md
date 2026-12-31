@@ -66,8 +66,6 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> 核心名词
 
-这段行程会用到五个词。
-
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="安排行程的五个名词">
 <table align="center">
   <thead><tr><th scope="col">先处理什么</th><th scope="col">正式核心词</th><th scope="col">通俗解释</th><th scope="col">在这一章怎么用</th></tr></thead>
@@ -108,7 +106,7 @@
 
 ### 要让助手读取我的文件吗？
 
-查开馆时间只需要日期和场馆名称。若要把行程文件交给助手，先确认它能读取哪些文件。
+查开馆时间只要日期和场馆名称。要交出行程文件，先确认它能读取哪些文件。
 
 <a id="expense-practice"></a>
 <a id="动手练习试着报销餐费"></a>
@@ -128,7 +126,7 @@
 请列成表格，算出总额。
 ```
 
-80 + 120 + 150 = **350 元**。先记下答案，再把下面这段粘贴到同一个对话里。
+80 + 120 + 150 = **350 元**。再把这段粘贴到同一个对话里。
 
 ```text
 午餐我记错了，是 130 元。
@@ -148,9 +146,9 @@
 | 实际花费 | 80 + 130 + 150 = **360 元** |
 | 可以报销 | 80 + 130 = **210 元** |
 
-**算出 210 元就对了吗？** 可以再看看明细。晚餐 150 元不能报销，仍然要算进实际花费。
+**算出 210 元就对了吗？** 再看明细，晚餐 150 元不能报销，仍然要算进实际花费。
 
-如果没说晚餐能不能报销，助手应该先问你，或标成“待确认”。
+没说晚餐能不能报销，助手应该先问你，或标成“待确认”。
 
 <a id="-完成检查"></a>
 
@@ -165,7 +163,8 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 下一步
 
-计算器能算出总额。可是你说“午餐我记错了”，助手怎么知道该改哪一笔？到 <a href="01-llm-basics.zh-Hans.md" target="_self">Stage 1</a>，看看语言模型怎么回答。
+- **想先拿来用**　到<a href="../tracks/personal/A1-read-messages.zh-Hans.md">路线 A</a>，用手机整理下周的消息，约 30 分钟。
+- **想先弄懂它**　你说“午餐记错了”，它怎么知道改哪一笔？到 <a href="01-llm-basics.zh-Hans.md" target="_self">Stage 1</a> 看看。路线 B、C 也往这里走。
 
 <a id="find-a-project"></a>
 <a id="-怎么找现成的开源工具"></a>
