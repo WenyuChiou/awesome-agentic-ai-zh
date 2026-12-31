@@ -94,7 +94,7 @@ Too many messages? A **personal agent** like Meta Muse or <a href="https://grok.
 
 <a id="track-a-get-work-done-with-a-cli-agent"></a><a id="-track-b-develop-with-a-coding-agent"></a>
 ### <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> Track B: Use a coding agent
-A **coding agent** reads and edits files and runs commands. Start at [B1](tracks/cli/A1-cli-intro.en.md) by making a dinner page for friends.
+A **coding agent** reads and edits files and runs commands. Start at [B1](tracks/cli/A1-cli-intro.en.md): make a dinner page for friends.
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters B1–B5</summary>
@@ -131,7 +131,7 @@ Each chapter adds to one trip assistant. Its **workflow** checks the weather, re
 <tr><td><a href="stages/06-memory-rag.en.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>Look up and remember</a></td><td><strong>When does Starlight Hall open?</strong><br>It reads notices first: Retrieval-Augmented Generation (<strong>RAG</strong>).</td></tr>
 <tr><td><a href="stages/04-agent-frameworks.en.md"><img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C3</strong><br>Arrange the workflow</a></td><td><strong>Stargazing Saturday or Sunday?</strong><br>List the steps, look things up, and wait for your OK before sending.</td></tr>
 <tr><td><a href="stages/harness-and-loop.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>Shared by B and C</strong><br>Boundaries, harness, and loop</a></td><td><strong>It keeps retrying. When should it stop?</strong><br>No time in the invite? It rewrites, up to three times.</td></tr>
-<tr><td><a href="stages/07-multi-agent-production.en.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>Go live</a></td><td><strong>Still right with other questions?</strong><br>Test every change (<strong>Eval</strong>). A power cut won’t send it twice.</td></tr>
+<tr><td><a href="stages/07-multi-agent-production.en.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>Go live</a></td><td><strong>Still right with other questions?</strong><br>Test every change (<strong>Eval</strong>). A power cut won’t send messages twice.</td></tr>
 </tbody>
 </table>
 </div>
@@ -171,7 +171,7 @@ They work together, not as layers.
 <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> **When can I start the [Capstone](CAPSTONE.en.md)?**　[Track progress](PROGRESS.en.md)
 
 <details class="readme-fold" markdown="1">
-<summary>What to finish first</summary>
+<summary>What to do first</summary>
 
 - **Track A** A1–A4 work on a phone. After the A1 list, try [comparing quotes](CAPSTONE.en.md#track-a-project). Excel is easier on a computer.
 - **Track B** Stages 0–3, B1–B5 and the shared part, then the same project.

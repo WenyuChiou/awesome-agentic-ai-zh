@@ -103,7 +103,7 @@ to email all customers.
 
 <a id="second-exercise"></a>
 ## 🛠 Second exercise: read a table
-Your manager asks, “Which of these three months sold best?” The table is made up, so connect nothing. Guess first.
+Your manager asks, “Which of these three months sold best?” The table is made up, so connect no accounts. Guess first.
 
 ```text
 My manager asks:
@@ -176,7 +176,7 @@ Dec | 160 | 4
 </table>
 </div>
 
-Don’t install MCP on sight. Is a built-in App/Connector safe enough? Need a custom tool, or the same tool in another assistant? Take Track B and practice connecting MCP in [B3](../stages/05-claude-code-ecosystem.en.md).
+Don’t rush to install MCP. Is a built-in App/Connector safe enough? Need a custom tool, or the same tool in another assistant? Take Track B and practice connecting MCP in [B3](../stages/05-claude-code-ecosystem.en.md).
 
 <a id="reading"></a>
 ## 📖 Required reading

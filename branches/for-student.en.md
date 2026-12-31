@@ -200,7 +200,7 @@ Once it makes sense, say “Test me on a new situation. Don’t tell me the answ
 
 ## 📚 Required reading
 
-Just read the one for the assistant you use. It takes about five minutes. With a study mode on, you don’t have to say “don’t give me the answer” every time.
+Read the one for your assistant, about five minutes. With a study mode on, you can skip “don’t give me the answer”. No study mode? Paste the prompt above.
 
 1. <picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle" /></picture> [Study mode in ChatGPT](https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt) ⭐⭐⭐⭐⭐: type `@study` at the start of your message, then choose “Study”. Every plan has it.
 2. <img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> [Guided Learning in Gemini](https://support.google.com/gemini/answer/16448384?hl=en) ⭐⭐⭐⭐⭐: on a computer, click “Add files”, “More tools” and “Guided Learning”. It’s still rolling out in the phone app. If you can’t find it, use the prompt above.

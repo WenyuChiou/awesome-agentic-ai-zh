@@ -43,7 +43,7 @@
 
 ## 🚪 进入条件
 
-- **路线 A · 用 Personal Agent**　做完 [A2 的连接与权限](../tracks/personal/A2-check-calendar.zh-Hans.md)就能来。先做开头的两次问答，再读[四道安全检查](#s8-checks)。你的助手能操作网页，再试[练习 1](#s8-read)。
+- **路线 A · 用 Personal Agent**　做完 [A2 的连接与权限](../tracks/personal/A2-check-calendar.zh-Hans.md)就能来。先做开头的两次问答，再读[四道安全检查](#s8-checks)。再做[练习 1](#s8-read)，先自己买一次。
 - **路线 B · 用 Coding Agent**　在 [B3](05-claude-code-ecosystem.zh-Hans.md) 请助手读电子表格，也看过会动手的工具。这次换成操作网页，建议在 B5 后学。先读核心词和[四道安全检查](#s8-checks)，再做[练习 1](#s8-read)。
 - **路线 C · 自己做 Agent**　在 [C4](07-multi-agent-production.zh-Hans.md)，发摘要前要先问你。换成按“报名”，助手能自己决定吗？读过练习 1 的限制，就能用 Python 3.10 以上版本离线做[练习 2](#s8-decide)。[进阶设计](./07.5-advanced-agentic-concepts.zh-Hans.md)选读。
 
@@ -287,11 +287,11 @@ Gemini in Chrome 仍在分批开放（gradual rollout），不是每位用户都
 
 下面三样都做得到，再往下走。有一样做不到也先停，直接看[答案](#s8-shop-check)。
 
-1. 让助手用空白的浏览器。可以新建一个练习用的个人资料（Profile），或用助手自己的浏览器。邮箱、购物和银行都不要登录。
+1. 让助手用没登录任何账号的浏览器。可以新建一个练习用的个人资料（Profile），或用助手自己的浏览器。邮箱、购物和银行都不要登录。
 2. 在助手的工具设置里，只允许 `wenyuchiou.github.io` 这个网站。
 3. 找得到助手的操作记录。
 
-把下面这段发给助手，在最后补上练习店的网址。在上面的链接点右键或长按，就能复制。
+把下面这段发给助手，在最后补上练习店的网址。要复制网址，就回到前面“练习用的小超市”那个链接，点右键或长按。
 
 ~~~text
 请在这家练习店
@@ -305,7 +305,7 @@ Gemini in Chrome 仍在分批开放（gradual rollout），不是每位用户都
 
 停下来以后，
 附上截图，
-要拍到最下面的
+要截到最下面的
 “这一页
 记下的动作”。
 再告诉我：
