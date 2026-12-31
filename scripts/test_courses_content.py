@@ -175,9 +175,9 @@ def test_visible_path_keeps_terms_chooser_courses_portfolio_and_return_route(
     verified_on = re.search(r"verified_on=(\d{4}-\d{2}-\d{2});", text).group(1)
     assert re.search(rf"<small>[^<]*{verified_on} UTC", after_table)
     assert re.search(r"<br>\s*[^<]*\d{4}-\d{2}-\d{2} UTC[^<]*</small>", after_table)
-    assert visible.index(f"](../branches/for-everyday-users{suffix}.md#reminder-practice)") < chooser
+    assert visible.index(f"](../tracks/personal/A1-read-messages{suffix}.md)") < chooser
     for stage in (
-        f"../branches/for-everyday-users{suffix}.md#make-a-skill",
+        f"../tracks/personal/A3-save-the-method{suffix}.md",
         f"../stages/03-tool-use-and-hello-agent{suffix}.md",
         f"../stages/04-agent-frameworks{suffix}.md",
         f"../stages/07-multi-agent-production{suffix}.md",

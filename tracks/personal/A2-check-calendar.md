@@ -1,6 +1,6 @@
 # A2 — 那天有空嗎？
 
-> **繁體中文**
+> **繁體中文** | [简体中文](./A2-check-calendar.zh-Hans.md) | [English](./A2-check-calendar.en.md)
 
 <!-- freshness: canonical=tracks/personal/A2-check-calendar.md; verified_on=2026-12-31; scope=calendar-connectors,permissions,free-plans; max_age_days=90 -->
 
@@ -80,9 +80,14 @@ A1 的助手建議週五早上，可是它沒看過你的行事曆。這一站�
 今天是 1 月 8 日（五）。
 這是我下週的行事曆：
 
-1/11（一）09:30–10:30 週會
-1/14（四）16:00–17:00 接小孩
-1/15（五）10:00–11:30 客戶簡報
+1/11（一）09:30–10:30
+週會
+
+1/14（四）16:00–17:00
+接小孩
+
+1/15（五）10:00–11:30
+客戶簡報
 
 牙醫說洗牙可以改成：
 1/14（四）15:00
@@ -145,7 +150,7 @@ A1 的助手建議週五早上，可是它沒看過你的行事曆。這一站�
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude**　聊天框的「＋」→ Connectors → Manage connectors
 - <picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle" /></picture> **ChatGPT**　Settings → Plugins，看有沒有 Google Calendar
 
-用別的助手，或找不到按鈕，可以看[各家的設定位置](../../branches/for-everyday-users.md#product-settings)。
+用別的助手，或找不到按鈕，可以看[各家的設定位置](../../resources/personal-assistant-reference.md#product-settings)。
 
 **④ 開一個新對話，這次不貼行程。** 舊對話裡已經有答案，看不出它有沒有真的去看。
 
@@ -228,6 +233,8 @@ A1 的助手建議週五早上，可是它沒看過你的行事曆。這一站�
 </table>
 
 <small>內容查核 · 2026-12-31 UTC</small>
+
+<a id="calendar-privacy"></a>
 
 ## 🎯 精選 Projects
 

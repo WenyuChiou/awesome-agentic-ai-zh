@@ -210,7 +210,7 @@ description: >-
 
 `>-` 讓說明可以分行寫。助手不支援 Skill 時，清單可以先存進手機筆記，下次和食譜一起貼。
 
-換道菜試試，清單還對嗎？到了 [A3](../branches/for-everyday-users.md#make-a-skill)，你也可以把回信的步驟寫成技能。
+換道菜試試，清單還對嗎？到了 [A3](../tracks/personal/A3-save-the-method.md)，你也可以把「整理下週」的步驟寫成技能。
 
 **用別人分享的 Skill 前，建議先打開看過。** 就像陌生人給的食譜，裡面寫什麼，助手都可能照做。
 
@@ -246,7 +246,7 @@ description: >-
 
 想用手機辦事、請助手改檔案，還是自己寫程式？選一件你想做的事就好。
 
-- **[路線 A · 用 Personal Agent](../branches/for-everyday-users.md)**　用手機就能練，約 2 週。客戶想改期，你可以查空檔、核對費用，再把回信的步驟存成 Skill。
+- **[路線 A · 用 Personal Agent](../branches/for-everyday-users.md)**　用手機就能練，約 2 週。把一堆訊息整理成下週清單，跟行事曆對一次，再把做法存成 Skill。最後每週日它會自己開始。
 - **[路線 B · 用 Coding Agent](../tracks/cli/A1-cli-intro.md)** 電腦練習，約 8–10 週。帶著一個想法，做出朋友也能用的約飯網頁，不用先會寫程式。
 - **[路線 C · 自己做 Agent](03-tool-use-and-hello-agent.md)**　要用電腦，也要寫 Python，約 16–22 週。自己決定每一步何時跑、何時停。第一次寫程式，建議先看[開發前準備](../resources/first-python.md#developer-tools)。
 

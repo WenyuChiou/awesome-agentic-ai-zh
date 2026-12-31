@@ -32,7 +32,7 @@ A **Skill** lists steps an assistant can follow again. It can also include scrip
 
 Some assistants let you install a **Plugin** to add several features at once. It can include Skills, commands, actions that run when an event occurs (hooks), or MCP settings. MCP does not define a plugin format, so another assistant may need a different plugin.
 
-Try [A3](branches/for-everyday-users.en.md#make-a-skill) to reply in your own style when a customer asks to reschedule. Follow [B3](stages/05-claude-code-ecosystem.en.md) to let an assistant read a Google Sheet. To compare Apps, Connectors, CLI Agents and MCP Servers, see the [CLI agents guide](resources/cli-agents-guide.en.md).
+Try [A3](tracks/personal/A3-save-the-method.en.md) to have an assistant reply in your own tone. Follow [B3](stages/05-claude-code-ecosystem.en.md) to let an assistant read a Google Sheet. To compare Apps, Connectors, CLI Agents and MCP Servers, see the [CLI agents guide](resources/cli-agents-guide.en.md).
 
 ## 📚 Five safe starting points
 

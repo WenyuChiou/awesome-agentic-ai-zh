@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=resources/courses.md; verified_on=2026-12-16; scope=course-availability,cost,certificate,assessment,repository-status; max_age_days=90 -->
 
-**New to AI assistants?** Try [reading the email in A1](../branches/for-everyday-users.en.md#reminder-practice) in your usual chat window. Then choose a **course** below.
+**New to AI assistants?** Try [sorting the messages in A1](../tracks/personal/A1-read-messages.en.md) in your usual chat window. Then choose a **course** below.
 
 <a href="../index.en.md#course-map">Back to the learning map</a> · [Look up a term](glossary.en.md)
 
@@ -118,7 +118,7 @@ Lin will book a room.
 
 Check Lin’s row. **The room booking should say “TBD”.** If the assistant wrote Friday, ask which sentence gave that deadline.
 
-**Using an assistant**　Keep the notes, list and corrections. Follow [A3’s rescheduling email example](../branches/for-everyday-users.en.md#make-a-skill) to turn your steps into a Skill. Try it on new meeting notes.
+**Using an assistant**　Keep the notes, list and corrections. Follow [A3’s “next week” example](../tracks/personal/A3-save-the-method.en.md) to turn your steps into a Skill. Try it on new meeting notes.
 
 **Building an agent**　Save your code or a demo. Connect a tool in [C1](../stages/03-tool-use-and-hello-agent.en.md), plan the steps in [C3](../stages/04-agent-frameworks.en.md) and use an evaluation (Eval) in [C4](../stages/07-multi-agent-production.en.md) to check for invented deadlines.
 

@@ -100,18 +100,16 @@ git pull --ff-only
 
 ### 看一笔真实修改
 
-看本项目的截图，按红框编号找位置。手机可打开原图放大。
+可以打开下面的原页，照着文字找位置。PR 那页的内容比较多，附一张有编号的截图，手机可打开原图放大。
 
 **1. Commit：一笔修改记录。** [Commit 原页](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commit/2956dc0b4960f6fecf5d3ab00f8b89bacc886e18)
 
-![Commit：一笔修改记录](diagrams/github-commit-example.zh-Hans.png)
-
-- <strong>① 版本编号（SHA）</strong>：找回这一笔版本。
-- <strong>② 作者与编写时间</strong>：作者栏记录的名字与日期。
-- <strong>③ 修改说明（Message）</strong>：这次改了什么。
-- <strong>④ 分支（Branch）</strong>：这里显示 main 分支。
-- <strong>⑤ 更改文件数</strong>：这笔改了 10 个文件。
-- <strong>⑥ 前后差异（Diff）</strong>：绿色＋是新增的文字。
+- <strong>版本编号（SHA）</strong>：找回这一笔版本。
+- <strong>作者与编写时间</strong>：作者栏记录的名字与日期。
+- <strong>修改说明（Message）</strong>：这次改了什么。
+- <strong>分支（Branch）</strong>：这里显示 main 分支。
+- <strong>更改文件数</strong>：这笔改了 10 个文件。
+- <strong>前后差异（Diff）</strong>：绿色＋是新增的文字。
 
 **2. PR：请人检查修改。** [PR #343 原页](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/343)
 
@@ -125,12 +123,10 @@ git pull --ff-only
 
 **3. Issue：提出问题。** [Issue #314 原页](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues/314)
 
-![Issue：提出问题](diagrams/github-issue-example.zh-Hans.png)
-
-- <strong>① 问题标题与编号</strong>：用一句话说出问题。
-- <strong>② 状态（Closed）</strong>：已结束跟踪，不一定修好了。
-- <strong>③ 问题描述</strong>：做了什么？发生了什么？
-- <strong>④ 受影响的文件</strong>：指出出问题的文件。
+- <strong>问题标题与编号</strong>：用一句话说出问题。
+- <strong>状态（Closed）</strong>：已结束跟踪，不一定修好了。
+- <strong>问题描述</strong>：做了什么？发生了什么？
+- <strong>受影响的文件</strong>：指出出问题的文件。
 
 <details markdown="1">
 <summary>再认识几个小区别</summary>

@@ -42,7 +42,7 @@ Rain changed your plans? It can check museum hours and prices. With permission t
 <table align="center">
 <thead><tr><th scope="col" width="31%">I want to…</th><th scope="col">Start here</th></tr></thead>
 <tbody>
-<tr><td><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>Use a personal agent</strong></td><td>Try an app like <a href="https://muse.ai/"><img src="resources/ui/brands/muse.webp" alt="" width="20" align="absmiddle"> Meta Muse</a>. <a href="branches/for-everyday-users.en.md#reminder-practice">Read a rescheduling email</a> (no code).</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>Use a personal agent</strong></td><td>Try an app like <a href="https://muse.ai/"><img src="resources/ui/brands/muse.webp" alt="" width="20" align="absmiddle"> Meta Muse</a>. <a href="tracks/personal/A1-read-messages.en.md">Sort a week of messages</a> (no code).</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>Use a coding agent</strong></td><td><a href="tracks/cli/A1-cli-intro.en.md">Build a small dinner page</a> with Claude Code or Codex. No coding experience needed.</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>Build your own agent</strong></td><td>Design an <strong>agentic workflow</strong> in code. In C1, <a href="stages/03-tool-use-and-hello-agent.en.md">build an assistant that checks the weather</a>. New to code? See <a href="resources/first-python.en.md#developer-tools">coding basics</a>.</td></tr>
 </tbody>
@@ -74,7 +74,7 @@ Start with Stages 0–3, skip what you know, [pick a task by role](#choose-an-ex
 
 <a id="track-a-use-an-existing-agent"></a><a id="-track-a-use-an-ai-agent-directly"></a>
 ### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Track A: Use a personal agent
-A **personal agent** is a ready-made helper like Meta Muse or <a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a>. ChatGPT works too. Use a phone or browser.
+A **personal agent** is a ready-made helper like Meta Muse or <a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a>. ChatGPT works too. Use a phone or browser. [See the four stations first](branches/for-everyday-users.en.md).
 
 <details class="readme-fold" markdown="1">
 <summary>See stops A1–A4</summary>
@@ -83,10 +83,10 @@ A **personal agent** is a ready-made helper like Meta Muse or <a href="https://g
 <table align="center">
 <thead><tr><th scope="col" width="31%">Exercise</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><a href="branches/for-everyday-users.en.md#reminder-practice"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A1</strong><br>Hand over a task</a></td><td><strong>What did the client ask?</strong><br>Find the questions about time and cost in the email.</td></tr>
-<tr><td><a href="branches/for-everyday-users.en.md#agent-permissions"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A2</strong><br>Connections and permissions</a></td><td><strong>I’m free. Can I say yes?</strong><br>Check the instructor’s schedule and contract. Limit calendar access.</td></tr>
-<tr><td><a href="branches/for-everyday-users.en.md#make-a-skill"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A3</strong><br>Make a Skill</a></td><td><strong>How can I sound like myself?</strong><br>Save a Skill. Reuse your tone and check today’s fee.</td></tr>
-<tr><td><a href="branches/for-everyday-users.en.md#build-a-workflow"><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A4</strong><br>Build a workflow</a></td><td><strong>The client agreed. Can I book it?</strong><br>Check again. If a meeting conflicts, keep the original booking.</td></tr>
+<tr><td><a href="tracks/personal/A1-read-messages.en.md"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A1</strong><br>Hand over a task</a></td><td><strong>So many messages this week. Where do I start?</strong><br>Paste them all in. Get dates and to-dos back.</td></tr>
+<tr><td><a href="tracks/personal/A2-check-calendar.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A2</strong><br>Connections and permissions</a></td><td><strong>Am I free that day?</strong><br>Check your calendar for clashes. Then take the access back.</td></tr>
+<tr><td><a href="tracks/personal/A3-save-the-method.en.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A3</strong><br>Make a Skill</a></td><td><strong>Do I have to explain it again every week?</strong><br>Reply in your own tone. Save the method as a Skill.</td></tr>
+<tr><td><a href="tracks/personal/A4-every-sunday.en.md"><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A4</strong><br>Build a workflow</a></td><td><strong>Can it start on its own?</strong><br>Every Sunday it lists your week. You decide what to send.</td></tr>
 </tbody>
 </table>
 </div>
@@ -173,7 +173,7 @@ They work together, not as layers.
 <details class="readme-fold" markdown="1">
 <summary>What to finish first</summary>
 
-- **Track A** You can do A1–A4 on a phone. After the A1 rescheduling email, try [comparing quotes](CAPSTONE.en.md#track-a-project). A computer helps you check attachments and update Excel.
+- **Track A** You can do A1–A4 on a phone. After the A1 list, try [comparing quotes](CAPSTONE.en.md#track-a-project). A computer helps you check attachments and update Excel.
 - **Track B** Finish Stages 0–3, B1–B5 and the shared part, then do the same project.
 - **Track C** Finish Stages 0–3, C1–C4 and the shared part, then [build a price comparison tool](CAPSTONE.en.md#track-b-project).
 </details>
@@ -193,7 +193,7 @@ They work together, not as layers.
 <tr><td>Developers</td><td><a href="branches/for-developer.en.md#first-exercise">Edit a sentence in the README</a><br>Did anything else change?</td></tr>
 <tr><td>Teachers</td><td><a href="branches/for-teacher.en.md#first-exercise">Plan a 15-minute shadow experiment</a><br>Is the science correct?</td></tr>
 <tr><td>Knowledge workers</td><td><a href="branches/for-knowledge-worker.en.md#first-exercise">Turn meeting notes into tasks</a><br>Who does each task, by when?</td></tr>
-<tr><td>Everyday users</td><td><a href="branches/for-everyday-users.en.md#reminder-practice">Read a rescheduling email</a><br>Try a reminder in A4.</td></tr>
+<tr><td>Everyday users</td><td><a href="tracks/personal/A1-read-messages.en.md">Sort a week of messages</a><br>Set a weekly reminder in A4.</td></tr>
 </tbody>
 </table>
 </div>

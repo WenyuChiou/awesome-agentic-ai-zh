@@ -28,7 +28,12 @@ cat > "$SRC_DIR/SUMMARY.md" <<'EOF'
 
 # 路線 A — 用 Personal Agent
 
-- [A1–A4 — 交代、連接、Skill、流程](branches/for-everyday-users.md)
+- [路線 A 怎麼走](branches/for-everyday-users.md)
+- [A1 — 整理訊息](tracks/personal/A1-read-messages.md)
+- [A2 — 看行事曆](tracks/personal/A2-check-calendar.md)
+- [A3 — 存成 Skill](tracks/personal/A3-save-the-method.md)
+- [A4 — 時間到就做](tracks/personal/A4-every-sunday.md)
+- [各家個人助手的設定（查閱）](resources/personal-assistant-reference.md)
 
 # 路線 B — 用 Coding Agent
 

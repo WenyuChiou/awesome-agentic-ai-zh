@@ -45,9 +45,7 @@
 
 </div>
 
-看图下方的例子。你可以用 OpenCode 或 Pi 改文件，通过 OpenRouter 选云服务，也可以搭配 Ollama 在本机运行模型。选好助手后，还要确认它实际连到哪个模型。
-
-![遇到新工具，先问三件事。它负责什么，从哪里使用，在哪里运行。下方是例子，OpenCode 和 Pi 会改文件，OpenRouter 转发请求，Ollama 在本机跑模型。](diagrams/agent-tool-axes.zh-Hans.png)
+举个例子。你可以用 OpenCode 或 Pi 改文件，通过 OpenRouter 选云服务，也可以搭配 Ollama 在本机运行模型。选好助手后，还要确认它实际连到哪个模型。
 
 ## 🧭 常见工具放在哪里
 

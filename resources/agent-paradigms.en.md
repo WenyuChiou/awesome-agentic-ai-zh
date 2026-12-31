@@ -45,9 +45,7 @@ Can an assistant on your own computer still send data elsewhere? Yes. The table 
 
 </div>
 
-Read the examples along the bottom. OpenCode or Pi can edit files. You can route requests through OpenRouter or run a model locally with Ollama. Check which model your assistant actually calls.
-
-![Ask three things about a new tool. What does it do, where do you use it, and where does it run? Below, OpenCode and Pi edit files, OpenRouter routes requests and Ollama runs models locally.](diagrams/agent-tool-axes.en.png)
+Here’s an example. OpenCode or Pi can edit files. You can route requests through OpenRouter or run a model locally with Ollama. Check which model your assistant actually calls.
 
 ## 🧭 Where common tools fit
 

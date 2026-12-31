@@ -148,24 +148,26 @@ def test_developer_identity_and_surface_are_visibly_distinct(
 
 
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
-def test_reply_examples_highlight_prose_without_changing_copyable_prompts(suffix):
-    text = (ROOT / f"branches/for-everyday-users{suffix}.md").read_text(encoding="utf-8")
+def test_reply_examples_stress_prose_without_changing_copyable_prompts(suffix):
+    text = (ROOT / f"tracks/personal/A3-save-the-method{suffix}.md").read_text(encoding="utf-8")
     flags = code_line_flags(text)
     for line, in_code in zip(text.split("\n"), flags, strict=True):
         if in_code:
-            assert "<mark" not in line and "</mark>" not in line
+            assert "**" not in line and not re.search(r"</?\w+>", line)
 
-    # A3 contrasts the old fee and the wording reused in the new reply.
-    a3 = text.split('id="make-a-skill"', 1)[1].split('id="build-a-workflow"', 1)[0]
-    phrases = re.findall(r'^> [^\n]*?<mark class="aaz-mail-(\w+)">([^<>]+)</mark>', a3, re.M)
-    assert [kind for kind, _ in phrases] == ["check", "keep", "check", "keep"]
-    assert all(0 < len(phrase) <= 40 for _, phrase in phrases)
-    assert text.count('<mark class="aaz-mail-client">') == 2
+    # The first reply gives away what the learner is busy with. That part is in bold, so readers spot it.
+    tone = text.split('id="skill-tone"', 1)[1].split('id="skill-write"', 1)[0]
+    leak, = re.findall(r"^> [^\n]*?\*\*([^*\n]+)\*\*", tone, re.M)
+    busy = {"": ("接小孩", "客戶簡報"), ".en": ("pick up my kid", "client presentation"), ".zh-Hans": ("接孩子", "客户汇报")}[suffix]
+    assert all(reason in leak for reason in busy)
+    # The reply that sounds like the learner keeps the greeting and drops the reasons.
+    final = re.findall(r"^> [^\n]+", tone, re.M)[-1]
+    assert not any(reason in final for reason in busy)
 
 
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
 def test_everyday_catalog_is_compact_complete_and_visible(suffix: str) -> None:
-    text = (ROOT / f"branches/for-everyday-users{suffix}.md").read_text(encoding="utf-8")
+    text = (ROOT / f"resources/personal-assistant-reference{suffix}.md").read_text(encoding="utf-8")
     table = compact_catalog(text)
     assert len(re.findall(r'<div data-field="entry">', table)) == 17
     assert len(re.findall(r'<a href="', table)) == 17
@@ -182,7 +184,7 @@ def test_everyday_catalog_is_compact_complete_and_visible(suffix: str) -> None:
 
 @pytest.mark.parametrize("field", ("identity", "use", "status", "limits"))
 def test_compact_catalog_rejects_losing_an_original_field(field: str) -> None:
-    text = (ROOT / "branches/for-everyday-users.md").read_text(encoding="utf-8")
+    text = (ROOT / "resources/personal-assistant-reference.md").read_text(encoding="utf-8")
     changed, count = re.subn(rf'<div data-field="{field}">.*?</div>', "", text, count=1, flags=re.S)
     assert count == 1
     with pytest.raises(AssertionError):
@@ -301,7 +303,12 @@ def test_stage07_explanations_are_left_aligned_and_deploy_is_bold(suffix: str) -
 
 
 # How many core terms each group of a page with a term list holds.
+# Track A has only four terms a page, so its tables have no group column.
 TERM_LISTS = {
+    "tracks/personal/A1-read-messages": (4,),
+    "tracks/personal/A2-check-calendar": (4,),
+    "tracks/personal/A3-save-the-method": (4,),
+    "tracks/personal/A4-every-sunday": (4,),
     "tracks/cli/A1-cli-intro": (4, 1),
     "tracks/cli/A2-cli-workflow": (3, 1),
     "stages/05-claude-code-ecosystem": (1, 2, 1),
@@ -327,10 +334,12 @@ def test_core_terms_are_a_table_on_github_and_a_list_on_the_site(stem: str, suff
     assert "<details" not in terms.split("</table>", 1)[0] and terms.count('class="reader-core-terms reader-terms-list"') == 1
     table = terms.split('<div class="reader-core-terms', 1)[1].split("</div>", 1)[0]
     # On GitHub, `nowrap` keeps a short group name such as 動手前 on one line.
-    assert re.search(r'<tr><th scope="col" nowrap>[^<]+</th>(?:<th scope="col">[^<]+</th>){3}</tr>', table)
+    grouped = not stem.startswith("tracks/personal/")
+    group_head = r'<th scope="col" nowrap>[^<]+</th>' if grouped else ""
+    assert re.search(rf'<tr>{group_head}(?:<th scope="col">[^<]+</th>){{3}}</tr>', table)
     rows = []
     for group, size in zip(re.findall(r"<tbody>(.*?)</tbody>", table, re.S), TERM_LISTS[stem], strict=True):
-        assert f'<th scope="rowgroup" rowspan="{size}" align="center" valign="middle" nowrap>' in group
+        assert grouped == (f'<th scope="rowgroup" rowspan="{size}" align="center" valign="middle" nowrap>' in group)
         found = [re.findall(r"<td(?: nowrap)?>(.*?)</td>", row, re.S) for row in re.findall(r"<tr>(.*?)</tr>", group, re.S)]
         assert len(found) == size
         rows += found
@@ -525,14 +534,14 @@ def test_track_b_outcomes_and_copyable_rules(suffix: str) -> None:
     setup = lesson("tracks/cli/shopping-list-lab").split('id="recipe-run"', 1)[1].split("git init", 1)[0]
     assert "`README.txt`" in setup and "`python shopping.py`" in setup
 
-    # The email Skill borrows tone, never past fees or permission to send. The Track B requests say what to
+    # The Track A steps never pick a time, tell others the learner's plans or send anything. The Track B requests say what to
     # leave alone, how many tries are allowed, and that saving or sharing waits for the reader.
     cards = {
-        ("branches/for-everyday-users", "make-a-skill", "text"): {
-            "": ("空檔", "合約", "請先問我", "只參考稱呼和語氣", "費用和附件", "署名", "不要寄出或改預約"),
-            ".zh-Hans": ("空闲时间", "合同", "请先问我", "只参考称呼和语气", "费用和附件", "署名", "不要发出或改预约"),
-            ".en": ("both calendars", "contract", "Ask me", "greeting and tone", "fees and attachments",
-                    "Sign as", "Draft only. Don’t send", "or move the booking"),
+        ("tracks/personal/A3-save-the-method", "skill-write", "text"): {
+            "": ("一項寫一行", "標「待確認」", "還沒對行事曆", "時間讓我自己選", "不說我在忙什麼", "不要寄出"),
+            ".zh-Hans": ("一项写一行", "标“待确认”", "还没对日历", "时间让我自己选", "不说我在忙什么", "不要发出去"),
+            ".en": ("one line per item", 'write "to confirm"', "not checked yet", "Let me choose\n   the times",
+                    "Don't say what\n   I'm busy with", "Don't send anything"),
         },
         ("tracks/cli/A2-cli-workflow", "cli-5", "markdown"): {
             "": ("沒回覆的人不算有空", "由我決定", "一次只改我說的那件事"),
@@ -725,7 +734,11 @@ BRAND_ICON_PAGES = {
     "resources/cli-agents-guide": 17,
     "resources/setup-guide": 16,
     "branches/for-developer": 16,
-    "branches/for-everyday-users": 13,
+    "resources/personal-assistant-reference": 13,
+    "tracks/personal/A1-read-messages": 13,
+    "tracks/personal/A2-check-calendar": 12,
+    "tracks/personal/A3-save-the-method": 7,
+    "tracks/personal/A4-every-sunday": 10,
 }
 
 

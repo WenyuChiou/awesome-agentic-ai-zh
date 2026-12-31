@@ -200,13 +200,15 @@ The 2026-08-31 coherence layer adds `scripts/test_walkthrough_coherence.py`. It 
 
 ## 🔵 Tracks A and B — current coverage
 
-### Track A — four stops on one page
+### Track A — one week, four stops
 
-`branches/for-everyday-users*` is the whole of Track A. One dinner invitation runs through A1 (hand over
-a task), A2 (connections and permissions), A3 (make a Skill), and A4 (build a workflow). Every exercise
-uses fictional text and works on a phone. `scripts/test_role_paths.py` checks the four anchors, the
-prompts, the settings table for six assistants, and the rule that the real-calendar step stays optional
-and read-only.
+`tracks/personal/A1*` to `A4*` are the four stops, and `branches/for-everyday-users*` is the way in. The
+same week of messages runs through all four: sort them into a list (A1), check the calendar (A2), save the
+method as a Skill (A3), and run it every Sunday (A4). Every exercise uses fictional text, works on a phone,
+and has a paste-only version for readers without connectors, Skills or schedules.
+`scripts/test_role_paths.py` checks the four stops, the prompts, the settings table for six assistants on
+`resources/personal-assistant-reference*`, and the rule that connecting a calendar stays optional and
+read-only.
 
 ### Track B — one dinner page, five checkpoints
 

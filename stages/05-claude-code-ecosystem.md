@@ -56,7 +56,7 @@
 <table align="center">
 <thead><tr><th scope="col" nowrap>什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>有現成的</th><td><strong>連接器（Connector）</strong></td><td>助手裡現成的選項。按幾下、登入帳號，就能讀你的試算表。</td><td>怎麼看權限，<a href="../branches/for-everyday-users.md#agent-permissions">路線 A 的 A2</a> 有例子。</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>有現成的</th><td><strong>連接器（Connector）</strong></td><td>助手裡現成的選項。按幾下、登入帳號，就能讀你的試算表。</td><td>怎麼看權限，<a href="../tracks/personal/A2-check-calendar.md">路線 A 的 A2</a> 有例子。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>自己接</th><td><strong>模型上下文協定（Model Context Protocol，MCP）</strong></td><td>助手和工具溝通的共同規格，像規格相同的插座。</td><td>選做練習會用到。</td></tr>

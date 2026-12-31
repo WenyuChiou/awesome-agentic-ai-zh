@@ -1158,7 +1158,7 @@ Paper Summary Bot 只需要用 **API 或 Web Fetch** 读取 arXiv 的公开资�
 
 - **一起审论文**　可以请第一个助手找论文的优点，第二个找证据不足之处，第三个整理双方意见。可以搭配[研究人员的练习](../branches/for-researcher.zh-Hans.md)。
 - **整理研讨会报告**　可以从会议论文集的网址开始，请助手按主题整理各场次的要点。可以搭配[知识工作者的练习](../branches/for-knowledge-worker.zh-Hans.md)。
-- **同主题论文趋势追踪**：每周扫 arXiv，找新论文跟现有 Memory 比较，整理成每周摘要 → [A4 的定时练习](../branches/for-everyday-users.zh-Hans.md#build-a-workflow)
+- **同主题论文趋势追踪**：每周扫 arXiv，找新论文跟现有 Memory 比较，整理成每周摘要 → [A4 的定时练习](../tracks/personal/A4-every-sunday.zh-Hans.md)
 
 前两条各有一个角色页可以练习，第三条会用到路线 A 教的定时任务。
 

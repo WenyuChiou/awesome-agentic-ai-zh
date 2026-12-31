@@ -381,7 +381,7 @@ Many connectors use **MCP** to link assistants to data and tools. A Server can o
 
 A **Skill** gives an assistant steps to follow when needed. The [Agent Skills specification](https://agentskills.io/specification) requires `name` and `description` at the top of `SKILL.md` in the Skill folder. Check permissions, scripts and attachments before installing.
 
-📍 Try [A3’s rescheduling email](../branches/for-everyday-users.en.md#make-a-skill) or the [Stage 3 example](../stages/tools-and-skills.en.md#step-card). Write `SKILL.md` in [B2](../tracks/cli/A2-cli-workflow.en.md).
+📍 Try [A3’s “next week” example](../tracks/personal/A3-save-the-method.en.md) or the [Stage 3 example](../stages/tools-and-skills.en.md#step-card). Write `SKILL.md` in [B2](../tracks/cli/A2-cli-workflow.en.md).
 
 ### One-off Prompt
 

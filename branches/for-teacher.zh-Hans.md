@@ -23,8 +23,8 @@
 
 | 你想做的事 | 走哪一条 | 从这里开始 |
 |:---|:---|:---|
-| 备课、出题、改写说明 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |
-| 每周都要出的作业单，做成固定步骤 | **路线 A** | [A3 做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill) |
+| 备课、出题、改写说明 | **路线 A** | [A1 交代事情](../tracks/personal/A1-read-messages.zh-Hans.md) |
+| 每周都要出的作业单，做成固定步骤 | **路线 A** | [A3 做成 Skill](../tracks/personal/A3-save-the-method.zh-Hans.md) |
 | 一次整理很多份文件 | **路线 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.zh-Hans.md) |
 | 让学生对着教材提问 | **路线 C** | [C1 工具与循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md)，再到 [C2](../stages/06-memory-rag.zh-Hans.md) |
 
@@ -226,7 +226,7 @@ AI 可以草拟家长信、会议摘要与常见问题。发出前删除不必�
 
 - 只做一次备课：停留在网页工具即可。
 - 需要用自己的来源：先确认学校账号的文件、分享、保存与训练条款，再使用来源型 notebook。
-- 每周重跑相同流程：先用 [A3 做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill) 和 [A4 串成流程](./for-everyday-users.zh-Hans.md#build-a-workflow) 练习，再和校方信息技术人员确认账号、权限和数据范围。
+- 每周重跑相同流程：先用 [A3 做成 Skill](../tracks/personal/A3-save-the-method.zh-Hans.md) 和 [A4 串成流程](../tracks/personal/A4-every-sunday.zh-Hans.md) 练习，再和校方信息技术人员确认账号、权限和数据范围。
 - 价格与方案会变化，请以官方页面为准。上面的时间也只是估计。
 
 </details>
@@ -262,7 +262,7 @@ AI 可以草拟家长信、会议摘要与常见问题。发出前删除不必�
 
 **下一站，挑一个。**
 
-- 下次换单元还要再做一次：把活动草稿的步骤[做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill)。
-- 想连学校的日历或网盘：先看[连接与权限](./for-everyday-users.zh-Hans.md#agent-permissions)，再问校方能不能开。
+- 下次换单元还要再做一次：把活动草稿的步骤[做成 Skill](../tracks/personal/A3-save-the-method.zh-Hans.md)。
+- 想连学校的日历或网盘：先看[连接与权限](../tracks/personal/A2-check-calendar.zh-Hans.md)，再问校方能不能开。
 - 想让学生对着教材提问：走路线 C，从 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 学到 [C2](../stages/06-memory-rag.zh-Hans.md)。
 - 也做研究：看[研究人员路线](./for-researcher.zh-Hans.md)。

@@ -33,7 +33,7 @@
 
 | 你想做的事 | 走哪一条 | 从这里开始 |
 |:---|:---|:---|
-| 找论文、做笔记 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |
+| 找论文、做笔记 | **路线 A** | [A1 交代事情](../tracks/personal/A1-read-messages.zh-Hans.md) |
 | 整理数据文件、改分析程序 | **路线 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.zh-Hans.md) |
 | 对几百篇论文提问 | **路线 C** | [C1 工具与循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md)，再到 [C2](../stages/06-memory-rag.zh-Hans.md) |
 
@@ -310,7 +310,7 @@ AI 的说法有没有
 
 **下一站，挑一个。**
 
-- 每周都有新论文：把核对步骤[做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill)。
+- 每周都有新论文：把核对步骤[做成 Skill](../tracks/personal/A3-save-the-method.zh-Hans.md)。
 - 文献太多：走路线 C，从 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 学到 [C2](../stages/06-memory-rag.zh-Hans.md)。
 - 想知道答对几题：看 [C4 的评测](../stages/07-multi-agent-production.zh-Hans.md)。
 - 想接书目软件：先问[五个问题](../stages/05-claude-code-ecosystem.zh-Hans.md#before-you-connect)，再查 [MCP／Skills 目录](../resources/mcp-skills-catalog.zh-Hans.md)。

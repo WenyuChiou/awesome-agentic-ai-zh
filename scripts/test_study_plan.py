@@ -50,7 +50,7 @@ def test_study_plan_is_readable_without_scripting(suffix, tmp_path):
     for (example, tasks), slug in zip(topics, (
         "../stages/tools-and-skills",
         "../stages/01-llm-basics",
-        "../branches/for-everyday-users",
+        "../tracks/personal/A2-check-calendar",
         "../stages/03-tool-use-and-hello-agent",
     ), strict=True):
         assert example and tasks.count("<li>") == 3
@@ -109,7 +109,7 @@ def test_resume_links_and_weekly_report_order(suffix):
     production = page("tracks/cli/A3-cli-production")
     assert f"](../../stages/harness-and-loop{suffix}.md)" in production.split("<details", 1)[0].split("## 🚪", 1)[1]
     assert f"](A2-cli-workflow{suffix}.md#cli-5)" in page("tracks/cli/github-lab")
-    assert "#reminder-practice" in page("branches/for-knowledge-worker")
+    assert f"](../tracks/personal/A1-read-messages{suffix}.md)" in page("branches/for-knowledge-worker")
     text = page("CAPSTONE")
     assert "E01" in text and "E12" in text
     # Keep the workbook in supplier order even when the recommendation starts with B.

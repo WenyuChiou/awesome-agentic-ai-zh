@@ -21,9 +21,9 @@ Try the first exercise on this page. To learn more after that, pick a track for 
 
 | What you want to do | Track | Start here |
 |:---|:---|:---|
-| Organize meeting notes, emails and weekly reports | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
-| Connect a calendar or cloud drive | **Track A** | [A2 Connections and permissions](./for-everyday-users.en.md#agent-permissions) |
-| Turn something you do every week into one workflow | **Track A** | [A3 Make a Skill](./for-everyday-users.en.md#make-a-skill), then [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow) |
+| Organize meeting notes, emails and weekly reports | **Track A** | [A1 Hand over a task](../tracks/personal/A1-read-messages.en.md) |
+| Connect a calendar or cloud drive | **Track A** | [A2 Connections and permissions](../tracks/personal/A2-check-calendar.en.md) |
+| Turn something you do every week into one workflow | **Track A** | [A3 Make a Skill](../tracks/personal/A3-save-the-method.en.md), then [A4 Build a workflow](../tracks/personal/A4-every-sunday.en.md) |
 | Change many files at once, or edit a small tool | **Track B** | [B1 Plan it](../tracks/cli/A1-cli-intro.en.md) |
 | Build a tool your colleagues can use too | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md) |
 
@@ -207,11 +207,11 @@ Stars rate how useful each one is for learning. They aren’t GitHub stars. Ask 
 - [ ] I checked permission to use the data. I can make the assistant wait for approval before changing anything.
 - [ ] I know which tool I need for this task and which ones I can skip.
 
-**On your phone?** The meeting notes lack a deadline. The email in [A1](./for-everyday-users.en.md#reminder-practice) leaves out the fee. Can you spot what needs checking? For more emails, try [Compare quotes with an assistant](../CAPSTONE.en.md#track-a-project).
+**On your phone?** The meeting notes lack a deadline. The messages in [A1](../tracks/personal/A1-read-messages.en.md) leave things out too. Can you spot what needs checking? For more emails, try [Compare quotes with an assistant](../CAPSTONE.en.md#track-a-project).
 
 **Next stop: pick one.**
 
-- You tidy up notes after every weekly meeting. [Turn the steps into a Skill](./for-everyday-users.en.md#make-a-skill).
-- You want to go all the way from an email to the calendar. Do A3 first, then see [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow). It stops to ask you before sending anything.
+- You tidy up notes after every weekly meeting. [Turn the steps into a Skill](../tracks/personal/A3-save-the-method.en.md).
+- You want it to start on its own every week. Do A3 first, then see [A4 Build a workflow](../tracks/personal/A4-every-sunday.en.md). It stops to ask you before sending anything.
 - You want to connect company data. Ask [five questions](../stages/05-claude-code-ecosystem.en.md#before-you-connect) first. To connect it yourself, finish B1–B2 on Track B. Then practice a read-only connection in [B3](../stages/05-claude-code-ecosystem.en.md).
 - You want to build a tool your colleagues can use too. Take Track C, starting with [C1](../stages/03-tool-use-and-hello-agent.en.md).

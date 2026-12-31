@@ -24,7 +24,6 @@ node scripts/build-lesson-diagrams.cjs
 |:---|:---|:---|
 | `model-lifecycle-to-agent` | Stage 1、模型訓練指南 | 模型怎麼學會，又怎麼幫你做事 |
 | `prompt-engineering-map` | Stage 2 | 交代哪四件事，再怎麼一次改一處 |
-| `dinner-workflow` | A4 | 約一次聚餐，助手做哪幾步，你決定哪一步 |
 | `week-roadmap` | A1 | 同一個下週，從 A1 到 A4 每一站多交一件事 |
 | `week-unseen` | A1 | 助手看得到哪些訊息，看不到你的什麼 |
 | `week-calendar` | A2 | 牙醫給的兩個時間放進行事曆：一個不知道來不來得及，一個撞到 |
@@ -44,11 +43,9 @@ node scripts/build-lesson-diagrams.cjs
 | `trip-plan-flow` | C3 | 先列步驟，再一步一步做，你同意才送出 |
 | `trip-send-once` | C4 | 斷電重跑，有沒有編號差在哪 |
 | `interface-choice-map`、`agent-guardrail-patterns` | 選修：操作網頁 | 先用哪個工具；每一關沒過會怎樣 |
-| `advanced-agentic-decision-map` | 選修：進階設計 | 同一個錯又出現，加哪一種做法 |
 | `research-citation` | 研究人員 | 一句話寫進文獻回顧前要核對什麼 |
 | `teacher-ai-review-loop` | 教師 | AI 幫忙，老師決定 |
 | `github-change-flow` | 開源專案入門 | 改一個錯字，怎麼放上 GitHub |
-| `agent-tool-axes` | Agent 工具怎麼分 | 遇到新工具，先問哪三件事 |
 | `subagent-composition-patterns` | Subagent 進階 | 下一步要不要等結果 |
 | `branch-decision-tree` | 首頁 README | 依角色挑第一個練習 |
 | `quote-to-report` | 結業專題 | 助手對信、查價，你在哪裡確認 |
@@ -56,7 +53,7 @@ node scripts/build-lesson-diagrams.cjs
 改圖時留意這兩件事：
 
 - **Plugin 不連到 Worktree**。Plugin 打包的是 Skill 和 Hook，Worktree 只是另一個資料夾，圖上不能寫成一起打包。
-- `github-commit-example`、`github-pr-example`、`github-issue-example` 是真實畫面的截圖，不用這個產生器。取景和標註在 `github-screenshot-guides.json`。
+- `github-pr-example` 是真實畫面的截圖，不用這個產生器。取景和標註在 `github-screenshot-guides.json`。
 
 ## 首頁動畫與角色練習
 
@@ -419,3 +416,9 @@ PNG 僅進行無損 IDAT 重壓縮，驗證解壓後掃描列位元組完全相�
 截圖先作完整尺寸與手機／桌面呈現檢查，再無損重壓縮 IDAT；解壓後的掃描列位元組一致。三份舊 Commit 大圖由精簡取景版本取代；六份新增 PR／Issue 圖使 PNG 數為 79。容量只依本批實測小幅調整總上限，單圖、單頁上限保持原值。
 
 維護者回饋後，九張圖的標註各縮成一句短說明；保留同一取景、紅框與編號。正文七個步驟各一句，操作指令與次要差別預設收合，逐號文字說明仍可見。
+
+## 2026-12-31：路線 A 改用下週的事
+
+新增五組圖：`week-roadmap`、`week-unseen`、`week-calendar`、`week-skill`、`week-sunday`，都由 `scripts/build-lesson-diagrams.cjs` 產生。
+圖片總數維持原上限，所以移掉五組文字已經講清楚的舊圖：`dinner-workflow`、`github-commit-example`、
+`github-issue-example`、`agent-tool-axes`、`advanced-agentic-decision-map`。需要時可以從 Git 歷史找回來。

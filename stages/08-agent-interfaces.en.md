@@ -48,7 +48,7 @@ In a new chat, repeat the prompt with “Time to be announced” in place of “
 
 ## 🚪 Entry requirements
 
-- **Track A · Use a personal agent**　Start after [A2](../branches/for-everyday-users.en.md#agent-permissions). Try both prompts above, then read the [four safety checks](#s8-checks). If your assistant can operate web pages, try [Exercise 1](#s8-read).
+- **Track A · Use a personal agent**　Start after [A2](../tracks/personal/A2-check-calendar.en.md). Try both prompts above, then read the [four safety checks](#s8-checks). If your assistant can operate web pages, try [Exercise 1](#s8-read).
 - **Track B · Use a coding agent**　In [B3](05-claude-code-ecosystem.en.md), it read a sheet. After B5, try the [four safety checks](#s8-checks) and [Exercise 1](#s8-read).
 - **Track C · Build your own agent**　Start after [C4](07-multi-agent-production.en.md). Read the limits in Exercise 1. Run [Exercise 2](#s8-decide) offline with Python 3.10 or later. [Advanced design](./07.5-advanced-agentic-concepts.en.md) is optional.
 

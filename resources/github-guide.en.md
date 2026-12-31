@@ -100,18 +100,16 @@ No write permission on someone else’s project? <strong>Fork</strong> it to cre
 
 ### Read a real change
 
-Find the numbered red boxes in our project screenshots. On a phone, open the full-size image to zoom.
+Open each original page below and use the text to find your way around. The PR page has more on it, so there’s a numbered screenshot too. On a phone, open the full-size image to zoom.
 
 **1. Commit: one version record.** [Original commit](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commit/2956dc0b4960f6fecf5d3ab00f8b89bacc886e18)
 
-![Commit: one version record](diagrams/github-commit-example.en.png)
-
-- <strong>① Commit ID (SHA)</strong>: Find this recorded version.
-- <strong>② Author / authored date</strong>: The author name and authored date.
-- <strong>③ Commit message</strong>: What changed this time.
-- <strong>④ Branch</strong>: This shows the main branch.
-- <strong>⑤ Changed files</strong>: This record changes 10 files.
-- <strong>⑥ Before/after differences (Diff)</strong>: Green + shows added text.
+- <strong>Commit ID (SHA)</strong>: Find this recorded version.
+- <strong>Author / authored date</strong>: The author name and authored date.
+- <strong>Commit message</strong>: What changed this time.
+- <strong>Branch</strong>: This shows the main branch.
+- <strong>Changed files</strong>: This record changes 10 files.
+- <strong>Before/after differences (Diff)</strong>: Green + shows added text.
 
 **2. PR: ask for changes to be checked.** [Original PR #343](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/343)
 
@@ -125,12 +123,10 @@ Find the numbered red boxes in our project screenshots. On a phone, open the ful
 
 **3. Issue: report a problem.** [Original issue #314](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues/314)
 
-![Issue: report a problem](diagrams/github-issue-example.en.png)
-
-- <strong>① Issue title and number</strong>: Name the problem in one sentence.
-- <strong>② Status (Closed)</strong>: Tracking ended; not always fixed.
-- <strong>③ Problem description</strong>: What did you do? What happened?
-- <strong>④ Affected files</strong>: Name the affected files.
+- <strong>Issue title and number</strong>: Name the problem in one sentence.
+- <strong>Status (Closed)</strong>: Tracking ended; not always fixed.
+- <strong>Problem description</strong>: What did you do? What happened?
+- <strong>Affected files</strong>: Name the affected files.
 
 <details markdown="1">
 <summary>A few useful differences</summary>

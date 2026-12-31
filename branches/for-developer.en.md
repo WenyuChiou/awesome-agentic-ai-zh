@@ -23,7 +23,7 @@ Try the first exercise on this page. To learn more after that, pick a track for 
 | Have an assistant change code, fix bugs or write tests | **Track B** | [B1 Plan it](../tracks/cli/A1-cli-intro.en.md) |
 | Have an assistant follow your team’s rules | **Track B** | [B2 Save rules](../tracks/cli/A2-cli-workflow.en.md), then [Shared by B and C](../stages/harness-and-loop.en.md) |
 | Write your own agent for other people to use | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md) |
-| Just get messages and documents right first | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
+| Just get messages and documents right first | **Track A** | [A1 Hand over a task](../tracks/personal/A1-read-messages.en.md) |
 
 </div>
 

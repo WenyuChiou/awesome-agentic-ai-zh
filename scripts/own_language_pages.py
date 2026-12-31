@@ -20,7 +20,18 @@ OWN_LANGUAGE_PAGES = (
     ("https://docs.python.org/", {"zh-TW": "zh-tw/", "zh-Hans": "zh-cn/", "en": ""}, ""),
     ("https://github.com/microsoft/ai-agents-for-beginners/blob/main/", _TRANSLATIONS, ""),
     ("https://github.com/microsoft/mcp-for-beginners/blob/main/", _TRANSLATIONS, ""),
-    ("https://support.google.com/docs/answer/2917686?hl=", {"zh-TW": "zh-Hant", "zh-Hans": "zh-Hans", "en": "en"}, ""),
+    ("https://github.com/microsoft/generative-ai-for-beginners/blob/main/", _TRANSLATIONS, ""),
+    *(
+        (f"https://support.google.com/{page}?hl=", {"zh-TW": "zh-Hant", "zh-Hans": "zh-Hans", "en": "en"}, "")
+        for page in (
+            "docs/answer/2917686",
+            "calendar/answer/37082",
+            "gemini/answer/13275745",
+            "gemini/answer/13695044",
+            "gemini/answer/16316416",
+            "gemini/answer/17094296",
+        )
+    ),
     # Our own site puts the finished practice pages under the folder of each language.
     (
         "https://wenyuchiou.github.io/awesome-agentic-ai-zh/",

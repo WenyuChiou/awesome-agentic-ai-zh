@@ -1158,7 +1158,7 @@ Paper Summary Bot 只需要用 **API 或 Web Fetch** 讀取 arXiv 的公開資�
 
 - **一起審論文**　可以請第一個助手找論文的優點，第二個找證據不足之處，第三個整理雙方意見。可以搭配[研究人員的練習](../branches/for-researcher.md)。
 - **整理研討會報告**　可以從研討會論文集的網址開始，請助手依主題整理各場次的重點。可以搭配[知識工作者的練習](../branches/for-knowledge-worker.md)。
-- **同主題論文趨勢追蹤**：每週掃 arXiv，找新論文跟現有 Memory 比較，整理成每週摘要 → [A4 的排程練習](../branches/for-everyday-users.md#build-a-workflow)
+- **同主題論文趨勢追蹤**：每週掃 arXiv，找新論文跟現有 Memory 比較，整理成每週摘要 → [A4 的排程練習](../tracks/personal/A4-every-sunday.md)
 
 前兩條各有一個角色頁可以練習，第三條會用到路線 A 教的排程。
 

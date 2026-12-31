@@ -86,7 +86,9 @@ def test_book_arrows_follow_each_track() -> None:
         return dict(found)
 
     project = "CAPSTONE.html#track-a-project"
-    assert arrows("branches/for-everyday-users") == {"prev": "../before.html", "next": f"../{project}"}
+    assert arrows("tracks/personal/A1-read-messages")["prev"] == "../../stages/tools-and-skills.html"
+    assert arrows("tracks/personal/A2-check-calendar") == {"prev": "../../before.html", "next": "../../after.html"}
+    assert arrows("tracks/personal/A4-every-sunday")["next"] == f"../../{project}"
     assert arrows("tracks/cli/A1-cli-intro")["prev"] == "../../stages/tools-and-skills.html"
     assert arrows("tracks/cli/A3-cli-production")["next"] == f"../../{project}"
     assert arrows("stages/03-tool-use-and-hello-agent")["prev"] == "tools-and-skills.html"

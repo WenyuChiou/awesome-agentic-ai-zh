@@ -1,6 +1,6 @@
 # A1 — 這週好多訊息，先看哪個？
 
-> **繁體中文**
+> **繁體中文** | [简体中文](./A1-read-messages.zh-Hans.md) | [English](./A1-read-messages.en.md)
 
 <!-- freshness: canonical=tracks/personal/A1-read-messages.md; verified_on=2026-12-31; scope=chat-apps,free-plans,privacy; max_age_days=90 -->
 
@@ -101,13 +101,15 @@
 幫我整理下週的事。
 
 【牙醫診所】1 月 8 日
-您 1/13（三）15:00 的洗牙，
+您 1/13（三）15:00
+的洗牙，
 醫師臨時請假，需要改期。
 可改 1/14（四）15:00
 或 1/15（五）10:00，
 請在 1/11（一）前回覆。
 
-【三年二班導師】1 月 8 日
+【三年二班導師】
+1 月 8 日
 下週四校外教學，
 請帶雨衣和水壺。
 下午四點回到學校，
@@ -312,21 +314,21 @@ Stage 3 用過「待確認」，這次再多兩招：把**待辦事項**固定�
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精選個人助手" data-stage-projects="true">
 <table align="center">
 <thead>
-<tr><th scope="col">分類</th><th scope="col">Project</th><th scope="col">推薦度</th><th scope="col">適合誰</th><th scope="col">先注意什麼</th></tr>
+<tr><th scope="col">分類</th><th scope="col">Project</th><th scope="col">推薦度</th><th scope="col" nowrap>適合誰</th><th scope="col" nowrap>先注意什麼</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">聊天助手</th><td><a href="https://claude.ai"><img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>常要讀長文、反覆改</td><td>免費版不能定時執行</td></tr>
-<tr><td><a href="https://chatgpt.com"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle" /></picture> ChatGPT</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>已經習慣用它</td><td>免費版沒有 Skill</td></tr>
-<tr><td><a href="https://gemini.google.com"><img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>平常用 Google 日曆</td><td>先看<a href="https://support.google.com/gemini/answer/13594961?hl=en">對話會怎麼被使用</a>，所以少一顆星</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">聊天助手</th><td><a href="https://claude.ai"><img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td nowrap>常要讀長文、反覆改</td><td nowrap>免費版不能定時執行</td></tr>
+<tr><td><a href="https://chatgpt.com"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle" /></picture> ChatGPT</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td nowrap>已經習慣用它</td><td nowrap>免費版沒有 Skill</td></tr>
+<tr><td><a href="https://gemini.google.com"><img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td nowrap>平常用 Google 日曆</td><td nowrap>先看<a href="./A2-check-calendar.md#calendar-privacy">對話會怎麼被使用</a>，所以少一顆星</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">個人助手</th><td><a href="https://docs.grok.com/grok-bot/overview"><img class="aaz-brand-icon" src="../../resources/ui/brands/grok-bot.png" alt="" width="24" height="24" align="absmiddle" /> Grok Bot</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想請它定時整理一週</td><td>要有合適的方案</td></tr>
-<tr><td><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> Meta Muse</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想在好幾個 App 裡寫草稿</td><td>能連什麼要看地區和帳號</td></tr>
-<tr><td><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"><img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Duet</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想讓它在背景接著做</td><td>要付費方案</td></tr>
-<tr><td><a href="https://learn.chatgpt.com/docs/dots"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle" /></picture> OpenAI dots</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想讓它在背景接著做</td><td>要付費方案，分批開放</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">個人助手</th><td><a href="https://docs.grok.com/grok-bot/overview"><img class="aaz-brand-icon" src="../../resources/ui/brands/grok-bot.png" alt="" width="24" height="24" align="absmiddle" /> Grok Bot</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td nowrap>想請它定時整理一週</td><td nowrap>要有合適的方案</td></tr>
+<tr><td><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> Meta Muse</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td nowrap>想在好幾個 App 裡寫草稿</td><td nowrap>能連什麼要看地區和帳號</td></tr>
+<tr><td><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"><img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Duet</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td nowrap>想讓它在背景接著做</td><td nowrap>要付費方案</td></tr>
+<tr><td><a href="https://learn.chatgpt.com/docs/dots"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle" /></picture> OpenAI dots</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td nowrap>想讓它在背景接著做</td><td nowrap>要付費方案，分批開放</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">範例</th><td><a href="https://github.com/f/prompts.chat">prompts.chat</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看別人怎麼交代</td><td>品質不一，挑著用</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">範例</th><td><a href="https://github.com/f/prompts.chat">prompts.chat</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td nowrap>想看別人怎麼交代</td><td nowrap>品質不一，挑著用</td></tr>
 </tbody>
 </table>
 </div>

@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=resources/courses.md; verified_on=2026-12-16; scope=course-availability,cost,certificate,assessment,repository-status; max_age_days=90 -->
 
-**第一次用助手？** 先到 [A1 读一封改期邮件](../branches/for-everyday-users.zh-Hans.md#reminder-practice)，用平常的聊天窗口就能试。想继续学，再从下面挑一门课。
+**第一次用助手？** 先到 [A1 整理下周的消息](../tracks/personal/A1-read-messages.zh-Hans.md)，用平常的聊天窗口就能试。想继续学，再从下面挑一门课。
 
 <a href="../index.zh-Hans.md#course-map">回学习地图</a> · [查名词](glossary.zh-Hans.md)
 
@@ -117,7 +117,7 @@
 
 看一下小林那一行。预订会议室的期限应该是 **未定**。如果助手填了周五，请它找出原文哪一句提过这个期限。
 
-**用现成助手**　留下原文、清单和你改过的地方。参考 [A3 回复改期邮件的例子](../branches/for-everyday-users.zh-Hans.md#make-a-skill)，把整理清单的步骤写成技能（Skill），换一份会议记录再试。
+**用现成助手**　留下原文、清单和你改过的地方。参考 [A3 整理下周的例子](../tracks/personal/A3-save-the-method.zh-Hans.md)，把整理清单的步骤写成技能（Skill），换一份会议记录再试。
 
 **自己开发**　保留程序或操作示范。先在 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 接工具，到 [C3](../stages/04-agent-frameworks.zh-Hans.md) 安排步骤，再用 [C4](../stages/07-multi-agent-production.zh-Hans.md) 的评测（Eval）检查助手会不会乱填期限。
 

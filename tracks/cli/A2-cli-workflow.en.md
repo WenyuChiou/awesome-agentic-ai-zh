@@ -285,7 +285,7 @@ From then on, change only `AGENTS.md`, and both are up to date.
 
 - **Copying files gets tedious.** You can [record each version with Git](shopping-list-lab.en.md#save-point) instead.
 - **You want a Skill that checks files before you share them.** See the [optional GitHub practice](github-lab.en.md#share-check).
-- **You want the assistant to write messages in your voice.** See [A3 on Track A](../../branches/for-everyday-users.en.md#learn-from-source).<a id="style-practice"></a><a id="optional-make-a-reminder-sound-like-you"></a>
+- **You want the assistant to write messages in your voice.** See [A3 on Track A](../personal/A3-save-the-method.en.md#skill-tone).<a id="style-practice"></a><a id="optional-make-a-reminder-sound-like-you"></a>
 - **It still ignores a rule.** In the [chapter B and C share](../../stages/harness-and-loop.en.md#harness), you’ll add a check that runs every time.
 
 ## 📖 Want to know more? These are all free

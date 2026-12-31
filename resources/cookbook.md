@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=resources/cookbook.md; verified_on=2026-12-16; scope=skills,mcp,documents,gemini-notebook,zotero,local-runtime,cli-tools; max_age_days=90 -->
 
-想先試試筆記裡的步驟管不管用？在聊天視窗貼給助手就可以了。[A3](../branches/for-everyday-users.md#make-a-skill) 用回覆客戶改期信做示範。想把步驟存在專案裡，讓助手下次也能照著做，就從下方第一個範例開始。
+想先試試筆記裡的步驟管不管用？在聊天視窗貼給助手就可以了。[A3](../tracks/personal/A3-save-the-method.md) 用「整理下週」做示範。想把步驟存在專案裡，讓助手下次也能照著做，就從下方第一個範例開始。
 
 想接上工具，先看 [B3 的示範](../stages/05-claude-code-ecosystem.md)。想比較 OpenRouter、Pi、OpenCode 和 Ollama，請看 [CLI 助手指南](cli-agents-guide.md)。
 

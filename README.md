@@ -44,7 +44,7 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">我想…</th><th scope="col">從這裡開始</th></tr></thead>
 <tbody>
-<tr><td nowrap><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>用 Personal Agent</strong></td><td>現成的個人助手，例如 <a href="https://muse.ai/"><img src="resources/ui/brands/muse.webp" alt="" width="20" align="absmiddle"> Meta Muse</a> 這類 App。先<a href="branches/for-everyday-users.md#reminder-practice">讀一封改期信</a>，免寫程式。</td></tr>
+<tr><td nowrap><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>用 Personal Agent</strong></td><td>現成的個人助手，例如 <a href="https://muse.ai/"><img src="resources/ui/brands/muse.webp" alt="" width="20" align="absmiddle"> Meta Muse</a> 這類 App。先<a href="tracks/personal/A1-read-messages.md">把一堆訊息整理成下週清單</a>，免寫程式。</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>用 Coding Agent</strong></td><td>和 Claude Code、Codex 等助手一起<a href="tracks/cli/A1-cli-intro.md">做一個約飯小網頁</a>，不用先會寫程式。</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>自己做 Agent</strong></td><td>自己寫程式，把步驟接成 <strong>Agentic Workflow</strong>（工作流程）。先到 C1 做一個<a href="stages/03-tool-use-and-hello-agent.md">會自己查天氣的小助手</a>。第一次寫程式，先看<a href="resources/first-python.md#developer-tools">開發前準備</a>。</td></tr>
 </tbody>
@@ -75,7 +75,7 @@
 
 <a id="track-a使用現成的-agent"></a><a id="track-a直接使用-ai-agent"></a><a id="-路線-a直接用-ai-agent"></a>
 ### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> 路線 A：用 Personal Agent
-**Personal Agent** 是現成的個人助手，例如 Meta Muse、<a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a>。用 ChatGPT 這類聊天 App 也能練。手機或網頁就能做，不用學終端機。
+**Personal Agent** 是現成的個人助手，例如 Meta Muse、<a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a>。用 ChatGPT 這類聊天 App 也能練。手機或網頁就能做，不用學終端機。[先看四站怎麼走](branches/for-everyday-users.md)。
 
 <details class="readme-fold" markdown="1">
 <summary>看 A1–A4 各站學什麼</summary>
@@ -84,10 +84,10 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">練習</th><th scope="col">這一站學什麼</th></tr></thead>
 <tbody>
-<tr><td><a href="branches/for-everyday-users.md#reminder-practice"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A1</strong><br>交代事情</a></td><td><strong>客戶問了哪兩件事？</strong><br>讀一封改期信，找出時間和費用兩個問題。</td></tr>
-<tr><td nowrap><a href="branches/for-everyday-users.md#agent-permissions"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A2</strong><br>連接與權限</a></td><td><strong>我有空，就能答應嗎？</strong><br>查講師的空檔和合約，只開放需要的權限。</td></tr>
-<tr><td><a href="branches/for-everyday-users.md#make-a-skill"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A3</strong><br>做成 Skill</a></td><td><strong>怎麼回才像我？</strong><br>把改期步驟寫成 Skill。參考舊信的語氣，費用看這次的合約。</td></tr>
-<tr><td><a href="branches/for-everyday-users.md#build-a-workflow"><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A4</strong><br>串成流程</a></td><td><strong>客戶答應了，就能改嗎？</strong><br>收到回信後再查行事曆。講師臨時有會，先保留原預約。</td></tr>
+<tr><td><a href="tracks/personal/A1-read-messages.md"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A1</strong><br>交代事情</a></td><td><strong>這週好多訊息，先看哪個？</strong><br>整堆貼給助手，整理出日期和待辦。</td></tr>
+<tr><td nowrap><a href="tracks/personal/A2-check-calendar.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A2</strong><br>連接與權限</a></td><td><strong>那天有空嗎？</strong><br>跟行事曆對一次，找出撞到的時間。用完把權限收回來。</td></tr>
+<tr><td><a href="tracks/personal/A3-save-the-method.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A3</strong><br>做成 Skill</a></td><td><strong>每週都要重講一次嗎？</strong><br>用自己的語氣回訊息，再把做法存成 Skill。</td></tr>
+<tr><td><a href="tracks/personal/A4-every-sunday.md"><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A4</strong><br>串成流程</a></td><td><strong>能不能時間到就自己做？</strong><br>每週日先看行事曆、列出行程，傳訊息前等你決定。</td></tr>
 </tbody>
 </table>
 </div>
@@ -174,7 +174,7 @@
 <details class="readme-fold" markdown="1">
 <summary>看三條路線各要先完成什麼</summary>
 
-- **路線 A** 用手機就能做 A1–A4。做完 A1 的改期信練習，就能試著[用助手比價](CAPSTONE.md#track-a-project)。核對附件、更新 Excel 時，用電腦比較方便。
+- **路線 A** 用手機就能做 A1–A4。做完 A1 的下週清單，就能試著[用助手比價](CAPSTONE.md#track-a-project)。核對附件、更新 Excel 時，用電腦比較方便。
 - **路線 B** 完成 Stage 0–3、B1–B5 和 B、C 共用，就能做同一個專題。
 - **路線 C** 通過 Stage 0–3、C1–C4 和 B、C 共用的自我檢查，就能[做一個比價工具](CAPSTONE.md#track-b-project)。
 </details>
@@ -194,7 +194,7 @@
 <tr><td>開發者</td><td><a href="branches/for-developer.md#first-exercise">改一句專案說明</a><br>只改了那一句嗎？</td></tr>
 <tr><td>教師</td><td><a href="branches/for-teacher.md#first-exercise">設計 15 分鐘的影子實驗</a><br>科學解釋正確嗎？</td></tr>
 <tr><td nowrap>知識工作者</td><td><a href="branches/for-knowledge-worker.md#first-exercise">從會議紀錄列出待辦事項</a><br>誰負責？何時完成？</td></tr>
-<tr><td>日常使用者</td><td><a href="branches/for-everyday-users.md#reminder-practice">讀一封改期信</a><br>也能試著寫一則提醒（A4）</td></tr>
+<tr><td>日常使用者</td><td><a href="tracks/personal/A1-read-messages.md">整理下週的訊息</a><br>也能設一個每週提醒（A4）</td></tr>
 </tbody>
 </table>
 </div>

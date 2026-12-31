@@ -33,7 +33,7 @@ Try the [first exercise](#first-exercise) to see what 51.5% counts, then choose 
 
 | What you want to do | Track | Start here |
 |:---|:---|:---|
-| Find papers, take notes | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
+| Find papers, take notes | **Track A** | [A1 Hand over a task](../tracks/personal/A1-read-messages.en.md) |
 | Organize data files or change analysis code | **Track B** | [B1 Plan it](../tracks/cli/A1-cli-intro.en.md) |
 | Question hundreds of papers | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md), then [C2](../stages/06-memory-rag.en.md) |
 
@@ -319,7 +319,7 @@ Tools can help organize the evidence. You still need to follow IRB and data gove
 
 **Next stop: pick one.**
 
-- New papers every week? [Turn the checking steps into a Skill](./for-everyday-users.en.md#make-a-skill).
+- New papers every week? [Turn the checking steps into a Skill](../tracks/personal/A3-save-the-method.en.md).
 - Too many papers? Take Track C, from [C1](../stages/03-tool-use-and-hello-agent.en.md) to [C2](../stages/06-memory-rag.en.md).
 - How many answers were right? See [evaluation in C4](../stages/07-multi-agent-production.en.md).
 - Connecting a reference manager? Ask [five questions](../stages/05-claude-code-ecosystem.en.md#before-you-connect) first, then see the [MCP / Skills catalog](../resources/mcp-skills-catalog.en.md).

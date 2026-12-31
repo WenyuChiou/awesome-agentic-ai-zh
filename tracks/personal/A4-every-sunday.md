@@ -1,6 +1,6 @@
 # A4 — 能不能時間到就自己做？
 
-> **繁體中文**
+> **繁體中文** | [简体中文](./A4-every-sunday.zh-Hans.md) | [English](./A4-every-sunday.en.md)
 
 <!-- freshness: canonical=tracks/personal/A4-every-sunday.md; verified_on=2026-12-31; scope=schedules,approvals,free-plans; max_age_days=90 -->
 
@@ -135,11 +135,17 @@
 **① 開一個新對話，整段貼上。** 行程也寫在裡面，沒連日曆一樣能做。
 
 ```text
-今天是 1 月 10 日（日）。
+今天是 1/10（日）。
 下週的行事曆：
-1/11（一）09:30–10:30 週會
-1/14（四）16:00–17:00 接小孩
-1/15（五）10:00–11:30 客戶簡報
+
+1/11（一）09:30–10:30
+週會
+
+1/14（四）16:00–17:00
+接小孩
+
+1/15（五）10:00–11:30
+客戶簡報
 
 又來了三則訊息。
 
@@ -296,7 +302,7 @@ ChatGPT 免費版改寫「每週日晚上」就好。沒連日曆，就把練習
 </table>
 </div>
 
-其他助手的權限、排程和刪除記憶在哪裡設，看[各家的設定位置](../../branches/for-everyday-users.md#product-settings)。
+其他助手的權限、排程和刪除記憶在哪裡設，看[各家的設定位置](../../resources/personal-assistant-reference.md#product-settings)。
 
 <small>只看官方文件，沒有用真的帳號逐一試過 · 2026-12-31 UTC</small>
 

@@ -387,7 +387,7 @@
 
 **Skill**（技能）把一件事的做法寫成步驟，助手需要時才讀取。依 [Agent Skills 規格](https://agentskills.io/specification)，技能資料夾的 `SKILL.md` 開頭須有 `name` 和 `description`。安裝前先查權限、腳本與附件。
 
-📍 看 [A3 怎麼回覆改期信](../branches/for-everyday-users.md#make-a-skill)，或看 [Stage 3 的例子](../stages/tools-and-skills.md#step-card)。想自己寫 `SKILL.md`，請看 [B2](../tracks/cli/A2-cli-workflow.md)。
+📍 看 [A3 怎麼整理下週](../tracks/personal/A3-save-the-method.md)，或看 [Stage 3 的例子](../stages/tools-and-skills.md#step-card)。想自己寫 `SKILL.md`，請看 [B2](../tracks/cli/A2-cli-workflow.md)。
 
 ### One-off Prompt（單次提示）
 

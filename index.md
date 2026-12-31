@@ -24,7 +24,7 @@ hide:
 
 <div class="aaz-start-actions" markdown="1">
 
-<a class="aaz-primary" href="branches/for-everyday-users.md#reminder-practice"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">用助手回覆改期信，免寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
+<a class="aaz-primary" href="tracks/personal/A1-read-messages.md"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">整理下週的訊息，免寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
 <a class="aaz-coding" href="tracks/cli/A1-cli-intro.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">做一個約飯小網頁，不用會寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
 <a class="aaz-build" href="stages/03-tool-use-and-hello-agent.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己做 Agent</strong> <span class="aaz-choice-task">從&nbsp;C1&nbsp;開始，寫程式讓它查天氣。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
@@ -60,16 +60,16 @@ Stage 0–3 是共用基礎。想用手機交代小事，選 A。想和助手做
 ## 選一條學習路線
 
 <div class="aaz-map-lane aaz-map-lane-a">
-<a href="branches/for-everyday-users.md#reminder-practice" class="aaz-map-track">
+<a href="tracks/personal/A1-read-messages.md" class="aaz-map-track">
   <span class="aaz-map-letter">路線 A</span>
   <strong>用 Personal Agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
 </a>
 <ol class="aaz-map-stops" role="list">
-<li><a href="branches/for-everyday-users.md#reminder-practice"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">A1</span> 交代事情</span></a></li>
-<li><a href="branches/for-everyday-users.md#agent-permissions"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">A2</span> 連接權限</span></a></li>
-<li><a href="branches/for-everyday-users.md#make-a-skill"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">A3</span> 做成 Skill</span></a></li>
-<li><a href="branches/for-everyday-users.md#build-a-workflow"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span><span class="aaz-map-number">A4</span> 串成流程</span></a></li>
+<li><a href="tracks/personal/A1-read-messages.md"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">A1</span> 交代事情</span></a></li>
+<li><a href="tracks/personal/A2-check-calendar.md"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">A2</span> 連接權限</span></a></li>
+<li><a href="tracks/personal/A3-save-the-method.md"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">A3</span> 做成 Skill</span></a></li>
+<li><a href="tracks/personal/A4-every-sunday.md"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span><span class="aaz-map-number">A4</span> 串成流程</span></a></li>
 <li><a href="stages/08-agent-interfaces.md" class="aaz-map-reading"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span><span class="aaz-map-number">選修</span> 操作網頁</span></a></li>
 </ol>
 </div>
@@ -131,9 +131,9 @@ Stage 0–3 是共用基礎。想用手機交代小事，選 A。想和助手做
 
 <div class="aaz-next-a" markdown="1">
 
-**只用 App，就能走完路線 A。** 客戶想提前一小時上課，改期要加錢嗎？你可以先[讀讀這封信](branches/for-everyday-users.md#reminder-practice)。
+**只用 App，就能走完路線 A。** 牙醫要改時間，學校有活動，朋友約吃飯。你可以先[整理出下週清單](tracks/personal/A1-read-messages.md)。
 
-接著[查講師的空檔和合約](branches/for-everyday-users.md#agent-permissions)，再[把回信的做法寫成 Skill](branches/for-everyday-users.md#make-a-skill)。等客戶回覆時，講師剛好多了一場會。[這時候該怎麼辦？](branches/for-everyday-users.md#build-a-workflow)
+接著[跟行事曆對一次](tracks/personal/A2-check-calendar.md)，再[把做法存成 Skill](tracks/personal/A3-save-the-method.md)。最後讓助手[每週日自己開始](tracks/personal/A4-every-sunday.md)，訊息傳不傳還是你決定。
 
 [路線 A · 用助手比價](CAPSTONE.md#track-a-project)　做完 A1 就能試。對照信件附件和 Excel 時，用電腦比較方便。
 
@@ -193,9 +193,9 @@ Stage 0–3 是共用基礎。想用手機交代小事，選 A。想和助手做
     <span class="aaz-glyph aaz-glyph--knowledge-worker" aria-hidden="true"></span>
     <span><strong>知識工作者</strong> <span class="aaz-role-task">把會議紀錄整理成待辦清單</span></span>
   </a></li>
-<li><a href="branches/for-everyday-users.md#reminder-practice">
+<li><a href="tracks/personal/A1-read-messages.md">
     <span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span>
-    <span><strong>日常使用者</strong> <span class="aaz-role-task">找出改期信裡的兩個問題</span></span>
+    <span><strong>日常使用者</strong> <span class="aaz-role-task">把訊息整理成下週清單</span></span>
   </a></li>
 </ul>
 </div>
@@ -246,32 +246,32 @@ Stage 0–3 是共用基礎。想用手機交代小事，選 A。想和助手做
 ### 路線 A · 用 Personal Agent
 
 <ul class="aaz-route-list aaz-catalog" role="list">
-<li><a href="branches/for-everyday-users.md#reminder-practice" class="aaz-route-link">
+<li><a href="tracks/personal/A1-read-messages.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span>
     <span class="aaz-route-label">A1</span>
     <span class="aaz-route-title">交代事情</span>
-    <span class="aaz-route-result">讀一封改期信，找出時間和費用兩個問題。</span>
+    <span class="aaz-route-result">把一堆訊息排成下週清單，沒寫的標「待確認」。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
-<li><a href="branches/for-everyday-users.md#agent-permissions" class="aaz-route-link">
+<li><a href="tracks/personal/A2-check-calendar.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span>
     <span class="aaz-route-label">A2</span>
     <span class="aaz-route-title">連接與權限</span>
-    <span class="aaz-route-result">查講師的空檔和合約，只開放需要的權限。</span>
+    <span class="aaz-route-result">跟行事曆對一次，找出撞到的時間，再收回權限。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
-<li><a href="branches/for-everyday-users.md#make-a-skill" class="aaz-route-link">
+<li><a href="tracks/personal/A3-save-the-method.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span>
     <span class="aaz-route-label">A3</span>
     <span class="aaz-route-title">做成 Skill</span>
-    <span class="aaz-route-result">把改期步驟寫成 Skill。參考舊信的語氣，費用看這次的合約。</span>
+    <span class="aaz-route-result">用自己的語氣回訊息，再把做法存成 Skill。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
-<li><a href="branches/for-everyday-users.md#build-a-workflow" class="aaz-route-link">
+<li><a href="tracks/personal/A4-every-sunday.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span>
     <span class="aaz-route-label">A4</span>
     <span class="aaz-route-title">串成流程</span>
-    <span class="aaz-route-result">收到回信後再查行事曆。講師臨時有會，先保留原預約。</span>
+    <span class="aaz-route-result">每週日先看行事曆、列出行程，傳訊息前等你決定。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>

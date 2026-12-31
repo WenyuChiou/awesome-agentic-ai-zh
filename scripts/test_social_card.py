@@ -23,7 +23,7 @@ def test_card_shows_the_study_time_and_readers_of_the_readme(locale: str) -> Non
     time = re.search(r"\*\*(?:要花多久？|How long\?)\*\*([^*]+\*\*[^*]+)\*\*", readme)[1]
     on_card = " ".join([card["hours"], *(weeks for _, weeks in card["routes"])])
     assert NUMBER.findall(on_card) == NUMBER.findall(time)
-    assert card["readers"] == re.findall(r'<td(?: nowrap)?>([^<]+)</td><td><a href="branches/', readme)
+    assert card["readers"] == re.findall(r'<td(?: nowrap)?>([^<]+)</td><td><a href="(?:branches|tracks/personal)/', readme)
 
 
 @pytest.mark.parametrize("locale", SUFFIX)
