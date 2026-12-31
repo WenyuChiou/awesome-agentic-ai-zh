@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=tracks/personal/A1-read-messages.md; verified_on=2026-12-31; scope=chat-apps,free-plans,privacy; max_age_days=90 -->
 
-> <a href="../../stages/tools-and-skills.md">← Stage 3 工具與技能</a> · **路線 A · 用 Personal Agent** · 下一站：A2（準備中）
+> <a href="../../stages/tools-and-skills.md">← Stage 3 工具與技能</a> · **路線 A · 用 Personal Agent** · <a href="./A2-check-calendar.md">下一站：A2 看行事曆 →</a>
 
 星期五晚上，手機裡躺著五則訊息。牙醫說醫師請假，要改時間。老師說下週四校外教學。電費快到期，朋友約吃飯，媽媽說牛奶快沒了。
 
@@ -341,4 +341,4 @@ Stage 3 用過「待確認」，這次再多兩招：把**待辦事項**固定�
 - [ ] 小雨傳來新訊息後，我看過清單改了什麼，「回小雨」也還在。
 - [ ] 清單已經存成筆記「下週清單」。
 
-牙醫星期一以前要答案。週四還是週五？你得打開行事曆，一格一格對。A2 會請助手自己去看，看完再把權限收回來。
+牙醫星期一以前要答案。週四還是週五？你得打開行事曆，一格一格對。[A2 請助手自己去看](./A2-check-calendar.md)，看完再把權限收回來。

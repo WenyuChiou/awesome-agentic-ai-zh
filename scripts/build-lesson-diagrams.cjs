@@ -120,6 +120,70 @@ const layouts = {
     ["tooth", "teacher-person", "bolt", "pot", "milk"].forEach((a, i) => { const x = 238 + 174 * i; b.station(x, UP, a, "sage"); b.label(x, UP + 53, 172, ...t.messages[i], "sage", { size: 24, small: 20 }); });
     ["calendar", "you", "timer"].forEach((a, i) => { const x = 286 + 298 * i; b.station(x, LOW, a, "rose", { dash: true }); b.label(x, LOW + 53, 280, ...t.missing[i], "rose", { size: 24, small: 20 }); });
   },
+  // The dentist's two times on the calendar: one leaves an unknown gap, one lands on a meeting.
+  "week-calendar": (b, t) => {
+    paper(b);
+    const at = hour => 172 + (hour - 9) * 102, rows = [LANE.top, LANE.low];
+    rows.forEach((top, r) => {
+      const tone = ["honey", "indigo"][r];
+      b.lane(26, top, 993, LANE.h, tone);
+      b.icon("calendar", 88, top + 78, 84); b.label(88, top + 128, 122, ...t.days[r], tone, { size: 27, small: 21 });
+      for (const hour of [9, 10, 11, 12, 13, 14, 15, 16, 17]) {
+        b.line(`M${at(hour)} ${top + 37}V${top + 45}`, tone, { head: false, width: 2 });
+        b.text(at(hour), top + 12, 60, `${hour}:00`, { size: 18.5, color: T.grey.line });
+      }
+    });
+    const event = (from, to, y, h, art, tone, words, dash = false) => {
+      const x = at(from) + 3, w = at(to) - at(from) - 6;
+      b.plain(x, y, w, h, tone, { dash, r: 14 });
+      if (art) b.icon(art, x + w / 2, y + 42, 58);
+      b.label(x + w / 2, y + (art ? 76 : 8), w - 8, words[0], words[1], tone, { size: 21.5, small: 18.5 });
+    };
+    const [thu, fri] = rows;
+    event(15, 16, thu + 52, 140, "tooth", "honey", [t.tooth, "15:00"], true);
+    event(16, 17, thu + 52, 140, "you", "indigo", [t.pick, "16:00"]);
+    b.card(at(9) + 10, thu + 58, 574, 128, "ask", "honey", ...t.ask, { art: 76, big: 26, small: 21 });
+    event(10, 11.5, fri + 48, 74, "", "indigo", t.brief);
+    event(10, 11, fri + 130, 74, "", "rose", [t.tooth, "10:00"]);
+    b.station(at(12) - 8, fri + 126, "fail", "rose", { size: 66 });
+    b.beside(at(12) + 36, fri + 126, 142, ...t.clash, "rose", { size: 25, small: 20 });
+    b.plain(at(14) + 3, fri + 52, at(17) - at(14) - 6, 148, "sage", { dash: true, r: 14 });
+    b.label(at(15.5), fri + 72, 288, ...t.free, "sage", { size: 25, small: 21 });
+  },
+  // What a Skill holds, and what you still bring each week.
+  "week-skill": (b, t) => {
+    paper(b);
+    [[t.keep, t.left, "sage", ["sheet", "magnifier", "edit"]], [t.give, t.right, "honey", ["timer", "envelope", "calendar"]]].forEach(([[head, tag], items, tone, art], i) => {
+      const x = 26 + 507 * i;
+      b.lane(x, 124, 486, 336, tone, 24);
+      b.text(x + 26, 138, 300, head, { size: 27, align: "left", weight: 700, color: T[tone].ink });
+      b.pill(x + 398, 157, tag, tone, { w: 132, h: 34, size: 20 });
+      items.forEach(([name, note], n) => b.card(x + 16, 184 + 90 * n, 454, 80, art[n], tone, name, note, { art: 58, big: 24, small: 20 }));
+    });
+    b.lane(26, 474, 993, 92, "indigo", 24);
+    b.icon("package", 84, 520, 66);
+    b.text(138, 484, 850, t.sum[0], { size: 25, align: "left", weight: 700, color: T.indigo.ink });
+    b.text(138, 522, 850, t.sum[1], { size: 21, align: "left" });
+  },
+  // Sunday night: five steps on its own clock, then your yes or no.
+  "week-sunday": (b, t) => {
+    paper(b);
+    const y = 248, s = 46, x = [116, 288, 460, 632, 804], end = 945;
+    b.lane(26, 124, 993, 306, "indigo", 24);
+    for (const i of [0, 1, 2, 3]) b.line(`M${x[i] + s} ${y}H${x[i + 1] - s - 11}`, "indigo");
+    ["timer", "calendar", "envelope", "edit", "you"].forEach((a, i) => {
+      const tone = i === 2 || i === 4 ? "honey" : "indigo";
+      b.station(x[i], y, a, tone, { size: 92 }); b.label(x[i], y + 54, 166, ...t.steps[i], tone, { size: 24, small: 20 });
+    });
+    for (const [to, turn, tone, a, words] of [[180, -10, "sage", "launch", t.yes], [320, 10, "rose", "edit", t.no]]) {
+      b.line(`M${x[4] + s} ${y}H868Q876 ${y} 876 ${y + turn}V${to - turn}Q876 ${to} 884 ${to}H${end - 45}`, tone);
+      b.station(end, to, a, tone, { size: 66 }); b.label(end, to + 36, 144, ...words, tone, { size: 22, small: 18.5 });
+    }
+    b.lane(26, 446, 993, 120, "rose", 24);
+    b.icon("shield", 90, 506, 80);
+    b.text(156, 462, 840, t.guard[0], { size: 25, align: "left", weight: 700, color: T.rose.ink });
+    b.text(156, 504, 846, t.guard[1], { size: 21, align: "left" });
+  },
   "trip-plan-flow": (b, t) => {
     // Five stops with one step that repeats, then what the graph calls each part.
     paper(b);

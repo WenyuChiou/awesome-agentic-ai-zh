@@ -27,6 +27,9 @@ node scripts/build-lesson-diagrams.cjs
 | `dinner-workflow` | A4 | 約一次聚餐，助手做哪幾步，你決定哪一步 |
 | `week-roadmap` | A1 | 同一個下週，從 A1 到 A4 每一站多交一件事 |
 | `week-unseen` | A1 | 助手看得到哪些訊息，看不到你的什麼 |
+| `week-calendar` | A2 | 牙醫給的兩個時間放進行事曆：一個不知道來不來得及，一個撞到 |
+| `week-skill` | A3 | 哪些每週一樣要存進 Skill，哪些每週不同要再給 |
+| `week-sunday` | A4 | 週日晚上自己開始，送出去之前停下來等你 |
 | `dinner-roadmap` | B1 | 同一個約飯網頁，從 B1 到 B5 每一站多了什麼 |
 | `dinner-tools` | B3 | 哪些工具拿資料，哪些工具會動手 |
 | `dinner-flow` | B4 | 約一次飯分幾步，哪些事停下來問你 |

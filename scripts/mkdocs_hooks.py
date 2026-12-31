@@ -93,6 +93,9 @@ _PAGE_TITLE_ICONS = {
     "stages/07.5-advanced-agentic-concepts": "reading",
     "stages/08-agent-interfaces": "interface",
     "tracks/personal/A1-read-messages": "everyday-users",
+    "tracks/personal/A2-check-calendar": "tools",
+    "tracks/personal/A3-save-the-method": "memory",
+    "tracks/personal/A4-every-sunday": "workflow",
     "tracks/cli/A1-cli-intro": "knowledge-worker",
     "tracks/cli/code-and-test": "terminal",
     "tracks/cli/A2-cli-workflow": "reading",
@@ -1198,6 +1201,9 @@ def on_page_content(html: str, *, page, config, files) -> str:
             )
         if stem in {
             "tracks/personal/A1-read-messages",
+            "tracks/personal/A2-check-calendar",
+            "tracks/personal/A3-save-the-method",
+            "tracks/personal/A4-every-sunday",
             "tracks/cli/A1-cli-intro",
             "tracks/cli/A2-cli-workflow",
             "stages/05-claude-code-ecosystem",
