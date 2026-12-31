@@ -181,6 +181,8 @@ Help me practice.
 2. Find one part that
    doesn’t add up and
    ask me about it.
+   If it all adds up,
+   say so.
 3. Ask one question
    at a time and wait
    for my answer.
@@ -192,7 +194,7 @@ Once it makes sense, say “Test me on a new situation. Don’t tell me the answ
 
 - **Math and science.** Paste your own steps and add “Point out the first step that’s wrong. Don’t finish it for me.”
 - **Languages.** Write your own sentence first. Then ask “What sounds off? Give me a hint, but don’t fix it yet.”
-- **A whole chapter is new.** Read it once, then ask “Give me five questions from this chapter, one at a time.”
+- **A whole chapter is new.** Read it once and type in the key points. Then ask “Give me five questions from these points, one at a time.”
 - **Teaching yourself.** Put your topic after “My subject”. At the end, check against the book or notes you’re using.
 - **Writing a report.** Have it ask you questions until your ideas are clear. Write the text yourself, and say you used AI if your teacher asks for that.
 

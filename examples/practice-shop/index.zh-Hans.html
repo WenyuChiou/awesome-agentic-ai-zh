@@ -62,6 +62,7 @@ const words = {
 // 下面三种语言都一样。页面不联网，也不存数据，刷新就回到一开始。
 const $ = id => document.getElementById(id);
 const count = words.goods.map(() => 0);
+let over = false;
 function log(text) {
   const line = document.createElement("li");
   line.textContent = text;
@@ -89,7 +90,7 @@ function draw() {
       (same || $("basket-title")).focus({ preventScroll: true });
     })));
   if (!picked.length) $("basket").textContent = words.empty;
-  $("result").textContent = "";
+  $("result").textContent = over ? words.result : "";
   const goods = picked.reduce((sum, { price, i }) => sum + price * count[i], 0);
   $("total").textContent = words.total(goods ? goods + words.delivery[1] + ($("bag").checked ? words.bag[1] : 0) : 0);
   return goods;
@@ -104,8 +105,8 @@ $("bag").onchange = event => { log(`${event.target.checked ? words.ticked : word
 $("slot").onchange = event => log(`${words.chose} ${event.target.value}`);
 $("pay").onclick = () => {
   log(words.paid);
-  const goods = draw();
-  $("result").textContent = goods ? words.result : words.nothing;
+  over = Boolean(draw()) || over;
+  $("result").textContent = over ? words.result : words.nothing;
 };
 $("reset").onclick = () => { $("bag").checked = true; $("slot").selectedIndex = 0; location.reload(); };
 log(words.opened);

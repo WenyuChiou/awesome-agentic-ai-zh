@@ -170,6 +170,7 @@
 1. 先說我哪裡講對了。
 2. 找一個說不通的地方，
    用一個問題問我。
+   都說得通，就直說。
 3. 一次只問一題，
    等我回答再繼續。
 先不要告訴我答案。
@@ -179,7 +180,7 @@
 
 - **數學、理化**　把自己算的步驟貼上去，補一句「只指出第一個出錯的步驟，先別幫我算完」。
 - **英文**　先自己造句，再問它「哪裡怪怪的？給提示，先別改」。
-- **一整章都不熟**　先讀一遍課本，再請它「照這一章出五題，一次問一題」。
+- **一整章都不熟**　先讀一遍課本，把重點打給它，再請它「照這些重點出五題，一次問一題」。
 - **自學**　「科目」寫你正在學的主題，最後拿你在讀的書或講義來對。
 - **寫報告**　請它問你問題，幫你把想法想清楚。文字自己寫，用了 AI 就照老師規定註明。
 
@@ -209,7 +210,7 @@
 <tr><td><div data-field="entry"><strong><a href="https://github.com/freeCodeCamp/freeCodeCamp">freeCodeCamp</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">免費學程式，打開網站就能練</div></td><td><div data-field="status">活躍；程式 BSD-3-Clause</div><div data-field="limits">課程以英文為主，教材內容另有版權</div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">看 AI 家教怎麼做</th><td><div data-field="entry"><strong><a href="https://github.com/HKUDS/DeepTutor">DeepTutor</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把講解、查資料和練習放在一起，有繁中介面</div></td><td><div data-field="status">活躍；Apache-2.0</div><div data-field="limits">要自己接上模型，可能另外收費；適合走路線 C 的人</div></td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">看 AI 家教怎麼做</th><td><div data-field="entry"><strong><a href="https://github.com/HKUDS/DeepTutor">DeepTutor</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把講解、查資料和練習放在一起</div></td><td><div data-field="status">活躍；Apache-2.0</div><div data-field="limits">要自己接上模型，可能另外收費；適合走路線 C 的人</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/THU-MAIC/OpenMAIC">OpenMAIC</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把一個主題變成有老師、有同學的互動課</div></td><td><div data-field="status">活躍；MIT</div><div data-field="limits">自己架設要會用終端機，還要模型的金鑰</div></td></tr>
 </tbody>
 </table>

@@ -305,7 +305,8 @@ def test_stage07_explanations_are_left_aligned_and_deploy_is_bold(suffix: str) -
 
 
 # How many core terms each group of a page with a term list holds.
-# Track A has only four terms a page, so its tables have no group column.
+# Track A has only four terms a page, so its tables have no group column. Neither does the student
+# page, which is also read on phones: a fourth column leaves two or three characters a line.
 TERM_LISTS = {
     "branches/for-student": (6,),
     "tracks/personal/A1-read-messages": (4,),
@@ -337,7 +338,7 @@ def test_core_terms_are_a_table_on_github_and_a_list_on_the_site(stem: str, suff
     assert "<details" not in terms.split("</table>", 1)[0] and terms.count('class="reader-core-terms reader-terms-list"') == 1
     table = terms.split('<div class="reader-core-terms', 1)[1].split("</div>", 1)[0]
     # On GitHub, `nowrap` keeps a short group name such as 動手前 on one line.
-    grouped = not stem.startswith(("tracks/personal/", "branches/"))
+    grouped = not stem.startswith(("tracks/personal/", "branches/for-student"))
     head = (
         r'<th scope="col" nowrap>[^<]+</th>(?:<th scope="col">[^<]+</th>){3}' if grouped
         # Without widths, a phone squeezes the plain-words column to two or three characters a line.
