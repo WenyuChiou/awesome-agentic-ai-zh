@@ -24,7 +24,7 @@
 <a id="-what-does-this-map-help-you-do"></a><a id="what-does-this-map-help-you-do"></a>
 <a id="-how-to-use-this-roadmap"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> What will you learn?
-Use an **AI Agent**, edit with a **coding agent**, or build your own. Each track starts with a plain language exercise.
+Use an **AI Agent**, edit with a **coding agent**, or build your own. Each starts with a plain language exercise.
 
 Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and [**free courses**](resources/courses.en.md).
 
@@ -42,7 +42,7 @@ Read [Stage 0](stages/00-foundations.en.md) before A, or Stages 0–3 before B o
 </tbody>
 </table>
 </div>
-<p align="center"><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/"><img src="examples/dinner/screens/B2.en.png" width="240" alt="Saturday and Sunday tie, so you choose."><br>Try the finished dinner page</a></p>
+<p align="center"><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/"><img src="examples/dinner/screens/B2.en.png" width="240" alt="Three are free Saturday, three Sunday. It suggests both. You choose."><br>Try the finished dinner page</a></p>
 
 ## <img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> What is an AI agent?
 An **AI Agent** uses tools to reach a goal. Each result guides its next step. It can keep going, try another approach or stop and ask you.
@@ -74,7 +74,7 @@ Stages 0–3 are shared. Skip what you know, [pick a task by role](#choose-an-ex
 
 <a id="track-a-use-an-existing-agent"></a><a id="-track-a-use-an-ai-agent-directly"></a>
 ### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Track A: Use a personal agent
-Too many messages? A **personal agent** like Meta Muse or <a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a> can sort them every Sunday. ChatGPT works too. [See the four stations](branches/for-everyday-users.en.md).
+Too many messages? A **personal agent** like Meta Muse or <a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a> makes next week’s list. By A4, it does so on Sundays. ChatGPT works too. [See the four stations](branches/for-everyday-users.en.md).
 
 <details class="readme-fold" markdown="1">
 <summary>See stations A1–A4</summary>
@@ -83,9 +83,9 @@ Too many messages? A **personal agent** like Meta Muse or <a href="https://grok.
 <table align="center">
 <thead><tr><th scope="col" width="31%">Exercise</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><a href="tracks/personal/A1-read-messages.en.md"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A1</strong><br>Hand over a task</a></td><td><strong>So many messages this week. Where do I start?</strong><br>Paste them in. Get dates and to-dos.</td></tr>
+<tr><td><a href="tracks/personal/A1-read-messages.en.md"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A1</strong><br>Hand over a task</a></td><td><strong>So many messages this week. Where do I start?</strong><br>Paste them. Get dates and to-dos.</td></tr>
 <tr><td><a href="tracks/personal/A2-check-calendar.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A2</strong><br>Connections and permissions</a></td><td><strong>Am I free that day?</strong><br>Check your calendar for clashes, then take back access.</td></tr>
-<tr><td><a href="tracks/personal/A3-save-the-method.en.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A3</strong><br>Make a Skill</a></td><td><strong>Do I have to explain it again every week?</strong><br>Reply in your tone. Save the method as a Skill.</td></tr>
+<tr><td><a href="tracks/personal/A3-save-the-method.en.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A3</strong><br>Make a Skill</a></td><td><strong>Explain it again every week?</strong><br>Reply in your tone. Save the method as a Skill.</td></tr>
 <tr><td><a href="tracks/personal/A4-every-sunday.en.md"><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A4</strong><br>Build a workflow</a></td><td><strong>Can it start on its own?</strong><br>Every Sunday it lists your week. You decide what to send.</td></tr>
 </tbody>
 </table>
@@ -103,11 +103,11 @@ A **coding agent** reads and edits files and runs commands. Start at [B1](tracks
 <table align="center">
 <thead><tr><th scope="col" width="31%">Chapter</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><a href="tracks/cli/A1-cli-intro.en.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>Plan it</a></td><td><strong>Everyone replied. Which day works?</strong><br>It asks first. Your answers become a plan and a draft.</td></tr>
+<tr><td><a href="tracks/cli/A1-cli-intro.en.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>Plan it</a></td><td><strong>Everyone replied. Which day works?</strong><br>It asks first. Your answers become a plan and draft.</td></tr>
 <tr><td><a href="tracks/cli/A2-cli-workflow.en.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>Keep the rules</a></td><td><strong>Why did it forget?</strong><br>Keep agreements in a rules file. Make your checks a <strong>Skill</strong>.</td></tr>
 <tr><td><a href="stages/05-claude-code-ecosystem.en.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>Connect tools</a></td><td><strong>Copy each reply from Google Sheets?</strong><br>A connector reads it. Model Context Protocol (<strong>MCP</strong>) is the standard for tools.</td></tr>
-<tr><td><a href="tracks/cli/code-and-test.en.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>Build a workflow</a></td><td><strong>Ask again at every step?</strong><br>Tell it once. If two days tie, it asks you. This setup is a <strong>harness</strong>.</td></tr>
-<tr><td><a href="stages/harness-and-loop.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>Shared by B and C</strong><br>Boundaries, harness, and loop</a></td><td><strong>Can it check and fix its own work?</strong><br>Set limits, add a check, and allow three tries.</td></tr>
+<tr><td><a href="tracks/cli/code-and-test.en.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>Build a workflow</a></td><td><strong>Ask again at every step?</strong><br>Tell it once. On a tie, it asks you. This setup is a <strong>harness</strong>.</td></tr>
+<tr><td><a href="stages/harness-and-loop.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>Shared by B and C</strong><br>Boundaries, harness, and loop</a></td><td><strong>Can it check and fix its own work?</strong><br>Set limits, add a check, allow three tries.</td></tr>
 <tr><td><a href="tracks/cli/A3-cli-production.en.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>Finish it</a></td><td><strong>Will it work for a friend?</strong><br>Pass six tests, then let them try it.</td></tr>
 </tbody>
 </table>
@@ -131,7 +131,7 @@ Each chapter adds a skill to one trip assistant. Its **workflow** checks the wea
 <tr><td><a href="stages/06-memory-rag.en.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>Look up and remember</a></td><td><strong>When does Starlight Hall open?</strong><br>It reads notices first: Retrieval-Augmented Generation (<strong>RAG</strong>).</td></tr>
 <tr><td><a href="stages/04-agent-frameworks.en.md"><img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C3</strong><br>Arrange the workflow</a></td><td><strong>Stargazing Saturday or Sunday?</strong><br>List the steps, look things up, and wait for your OK before sending.</td></tr>
 <tr><td><a href="stages/harness-and-loop.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>Shared by B and C</strong><br>Boundaries, harness, and loop</a></td><td><strong>It keeps retrying. When should it stop?</strong><br>No time in the invite? It rewrites, up to three times.</td></tr>
-<tr><td><a href="stages/07-multi-agent-production.en.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>Go live</a></td><td><strong>Is it still right with other questions?</strong><br>Test every change (<strong>Eval</strong>). A power cut won’t send a message twice.</td></tr>
+<tr><td><a href="stages/07-multi-agent-production.en.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>Go live</a></td><td><strong>Still right with other questions?</strong><br>Test every change (<strong>Eval</strong>). A power cut won’t send a message twice.</td></tr>
 </tbody>
 </table>
 </div>
@@ -146,7 +146,7 @@ After B4 or C3, **B adjusts settings. C writes code.**
 
 - <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> [Set boundaries](stages/harness-and-loop.en.md#boundaries): will it ask before deleting?
 - <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> [Tune the harness](stages/harness-and-loop.en.md#harness): how do checks run every time?
-- <img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> [Run the loop](stages/harness-and-loop.en.md#loop): how many more tries?
+- <img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> [Run the loop](stages/harness-and-loop.en.md#loop): how many tries?
 - <img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> [Get a second check](stages/review-and-trim.en.md#review), then [trim your rules](stages/review-and-trim.en.md#trim) for a new model.
 </details>
 
@@ -236,7 +236,7 @@ Use the text to explain mistakes.
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Look it up</th><td><a href="resources/README.en.md">Learning resources</a><br>⭐⭐⭐⭐⭐</td><td>Find guides by task</td></tr>
 <tr><td><a href="RESOURCES.en.md">Full resource list</a><br>⭐⭐⭐⭐</td><td>Find communities</td></tr>
 <tr><td><a href="resources/cli-agents-guide.en.md">CLI agents guide</a><br>⭐⭐⭐⭐</td><td>Compare CLI tools</td></tr>
-<tr><td><a href="resources/courses.en.md">Course and certification map</a><br>⭐⭐⭐⭐</td><td>Compare free courses. Tell certificates, badges and exams apart</td></tr>
+<tr><td><a href="resources/courses.en.md">Course and certification map</a><br>⭐⭐⭐⭐</td><td>Find free courses. Tell certificates, badges and exams apart</td></tr>
 </tbody>
 </table>
 </div>
@@ -262,7 +262,7 @@ Use the text to explain mistakes.
 ## <img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> Help improve this map
 - Found an error? See [recent changes](CHANGELOG.md) or [open an issue](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues).
 - To suggest a project, name its chapter and exercise.
-- To edit, translate or [adopt a chapter](CONTRIBUTORS.md), read the [contribution guide](CONTRIBUTING.en.md) and [style guide](resources/style-guide.en.md).
+- To edit, translate or [adopt a chapter](CONTRIBUTORS.md), read the [contribution](CONTRIBUTING.en.md) and [style guides](resources/style-guide.en.md).
 
 <a id="-key-inspirations-and-related-projects"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> Key inspirations and related projects

@@ -18,7 +18,7 @@ hide:
 
 # The AI Agent learning map
 
-Use an **AI Agent**, edit with a **coding agent**, or build your own. Each track starts with a plain language exercise.
+Use an **AI Agent**, edit with a **coding agent**, or build your own. Each starts with a plain language exercise.
 
 New here? <a href="stages/00-foundations.en.md#expense-practice" target="_self">Check a meal claim in Stage 0</a> on your phone in about 5&nbsp;minutes.
 

@@ -20,7 +20,7 @@
 <a id="1-把整站接成同一條路"></a>
 ### 1. 讓三條路線走得順
 
-三條路線都先走共用基礎 `Stage 0 → 1 → 2 → 3`，再各走各的。路線 A 讀完 Stage 0 就能先做 A1。
+路線 A 讀完 Stage 0 就能先做 A1，做 A3 前再讀 Stage 3。路線 B、C 建議先走完共用基礎 `Stage 0 → 1 → 2 → 3`，再各走各的。
 
 - **路線 A · 用 Personal Agent**　`A1 → A2 → A3 → A4`。[整理過下週的訊息](tracks/personal/A1-read-messages.md)，就能[用助手比價](CAPSTONE.md#track-a-project)，不用學終端機。
 - **路線 B · 用 Coding Agent**　`B1 → B2 → B3 → B4 → B、C 共用 → B5`。通過 B5，也能做「用助手比價」。

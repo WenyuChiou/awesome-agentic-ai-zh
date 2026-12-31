@@ -20,7 +20,7 @@
 <a id="1-把整站接成同一条路"></a>
 ### 1. 让三条路线走得顺
 
-三条路线都先走共用基础 `Stage 0 → 1 → 2 → 3`，再各走各的。路线 A 读完 Stage 0 就能先做 A1。
+路线 A 读完 Stage 0 就能先做 A1，做 A3 前再读 Stage 3。路线 B、C 建议先走完共用基础 `Stage 0 → 1 → 2 → 3`，再各走各的。
 
 - **路线 A · 用 Personal Agent**　`A1 → A2 → A3 → A4`。[整理过下周的消息](tracks/personal/A1-read-messages.zh-Hans.md)，就能[用助手比价](CAPSTONE.zh-Hans.md#track-a-project)，不用学终端机。
 - **路线 B · 用 Coding Agent**　`B1 → B2 → B3 → B4 → B、C 共用 → B5`。通过 B5，也能做“用助手比价”。
