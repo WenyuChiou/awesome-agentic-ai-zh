@@ -403,7 +403,7 @@ Try the shared Stages 0–3 first, then pick a track to follow.
   </a></li>
 </ul>
 
-## <img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> AI tools and models
+## <img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> AI tools and model providers
 
 See a name you don’t know? Go to its official site from here.
 
