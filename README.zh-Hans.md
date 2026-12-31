@@ -181,17 +181,18 @@
 
 <a id="依你的身份继续走"></a>
 ### 按工作或日常需求选练习
-![你想先试哪件事？五种角色各有一个练习，挑一个就好，不用等到最后一章。](resources/diagrams/branch-decision-tree.zh-Hans.svg)
+![你想先试哪件事？六种角色各有一个练习，挑一个就好，不用等到最后一章。](resources/diagrams/branch-decision-tree.zh-Hans.svg)
 
 <details class="readme-fold" markdown="1">
-<summary>看五个练习，挑一个开始</summary>
+<summary>看六个练习，挑一个开始</summary>
 
-<div class="reader-route-table" role="region" tabindex="0" aria-label="五种角色的练习">
+<div class="reader-route-table" role="region" tabindex="0" aria-label="六种角色的练习">
 <table align="center">
 <thead><tr><th scope="col" width="31%">角色</th><th scope="col">第一个练习，做完检查什么？</th></tr></thead>
 <tbody>
 <tr><td>研究人员</td><td><a href="branches/for-researcher.zh-Hans.md#-这条路帮你做什么">核对文献综述里的一个数字</a><br>原文的数字代表什么？</td></tr>
 <tr><td>开发者</td><td><a href="branches/for-developer.zh-Hans.md#first-exercise">改一句项目说明</a><br>只改了那一句吗？</td></tr>
+<tr><td>学生、自学的人</td><td><a href="branches/for-student.zh-Hans.md#first-exercise">准备一道小测题</a><br>不看课本，讲得出来吗？</td></tr>
 <tr><td>教师</td><td><a href="branches/for-teacher.zh-Hans.md#first-exercise">设计 15 分钟的影子实验</a><br>科学解释正确吗？</td></tr>
 <tr><td nowrap>知识工作者</td><td><a href="branches/for-knowledge-worker.zh-Hans.md#first-exercise">从会议记录列出待办事项</a><br>谁负责？何时完成？</td></tr>
 <tr><td>日常用户</td><td><a href="tracks/personal/A1-read-messages.zh-Hans.md">整理下周的消息</a><br>也能设一个每周提醒（A4）</td></tr>

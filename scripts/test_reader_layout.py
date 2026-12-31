@@ -10,11 +10,13 @@ import pytest
 
 import mkdocs_hooks
 from md_fences import code_line_flags
+from own_language_pages import without_own_language
 
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ("entry", "identity", "use", "status", "limits")
 ROLE_LAYOUTS = {
+    "student": ((2, 2, 2), ("entry", "use", "status", "limits")),
     "developer": ((5, 6, 2, 1), ("entry", "identity", "surface", "use", "status")),
     "researcher": ((3, 4, 5, 2, 1), ("entry", "use", "status", "limits")),
     "teacher": ((3, 3, 3, 3), ("entry", "use", "status", "limits")),
@@ -122,9 +124,9 @@ def test_role_catalog_rejects_owner_prefixes_and_forced_breaks(role: str, mutati
 def test_role_catalog_mirrors_keep_urls_ratings_and_group_order(role: str) -> None:
     group_sizes, field_names = ROLE_LAYOUTS[role]
     observations = []
-    for suffix in ("", ".en", ".zh-Hans"):
+    for suffix, locale in (("", "zh-TW"), (".en", "en"), (".zh-Hans", "zh-Hans")):
         text = (ROOT / f"branches/for-{role}{suffix}.md").read_text(encoding="utf-8")
-        table = compact_catalog(text, group_sizes, field_names)
+        table = compact_catalog(without_own_language(text, locale), group_sizes, field_names)
         observations.append((
             re.findall(r'<a href="([^"]+)"', table),
             re.findall(r'<span data-field="rating">(⭐+)</span>', table),
@@ -305,6 +307,7 @@ def test_stage07_explanations_are_left_aligned_and_deploy_is_bold(suffix: str) -
 # How many core terms each group of a page with a term list holds.
 # Track A has only four terms a page, so its tables have no group column.
 TERM_LISTS = {
+    "branches/for-student": (6,),
     "tracks/personal/A1-read-messages": (4,),
     "tracks/personal/A2-check-calendar": (4,),
     "tracks/personal/A3-save-the-method": (4,),
@@ -334,7 +337,7 @@ def test_core_terms_are_a_table_on_github_and_a_list_on_the_site(stem: str, suff
     assert "<details" not in terms.split("</table>", 1)[0] and terms.count('class="reader-core-terms reader-terms-list"') == 1
     table = terms.split('<div class="reader-core-terms', 1)[1].split("</div>", 1)[0]
     # On GitHub, `nowrap` keeps a short group name such as 動手前 on one line.
-    grouped = not stem.startswith("tracks/personal/")
+    grouped = not stem.startswith(("tracks/personal/", "branches/"))
     head = (
         r'<th scope="col" nowrap>[^<]+</th>(?:<th scope="col">[^<]+</th>){3}' if grouped
         # Without widths, a phone squeezes the plain-words column to two or three characters a line.

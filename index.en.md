@@ -190,6 +190,10 @@ Try a task from your own work at any point.
     <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span>
     <span><strong>Developers</strong> <span class="aaz-role-task">Edit a line in the README and check what changed.</span></span>
   </a></li>
+<li><a href="branches/for-student.en.md#first-exercise">
+    <span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span>
+    <span><strong>Students</strong> <span class="aaz-role-task">Get ready for one quiz question.</span></span>
+  </a></li>
 <li><a href="branches/for-teacher.en.md#first-exercise">
     <span class="aaz-glyph aaz-glyph--teacher" aria-hidden="true"></span>
     <span><strong>Teachers</strong> <span class="aaz-role-task">Plan a 15-minute shadow experiment.</span></span>

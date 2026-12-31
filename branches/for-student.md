@@ -47,7 +47,7 @@
 <table align="center">
 <thead><tr><th scope="col">核心詞</th><th scope="col" width="32%">白話說法</th><th scope="col" width="32%">這次怎麼用</th></tr></thead>
 <tbody>
-<tr><td><strong>回想練習（Retrieval Practice，也叫提取練習）</strong></td><td>先不看書，把記得的講出來，再翻書補上漏掉的。</td><td>問助手之前，自己先講一次。</td></tr>
+<tr><td><strong>回想練習（Retrieval Practice）</strong></td><td>先不看書，把記得的講出來，再翻書補上漏掉的。也叫提取練習。</td><td>問助手之前，自己先講一次。</td></tr>
 <tr><td><strong>提示（Hint）</strong></td><td>告訴你往哪裡想，不說答案。</td><td>卡住了，請它給一個提示就好。</td></tr>
 <tr><td><strong>追問（Follow-up Question）</strong></td><td>照你剛才的回答，再往下問一題。</td><td>答不出來的地方，就是要再看一次的地方。</td></tr>
 <tr><td><strong>學習模式（Study Mode）</strong></td><td>有些助手內建的設定，會用問題帶著你想。</td><td>省下交代的力氣。它偶爾還是會直接說答案。</td></tr>
@@ -189,7 +189,7 @@
 
 1. <picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle" /></picture> [ChatGPT 學習模式](https://help.openai.com/zh-hant/articles/11780217-using-study-mode-in-chatgpt) ⭐⭐⭐⭐⭐：在訊息開頭打 `@study`，再選「學習」。各種方案都有。
 2. <img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> [Gemini 引導式學習](https://support.google.com/gemini/answer/16448384?hl=zh-Hant) ⭐⭐⭐⭐⭐：用電腦的話，依序點「新增檔案」「更多工具」「引導式學習」。手機 App 還在逐步開放，找不到就貼上面那段提示詞。
-3. <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> [第一次使用 Claude](https://support.claude.com/en/articles/8114491-get-started-with-claude) ⭐⭐⭐⭐：要滿 18 歲。說明頁沒有寫到學習模式，貼上面那段提示詞就能這樣練。
+3. <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> [第一次使用 Claude](https://support.claude.com/en/articles/8114491-get-started-with-claude) ⭐⭐⭐⭐⭐：要滿 18 歲。說明頁沒有寫到學習模式，貼上面那段提示詞就能這樣練。
 
 <small>照官方說明整理，沒有逐一登入試過 · 2026-12-31 UTC</small>
 

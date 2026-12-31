@@ -10,6 +10,8 @@ from pathlib import Path
 import markdown
 import pytest
 
+from own_language_pages import without_own_language
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {
@@ -22,6 +24,11 @@ PAGES = {
         "zh-TW": ROOT / "branches/for-developer.md",
         "en": ROOT / "branches/for-developer.en.md",
         "zh-Hans": ROOT / "branches/for-developer.zh-Hans.md",
+    },
+    "student": {
+        "zh-TW": ROOT / "branches/for-student.md",
+        "en": ROOT / "branches/for-student.en.md",
+        "zh-Hans": ROOT / "branches/for-student.zh-Hans.md",
     },
     "teacher": {
         "zh-TW": ROOT / "branches/for-teacher.md",
@@ -47,6 +54,14 @@ TRACK_A_ENTRY = {
 }
 
 CORE_TERMS = {
+    "student": (
+        "Retrieval Practice",
+        "Hint",
+        "Follow-up Question",
+        "Study Mode",
+        "Hallucination",
+        "Academic Integrity",
+    ),
     "researcher": (
         "Source",
         "Claim",
@@ -96,7 +111,16 @@ TRACK_A_TERMS = (
     ("Schedule", "Workflow", "Run History", "Prompt Injection"),
 )
 
+# A page that exists once per language is compared under one shared address.
 RESOURCE_PAIRS = {
+    "student": (
+        ("https://own-language.support.google.com/gemininotebook/answer/16958963?hl=", "⭐⭐⭐⭐⭐"),
+        ("https://own-language.support.google.com/gemini/answer/16275879?hl=", "⭐⭐⭐⭐"),
+        ("https://github.com/ankitects/anki", "⭐⭐⭐⭐⭐"),
+        ("https://github.com/freeCodeCamp/freeCodeCamp", "⭐⭐⭐⭐"),
+        ("https://github.com/HKUDS/DeepTutor", "⭐⭐⭐⭐"),
+        ("https://github.com/THU-MAIC/OpenMAIC", "⭐⭐⭐⭐"),
+    ),
     "researcher": (
         ("https://notebooklm.google.com/", "⭐⭐⭐⭐⭐"),
         ("https://www.zotero.org/", "⭐⭐⭐⭐⭐"),
@@ -183,6 +207,7 @@ RESOURCE_PAIRS = {
 }
 
 ROWGROUPS = {
+    "student": (2, 2, 2),
     "researcher": (3, 4, 5, 2, 1),
     "developer": (5, 6, 2, 1),
     "teacher": (3, 3, 3, 3),
@@ -191,6 +216,7 @@ ROWGROUPS = {
 }
 
 VISIBLE_STARTING_URLS = {
+    "student": tuple(url for url, _rating in RESOURCE_PAIRS["student"]),
     "researcher": (
         *(url for url, _rating in RESOURCE_PAIRS["researcher"]),
     ),
@@ -203,6 +229,7 @@ VISIBLE_STARTING_URLS = {
 }
 
 VISIBLE_FIVE_STAR_COUNTS = {
+    "student": 5,
     "researcher": 10,
     "developer": 8,
     "teacher": 10,
@@ -211,6 +238,7 @@ VISIBLE_FIVE_STAR_COUNTS = {
 }
 
 DETAIL_COUNTS = {
+    "student": 2,
     "researcher": 4,
     "developer": 3,
     "teacher": 5,
@@ -310,6 +338,7 @@ def _track_a(number: int, locale: str) -> Path:
 
 
 VISIBLE_LANDMARKS = {
+    "student": ("## 📌", "## 🎯", "## 🧩", "## 🛡", "## 🛠", "## 🌱", "## 📚", "## ⭐", "## 🙋", "## ✅"),
     "researcher": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 📚", "## 📖", "## ⭐", "## ✅"),
     "developer": ("## 📌", "## 🎯", "## 🧩", "## 🛠", "## 📚", "## 📖", "## ⭐", "## ✅"),
     "teacher": ("## 📌", "## 🎯", "## 🧩", "## 🛡", "## 🛠", "## 📚", "## ⭐", "## ✅"),
@@ -318,6 +347,12 @@ VISIBLE_LANDMARKS = {
 }
 
 RESOURCE_STATUS = {
+    "https://own-language.support.google.com/gemininotebook/answer/16958963?hl=": "available",
+    "https://own-language.support.google.com/gemini/answer/16275879?hl=": "available",
+    "https://github.com/ankitects/anki": "active",
+    "https://github.com/freeCodeCamp/freeCodeCamp": "active",
+    "https://github.com/HKUDS/DeepTutor": "active",
+    "https://github.com/THU-MAIC/OpenMAIC": "active",
     "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet": "commercial",
     "https://instinct.com/": "commercial",
     "https://tab.bot/": "commercial",
@@ -405,6 +440,12 @@ STATUS_TOKENS = {
 }
 
 RESOURCE_LICENSE_OR_SERVICE = {
+    "https://own-language.support.google.com/gemininotebook/answer/16958963?hl=": {"zh-TW": "雲端服務", "en": "cloud service", "zh-Hans": "云服务"},
+    "https://own-language.support.google.com/gemini/answer/16275879?hl=": {"zh-TW": "雲端服務", "en": "cloud service", "zh-Hans": "云服务"},
+    "https://github.com/ankitects/anki": "AGPL-3.0",
+    "https://github.com/freeCodeCamp/freeCodeCamp": "BSD-3-Clause",
+    "https://github.com/HKUDS/DeepTutor": "Apache-2.0",
+    "https://github.com/THU-MAIC/OpenMAIC": "MIT",
     "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
     "https://instinct.com/": {"zh-TW": "商業服務", "en": "commercial service", "zh-Hans": "商业服务"},
     "https://tab.bot/": {"zh-TW": "商業服務", "en": "commercial service", "zh-Hans": "商业服务"},
@@ -481,6 +522,12 @@ RESOURCE_LICENSE_OR_SERVICE = {
 }
 
 RESOURCE_LIMIT_TOKENS = {
+    "https://own-language.support.google.com/gemininotebook/answer/16958963?hl=": {"zh-TW": "資料錯了題目也會錯", "en": "wrong notes", "zh-Hans": "资料错了题目也会错"},
+    "https://own-language.support.google.com/gemini/answer/16275879?hl=": {"zh-TW": "課本", "en": "textbook", "zh-Hans": "课本"},
+    "https://github.com/ankitects/anki": {"zh-TW": "卡片要自己做", "en": "make the cards", "zh-Hans": "卡片要自己做"},
+    "https://github.com/freeCodeCamp/freeCodeCamp": {"zh-TW": "另有版權", "en": "own copyright", "zh-Hans": "另有版权"},
+    "https://github.com/HKUDS/DeepTutor": {"zh-TW": "模型", "en": "model", "zh-Hans": "模型"},
+    "https://github.com/THU-MAIC/OpenMAIC": {"zh-TW": "終端機", "en": "terminal", "zh-Hans": "终端"},
     "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet": {"zh-TW": "記憶", "en": "memory", "zh-Hans": "记忆"},
     "https://instinct.com/": {"zh-TW": "18 歲", "en": "18+", "zh-Hans": "18 岁"},
     "https://tab.bot/": {"zh-TW": "候補", "en": "waitlist", "zh-Hans": "候补"},
@@ -569,6 +616,12 @@ DEVELOPER_ROW_FACTS = {
     "https://github.com/yamadashy/repomix": (("repo context packer",), ("CLI", "MCP")),
 }
 FRESHNESS = {
+    "student": (
+        "<!-- freshness: canonical=branches/for-student.md; "
+        "verified_on=2026-12-31; "
+        "scope=study-modes,age-rules,free-plans,project-status; "
+        "max_age_days=90 -->"
+    ),
     "researcher": (
         "<!-- freshness: canonical=branches/for-researcher.md; "
         "verified_on=2026-12-16; "
@@ -607,6 +660,7 @@ ENTRY_FRESHNESS = (
 )
 
 LEGACY_ANCHORS = {
+    "student": {"zh-TW": (), "en": (), "zh-Hans": ()},
     "researcher": {
         "zh-TW": (
             "使用情境研究階段-ai-怎麼幫",
@@ -821,6 +875,11 @@ LEGACY_ANCHORS = {
 }
 
 
+def _role_page(role: str, locale: str) -> str:
+    """A role page with each page in the reader's own language under one shared address."""
+    return without_own_language(PAGES[role][locale].read_text(encoding="utf-8"), locale)
+
+
 def _without_details(text: str) -> str:
     return re.sub(r"<details\b[^>]*>.*?</details>", "", text, flags=re.DOTALL)
 
@@ -867,7 +926,7 @@ def _localized_token(value: str | dict[str, str], locale: str) -> str:
 @pytest.mark.parametrize("role", PAGES)
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
 def test_visible_path_is_progressive_and_keeps_core_terms(role: str, locale: str) -> None:
-    text = PAGES[role][locale].read_text(encoding="utf-8")
+    text = _role_page(role, locale)
     visible = _without_details(text)
     landmarks = VISIBLE_LANDMARKS[role]
     positions = [visible.index(icon) for icon in landmarks]
@@ -1009,6 +1068,56 @@ def test_knowledge_worker_first_exercise_is_copyable_grounded_and_human_gated(lo
     for rule in grounded_rules:
         assert rule.casefold() in copied, (locale, rule)
     assert re.search(r"do not (send|post|write)|不要.{0,10}(寄出|發送|发送|寫回|写回)", prompt[1], re.IGNORECASE)
+
+
+@pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
+def test_knowledge_worker_second_exercise_adds_up(locale: str) -> None:
+    text = PAGES["knowledge-worker"][locale].read_text(encoding="utf-8")
+    exercise = _without_details(text).split('<a id="second-exercise"></a>', 1)[1].split("\n<a id=", 1)[0]
+    prompt = re.search(r"```text\n(.*?)\n```", exercise, re.DOTALL)[1]
+    days = {"10": 31, "11": 30, "12": 15}
+    months = [
+        (int(orders), int(returns))
+        for orders, returns in re.findall(r"^\S.*[|｜]\s*(\d+)\s*[|｜]\s*(\d+)$", prompt, re.MULTILINE)
+    ]
+    assert months == [(200, 10), (300, 30), (160, 4)]
+    rows = re.findall(r"<tr><th scope=\"row\">.*?</tr>", exercise)
+    assert len(rows) == 3
+    for (orders, returns), length, row in zip(months, days.values(), rows, strict=True):
+        cells = [re.sub(r"<[^>]+>", "", cell) for cell in re.findall(r"<td>(.*?)</td>", row)]
+        assert cells[0] == str(orders - returns)
+        assert cells[1] == f"{round(100 * returns / orders, 1):g}%"
+        assert f"{orders} ÷ {length}" in cells[2] and cells[2].endswith(f"{round(orders / length, 1):g}")
+    # The most orders and the most orders per day fall in different months, so the question has two answers.
+    assert max(range(3), key=lambda i: months[i][0]) == 1
+    assert max(range(3), key=lambda i: months[i][0] / list(days.values())[i]) == 2
+
+
+@pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
+def test_student_practises_with_questions_before_answers(locale: str) -> None:
+    visible = _without_details(PAGES["student"][locale].read_text(encoding="utf-8"))
+    anchors = [visible.index(f'<a id="{name}"></a>') for name in ("before-you-start", "first-exercise", "your-subject")]
+    assert anchors == sorted(anchors)
+    before, exercise, own = (
+        visible[start:end] for start, end in zip(anchors, (*anchors[1:], visible.index("## 📚")), strict=True)
+    )
+    # School rules, age limits and private details come before the first prompt, and the exercise points back.
+    assert "13" in before and "18" in before and "```" not in before
+    assert "](#before-you-start)" in exercise.split("```text", 1)[0]
+    one_question, no_answer, hint = {
+        "zh-TW": ("一次只問一題", "先不要告訴我答案", "給我一個提示"),
+        "en": ("Ask one question at a time", "Don’t tell me the answer yet", "just give me a hint"),
+        "zh-Hans": ("一次只问一题", "先不要告诉我答案", "给我一个提示"),
+    }[locale]
+    prompts = re.findall(r"```text\n(.*?)\n```", exercise, re.DOTALL)
+    assert len(prompts) == 4
+    reusable = re.findall(r"```text\n(.*?)\n```", own, re.DOTALL)
+    assert len(reusable) == 1
+    joined = [re.sub(r"\s+", " " if locale == "en" else "", prompt) for prompt in (prompts[0], reusable[0], prompts[2])]
+    assert all(one_question in prompt and no_answer in prompt for prompt in joined[:2])
+    assert hint in joined[2]
+    textbook = {"zh-TW": "課本", "en": "Textbook", "zh-Hans": "课本"}[locale]
+    assert textbook.casefold() in prompts[3].casefold()
 
 
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
@@ -1698,8 +1807,8 @@ def test_resource_tables_have_structured_trilingual_parity(role: str) -> None:
     expected_groups = ROWGROUPS[role]
     observed_tables: list[tuple[tuple[str, str], ...]] = []
 
-    for page in PAGES[role].values():
-        text = page.read_text(encoding="utf-8")
+    for locale in PAGES[role]:
+        text = _role_page(role, locale)
         table = _resource_table(text, expected_pairs[0][0])
         groups = re.findall(r"<tbody>(.*?)</tbody>", table, flags=re.DOTALL)
         assert len(groups) == len(expected_groups)
@@ -1722,7 +1831,7 @@ def test_resource_tables_have_structured_trilingual_parity(role: str) -> None:
 @pytest.mark.parametrize("role", PAGES)
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
 def test_each_resource_row_keeps_status_license_and_limitation(role: str, locale: str) -> None:
-    text = PAGES[role][locale].read_text(encoding="utf-8")
+    text = _role_page(role, locale)
     for url, _rating in RESOURCE_PAIRS[role]:
         row = _row_for_url(text, url)
         expected_status = STATUS_TOKENS[RESOURCE_STATUS[url]][locale]
@@ -1757,9 +1866,10 @@ def test_freshness_urls_and_legacy_landings_are_mirrored(role: str) -> None:
             assert page.read_text(encoding="utf-8").count(FRESHNESS[role]) == 1
     pages = TRACK_A_ENTRY if role == "everyday-user" else PAGES[role]
     for locale, page in pages.items():
-        text = page.read_text(encoding="utf-8")
+        text = without_own_language(page.read_text(encoding="utf-8"), locale)
         assert text.count(ENTRY_FRESHNESS if role == "everyday-user" else FRESHNESS[role]) == 1
         landing_markers = {
+            "student": (),  # A new page, so there is no old address to keep.
             "researcher": (
                 "## 📌", "## ⭐", "## 🧪", "## 🛠", "## ⭐",
                 "## ⭐", "## 🧪", "## 🧪", "## 📖",
@@ -1804,8 +1914,9 @@ def test_freshness_urls_and_legacy_landings_are_mirrored(role: str) -> None:
             landing_gap = re.sub(r'(?<=</a>)\s*<a id="[^"]+"></a>', '', landing_gap)
             assert 0 < len(landing_gap) < 240, (anchor, marker, len(landing_gap))
             anchor_positions.append(anchor_at)
-        assert min(anchor_positions) > text.index("<!-- freshness:")
-        assert len(set(anchor_positions)) >= 8
+        if role != "student":
+            assert min(anchor_positions) > text.index("<!-- freshness:")
+            assert len(set(anchor_positions)) >= 8
 
         expected_return = {
             "zh-TW": "[← 回主路線](../README.md)",
@@ -2024,7 +2135,8 @@ def test_developer_identity_and_surface_are_separate_axes() -> None:
 
 @pytest.mark.parametrize("page", tuple(path for role in PAGES.values() for path in role.values()))
 def test_role_pages_drop_known_stale_or_unsafe_claims(page: Path) -> None:
-    text = page.read_text(encoding="utf-8")
+    # An empty alt marks a decorative icon. Empty quotes anywhere else are a lost word.
+    text = page.read_text(encoding="utf-8").replace('alt=""', "")
     forbidden = (
         "採用度最高",
         "highest adoption",
@@ -2218,11 +2330,12 @@ def test_track_role_and_capstone_prompts_fit_a_phone(suffix: str) -> None:
         *prompts("tracks/cli/github-lab", "## 🎯"),
     ]
     exercises = []
-    for role in ("researcher", "developer", "teacher", "knowledge-worker"):
+    for role in ("researcher", "developer", "student", "teacher", "knowledge-worker"):
         path = ROOT / f"branches/for-{role}{suffix}.md"
-        exercise = _without_details(path.read_text(encoding="utf-8")).split("## 🛠", 1)[1].split("\n## ", 1)[0]
-        blocks = re.findall(r"```text\n(.*?)\n```", exercise, re.DOTALL)
-        assert blocks, path
+        visible = _without_details(path.read_text(encoding="utf-8"))
+        sections = re.findall(r"^## (?:🛠|🌱).*?(?=^## )", visible, re.DOTALL | re.MULTILINE)
+        blocks = re.findall(r"```text\n(.*?)\n```", "\n".join(sections), re.DOTALL)
+        assert len(blocks) >= {"student": 5, "knowledge-worker": 2}.get(role, 1), path
         exercises.extend(blocks)
     # Track A is made for phones, so its folded prompts count as well.
     for name, count in zip(("tracks/personal/" + page for page in TRACK_A_PAGES), (6, 4, 6, 5), strict=True):

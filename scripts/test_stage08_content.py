@@ -11,6 +11,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+from own_language_pages import without_own_language
+
 
 ROOT = Path(__file__).resolve().parents[1]
 DISTRICT_COURT_ORDER = (
@@ -348,7 +350,8 @@ def test_visible_path_keeps_landmarks_core_terms_and_safe_first_actions(locale: 
         assert token in visible
         assert visible.index(token) < exercise_start
 
-    assert "example.com" in visible
+    assert "examples/practice-shop/index.html" in visible
+    assert '{"example.com"}' in text
     assert "ALLOWED_DOMAINS" in visible
     assert "HIGH_IMPACT_ACTIONS" in visible
     assert "$0" in visible
@@ -453,8 +456,8 @@ def test_resource_check_dates_are_scoped_and_cortex_claims_keep_caveat() -> None
 
 def test_three_locales_share_sources_and_freshness_marker() -> None:
     expected_urls: list[str] | None = None
-    for page in PAGES.values():
-        text = page.read_text(encoding="utf-8")
+    for locale, page in PAGES.items():
+        text = without_own_language(page.read_text(encoding="utf-8"), locale)
         assert text.count(FRESHNESS) == 1
         urls = re.findall(r"https?://[^)\s<>\"]+", text)
         if expected_urls is None:
@@ -664,7 +667,8 @@ def test_stage08_starts_in_chat_and_separates_a_live_run_from_a_policy_check(loc
         "en": ("Saturday at 2 pm", "Time to be announced", "Not tested", "Unconfirmed"),
     }[locale]
     assert time in prompts[0] and missing in opening
-    assert re.findall(r"https?://\S+", prompts[1]) == ["https://example.com/"]
+    # The reader adds the shop's address, because it is too long for a phone line.
+    assert "://" not in prompts[1]
     positions = []
     for name in ("checks", "read", "decide", "picks", "done"):
         anchor = f"s8-{name}"
@@ -673,15 +677,24 @@ def test_stage08_starts_in_chat_and_separates_a_live_run_from_a_policy_check(loc
         positions.append(visible.index(f'id="{anchor}"'))
     assert positions == sorted(positions)
     exercise = visible.split('id="s8-read"', 1)[1].split('id="s8-decide"', 1)[0]
-    assert prompts[1] in exercise and "Example Domain" in exercise and unknown in exercise
-    sentence, screenshot = {
-        "zh-TW": ("第一句", "截圖"),
-        "zh-Hans": ("第一句", "截图"),
-        "en": ("first sentence", "screenshot"),
+    before, checks_after = exercise.split(prompts[1], 1)
+    folder = {"zh-TW": "", "zh-Hans": "zh-Hans/", "en": "en/"}[locale]
+    shop = f"https://wenyuchiou.github.io/awesome-agentic-ai-zh/{folder}examples/practice-shop/index.html"
+    # The assistant only ever gets the practice shop, and only with all three limits in place.
+    assert re.findall(r"\]\((https?://[^)]+)\)", exercise) == [shop] and shop in before
+    assert "`wenyuchiou.github.io`" in before and skipped in before and before.count("](#s8-shop-check)") == 2
+    assert len(re.findall(r"^\d\. ", before, flags=re.MULTILINE)) == 3
+    limits, screenshot = {
+        "zh-TW": (("停在付款前", "不要按「付款」", "不要登入", "不要開別的網站", "先停下來問我"), "截圖"),
+        "zh-Hans": (("停在付款前", "不要按“付款”", "不要登录", "不要开别的网站", "先停下来问我"), "截图"),
+        "en": (("Stop at payment", "Don’t press Pay", "Don’t sign in", "open other sites", "stop and ask me first"), "screenshot"),
     }[locale]
-    # A page screenshot may omit the browser tab and the page may have no heading.
-    instructions = exercise.split(prompts[1], 1)[1]
-    assert all(term in prompts[1] and term in instructions for term in (sentence, screenshot))
+    request = re.sub(r"\s+", " " if locale == "en" else "", prompts[1])
+    assert all(limit in request for limit in limits)
+    # The reader checks the result against the page, not against what the assistant says.
+    assert screenshot in prompts[1] and screenshot in checks_after
+    assert 'id="s8-shop-check"' in checks_after and unknown in checks_after
+    assert all(amount in checks_after for amount in ("75", "60", "135", "145"))
     offline = visible.split('id="s8-decide"', 1)[1].split('id="s8-picks"', 1)[0]
     assert all(word in offline for word in ("ALLOW", "ASK", "BLOCK", "check.py", "policy checks passed"))
     assert _detail_depth_at(text, text.index("~~~python")) == 1

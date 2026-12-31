@@ -357,7 +357,7 @@ The current structural contract is:
 | Knowledge worker | 9 | 3 | 15 | `4／4／2／3／2` |
 | Everyday user (Track A) | 4 | 6 | 17 | `4／8／4／1` |
 
-`scripts/test_role_paths.py` compares the five role paths and three locales structurally rather than by keyword count.
+`scripts/test_role_paths.py` compares the six role paths and three locales structurally rather than by keyword count.
 It locks each resource row's identity, surface, status, license or service type, safety limitation,
 URL, and rating; the five rowgroup shapes and disclosure counts in the table above; freshness
 markers; copy-block steps; and semantic legacy-anchor landings. A mutation

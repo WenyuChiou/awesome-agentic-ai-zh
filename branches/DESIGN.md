@@ -2,10 +2,11 @@
 
 > 這份是給 maintainer 看的內部文件，**不是讀者面向的內容**。
 >
-> 5 個 branch 怎麼分、entry 怎麼判斷該放哪、什麼時候要不要新開 branch——這些設計決定的記錄。新 maintainer 接手時看這份就懂為什麼是這樣分。
+> 6 個 branch 怎麼分、entry 怎麼判斷該放哪、什麼時候要不要新開 branch——這些設計決定的記錄。新 maintainer 接手時看這份就懂為什麼是這樣分。
 
 ---
 
+<a id="為什麼是-5-個-branch不是-3-個或-10-個"></a>
 ## 為什麼是 6 個 branch（不是 3 個或 10 個）
 
 ### Branch 跟 Track 的關係

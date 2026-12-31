@@ -31,7 +31,7 @@ If a step is confusing, [tell us](https://github.com/WenyuChiou/awesome-agentic-
 <a id="2-improve-the-five-role-paths"></a>
 ### 2. Add more real examples to the role pages
 
-Researchers, developers, teachers, knowledge workers and everyday users each get one exercise to try today. Want to add an example from your own work? See the small tasks below.
+Researchers, developers, students, teachers, knowledge workers and everyday users each get one exercise to try today. Want to add an example from your own work? See the small tasks below.
 
 <a id="3-improve-setup-courses-cookbook-glossary-and-catalog"></a>
 ### 3. Make the reference pages easier to search

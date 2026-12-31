@@ -130,6 +130,7 @@ OPTIONAL_LINKS = (
 ROLE_LINKS = (
     "branches/for-researcher",
     "branches/for-developer",
+    "branches/for-student",
     "branches/for-teacher",
     "branches/for-knowledge-worker",
     "branches/for-everyday-users",
@@ -335,7 +336,7 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     role_list = landing.split('<div class="aaz-role-links"', 1)[1].split("</ul>", 1)[0]
     roles = re.findall(r'<a href="(branches/for-[^"]+#[^"]+|tracks/personal/[^"]+)">', role_list)
     table = _section(visible, "branch-decision-tree", HEADINGS[locale][3])
-    assert len(roles) == 5
+    assert len(roles) == 6
     assert re.findall(r'href="([^"]+)"', table) == roles
     assert re.findall(r'href="([^"]+)"', start) == [
         "https://muse.ai/", roles[-1], *tracks[1:], f"resources/first-python{suffix}.md#developer-tools",
@@ -518,7 +519,8 @@ def test_cover_uses_the_same_course_and_role_icons_in_each_locale(page: Path) ->
             assert image.getchannel("A").getextrema() == (0, 255)
 
     source = _without_details(_text(page))
-    roles = ("researcher", "developer", "teacher", "knowledge-worker", "everyday-users")
+    # Students share the open book with the reading chapters.
+    roles = ("researcher", "developer", "reading", "teacher", "knowledge-worker", "everyday-users")
     role_list = source.split('class="aaz-role-links"', 1)[1].split("</ul>", 1)[0]
     assert tuple(re.findall(r'aaz-glyph--([\w-]+)" aria-hidden="true"', role_list)) == roles
     route_icons = dict(re.findall(
@@ -534,8 +536,8 @@ def test_cover_uses_the_same_course_and_role_icons_in_each_locale(page: Path) ->
     choices = source.split('class="aaz-start-actions"', 1)[1].split("</div>", 1)[0]
     assert re.findall(r'aaz-glyph--([\w-]+)" aria-hidden="true"', choices) == ["everyday-users", "terminal", "tools"]
     assert choices.count('class="aaz-choice-task"') == 3
-    # Three route choices, 22 course nodes (three shared repeats), five roles and 23 chapter cards.
-    assert len(glyphs) == 53
+    # Three route choices, 22 course nodes (three shared repeats), six roles and 23 chapter cards.
+    assert len(glyphs) == 54
     # Track B fits any vendor, so no stop carries a product mark. Goals are lesson-only.
     assert set(glyphs) == icon_ids - {"goal"}
 
@@ -715,7 +717,7 @@ def test_course_map_links_directly_to_the_first_exercises(locale: str, page: Pat
     assert "branch-decision-tree" in roles
     suffix = "" if locale == "zh-TW" else f".{locale}"
     first_steps = re.findall(r'href="((?:branches|tracks)/[^"]+)"', roles)
-    assert len(first_steps) == 5 and first_steps[-1] == TRACK_A_LINKS[0].format(suffix)
+    assert len(first_steps) == 6 and first_steps[-1] == TRACK_A_LINKS[0].format(suffix)
 
 
 @pytest.mark.parametrize("locale,page", PAGES.items())
@@ -986,7 +988,7 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
     visible = _without_details(_text(page))
     tables = re.findall(r'<div class="reader-route-table" role="region" tabindex="0" aria-label="[^"]+">\s*(<table.*?</table>)\s*</div>', visible, re.DOTALL)
     assert len(tables) == 6
-    for index, (table, rows) in enumerate(zip(tables, (3, 4, 4, 6, 5, 5), strict=True)):
+    for index, (table, rows) in enumerate(zip(tables, (3, 4, 4, 6, 5, 6), strict=True)):
         # Keep each lesson's question and answer together on narrow GitHub views.
         assert len(re.findall(r'<th\b', table)) == 2
         if index == 0:
@@ -1044,5 +1046,5 @@ def test_role_lists_reuse_the_map_illustrations(locale: str) -> None:
     assert "> " + _section_icon("interface")[3:] in _text(PAGES[locale])
     for stem in ("CAPSTONE", "PROGRESS"):
         text = _text(ROOT / f"{stem}{suffix}.md")
-        for role in ("researcher", "developer", "teacher", "knowledge-worker", "everyday-users"):
+        for role in ("researcher", "developer", "reading", "teacher", "knowledge-worker", "everyday-users"):
             assert text.count(_section_icon(role)[3:]) == 1

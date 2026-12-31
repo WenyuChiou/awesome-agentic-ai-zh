@@ -89,6 +89,7 @@ Start at B1 and build one dinner page with an assistant. Git is optional.
 
 - [ ] <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> [**Researcher**](branches/for-researcher.en.md)
 - [ ] <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> [**Developer**](branches/for-developer.en.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> [**Student or self-learner**](branches/for-student.en.md)
 - [ ] <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" align="absmiddle" alt=""> [**Teacher**](branches/for-teacher.en.md)
 - [ ] <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> [**Knowledge worker**](branches/for-knowledge-worker.en.md)
 - [ ] <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> [**Everyday user**](branches/for-everyday-users.en.md)
