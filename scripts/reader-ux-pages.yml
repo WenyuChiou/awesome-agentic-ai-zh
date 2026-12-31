@@ -3315,9 +3315,9 @@ pages:
       en: branches/for-student.en.md
       zh-Hans: branches/for-student.zh-Hans.md
     max_visible_chars:
-      zh-TW: 4284
-      en: 9199
-      zh-Hans: 4362
+      zh-TW: 4347
+      en: 9338
+      zh-Hans: 4426
     max_open_details: 0
     required_details_count: 2
     visible_section_order:

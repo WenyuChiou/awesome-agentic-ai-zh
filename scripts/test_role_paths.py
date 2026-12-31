@@ -199,7 +199,7 @@ RESOURCE_PAIRS = {
         ("https://www.tomo.ai/about", "⭐⭐⭐"),
         ("https://poke.com/", "⭐⭐⭐"),
         ("https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively", "⭐⭐⭐⭐⭐"),
-        ("https://support.claude.com/en/articles/8114491-get-started-with-claude", "⭐⭐⭐⭐⭐"),
+        ("https://own-language.support.claude.com/articles/8114491-get-started-with-claude", "⭐⭐⭐⭐⭐"),
         ("https://help.openai.com/en/articles/11487775-connectors-in", "⭐⭐⭐⭐⭐"),
         ("https://support.google.com/gemini/answer/13594961", "⭐⭐⭐⭐⭐"),
         ("https://github.com/f/prompts.chat", "⭐⭐⭐⭐"),
@@ -275,7 +275,7 @@ KNOWLEDGE_WORKER_REQUIRED_READING_URLS = (
 
 EVERYDAY_USER_REQUIRED_READING_URLS = (
     "https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively",
-    "https://support.claude.com/en/articles/8114491-get-started-with-claude",
+    "https://own-language.support.claude.com/articles/8114491-get-started-with-claude",
     "https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt",
     "https://support.google.com/gemini/answer/13594961",
     "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
@@ -420,7 +420,7 @@ RESOURCE_STATUS = {
     "https://gemini.google.com": "available",
     "https://perplexity.ai": "available",
     "https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively": "current",
-    "https://support.claude.com/en/articles/8114491-get-started-with-claude": "current",
+    "https://own-language.support.claude.com/articles/8114491-get-started-with-claude": "current",
     "https://support.google.com/gemini/answer/13594961": "current",
 }
 
@@ -517,7 +517,7 @@ RESOURCE_LICENSE_OR_SERVICE = {
     "https://gemini.google.com": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
     "https://perplexity.ai": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
     "https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively": {"zh-TW": "官方指引", "en": "official guidance", "zh-Hans": "官方指南"},
-    "https://support.claude.com/en/articles/8114491-get-started-with-claude": {"zh-TW": "官方指引", "en": "official guidance", "zh-Hans": "官方指南"},
+    "https://own-language.support.claude.com/articles/8114491-get-started-with-claude": {"zh-TW": "官方指引", "en": "official guidance", "zh-Hans": "官方指南"},
     "https://support.google.com/gemini/answer/13594961": {"zh-TW": "官方隱私指引", "en": "official privacy guidance", "zh-Hans": "官方隐私指南"},
 }
 
@@ -595,7 +595,7 @@ RESOURCE_LIMIT_TOKENS = {
     "https://gemini.google.com": {"zh-TW": "人工審查", "en": "human review", "zh-Hans": "人工审查"},
     "https://perplexity.ai": {"zh-TW": "逐一打開來源", "en": "open each source", "zh-Hans": "逐一打开来源"},
     "https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively": {"zh-TW": "仍要查證", "en": "still verify", "zh-Hans": "仍要查证"},
-    "https://support.claude.com/en/articles/8114491-get-started-with-claude": {"zh-TW": "使用限制", "en": "usage limits", "zh-Hans": "使用限制"},
+    "https://own-language.support.claude.com/articles/8114491-get-started-with-claude": {"zh-TW": "使用限制", "en": "usage limits", "zh-Hans": "使用限制"},
     "https://support.google.com/gemini/answer/13594961": {"zh-TW": "機密資料", "en": "confidential data", "zh-Hans": "机密数据"},
 }
 
@@ -1447,7 +1447,7 @@ def test_capstone_links_back_to_the_track_b_flow(suffix: str) -> None:
 @pytest.mark.parametrize("locale", ("zh-TW", "en", "zh-Hans"))
 def test_everyday_user_finds_settings_and_chooses_the_next_stop_by_task(locale: str) -> None:
     page = PAGES["everyday-user"][locale]
-    text = page.read_text(encoding="utf-8")
+    text = without_own_language(page.read_text(encoding="utf-8"), locale)
     visible = _without_details(text)
     suffix = "" if locale == "zh-TW" else f".{locale}"
     settings = text.split('id="product-settings"', 1)[1].split("## 📖", 1)[0]
@@ -2135,8 +2135,8 @@ def test_developer_identity_and_surface_are_separate_axes() -> None:
 
 @pytest.mark.parametrize("page", tuple(path for role in PAGES.values() for path in role.values()))
 def test_role_pages_drop_known_stale_or_unsafe_claims(page: Path) -> None:
-    # An empty alt marks a decorative icon. Empty quotes anywhere else are a lost word.
-    text = page.read_text(encoding="utf-8").replace('alt=""', "")
+    # A brand icon next to its name is decorative. Empty quotes anywhere else are a lost word.
+    text = re.sub(r'(<img class="aaz-brand-icon"[^>]*?) alt=""', r"\1", page.read_text(encoding="utf-8"))
     forbidden = (
         "採用度最高",
         "highest adoption",

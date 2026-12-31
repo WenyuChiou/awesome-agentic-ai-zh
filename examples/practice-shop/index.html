@@ -85,6 +85,7 @@ function draw() {
   $("basket").replaceChildren(...picked.map(({ name, price, i }) =>
     row(`${name} × ${count[i]}`, price * count[i], words.less, `${words.less} ${name}`, () => {
       count[i]--; log(`${words.removed} ${name}`); draw();
+      ($("basket").querySelector("button") || $("shelf").querySelector("button")).focus({ preventScroll: true });
     })));
   if (!picked.length) $("basket").textContent = words.empty;
   $("result").textContent = "";

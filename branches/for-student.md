@@ -61,7 +61,7 @@
 ## 🛡 動手前先看三件事
 
 1. **老師和學校的規定優先**　作業能不能用 AI、要不要註明，不確定就先問。
-2. **年紀到了再用**　ChatGPT 要滿 13 歲，未滿 18 歲要家長同意。Gemini 的個人帳號要滿 13 歲。Claude 要滿 18 歲。有些國家規定的年紀更高。還不到的話，可以請家長用家長的帳號操作，陪你一起做。
+2. **年紀到了再用**　ChatGPT 要滿 13 歲，未滿 18 歲要家長同意。Gemini 的個人帳號要滿 13 歲。Claude 要滿 18 歲。其他助手看它的使用條款，有些國家規定的年紀更高。還不到的話，可以請家長用家長的帳號操作，陪你一起做。
 3. **別貼個人資料**　自己和同學的全名、學校、成績和照片都不用給。考卷拍照前，先把姓名和座號遮起來。
 
 <small>年齡規定 · [OpenAI](https://openai.com/policies/row-terms-of-use/)、[Google](https://support.google.com/gemini/answer/13278668?hl=zh-Hant)、[Anthropic](https://www.anthropic.com/legal/consumer-terms) · 2026-12-31 UTC</small>
@@ -75,7 +75,7 @@
 
 想不到也沒關係，可以先借用這個很多人會說的答案：「因為夏天很熱，大家比較想吃芒果，所以變便宜。」哪裡怪怪的？先別急著翻書。
 
-**② 貼給助手，請它問你。** 想好自己的答案了，就換掉引號裡的那幾行。
+**② 開一個新對話，貼給助手。** 有自己的答案，就先換掉引號裡的那幾行再送出。
 
 ```text
 我週五要小考。
@@ -97,7 +97,7 @@
 先不要告訴我答案。
 ```
 
-它應該只問一題，不直接講答案。例如：
+它會先說你講對哪裡，再問一題，不直接講答案。例如：
 
 > 想吃的人變多，東西通常會變貴還是變便宜？
 
@@ -114,8 +114,6 @@
 ```
 
 這次說通了。**價格要看兩邊，一邊是想買的人，一邊是拿出來賣的芒果。** 夏天是產季，芒果多到賣不完，老闆就得便宜一點。課本把想買的叫「需求」，拿出來賣的叫「供給」。
-
-它可能會接著再問一題。想多練就答，想換題就往下。
 
 **④ 換一個情況考自己。** 貼上後先別送出，在「我的答案」下面寫好答案和理由，再交給助手。
 
@@ -177,6 +175,8 @@
 先不要告訴我答案。
 ```
 
+講通了，再請它「換一個情況考我，先別說答案」。最後貼第⑤步那段，拿課本對一次，這題就練完了。
+
 - **數學、理化**　把自己算的步驟貼上去，補一句「只指出第一個出錯的步驟，先別幫我算完」。
 - **英文**　先自己造句，再問它「哪裡怪怪的？給提示，先別改」。
 - **一整章都不熟**　先讀一遍課本，再請它「照這一章出五題，一次問一題」。
@@ -185,11 +185,11 @@
 
 ## 📚 必修閱讀
 
-挑你用的那一家看就好，大概五分鐘。打開學習模式，就不用每次都交代「先不要說答案」。
+挑你用的那一家看就好，大概五分鐘。打開學習模式，就不用每次都交代「先不要說答案」。用別家的助手，貼上面那段提示詞就行。
 
 1. <picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle" /></picture> [ChatGPT 學習模式](https://help.openai.com/zh-hant/articles/11780217-using-study-mode-in-chatgpt) ⭐⭐⭐⭐⭐：在訊息開頭打 `@study`，再選「學習」。各種方案都有。
 2. <img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> [Gemini 引導式學習](https://support.google.com/gemini/answer/16448384?hl=zh-Hant) ⭐⭐⭐⭐⭐：用電腦的話，依序點「新增檔案」「更多工具」「引導式學習」。手機 App 還在逐步開放，找不到就貼上面那段提示詞。
-3. <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> [第一次使用 Claude](https://support.claude.com/en/articles/8114491-get-started-with-claude) ⭐⭐⭐⭐⭐：要滿 18 歲。說明頁沒有寫到學習模式，貼上面那段提示詞就能這樣練。
+3. <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> [第一次使用 Claude](https://support.claude.com/zh-TW/articles/8114491-get-started-with-claude) ⭐⭐⭐⭐⭐：要滿 18 歲。說明頁沒有寫到學習模式，貼上面那段提示詞就能這樣練。
 
 <small>照官方說明整理，沒有逐一登入試過 · 2026-12-31 UTC</small>
 
@@ -206,7 +206,7 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">自己慢慢學</th><td><div data-field="entry"><strong><a href="https://github.com/ankitects/anki">Anki</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">做字卡，快忘記的時候再拿出來考你</div></td><td><div data-field="status">活躍；AGPL-3.0 以上</div><div data-field="limits">卡片要自己做，一張只放一個問題</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/freeCodeCamp/freeCodeCamp">freeCodeCamp</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">免費學程式和數學，打開網站就能練</div></td><td><div data-field="status">活躍；程式 BSD-3-Clause</div><div data-field="limits">課程以英文為主，教材內容另有版權</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/freeCodeCamp/freeCodeCamp">freeCodeCamp</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">免費學程式，打開網站就能練</div></td><td><div data-field="status">活躍；程式 BSD-3-Clause</div><div data-field="limits">課程以英文為主，教材內容另有版權</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">看 AI 家教怎麼做</th><td><div data-field="entry"><strong><a href="https://github.com/HKUDS/DeepTutor">DeepTutor</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把講解、查資料和練習放在一起，有繁中介面</div></td><td><div data-field="status">活躍；Apache-2.0</div><div data-field="limits">要自己接上模型，可能另外收費；適合走路線 C 的人</div></td></tr>

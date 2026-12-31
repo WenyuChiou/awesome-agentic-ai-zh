@@ -54,7 +54,7 @@
 <a id="從-stage-0-到-stage-8另有-stage-75-閱讀站"></a>
 <a id="-課程地圖"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 課程地圖
-三條路線都會用到前面四章，熟悉的可以跳過，也可以[按情境挑練習](#依工作或日常需要挑練習)，或[請 AI 陪你練](resources/study-plan.md)。
+三條路線都會用到前面四章，熟悉的可以跳過，也可以[照工作、上學或日常挑練習](#依工作或日常需要挑練習)，或[請 AI 陪你練](resources/study-plan.md)。
 
 <a id="共用基礎stage-02"></a>**要花多久？** 每週學 5–8 小時，**路線 A 約 2 週、B 約 8–10 週、C 約 16–22 週**，包含共用基礎、閱讀，以及換成自己的例子再做一次。各章寫的分鐘數，只算跟著做一遍。
 

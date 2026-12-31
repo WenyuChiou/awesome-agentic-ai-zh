@@ -82,7 +82,7 @@
 看你用的那一家就好，大概五分鐘。英文的可以用瀏覽器翻譯。
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> **Gemini**　<a href="https://support.google.com/gemini/answer/13275745?hl=zh-Hant">使用 Gemini 系列應用程式</a>（繁中）
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude**　<a href="https://support.claude.com/en/articles/8114491-get-started-with-claude">第一次使用 Claude</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude**　<a href="https://support.claude.com/zh-TW/articles/8114491-get-started-with-claude">第一次使用 Claude</a>
 - <picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle" /></picture> **ChatGPT**　<a href="https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively">怎麼把要求說清楚</a>
 
 ## 🛠 動手練習

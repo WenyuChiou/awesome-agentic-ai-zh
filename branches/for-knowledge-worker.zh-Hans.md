@@ -48,7 +48,7 @@
 - **Workflow Automation（工作流自动化）**：条件一出现，系统就自动做事。例如有人提交表单，系统就新增一条待办。“有人提交表单”是触发条件（trigger），“新增待办”是要做的事（action）。
 - **Approval Gate（人工批准关卡）**：流程暂停，等人确认后才发邮件、发帖、改数据或删除内容。
 
-**这三个名称不能互换。** App／Connector 是 AI 服务里的桥。MCP Server 是另外接上的小程序。Workflow Automation 是条件一出现就自己跑的流程。同一个产品可能三种都有。
+**这三个名称不能互换。** App／Connector 是 AI 服务里的桥。MCP Server 是另外接上的一个程序。Workflow Automation 是条件一出现就自己跑的流程。同一个产品可能三种都有。
 
 <a id="first-exercise"></a>
 <a id="-第一个练习把会议记录变成可核对的行动表"></a>
@@ -113,7 +113,7 @@
 （12 月只算到 15 日）
 ```
 
-**拿计算器对一次。**
+**拿计算器核对一遍。**
 
 <table align="center">
 <thead><tr><th scope="col">月份</th><th scope="col">订单减退货</th><th scope="col">退货占订单</th><th scope="col">平均一天几单</th></tr></thead>
@@ -124,11 +124,11 @@
 </tbody>
 </table>
 
-**11 月订单最多，12 月平均一天最多。** 两句都对，看你怎么算“卖得好”。12 月只过了半个月，之后订单和退货都还会变。回复主管时，两种算法都写上，再问对方想看哪一种。
+**11 月订单最多，扣掉退货也是。12 月平均一天最多。** 两句都对，看你怎么算“卖得好”。12 月只过了半个月，之后订单和退货都还会变。回复时两种算法都写上，再问主管想看哪一种。
 
 **再看它有没有老实说不知道。** 表上没有金额，也没写为什么退货。助手要是说“11 月有促销，所以卖得好”，那是它猜的，别放进报告。
 
-**换成自己的表格前，先问公司能不能发给这个工具。** 可以的话，拿掉客户名字和电话，列名照原样粘贴。
+**换成自己的表格前，先问公司能不能发给这个工具。** 可以的话，拿掉客户名字和电话，表头照原样粘贴。
 
 <a id="层级建议"></a>
 ## 📚 先选一个入口
@@ -242,6 +242,6 @@
 **下一站，挑一个。**
 
 - 每周会议都要整理一次：把步骤[做成 Skill](../tracks/personal/A3-save-the-method.zh-Hans.md)。
-- 想让它每周自己开始：先做 A3，再看 [A4 串成流程](../tracks/personal/A4-every-sunday.zh-Hans.md)。寄出前会先停下来问你。
+- 想让它每周自己开始：先做 A3，再看 [A4 串成流程](../tracks/personal/A4-every-sunday.zh-Hans.md)。发出前会先停下来问你。
 - 想接公司的资料：先问[五个问题](../stages/05-claude-code-ecosystem.zh-Hans.md#before-you-connect)。要自己动手接，得先做完路线 B 的 B1–B2，再到 [B3](../stages/05-claude-code-ecosystem.zh-Hans.md) 练只读的连接。
 - 想做成同事也能用的工具：走路线 C，从 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 开始。

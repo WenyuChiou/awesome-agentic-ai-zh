@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=branches/for-knowledge-worker.md; verified_on=2026-12-22; scope=apps,connectors,mcp,workflow-automation,permissions,project-status; max_age_days=90 -->
 
-> [← Back to the main route](../README.en.md) · New to AI assistants? Try the meeting notes exercise below before connecting any tools.
+> [← Back to the main route](../README.en.md) · New to AI assistants? Try the meeting notes exercise before connecting tools.
 
 <a id="use-cases-office-scenarios--how-ai-helps"></a>
 ## 📌 What this path helps you do
@@ -42,11 +42,11 @@ New to AI assistants? Read [Stage 0](../stages/00-foundations.en.md), then try T
 - **Action Item**: a task with what, who, and when.
 - **Knowledge Base**: information kept where people and tools can find it.
 - **Private Data**: company, customer, employee, or personal data; get permission before giving it to a new tool.
-- **Human Review**: compare with the Source, and check content, tone and recipients.
+- **Human Review**: compare with the Source, and check content, tone, recipients and gaps.
 - **App/Connector**: a bridge from an AI service to Gmail, Drive, Slack and more. ChatGPT now says Apps. Others may say Connectors.
 - **MCP Server**: a small program built to the shared MCP standard. Assistants that support MCP use it to get data or run tools. It isn’t a ChatGPT App, or a sign that your company approves.
 - **Workflow Automation**: the system acts when something happens. Someone submits a form (the trigger), so it creates a task (the action).
-- **Approval Gate**: a pause for your OK before sending, editing or deleting.
+- **Approval Gate**: a pause for your OK before sending, posting, editing or deleting.
 
 **These three names mean different things.** Apps and Connectors come with an AI service. You connect an MCP Server yourself. Workflow Automation runs on its own. One product may include all three.
 
@@ -99,11 +99,11 @@ we’ll decide whether
 to email all customers.
 ```
 
-**Check the draft yourself (Human Review).** Friday applies to the page. Lin’s deadline is “unknown.” The notes don’t say who publishes the page, so that owner is “unknown” too. The support lead has until September 3. No one has decided whether to send the email. Before sharing, check the recipients and any sensitive details.
+**Check the draft yourself (Human Review).** Friday applies to the page. Lin’s deadline is “unknown.” The notes don’t say who publishes the page, so that owner is “unknown” too. The support lead checks the template by September 3. No one has decided whether to send the email. Before sharing, check recipients and sensitive details.
 
 <a id="second-exercise"></a>
 ## 🛠 Second exercise: read a table
-Your manager asks, “Which of these three months sold best?” The table lists only orders and returns, all made up. Guess first.
+Your manager asks, “Which of these three months sold best?” The table is made up, so connect nothing. Guess first.
 
 ```text
 My manager asks:
@@ -128,7 +128,7 @@ Dec | 160 | 4
 (Dec is up to the 15th)
 ```
 
-**Check it with a calculator.**
+**Check the math.**
 
 <table align="center">
 <thead><tr><th scope="col">Month</th><th scope="col">Orders minus returns</th><th scope="col">Returns ÷ orders</th><th scope="col">Orders per day</th></tr></thead>
@@ -139,11 +139,11 @@ Dec | 160 | 4
 </tbody>
 </table>
 
-**November had the most orders. December had the most per day.** Both are true. December is only half over, so its numbers will change. Give your manager both and ask which they want.
+**November had the most orders, even after returns. December had the most per day.** December isn’t over, so it will change. Show both. Ask which they want.
 
-**Does it admit what it doesn’t know?** The table has no prices and no reasons for returns. If it says “November had a sale”, it made that up. Leave it out.
+**Does it admit what it doesn’t know?** The table has no prices and no reasons for returns. If it says “November had a sale”, it made that up. Cut it.
 
-**For your own table, first ask if your company allows this tool.** Remove customer names and phone numbers.
+**For your own table, first ask if your company allows this tool.** Remove customer names and phone numbers. Keep the column names.
 
 <a id="tier-recommendations"></a>
 ## 📚 Choose an entry point
@@ -176,7 +176,7 @@ Dec | 160 | 4
 </table>
 </div>
 
-First ask whether a built-in App/Connector is enough. Need a custom tool, or the same tool in another assistant? Take Track B and practice connecting MCP in [B3](../stages/05-claude-code-ecosystem.en.md).
+Don’t install MCP on sight. Is a built-in App/Connector safe enough? Need a custom tool, or the same tool in another assistant? Take Track B and practice connecting MCP in [B3](../stages/05-claude-code-ecosystem.en.md).
 
 <a id="reading"></a>
 ## 📖 Required reading
@@ -196,15 +196,15 @@ Stars rate how useful each one is for learning. They aren’t GitHub stars. Ask 
 <a id="workflow-tools"></a><strong>Workflow tools:</strong> for repeated work; keep the first version as a draft.<br>
 <a id="knowledge-worker-skills"></a><strong>Knowledge-worker Skills:</strong> they don’t give access to company systems.<br>
 <a id="knowledge-management--personal-ai"></a><strong>Knowledge management / personal AI:</strong> self-hosted data can still leave; check the settings.<br>
-<a id="mcp-servers-useful-for-knowledge-workers"></a><strong>MCP Server:</strong> check the source, permissions and actions first.
+<a id="mcp-servers-useful-for-knowledge-workers"></a><strong>MCP Server:</strong> check the source, permissions, credentials and actions first.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Resources by category, use and limits">
 <table align="center"><thead><tr><th scope="col">Group</th><th scope="col">Project / document</th><th scope="col">Rating</th><th scope="col">Use</th><th scope="col">Limits</th></tr></thead>
 <tbody><tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">AI workspaces and organization Apps</th><td><div data-field="entry"><strong><a href="https://help.openai.com/en/articles/11487775-connectors-in">ChatGPT Apps</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Search sources or run allowed actions</div></td><td><div data-field="status">Commercial; commercial cloud service</div><div data-field="limits">Plan, region, and admin dependent; retain human confirmation</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory">Claude directory</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Find Skills, Connectors, and Plugins</div></td><td><div data-field="status">Commercial; commercial cloud service</div><div data-field="limits">Different purposes; administrator approval first</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop">Gemini Connected Apps</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Use Gmail, Drive, Calendar sources</div></td><td><div data-field="status">Commercial; commercial cloud service</div><div data-field="limits">Account/admin dependent; check answers against sources</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://support.microsoft.com/en-us/microsoft-365-copilot/understand-copilot-connectors">Microsoft 365 Copilot connectors</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Search Microsoft 365 and approved external content</div></td><td><div data-field="status">Commercial; commercial cloud service</div><div data-field="limits">Original permissions still apply; administrator setup required</div></td></tr></tbody>
-<tbody><tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Workflow automation</th><td><div data-field="entry"><strong><a href="https://github.com/n8n-io/n8n">n8n</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Connect services and AI steps</div></td><td><div data-field="status">Active; Sustainable Use License</div><div data-field="limits">Not MIT; self-hosting security, updates and backups are on you</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://academy.make.com/courses/FoundationC01?pc=workflow">Make</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Visual cloud scenarios</div></td><td><div data-field="status">Commercial; commercial cloud service</div><div data-field="limits">Test data, runs, retries, and cost need monitoring</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://learn.microsoft.com/en-us/training/powerplatform/power-automate">Power Automate</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Microsoft trigger/action flows</div></td><td><div data-field="status">Commercial; commercial cloud service</div><div data-field="limits">Administrators control plans, Connectors and data policy</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide">Zapier</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Repeated cloud-App workflows</div></td><td><div data-field="status">Commercial; commercial cloud service</div><div data-field="limits">Test step by step; writing to the trigger can create an infinite loop</div></td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Workflow automation</th><td><div data-field="entry"><strong><a href="https://github.com/n8n-io/n8n">n8n</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Connect services and AI steps</div></td><td><div data-field="status">Active; Sustainable Use License</div><div data-field="limits">Not MIT; self-hosting security, updates, backups and credentials are on you</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://academy.make.com/courses/FoundationC01?pc=workflow">Make</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Visual cloud scenarios</div></td><td><div data-field="status">Commercial; commercial cloud service</div><div data-field="limits">Test data, runs, retries, and cost need monitoring</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://learn.microsoft.com/en-us/training/powerplatform/power-automate">Power Automate</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Microsoft trigger/action flows</div></td><td><div data-field="status">Commercial; commercial cloud service</div><div data-field="limits">Administrators control plans, Connectors and data policy</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide">Zapier</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Repeated cloud-App workflows</div></td><td><div data-field="status">Commercial; commercial cloud service</div><div data-field="limits">Test step by step; writing to the trigger can create an infinite loop</div></td></tr></tbody>
 <tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Visual AI builders</th><td><div data-field="entry"><strong><a href="https://github.com/langflow-ai/langflow">Langflow</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Draw AI, data, and tool flows as nodes</div></td><td><div data-field="status">Active; MIT</div><div data-field="limits">A working demo isn’t ready to launch; add sign-in checks, safe key storage and monitoring</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/langgenius/dify">Dify</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Build AI workflows, knowledge bases, and apps</div></td><td><div data-field="status">Active; modified Apache-2.0</div><div data-field="limits">Multi-tenant and branding cases have commercial conditions</div></td></tr></tbody>
 <tbody><tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">Knowledge workspaces</th><td><div data-field="entry"><strong><a href="https://github.com/khoj-ai/khoj">Khoj</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Self-hosted personal knowledge assistant</div></td><td><div data-field="status">Active; AGPL-3.0</div><div data-field="limits">Check AGPL and data configuration; manage model and backups</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/lobehub/lobehub">LobeHub</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Chat, knowledge bases, and team workspace</div></td><td><div data-field="status">Active; LobeHub Community License</div><div data-field="limits">Check commercial terms before distributing a derivative work</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/Mintplex-Labs/anything-llm">AnythingLLM</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Self-hosted document Q&A, workspace, and agent</div></td><td><div data-field="status">Active; MIT</div><div data-field="limits">Outbound data depends on model provider, embedder, and Connector</div></td></tr></tbody>
-<tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Skills and protocol entry points</th><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Reusable brainstorming, planning, and checking Skills</div></td><td><div data-field="status">Active; MIT</div><div data-field="limits">Leans toward software work; it isn’t your company’s Approval Gate</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://modelcontextprotocol.io/registry/about">Official MCP Registry</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Look up the name, version and source of public MCP Servers</div></td><td><div data-field="status">Preview; official list</div><div data-field="limits">A checked name is not a security review</div></td></tr></tbody></table>
+<tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Skills and protocol entry points</th><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Skills for brainstorming, planning and checking</div></td><td><div data-field="status">Active; MIT</div><div data-field="limits">Leans toward software work; it isn’t your company’s Approval Gate</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://modelcontextprotocol.io/registry/about">Official MCP Registry</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Look up the name, version and source of public MCP Servers</div></td><td><div data-field="status">Preview; official list</div><div data-field="limits">A checked name is not a security review</div></td></tr></tbody></table>
 </div>
 
 <a id="workflows-you-can-build-by-frequency"></a>

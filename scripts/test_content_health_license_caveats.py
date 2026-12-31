@@ -54,7 +54,7 @@ def test_three_locale_license_boundaries():
 def test_evidence_has_specific_sources_without_overriding_metadata():
     evidence = json.loads((ROOT / "scripts/license-review-evidence.json").read_text())
     expected = {
-        "ai-boost/awesome-harness-engineering", "anthropics/courses", "anthropics/skills",
+        "ai-boost/awesome-harness-engineering", "ankitects/anki", "anthropics/courses", "anthropics/skills",
         "arize-ai/phoenix", "berriai/litellm", "cloudflare/sandbox-sdk",
         "datawhalechina/hello-agents", "datawhalechina/how-agentic", "excalidraw/excalidraw-mcp", "f/prompts.chat",
         "getsentry/toolkit", "heymrun/heym", "humanlayer/12-factor-agents", "kaixindelele/chatpaper", "langfuse/langfuse",

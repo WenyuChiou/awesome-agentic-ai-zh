@@ -46,6 +46,7 @@ REQUIRED_PAGE_IDS = {
     "role-researcher",
     "role-knowledge-worker",
     "role-teacher",
+    "role-student",
     "walkthrough-paper-bot",
     "capstone",
     "setup",

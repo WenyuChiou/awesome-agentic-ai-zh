@@ -54,7 +54,7 @@
 <a id="从-stage-0-到-stage-8另有-stage-75-阅读站"></a>
 <a id="-课程地图"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 课程地图
-三条路线都会用到前面四章，熟悉的可以跳过，也可以[按情境挑练习](#按工作或日常需求选练习)，或[请 AI 陪你练](resources/study-plan.zh-Hans.md)。
+三条路线都会用到前面四章，熟悉的可以跳过，也可以[按工作、上学或日常挑练习](#按工作或日常需求选练习)，或[请 AI 陪你练](resources/study-plan.zh-Hans.md)。
 
 <a id="共用基础stage-02"></a>**要花多久？** 每周学 5–8 小时，**路线 A 约 2 周、B 约 8–10 周、C 约 16–22 周**，包含共用基础、阅读，以及换成自己的例子再做一次。各章写的分钟数，只算跟着做一遍。
 

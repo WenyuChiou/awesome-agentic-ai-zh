@@ -52,6 +52,11 @@ OWN_LANGUAGE_PAGES = (
         {"zh-TW": "zh-hant/", "zh-Hans": "zh-hans-cn/", "en": "en/"},
         "articles/11780217-using-study-mode-in-chatgpt",
     ),
+    (
+        "https://support.claude.com/",
+        {"zh-TW": "zh-TW/", "zh-Hans": "zh-CN/", "en": "en/"},
+        "articles/8114491-get-started-with-claude",
+    ),
     *(
         (
             f"https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter{number}/",

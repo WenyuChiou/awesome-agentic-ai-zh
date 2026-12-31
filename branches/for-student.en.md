@@ -61,7 +61,7 @@ New to AI assistants? Read [Stage 0](../stages/00-foundations.en.md), then try T
 ## 🛡 Three things to check first
 
 1. **Your school’s rules come first.** Not sure if you can use AI for homework, or whether you have to say so? Ask.
-2. **Check the age limit.** ChatGPT is for ages 13 and up, and you need a parent’s OK if you’re under 18. A personal Gemini account is for ages 13 and up. Claude is for ages 18 and up. Some countries set a higher age. Too young? A parent can use their own account and do this with you.
+2. **Check the age limit.** ChatGPT is for ages 13 and up, and you need a parent’s OK if you’re under 18. A personal Gemini account is for ages 13 and up. Claude is for ages 18 and up. For other assistants, check their terms. Some countries set a higher age. Too young? A parent can use their own account and do this with you.
 3. **Leave out personal details.** The assistant doesn’t need anyone’s full name, school, grades or photo, including yours. Cover the name and student number before you photograph a test paper.
 
 <small>Age rules · [OpenAI](https://openai.com/policies/row-terms-of-use/), [Google](https://support.google.com/gemini/answer/13278668?hl=en), [Anthropic](https://www.anthropic.com/legal/consumer-terms) · 2026-12-31 UTC</small>
@@ -75,7 +75,7 @@ Haven’t read the [three checks](#before-you-start) yet? Take a minute for them
 
 Can’t think of anything? Borrow this answer, which a lot of people give: “It’s hot in summer, so more people want mangoes. That’s why they get cheaper.” Something’s off. Leave the book closed for now.
 
-**② Paste it and let the assistant ask you.** If you have your own answer, put it between the quotation marks.
+**② Paste this into a new chat.** Have your own answer? Swap it in between the quotation marks before you send.
 
 ```text
 I have a quiz Friday.
@@ -102,7 +102,7 @@ Don’t tell me
 the answer yet.
 ```
 
-It should ask one question and leave the answer to you. For example:
+It should say what you got right, then ask one question and leave the answer to you. For example:
 
 > If more people want something, does it usually cost more or less?
 
@@ -119,9 +119,7 @@ mango season and there
 are more for sale?
 ```
 
-Now it adds up. **A price has two sides: the people who want to buy, and the mangoes for sale.** Summer is mango season. There are more than anyone can sell, so the seller drops the price. Your textbook calls the buying side “demand” and the selling side “supply”.
-
-The assistant may ask you another question. Answer it if you want more practice, or move on.
+Now it adds up. **A price has two sides: the people who want to buy, and the mangoes for sale.** Summer is mango season. There are too many to sell at the old price, so sellers lower it. Your textbook calls the buying side “demand” and the selling side “supply”.
 
 **④ Test yourself on a new situation.** Paste this, but don’t send it yet. Write your answer and your reason under “My answer”, then send it.
 
@@ -143,7 +141,7 @@ a hint.
 When you’ve finished with the assistant, compare your answer with this table.
 
 <table align="center">
-<thead><tr><th scope="col">Situation</th><th scope="col">For sale</th><th scope="col">People buying</th><th scope="col">Price</th></tr></thead>
+<thead><tr><th scope="col">Situation</th><th scope="col">For sale</th><th scope="col">People who want them</th><th scope="col">Price</th></tr></thead>
 <tbody>
 <tr><th scope="row">Mango season</th><td>Many more</td><td>A few more</td><td>Low</td></tr>
 <tr><th scope="row">After the storm</th><td>Fewer</td><td>About the same</td><td>High</td></tr>
@@ -190,6 +188,8 @@ Don’t tell me
 the answer yet.
 ```
 
+Once it makes sense, say “Test me on a new situation. Don’t tell me the answer yet.” Then paste the prompt from step ⑤ and check the three lines against your book. That’s one question done.
+
 - **Math and science.** Paste your own steps and add “Point out the first step that’s wrong. Don’t finish it for me.”
 - **Languages.** Write your own sentence first. Then ask “What sounds off? Give me a hint, but don’t fix it yet.”
 - **A whole chapter is new.** Read it once, then ask “Give me five questions from this chapter, one at a time.”
@@ -219,7 +219,7 @@ Just read the one for the assistant you use. It takes about five minutes. With a
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Learn at your own pace</th><td><div data-field="entry"><strong><a href="https://github.com/ankitects/anki">Anki</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Make flashcards that come back just before you forget them</div></td><td><div data-field="status">Active; AGPL-3.0 or later</div><div data-field="limits">You make the cards yourself. Keep each one to a single question</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/freeCodeCamp/freeCodeCamp">freeCodeCamp</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Learn coding and math for free, right in the browser</div></td><td><div data-field="status">Active; code is BSD-3-Clause</div><div data-field="limits">Mostly in English, and the lessons have their own copyright</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/freeCodeCamp/freeCodeCamp">freeCodeCamp</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Learn coding for free, right in the browser</div></td><td><div data-field="status">Active; code is BSD-3-Clause</div><div data-field="limits">Mostly in English, and the lessons have their own copyright</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">See how AI tutors are built</th><td><div data-field="entry"><strong><a href="https://github.com/HKUDS/DeepTutor">DeepTutor</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Puts explanations, lookups and practice in one place</div></td><td><div data-field="status">Active; Apache-2.0</div><div data-field="limits">You connect your own model, which may cost extra. Best for Track C readers</div></td></tr>
@@ -245,7 +245,7 @@ Just read the one for the assistant you use. It takes about five minutes. With a
 <summary>How long does it take, and does it cost money?</summary>
 
 - About 20 minutes for the first exercise, then about 10 minutes a question. These are estimates, and everyone is different.
-- The free allowance you already have is enough. If you run out, stop there or continue with another assistant.
+- The free allowance you already have is usually enough. If you run out, stop there or continue with another assistant.
 - You don’t need to upgrade for this page.
 
 </details>

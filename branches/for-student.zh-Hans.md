@@ -61,7 +61,7 @@
 ## 🛡 动手前先看三件事
 
 1. **老师和学校的规定优先**　作业能不能用 AI、要不要注明，不确定就先问。
-2. **年龄到了再用**　ChatGPT 要满 13 岁，未满 18 岁要家长同意。Gemini 的个人账号要满 13 岁。Claude 要满 18 岁。有些国家规定的年龄更高。还不到的话，可以请家长用家长的账号操作，陪你一起做。
+2. **年龄到了再用**　ChatGPT 要满 13 岁，未满 18 岁要家长同意。Gemini 的个人账号要满 13 岁。Claude 要满 18 岁。其他助手看它的用户协议，有些国家规定的年龄更高。还不到的话，可以请家长用家长的账号操作，陪你一起做。
 3. **别发个人信息**　自己和同学的全名、学校、成绩和照片都不用给。试卷拍照前，先把姓名和学号遮起来。
 
 <small>年龄规定 · [OpenAI](https://openai.com/policies/row-terms-of-use/)、[Google](https://support.google.com/gemini/answer/13278668?hl=zh-Hans)、[Anthropic](https://www.anthropic.com/legal/consumer-terms) · 2026-12-31 UTC</small>
@@ -73,9 +73,9 @@
 
 **① 先自己讲一次。** 不查资料，用一两句话说说看。
 
-想不到也没关系，可以先借用这个很多人会说的答案：“因为夏天很热，大家比较想吃芒果，所以变便宜。”哪里怪怪的？先别急着翻书。
+想不到也没关系，可以先借用这个很多人会说的答案：“因为夏天很热，大家更想吃芒果，所以变便宜。”哪里不对劲？先别急着翻书。
 
-**② 发给助手，请它问你。** 想好自己的答案了，就换掉引号里的那几行。
+**② 开一个新对话，发给助手。** 有自己的答案，就先换掉引号里的那几行再发送。
 
 ```text
 我周五有小测验。
@@ -85,7 +85,7 @@
 
 我先自己讲一次：
 “因为夏天很热，
-大家比较想吃芒果，
+大家更想吃芒果，
 所以变便宜。”
 
 请你陪我练习。
@@ -97,13 +97,13 @@
 先不要告诉我答案。
 ```
 
-它应该只问一题，不直接讲答案。例如：
+它会先说你讲对哪里，再问一题，不直接讲答案。例如：
 
 > 想吃的人变多，东西通常会变贵还是变便宜？
 
 如果它一口气全讲完了，可以回它“先别说答案，给我一个提示就好”。
 
-**③ 想一想，再回答。** 真的卡住，可以发这段。
+**③ 想一想，再回答。** 实在想不出来，可以发这段。
 
 ```text
 想买的人变多，
@@ -114,8 +114,6 @@
 ```
 
 这次说通了。**价格要看两边，一边是想买的人，一边是拿出来卖的芒果。** 夏天是产季，芒果多到卖不完，老板就得卖便宜一点。课本把想买的叫“需求”，拿出来卖的叫“供给”。
-
-它可能会接着再问一题。想多练就答，想换题就往下。
 
 **④ 换一个情况考自己。** 粘贴后先别发送，在“我的答案”下面写好答案和理由，再交给助手。
 
@@ -177,19 +175,21 @@
 先不要告诉我答案。
 ```
 
+讲通了，再请它“换一个情况考我，先别说答案”。最后发第⑤步那段，拿课本核对一遍，这题就练完了。
+
 - **数学、物理、化学**　把自己算的步骤发给它，补一句“只指出第一个出错的步骤，先别帮我算完”。
-- **英语**　先自己造句，再问它“哪里怪怪的？给提示，先别改”。
+- **英语**　先自己造句，再问它“哪里不自然？给提示，先别改”。
 - **一整章都不熟**　先读一遍课本，再请它“照这一章出五道题，一次问一道”。
 - **自学**　“科目”写你正在学的主题，最后拿你在读的书或讲义来对。
 - **写报告**　请它问你问题，帮你把想法想清楚。文字自己写，用了 AI 就照老师规定注明。
 
 ## 📚 必读
 
-挑你用的那一家看就好，大概五分钟。打开学习模式，就不用每次都交代“先不要说答案”。
+挑你用的那一家看就好，大概五分钟。打开学习模式，就不用每次都交代“先不要说答案”。用别家的助手，发上面那段提示词就行。
 
 1. <picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle" /></picture> [ChatGPT 学习模式](https://help.openai.com/zh-hans-cn/articles/11780217-using-study-mode-in-chatgpt) ⭐⭐⭐⭐⭐：在消息开头打 `@study`，再选“学习”。各种套餐都有。
 2. <img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> [Gemini 学习辅导](https://support.google.com/gemini/answer/16448384?hl=zh-Hans) ⭐⭐⭐⭐⭐：用电脑的话，依次点“添加文件”“更多工具”“学习辅导”。手机 App 还在逐步推出，找不到就用上面那段提示词。
-3. <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> [第一次使用 Claude](https://support.claude.com/en/articles/8114491-get-started-with-claude) ⭐⭐⭐⭐⭐：要满 18 岁。说明页没有提到学习模式，用上面那段提示词也能这样练。
+3. <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> [第一次使用 Claude](https://support.claude.com/zh-CN/articles/8114491-get-started-with-claude) ⭐⭐⭐⭐⭐：要满 18 岁。说明页没有提到学习模式，用上面那段提示词也能这样练。
 
 <small>照官方说明整理，没有逐一登录试过 · 2026-12-31 UTC</small>
 
@@ -206,7 +206,7 @@
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">自己慢慢学</th><td><div data-field="entry"><strong><a href="https://github.com/ankitects/anki">Anki</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">做抽认卡，快忘记的时候再拿出来考你</div></td><td><div data-field="status">活跃；AGPL-3.0 以上</div><div data-field="limits">卡片要自己做，一张只放一个问题</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://github.com/freeCodeCamp/freeCodeCamp">freeCodeCamp</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">免费学编程和数学，打开网站就能练</div></td><td><div data-field="status">活跃；代码 BSD-3-Clause</div><div data-field="limits">以英文为主，课程内容另有版权</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/freeCodeCamp/freeCodeCamp">freeCodeCamp</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">免费学编程，打开网站就能练</div></td><td><div data-field="status">活跃；代码 BSD-3-Clause</div><div data-field="limits">以英文为主，课程内容另有版权</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">看 AI 家教怎么做</th><td><div data-field="entry"><strong><a href="https://github.com/HKUDS/DeepTutor">DeepTutor</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">把讲解、查资料和练习放在一起</div></td><td><div data-field="status">活跃；Apache-2.0</div><div data-field="limits">要自己接上模型，可能另外收费；适合走路线 C 的人</div></td></tr>
