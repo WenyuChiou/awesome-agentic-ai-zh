@@ -212,7 +212,7 @@ Compare the answer with the source. For example, if the meeting notes don’t sa
 
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> What will you do in each chapter?
 
-Try the shared Stages 0–3 first, then pick a track to follow.
+Read Stage 0 before Track A, or Stages 0–3 before Track B or C.
 
 ### Stages 0–3 · Shared foundation
 

@@ -2,7 +2,7 @@
 
 > [繁體中文](./PROGRESS.md) | [简体中文](./PROGRESS.zh-Hans.md) | **English**
 
-Start with the shared foundation, then choose one track. Choose **Track A** to hand over small tasks on your phone, **Track B** to have an assistant edit files or write code, or **Track C** to build your own agent.
+Start with Stage 0, then choose one track. Choose **Track A** to hand over small tasks on your phone, **Track B** to have an assistant edit files or write code, or **Track C** to build your own agent.
 
 **How to use this checklist**
 

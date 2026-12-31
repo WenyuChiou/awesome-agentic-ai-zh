@@ -215,7 +215,7 @@ Stage 0–3 是共用基礎。想用手機交代小事，選 A，讀完 Stage 0 
 
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 各章會做什麼？
 
-建議先讀完共用的 Stage 0–3，再挑一條路線往下走。
+讀完 Stage 0 就能做路線 A。路線 B、C 建議先讀完 Stage 0–3。
 
 ### Stage 0–3 · 共用基礎
 
