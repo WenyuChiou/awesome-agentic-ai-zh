@@ -69,6 +69,8 @@ python starter_anthropic.py
 
 這一題用 [Gradio](https://github.com/gradio-app/gradio)，免費，寫幾行 Python 就有網頁。做起來約 30 分鐘。先做完[練習 1](../../../stages/07-multi-agent-production.md#核心練習-1eval)，資料夾裡要有 `my_search.py` 和 `notices`。
 
+練習 1 的 ④ 多加了一句規則。把那一句搬到 `my_search.py` 的 `RULES` 最後面，`my_exam.py` 最後一行改回 `exam(RULES)`。考官和聊天網頁就會用同一份規則。
+
 ### ① 先在自己的電腦打開
 
 ```powershell
@@ -143,7 +145,12 @@ page.launch(share=True, auth=("friend", password))
 
 ### ③ 他問倒你的那一題，加進考題
 
-終端機會印出「有人問」。答不好的，加進 `cases.json`，改完再考一次。朋友真的問過的，比自己想的題目更有用。
+終端機會印出「有人問」。答不好的，先看答案後面的「翻到」。
+
+- **翻錯公告**　改找法，或把公告的小標題寫清楚。
+- **翻對了，還是答錯**　在 `my_search.py` 的 `RULES` 補一句。
+
+把那一題加進 `cases.json`，跑 `python my_exam.py`。新舊考題都過了，再重開聊天網頁。朋友真的問過的，比自己想的題目更有用。
 
 <small>Gradio 6.34.0 · 查核於 2026-12-31 UTC</small>
 

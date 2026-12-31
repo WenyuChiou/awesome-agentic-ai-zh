@@ -33,7 +33,7 @@ python -m pip install -r requirements.txt
 python demo.py
 ```
 
-`python demo.py 2` takes out “Do not guess”. `python demo.py 3` adds “Include the time and place”. See which question changed.
+`python demo.py 2` takes out “Do not guess”. `python demo.py 3` adds “If the notices give a time or place, include it”. See which question changed.
 
 ### Local version (Ollama, API cost `$0`)
 
@@ -70,6 +70,8 @@ The questions and the pieces it finds go to Anthropic. Don’t put anything priv
 Your friends don’t use a terminal, and they don’t have your files. Put the notice assistant on a chat page, and they can ask it from a phone.
 
 This uses [Gradio](https://github.com/gradio-app/gradio). It’s free, and a few lines of Python make a web page. Allow about 30 minutes. Finish [Exercise 1](../../../stages/07-multi-agent-production.en.md#core-exercise-1-eval) first, so the folder has `my_search.py` and `notices`.
+
+Step ④ of Exercise 1 added one sentence to the rules. Move it to the end of `RULES` in `my_search.py`, and change the last line of `my_exam.py` back to `exam(RULES)`. The test and the chat page then use the same rules.
 
 ### ① Open it on your own computer first
 
@@ -145,7 +147,12 @@ The link works only while your computer and the terminal stay open. Every run ma
 
 ### ③ Add the question it got wrong
 
-The terminal prints “Someone asked”. If an answer was poor, add that question to `cases.json`, fix it and test again. A question a friend really asked is more useful than one you made up.
+The terminal prints “Someone asked”. If an answer was poor, look at “Found in:” after it first.
+
+- **Wrong notice**: change how you search, or make the heading in the notice clearer.
+- **Right notice, wrong answer**: add a sentence to `RULES` in `my_search.py`.
+
+Add that question to `cases.json` and run `python my_exam.py`. When old and new questions pass, start the chat page again. A question a friend really asked is more useful than one you made up.
 
 <small>Gradio 6.34.0 · checked 2026-12-31 UTC</small>
 

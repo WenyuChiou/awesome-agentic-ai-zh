@@ -202,10 +202,10 @@ Run `python my_exam.py`. Your score may differ by one. Write down which question
 **④ Change one sentence and test again.** For the tours question it found the right piece but did not use it. Replace the last line, `exam(RULES)`, with this.
 
 ```python
-exam(RULES + " Include the time and place given in the notices.")
+exam(RULES + " If the notices give a time or place, include it.")
 ```
 
-In our test, all six passed. Check the questions that were right before as well. **Did any of them get worse?**
+In our test all six passed. Check the questions that were right before as well. **Did any of them get worse?**
 
 **⑤ Add a question of your own.** Follow the format in `cases.json`, add one and test again. Whenever a friend’s question trips it up, add that one too.
 
@@ -273,7 +273,7 @@ The draft may still look fine or have an odd reason. In the record, the “Check
 
 **③ Now try a real failure.** Quit Ollama and run it again. On Windows or a Mac, click the Ollama icon in the taskbar or menu bar and choose Quit.
 
-You will see a long message. If the last line says `Connection error`, that is right. Open `my_record.jsonl`: the last line has an “error” too. Start Ollama again when you are done.
+You will see a long message. If the last line says `Connection error`, that is right. Open `my_record.jsonl`: the last line has an “error” too. Then start Ollama again.
 
 The record keeps your questions and what was found. Before you hand this to friends, tell them what it saves. Keep passwords and phone numbers out.
 
@@ -408,8 +408,8 @@ For more users, the [full checklist on the reference page](../resources/agent-bu
 
 1. Pick the version you filled with your own data in C2 or C3.
 2. Write five questions first. At least one should not be covered by your data.
-3. Sit next to a friend and let them ask five questions. Only watch. Don’t help. Far away? Make them a [chat page](../examples/trip/C4/README.en.md#chat-page).
-4. When an answer is wrong, find the step in the record and add that question to your test.
+3. Sit next to a friend and let them ask five questions. Only watch. Don’t help. Far away? Share the C2 one as a [chat page](../examples/trip/C4/README.en.md#chat-page).
+4. When an answer is wrong, find the step in the record or “Found in” and add that question to your test.
 5. Keep going until old and new questions pass, then ask your friend to try again.
 
 It is best not to let it send anything for your friend yet. Save messages to a file, read them, and send them yourself. Keep your friend’s personal details out of the questions and the record.
