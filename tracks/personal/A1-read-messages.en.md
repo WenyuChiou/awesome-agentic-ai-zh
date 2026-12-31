@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=tracks/personal/A1-read-messages.md; verified_on=2026-12-31; scope=chat-apps,free-plans,privacy; max_age_days=90 -->
 
-> <a href="../../stages/tools-and-skills.en.md">← Stage 3 Tools and skills</a> · **Track A · Use a personal agent** · <a href="./A2-check-calendar.en.md">Next: A2 See your calendar →</a>
+> <a href="../../stages/00-foundations.en.md">← Stage 0 Meet AI agents</a> · **Track A · Use a personal agent** · <a href="./A2-check-calendar.en.md">Next: A2 See your calendar →</a>
 
 It’s Friday night, and five messages are waiting on your phone. The dentist is away and needs to move your appointment. The teacher says there’s a school trip next Thursday. The electricity bill is due soon, a friend wants to have dinner, and Mom says the milk is almost gone.
 
@@ -33,7 +33,7 @@ All four stations on Track A deal with the same week. Here, you start by copying
 
 ## 🚪 Entry requirements
 
-Finish [Stages 0–3](../../stages/00-foundations.en.md) first. You need a phone or a computer, and an AI assistant you can chat with.
+Read [Stage 0](../../stages/00-foundations.en.md) first. You need a phone or a computer, and an AI assistant you can chat with.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
@@ -180,7 +180,7 @@ You have to be at school at 4 p.m. on Thursday, so a 3 p.m. cleaning really is t
 
 Last time, you only said “Help me sort out next week.” The assistant chose the layout and what to do about missing details. This time, you decide.
 
-In Stage 3, missing details were marked “Needs confirmation”. Here you’ll use the shorter “to confirm” and add two more rules. Each **Action Item** goes in one of three sections, and every line says who it came from.
+Ask it to mark missing details “to confirm”. Then add two more rules. Each **Action Item** goes in one of three sections, and every line says who it came from.
 
 **① In the same chat, paste this.**
 

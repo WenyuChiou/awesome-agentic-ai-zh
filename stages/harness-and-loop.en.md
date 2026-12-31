@@ -250,9 +250,9 @@ Afterwards, run the plain `check.py` again. If you don’t see “All passed”,
 
 Claude Code, Codex and Antigravity all have `/goal`. You set a goal, and the assistant keeps working until it gets there. Before you use it, spell out the same three things: which files it may edit, what checks the result, and how many tries it gets.
 
-In Antigravity, `/goal` has no limit on tries, so it matters even more to write one.
+In Claude Code and Antigravity, `/goal` has no fixed limit on tries. Write one into the goal yourself, such as “stop after three tries.”
 
-<small>Official docs checked · 2026-12-30 UTC · Not tested: [Claude Code](https://code.claude.com/docs/en/goal), <a href="https://learn.chatgpt.com/docs/developer-commands?surface=cli">Codex</a>, <a href="https://antigravity.google/docs/commands/goal/">Antigravity</a></small>
+<small>Official docs checked · 2026-12-31 UTC · Not tested: [Claude Code](https://code.claude.com/docs/en/goal), <a href="https://learn.chatgpt.com/docs/developer-commands?surface=cli">Codex</a>, <a href="https://antigravity.google/docs/commands/goal/">Antigravity</a></small>
 
 </details>
 

@@ -20,7 +20,7 @@
 <a id="1-connect-the-site-into-one-route"></a>
 ### 1. Make the three tracks easy to follow
 
-All three tracks start with the shared foundation, `Stage 0 → 1 → 2 → 3`, then split.
+On Track A, you can start A1 right after Stage 0. Read Stage 3 before A3. For Track B or C, finish the shared foundation first, `Stage 0 → 1 → 2 → 3`, then go your own way.
 
 - **Track A · Use a personal agent** · `A1 → A2 → A3 → A4`. Once you’ve [sorted a week of messages](tracks/personal/A1-read-messages.en.md), you can [compare quotes with an assistant](CAPSTONE.en.md#track-a-project). No terminal needed.
 - **Track B · Use a coding agent** · `B1 → B2 → B3 → B4 → Shared by B and C → B5`. After B5, you can do the same quote project.

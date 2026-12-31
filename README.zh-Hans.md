@@ -10,15 +10,14 @@
 
 **一张引导初学者从零到一学习 AI Agent 的地图。**
 
-[![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
-[![繁中](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md) [![简中](https://img.shields.io/badge/语言-简体中文-orange?style=flat)](README.zh-Hans.md) [![EN](https://img.shields.io/badge/lang-English-blue?style=flat)](README.en.md)
-![GitHub stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?style=flat&logo=github)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![繁中](https://img.shields.io/badge/語言-繁體中文-red)](README.md) [![简中](https://img.shields.io/badge/语言-简体中文-orange)](README.zh-Hans.md) [![EN](https://img.shields.io/badge/lang-English-blue)](README.en.md)
+![GitHub stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?logo=github)
 [![在线文档站](https://img.shields.io/badge/在线阅读-立即开始-2ea44f?style=flat)](https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/)
-
-[![Star History 全球排名](https://api.star-history.com/badge?repo=WenyuChiou/awesome-agentic-ai-zh&type=rank)](https://www.star-history.com/wenyuchiou/awesome-agentic-ai-zh)
 
 </div>
 
+> <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> **第一次用 AI 助手？** 拿起手机，[请它算一次三餐的报销金额](stages/00-foundations.zh-Hans.md#expense-practice)，约 5 分钟。<br>
 > <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" align="absmiddle" alt=""> **想一章一章读？** 打开[在线文档站](https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/)，手机也好读。<br>
 > <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> **想直接看代码？** 从[可运行示例](examples/README.zh-Hans.md#first-run)开始，先跑免费的离线测试。
 
@@ -30,31 +29,32 @@
 
 这里也整理了[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)和[**免费课程**](resources/courses.zh-Hans.md)，让你参考别人的做法，解决工作或生活中遇到的问题。
 
+<a id="-现在就开始"></a>
+## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 我该从哪里开始？
+读完 [Stage 0](stages/00-foundations.zh-Hans.md) 就能做 A。<br>B、C 建议先读完 Stage 0–3。时间只算第一站的练习，不含安装。
+
+<div class="reader-route-table" role="region" tabindex="0" aria-label="你的选择">
+<table align="center">
+<thead><tr><th scope="col" width="31%">我想…</th><th scope="col">从这里开始</th></tr></thead>
+<tbody>
+<tr><td nowrap><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>用 Personal Agent</strong></td><td>现成的 App，例如 <a href="https://muse.ai/"><img src="resources/ui/brands/muse.webp" alt="" width="20" align="absmiddle"> Meta Muse</a> 或 ChatGPT。先<a href="tracks/personal/A1-read-messages.zh-Hans.md">把一堆消息整理成下周清单</a>，不用写代码。<br>约 30 分钟</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>用 Coding Agent</strong></td><td>和 Claude Code、Codex 等助手一起<a href="tracks/cli/A1-cli-intro.zh-Hans.md">做一个约饭小网页</a>，不用先会写代码。<br>约 40 分钟</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>自己做 Agent</strong></td><td>自己写程序，把步骤接成 <strong>Agentic Workflow</strong>（工作流程）。先到 C1 做一个<a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">会自己查天气的小助手</a>。第一次写程序，先看<a href="resources/first-python.zh-Hans.md#developer-tools">开发前准备</a>。<br>约 2 小时</td></tr>
+</tbody>
+</table>
+</div>
+<p align="center"><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/examples/dinner/B5/"><img src="examples/dinner/screens/B2.zh-Hans.png" width="240" alt="做好的约饭网页。周六、周日都有三个人有空，网页两天都推荐，由你决定。"><br>点点看做好的约饭网页</a></p>
+
 ## <img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> 什么是 AI Agent？
 
 **AI Agent**（AI 智能体）是能一步步帮你完成任务的 AI 助手。你说明目标，它会判断下一步，需要时会用工具。看过结果，再决定要继续、换个做法，还是停下来问你。
 
 下雨了，你想把逛公园改成参观博物馆。助手可以查哪几家开放、票价多少。即使有购票权限，也得先问你要不要买票。
 
-<a id="-现在就开始"></a>
-## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 我该从哪里开始？
-**第一次接触？** 从 [Stage 0](stages/00-foundations.zh-Hans.md) 认识 AI 智能体。拿起手机，试试助手能不能算对三餐的报销金额。
-
-<div class="reader-route-table" role="region" tabindex="0" aria-label="你的选择">
-<table align="center">
-<thead><tr><th scope="col" width="31%">我想…</th><th scope="col">从这里开始</th></tr></thead>
-<tbody>
-<tr><td nowrap><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>用 Personal Agent</strong></td><td>现成的个人助手，例如 <a href="https://muse.ai/"><img src="resources/ui/brands/muse.webp" alt="" width="20" align="absmiddle"> Meta Muse</a> 这类 App。先<a href="tracks/personal/A1-read-messages.zh-Hans.md">把一堆消息整理成下周清单</a>，不用写代码。</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>用 Coding Agent</strong></td><td>和 Claude Code、Codex 等助手一起<a href="tracks/cli/A1-cli-intro.zh-Hans.md">做一个约饭小网页</a>，不用先会写代码。</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>自己做 Agent</strong></td><td>自己写程序，把步骤接成 <strong>Agentic Workflow</strong>（工作流程）。先到 C1 做一个<a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">会自己查天气的小助手</a>。第一次写程序，先看<a href="resources/first-python.zh-Hans.md#developer-tools">开发前准备</a>。</td></tr>
-</tbody>
-</table>
-</div>
-
 <a id="从-stage-0-到-stage-8另有-stage-75-阅读站"></a>
 <a id="-课程地图"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 课程地图
-三条路线都会用到前面四章。熟悉的部分可以跳过，也可以[按情境挑练习](#按工作或日常需求选练习)，或[请 AI 陪你练](resources/study-plan.zh-Hans.md)。
+三条路线都会用到前面四章，熟悉的可以跳过，也可以[按情境挑练习](#按工作或日常需求选练习)，或[请 AI 陪你练](resources/study-plan.zh-Hans.md)。
 
 <a id="共用基础stage-02"></a>**要花多久？** 每周学 5–8 小时，**路线 A 约 2 周、B 约 8–10 周、C 约 16–22 周**，包含共用基础、阅读，以及换成自己的例子再做一次。各章写的分钟数，只算跟着做一遍。
 
@@ -202,7 +202,7 @@
 
 <a id="-怎么学才不容易卡住"></a>
 ## <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> 让 AI 陪你学习
-先看学习目标，跟着示例做一次。接着只改一个地方再试，看看结果有什么不同。<br>遇到不懂的词，可以把原文和这段话一起发给助手。
+先看学习目标，跟着示例做一次。接着只改一个地方再试，看看有什么不同。<br>遇到不懂的词，把原文和这段话一起发给助手。
 
 ```text
 请用日常生活的例子解释这一段。
@@ -296,6 +296,7 @@
 
 <a id="-star-历史"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> Star 历史
+[![Star History 全球排名](https://api.star-history.com/badge?repo=WenyuChiou/awesome-agentic-ai-zh&type=rank)](https://www.star-history.com/wenyuchiou/awesome-agentic-ai-zh)<br>
 [![本项目的 GitHub Star 历史图](https://api.star-history.com/svg?repos=WenyuChiou/awesome-agentic-ai-zh&type=Date)](https://www.star-history.com/#WenyuChiou/awesome-agentic-ai-zh&Date)
 
 <a id="license"></a>

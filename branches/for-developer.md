@@ -28,7 +28,7 @@
 
 </div>
 
-第一次用 AI 助手？三條路都建議先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
+第一次用 AI 助手？讀完 [Stage 0](../stages/00-foundations.md)，就能先試路線 A。走路線 B、C，建議先讀完[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
 
 已經天天在用 Coding Agent？直接看[加一道檢查](../stages/harness-and-loop.md#harness)和 [B5 的結果核對方法](../tracks/cli/A3-cli-production.md)。
 

@@ -448,12 +448,30 @@ def test_site_copy_of_the_readme_does_not_send_readers_to_the_site(suffix: str) 
     page = SimpleNamespace(file=SimpleNamespace(src_path=f"about{suffix}.md"))
     copy = hooks.on_page_markdown(source, page=page, config=None, files=None)
     pointers = [line for line in source.splitlines() if line.startswith("> ")]
-    assert len(pointers) == 2
-    assert pointers[0] not in copy, "this line only helps GitHub visitors"
-    assert pointers[1] in copy, "the runnable examples help readers of both"
+    newcomers, site_link, examples = pointers
+    assert newcomers in copy, "a first exercise helps readers of both"
+    assert site_link not in copy, "this line only helps GitHub visitors"
+    assert examples in copy, "the runnable examples help readers of both"
     # Every other page keeps its links to the site.
     other = SimpleNamespace(file=SimpleNamespace(src_path=f"stages/page{suffix}.md"))
-    assert pointers[0] in hooks.on_page_markdown(source, page=other, config=None, files=None)
+    assert site_link in hooks.on_page_markdown(source, page=other, config=None, files=None)
+
+
+@pytest.mark.parametrize(
+    ("page_url", "src", "served"),
+    [
+        ("about/", "examples/dinner/screens/B2.png", "../examples/dinner/screens/B2.png"),
+        ("en/about/", "examples/dinner/screens/B2.en.png", "../examples/dinner/screens/B2.png"),
+        ("zh-Hans/", "examples/dinner/screens/B2.zh-Hans.png", "examples/dinner/screens/B2.png"),
+        ("en/about/", "resources/ui/course/goal.webp", "../../resources/ui/course/goal.webp"),
+    ],
+)
+def test_pictures_in_raw_html_point_at_the_published_file(page_url: str, src: str, served: str) -> None:
+    from types import SimpleNamespace
+
+    page = SimpleNamespace(url=page_url, file=SimpleNamespace(src_path="notes.txt"))
+    html = hooks.on_page_content(f'<p><img src="{src}" alt=""></p>', page=page, config=None, files=None)
+    assert f'src="{served}"' in html
 
 
 def test_only_theme_search_share_placeholder_is_sanitized() -> None:
@@ -1401,7 +1419,7 @@ def test_core_footers_keep_optional_lessons_in_the_sidebar(prefix: str) -> None:
     assert track_a.previous_page is skills and track_a.next_page is a1
     assert skills.next_page is None  # The lesson offers three choices. The footer must not pick one.
     # Track A ends at the capstone, not at the first lesson of the coding track.
-    assert a1.previous_page is skills and a4.next_page.url == project.url + "#track-a-project"
+    assert a1.previous_page is zero and a4.next_page.url == project.url + "#track-a-project"
     assert settings.previous_page is None and settings.next_page is None  # A look-up page, not a step.
     assert b1.previous_page is skills and c1.previous_page is skills
     assert c1.next_page is c2 and c2.next_page is c3 and c3.previous_page is c2

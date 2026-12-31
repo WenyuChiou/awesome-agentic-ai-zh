@@ -677,7 +677,7 @@ stage08_fact_pack:
     anthropic_browser_use: 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool'
     openai_computer_use: 'https://developers.openai.com/api/docs/guides/tools-computer-use'
     openai_sandbox_agents: 'https://openai.github.io/openai-agents-python/sandbox/guide/'
-    google_gemini_in_chrome: 'https://support.google.com/chrome/answer/16283624?hl=en'
+    google_gemini_in_chrome: 'https://support.google.com/chrome/answer/16283624'
     osworld2: 'https://osworld-v2.xlang.ai/'
     omniparser: 'https://github.com/microsoft/OmniParser'
     playwright_mcp: 'https://github.com/microsoft/playwright-mcp'

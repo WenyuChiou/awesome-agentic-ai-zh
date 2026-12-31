@@ -22,40 +22,40 @@
 
 ![五步：找论文、查书目、做笔记、对原文、写段落。找不到论文就先标“待查”。原文不支持这句话，就改写或删掉。](../resources/diagrams/research-citation.zh-Hans.png)
 
-**第 4 步“对原文”**，先圈出 51.5%，再看作者数的是“题目”还是“句子”。
+**第 4 步“对原文”**，先圈出 51.5%，再看作者数的是题目还是句子。
 
 <a id="choose-your-route"></a>
 ### 接下来走哪一条？
 
-可以先做[第一个练习](#first-exercise)，查清楚 51.5% 在算什么，再按需要选路线。
+先做[第一个练习](#first-exercise)，查清 51.5% 在算什么，再选路线。
 
 <div class="reader-table-picker" align="center" markdown="1">
 
 | 你想做的事 | 走哪一条 | 从这里开始 |
 |:---|:---|:---|
-| 找论文、做笔记 | **路线 A** | [A1 交代事情](../tracks/personal/A1-read-messages.zh-Hans.md) |
+| 整理开会消息、投稿期限 | **路线 A** | [A1 交代事情](../tracks/personal/A1-read-messages.zh-Hans.md) |
 | 整理数据文件、改分析程序 | **路线 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.zh-Hans.md) |
 | 对几百篇论文提问 | **路线 C** | [C1 工具与循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md)，再到 [C2](../stages/06-memory-rag.zh-Hans.md) |
 
 </div>
 
-第一次用 AI 助手？先读[共用基础 Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，约一周。
+第一次用 AI 助手？读完 [Stage 0](../stages/00-foundations.zh-Hans.md)就能试路线 A。走 B、C 建议先读 [Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，约一周。
 
 ## 🎯 学习目标
 
 1. 用浏览器找到两篇论文，核对标题、作者和年份。
 2. 各做一张笔记，记下方法、结果和原文位置。
 3. 查清楚 51.5% 的意思，写一段有出处的文献综述。
-4. 从两篇研究的差异，提出一句能验证的研究问题。
+4. 从两篇研究的差异，提出能验证的研究问题。
 
 ## 🧩 八个核心词
 
 - **Source（来源）**：用来查证的原始材料，如 paper、数据集或研究记录。
 - **Claim（主张）**：可检查的说法，例如“方法 A 在数据集 B 上更好”。
-- **Citation（引用）**：带你回到来源位置的路标，不保证来源真的支持主张。
-- **Source Verification（来源核对）**：打开原文，检查内容、范围与限制是否和答案一致。
+- **Citation（引用）**：带你回到来源的路标，不保证它支持这个主张。
+- **Source Verification（来源核对）**：打开原文，看内容、范围与限制是否和答案一致。
 - **Literature RAG（文献 RAG）**：先从获准使用的文献找片段，再交给模型回答。
-- **Reproducibility（可重复性）**：别人拿到同样的数据、步骤和设置，能重新跑出差不多的结果。
+- **Reproducibility（可重复性）**：别人用同样的数据、步骤和设置，也能跑出差不多的结果。
 - **Private Data（私人资料）**：不能任意公开或上传的内容，如受试者数据、病历、未公开手稿和公司机密。
 - **Human Review（人工审查）**：由人检查文字、引用、代码和表格，也由人负责。AI 不能替你签名。
 
@@ -65,7 +65,7 @@
 
 ### 1. 找两篇做法不同的论文
 
-先打开下表两篇免费论文。找找看，谁负责核对引用？
+打开下表两篇免费论文，看谁负责核对引用。
 
 | 论文 | 怎么查引用？ |
 |---|---|
@@ -76,15 +76,15 @@
 
 **书目**会列出论文的标题、作者和出版年份。**DOI（数字对象标识符）** 是论文的固定编号。没有 DOI？用标题和作者查 [Google Scholar](https://scholar.google.com/)。
 
-可以对照上表 Liu 的论文和 [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467) 的记录。请核对标题（`title`）、第一位作者（`author` 中的 `given` Nelson、`family` Liu）和出版年份（`published` → `date-parts`，2023）。
+对照上表 Liu 的论文和 [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467) 的记录。核对标题（`title`）、第一位作者（`author` 中的 `given` Nelson、`family` Liu）和出版年份（`published` → `date-parts`，2023）。
 
 <a id="research-notes"></a>
 
 ### 3. 做两张能回查的笔记
 
-读完摘要，再找方法和结果。只有摘要时，无法核对的细节先记“待查”。
+读完摘要，再找方法和结果。只有摘要时，核对不了的先记“待查”。
 
-下方提示词适用于一般聊天工具。
+提示词适用于一般聊天工具。
 
 **Skill（技能）** 让助手复用步骤。支持时可按 [技能目录](../resources/mcp-skills-catalog.zh-Hans.md#13-研究工作流-skills学术--paper--文献) 的说明安装或加载 `paper-summarize` 整理摘要。
 
@@ -113,9 +113,9 @@ Liu 和 Gao 的论文
 
 打开 [Liu 等人的论文 §4.2](https://aclanthology.org/2023.findings-emnlp.467.pdf#page=7)，搜索 `51.5%`。作者在数“答对的题目”，还是“有充分证据的陈述”？
 
-**看的是每一句话有没有根据。** 一份回答中可能有十句话，每句都要分开查。
+**看的是每一句话有没有根据。** 一份回答可能有十句话，每句分开查。
 
-用 Google Antigravity 的 [Citation Checker](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/) 时，请把**草稿、书目和原文**一起交给它。只给书目，工具无法判断你用对了数字没有。
+用 Google Antigravity 的 [Citation Checker](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/) 时，把**草稿、书目和原文**一起交给它。只给书目，它无法判断你用对数字没有。
 
 <details markdown="1">
 <summary>选读：自己找文献、请助手核对草稿</summary>
@@ -158,15 +158,15 @@ AI 的说法有没有
 
 > Liu 等人（2023）请人逐句检查四个生成式搜索引擎的回答。平均有 51.5% 的陈述得到引用资料的完整支持。Gao 等人（2023）则用模型比对句子与引用段落。
 
-这个百分比只描述第一篇研究测试的四个系统。它无法说明今天的 AI 能答对几题。
+这个百分比只描述第一篇研究测试的四个系统，无法说明今天的 AI 能答对几题。
 
 <a id="想让-ai-帮你整理"></a>
 
 ### 接下来，你还想知道什么？
 
-两篇研究的做法不同，刚好能带出一个**研究问题**。下面是可以试的设计，还没有实验结果。
+两篇研究做法不同，刚好能带出一个**研究问题**。下面是可以试的设计，还没有实验结果。
 
-> 拿同样的 10 句话和相同的引用资料，让人和模型分开判断证据是否充分。有几句判断一致？哪些句子有分歧？
+> 拿同样的 10 句话和相同的引用资料，让人和模型分开判断证据是否充分。有几句判断一致？哪些有分歧？
 
 先查是否有人做过。需要协助时，用 `gap-to-topic` 整理还没解答的问题，再用 `research-design-helper` 设计比较方式。
 

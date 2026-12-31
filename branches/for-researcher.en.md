@@ -27,19 +27,19 @@ The number is real. What did the authors count?
 <a id="choose-your-route"></a>
 ### Which track next?
 
-Try the [first exercise](#first-exercise) to see what 51.5% counts, then choose a track.
+First, [see what 51.5% counts](#first-exercise). Then pick a track.
 
 <div class="reader-table-picker" align="center" markdown="1">
 
 | What you want to do | Track | Start here |
 |:---|:---|:---|
-| Find papers, take notes | **Track A** | [A1 Hand over a task](../tracks/personal/A1-read-messages.en.md) |
+| Sort meeting messages and deadlines | **Track A** | [A1 Hand over a task](../tracks/personal/A1-read-messages.en.md) |
 | Organize data files or change analysis code | **Track B** | [B1 Plan it](../tracks/cli/A1-cli-intro.en.md) |
 | Question hundreds of papers | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md), then [C2](../stages/06-memory-rag.en.md) |
 
 </div>
 
-New to AI assistants? Try [Stages 0–3](../README.en.md#shared-foundation-stages-03) (about a week).
+New to AI assistants? Read [Stage 0](../stages/00-foundations.en.md), then try A. B and C need [Stages 0–3](../README.en.md#shared-foundation-stages-03) (about a week).
 
 ## 🎯 Learning goals
 
@@ -57,7 +57,7 @@ New to AI assistants? Try [Stages 0–3](../README.en.md#shared-foundation-stage
 - **Literature RAG**: retrieve permitted passages for a model to answer from.
 - **Reproducibility**: others can repeat your steps with the same data and settings.
 - **Private Data**: material you cannot freely share, such as unpublished drafts.
-- **Human Review**: a person checks the work and takes responsibility.
+- **Human Review**: a person checks and takes responsibility.
 
 <a id="research-question"></a>
 
@@ -84,7 +84,7 @@ Compare Liu’s paper above with [Crossref](https://api.crossref.org/works/10.18
 
 Check methods and results. With only an abstract, flag what you can’t verify.
 
-You can paste the prompt into a chat.
+Paste the prompt into a chat.
 
 A **Skill** lets you reuse steps. If supported, install or load `paper-summarize` for summaries (see [Skills catalog](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit)).
 
@@ -162,7 +162,7 @@ mark it unverified.
 
 > Liu et al. (2023) asked people to check four generative search engines. On average, citations fully supported 51.5% of statements. Gao et al. (2023) used a model to compare sentences with cited passages.
 
-This covers only those four systems, not AI accuracy today.
+This covers only four systems, not AI accuracy today.
 
 <a id="want-help-organizing-your-notes"></a>
 

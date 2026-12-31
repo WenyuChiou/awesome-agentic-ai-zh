@@ -20,15 +20,18 @@ hide:
 
 不管想用现成的 **AI Agent**、用 **Coding Agent** 改项目，还是自己写一套流程，都能找到通俗讲解、第一个练习和下一步。
 
-第一次用？<a href="stages/00-foundations.zh-Hans.md" target="_self">从 Stage 0 试算三餐的报销金额</a>，用手机就能练习。
+第一次用？<a href="stages/00-foundations.zh-Hans.md#expense-practice" target="_self">从 Stage 0 试算三餐的报销金额</a>，用手机就行，约 5 分钟。
 
 <div class="aaz-start-actions" markdown="1">
 
 <a class="aaz-primary" href="tracks/personal/A1-read-messages.zh-Hans.md"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">整理下周的消息，不用写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
-<a class="aaz-coding" href="tracks/cli/A1-cli-intro.zh-Hans.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">做一个约饭小网页，不用会写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
+<a class="aaz-coding" href="tracks/cli/A1-cli-intro.zh-Hans.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">用电脑做一个约饭小网页，不用会写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
 <a class="aaz-build" href="stages/03-tool-use-and-hello-agent.zh-Hans.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己做 Agent</strong> <span class="aaz-choice-task">从&nbsp;C1&nbsp;开始，写程序让它查天气。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
-每周学 5–8 小时：A 约 2 周、B 约 8–10 周、C 约 16–22 周。
+读完 Stage 0 就能做 A。<br>
+B、C 建议先读完 Stage 0–3。<br>
+第一站的练习（不含安装）：A1&nbsp;约&nbsp;30&nbsp;分&#8288;钟、B1&nbsp;约&nbsp;40&nbsp;分&#8288;钟、C1&nbsp;约&nbsp;2&nbsp;小时。<br>
+每周学 5–8 小时：A&nbsp;约&nbsp;2&nbsp;周、B&nbsp;约&nbsp;8–10&nbsp;周、C&nbsp;约&nbsp;16–22&nbsp;周。
 
 [看课程地图](#course-map)
 [请 AI 陪你练](resources/study-plan.zh-Hans.md)
@@ -36,11 +39,16 @@ hide:
 </div>
 </div>
 
+<div class="aaz-showcase">
+<a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/examples/dinner/B5/"><img src="examples/dinner/screens/B2.zh-Hans.png" alt="做好的约饭网页。周六、周日都有三个人有空，网页两天都推荐，由你决定。"></a>
+<p><strong>先看看做好的样子</strong><br>路线 B 会做出这个约饭网页。点名字旁的“有空”或“没空”，看它推荐哪一天。<br><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/examples/dinner/B5/">打开来点点看</a></p>
+</div>
+
 <a id="course-map"></a>
 
 ## 课程地图
 
-Stage 0–3 是共用基础。想用手机交代小事，选 A。想和助手做一个自己的小工具，选 B。想自己做 Agent，选 C。也可以[按情境挑练习](#role-exercises)。
+Stage 0–3 是共用基础。想用手机交代小事，选 A，读完 Stage 0 就能开始。想和助手做一个自己的小工具，选 B。想自己做 Agent，选 C。也可以[按情境挑练习](#role-exercises)。
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -207,7 +215,7 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A。想和助手做
 
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 各章会做什么？
 
-建议先读完共用的 Stage 0–3，再挑一条路线往下走。
+读完 Stage 0 就能做路线 A。路线 B、C 建议先读完 Stage 0–3。
 
 ### Stage 0–3 · 共用基础
 

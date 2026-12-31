@@ -12,7 +12,7 @@
 
 牙医要改时间，学校有校外活动，电费快到期，朋友约吃饭。一条一条看都不难，挤在同一周就容易漏掉。
 
-路线 A 就用这一周的事，从头练到尾。一开始，你把消息贴给助手，请它排成清单。走完四站，每周日晚上就会收到提醒。连了日历，它还会先看好再来问你。**选哪个时间、要不要发出去，还是你决定。**
+路线 A 就用这一周的事，从头练到尾。一开始，你把消息贴给助手，请它排成清单。走完四站，每周日晚上就会收到提醒。连了日历，它会先看好再问你。**选哪个时间、要不要发，还是你决定。**
 
 这种能接着帮你做事的助手，叫做**个人助手（Personal Agent）**，像是 Meta Muse、Grok Bot。用 Gemini、Claude、ChatGPT 这些聊天 App 也能练。
 
@@ -29,21 +29,21 @@
 </tbody>
 </table>
 
-建议**照顺序做**，后一站会用到前一站的清单。四站的练习加起来大约 2 小时。加上 Stage 0–3、阅读，和换成自己的事再做一次，大约 2 周。
+建议**照顺序做**，后一站会用到前一站的清单。四站的练习共约 2 小时。加上 Stage 0–3、阅读，和换成自己的事再做一次，约 2 周。
 
 ## 🚪 进入条件
 
-- **一个能聊天的 AI 助手**　手机或电脑都可以，免费版就能开始。还没有的话，可以看 [A1 的表](../tracks/personal/A1-read-messages.zh-Hans.md#choose-assistant)挑一个。
-- **先读过 [Stage 0–3](../stages/00-foundations.zh-Hans.md)**　平常就在用 AI 助手，也可以直接试 [A1](../tracks/personal/A1-read-messages.zh-Hans.md)。
-- **不想连账号也没关系**　每一站都有贴文字的做法。练习用的消息和日程都是编的。
+- **一个能聊天的 AI 助手**　手机或电脑都可以，免费版就能开始。还没有？看 [A1 的表](../tracks/personal/A1-read-messages.zh-Hans.md#choose-assistant)挑一个。
+- **读过 [Stage 0](../stages/00-foundations.zh-Hans.md)**　做 A3 前再读 <a href="../stages/tools-and-skills.zh-Hans.md#step-card">Stage 3</a>。用惯助手了，可直接试 [A1](../tracks/personal/A1-read-messages.zh-Hans.md)。
+- **不想连账号也没关系**　每一站都能贴文字做。练习用的消息和日程都是编的。
 
 <a id="起步你应该从哪一层进入"></a><a id="起步你应该从哪一层进来"></a><a id="给日常用户的层级建议"></a><a id="-按工作选四扇门"></a><a id="tier-2--cli-agent愿意学命令行的进阶用户"></a><a id="-写草稿查日历改文件分别用什么工具"></a><a id="-写草稿查日历改文件各用什么工具"></a><a id="-你的助手设置在哪里"></a><a id="product-settings"></a><a id="必修阅读"></a><a id="-必读"></a><a id="-精选-projects"></a><a id="-精选-projects-与学习资源"></a><a id="-账号费用与常见问题"></a><a id="可以建的流程按使用频率"></a>
 ## 🗺 找设置，或换一个助手
 
-[个人助手的查阅页](../resources/personal-assistant-reference.zh-Hans.md)收着这些，用到再看就好。
+[个人助手的查阅页](../resources/personal-assistant-reference.zh-Hans.md)收着这些，用到再看。
 
 - [六个助手的设置位置](../resources/personal-assistant-reference.zh-Hans.md#product-settings)　权限、Skill、定时任务和记忆在哪里改。
-- [官方说明](../resources/personal-assistant-reference.zh-Hans.md#official-guides)　想从头看一份，可以从这里挑。
+- [官方说明](../resources/personal-assistant-reference.zh-Hans.md#official-guides)　想从头看一份，从这里挑。
 - [17 个助手和学习资源](../resources/personal-assistant-reference.zh-Hans.md#compare-assistants)　适合做什么、有哪些限制、推荐几颗星。
 - [账号、费用与常见问题](../resources/personal-assistant-reference.zh-Hans.md#accounts-and-cost)　要不要付费、资料会去哪里。
 

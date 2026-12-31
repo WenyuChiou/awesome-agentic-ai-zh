@@ -24,7 +24,7 @@ ARROW = re.compile(
 # mdBook lists each chapter once, so its arrows run straight from one track into the
 # next. These follow the lesson order of each track instead, as mkdocs_hooks.on_nav does.
 ARROWS = {
-    ("tracks/personal/A1-read-messages.html", "prev"): "stages/tools-and-skills.html",
+    ("tracks/personal/A1-read-messages.html", "prev"): "stages/00-foundations.html",
     ("tracks/personal/A4-every-sunday.html", "next"): "CAPSTONE.html#track-a-project",
     # The settings page sits after A4 in the menu. It is not a step of the track.
     ("resources/personal-assistant-reference.html", "prev"): None,

@@ -2,7 +2,7 @@
 
 > [繁體中文](./PROGRESS.md) | [简体中文](./PROGRESS.zh-Hans.md) | **English**
 
-Start with the shared foundation, then choose one track. Choose **Track A** to hand over small tasks on your phone, **Track B** to have an assistant edit files or write code, or **Track C** to build your own agent.
+Start with Stage 0, then choose one track. Choose **Track A** to hand over small tasks on your phone, **Track B** to have an assistant edit files or write code, or **Track C** to build your own agent.
 
 **How to use this checklist**
 
@@ -108,7 +108,7 @@ Choose one track for your capstone. [See the project brief and scoring rubrics](
 
 ## Suggested learning order
 
-Start with the shared foundation, `Stage 0 → 1 → 2 → 3`, then choose a track.
+On Track A, you can start A1 right after Stage 0. Read Stage 3 before A3. For Track B or C, finish the shared foundation first: `Stage 0 → 1 → 2 → 3`.
 
 - **Track A** (use a personal agent) · `A1 → A2 → A3 → A4`. You can start the quote comparison project once you finish A1. It goes more smoothly after all four.
 - **Track B** (use a coding agent) · `B1 → B2 → B3 → B4 → Shared by B and C → B5`. You can start the quote comparison project once you pass B5.

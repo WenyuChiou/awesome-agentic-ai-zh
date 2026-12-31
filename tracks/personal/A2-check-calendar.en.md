@@ -266,7 +266,7 @@ Come back to this table when you want to connect your own account. Stars are thi
 <tr><td><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"><img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Connectors in Claude</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td nowrap>You want to know how to connect and disconnect</td><td nowrap>Covers Claude only</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Privacy</th><td><a href="https://support.google.com/gemini/answer/13594961?hl=en"><img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini Apps Privacy Hub</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td nowrap>You want to know how long chats are kept, and who sees them</td><td nowrap>Don’t connect anything you want to keep private</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Privacy</th><td><a href="https://support.google.com/gemini/answer/13594961"><img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini Apps Privacy Hub</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td nowrap>You want to know how long chats are kept, and who sees them</td><td nowrap>Don’t connect anything you want to keep private</td></tr>
 </tbody>
 </table>
 </div>

@@ -802,22 +802,22 @@ body :is(.md-header, .md-tabs) {
     column-gap: clamp(1.4rem, 5vw, 3.5rem);
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(16rem, 42%);
-    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto auto 1fr;
   }
 
   .md-typeset .aaz-intro > :is(h1, p, .aaz-project-id) { grid-column: 1; }
 
-  /* Routes on the right; the weekly hours, then the two smaller links, on the left. */
+  /* Routes on the right. On the left, the first exercise, the hours, then the two smaller links. */
   .md-typeset .aaz-intro .aaz-start-actions { display: contents; }
   .md-typeset .aaz-intro .aaz-start-actions > p:first-child {
     align-self: center;
-    grid-area: 1 / 2 / 6 / 3;
+    grid-area: 1 / 2 / 7 / 3;
     margin-block: 1.4rem 0;
   }
-  .md-typeset .aaz-intro .aaz-start-actions > p:nth-child(2) { grid-area: 4 / 1; }
+  .md-typeset .aaz-intro .aaz-start-actions > p:nth-child(2) { grid-area: 5 / 1; }
   .md-typeset .aaz-intro .aaz-start-actions > p:nth-child(3) {
     align-self: start;
-    grid-area: 5 / 1;
+    grid-area: 6 / 1;
   }
 }
 
@@ -1013,6 +1013,37 @@ body :is(.md-header, .md-tabs) {
 .md-typeset :is(.aaz-landing, .aaz-stage-start) a:focus-visible {
   outline: 2px solid var(--aaz-link);
   outline-offset: 3px;
+}
+
+/* One finished result, so a visitor sees what a track leads to before choosing. */
+.md-typeset .aaz-showcase {
+  align-items: center;
+  background: var(--aaz-track-b);
+  border: 1px solid var(--aaz-track-b-edge);
+  border-radius: .5rem;
+  display: grid;
+  gap: .6rem 1.4rem;
+  margin-block: 1.4rem 0;
+  padding: .8rem;
+}
+.md-typeset .aaz-showcase > p { margin: 0; }
+/* Show the answer at the top of the page: which day to pick. */
+.md-typeset .aaz-showcase img {
+  aspect-ratio: 1120 / 488;
+  border: 1px solid var(--aaz-track-b-edge);
+  border-radius: .4rem;
+  display: block;
+  object-fit: cover;
+  object-position: top;
+  width: 100%;
+}
+.md-typeset .aaz-showcase p a {
+  align-items: center;
+  display: inline-flex;
+  min-block-size: 44px;
+}
+@media (min-width: 48rem) {
+  .md-typeset .aaz-showcase { grid-template-columns: 20rem minmax(0, 1fr); }
 }
 
 .md-typeset .aaz-landing > h2 { margin: clamp(1.8rem, 4vw, 2.6rem) 0 .6rem; }

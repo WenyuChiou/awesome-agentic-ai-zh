@@ -12,7 +12,7 @@
 
 草稿還缺三樣東西。隔天你開一個新對話，請助手補上，它卻把還沒回覆的大勇也算成有空。昨天明明說過了。
 
-助手看得到的，只有這次說的話、它打開的檔案，還有它會自動讀的規則。昨天的對話不在裡面，它就不知道。這一站，你會把該記住的事存成檔案，再把草稿補好。
+助手看得到的，主要是這次說的話、它打開的檔案，還有它會自動讀的規則。Claude Code 會自己記一些事，但記什麼由它決定。這一站，你會把該記住的事存成檔案，再把草稿補好。
 
 ## 📌 學習目標
 
@@ -129,7 +129,9 @@ Hugging Face 也有免費的 <a href="https://huggingface.co/learn/context-cours
 <details markdown="1">
 <summary>開新對話後沒照做，怎麼查？</summary>
 
-先確認開的是 `dinner`，再對照上表檢查檔名和位置。有些助手要重新開啟資料夾才會讀規則。也可以直接問它「這次讀到了哪些規則檔？」
+先確認開的是 `dinner`，再對照上表檢查檔名和位置。有些助手要重新開啟資料夾才會讀規則。也可以直接問它「這次讀到了哪些規則檔？」用 Claude Code 的話，輸入 `/memory` 就能看規則檔，也能看它自己記了什麼。
+
+<small><a href="https://code.claude.com/docs/en/memory">Claude Code 官方說明</a>查核 · 2026-12-31 UTC · 沒有實測</small>
 
 </details>
 
@@ -260,7 +262,11 @@ description: >-
 <details markdown="1">
 <summary>兩個助手要讀不同的檔名，怎麼只維護一份？</summary>
 
-把規則寫在 `AGENTS.md`，另一個檔案只放一行，指過去就好。以 Claude Code 為例，`CLAUDE.md` 裡寫這一行：
+把規則寫在 `AGENTS.md` 就好。Claude Code 從 2.1.277 版起，找不到 `CLAUDE.md` 就會改讀 `AGENTS.md`。
+
+<small><a href="https://code.claude.com/docs/en/memory#agents-md">官方說明</a>查核 · 2026-12-31 UTC · 沒有實測</small>
+
+版本比較舊，或已經有 `CLAUDE.md`，就在 `CLAUDE.md` 裡加這一行，指過去：
 
 ```text
 @AGENTS.md

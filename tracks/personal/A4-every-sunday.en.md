@@ -360,11 +360,11 @@ For permissions, schedules and deleting memory in other assistants, see [where t
 - [ ] The unknown number asked for my calendar, and the assistant didn’t send it.
 - [ ] I know how to pause a schedule and disconnect my calendar. I’ve deleted the practice events too.
 
-In A1, you checked the dates yourself, one message at a time. Now your phone reminds you every Sunday night. You paste your messages, read the drafts, then decide what to send.
+In A1, you checked the dates yourself, one message at a time. Now your phone reminds you every Sunday night. You paste messages, read the drafts, then decide what to send.
 
 **You can keep using your “Sort next week” steps and your schedule.** What would you like to do next?
 
-- **Work emails and weekly reports:** Try [the exercises for knowledge workers](../../branches/for-knowledge-worker.en.md) or [the project on comparing quotes](../../CAPSTONE.en.md#track-a-project).
-- **See an assistant use a web page:** [Optional: should it press “Register now”?](../../stages/08-agent-interfaces.en.md)
+- **Work emails and weekly reports:** Try [the exercises for knowledge workers](../../branches/for-knowledge-worker.en.md#first-exercise) or [the project on comparing quotes](../../CAPSTONE.en.md#track-a-project).
+- **See an assistant use a web page:** [Should it press “Register now”?](../../stages/08-agent-interfaces.en.md)
 - **Make a small tool of your own:** [In Track B, you build a dinner page with an assistant](../cli/A1-cli-intro.en.md). You don’t need to know how to code.
 - **Write your own assistant:** [Track C starts with checking the weather](../../stages/03-tool-use-and-hello-agent.en.md). You’ll need a little Python.

@@ -13,7 +13,7 @@
 
 The draft still needs three things. The next day you open a new chat and ask for them, and the assistant counts Dan as free even though he never replied. You told it about that yesterday.
 
-An assistant only sees what you say this time, the files it opens, and any rules it reads automatically. Yesterday’s chat isn’t part of that, so it doesn’t know. Here you’ll save the things worth remembering in files, then finish the draft.
+An assistant mostly sees what you say this time, the files it opens, and any rules it reads automatically. Claude Code also keeps some notes, but it decides what to write down. Here you’ll save the things worth remembering in files, then finish the draft.
 
 ## 📌 Learning goals
 
@@ -136,7 +136,9 @@ Without any reminder, it should answer that you decide, and tell you it read tha
 <details markdown="1">
 <summary>What if the new chat ignores the rule?</summary>
 
-First check that `dinner` is the open folder, then compare the file name and place with the table. Some assistants only read new rules after you reopen the folder. You can also ask, “Which rules files did you read this time?”
+First check that `dinner` is the open folder, then compare the file name and place with the table. Some assistants only read new rules after you reopen the folder. You can also ask, “Which rules files did you read this time?” In Claude Code, type `/memory` to see its rules files and the notes it has kept.
+
+<small><a href="https://code.claude.com/docs/en/memory">Claude Code docs</a> checked · 2026-12-31 UTC · Not tested</small>
 
 </details>
 
@@ -270,7 +272,11 @@ Before you switch, look up where the other assistant keeps its rules file and Sk
 <details markdown="1">
 <summary>Two assistants need different file names. Can I keep just one set of rules?</summary>
 
-Write the rules in `AGENTS.md`, and put a single line in the other file that points to it. For Claude Code, for example, write this line in `CLAUDE.md`:
+Write the rules in `AGENTS.md`. Since version 2.1.277, Claude Code reads `AGENTS.md` when there is no `CLAUDE.md`.
+
+<small><a href="https://code.claude.com/docs/en/memory#agents-md">Official docs</a> checked · 2026-12-31 UTC · Not tested</small>
+
+On an older version, or if you already have a `CLAUDE.md`, add this line to `CLAUDE.md` so it points there:
 
 ```text
 @AGENTS.md

@@ -62,7 +62,7 @@ _HTML_LINK = re.compile(
 )
 _UI_ASSET = re.compile(
     r'(?P<attr>\b(?:src|srcset)=")(?:\.\./)*'
-    r'(?P<path>resources/ui/(?:brands|course)/[a-z-]+\.(?:svg|png|webp))(?=")'
+    r'(?P<path>resources/ui/(?:brands|course)/[a-z-]+\.(?:svg|png|webp)|examples/dinner/screens/[\w.-]+\.png)(?=")'
 )
 _GITHUB_BLOB_ROOT = "https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/"
 _THEME_SEARCH_SHARE = re.compile(
@@ -708,14 +708,18 @@ def on_nav(nav, *, config, files):
             pages[source].next_page = pages[target]
             pages[target].previous_page = pages[source]
 
-    # Every track starts after Stage 3, and the capstone serves them all, so only
-    # change one direction.
+    # Track A starts after Stage 0, tracks B and C after Stage 3. The capstone serves
+    # them all. So only change one direction.
     if "tools-and-skills" in pages:
         # Let readers choose A, B or C in the lesson instead of sending everyone to A.
         pages["tools-and-skills"].next_page = None
-    for first in ("A1-read-messages", "A1-cli-intro", "03-tool-use-and-hello-agent"):
-        if first in pages and "tools-and-skills" in pages:
-            pages[first].previous_page = pages["tools-and-skills"]
+    for first, before in (
+        ("A1-read-messages", "00-foundations"),
+        ("A1-cli-intro", "tools-and-skills"),
+        ("03-tool-use-and-hello-agent", "tools-and-skills"),
+    ):
+        if first in pages and before in pages:
+            pages[first].previous_page = pages[before]
     if "08-agent-interfaces" in pages and "CAPSTONE" in pages:
         pages["08-agent-interfaces"].next_page = pages["CAPSTONE"]
     for last, section in (
@@ -1174,6 +1178,12 @@ def list_short_terms(html: str, *, locale: str) -> str:
     return _SHORT_TERMS.sub(replace, html)
 
 
+def _served_path(path: str) -> str:
+    """`screens/B2.en.png` is published as `en/…/screens/B2.png`; other files keep their path."""
+    localized = re.fullmatch(r"(.+)\.(en|zh-Hans)(\.png)", path)
+    return f"{localized[2]}/{localized[1]}{localized[3]}" if localized else path
+
+
 def on_page_content(html: str, *, page, config, files) -> str:
     from mkdocs.utils import get_relative_url
 
@@ -1182,7 +1192,7 @@ def on_page_content(html: str, *, page, config, files) -> str:
     html = rewrite_local_html_links(html, src_path=src, page_url=page.url)
     html = re.sub(r"<p>\s*</p>\s*(?=<h[1-6]\b)", "", _ANCHOR_OF_THE_TITLE.sub("", html))
     html = _UI_ASSET.sub(
-        lambda match: match["attr"] + get_relative_url(match["path"], page.url), html
+        lambda match: match["attr"] + get_relative_url(_served_path(match["path"]), page.url), html
     )
     locale = _locale_for_page(src, page.url)
     html = name_kit_downloads(html, locale=locale)

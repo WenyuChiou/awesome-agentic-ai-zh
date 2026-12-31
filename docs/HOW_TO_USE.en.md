@@ -14,7 +14,7 @@ If you’re new to AI agents, you might start with something familiar, like plan
 | :---: | --- |
 | [<img class="course-symbol" src="../resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""><br>Stage&nbsp;0](../stages/00-foundations.en.md) | **Stages 0–3** How does an AI agent check a meal expense? |
 | [<img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""><br>A1](../tracks/personal/A1-read-messages.en.md) | **Track A** Turn a week of messages into one list on your phone. |
-| [<img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""><br>B1](../tracks/cli/A1-cli-intro.en.md) | **Track B** Codex or Antigravity can change one line in the shopping list instructions and undo the edit. |
+| [<img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""><br>B1](../tracks/cli/A1-cli-intro.en.md) | **Track B** Build a small dinner page with Codex or Antigravity. No coding needed. |
 | [<img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""><br>C1](../stages/03-tool-use-and-hello-agent.en.md) | **Track C** When you build an agent, how does your program pass a tool’s result back to the model? |
 
 If you already use ChatGPT or Meta Muse, you can try the next example on your phone.

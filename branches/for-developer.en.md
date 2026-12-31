@@ -14,7 +14,7 @@ A new teammate reading the setup steps in `README.md` asks, “What do I do next
 <a id="choose-your-route"></a>
 ### Which track next?
 
-Try the first exercise on this page. To learn more after that, pick a track for what you want to do.
+Try the first exercise on this page. After that, pick a track for what you want to do.
 
 <div class="reader-table-picker" align="center" markdown="1">
 
@@ -27,7 +27,7 @@ Try the first exercise on this page. To learn more after that, pick a track for 
 
 </div>
 
-New to AI assistants? Whichever track you pick, try the [shared foundation, Stages 0–3](../README.en.md#shared-foundation-stages-03) first. It takes about a week.
+New to AI assistants? Read [Stage 0](../stages/00-foundations.en.md), then try Track A. For Track B or C, finish the [shared foundation, Stages 0–3](../README.en.md#shared-foundation-stages-03) first (about a week).
 
 Already use a coding agent every day? Go straight to [adding a check](../stages/harness-and-loop.en.md#harness) and [how to verify results in B5](../tracks/cli/A3-cli-production.en.md).
 

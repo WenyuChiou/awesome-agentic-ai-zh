@@ -66,8 +66,6 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> 核心名詞
 
-這段行程會用到五個詞。
-
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="安排行程的五個名詞">
 <table align="center">
   <thead><tr><th scope="col">先處理什麼</th><th scope="col">正式核心詞</th><th scope="col">白話說法</th><th scope="col">在這一章怎麼用</th></tr></thead>
@@ -108,7 +106,7 @@
 
 ### 要讓助手讀取我的檔案嗎？
 
-查開館時間只需要日期和場館名稱。若要把行程檔交給助手，先確認它能讀哪些檔案。
+查開館時間只要日期和館名。要給它行程檔，先確認它能讀哪些檔案。
 
 <a id="expense-practice"></a>
 <a id="動手練習試一次餐費報帳"></a>
@@ -117,7 +115,7 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> 動手練習：餐費報帳
 
-出差回來要報帳。午餐金額改了，助手會算對總額嗎？用免費版開新對話，貼上這段就能試。不必上傳收據或連銀行帳戶。
+午餐金額改了，助手會算對總額嗎？打開 ChatGPT、Gemini 等聊天 App，用免費版貼上這段，約 5 分鐘。不必上傳收據或連銀行帳戶。
 
 ```text
 這是我出差一天的餐費。
@@ -128,7 +126,7 @@
 請列成表格，算出總額。
 ```
 
-80 + 120 + 150 = **350 元**。先記下答案，再把下面這段貼到同一個對話。
+80 + 120 + 150 = **350 元**。在同一個對話再貼這段。
 
 ```text
 午餐我記錯了，是 130 元。
@@ -148,9 +146,9 @@
 | 實際花費 | 80 + 130 + 150 = **360 元** |
 | 可以報帳 | 80 + 130 = **210 元** |
 
-**算出 210 元就對了嗎？** 可以再看看明細。晚餐 150 元不能報帳，還是要算進實際花費。
+**算出 210 元就對了嗎？** 晚餐 150 元不能報帳，還是要算進花費。
 
-如果沒說晚餐能不能報帳，助手應該先問你，或標成「待確認」。
+要是沒說晚餐能不能報，它應該先問，或標成「待確認」。
 
 <a id="-完成檢查"></a>
 
@@ -165,7 +163,8 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 下一步
 
-計算機能加總。可是你說「午餐我記錯了」，助手怎麼知道該改哪一筆？到 <a href="01-llm-basics.md" target="_self">Stage 1</a>，看看語言模型怎麼回答。
+- **想先拿來用**　到<a href="../tracks/personal/A1-read-messages.md">路線 A</a>，用手機整理下週的訊息，約 30 分鐘。
+- **想先弄懂它**　你說「午餐記錯了」，它怎麼知道改哪一筆？到 <a href="01-llm-basics.md" target="_self">Stage 1</a> 看看。路線 B、C 也走這裡。
 
 <a id="find-a-project"></a>
 <a id="-怎麼找現成的開源工具"></a>

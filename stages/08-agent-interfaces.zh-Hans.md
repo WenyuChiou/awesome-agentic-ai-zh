@@ -263,7 +263,7 @@ Anthropic 的 <code>browser_toolset_20260801</code> 能读网页、找按钮、�
 - 查资料先用内置搜索。要在网站上选日期，再用能限制网站、预览动作、让人确认的工具。
 - 跨程序操作先用测试数据和隔离环境。工作会在背景继续跑，也要先说好何时停止、要留下哪些记录。
 
-Gemini in Chrome 仍在分批开放（gradual rollout），不是每位用户都有；桌面、移动设备、地区、语言、账号和管理员设置也不同。[Google Chrome Help](https://support.google.com/chrome/answer/16283624?hl=en)
+Gemini in Chrome 仍在分批开放（gradual rollout），不是每位用户都有；桌面、移动设备、地区、语言、账号和管理员设置也不同。[Google Chrome Help](https://support.google.com/chrome/answer/16283624)
 
 选不到某个产品时，请遵守地区、账号和管理规定。可以改用其他允许的工具，或只用搜索和读取功能。
 
@@ -444,7 +444,7 @@ print("policy checks passed")
 <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool">Anthropic Browser Use tool</a></td><td>让助手操作网站上的按钮。</td><td>要自己准备可限制权限的浏览器。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://developers.openai.com/api/docs/guides/tools-computer-use">OpenAI Computer Use guide</a></td><td>让程序操作屏幕。</td><td>旧的预览版格式已弃用。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://openai.github.io/openai-agents-python/sandbox/guide/">OpenAI Agents SDK Sandbox guide</a></td><td>下次要接着用同一批文件。</td><td>隔离程度取决于后端与设置。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://support.google.com/chrome/answer/16283624?hl=en">Google Chrome Help：Gemini in Chrome</a></td><td>查自己的账号能不能用。</td><td>分批开放，依平台与地区而异。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+<tr><td><a href="https://support.google.com/chrome/answer/16283624">Google Chrome Help：Gemini in Chrome</a></td><td>查自己的账号能不能用。</td><td>分批开放，依平台与地区而异。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">运行工具与框架</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>读官方的电脑操作示例。</td><td>先查容器能用的账号和网络。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>

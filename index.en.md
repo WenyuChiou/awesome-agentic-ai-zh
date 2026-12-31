@@ -18,17 +18,19 @@ hide:
 
 # The AI Agent learning map
 
-Use an **AI Agent**, edit with a **coding agent**, or build your own. Each track starts with a plain language exercise.
+Use an **AI Agent**, edit with a **coding agent**, or build your own. Each starts with a plain language exercise.
 
-New here? <a href="stages/00-foundations.en.md" target="_self">Check a meal claim in Stage 0</a> using just your phone.
+New here? <a href="stages/00-foundations.en.md#expense-practice" target="_self">Check a meal claim in Stage 0</a> on your phone in about 5&nbsp;minutes.
 
 <div class="aaz-start-actions" markdown="1">
 
 <a class="aaz-primary" href="tracks/personal/A1-read-messages.en.md"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · Use a personal agent</strong> <span class="aaz-choice-task">Sort a week of messages, no code needed.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
-<a class="aaz-coding" href="tracks/cli/A1-cli-intro.en.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · Use a coding agent</strong> <span class="aaz-choice-task">Build a small dinner page. No coding.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
+<a class="aaz-coding" href="tracks/cli/A1-cli-intro.en.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · Use a coding agent</strong> <span class="aaz-choice-task">Build a dinner page on a computer. No coding.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
 <a class="aaz-build" href="stages/03-tool-use-and-hello-agent.en.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · Build your own agent</strong> <span class="aaz-choice-task">In C1, write code to check the weather.</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
-At 5–8 hours a week: A takes about 2 weeks, B 8–10 and C 16–22.
+Read Stage 0 before A, or Stages 0–3 before B or C.<br>
+Exercises only, not setup: A1 takes about 30&nbsp;minutes, B1&nbsp;40&nbsp;minutes and C1&nbsp;2&nbsp;hours.<br>
+At 5–8 hours a week: A takes about 2&nbsp;weeks, B&nbsp;8–10 and C&nbsp;16–22.
 
 [View the map](#course-map)
 [Practice with AI](resources/study-plan.en.md)
@@ -36,9 +38,14 @@ At 5–8 hours a week: A takes about 2 weeks, B 8–10 and C 16–22.
 </div>
 </div>
 
+<div class="aaz-showcase">
+<a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/"><img src="examples/dinner/screens/B2.en.png" alt="The finished dinner page. Three people are free on Saturday and three on Sunday, so it suggests both days and leaves the choice to you."></a>
+<p><strong>See a finished page first</strong><br>Track B builds this dinner page. Tap Free or Busy beside a name, then see which day it suggests.<br><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/">Open it and try</a></p>
+</div>
+
 ## Course map
 
-Stages 0–3 are the shared foundation. Choose A to hand over small tasks on your phone, B to have an assistant edit files or write code, or C to build your own agent. You can also [pick a role exercise](#role-exercises).<a id="shared-foundations"></a>
+Stages 0–3 are the shared foundation. Choose A to hand over small tasks on your phone (you can start right after Stage 0), B to have an assistant edit files or write code, or C to build your own agent. You can also [pick a role exercise](#role-exercises).<a id="shared-foundations"></a>
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -205,7 +212,7 @@ Compare the answer with the source. For example, if the meeting notes don’t sa
 
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> What will you do in each chapter?
 
-Try the shared Stages 0–3 first, then pick a track to follow.
+Read Stage 0 before Track A, or Stages 0–3 before Track B or C.
 
 ### Stages 0–3 · Shared foundation
 

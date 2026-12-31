@@ -102,7 +102,7 @@ OpenRouter 是 Router，不列入上面的 11 个 coding CLI；它提供统一 A
 <details markdown="1">
 <summary>展开规则文件、sandbox 和常见问题</summary>
 
-- Claude Code 的项目规则是 `CLAUDE.md`；Codex 使用 `AGENTS.md`。OpenCode 以 `AGENTS.md` 优先，没有时才使用 `CLAUDE.md` 兼容 fallback；不要把不存在的 `OPENCODE.md` 当作通用格式。
+- Claude Code 的项目规则是 `CLAUDE.md`，找不到时会改读 `AGENTS.md`（[2.1.277 版起](https://code.claude.com/docs/en/memory#agents-md) · 2026-12-31 UTC 核查）；Codex 使用 `AGENTS.md`。OpenCode 以 `AGENTS.md` 优先，没有时才使用 `CLAUDE.md` 兼容 fallback；不要把不存在的 `OPENCODE.md` 当作通用格式。
 - Gemini CLI 的项目上下文和 `.gemini/` 设置以官方文档为准；`--sandbox`、approval mode 和 `--yolo` 的风险不同，第一次不要跳过确认。
 - Codex CLI 0.180.0 起，有些允许修改文件的会话（`workspace-write`）会默认由 AI 审核请求。如果政策允许，在 `config.toml` 设置 `approvals_reviewer = "user"`，就由你审核需要批准的请求。[官方说明](https://learn.chatgpt.com/docs/agent-approvals-security#automatic-approval-reviews) · 2026-12-26 UTC 核查
 - Pi 的 project trust 不是 sandbox，官方安全文档明确提醒它会以启动用户的权限运行；需要隔离时改用容器或其他 OS 层边界。

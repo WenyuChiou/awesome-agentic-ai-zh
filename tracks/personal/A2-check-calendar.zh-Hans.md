@@ -250,7 +250,7 @@ A1 的助手建议周五早上，可是它没看过你的日历。这一站先�
 <tr><td><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"><img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude 的连接器</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td nowrap>想找到怎么连、怎么解除</td><td nowrap>英文说明，只讲 Claude</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">隐私</th><td><a href="https://support.google.com/gemini/answer/13594961?hl=en"><img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini 隐私中心</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td nowrap>想知道对话留多久、谁看得到</td><td nowrap>不想被别人看到的事，先别连</td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">隐私</th><td><a href="https://support.google.com/gemini/answer/13594961"><img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini 隐私中心</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td nowrap>想知道对话留多久、谁看得到</td><td nowrap>不想被别人看到的事，先别连</td></tr>
 </tbody>
 </table>
 </div>

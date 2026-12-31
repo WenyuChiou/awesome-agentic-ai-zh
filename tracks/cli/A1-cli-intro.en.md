@@ -95,24 +95,24 @@ Use an assistant you already have if it opens folders and creates files.
 
 ## 📚 Required reading
 
-Read only your assistant’s part: how to open a folder, and whether it asks before editing.
+Read your assistant’s part: how to open a folder and whether it asks before editing.
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code:** <a href="https://code.claude.com/docs/en/quickstart">Quickstart</a>, <a href="https://code.claude.com/docs/en/permission-modes">permission modes</a>
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex:** <a href="https://learn.chatgpt.com/docs/codex/cli">CLI quickstart and setup</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex:** <a href="https://learn.chatgpt.com/docs/app">Desktop app</a>, <a href="https://learn.chatgpt.com/docs/codex/cli">CLI quickstart and setup</a>
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> **Grok Build (formerly Cursor):** <a href="https://docs.grok.com/build/agents-window/help/ai-features/agent">Agent modes</a>
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> **GitHub Copilot:** <a href="https://code.visualstudio.com/docs/agents/run/review-code-edits">Review edits in VS Code</a>, <a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli">Copilot CLI</a>
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> **OpenCode:** <a href="https://opencode.ai/docs/agents/">Built-in agents</a>
-- **Google:** <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> <a href="https://antigravity.google/docs/cli/modes/">Antigravity CLI modes</a>, <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> <a href="https://geminicli.com/docs/cli/plan-mode/">Gemini CLI plan mode</a>
+- **Google:** <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> <a href="https://antigravity.google/docs/plan">Antigravity plan mode</a>, <a href="https://antigravity.google/docs/cli/modes/">Antigravity CLI modes</a>, <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> <a href="https://geminicli.com/docs/cli/plan-mode/">Gemini CLI plan mode</a>
 
 ## 🛠 Hands-on exercises
 
-> **Safety tip:** Use made-up names. No passwords, keys or phone numbers anywhere.
+> **Safety tip:** Use made-up names. Keep passwords, keys and friends’ phone numbers out of the chat and folder.
 
 <a id="dinner-ask"></a>
 <a id="practice-copy"></a><a id="exercise-1-look-dont-edit"></a>
 ### Exercise 1: Say what you want, and let it ask you
 
-Just say “make me a dinner tool”, and the assistant has to guess a lot. Try talking first.
+If you just say “make me a dinner tool”, it has to guess. Try talking first.
 
 **① Make an empty `dinner` folder on your desktop.** Open it with your assistant, usually with “Open Folder”.
 
@@ -130,7 +130,7 @@ Ask me 3 questions
 first, one at a time.
 ```
 
-**③ Answer for your own situation.** Your questions may differ from these.
+**③ Answer for your own situation.** Your questions may differ.
 
 <table align="center">
 <thead><tr><th scope="col">It might ask</th><th scope="col">You could answer</th></tr></thead>
@@ -158,7 +158,7 @@ Don't make the page
 yet.
 ```
 
-Read `plan.txt` and correct anything that’s wrong. It may look like this.
+Read `plan.txt` and fix anything wrong. It may look like this.
 
 ```text
 Who it's for: me
@@ -174,7 +174,7 @@ each day, with
 no-replies listed
 ```
 
-Without “not yet”, the assistant may do too much at once.
+Without “not yet”, it may do too much at once.
 
 <a id="dinner-first"></a>
 <a id="cli-1"></a>
@@ -253,7 +253,7 @@ add "Still missing":
 
 **Why not just run a poll?** Often a poll is enough. Build your own when you have conditions, like “the birthday guest must come”.
 
-What else do you count by hand? Fill in these lines and redo Exercise 1.
+What else do you count by hand? Fill this in and redo Exercise 1.
 
 ```text
 I often have to:

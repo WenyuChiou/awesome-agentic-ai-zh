@@ -14,7 +14,7 @@
 | :---: | --- |
 | [<img class="course-symbol" src="../resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""><br>Stage&nbsp;0](../stages/00-foundations.md) | **共同基礎（Stage 0–3）**　核對一筆餐費時，AI 代理人會做哪些事？ |
 | [<img class="course-symbol" src="../resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""><br>A1](../tracks/personal/A1-read-messages.md) | **路線 A**　用手機把一堆訊息整理成下週清單。 |
-| [<img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""><br>B1](../tracks/cli/A1-cli-intro.md) | **路線 B**　你可以請 Codex 或 Antigravity 改一行買菜清單的說明，再還原。 |
+| [<img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""><br>B1](../tracks/cli/A1-cli-intro.md) | **路線 B**　和 Codex 或 Antigravity 做一個約飯小網頁，不用先會寫程式。 |
 | [<img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""><br>C1](../stages/03-tool-use-and-hello-agent.md) | **路線 C**　自己寫助手時，程式怎麼把工具查到的結果交給模型？ |
 
 如果你平常用 ChatGPT 或 Meta Muse，現在就可以用手機試試下面這題。
