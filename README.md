@@ -10,9 +10,9 @@
 
 **一張引導初學者從零到一學習 AI Agent 的地圖。**
 
-[![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
-[![繁中](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md) [![简中](https://img.shields.io/badge/语言-简体中文-orange?style=flat)](README.zh-Hans.md) [![EN](https://img.shields.io/badge/lang-English-blue?style=flat)](README.en.md)
-![GitHub stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?style=flat&logo=github)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![繁中](https://img.shields.io/badge/語言-繁體中文-red)](README.md) [![简中](https://img.shields.io/badge/语言-简体中文-orange)](README.zh-Hans.md) [![EN](https://img.shields.io/badge/lang-English-blue)](README.en.md)
+![GitHub stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?logo=github)
 [![線上文件站](https://img.shields.io/badge/線上閱讀-立即開始-2ea44f?style=flat)](https://wenyuchiou.github.io/awesome-agentic-ai-zh/)
 
 </div>
@@ -54,7 +54,7 @@
 <a id="從-stage-0-到-stage-8另有-stage-75-閱讀站"></a>
 <a id="-課程地圖"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 課程地圖
-三條路線都會用到前面四章。路線 A 讀完 Stage 0 就能先做 A1。熟悉的可以跳過，也可以[按情境挑練習](#依工作或日常需要挑練習)，或[請 AI 陪你練](resources/study-plan.md)。
+三條路線都會用到前面四章，熟悉的可以跳過，也可以[按情境挑練習](#依工作或日常需要挑練習)，或[請 AI 陪你練](resources/study-plan.md)。
 
 <a id="共用基礎stage-02"></a>**要花多久？** 每週學 5–8 小時，**路線 A 約 2 週、B 約 8–10 週、C 約 16–22 週**，包含共用基礎、閱讀，以及換成自己的例子再做一次。各章寫的分鐘數，只算跟著做一遍。
 

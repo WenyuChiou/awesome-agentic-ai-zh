@@ -10,9 +10,9 @@
 
 **一张引导初学者从零到一学习 AI Agent 的地图。**
 
-[![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
-[![繁中](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md) [![简中](https://img.shields.io/badge/语言-简体中文-orange?style=flat)](README.zh-Hans.md) [![EN](https://img.shields.io/badge/lang-English-blue?style=flat)](README.en.md)
-![GitHub stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?style=flat&logo=github)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![繁中](https://img.shields.io/badge/語言-繁體中文-red)](README.md) [![简中](https://img.shields.io/badge/语言-简体中文-orange)](README.zh-Hans.md) [![EN](https://img.shields.io/badge/lang-English-blue)](README.en.md)
+![GitHub stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?logo=github)
 [![在线文档站](https://img.shields.io/badge/在线阅读-立即开始-2ea44f?style=flat)](https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/)
 
 </div>
@@ -31,7 +31,7 @@
 
 <a id="-现在就开始"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 我该从哪里开始？
-读完 [Stage 0](stages/00-foundations.zh-Hans.md) 就能做 A。<br>B、C 建议先读 Stage 0–3。时间只算第一站的练习，不含安装。
+读完 [Stage 0](stages/00-foundations.zh-Hans.md) 就能做 A。<br>B、C 建议先读完 Stage 0–3。时间只算第一站的练习，不含安装。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你的选择">
 <table align="center">
@@ -54,7 +54,7 @@
 <a id="从-stage-0-到-stage-8另有-stage-75-阅读站"></a>
 <a id="-课程地图"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 课程地图
-三条路线都会用到前面四章。路线 A 读完 Stage 0 就能先做 A1。熟悉的可以跳过，也可以[按情境挑练习](#按工作或日常需求选练习)，或[请 AI 陪你练](resources/study-plan.zh-Hans.md)。
+三条路线都会用到前面四章，熟悉的可以跳过，也可以[按情境挑练习](#按工作或日常需求选练习)，或[请 AI 陪你练](resources/study-plan.zh-Hans.md)。
 
 <a id="共用基础stage-02"></a>**要花多久？** 每周学 5–8 小时，**路线 A 约 2 周、B 约 8–10 周、C 约 16–22 周**，包含共用基础、阅读，以及换成自己的例子再做一次。各章写的分钟数，只算跟着做一遍。
 

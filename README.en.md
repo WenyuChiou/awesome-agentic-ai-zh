@@ -10,15 +10,15 @@
 
 **A beginner’s roadmap to AI agents.**
 
-[![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
-[![zh-TW](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md) [![zh-Hans](https://img.shields.io/badge/语言-简体中文-orange?style=flat)](README.zh-Hans.md) [![EN](https://img.shields.io/badge/lang-English-blue?style=flat)](README.en.md)
-![GitHub stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?style=flat&logo=github)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![zh-TW](https://img.shields.io/badge/語言-繁體中文-red)](README.md) [![zh-Hans](https://img.shields.io/badge/语言-简体中文-orange)](README.zh-Hans.md) [![EN](https://img.shields.io/badge/lang-English-blue)](README.en.md)
+![GitHub stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?logo=github)
 [![Docs site](https://img.shields.io/badge/docs-start_reading-2ea44f?style=flat)](https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/)
 
 </div>
 
 > <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> **New to AI assistants?** [Check a meal claim](stages/00-foundations.en.md#expense-practice), about 5 min.<br>
-> <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" align="absmiddle" alt=""> **[Docs site](https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/)** on mobile or desktop.<br>
+> <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" align="absmiddle" alt=""> **[Docs site](https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/)** on any device.<br>
 > <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> **Run an [example](examples/README.en.md#first-run)** with free offline tests.
 
 <a id="-what-does-this-map-help-you-do"></a><a id="what-does-this-map-help-you-do"></a>
@@ -37,8 +37,8 @@ Read [Stage 0](stages/00-foundations.en.md) before A, or Stages 0–3 before B o
 <thead><tr><th scope="col" width="31%">I want to…</th><th scope="col">Start here</th></tr></thead>
 <tbody>
 <tr><td><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>Use a personal agent</strong></td><td>Try an app like <a href="https://muse.ai/"><img src="resources/ui/brands/muse.webp" alt="" width="20" align="absmiddle"> Meta Muse</a> or ChatGPT. <a href="tracks/personal/A1-read-messages.en.md">Sort a week of messages</a> (no code).<br>About 30 minutes</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>Use a coding agent</strong></td><td><a href="tracks/cli/A1-cli-intro.en.md">Build a small dinner page</a> with Claude Code or Codex. No coding needed.<br>About 40 minutes</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>Build your own agent</strong></td><td>Design an <strong>agentic workflow</strong> in code. In C1, <a href="stages/03-tool-use-and-hello-agent.en.md">build an assistant that checks the weather</a>. New to code? See <a href="resources/first-python.en.md#developer-tools">coding basics</a>.<br>About 2 hours</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>Use a coding agent</strong></td><td><a href="tracks/cli/A1-cli-intro.en.md">Build a small dinner page</a> with Claude Code or Codex. No coding.<br>About 40 minutes</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>Build your own agent</strong></td><td>Design an <strong>agentic workflow</strong> in code. In C1, <a href="stages/03-tool-use-and-hello-agent.en.md">build a weather assistant</a>. New to code? See <a href="resources/first-python.en.md#developer-tools">coding basics</a>.<br>About 2 hours</td></tr>
 </tbody>
 </table>
 </div>
@@ -52,13 +52,13 @@ Rain changed your plans? It can check museum hours and prices. With permission t
 <a id="stage-0-through-stage-8-plus-the-stage-75-reading-stop"></a>
 <a id="-course-map"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Course map
-Every track uses Stages 0–3. For A1, Stage 0 is enough. Skip what you know, [pick a task by role](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
+Start with Stages 0–3, skip what you know, [pick a task by role](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
 
 **How long?** At 5–8 hours/week, **Track A takes about 2 weeks, B 8–10 and C 16–22** with foundations, reading and retries. Chapter times cover one pass.
 
 <a id="shared-foundations-stages-02"></a>
 ### Shared foundation: Stages 0–3
-[Try a meal expense report](stages/00-foundations.en.md#expense-practice).
+[Try a meal expense report](stages/00-foundations.en.md#expense-practice): see what you spent and can claim.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Shared foundation chapters">
 <table align="center">
@@ -67,7 +67,7 @@ Every track uses Stages 0–3. For A1, Stage 0 is enough. Skip what you know, [p
 <tr><td><a href="stages/00-foundations.en.md"><img class="course-symbol" src="resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""> <strong>0</strong><br>Meet AI agents</a></td><td><strong>Is a personal assistant an AI agent?</strong><br>See when it should ask first.</td></tr>
 <tr><td><a href="stages/01-llm-basics.en.md"><img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> <strong>1</strong><br>Language models</a></td><td><strong>What’s the “brain” of an AI agent?</strong><br>Learn which answers to check.</td></tr>
 <tr><td><a href="stages/02-prompt-engineering.en.md"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>2</strong><br>Writing prompts</a></td><td><strong>How do I explain what I need?</strong><br>Write a prompt for a relaxed Tokyo trip.</td></tr>
-<tr><td><a href="stages/tools-and-skills.en.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>3</strong><br>Tools, connections, skills, and memory</a></td><td><strong>How does the assistant know if you have eggs?</strong><br>Cook dinner to learn tools, Model Context Protocol (<strong>MCP</strong>), <strong>Skills</strong> and <strong>memory</strong>.</td></tr>
+<tr><td><a href="stages/tools-and-skills.en.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>3</strong><br>Tools, connections, skills, and memory</a></td><td><strong>How does the assistant know if you have eggs?</strong><br>Cook dinner to learn tools, connections, <strong>Skills</strong> and <strong>memory</strong>.</td></tr>
 </tbody>
 </table>
 </div>
@@ -116,12 +116,12 @@ A **coding agent** reads and edits files and runs commands. Start at [B1](tracks
 
 <a id="track-b-build-an-agent-from-scratch"></a><a id="-track-c-build-your-own-agentic-workflow"></a>
 ### <img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Track C: Build your own agent
-Your **workflow** checks the weather, reads notices and drafts an invite. It sends only after you approve.
+Each chapter adds a skill to one trip assistant. Its **workflow** checks the weather, reads notices, drafts an invite and sends it if you approve.
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters C1–C4</summary>
 
-[Coding basics](resources/first-python.en.md#developer-tools) · [Run Python](resources/first-python.en.md#first-local-exercise) to read JavaScript Object Notation (JSON), then use Git.
+[Coding basics](resources/first-python.en.md#developer-tools) · [Run Python](resources/first-python.en.md#first-local-exercise) to read JavaScript Object Notation (JSON) and save versions with Git.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track C chapters">
 <table align="center">
@@ -130,7 +130,7 @@ Your **workflow** checks the weather, reads notices and drafts an invite. It sen
 <tr><td><a href="stages/03-tool-use-and-hello-agent.en.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C1</strong><br>Tools and the loop</a></td><td><strong>Which day is good for a trip?</strong><br>Write an assistant that checks the weather, then stops.</td></tr>
 <tr><td><a href="stages/06-memory-rag.en.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>Look up and remember</a></td><td><strong>When does Starlight Hall open?</strong><br>It reads the notices first: Retrieval-Augmented Generation (<strong>RAG</strong>).</td></tr>
 <tr><td><a href="stages/04-agent-frameworks.en.md"><img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C3</strong><br>Arrange the workflow</a></td><td><strong>Stargazing on Saturday or Sunday?</strong><br>List the steps, look things up, and wait for your OK before sending.</td></tr>
-<tr><td><a href="stages/harness-and-loop.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>Shared by B and C</strong><br>Boundaries, harness, and loop</a></td><td><strong>It keeps retrying. When should it stop?</strong><br>If the invite has no time, it rewrites. Three tries at most.</td></tr>
+<tr><td><a href="stages/harness-and-loop.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>Shared by B and C</strong><br>Boundaries, harness, and loop</a></td><td><strong>It keeps retrying. When should it stop?</strong><br>No time in the invite? It rewrites, up to three times.</td></tr>
 <tr><td><a href="stages/07-multi-agent-production.en.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>Go live</a></td><td><strong>Is it still right with other questions?</strong><br>Test every change (<strong>Eval</strong>). A power cut won’t send a message twice.</td></tr>
 </tbody>
 </table>
@@ -147,7 +147,7 @@ After B4 or C3, **B adjusts settings. C writes code.**
 - <img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> [Set boundaries](stages/harness-and-loop.en.md#boundaries): will it ask before deleting?
 - <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> [Tune the harness](stages/harness-and-loop.en.md#harness): how do checks run every time?
 - <img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> [Run the loop](stages/harness-and-loop.en.md#loop): how many more tries?
-- <img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> [Get a second check](stages/review-and-trim.en.md#review), then [trim your rules](stages/review-and-trim.en.md#trim).
+- <img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> [Get a second check](stages/review-and-trim.en.md#review), then [trim your rules](stages/review-and-trim.en.md#trim) for a new model.
 </details>
 
 ### Optional: pick one after your track
@@ -155,14 +155,14 @@ After B4 or C3, **B adjusts settings. C writes code.**
 - <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> [Advanced design](stages/07.5-advanced-agentic-concepts.en.md): for B and C.
 
 <details markdown="1">
-<summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> Learn the terms by inviting a friend</summary>
+<summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> Learn the terms from one trip invite</summary>
 
 - [Stage 2](stages/02-prompt-engineering.en.md) · A **Prompt** is a request. “Taipei’s temperature in °C?” has no examples (Zero-Shot). Add one (One-Shot) or a few (Few-Shot).
 - [C1](stages/03-tool-use-and-hello-agent.en.md) · In an **Agent Loop**, act, check, then decide.
-- [C2](stages/06-memory-rag.en.md) · **Context Engineering** picks what a model sees. Long-term memory can keep “I take the metro.” For contextual retrieval, add the hall’s name to passages.
+- [C2](stages/06-memory-rag.en.md) · **Context Engineering** picks what a model sees. Long-term memory can keep “I take the metro.” For contextual retrieval, add the hall’s name to passages before indexing.
 - [C3](stages/04-agent-frameworks.en.md) · Draw the **Workflow Graph**, then use a framework. Ask before sending (Human-in-the-loop).
 - [Shared by B and C](stages/harness-and-loop.en.md#harness) · The **Harness** sets up tools and rules.
-- [C4](stages/07-multi-agent-production.en.md) · A **Trace** records each step.
+- [C4](stages/07-multi-agent-production.en.md) · A **Trace** records each step to show what failed.
 - [Advanced design](stages/07.5-advanced-agentic-concepts.en.md) · Plan, act, reflect (PAR loop), or use an agent-as-judge.
 
 They work together, not as layers.
@@ -173,7 +173,7 @@ They work together, not as layers.
 <details class="readme-fold" markdown="1">
 <summary>What to finish first</summary>
 
-- **Track A** A1–A4 work on a phone. After the A1 list, try [comparing quotes](CAPSTONE.en.md#track-a-project).
+- **Track A** A1–A4 work on a phone. After the A1 list, try [comparing quotes](CAPSTONE.en.md#track-a-project). Use a computer for files and Excel.
 - **Track B** Stages 0–3, B1–B5 and the shared part, then the same project.
 - **Track C** Stages 0–3, C1–C4 and the shared part, then [build a price comparison tool](CAPSTONE.en.md#track-b-project).
 </details>
@@ -208,7 +208,7 @@ Stuck? Paste the text and ask:
 Explain this text term by term,
 with everyday examples.
 Ask one question. Wait for my answer.
-Use the text to explain any mistakes.
+Use the text to explain mistakes.
 ```
 
 <a id="-learning-entrances-to-bookmark"></a>
@@ -242,14 +242,14 @@ Use the text to explain any mistakes.
 </div>
 </details>
 
-### AI tools and model providers
+### AI tools and models
 <details class="readme-fold" markdown="1">
 <summary>8 official sites</summary>
 
 <ul class="aaz-brand-links" role="list">
 <li><a href="https://code.claude.com/docs/en/overview"><img class="aaz-brand-icon" src="resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle"> <strong>Anthropic · Claude Code</strong></a> · Terminal coding assistant.</li>
 <li><a href="https://antigravity.google/"><img class="aaz-brand-icon" src="resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle"> <strong>Google Antigravity</strong></a> · AI coding workspace.</li>
-<li><a href="https://gemini.google.com/"><img class="aaz-brand-icon" src="resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle"> <strong>Gemini</strong></a> · Google’s AI assistant.</li>
+<li><a href="https://gemini.google.com/"><img class="aaz-brand-icon" src="resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle"> <strong>Gemini</strong></a> · Google’s assistant and models.</li>
 <li><a href="https://openai.com/codex/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle"></picture> <strong>OpenAI</strong></a> · GPT models and Codex.</li>
 <li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24" align="absmiddle"> <strong>DeepSeek</strong></a> · Call models in code.</li>
 <li><a href="https://hermesagent.com/docs/"><img class="aaz-brand-icon" src="resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24" align="absmiddle"> <strong>Hermes Agent</strong></a> · Local AI assistant.</li>
@@ -290,7 +290,7 @@ Use the text to explain any mistakes.
 ## <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Support and contact
 Always free under MIT. Stars and issues welcome.
 
-[Buy Me a Coffee](https://buymeacoffee.com/wenyuchiou) (voluntary, no perks) · [Corporate or conditional offers](mailto:wenyuchiou1234@gmail.com?subject=Sponsorship%20and%20collaboration) · [Terms](resources/sponsorship.en.md)
+[Buy Me a Coffee](https://buymeacoffee.com/wenyuchiou) (optional, no perks) · [Corporate or conditional offers](mailto:wenyuchiou1234@gmail.com?subject=Sponsorship) · [Terms](resources/sponsorship.en.md)
 
 [![Greptile: The War on Bugs](https://www.greptile.com/badge.svg)](https://www.greptile.com/?utm_source=oss_badge&utm_medium=readme&utm_campaign=greptile_for_open_source)
 
