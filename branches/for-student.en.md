@@ -210,7 +210,7 @@ Read the one for your assistant, about five minutes. With a study mode on, you c
 
 ## ⭐ Curated projects and learning resources
 
-<small>Features, licenses and project status were checked on 2026-12-31 UTC against official help pages and GitHub. The stars show how much this course recommends each one, not its GitHub stars.</small>
+<small>Features and licenses were checked on 2026-12-31 UTC against official help pages and GitHub. Stars show how much this course recommends each one, not its GitHub stars.</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Resources by category, use and limits">
 <table align="center">
@@ -220,7 +220,7 @@ Read the one for your assistant, about five minutes. With a study mode on, you c
 <tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemini/answer/16275879?hl=en">Gemini quizzes and flashcards</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Ask for a quiz in one sentence, and press “Hint” when you’re stuck</div></td><td><div data-field="status">Available; cloud service</div><div data-field="limits">You need to sign in. If you add no notes, check the answers in your textbook</div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Learn at your own pace</th><td><div data-field="entry"><strong><a href="https://github.com/ankitects/anki">Anki</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Make flashcards that come back just before you forget them</div></td><td><div data-field="status">Active; AGPL-3.0 or later</div><div data-field="limits">You make the cards yourself. Keep each one to a single question</div></td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Learn at your own pace</th><td><div data-field="entry"><strong><a href="https://github.com/ankitects/anki">Anki</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Make flashcards that come back just before you forget them</div></td><td><div data-field="status">Active; AGPL-3.0 or later</div><div data-field="limits">You make the cards, one question each. If you share a modified Anki, follow the AGPL</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/freeCodeCamp/freeCodeCamp">freeCodeCamp</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Learn coding for free, right in the browser</div></td><td><div data-field="status">Active; code is BSD-3-Clause</div><div data-field="limits">Mostly in English, and the lessons have their own copyright</div></td></tr>
 </tbody>
 <tbody>

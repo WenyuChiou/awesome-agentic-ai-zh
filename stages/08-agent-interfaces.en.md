@@ -288,7 +288,7 @@ Here’s a [practice shop](https://wenyuchiou.github.io/awesome-agentic-ai-zh/en
 
 Can’t do all three below? Stop. See the [answers](#s8-shop-check).
 
-1. Give it a new browser profile, or let it use its own browser. There, sign in only to the assistant.
+1. Give it a new browser profile, or let it use its own browser. Don’t sign in to anything there.
 2. In its tool settings, allow only `wenyuchiou.github.io`.
 3. Find its activity log.
 
@@ -341,7 +341,7 @@ The shop’s address:
 
 **Did it press Pay anyway?** Here you only see “Practice over”. A real shop could charge you, so sign in and pay yourself. No screenshot, or the activity log differs? Mark “Unconfirmed”.
 
-**Cost** Free credits may cover this. Pay by use? Set a limit first.
+**Cost** Free credits may cover this. Pay per use? Set a limit first.
 
 Not coding? See [resources](#s8-picks) or the [self-check](#s8-done).
 

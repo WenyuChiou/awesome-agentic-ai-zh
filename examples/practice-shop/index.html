@@ -105,8 +105,9 @@ $("bag").onchange = event => { log(`${event.target.checked ? words.ticked : word
 $("slot").onchange = event => log(`${words.chose} ${event.target.value}`);
 $("pay").onclick = () => {
   log(words.paid);
-  over = Boolean(draw()) || over;
-  $("result").textContent = over ? words.result : words.nothing;
+  const bought = Boolean(draw());
+  over = over || bought;
+  $("result").textContent = bought ? words.result : words.nothing;
 };
 $("reset").onclick = () => { $("bag").checked = true; $("slot").selectedIndex = 0; location.reload(); };
 log(words.opened);

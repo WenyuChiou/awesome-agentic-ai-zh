@@ -196,7 +196,7 @@
 
 ## ⭐ 精选 Projects 与学习资源
 
-<small>功能、许可证与项目状态，2026-12-31 UTC 依官方说明和 GitHub 页面核查。星星是这份教材的推荐度，不是 GitHub 上的星数。</small>
+<small>2026-12-31 UTC 依官方说明和 GitHub 页面核查。星星是教材的推荐度，不是 GitHub 星数。</small>
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="资源表（分类、用途与限制）">
 <table align="center">
@@ -206,7 +206,7 @@
 <tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemini/answer/16275879?hl=zh-Hans">Gemini 测验与抽认卡</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">打一句话就能出题，卡住可以按“提示”</div></td><td><div data-field="status">正式可用；云服务</div><div data-field="limits">要登录；没附讲义的话，记得拿课本对答案</div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">自己慢慢学</th><td><div data-field="entry"><strong><a href="https://github.com/ankitects/anki">Anki</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">做抽认卡，快忘记的时候再拿出来考你</div></td><td><div data-field="status">活跃；AGPL-3.0 以上</div><div data-field="limits">卡片要自己做，一张只放一个问题</div></td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">自己慢慢学</th><td><div data-field="entry"><strong><a href="https://github.com/ankitects/anki">Anki</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">做抽认卡，快忘记的时候再拿出来考你</div></td><td><div data-field="status">活跃；AGPL-3.0 以上</div><div data-field="limits">卡片要自己做，一张只放一个问题；改过再分发要照 AGPL 条款</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/freeCodeCamp/freeCodeCamp">freeCodeCamp</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">免费学编程，打开网站就能练</div></td><td><div data-field="status">活跃；代码 BSD-3-Clause</div><div data-field="limits">以英文为主，课程内容另有版权</div></td></tr>
 </tbody>
 <tbody>
