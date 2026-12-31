@@ -129,19 +129,23 @@ This lets other people reach the page on your computer. Check three things first
 - **It uses a model on your computer.** With a paid model, you pay for every question your friends ask.
 - **`notices` holds only public information.** Friends can ask about everything in it.
 
-Replace the last line with this. Make up a new password, not one you already use.
+Replace the last line, `page.launch()`, with this. The program makes a new password each time.
 
 ```python
-page.launch(share=True, auth=("friend", "your password"))
+import secrets
+
+password = secrets.token_hex(4)
+print("Username friend, password", password)
+page.launch(share=True, auth=("friend", password))
 ```
 
-Run it again. It also prints a link ending in `gradio.live`. Send your friend the link, the username `friend` and the password, and ask them to write full questions.
+Run it again. It also prints the password and a link ending in `gradio.live`. Send your friend the link, the username `friend` and the password, and ask them to write full questions.
 
-The link works only while your computer and the terminal stay open. Every run makes a new link, so send it again. Press Ctrl+C when you’re done. [Gradio says](https://github.com/gradio-app/gradio/blob/main/guides/04_additional-features/07_sharing-your-app.md) a link lasts one week at most, and that what friends type passes through its servers but isn’t stored. Even so, ask them not to type personal details.
+The link works only while your computer and the terminal stay open. Every run makes a new link and password, so send both again. Press Ctrl+C when you’re done. [Gradio says](https://github.com/gradio-app/gradio/blob/main/guides/04_additional-features/07_sharing-your-app.md) a link lasts one week at most, and that what friends type passes through its servers but isn’t stored. Even so, ask them not to type personal details.
 
-### ③ Add the question that beat it
+### ③ Add the question it got wrong
 
-The terminal prints “Someone asked”. If an answer was poor, add that question to `cases.json`, fix it and test again. A question a friend really asked beats one you made up.
+The terminal prints “Someone asked”. If an answer was poor, add that question to `cases.json`, fix it and test again. A question a friend really asked is more useful than one you made up.
 
 <small>Gradio 6.34.0 · checked 2026-12-31 UTC</small>
 

@@ -129,6 +129,9 @@ def test_stage4_required_reading_and_all_rated_resources_are_visible(
     reference = REFERENCES[locale].read_text(encoding="utf-8")
     full = reference.split('<a id="agent-frameworks"></a>', 1)[1].split('<a id="agent-patterns"></a>', 1)[0]
     assert len(re.findall(r'<span data-field="rating">⭐{2,5}</span>', full)) == 21
+    for repo, stars in (("anthropics/claude-agent-sdk-python", 5), ("google/adk-python", 3)):
+        row = next(line for line in full.splitlines() if f'href="https://github.com/{repo}"' in line)
+        assert f'<span data-field="rating">{"⭐" * stars}</span>' in row
     for url in ("https://github.com/maximhq/bifrost", "https://github.com/BerriAI/litellm"):
         assert url in full
     for url in re.findall(r'<td><a href="([^"]+)"', table.group()):

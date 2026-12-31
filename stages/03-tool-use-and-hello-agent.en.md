@@ -46,13 +46,13 @@ Finish the <a href="../README.en.md#shared-foundation-stages-03">shared foundati
 
 In Stage 3 you saw other people’s tools. This time you write one.
 
-**Already write code?** Take this shorter route, and come back for the rest when you need it.
+**Already write code?** Take this shorter route, and come back for the rest later.
 
 1. <a href="#trip-build">Exercise 2</a> in C1. Write a tool and the loop.
 2. <a href="04-agent-frameworks.en.md#stage4-plan">Exercises 2</a> and <a href="04-agent-frameworks.en.md#stage4-graph">3</a> in C3. List the steps, then stop for your approval.
 3. <a href="07-multi-agent-production.en.md#core-exercise-1-eval">Exercises 1</a> and <a href="07-multi-agent-production.en.md#stage7-send">3</a> in C4. Test it, and never send twice after a power cut.
 
-You can skip C2, because there is a ready-made `search.py` to copy. Still run the install line at the start of each station, and download these two models first.
+You can skip C2, because there is a ready-made `search.py` to copy. Still run the install line at the start of each station, and download these two models with <a href="https://ollama.com/download">Ollama</a> first.
 
 ```powershell
 ollama pull qwen2.5:3b
@@ -209,7 +209,7 @@ TOOLS = [{
 }]
 ```
 
-JSON (JavaScript Object Notation) writes data as fields and values. Used to say what goes in each field, it is called a **JSON Schema**.
+JSON (JavaScript Object Notation) writes data as fields and values. When it says what goes in each field, it is called a **JSON Schema**.
 
 **③ Ask the model once and see what comes back.** Add this at the end too.
 

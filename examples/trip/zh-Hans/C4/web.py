@@ -35,7 +35,7 @@ def main():
     if "share" not in sys.argv:
         page.launch()
         return
-    password = secrets.token_hex(4)  # 每次都换一组
+    password = secrets.token_hex(4)  # 每次都换一个
     print("账号 friend，密码", password)
     page.launch(share=True, auth=("friend", password))
 

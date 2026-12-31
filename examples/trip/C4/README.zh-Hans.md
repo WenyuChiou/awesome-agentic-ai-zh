@@ -114,7 +114,7 @@ page.launch()
 
 - **`chat`**　朋友每问一次，Gradio 就调用它一次。里面做的事跟练习 1 一样。
 - **`history`**　前面聊过的话。这里没用到，所以每题都要问完整，例如“星光馆周日几点开门？”。
-- **`翻到：`**　出处也给朋友看，他觉得怪怪的，可以自己去查公告。
+- **`翻到：`**　出处也给朋友看，他觉得不对劲，可以自己去查公告。
 - **`analytics_enabled=False`**　不把使用统计传回给 Gradio。
 
 想停下来，在终端按 Ctrl+C。
@@ -127,21 +127,25 @@ page.launch()
 - **用本地的模型。** 换成付费模型的话，朋友每问一题都算你的钱。
 - **`notices` 里只放公开的数据。** 朋友问得到里面写的每一件事。
 
-把最后一行换成这样。密码自己想一组，不要用平常的密码。
+把最后一行 `page.launch()` 换成这样。程序每次都会生成新密码，不用自己想。
 
 ```python
-page.launch(share=True, auth=("friend", "换成你的密码"))
+import secrets
+
+password = secrets.token_hex(4)
+print("账号 friend，密码", password)
+page.launch(share=True, auth=("friend", password))
 ```
 
-再跑一次，会多打印一个 `gradio.live` 结尾的网址。把网址、账号 `friend` 和密码发给朋友，也请他每题都问完整。
+再跑一次，会多打印密码，还有一个 `gradio.live` 结尾的网址。把网址、账号 `friend` 和密码发给朋友，也请他每题都问完整。
 
-电脑和终端要开着，网址才打得开。重跑一次会换新网址，要再发一次。问完就按 Ctrl+C 关掉。照 [Gradio 的说明](https://github.com/gradio-app/gradio/blob/main/guides/04_additional-features/07_sharing-your-app.md)，网址最久一周就会失效，朋友打的字会经过它的服务器转发，不会存下来。还是别请朋友输入个人信息。
+电脑和终端要开着，网址才打得开。重跑一次，网址和密码都会换新，要再发一次。问完就按 Ctrl+C 关掉。照 [Gradio 的说明](https://github.com/gradio-app/gradio/blob/main/guides/04_additional-features/07_sharing-your-app.md)，网址最多一周就会失效，朋友打的字会经过它的服务器转发，不会存下来。还是别请朋友输入个人信息。
 
 ### ③ 他问倒你的那一题，加进考题
 
 终端会打印“有人问”。答不好的，加进 `cases.json`，改完再考一次。朋友真的问过的，比自己想的题目更有用。
 
-<small>Gradio 6.34.0 · 查核于 2026-12-31 UTC</small>
+<small>Gradio 6.34.0 · 核查于 2026-12-31 UTC</small>
 
 ## 没照预期跑？
 

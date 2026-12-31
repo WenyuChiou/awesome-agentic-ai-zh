@@ -395,7 +395,7 @@ When you see the draft, close the terminal. Open it again, go back to the same f
 python my_graph.py y
 ```
 
-It does not plan or look things up again. It sends the draft from before. Answer once more and nothing is printed, because no draft is waiting.
+It does not plan or look things up again. It sends the draft from before. Answer once more and it says no draft is waiting.
 
 **What does the framework save you?** You did not change a line of `make_plan`, `do` or `write`. It takes care of the order, the progress and the pause. For three steps and an answer on the spot, exercise 2 is enough.
 
@@ -437,7 +437,7 @@ To check the code first, run `python test.py` and `python test_anthropic.py`. Th
 ## 🩺 Odd result? Read the plan first
 
 - **A step is missing**　Add that kind of step to the example in `PLANNER`.
-- **There is an extra step, or the wrong hall**　The model sometimes copies the photos from the example. Print the plan and read it before the program acts.
+- **There is an extra step, or the wrong hall**　The model sometimes copies the photo step from the example. Print the plan and read it before the program acts.
 - **The plan is right, the findings are wrong**　The problem is in `do`, not in the model.
 - **The findings are right, but the draft leaves out the time**　This is common. On the next page, it checks the draft and rewrites it.
 
@@ -515,7 +515,7 @@ All optional.
     <tr><td><a href="https://github.com/crewAIInc/crewAI">CrewAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>To set up a researcher, a writer and a reviewer quickly.</td><td>MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" nowrap>Other styles</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>To have your program ask Claude Code to edit files.</td><td>MIT, plus Anthropic’s commercial terms</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" nowrap>Other styles</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>To have your program ask Claude Code to edit files. Set its permissions first.</td><td>MIT, plus Anthropic’s commercial terms</td></tr>
     <tr><td><a href="https://github.com/huggingface/smolagents">Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>To let the model work by writing code. Run it in isolation.</td><td>Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>To check the format of every field. You still check whether it is true.</td><td>MIT</td></tr>
     <tr><td><a href="https://github.com/google/adk-python">Google ADK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>If you use Gemini.</td><td>Apache-2.0</td></tr>

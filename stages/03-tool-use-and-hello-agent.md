@@ -50,7 +50,7 @@
 2. C3 的[練習 2](04-agent-frameworks.md#stage4-plan)和[練習 3](04-agent-frameworks.md#stage4-graph)　先列步驟，停下來等你同意。
 3. C4 的[練習 1](07-multi-agent-production.md#核心練習-1eval)和[練習 3](07-multi-agent-production.md#stage7-send)　出考題，斷電重跑也不會多做一次。
 
-跳過 C2 也沒關係，後面有現成的 `search.py` 可以複製。每站開頭的安裝指令還是要跑，也要先下載這兩個模型。
+跳過 C2 也沒關係，後面有現成的 `search.py` 可以複製。每站開頭的安裝指令還是要跑，也要先裝 <a href="https://ollama.com/download">Ollama</a>，下載這兩個模型。
 
 ```powershell
 ollama pull qwen2.5:3b

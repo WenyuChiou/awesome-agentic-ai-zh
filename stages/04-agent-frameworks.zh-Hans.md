@@ -507,7 +507,7 @@ python starter_anthropic.py y
     <tr><td><a href="https://github.com/crewAIInc/crewAI">CrewAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想快速排出“查、写、审”三个角色时看。</td><td>MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" nowrap>其他写法</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想让程序叫 Claude Code 改文件时看。</td><td>MIT，另有 Anthropic 商业条款</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" nowrap>其他写法</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想让程序叫 Claude Code 改文件时看，先设好权限。</td><td>MIT，另有商业条款</td></tr>
     <tr><td><a href="https://github.com/huggingface/smolagents">Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想让模型写程序来做事时看，要放在隔离环境里跑。</td><td>Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想检查每一格的格式时看。内容对不对，还是要自己核对。</td><td>MIT</td></tr>
     <tr><td><a href="https://github.com/google/adk-python">Google ADK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>平常用 Gemini 时看。</td><td>Apache-2.0</td></tr>

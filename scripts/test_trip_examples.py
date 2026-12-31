@@ -19,7 +19,7 @@ STATIONS = ("C1", "C2", "C3", "C4")
 FOLDERS = {"zh-TW": TRIP, "zh-Hans": TRIP / "zh-Hans", "en": TRIP / "en"}
 CJK = re.compile(r"[　-鿿＀-￯]")
 # What a reader makes while following the lessons. Git ignores these.
-MADE_BY_READERS = re.compile(r"(^|/)(my_[^/]*|__pycache__/.*|outbox\.txt|last\.json|progress\.\w+|record\.jsonl)$")
+MADE_BY_READERS = re.compile(r"(^|/)(my_[^/]*|__pycache__/.*|\.gradio/.*|outbox\.txt|last\.json|progress\.\w+|record\.jsonl)$")
 
 
 def _files(root: Path) -> list[str]:

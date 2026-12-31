@@ -260,7 +260,7 @@ If you can’t answer one of them, keep the permissions you have. After an assis
 
 ## 📖 Want to know more? These are all free
 
-Pick just one. For the paper, the abstract is enough.
+Pick one. For the paper, the abstract is enough.
 
 <table align="center">
 <thead><tr><th scope="col">You might wonder</th><th scope="col">Try this</th></tr></thead>
@@ -276,7 +276,7 @@ Pick just one. For the paper, the abstract is enough.
 <a id="b5-resources"></a>
 ## 🎯 Curated projects
 
-Start with five stars. Check the source and permissions first.
+Start with five stars. Before you install, check the source and permissions.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="CLI tools and learning resources">
 <table align="center">

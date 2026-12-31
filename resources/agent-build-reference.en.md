@@ -32,7 +32,7 @@ Start from your own situation. To finish C3, LangGraph is enough.
 |:---|:---|:---|
 | One tool loop is enough | No framework. Write it as in C1 | Easiest to follow and debug |
 | You need branches, saved progress and a person’s approval | **LangGraph** | You arrange every step, so control is clear |
-| You want a quick role draft | **CrewAI** | Agents, Tasks, and Crews are easy to start; Flows can also save progress and wait for a person |
+| You want to try roles quickly | **CrewAI** | Agents, Tasks, and Crews are easy to start; Flows can also save progress and wait for a person |
 | You use OpenAI and want assistants to hand work over | **OpenAI Agents SDK** | It has handoffs and tracing. For editing files in a folder, see Sandbox Agents |
 | You use .NET or Microsoft tools | **Microsoft Agent Framework** | Stable, with guides for moving from AutoGen and Semantic Kernel |
 
@@ -82,7 +82,7 @@ The stars are study advice, not GitHub stars. Before real use, check the version
     <tr><td><a href="https://github.com/strands-agents/harness-sdk">Strands Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>AWS / Bedrock teams, or those needing Python / TypeScript SDKs.</td><td>Maintained; Apache-2.0. The canonical repository moved from the old <code>sdk-python</code> to <code>harness-sdk</code>.</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Other styles</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You want your program to have Claude Code read and edit files and run commands.</td><td>Maintained. The code is MIT, and use is also under Anthropic’s commercial terms.</td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Other styles</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>You want your program to have Claude Code read and edit files and run commands.</td><td>MIT code; Anthropic’s commercial terms also apply. Set permissions first.</td></tr>
     <tr><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want to compare writing code with calling tools, or you already use Hugging Face.</td><td>Maintained; Apache-2.0. Model-generated code must run in isolation.</td></tr>
     <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>You want each field to have a type, and the format checked for you.</td><td>Maintained, MIT. If the city field only requires text, “Kaohsiung” passes schema validation even when you asked about Taipei. Check the content too.</td></tr>
     <tr><td><a href="https://github.com/letta-ai/letta-code">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want an assistant for long chats that remembers you the next day and keeps its character.</td><td>Active source in <code>letta-code</code>, Apache-2.0. The V1 API server is retired. See C2 for memory design.</td></tr>

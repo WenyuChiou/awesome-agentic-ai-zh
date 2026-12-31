@@ -408,7 +408,7 @@ For more users, the [full checklist on the reference page](../resources/agent-bu
 
 1. Pick the version you filled with your own data in C2 or C3.
 2. Write five questions first. At least one should not be covered by your data.
-3. Sit next to a friend and let them ask five questions. Only watch. Don’t help. Far away? Send them the [chat page](../examples/trip/C4/README.en.md#chat-page).
+3. Sit next to a friend and let them ask five questions. Only watch. Don’t help. Far away? Make them a [chat page](../examples/trip/C4/README.en.md#chat-page).
 4. When an answer is wrong, find the step in the record and add that question to your test.
 5. Keep going until old and new questions pass, then ask your friend to try again.
 

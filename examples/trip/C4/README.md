@@ -127,15 +127,19 @@ page.launch()
 - **用本機的模型。** 換成付費模型的話，朋友每問一題都算你的錢。
 - **`notices` 裡只放公開的資料。** 朋友問得到裡面寫的每一件事。
 
-把最後一行換成這樣。密碼自己想一組，不要用平常的密碼。
+把最後一行 `page.launch()` 換成這樣。程式每次都會產生新密碼，不用自己想。
 
 ```python
-page.launch(share=True, auth=("friend", "換成你的密碼"))
+import secrets
+
+password = secrets.token_hex(4)
+print("帳號 friend，密碼", password)
+page.launch(share=True, auth=("friend", password))
 ```
 
-再跑一次，會多印一個 `gradio.live` 結尾的網址。把網址、帳號 `friend` 和密碼傳給朋友，也請他每題都問完整。
+再跑一次，會多印密碼，還有一個 `gradio.live` 結尾的網址。把網址、帳號 `friend` 和密碼傳給朋友，也請他每題都問完整。
 
-電腦和終端機要開著，網址才打得開。重跑一次會換新網址，要再傳一次。問完就按 Ctrl+C 關掉。照 [Gradio 的說明](https://github.com/gradio-app/gradio/blob/main/guides/04_additional-features/07_sharing-your-app.md)，網址最久一週就會失效，朋友打的字會經過它的伺服器轉送，不會存下來。還是別請朋友輸入個資。
+電腦和終端機要開著，網址才打得開。重跑一次，網址和密碼都會換新，要再傳一次。問完就按 Ctrl+C 關掉。照 [Gradio 的說明](https://github.com/gradio-app/gradio/blob/main/guides/04_additional-features/07_sharing-your-app.md)，網址最久一週就會失效，朋友打的字會經過它的伺服器轉送，不會存下來。還是別請朋友輸入個資。
 
 ### ③ 他問倒你的那一題，加進考題
 
