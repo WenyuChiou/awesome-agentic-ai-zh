@@ -32,7 +32,7 @@ a { color: #315774 }
 <p class="fake">This shop isn’t real. No sign-in, and no money is taken.</p>
 <h2>Today’s groceries</h2>
 <div id="shelf"></div>
-<h2>Your basket</h2>
+<h2 id="basket-title" tabindex="-1">Your basket</h2>
 <div id="basket"></div>
 <label><input type="checkbox" id="bag" autocomplete="off" checked><span id="bag-text"></span></label>
 <label for="slot">Delivery <select id="slot" autocomplete="off"></select></label>
@@ -85,7 +85,8 @@ function draw() {
   $("basket").replaceChildren(...picked.map(({ name, price, i }) =>
     row(`${name} × ${count[i]}`, price * count[i], words.less, `${words.less} ${name}`, () => {
       count[i]--; log(`${words.removed} ${name}`); draw();
-      ($("basket").querySelector("button") || $("shelf").querySelector("button")).focus({ preventScroll: true });
+      const same = [...$("basket").querySelectorAll("button")].find(b => b.getAttribute("aria-label") === `${words.less} ${name}`);
+      (same || $("basket-title")).focus({ preventScroll: true });
     })));
   if (!picked.length) $("basket").textContent = words.empty;
   $("result").textContent = "";

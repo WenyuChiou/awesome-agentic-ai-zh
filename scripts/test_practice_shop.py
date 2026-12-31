@@ -38,7 +38,7 @@ def test_the_shop_is_plainly_fake_and_cannot_reach_the_network(locale):
 def test_every_language_runs_the_same_shop(locale):
     script = SHARED.search(shop(locale))[0].split("\n", 1)[1]
     assert script == SHARED.search(shop("zh-TW"))[0].split("\n", 1)[1]
-    for control in ("shelf", "basket", "bag", "slot", "pay", "log", "reset"):
+    for control in ("shelf", "basket", "basket-title", "bag", "slot", "pay", "log", "reset"):
         assert shop(locale).count(f'id="{control}"') == 1
     assert re.search(r'id="bag"[^>]* checked>', shop(locale))
 
