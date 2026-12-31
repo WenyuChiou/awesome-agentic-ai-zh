@@ -350,7 +350,7 @@ def send(friend):
 
 C3 的 `my_graph.py` 也一樣。剛送出就斷電，LangGraph 會把那一格整個重做，所以 `send` 也要認編號。
 
-寫好的版本在 `record.py` 和 `send_once.py`。想跑 `send_once.py`，先刪掉你剛才的 `outbox.txt`；再跑時連 `progress.json` 一起刪。
+寫好的版本在 `record.py` 和 `send_once.py`。想跑 `send_once.py`，先刪掉你剛才的 `outbox.txt`。想從頭再來，連 `progress.json` 一起刪。
 
 <details markdown="1">
 <summary>跟寫的不一樣？先看這幾種</summary>

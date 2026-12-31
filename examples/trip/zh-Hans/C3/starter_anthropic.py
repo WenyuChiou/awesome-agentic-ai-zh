@@ -31,4 +31,4 @@ def make_ask(client):
 if __name__ == "__main__":
     import anthropic
 
-    main(make_ask(anthropic.Anthropic()))
+    main(make_ask(anthropic.Anthropic()))  # 自我验证在 starter.py 的 main() 最后，两个版本共用

@@ -31,4 +31,4 @@ def make_answer(client):
 if __name__ == "__main__":
     import anthropic
 
-    main(make_answer(anthropic.Anthropic()))
+    main(make_answer(anthropic.Anthropic()))  # The self-check is at the end of main() in starter.py. Both versions use it

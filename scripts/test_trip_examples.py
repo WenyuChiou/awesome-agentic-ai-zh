@@ -209,7 +209,8 @@ def test_the_demo_only_promises_what_it_saved(locale: str) -> None:
         assert shown[-1].endswith("[]") == (answer == "n")
         return shown[-2]
 
-    assert last_reply("n") != last_reply("y")
+    promise = {"zh-TW": "下次", "zh-Hans": "下次", "en": "next time"}[locale]
+    assert promise in last_reply("y") and promise not in last_reply("n")
 
 
 @pytest.mark.parametrize("locale", FOLDERS)
@@ -218,13 +219,15 @@ def test_every_script_can_print_on_an_old_windows_screen(locale: str) -> None:
     scripts = {path.stem: path.read_text(encoding="utf-8") for path in FOLDERS[locale].glob("C*/*.py") if path.stem in {"search", "plan", "memory"}}
 
     def ready(source: str) -> bool:
-        imported = {node.module for node in ast.parse(source).body if isinstance(node, ast.ImportFrom)}
-        return "sys.stdout.reconfigure(" in source or any(ready(scripts[name]) for name in imported & scripts.keys())
+        tree = ast.parse(source)
+        imported = {node.module for node in tree.body if isinstance(node, ast.ImportFrom)}
+        guarded = any(isinstance(node, ast.Call) and ast.unparse(node.func) == "sys.stdout.reconfigure" for node in ast.walk(tree))
+        return guarded or any(ready(scripts[name]) for name in imported & scripts.keys())
 
     for station in STATIONS:
         folder = {path.stem: path.read_text(encoding="utf-8") for path in (FOLDERS[locale] / station).glob("*.py")}
         for name, source in folder.items():
-            if name.startswith("test") or name == "by_hand":
+            if name.startswith(("test", "my_")) or name == "by_hand":
                 continue
             through = [folder[other] for other in ("starter", "loop") if re.search(rf"^(from|import) {other}\b", source, re.M)]
             assert any(map(ready, [source, *through])), f"{station}/{name}.py"
