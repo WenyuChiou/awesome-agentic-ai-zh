@@ -471,9 +471,9 @@ print("policy checks passed")
 <a id="-常用工具推荐按用途分类"></a>
 <a id="-精选项目模板--sdk--工具合集"></a>
 
-<a id="-21-项完整学习资源与限制"></a>
+<a id="-22-项完整学习资源与限制"></a>
 
-## 📚 22 项完整学习资源与限制
+## 📚 21 项完整学习资源与限制
 
 <table align="center">
 <thead>
@@ -487,12 +487,11 @@ print("policy checks passed")
 <tr><td><a href="https://support.google.com/chrome/answer/16283624">Google Chrome Help：Gemini in Chrome</a></td><td>查自己的账号能不能用。</td><td>分批开放，依平台与地区而异。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">运行工具与框架</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>读官方的电脑操作示例。</td><td>先查容器能用的账号和网络。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">运行工具与框架</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>读官方的电脑操作示例。</td><td>先查容器能用的账号和网络。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/browser-use/browser-use">browser-use</a></td><td>让助手一步步完成网页任务。</td><td>同时跑多个浏览器时要自己管理资源与权限。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/microsoft/playwright-mcp">playwright-mcp</a></td><td>把浏览器工具接入助手。</td><td>另外限制网站、操作和数据。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/cortex-docs/cortex">cortex</a></td><td>把 API 说明文档转成助手能调用的 MCP 工具。</td><td>gRPC 只能读规格，不能调用。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/trycua/cua">cua</a></td><td>研究不同系统上的桌面操作。</td><td>依说明和版本记录确认支持的环境。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/bytedance/UI-TARS-desktop">UI-TARS-desktop</a></td><td>参考早期桌面助手的设计。</td><td>已归档。试运行时请用隔离的测试环境。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">沙箱与运行环境</th><td><a href="https://github.com/e2b-dev/E2B">E2B</a></td><td>在远程服务器上运行程序。</td><td>项目采用 Apache-2.0 许可，托管服务另有费用和规则。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>

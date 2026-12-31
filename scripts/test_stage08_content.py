@@ -95,7 +95,6 @@ RESOURCE_PAIRS = (
     ("https://github.com/microsoft/playwright-mcp", "⭐⭐⭐⭐⭐"),
     ("https://github.com/cortex-docs/cortex", "⭐⭐⭐"),
     ("https://github.com/trycua/cua", "⭐⭐⭐⭐"),
-    ("https://github.com/bytedance/UI-TARS-desktop", "⭐⭐⭐⭐"),
     ("https://github.com/e2b-dev/E2B", "⭐⭐⭐⭐⭐"),
     ("https://github.com/cloudflare/sandbox-sdk", "⭐⭐⭐⭐"),
     ("https://modal.com/docs/guide/sandboxes", "⭐⭐⭐⭐"),
@@ -109,14 +108,14 @@ RESOURCE_PAIRS = (
     ("https://www.perplexity.ai/hub/blog/browsesafe", "⭐⭐⭐"),
 )
 RESOURCE_HEADINGS = {
-    "zh-TW": "## 📚 22 筆完整學習資源與限制",
-    "en": "## 📚 22 complete learning resources and limits",
-    "zh-Hans": "## 📚 22 项完整学习资源与限制",
+    "zh-TW": "## 📚 21 筆完整學習資源與限制",
+    "en": "## 📚 21 complete learning resources and limits",
+    "zh-Hans": "## 📚 21 项完整学习资源与限制",
 }
 LEGACY_RESOURCE_ANCHORS = {
-    "zh-TW": "-21-筆完整學習資源與限制",
-    "en": "-21-complete-learning-resources-and-limits",
-    "zh-Hans": "-21-项完整学习资源与限制",
+    "zh-TW": "-22-筆完整學習資源與限制",
+    "en": "-22-complete-learning-resources-and-limits",
+    "zh-Hans": "-22-项完整学习资源与限制",
 }
 RESOURCE_DATE_SCOPES = {
     "zh-TW": ("官方文件、研究與 GitHub 專案資料", "本專案的教學推薦度"),
@@ -420,7 +419,7 @@ def test_resources_keep_ordered_urls_ratings_and_real_rowgroups() -> None:
         assert _detail_depth_at(text, len(text)) == 0
         groups = re.findall(r"<tbody>(.*?)</tbody>", table, flags=re.DOTALL)
         assert len(groups) == 5
-        for group, rows in zip(groups, (5, 6, 4, 5, 2)):
+        for group, rows in zip(groups, (5, 5, 4, 5, 2)):
             assert len(re.findall(r"<tr>", group)) == rows
             assert f'scope="rowgroup" rowspan="{rows}"' in group
         pairs = re.findall(

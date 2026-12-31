@@ -474,9 +474,9 @@ Two “Register now” buttons? [Locate](https://playwright.dev/python/docs/loca
 <a id="-recommended-tools-by-use-case"></a>
 <a id="-featured-projects-templates--sdks--tool-collections"></a>
 
-<a id="-21-complete-learning-resources-and-limits"></a>
+<a id="-22-complete-learning-resources-and-limits"></a>
 
-## 📚 22 complete learning resources and limits
+## 📚 21 complete learning resources and limits
 
 <table align="center">
 <thead>
@@ -490,12 +490,11 @@ Two “Register now” buttons? [Locate](https://playwright.dev/python/docs/loca
 <tr><td><a href="https://support.google.com/chrome/answer/16283624">Google Chrome Help: Gemini in Chrome</a></td><td>Check account eligibility.</td><td>Gradual rollout varies by platform and region.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Executor / framework</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>Study the official desktop demo.</td><td>Check account access and networking.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Executor / framework</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>Study the official desktop demo.</td><td>Check account access and networking.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/browser-use/browser-use">browser-use</a></td><td>Complete a web task step by step.</td><td>Manage browser resources and permissions.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/microsoft/playwright-mcp">playwright-mcp</a></td><td>Connect a browser to an assistant.</td><td>Restrict sites, actions and data.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/cortex-docs/cortex">cortex</a></td><td>Turn an API description into MCP tools an assistant can call.</td><td>For gRPC, it can read the spec but not call it.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/trycua/cua">cua</a></td><td>Study desktop controls across platforms.</td><td>Check which environments it supports.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/bytedance/UI-TARS-desktop">UI-TARS-desktop</a></td><td>See early desktop assistants.</td><td>Archived. Test it in isolation.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Sandbox / runtime</th><td><a href="https://github.com/e2b-dev/E2B">E2B</a></td><td>Run code remotely.</td><td>Apache-2.0 project. Hosting has separate fees and policies.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>

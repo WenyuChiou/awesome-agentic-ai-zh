@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "verified_at": "2026-12-31T09:52:32Z",
-  "repository_count": 282,
+  "repository_count": 281,
   "repositories": {
     "01-ai/yi": {
       "requested": "01-ai/Yi",
@@ -1101,31 +1101,6 @@
         "resources/mcp-skills-catalog.en.md",
         "resources/mcp-skills-catalog.md",
         "resources/mcp-skills-catalog.zh-Hans.md"
-      ]
-    },
-    "bytedance/ui-tars-desktop": {
-      "requested": "bytedance/UI-TARS-desktop",
-      "state": "verified",
-      "checked_at": "2026-12-31T09:52:32Z",
-      "api_status": 200,
-      "canonical": "bytedance/UI-TARS-desktop",
-      "html_url": "https://github.com/bytedance/UI-TARS-desktop",
-      "redirected": false,
-      "archived": true,
-      "disabled": false,
-      "visibility": "public",
-      "default_branch": "main",
-      "license": "Apache-2.0",
-      "pushed_at": "2026-10-09T01:29:53Z",
-      "latest_release": {
-        "tag": "v0.3.1",
-        "published_at": "2026-10-08T21:14:26Z"
-      },
-      "reference_count": 3,
-      "sources": [
-        "stages/08-agent-interfaces.en.md",
-        "stages/08-agent-interfaces.md",
-        "stages/08-agent-interfaces.zh-Hans.md"
       ]
     },
     "cft0808/edict": {

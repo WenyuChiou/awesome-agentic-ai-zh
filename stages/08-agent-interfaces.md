@@ -468,9 +468,9 @@ print("policy checks passed")
 <a id="-常用工具推薦按用途分類"></a>
 <a id="-精選-projects範本--sdk--工具-collection"></a>
 
-<a id="-21-筆完整學習資源與限制"></a>
+<a id="-22-筆完整學習資源與限制"></a>
 
-## 📚 22 筆完整學習資源與限制
+## 📚 21 筆完整學習資源與限制
 
 <table align="center">
 <thead>
@@ -484,12 +484,11 @@ print("policy checks passed")
 <tr><td><a href="https://support.google.com/chrome/answer/16283624">Google Chrome Help：Gemini in Chrome</a></td><td>查自己的帳戶能不能用。</td><td>分批開放，依平台與地區而異。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">執行工具與框架</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>讀官方的電腦操作範例。</td><td>先查容器能用的帳號和網路。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">執行工具與框架</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>讀官方的電腦操作範例。</td><td>先查容器能用的帳號和網路。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/browser-use/browser-use">browser-use</a></td><td>讓助手一步步完成網頁任務。</td><td>同時跑多個瀏覽器時要自己管理資源與權限。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/microsoft/playwright-mcp">playwright-mcp</a></td><td>把瀏覽器工具接給助手。</td><td>另外限制網站、操作和資料。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/cortex-docs/cortex">cortex</a></td><td>把 API 說明文件轉成助手能呼叫的 MCP 工具。</td><td>gRPC 只能讀規格，不能呼叫。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/trycua/cua">cua</a></td><td>研究不同系統上的桌面操作。</td><td>依說明和版本紀錄確認支援的環境。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/bytedance/UI-TARS-desktop">UI-TARS-desktop</a></td><td>參考早期桌面助手的設計。</td><td>已封存。試跑時請用隔離的測試環境。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">沙箱與執行環境</th><td><a href="https://github.com/e2b-dev/E2B">E2B</a></td><td>在遠端執行程式。</td><td>專案採 Apache-2.0，代管服務另有費用和規則。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>

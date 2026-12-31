@@ -316,8 +316,8 @@ terminology, Track A／B depth, security cases, and future interfaces. The four 
 cards are alternatives chosen by task need; the test rejects wording that turns them into a ladder.
 
 `scripts/test_stage08_content.py` locks the three locales to the same eight terms, nine closed
-disclosures, 22 visible resource URL/rating pairs, scoped content-check dates, the Cortex typed-MCP
-description and gRPC schema-only limitation, five accessible rowgroups (`5／6／4／5／2`), one matching
+disclosures, 21 visible resource URL/rating pairs, scoped content-check dates, the Cortex typed-MCP
+description and gRPC schema-only limitation, five accessible rowgroups (`5／5／4／5／2`), one matching
 freshness marker, all legacy H2／H3 anchors, safe `example.com` exercises, current tool and license
 facts, and identical official-source order. It rejects the old Computer Use preview contract,
 unsupported model rankings, volatile GitHub stars, fixed line/startup claims, blanket Gemini
