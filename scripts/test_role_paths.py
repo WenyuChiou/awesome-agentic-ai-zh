@@ -2333,7 +2333,7 @@ def test_track_role_and_capstone_prompts_fit_a_phone(suffix: str) -> None:
     for role in ("researcher", "developer", "student", "teacher", "knowledge-worker"):
         path = ROOT / f"branches/for-{role}{suffix}.md"
         visible = _without_details(path.read_text(encoding="utf-8"))
-        sections = re.findall(r"^## (?:🛠|🌱).*?(?=^## )", visible, re.DOTALL | re.MULTILINE)
+        sections = re.findall(r"^## (?:🛠|🌱|📋).*?(?=^## )", visible, re.DOTALL | re.MULTILINE)
         blocks = re.findall(r"```text\n(.*?)\n```", "\n".join(sections), re.DOTALL)
         assert len(blocks) >= {"student": 5, "knowledge-worker": 2}.get(role, 1), path
         exercises.extend(blocks)

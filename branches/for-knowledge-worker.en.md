@@ -102,7 +102,7 @@ to email all customers.
 **Check the draft yourself (Human Review).** Friday applies to the page. Lin’s deadline is “unknown.” The notes don’t say who publishes the page, so that owner is “unknown” too. The support lead checks the template by September 3. No one has decided whether to send the email. Before sharing, check recipients and sensitive details.
 
 <a id="second-exercise"></a>
-## 🛠 Second exercise: read a table
+## 📋 Second exercise: read a table
 Your manager asks, “Which of these three months sold best?” The table is made up, so connect no accounts. Guess first.
 
 ```text
