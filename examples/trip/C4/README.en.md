@@ -128,7 +128,7 @@ To stop it, press Ctrl+C in the terminal.
 <details markdown="1">
 <summary>Want to compare the cloud version (Anthropic)?</summary>
 
-Set aside `$0.002` per question, or `$0.04` for twenty. First set `ANTHROPIC_API_KEY` as in the [key setup example](../../README.en.md#cloud-key), and start Ollama too.
+Set aside `$0.002` per question, or `$0.04` for twenty. First set `ANTHROPIC_API_KEY` as in the [key setup example](../../README.en.md#cloud-key), and start Ollama too. It uses the notices and rules that came with the exercise, so run it in the original `C4` folder.
 
 ```powershell
 python web.py cloud

@@ -126,7 +126,7 @@ page.launch()
 <details markdown="1">
 <summary>想比比看雲端版（Anthropic）的回答？</summary>
 
-每問一題先預留 `$0.002`，試二十題就是 `$0.04`。先照[金鑰設定範例](../../README.md#cloud-key)設好 `ANTHROPIC_API_KEY`，Ollama 也要打開。
+每問一題先預留 `$0.002`，試二十題就是 `$0.04`。先照[金鑰設定範例](../../README.md#cloud-key)設好 `ANTHROPIC_API_KEY`，Ollama 也要打開。這裡用練習包附的公告和規則，要在原本的 `C4` 資料夾裡跑。
 
 ```powershell
 python web.py cloud
