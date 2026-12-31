@@ -59,7 +59,7 @@
 <a id="共用基础stage-02"></a>**要花多久？** 每周学 5–8 小时，**路线 A 约 2 周、B 约 8–10 周、C 约 16–22 周**，包含共用基础、阅读，以及换成自己的例子再做一次。各章写的分钟数，只算跟着做一遍。
 
 ### 共用基础：Stage 0–3
-[试试报销餐费](stages/00-foundations.zh-Hans.md#expense-practice)　用三笔餐费，算出花了多少、能报销多少。
+[试试报销餐费](stages/00-foundations.zh-Hans.md#expense-practice)　用三笔餐费，请助手分别算出花了多少、能报销多少。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="共用基础各章">
 <table align="center">
