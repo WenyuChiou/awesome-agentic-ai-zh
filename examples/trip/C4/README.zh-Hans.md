@@ -67,7 +67,7 @@ python starter_anthropic.py
 
 朋友不会开终端，也没有你的程序。把翻公告的助手放进一个聊天网页，他用手机打字就能问。
 
-这一题用 [Gradio](https://github.com/gradio-app/gradio)，免费，写几行 Python 就有网页。做起来约 30 分钟。先做完[练习 1](../../../stages/07-multi-agent-production.zh-Hans.md#核心练习-1eval)，文件夹里要有 `my_search.py` 和 `notices`。
+这一题用 [Gradio](https://github.com/gradio-app/gradio)，免费，写几行 Python 就有网页。用本地模型，API 费用是 `$0`。做起来约 30 分钟。先做完[练习 1](../../../stages/07-multi-agent-production.zh-Hans.md#核心练习-1eval)，文件夹里要有 `my_search.py` 和 `notices`。
 
 练习 1 的 ④ 多加了一句规则。把那一句搬到 `my_search.py` 的 `RULES` 最后面，`my_exam.py` 最后一行改回 `exam(RULES)`。考官和聊天网页就会用同一份规则。
 
@@ -122,6 +122,19 @@ page.launch()
 - **`analytics_enabled=False`**　不把使用统计传回给 Gradio。
 
 想停下来，在终端按 Ctrl+C。
+
+<details markdown="1">
+<summary>想比比看云端版（Anthropic）的回答？</summary>
+
+每问一题先预留 `$0.002`，试二十题就是 `$0.04`。先照[密钥设置示例](../../README.zh-Hans.md#cloud-key)设好 `ANTHROPIC_API_KEY`，Ollama 也要打开。
+
+```powershell
+python web.py cloud
+```
+
+这一版只在自己的电脑开。朋友问的每一题都会算你的钱，所以程序不让它开对外网址。问题和找到的公告会送到 Anthropic，别放不能外流的数据。
+
+</details>
 
 ### ② 给朋友一个网址
 

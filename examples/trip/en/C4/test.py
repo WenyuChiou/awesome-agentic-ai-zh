@@ -115,6 +115,15 @@ def test_the_chat_page_answers_from_the_notices_and_shows_where():
     assert seen == [(starter.RULES, pages(CASES[0]["question"]), CASES[0]["question"])]
 
 
+def test_the_paid_model_never_gets_a_public_link():
+    assert web.pick_answer(["web.py", "share"]) is starter.answer
+    try:
+        web.pick_answer(["web.py", "cloud", "share"])
+    except SystemExit:
+        return
+    raise AssertionError("a paid model must not be opened to other people")
+
+
 if __name__ == "__main__":
     for name, test in list(globals().items()):
         if name.startswith("test_"):

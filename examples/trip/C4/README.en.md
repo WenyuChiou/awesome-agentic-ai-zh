@@ -69,7 +69,7 @@ The questions and the pieces it finds go to Anthropic. Don’t put anything priv
 
 Your friends don’t use a terminal, and they don’t have your files. Put the notice assistant on a chat page, and they can ask it from a phone.
 
-This uses [Gradio](https://github.com/gradio-app/gradio). It’s free, and a few lines of Python make a web page. Allow about 30 minutes. Finish [Exercise 1](../../../stages/07-multi-agent-production.en.md#core-exercise-1-eval) first, so the folder has `my_search.py` and `notices`.
+This uses [Gradio](https://github.com/gradio-app/gradio). It’s free, and a few lines of Python make a web page. The model runs on your computer, so the API cost is `$0`. Allow about 30 minutes. Finish [Exercise 1](../../../stages/07-multi-agent-production.en.md#core-exercise-1-eval) first, so the folder has `my_search.py` and `notices`.
 
 Step ④ of Exercise 1 added one sentence to the rules. Move it to the end of `RULES` in `my_search.py`, and change the last line of `my_exam.py` back to `exam(RULES)`. The test and the chat page then use the same rules.
 
@@ -124,6 +124,19 @@ Start Ollama and run `python my_web.py`. In a browser, open the address it print
 - **`analytics_enabled=False`** Sends no usage statistics back to Gradio.
 
 To stop it, press Ctrl+C in the terminal.
+
+<details markdown="1">
+<summary>Want to compare the cloud version (Anthropic)?</summary>
+
+Set aside `$0.002` per question, or `$0.04` for twenty. First set `ANTHROPIC_API_KEY` as in the [key setup example](../../README.en.md#cloud-key), and start Ollama too.
+
+```powershell
+python web.py cloud
+```
+
+This version runs on your own computer only. You would pay for every question a friend asks, so the program won’t open a public link for it. Your question and the notices it finds go to Anthropic. Leave out anything private.
+
+</details>
 
 ### ② Give a friend the link
 
