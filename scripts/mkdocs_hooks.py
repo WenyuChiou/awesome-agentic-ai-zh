@@ -92,6 +92,7 @@ _PAGE_TITLE_ICONS = {
     "stages/07-multi-agent-production": "launch",
     "stages/07.5-advanced-agentic-concepts": "reading",
     "stages/08-agent-interfaces": "interface",
+    "tracks/personal/A1-read-messages": "everyday-users",
     "tracks/cli/A1-cli-intro": "knowledge-worker",
     "tracks/cli/code-and-test": "terminal",
     "tracks/cli/A2-cli-workflow": "reading",
@@ -1196,6 +1197,7 @@ def on_page_content(html: str, *, page, config, files) -> str:
                 flags=re.S,
             )
         if stem in {
+            "tracks/personal/A1-read-messages",
             "tracks/cli/A1-cli-intro",
             "tracks/cli/A2-cli-workflow",
             "stages/05-claude-code-ecosystem",
@@ -1211,7 +1213,7 @@ def on_page_content(html: str, *, page, config, files) -> str:
             # These links name an <a name>, and instant navigation looks for an id. Let the
             # browser follow them; sections.js opens the closed details around the target.
             html = re.sub(r'<a href="(#user-content-[^"]+)">', r'<a href="\1" target="_self">', html)
-        if stem.startswith(("stages/", "tracks/cli/")):
+        if stem.startswith(("stages/", "tracks/")):
             # The station comes first: "Stage 2", "B4", "Shared by B and C", "Optional".
             # Leave headings with inline markup alone. Material owns their permalink.
             html = re.sub(
@@ -1487,8 +1489,8 @@ def on_page_context(context, *, page, config, nav):
             page.content = fold_sections(
                 page.content, locale=_locale_for_page(src, page.url), foundation=bool(_FOUNDATION_PAGE.match(src)),
                 trip=bool(_TRIP_PAGE.match(src)),
-                # A1–A4 follow one email. Folding A3's subheadings hides the reusable instructions.
-                continuous=_strip_locale_suffix(src)[0] == "branches/for-everyday-users",
+                # Track A keeps one conversation going, so a folded exercise would hide the next message to send.
+                continuous=src.startswith(("branches/for-everyday-users.", "tracks/personal/")),
             )
         except ValueError as error:
             # The line number counts lines of the built page, so name the source file.

@@ -115,6 +115,16 @@
    "checks": "自己数 → 写成 Skill → 换了数据也核对 → 另一个助手查 → 改完自动查 → 每版重跑"
   }
  },
+ "week-roadmap": {
+  "zh-TW": {"title": "下週的事，一步一步交給助手", "sub": "四站都是同一個禮拜的事，一站多交一件", "steps": [["A1", "整理訊息", "排成清單<br>不確定就標"], ["A2", "看行事曆", "找出撞期<br>用完能收回"], ["A3", "記住做法", "存成 Skill<br>換一週也能用"], ["A4", "時間到就做", "每週日整理<br>送出前問你"]], "checkTitle": "每過一站，你就少做一件事", "checks": "不用自己抄日期 → 不用自己對行程 → 不用每週重講 → 不用記得要做"},
+  "en": {"title": "Hand over next week, one step at a time", "sub": "The same week. You hand over a little more at each station", "steps": [["A1", "Sort it out", "One clear list,<br>gaps marked"], ["A2", "See your calendar", "Find clashes,<br>then disconnect"], ["A3", "Keep the method", "Save a Skill,<br>use it next week"], ["A4", "Run on time", "Every Sunday,<br>asks you first"]], "checkTitle": "Each station takes one job off your hands", "checks": "No copying dates → No checking clashes → No repeating yourself → No remembering"},
+  "zh-Hans": {"title": "下周的事，一步一步交给助手", "sub": "四站都是同一周的事，一站多交一件", "steps": [["A1", "整理消息", "排成清单<br>不确定就标"], ["A2", "看日历", "找出撞期<br>用完能收回"], ["A3", "记住做法", "存成 Skill<br>换一周也能用"], ["A4", "时间到就做", "每周日整理<br>发送前问你"]], "checkTitle": "每过一站，你就少做一件事", "checks": "不用自己抄日期 → 不用自己对行程 → 不用每周重讲 → 不用记得要做"}
+ },
+ "week-unseen": {
+  "zh-TW": {"title": "週五早上有空嗎？它其實不知道", "sub": "助手只看得到你貼上的東西", "seen": "看得到", "unseen": "看不到", "messages": [["牙醫", "兩個時間"], ["老師", "四點要接"], ["電費", "繳費期限"], ["小雨", "約吃飯"], ["媽媽", "買牛奶"]], "missing": [["你的行事曆", "週五早上<br>要不要開會"], ["你的安排", "週四下午<br>能不能找人接"], ["洗牙要多久", "四點前<br>來得及到學校嗎"]]},
+  "en": {"title": "Free on Friday morning? It cannot know", "sub": "The assistant only sees what you paste", "seen": "It sees", "unseen": "It can't see", "messages": [["Dentist", "Two times"], ["Teacher", "Pick up at 4"], ["Power bill", "Due date"], ["Rain", "Dinner"], ["Mom", "Buy milk"]], "missing": [["Your calendar", "A meeting on<br>Friday morning?"], ["Your plans", "Can someone else<br>pick up on Thursday?"], ["How long it takes", "Done in time to<br>reach school by 4?"]]},
+  "zh-Hans": {"title": "周五早上有空吗？它其实不知道", "sub": "助手只看得到你贴上的东西", "seen": "看得到", "unseen": "看不到", "messages": [["牙医", "两个时间"], ["老师", "四点要接"], ["电费", "缴费期限"], ["小雨", "约吃饭"], ["妈妈", "买牛奶"]], "missing": [["你的日历", "周五早上<br>要不要开会"], ["你的安排", "周四下午<br>能不能找人接"], ["洗牙要多久", "四点前<br>来得及到学校吗"]]}
+ },
  "dinner-tools": {
   "zh-TW": {
    "title": "要接工具？先看它是哪一種",

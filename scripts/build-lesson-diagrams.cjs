@@ -97,7 +97,7 @@ function stations(b, t, icons) {
     const x = 96 + step * i, tone = tones[i];
     if (i) b.line(`M${x - step + 57.6} 232h${step - 126.6}`, tone, { width: 3 });
     b.station(x, 232, icons[i], tone, { size: 104 });
-    b.pill(x, 180, n, tone, { w: /^[BC]\d/.test(n) ? 46 : /C/.test(n) ? 74 : 60 });
+    b.pill(x, 180, n, tone, { w: /^[ABC]\d/.test(n) ? 46 : /C/.test(n) ? 74 : 60 });
     b.label(x, 298, Math.min(step - 4.6, 184), label, note, tone, { size: 23.5, small: 19.5 });
   });
   b.lane(34, 428, 977, 128, "sage");
@@ -111,6 +111,15 @@ const layouts = {
   "dinner-roadmap": (b, t) => stations(b, t, ["edit", "rules", "integrate", "branches", "workflow", "package"]),
   // One trip helper all the way. Each stop fixes the trouble the last one left.
   "trip-roadmap": (b, t) => stations(b, t, ["weather", "magnifier", "workflow", "check", "package"]),
+  // One weekly list all the way. Each stop leaves you with one thing less to do.
+  "week-roadmap": (b, t) => stations(b, t, ["envelope", "calendar", "reading", "timer"]),
+  // What you pasted on top. Below, what the assistant would need and never saw.
+  "week-unseen": (b, t) => {
+    paper(b);
+    lanes(b, [t.seen, "robot", "sage"], [t.unseen, "ask", "rose"]);
+    ["tooth", "teacher-person", "bolt", "pot", "milk"].forEach((a, i) => { const x = 238 + 174 * i; b.station(x, UP, a, "sage"); b.label(x, UP + 53, 172, ...t.messages[i], "sage", { size: 24, small: 20 }); });
+    ["calendar", "you", "timer"].forEach((a, i) => { const x = 286 + 298 * i; b.station(x, LOW, a, "rose", { dash: true }); b.label(x, LOW + 53, 280, ...t.missing[i], "rose", { size: 24, small: 20 }); });
+  },
   "trip-plan-flow": (b, t) => {
     // Five stops with one step that repeats, then what the graph calls each part.
     paper(b);

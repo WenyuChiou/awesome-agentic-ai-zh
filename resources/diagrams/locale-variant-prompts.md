@@ -25,6 +25,8 @@ node scripts/build-lesson-diagrams.cjs
 | `model-lifecycle-to-agent` | Stage 1、模型訓練指南 | 模型怎麼學會，又怎麼幫你做事 |
 | `prompt-engineering-map` | Stage 2 | 交代哪四件事，再怎麼一次改一處 |
 | `dinner-workflow` | A4 | 約一次聚餐，助手做哪幾步，你決定哪一步 |
+| `week-roadmap` | A1 | 同一個下週，從 A1 到 A4 每一站多交一件事 |
+| `week-unseen` | A1 | 助手看得到哪些訊息，看不到你的什麼 |
 | `dinner-roadmap` | B1 | 同一個約飯網頁，從 B1 到 B5 每一站多了什麼 |
 | `dinner-tools` | B3 | 哪些工具拿資料，哪些工具會動手 |
 | `dinner-flow` | B4 | 約一次飯分幾步，哪些事停下來問你 |
