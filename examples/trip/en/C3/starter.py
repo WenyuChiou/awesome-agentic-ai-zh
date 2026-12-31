@@ -93,7 +93,7 @@ def run(app, question=QUESTION, reply=None):
         state = app.invoke({"question": question}, trip)
         if state["plan"]:  # an empty plan has no draft
             print(f"Draft: {state['draft']}")
-            print("Waiting for you. To send it, run python starter.py y. If not, use n.")
+            print("Stopped here, waiting for you")
         return state
     if not waiting:
         print("No draft is waiting. Run python starter.py first")
@@ -113,6 +113,7 @@ def main(ask=plan.ask):
     if state and reply is None:
         assert len(state["notes"]) == len(state["plan"]) > 0, "The plan is empty, or a step is not done. Try again"
         assert not state["sent"], "You have not answered yet, so nothing should be sent"
+        print("To send it, run python starter.py y. If not, use n")
 
 
 if __name__ == "__main__":

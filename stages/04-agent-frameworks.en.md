@@ -28,8 +28,9 @@ Done 3  Sunday: rain is unlikely,
   10% chance
 Draft: Let's go stargazing at
   Starlight Hall on Sunday...
-Waiting for you. To send it, run
-  python starter.py y. If not, use n.
+Stopped here, waiting for you
+To send it, run python starter.py y.
+  If not, use n
 ```
 
 Write it by hand first, then switch to LangGraph to see what it saves you. You can [start right away](#stage4-practice).
@@ -164,7 +165,7 @@ If you did not keep it, use `cp ../C2/search.py my_search.py` for the first line
 
 Add `my_plan.py`, and run `python my_plan.py` after each step.
 
-You do not need `my_agent.py` this time. The steps are listed up front, so the model does not have to pick tools along the way. Keep it. Both ways are common.
+You do not need `my_agent.py` this time, and saving preferences can wait too. The steps are listed up front, so the model does not have to pick tools along the way. Keep both: use `my_agent.py` to ask whatever comes to mind, and this one when the steps are fixed and something gets sent at the end.
 
 **① Ask the model for steps only.**
 
@@ -276,20 +277,16 @@ Stuck? Compare with `plan.py`. It has a few extra parameters so the tests can sw
 
 Exercise 2 has a problem. If you close the window while it waits for your answer, everything it found and wrote is gone.
 
-You could save progress yourself, but you would write it again for every workflow. A **framework** has done this already. Here you use LangGraph.
+You could save progress yourself, but you would write it again for every workflow. A **framework** has done this already. Here you use LangGraph, which is free and widely used.
 
 Add `my_graph.py`.
 
-**① The state and four nodes.** They reuse what you wrote in exercise 2.
+**① Connect the steps first.** They reuse what you wrote in exercise 2.
 
 ```python
-import sqlite3
-import sys
 from typing import TypedDict
 
-from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
-from langgraph.types import Command, interrupt
 
 from my_plan import QUESTION, do, make_plan, send, write
 
@@ -313,24 +310,11 @@ def work_node(state):
 
 
 def write_node(state):
-    return {"draft": write(state["notes"])}
+    draft = write(state["notes"])
+    print("Draft:", draft)
+    return {"draft": draft}
 
 
-def approve_node(state):
-    if interrupt("Send it?") == "y":
-        send(state["draft"])
-        print("Sent, saved in outbox.txt")
-    else:
-        print("OK, not sent")
-```
-
-- **`State`**　Names the three things to remember.
-- **Each `_node`**　Reads the state, does one thing, and returns what changed.
-- **`interrupt`**　Stops here and waits for you. This is human-in-the-loop. Your `y` or `n` is the value it gets later.
-
-**② Connect them and save progress.** Add this after ①.
-
-```python
 def where_next(state):
     return "work" if len(state["notes"]) < len(state["plan"]) else "write"
 
@@ -339,10 +323,41 @@ graph = StateGraph(State)
 graph.add_node("plan", plan_node)
 graph.add_node("work", work_node)
 graph.add_node("write", write_node)
-graph.add_node("approve", approve_node)
 graph.add_edge(START, "plan")
 graph.add_conditional_edges("plan", where_next, ["work", "write"])
 graph.add_conditional_edges("work", where_next, ["work", "write"])
+
+graph.add_edge("write", END)
+app = graph.compile()
+app.invoke({"notes": []})
+```
+
+- **`State`**　Names the three things to remember.
+- **Each `_node`**　Reads the state, does one thing, and returns what changed.
+- **`add_edge`**　After this node, always go to that one.
+- **`add_conditional_edges`**　Asks `where_next` first. If steps remain, it does another. If not, it writes the draft.
+
+Run `python my_graph.py`. It looks like exercise 2, but it does not ask you anything yet.
+
+**② Save progress, and make it stop and ask.** Delete the last three lines, starting at `graph.add_edge("write", END)`, and put this in their place.
+
+```python
+import sqlite3
+import sys
+
+from langgraph.checkpoint.sqlite import SqliteSaver
+from langgraph.types import Command, interrupt
+
+
+def approve_node(state):
+    if interrupt("Send it?") == "y":
+        send(state["draft"])
+        print("Sent, saved in outbox.txt")
+    else:
+        print("OK, not sent")
+
+
+graph.add_node("approve", approve_node)
 graph.add_edge("write", "approve")
 graph.add_edge("approve", END)
 
@@ -356,12 +371,11 @@ if len(sys.argv) > 1:
     else:
         print("No draft is waiting")
 else:
-    print("Draft:", app.invoke({"notes": []}, trip)["draft"])
+    app.invoke({"notes": []}, trip)
     print("Stopped here, waiting for you")
 ```
 
-- **`add_edge`**　After this node, always go to that one.
-- **`add_conditional_edges`**　Asks `where_next` first. If steps remain, it does another. If not, it writes the draft.
+- **`interrupt`**　Stops here and waits for you. This is human-in-the-loop. Your `y` or `n` is the value it gets later.
 - **`SqliteSaver`**　Saves the state to `my_progress.db` after every node. Each saved copy is a checkpoint.
 - **`thread_id`**　Gives this trip a name, so it can find the same progress next time.
 - **`sys.argv`**　What you type after the file name, such as the `y` in `python my_graph.py y`.
@@ -384,12 +398,14 @@ It does not plan or look things up again. It sends the draft from before. Answer
 
 **What does the framework save you?** You did not change a line of `make_plan`, `do` or `write`. It takes care of the order, the progress and the pause. For three steps and an answer on the spot, exercise 2 is enough.
 
-The finished version is `starter.py`. It adds checks such as “no draft is waiting”.
+The finished version is `starter.py`. It checks one more thing: with an empty plan, it writes no draft.
 
 <details markdown="1">
 <summary>Something looks different? Check these first</summary>
 
 - **`No module named 'my_search'`**　Your terminal is not in `examples/trip/en/C3`, or you have not copied the file yet.
+- **`No module named 'langgraph'`**　Your `.venv` is not active, or the packages are not installed.
+- **cmd does not know `cp`**　Copy the files in File Explorer instead.
 - **The plan is empty, `[]`**　The model did not follow the format. In `PLANNER`, check that each step has a colon and a space after it.
 - **The draft gives an odd reason**　Small models do this. Check the “Found” lines first, then the draft.
 - **`Expected node …` or `KeyError: 'draft'`**　The names a node returns must match the ones in `State`.
@@ -478,7 +494,7 @@ All optional. Each has its own guide and tests that need no model.
 <tr><th scope="row">You are not sure which framework to pick</th><td><a href="../resources/agent-build-reference.en.md#agent-frameworks">19 projects compared</a></td></tr>
 <tr><th scope="row">You want another LangGraph example</th><td><a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph">Hugging Face: sorting mail</a></td></tr>
 <tr><th scope="row">You want to compare four frameworks</th><td><a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter6/Chapter6-Framework-Development-Practice.md">Hello-Agents, chapter 6</a>. LangGraph is in section 6.5</td></tr>
-<tr><th scope="row">You want ready-made assistants to split the work</th><td><a href="../resources/coding-agent-reference.en.md#track-b-start">Section 5.5 of the B3 reference page</a></td></tr>
+<tr><th scope="row">You want ready-made assistants to split the work</th><td><a href="../resources/coding-agent-reference.en.md#track-b-start">How to hand work to a subagent (B3 reference page)</a></td></tr>
 </tbody>
 </table>
 

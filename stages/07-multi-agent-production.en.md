@@ -32,7 +32,7 @@ So first, **write a test with six questions** and rerun it after every change.
 5/6 passed
 ```
 
-Then **keep a record**, so you can find the step that went wrong. Last, make sure that **a power cut and a rerun never send a message twice**. You can [start right away](#stage7-practice).
+Then **keep a record**, so you can find the step that went wrong. Last, make sure that **a power cut and a rerun never send a message twice**. Nothing goes online yet. First you make sure it is ready to hand over. You can [start right away](#stage7-practice).
 
 <a id="-what-this-stop-does-start-here"></a>
 
@@ -350,7 +350,7 @@ Delete `outbox.txt` and `my_sent.json`, then run the two lines from ① again. T
 
 `my_graph.py` from C3 has the same problem. If the power goes out right after sending, LangGraph runs that whole node again, so its `send` needs a number too.
 
-The finished versions are `record.py` and `send_once.py`.
+The finished versions are `record.py` and `send_once.py`. Delete your own `outbox.txt` before you run `send_once.py`.
 
 <details markdown="1">
 <summary>Something looks different? Check these first</summary>
@@ -361,6 +361,7 @@ The finished versions are `record.py` and `send_once.py`.
 - **The score changes by one each time**: small models do that. Test the same rules twice more, and only fix the question that fails often.
 - **An error after you edit `cases.json`**: put a comma between questions, but not after the last one.
 - **2 messages even without crash**: the old `outbox.txt` is still there. Delete both files and try again.
+- **cmd does not know `cp`**: copy the files in File Explorer instead.
 - **`Connection error`**: Ollama is not running.
 - **Still stuck?** Read the [README](../examples/trip/C4/README.en.md) for C4.
 
@@ -503,8 +504,10 @@ More projects and docs are on the [reference page](../resources/agent-build-refe
 - [ ] After a power cut and a rerun, all three friends got just one message.
 - [ ] It asks me before sending. I know how to turn it off, and I kept the old version.
 
-Your trip assistant is done. It checks the weather, reads the notices, follows a plan, checks its own work and has passed six questions. Here is where you can go next.
+Your trip assistant is done, and you have two programs. To ask whatever comes to mind, use `my_agent.py` from C2, which remembers your preferences. To write a message step by step and send it only after you agree, use `my_graph.py` from C3.
+
+Here is where you can go next.
 
 - **Build one of your own**: make a price comparison tool in the [Capstone](../CAPSTONE.en.md#track-b-project). The test questions and “a rerun does nothing twice” both come in handy there.
 - **See a full travel assistant**: read <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter13/Chapter13-Intelligent-Travel-Assistant.md">Hello-Agents, chapter 13</a>. It has maps, a web page and several assistants sharing the work.
-- **Go deeper**: try the electives [Advanced design](07.5-advanced-agentic-concepts.en.md) and [Operate web pages](08-agent-interfaces.en.md), or read [Build your first agent in 7 steps](../walkthroughs/build-first-agent-in-7-steps.en.md), which uses a paid API.
+- **Go deeper**: try the electives [Advanced design](07.5-advanced-agentic-concepts.en.md) and [Operate web pages](08-agent-interfaces.en.md). To do it all again on another topic, follow [7 steps to a paper-reading assistant](../walkthroughs/build-first-agent-in-7-steps.en.md), which uses a paid API.

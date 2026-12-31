@@ -19,7 +19,7 @@
 ## 🚪 进入条件
 
 - **从路线 B 来**　做完 [B4](../tracks/cli/code-and-test.zh-Hans.md)，手上有一份通知草稿。
-- **从路线 C 来**　做完 C1 到 C3，手上有 `my_plan.py`。核心词的例子是约饭，看懂就到[出游小助手的练习](#for-track-c)。
+- **从路线 C 来**　做完 C1 到 C3，手上有 `my_plan.py`。核心词用约饭的例子，看懂就到[出游小助手的练习](#for-track-c)。
 
 路线 B [下载约饭练习包](../examples/dinner/dinner.zh-Hans.zip)，解压后把里面的 `loop` 复制到桌面，让助手只打开这一份。通知故意写错三处，让它自己改对。
 
@@ -108,6 +108,7 @@
 <a id="练习-2调-harness加一道检查"></a><a id="harness"></a>
 ### 练习 2：加一道自动检查
 
+<a id="harness-parts"></a>
 大部分零件前面都做好了，只差最后一行。
 
 <div align="center" markdown="1">
@@ -247,15 +248,6 @@ Antigravity 的 `/goal` 没有次数上限，更要自己写明。
 
 </details>
 
-<a id="advanced-choice"></a><a id="ledger-options"></a>
-## ⚖ 选修：还要再加一道检查吗？
-
-有检查、没检查各做三次，比比看哪边错得少。
-
-- [请另一个助手挑错](review-and-trim.zh-Hans.md#review)
-- [比较进阶设计](07.5-advanced-agentic-concepts.zh-Hans.md)
-- <a href="https://www.anthropic.com/research/harness-design-long-running-apps">Anthropic 怎么取舍检查步骤</a>
-
 <a id="-路线-bc-差在哪"></a><a id="for-track-c"></a>
 ## 🧭 走路线 C？让出游小助手自己检查
 
@@ -297,7 +289,7 @@ else:
 
 - 计划先写死，比较好看出草稿改了什么。
 - 最后的 `else` 跟 `for` 对齐。三次都没通过，才会跑到这里。
-- 前面的核心词，这里都有。**边界**是它只写字、不能发出，**停止条件**是 `MAX_TRIES`。规则、计划和检查合起来，就是你自己的 **Harness**。
+- 前面的核心词，这里都有。**边界**是它只写字、不能发出，**停止条件**是 `MAX_TRIES`。规则、计划和检查合起来，就是你自己的 **Harness**。哪个零件在哪一站做的，看[这张表](#harness-parts)。
 - 写好的版本在 `loop.py`。
 
 </details>
@@ -320,6 +312,15 @@ else:
 
 - **问模型“你写对了吗？”**　写对的说不对，换个问法，漏时间的又通过。
 - **只检查“7 点”**　它补成“下午 7 点”，照样通过。
+
+<a id="advanced-choice"></a><a id="ledger-options"></a>
+## ⚖ 选修：还要再加一道检查吗？
+
+有检查、没检查各做三次，比比看哪边错得少。
+
+- [请另一个助手挑错](review-and-trim.zh-Hans.md#review)
+- [比较进阶设计](07.5-advanced-agentic-concepts.zh-Hans.md)
+- <a href="https://www.anthropic.com/research/harness-design-long-running-apps">Anthropic 怎么取舍检查步骤</a>
 
 <a id="-走路线-c换成程序怎么写"></a>
 ## 📖 想多懂一点？这些都免费

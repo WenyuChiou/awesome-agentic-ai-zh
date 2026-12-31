@@ -220,7 +220,7 @@ A model can think, but it cannot read files, send email, or save progress by its
 | **3. Context / State / Checkpoint** | Save where it is now | Can it resume from the correct point? |
 | **4. Retry / Recovery / Idempotency** | Try again without charging twice | Could a retry repeat an email, payment, or database write? |
 | **5. Guardrail / Human approval** | Ask a person before a risky action | Which actions always require approval? |
-| **6. Telemetry / Observability** | Put a clear window on the system | Can we see traces, errors, latency, and tokens? |
+| **6. Telemetry / Observability** | See every step | Can we see traces, errors, latency, and tokens? |
 | **7. Eval harness** | Retake the test after every change | Are cases, scoring rules, and failure thresholds fixed? |
 | **8. Cost / Latency budget** | Decide the money and time limit first | Above budget, should it stop, downgrade, or queue? |
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 import importlib.util
 import json
+import os
 import re
 import subprocess
 import sys
@@ -95,6 +96,51 @@ def test_the_practice_passes_its_own_checks(locale: str, station: str, name: str
     assert run.returncode == 0 and "all pass" in run.stdout, run.stderr[-800:]
 
 
+# Runs the real main() of C3 once per line of input: folder, "ok" or "empty" plan, then what the reader typed.
+# The replies are written, the notice is made up, and every file goes to a temporary folder.
+FAKE_C3 = """
+import contextlib, io, json, sys
+from pathlib import Path
+import plan, starter
+from demo import STARS, script
+real = starter.build
+starter.build = lambda saver, ask: real(saver, ask, lambda what, top: [STARS])
+for line in sys.stdin:
+    folder, plan_is, *words = json.loads(line)
+    here = Path(folder)
+    here.mkdir(exist_ok=True)
+    plan.OUTBOX, starter.PROGRESS, sys.argv = here / "outbox.txt", here / "progress.db", ["starter.py", *words]
+    screen, stopped = io.StringIO(), False
+    with contextlib.redirect_stdout(screen):
+        try:
+            starter.main(script() if plan_is == "ok" else lambda *_: "no steps here")
+        except AssertionError:
+            stopped = True
+    sent = plan.OUTBOX.read_text(encoding="utf-8").count("---") if plan.OUTBOX.exists() else 0
+    print(json.dumps([stopped, len(screen.getvalue().splitlines()), sent]))
+"""
+
+
+@pytest.mark.parametrize("locale", FOLDERS)
+def test_what_you_type_decides_whether_the_c3_draft_is_sent(locale: str, tmp_path: Path) -> None:
+    pytest.importorskip("langgraph.checkpoint.sqlite", reason="C3 needs LangGraph, which this environment does not have")
+    # Folder, plan, what was typed, and how many messages are in outbox.txt afterwards.
+    steps = [(f"answer {word}", "ok", typed, times if typed else 0)
+             for word, times in (("n", 0), ("No", 0), ("y", 1), (" YES ", 1)) for typed in ([], [word])]
+    steps += [("again", "ok", [], 0), ("again", "ok", [], 0), ("again", "ok", ["Where is it?"], 0), ("again", "ok", ["y"], 1)]
+    steps += [("empty", "empty", [], 0)]
+    lines = [json.dumps([str(tmp_path / folder), plan, *typed]) for folder, plan, typed, _times in steps]
+    done = subprocess.run([sys.executable, "-B", "-X", "utf8", "-c", FAKE_C3], cwd=FOLDERS[locale] / "C3",
+                          input="\n".join(lines), capture_output=True, encoding="utf-8", timeout=60)
+    results = [json.loads(line) for line in done.stdout.splitlines()]
+    assert len(results) == len(steps), done.stderr[-800:]
+    for (folder, _plan, typed, times), (stopped, shown, sent) in zip(steps, results):
+        assert sent == times and stopped == (folder == "empty"), (folder, typed)
+    assert results[9][1] == results[0][1] > 5, "asking the same question again starts over"
+    assert results[10][1] == 1, "a new question waits until you answer"
+    assert results[-1][1] == 1, "no plan, so there is no draft to show"
+
+
 # Stands in for the my_plan.py a reader writes in exercise 2. "boom" makes the second step fail.
 FAKE_PLAN = """
 from pathlib import Path
@@ -115,17 +161,30 @@ def test_the_graph_from_the_page_never_sends_a_draft_nobody_saw(suffix: str, tmp
     page = (TRIP.parent.parent / f"stages/04-agent-frameworks{suffix}.md").read_text(encoding="utf-8")
     exercise = page.split('<a id="stage4-graph"></a>', 1)[1].split("\n## ", 1)[0]
     nodes, graph = re.findall(r"```python\n(.*?)```", exercise, re.S)[:2]
-    (tmp_path / "my_graph.py").write_text(nodes + graph, encoding="utf-8")
+    (tmp_path / "my_graph.py").write_text(nodes, encoding="utf-8")
     (tmp_path / "my_plan.py").write_text(FAKE_PLAN, encoding="utf-8")
 
-    def run(*words: str) -> tuple[int, str, int]:
-        done = subprocess.run([sys.executable, "-B", "-X", "utf8", "my_graph.py", *words],
-                              cwd=tmp_path, capture_output=True, encoding="utf-8", timeout=60)
+    def run(*words: str, screen: str = "utf-8") -> tuple[int, str, int]:
+        done = subprocess.run([sys.executable, "-B", "my_graph.py", *words], cwd=tmp_path, capture_output=True,
+                              encoding="utf-8", errors="replace", timeout=60, env={**os.environ, "PYTHONIOENCODING": screen})
         outbox = tmp_path / "outbox.txt"
         return done.returncode, done.stdout, len(outbox.read_text(encoding="utf-8").splitlines()) if outbox.exists() else 0
 
+    # Step 1 runs on its own: it writes a draft, and it cannot send anything.
+    code, screen, sent = run()
+    assert code == 0 and "a draft from one done, two done" in screen and sent == 0
+    # Step 2: "delete the last three lines, starting at graph.add_edge("write", END)".
+    kept, last_three = nodes[:nodes.index('graph.add_edge("write", END)')], nodes[nodes.index('graph.add_edge("write", END)'):]
+    assert len(last_three.strip().splitlines()) == 3
+    (tmp_path / "my_graph.py").write_text(kept + graph, encoding="utf-8")
+
     code, nothing_waiting, sent = run("y")
     assert code == 0 and nothing_waiting.strip() and sent == 0, "saying yes before there is a draft"
+    # A draft that could not be shown (an old Windows screen, say) is not waiting for a yes.
+    (tmp_path / "my_plan.py").write_text(FAKE_PLAN.replace("a draft from", "\U0001f31f a draft from"), encoding="utf-8")
+    assert run(screen="cp950")[0] != 0
+    assert run("y")[2] == 0, "nobody saw this draft"
+    (tmp_path / "my_plan.py").write_text(FAKE_PLAN, encoding="utf-8")
     (tmp_path / "boom").touch()
     assert run()[0] != 0
     (tmp_path / "boom").unlink()

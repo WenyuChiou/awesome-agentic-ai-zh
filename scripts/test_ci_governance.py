@@ -28,6 +28,7 @@ def test_required_gate_covers_the_reader_contract() -> None:
         "check-duplicate-repos.py",
         "check-changed-links.py",
         "check-repository-freshness.py changed",
+        "langgraph==",  # Without it, the C3 "ask before sending" tests are skipped.
         "python -m pytest scripts -q",
         "python -m mkdocs build",
         "check-image-delivery.py --site _build/site",

@@ -93,7 +93,7 @@ def run(app, question=QUESTION, reply=None):
         state = app.invoke({"question": question}, trip)
         if state["plan"]:  # 计划是空的，就没有草稿
             print(f"草稿：{state['draft']}")
-            print("停在这里等你。同意就运行 python starter.py y，不要就换成 n。")
+            print("停在这里等你")
         return state
     if not waiting:
         print("没有草稿在等你。先运行 python starter.py")
@@ -113,6 +113,7 @@ def main(ask=plan.ask):
     if state and reply is None:
         assert len(state["notes"]) == len(state["plan"]) > 0, "计划是空的，或有步骤没做完。再跑一次看看"
         assert not state["sent"], "你还没回答，不应该发出"
+        print("同意就运行 python starter.py y，不要就换成 n")
 
 
 if __name__ == "__main__":

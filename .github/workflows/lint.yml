@@ -398,9 +398,9 @@ jobs:
   trip-practice:
     name: Track C practice kit (with LangGraph)
     runs-on: ubuntu-latest
-    # Its own job because C3 needs LangGraph. The other test jobs do not install it,
-    # so there the checks for "ask before sending" and "carry on after a restart" are
-    # skipped. This one installs the same requirements a reader does. No model, no key.
+    timeout-minutes: 10
+    # The required gate runs the same tests with pinned versions. This job installs what
+    # a reader gets today, so a new release that breaks C3 shows up here. No model, no key.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 

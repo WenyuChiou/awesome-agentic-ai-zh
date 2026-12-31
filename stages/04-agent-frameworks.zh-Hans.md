@@ -22,7 +22,8 @@ C2 最后那一题，助手没答出来，或只查了周六。要做的事一�
 做完 2　周六：很可能下雨，降雨概率 80%
 做完 3　周日：不太会下雨，降雨概率 10%
 草稿：听说周日的星光馆屋顶星空台开放，而且降雨概率只有10%……
-停在这里等你。同意就运行 python starter.py y，不要就换成 n。
+停在这里等你
+同意就运行 python starter.py y，不要就换成 n
 ```
 
 先自己手写，再换成现成的框架，看看它帮你省下什么。[直接开始做](#stage4-practice)也可以。
@@ -157,7 +158,7 @@ cp -r ../C2/notices .
 
 新建 `my_plan.py`。每做完一步，就跑一次 `python my_plan.py`。
 
-这次用不到 `my_agent.py`。步骤先列好了，就不用让模型边做边挑工具。它先留着，两种写法都很常用。
+这次用不到 `my_agent.py`，记偏好也先放着。步骤先列好了，就不用让模型边做边挑工具。两个都留着：想到什么问什么，用 `my_agent.py`；步骤固定、最后要发出东西，用这一个。
 
 **① 只请模型列步骤。**
 
@@ -269,20 +270,16 @@ def send(draft):
 
 练习 2 有个麻烦。它问“要发出吗？”时，你把窗口关掉，刚才查的、写的就全没了。
 
-自己存进度当然可以，只是每换一个流程就要重写。**框架**把这些做好了，这里用 LangGraph。
+自己存进度当然可以，只是每换一个流程就要重写。**框架**把这些做好了。这里用 LangGraph，它是免费的，用的人也多。
 
 新建 `my_graph.py`。
 
-**① 状态和四个节点。** 做事的程序都是练习 2 写好的，直接拿来用。
+**① 先把步骤连起来。** 做事的程序都是练习 2 写好的，直接拿来用。
 
 ```python
-import sqlite3
-import sys
 from typing import TypedDict
 
-from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
-from langgraph.types import Command, interrupt
 
 from my_plan import QUESTION, do, make_plan, send, write
 
@@ -306,24 +303,11 @@ def work_node(state):
 
 
 def write_node(state):
-    return {"draft": write(state["notes"])}
+    draft = write(state["notes"])
+    print("草稿：", draft)
+    return {"draft": draft}
 
 
-def approve_node(state):
-    if interrupt("要发出吗？") == "y":
-        send(state["draft"])
-        print("发出了，存在 outbox.txt")
-    else:
-        print("好，没有发出")
-```
-
-- **`State`**　写好要记住哪三样东西。
-- **每个 `_node`**　读现在的状态，做一件事，再把改过的那几样交回去。
-- **`interrupt`**　停在这里等你，这就是 Human-in-the-loop。你之后回答的 `y` 或 `n`，就是它拿到的值。
-
-**② 连起来，再加上存盘。** 接在 ① 的后面。
-
-```python
 def where_next(state):
     return "work" if len(state["notes"]) < len(state["plan"]) else "write"
 
@@ -332,10 +316,41 @@ graph = StateGraph(State)
 graph.add_node("plan", plan_node)
 graph.add_node("work", work_node)
 graph.add_node("write", write_node)
-graph.add_node("approve", approve_node)
 graph.add_edge(START, "plan")
 graph.add_conditional_edges("plan", where_next, ["work", "write"])
 graph.add_conditional_edges("work", where_next, ["work", "write"])
+
+graph.add_edge("write", END)
+app = graph.compile()
+app.invoke({"notes": []})
+```
+
+- **`State`**　写好要记住哪三样东西。
+- **每个 `_node`**　读现在的状态，做一件事，再交回改过的。
+- **`add_edge`**　做完这格，固定去下一格。
+- **`add_conditional_edges`**　先问 `where_next`。还有步骤就再做一步，做完了才写草稿。
+
+跑 `python my_graph.py`。画面跟练习 2 一样，只是还不会问你。
+
+**② 加上存盘，也让它停下来问你。** 删掉最后三行，从 `graph.add_edge("write", END)` 开始，换成这一段。
+
+```python
+import sqlite3
+import sys
+
+from langgraph.checkpoint.sqlite import SqliteSaver
+from langgraph.types import Command, interrupt
+
+
+def approve_node(state):
+    if interrupt("要发出吗？") == "y":
+        send(state["draft"])
+        print("发出了，存在 outbox.txt")
+    else:
+        print("好，没有发出")
+
+
+graph.add_node("approve", approve_node)
 graph.add_edge("write", "approve")
 graph.add_edge("approve", END)
 
@@ -349,17 +364,16 @@ if len(sys.argv) > 1:
     else:
         print("没有草稿在等你")
 else:
-    print("草稿：", app.invoke({"notes": []}, trip)["draft"])
+    app.invoke({"notes": []}, trip)
     print("停在这里等你")
 ```
 
-- **`add_edge`**　做完这格，固定去下一格。
-- **`add_conditional_edges`**　先问 `where_next`。还有步骤就再做一步，做完了才写草稿。
+- **`interrupt`**　停在这里等你，这就是 Human-in-the-loop。你之后回答的 `y` 或 `n`，就是它拿到的值。
 - **`SqliteSaver`**　每做完一格，就把状态存进 `my_progress.db`。存下来的每一份都是 Checkpoint。
 - **`thread_id`**　替这趟出游取个名字，下次才找得到同一份进度。
 - **`sys.argv`**　命令后面多打的字。`python my_graph.py y` 的 `y` 就在这里。
 - **`Command(resume=…)`**　把你的回答，交给刚才停住的那一格。
-- **`get_state(trip).next`**　看现在停在哪一格。真的停在 `approve`，才收你的回答。你还没看过的草稿，就不会被发出去。
+- **`get_state(trip).next`**　看现在停在哪一格。真的停在 `approve`，才收你的回答。你没看过的草稿，不会发出去。
 
 **③ 停下来，关掉，再接着做。**
 
@@ -377,13 +391,14 @@ python my_graph.py y
 
 **框架省下什么？** 你写的 `make_plan`、`do`、`write` 一行都没改。它帮你管的是顺序、进度和暂停。只有三步、当场就回答，练习 2 的写法就很够用。
 
-写好的版本在 `starter.py`，多了“没有草稿在等你”这类检查。
+写好的版本在 `starter.py`。计划是空的，它就不写草稿。
 
 <details markdown="1">
 <summary>跟写的不一样？先看这几种</summary>
 
 - **`No module named 'my_search'`**　终端不在 `examples/trip/zh-Hans/C3`，或还没把文件复制过来。
 - **`No module named 'langgraph'`**　`.venv` 还没激活，或还没装第三方库。
+- **cmd 说不认得 `cp`**　改用文件资源管理器复制。
 - **计划是空的 `[]`**　模型没照格式写。确认 `PLANNER` 里用的是全角冒号“：”。
 - **草稿写的理由不对劲**　小模型常这样。先看“查到”有没有错，再看草稿。
 - **`Expected node …` 或 `KeyError: 'draft'`**　节点交回的名字，要跟 `State` 里写的一样。
@@ -471,7 +486,7 @@ python starter_anthropic.py y
 <tr><th scope="row">不知道选哪个框架</th><td><a href="../resources/agent-build-reference.zh-Hans.md#agent-frameworks">查阅页：19 个项目比一比</a></td></tr>
 <tr><th scope="row">想看 LangGraph 的另一个例子</th><td><a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph">Hugging Face：把信件分类</a>，英文</td></tr>
 <tr><th scope="row">想比较四种框架的写法</th><td><a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md">Hello-Agents 第六章</a>，简中，LangGraph 在 6.5 节</td></tr>
-<tr><th scope="row">想用现成的助手分工</th><td><a href="../resources/coding-agent-reference.zh-Hans.md#track-b-start">B3 查阅页的 5.5</a></td></tr>
+<tr><th scope="row">想用现成的助手分工</th><td><a href="../resources/coding-agent-reference.zh-Hans.md#track-b-start">怎么把工作交给子助手（B3 查阅页）</a></td></tr>
 </tbody>
 </table>
 
@@ -510,4 +525,4 @@ python starter_anthropic.py y
 
 再看一次刚才的草稿，它写了“晚上 7 点”吗？实际试过，常常没写到，朋友收到也不知道几点集合。
 
-下两篇是 B、C 共用课。先教它[写完自己检查，没过再改](harness-and-loop.zh-Hans.md)，再[请另一个助手挑错](review-and-trim.zh-Hans.md)，然后就进 C4。
+下两页是路线 B、C 共用的。先教它[写完自己检查，没过再改](harness-and-loop.zh-Hans.md)，再[请另一个助手挑错](review-and-trim.zh-Hans.md)，然后就进 C4。

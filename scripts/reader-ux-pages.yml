@@ -988,7 +988,7 @@ pages:
       en: 13722
       zh-Hans: 9023
     max_open_details: 0
-    required_details_count: 5
+    required_details_count: 6
     parity:
       ordered_external_urls: true
       resource_url_ratings: true
@@ -1258,8 +1258,8 @@ pages:
       - boundaries
       - harness
       - loop
-      - optional
       - track-c
+      - optional
       - read-more
       - projects
       - completion

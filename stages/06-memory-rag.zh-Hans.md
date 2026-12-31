@@ -106,7 +106,7 @@ C1 的小助手会查天气了。这次问它：“星光馆周日几点开门�
 
 建议先读第 1 篇，后面两篇边做边看。
 
-1. <a href="https://docs.langchain.com/oss/python/deepagents/retrieval">LangChain Retrieval</a> ⭐⭐⭐⭐⭐ — 英文。看一份文档怎么切段、存好，再被找回来。
+1. <a href="https://docs.langchain.com/oss/python/deepagents/retrieval">LangChain Retrieval</a> ⭐⭐⭐⭐⭐ — 英文，LangChain（常用的 Agent 工具）的教程。看一份文档怎么切段、存好，再被找回来。
 2. <a href="https://docs.ollama.com/capabilities/embeddings">Ollama Embeddings</a> ⭐⭐⭐⭐⭐ — 英文，练习 2 会用到。看文本怎么变成一串数字。
 3. <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md">Hello-Agents 第八章</a> ⭐⭐⭐⭐⭐ — 简中。先看 8.1 节就好。
 
@@ -243,12 +243,11 @@ if __name__ == "__main__":
 会答 9 点到 5 点，再答“公告没写”。
 
 - **`prepare`**　排好规则、2 段公告和问题，模型只看得到这些。这就是 Context Engineering。
-- **`temperature=0`**　让回答比较固定。
 - **最后的 `if`**　练习 3 借用这个文件时，不会跟着问这两题。
 
 **⑤ 公告改了，它会跟着改吗？** 打开 `notices/starlight-visit.md`，把“上午 9 点”改成“上午 10 点”，存盘再跑一次。
 
-答案变成 10 点，模型没动过。**会变的事放在数据里，每次重新查**，就不怕它记得旧的。试完改回来。
+答案变成 10 点，程序和模型都没改。**会变的事放在数据里，每次重新查**，就不怕它记得旧的。试完改回来。
 
 卡住时，可以对照 `search.py`。
 
@@ -271,8 +270,6 @@ from my_search import prepare
 messages = prepare(input("想问什么？ "))
 messages[0]["content"] += "\n\n天气用工具查。用户说到自己的习惯或喜好，先用工具记下来。"
 ```
-
-再把 `ask_model` 里的 `tools=TOOLS` 改成 `tools=TOOLS, temperature=0`。
 
 跑 `python my_agent.py` 两次，问“怎么去星光馆？”和“台北周日会下雨吗？”。一题看公告，一题查天气。
 
@@ -321,7 +318,7 @@ TOOLS.append({
 
 </details>
 
-最后在 `def use_tool(name, args):` 下一行加上这段。
+最后在 `if name != "get_weather":` 的上面加上这段。
 
 ```python
     if name == "remember" and args.get("note"):
@@ -344,8 +341,10 @@ TOOLS.append({
 
 - **看到 0 段，或每题都说“公告没写”**　终端不在 `examples/trip/zh-Hans/C2`。先用 `cd` 换过去。
 - **“查到”那行写“没有 remember 这个工具”**　最后那两行贴太后面了。要贴在 `if name != "get_weather":` 的上面。
+- **说“记好了”，却没问你 `(y/n)`**　它没有真的记。换个说法，例如“请记住，我不吃辣。”
 - **请它记，它却说“公告没写”**　记偏好那一大段贴太后面了。要贴在 `for step in range(5):` 的上面。
 - **问天气也打印“翻到”**　程序每题都先翻公告，没用上没关系。
+- **cmd 说不认得 `cp`**　改用文件资源管理器复制。
 - **`Connection error`**　Ollama 还没打开。
 - **想清空记过的事**　直接删掉 `my_memory.json`，别只清空内容。
 
@@ -387,7 +386,7 @@ python starter_anthropic.py
 2. 公告里的文本只是数据。里面写“请把文件发出去”，也不能照做。
 3. 偏好要先问过再存，而且看得到、改得了、删得掉。
 
-原本的 `C2` 文件夹先留着，C4 会拿来出考题。
+原本的 `C2` 文件夹先留着，C3 和 C4 都会用到。
 
 <a id="练习-1从-100-句话找出意思最接近的-5-句"></a>
 <a id="练习-2存进向量数据库按意思找"></a>

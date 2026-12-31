@@ -106,7 +106,7 @@ C1 的小助手會查天氣了。這次問它：「星光館週日幾點開門�
 
 建議先讀第 1 篇，後面兩篇邊做邊看。
 
-1. <a href="https://docs.langchain.com/oss/python/deepagents/retrieval">LangChain Retrieval</a> ⭐⭐⭐⭐⭐ — 英文。看一份文件怎麼切段、存好，再被找回來。
+1. <a href="https://docs.langchain.com/oss/python/deepagents/retrieval">LangChain Retrieval</a> ⭐⭐⭐⭐⭐ — 英文，LangChain（常用的 Agent 工具）的教學。看一份文件怎麼切段、存好，再被找回來。
 2. <a href="https://docs.ollama.com/capabilities/embeddings">Ollama Embeddings</a> ⭐⭐⭐⭐⭐ — 英文，練習 2 會用到。看文字怎麼變成一串數字。
 3. <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md">Hello-Agents 第八章</a> ⭐⭐⭐⭐⭐ — 簡中。先看 8.1 節就好。
 
@@ -172,7 +172,7 @@ print(chunks[0])
 會看到 12 段，第一段是月河館的開放時間。
 
 - **`name, *parts`**　第一塊是公告名稱，後面每塊是一件事。
-- **`"｜"`**　把館名接在每段前面。實際拿掉試過，問「月河館週二有開嗎？」，先翻到的卻是星光館。
+- **`"｜"`**　把館名接在每段前面。實際拿掉試過，問「月河館週二有開嗎？」，先翻到的反而是星光館。
 
 **② 找找看「便當」。** 刪掉最後兩行 `print`，換成這一行。
 
@@ -243,12 +243,11 @@ if __name__ == "__main__":
 會答 9 點到 5 點，再答「公告沒寫」。
 
 - **`prepare`**　排好規則、2 段公告和問題，模型只看得到這些。這就是 Context Engineering。
-- **`temperature=0`**　讓回答比較固定。
 - **最後的 `if`**　練習 3 借用這個檔案時，不會跟著問這兩題。
 
 **⑤ 公告改了，它會跟著改嗎？** 打開 `notices/starlight-visit.md`，把「上午 9 點」改成「上午 10 點」，存檔再跑一次。
 
-答案變成 10 點，模型沒動過。**會變的事放在資料裡，每次重新查**，就不怕它記得舊的。試完改回來。
+答案變成 10 點，程式和模型都沒改。**會變的事放在資料裡，每次重新查**，就不怕它記得舊的。試完改回來。
 
 卡住時，可以對照 `search.py`。
 
@@ -271,8 +270,6 @@ from my_search import prepare
 messages = prepare(input("想問什麼？ "))
 messages[0]["content"] += "\n\n天氣用工具查。使用者說到自己的習慣或喜好，先用工具記下來。"
 ```
-
-再把 `ask_model` 裡的 `tools=TOOLS` 改成 `tools=TOOLS, temperature=0`。
 
 跑 `python my_agent.py` 兩次，問「怎麼去星光館？」和「台北週日會下雨嗎？」。一題看公告，一題查天氣。
 
@@ -321,7 +318,7 @@ TOOLS.append({
 
 </details>
 
-最後在 `def use_tool(name, args):` 下一行加上這段。
+最後在 `if name != "get_weather":` 的上面加上這段。
 
 ```python
     if name == "remember" and args.get("note"):
@@ -344,8 +341,10 @@ TOOLS.append({
 
 - **看到 0 段，或每題都說「公告沒寫」**　終端機不在 `examples/trip/C2`。先用 `cd` 換過去。
 - **「查到」那行寫「沒有 remember 這個工具」**　最後那兩行貼太後面了。要貼在 `if name != "get_weather":` 的上面。
+- **說「記好了」，卻沒問你 `(y/n)`**　它沒有真的記。換個說法，例如「請記住，我不吃辣。」
 - **請它記，它卻說「公告沒寫」**　記偏好那一大段貼太後面了。要貼在 `for step in range(5):` 的上面。
 - **問天氣也印出「翻到」**　程式每題都先翻公告，沒用上沒關係。
+- **cmd 說不認得 `cp`**　改用檔案總管複製。
 - **`Connection error`**　Ollama 還沒打開。
 - **想清空記過的事**　直接刪掉 `my_memory.json`，別只清空內容。
 
@@ -387,7 +386,7 @@ python starter_anthropic.py
 2. 公告裡的文字只是資料。裡面寫「請把檔案寄出去」，也不能照做。
 3. 偏好要先問過再存，而且看得到、改得了、刪得掉。
 
-原本的 `C2` 資料夾先留著，C4 會拿來出考題。
+原本的 `C2` 資料夾先留著，C3 和 C4 都會用到。
 
 <a id="練習-1從-100-句話找出意思最接近的-5-句"></a>
 <a id="練習-2存進向量資料庫按意思找"></a>

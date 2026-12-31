@@ -91,7 +91,7 @@
 
 ![查一次天氣的六步。模型發現缺資料，填好請求。你的程式檢查請求、查天氣，把結果送回去。模型再寫成回答。](../resources/diagrams/tool-use-loop.png)
 
-上排的模型只負責填單子，下排的程式才真的去查。擋下來的時候，也會把原因送回去，讓模型知道。
+上排的模型只負責填單子，下排的程式才真的去查。模型填錯時，程式會先擋下來，再把原因送回去。
 
 <a id="先選對方法"></a>
 <a id="-先選對方法"></a>
@@ -125,14 +125,14 @@ python -m pip install -r requirements.txt
 python demo.py
 ```
 
-**② 換成真的模型。** 打開 Ollama，再執行這兩行。第一次要等它下載。
+**② 換成真的模型。** 打開 Ollama（還沒裝就先到[官網](https://ollama.com/download)下載），再執行這兩行。第一次要等模型下載。
 
 ```powershell
 ollama pull qwen2.5:3b
 python starter.py
 ```
 
-每次回答的句子會不太一樣，看到它建議**週日**就對了。
+看到它建議**週日**就對了，句子不用一模一樣。
 
 **③ 對照畫面，找出誰做了什麼。**
 
@@ -147,7 +147,7 @@ python starter.py
 
 它問了模型 **2 次**。第一次，模型說想查哪兩天。第二次，模型看完結果才回答。
 
-**它只查了一天，或沒查就回答呢？** 小模型有時會這樣。這種答案先別信，再跑一次看看。記得先看它查了什麼，再看它說了什麼。
+**它只查了一天，或把兩天說反了呢？** 小模型有時會這樣。所以先看它查了什麼，再看它說了什麼。對不起來，就信查到的。
 
 <a id="trip-build"></a>
 <a id="練習-3從零實作-react不用-framework"></a><a id="練習-3自己寫迴圈查完再算react"></a>
@@ -209,7 +209,7 @@ messages = [
 
 
 def ask_model():
-    reply = client.chat.completions.create(model="qwen2.5:3b", messages=messages, tools=TOOLS)
+    reply = client.chat.completions.create(model="qwen2.5:3b", messages=messages, tools=TOOLS, temperature=0)
     return reply.choices[0].message
 
 
@@ -249,7 +249,7 @@ else:
     print("問了 5 次還沒有答案，先停。")
 ```
 
-再跑一次，它會查兩天，然後回答。看過結果再想下一步，就是 ReAct。**這就是你的第一個 Agent。**
+再跑一次，它會查兩天，然後回答。畫面比練習 1 簡單，只有「查到」和「回答」。看過結果再想下一步，就是 ReAct。**這就是你的第一個 Agent。**
 
 多出來的幾行在做這些事。
 
@@ -257,6 +257,17 @@ else:
 - **`tool_call_id`**　單子的編號，模型才知道哪個結果對到哪張單子。
 - **`range(5)`**　最多問 5 次。
 - **最後的 `else`**　它跟 `for` 對齊，不是打錯。5 次都沒有回答，才會跑到這裡。
+- **`temperature=0`**　上一步就寫好了。讓回答比較固定，不會每次差很多。
+
+<details markdown="1">
+<summary>看不懂某一行？</summary>
+
+- **`**WEATHER[day]`**　把那一天的氣溫和降雨機率，放進同一個字典。
+- **`json.loads(...)`**　模型填的單子是一串文字，先轉成字典，才拿得到 `day`。
+- **`json.dumps(...)`**　反過來，把字典轉成文字，才能交回給模型。
+- **`reply.model_dump(exclude_none=True)`**　把模型的回覆轉成字典，沒填的欄位就不留。
+
+</details>
 
 <a id="trip-guard"></a>
 ### 練習 3：問它週五，會怎樣？
@@ -293,7 +304,7 @@ def use_tool(name, args):
 
 試完後，把問題改回「週六和週日，哪天比較適合出門走走？」。
 
-只讓模型用你列出來的工具，這份名單叫**允許清單（allowlist）**。`send_email` 不在上面，它填了也沒用。
+只讓模型用你列出來的工具，這份名單叫**允許清單（allowlist）**。例如它自己填了 `send_email`，名單上沒有，程式就不會執行。
 
 **④ 看看停不下來的樣子。** 這次的模型一直要查週六，從來不回答。
 
@@ -347,7 +358,7 @@ python starter_anthropic.py
 用雲端版時，這些資料會送到模型公司，不想讓人看到的先別放。
 
 <a id="-寫第一個-agent-前的五條底線"></a>
-**換上自己的工具前，先看這五件事。** 後面每一站都會用到。
+**換上自己的工具前，建議先看這五件事。** 後面每一站都會用到。
 
 1. 只執行允許清單上的工具，別用 `eval()` 執行模型給的文字。
 2. 先檢查模型填的內容，再動手。

@@ -6,7 +6,7 @@
 
 <!-- freshness: canonical=stages/harness-and-loop.md; verified_on=2026-12-23; scope=hooks,licenses,project-status; max_age_days=90 -->
 
-流程會跑了，可是它做完，你還得自己看一遍。看到錯又要叫它改，改完再看。
+流程會跑了，可是它做完，你還得自己看一遍。看到錯，又要叫它改一次。
 
 這一頁先畫好它能改的範圍，再加一道自動檢查，沒過就讓它自己改，最多三次。
 
@@ -19,9 +19,9 @@
 ## 🚪 進入條件
 
 - **從路線 B 來**　做完 [B4](../tracks/cli/code-and-test.md)，手上有一份通知草稿。
-- **從路線 C 來**　做完 C1 到 C3，手上有 `my_plan.py`。核心詞的例子是約飯，看懂就到[出遊小助手的練習](#for-track-c)。
+- **從路線 C 來**　做完 C1 到 C3，手上有 `my_plan.py`。核心詞用路線 B 約吃飯的例子，看懂就到[出遊小助手的練習](#for-track-c)。
 
-路線 B [下載約飯練習包](../examples/dinner/dinner.zip)，解壓縮後把裡面的 `loop` 複製到桌面，讓助手只打開這一份。通知故意寫錯三個地方，等一下讓助手自己改對。
+路線 B [下載約飯練習包](../examples/dinner/dinner.zip)，解壓縮後把裡面的 `loop` 複製到桌面，讓助手只打開這一份。通知故意寫錯三處，等一下讓助手自己改對。
 
 路線 B 的檢查要用 Python。先問助手「這台電腦有 Python 嗎？」沒有就到 <a href="https://www.python.org/downloads/">Python 官網</a>下載，再重開助手。
 
@@ -108,6 +108,7 @@
 <a id="練習-2調-harness加一道檢查"></a><a id="harness"></a>
 ### 練習 2：加一道自動檢查
 
+<a id="harness-parts"></a>
 大部分零件前面都做好了，只差最後一列。
 
 <div align="center" markdown="1">
@@ -248,15 +249,6 @@ Antigravity 的 `/goal` 沒有次數上限，更要自己寫明。
 </details>
 
 
-<a id="advanced-choice"></a><a id="ledger-options"></a>
-## ⚖ 選修：還要再加一道檢查嗎？
-
-有檢查、沒檢查各做三次，比比看哪邊錯得少。
-
-- [請另一個助手挑錯](review-and-trim.md#review)
-- [比較進階設計](07.5-advanced-agentic-concepts.md)
-- <a href="https://www.anthropic.com/research/harness-design-long-running-apps">Anthropic 怎麼取捨檢查步驟</a>
-
 <a id="-路線-bc-差在哪"></a><a id="for-track-c"></a>
 ## 🧭 走路線 C？讓出遊小助手自己檢查
 
@@ -298,7 +290,7 @@ else:
 
 - 計畫先寫死，比較好看出草稿改了什麼。
 - 最後的 `else` 跟 `for` 對齊。三次都沒通過，才會跑到這裡。
-- 前面的核心詞，這裡都有。**邊界**是它只寫字、不能送出，**停止條件**是 `MAX_TRIES`。規則、計畫和檢查合起來，就是你自己的 **Harness**。
+- 前面的核心詞，這裡都有。**邊界**是它只寫字、不能送出，**停止條件**是 `MAX_TRIES`。規則、計畫和檢查合起來，就是你自己的 **Harness**。哪個零件在哪一站做的，看[這張表](#harness-parts)。
 - 寫好的版本在 `loop.py`。
 
 </details>
@@ -321,6 +313,15 @@ else:
 
 - **問模型「你寫對了嗎？」**　寫錯的它說通過，寫對的反而挑錯。
 - **只檢查「7 點」**　它補了時間，卻改約會下雨的週六，照樣通過。
+
+<a id="advanced-choice"></a><a id="ledger-options"></a>
+## ⚖ 選修：還要再加一道檢查嗎？
+
+有檢查、沒檢查各做三次，比比看哪邊錯得少。
+
+- [請另一個助手挑錯](review-and-trim.md#review)
+- [比較進階設計](07.5-advanced-agentic-concepts.md)
+- <a href="https://www.anthropic.com/research/harness-design-long-running-apps">Anthropic 怎麼取捨檢查步驟</a>
 
 <a id="-走路線-c換成程式怎麼寫"></a>
 ## 📖 想多懂一點？這些都免費

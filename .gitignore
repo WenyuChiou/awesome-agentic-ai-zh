@@ -19,6 +19,7 @@ examples/trip/**/C4/notices/
 examples/trip/**/C4/last.json
 examples/trip/**/C4/outbox.txt
 examples/trip/**/C4/progress.json
+examples/trip/**/C4/progress.tmp
 examples/trip/**/C4/record.jsonl
 examples/stage-7/02-eval/reports/
 

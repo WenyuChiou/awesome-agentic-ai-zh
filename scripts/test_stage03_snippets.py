@@ -125,5 +125,40 @@ def test_the_agent_written_from_the_page_stops_after_five_tries(
     assert "5" in capsys.readouterr().out.splitlines()[-1]
 
 
+def _same_program(page: str, file: Path) -> None:
+    shipped = ast.parse(file.read_text(encoding="utf-8"))
+    shipped.body = shipped.body[1:]  # The note at the top of by_hand.py is not on the page.
+    assert ast.dump(ast.parse(page)) == ast.dump(shipped), file
+
+
+@pytest.mark.parametrize("suffix", ["", ".en", ".zh-Hans"])
+def test_the_finished_files_are_what_the_pages_build(suffix: str) -> None:
+    kit = ROOT / "examples/trip" / suffix.lstrip(".")
+    agent, _parts = _reader_file(ROOT / f"stages/03-tool-use-and-hello-agent{suffix}.md")
+    _same_program(agent, kit / "C1/by_hand.py")
+
+    page = (ROOT / f"stages/06-memory-rag{suffix}.md").read_text(encoding="utf-8")
+    connect, memory, two_lines = PYTHON_FENCE_RE.findall(page.split('<a id="stage6-memory"></a>', 1)[1].split("\n## ", 1)[0])[-3:]
+    loop, guard = "for step in range(5):", '    if name != "get_weather":'
+    assert agent.count(loop) == agent.count(guard) == 1
+    assert f"`{guard.strip()}`" in page.split(two_lines)[0].splitlines()[-3], "the page says where the two lines go"
+    agent = agent.replace(loop, f"{connect}\n{memory}\n{loop}").replace(guard, two_lines + guard)
+    _same_program(agent.replace("from my_search import", "from search import"), kit / "C2/by_hand.py")
+
+
+@pytest.mark.parametrize("folder", ["", "en", "zh-Hans"])
+def test_the_finished_agent_refuses_forms_it_cannot_read(folder: str) -> None:
+    """The model can write anything into a form, so nothing it writes may stop the program."""
+    tree = ast.parse((ROOT / "examples/trip" / folder / "C2/by_hand.py").read_text(encoding="utf-8"))
+    tree.body = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in {"use_tool", "get_weather"}
+                 or isinstance(node, ast.Assign) and node.targets[0].id == "WEATHER"]
+    saved: list[str] = []
+    names: dict[str, object] = {"remember": lambda note: saved.append(note) or "saved"}
+    exec(compile(tree, "by_hand.py", "exec"), names)
+    for args in (["x"], None, "x", 6, {}, {"note": ""}, {"note": None}):
+        assert isinstance(names["use_tool"]("remember", args), str) and not saved
+    assert names["use_tool"]("remember", {"note": ["no spicy food"]}) == "saved" and isinstance(saved[0], str)
+
+
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__]))

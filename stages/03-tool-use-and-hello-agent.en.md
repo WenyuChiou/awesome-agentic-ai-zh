@@ -89,11 +89,11 @@ The older optional exercises use Haiku 4.5, at `$1 / $5` per million tokens. Set
 </table>
 </div>
 
-One round trip goes like this: the model fills in a form, your program looks it up, and the result goes back to the model.
+One round trip looks like this.
 
 ![Six steps to check the weather once. The model notices something is missing and fills in a request. Your program checks the request, looks up the weather and sends the result back. The model then writes the answer.](../resources/diagrams/tool-use-loop.en.png)
 
-The model on the top row only fills in the form. Your program on the bottom row does the looking up. If it blocks a request, it sends back the reason too.
+The model on the top row only fills in the form. Your program on the bottom row does the looking up. If the form is wrong, your program blocks it and sends back the reason.
 
 <a id="choose-the-right-method-first"></a>
 <a id="-choose-the-right-method-first"></a>
@@ -127,14 +127,14 @@ python -m pip install -r requirements.txt
 python demo.py
 ```
 
-**② Now with a real model.** Open Ollama, then run these two lines. The first time, wait for the download.
+**② Now with a real model.** Open Ollama ([get it here](https://ollama.com/download)), then run these two lines. The first time, wait for the model to download.
 
 ```powershell
 ollama pull qwen2.5:3b
 python starter.py
 ```
 
-The wording changes a little every time. If it suggests **Sunday**, it worked.
+If it suggests **Sunday**, it worked.
 
 **③ Look at the screen and find out who did what.**
 
@@ -147,9 +147,9 @@ The wording changes a little every time. If it suggests **Sunday**, it worked.
 </tbody>
 </table>
 
-It asked the model **twice**. The first time, the model said which two days it wanted to check. The second time, it read the results and answered.
+It asked the model **twice**. First the model said which two days to check. Then it read the results and answered.
 
-**What if it checked only one day, or answered without checking?** Small models do that sometimes. Don’t trust that answer, just run it again. Look at what it checked first, then at what it said.
+**What if it checked only one day, or mixed the two up?** Small models do that sometimes. Look at what it checked first, then at what it said. If they disagree, trust the result.
 
 <a id="trip-build"></a>
 <a id="exercise-3-implement-react-from-scratch-no-framework"></a><a id="exercise-3-write-the-loop-yourself-react"></a>
@@ -177,7 +177,7 @@ print(get_weather("Saturday"))
 
 It prints the weather for Saturday. Once you see it, delete the last `print`.
 
-**② Write a description of the tool.** The model cannot see your program. This description is all it sees. Add it at the end of the file. It does not print anything yet.
+**② Write a description of the tool.** The model cannot see your program. This is all it sees. Add it at the end of the file. It prints nothing yet.
 
 ```python
 TOOLS = [{
@@ -211,7 +211,7 @@ messages = [
 
 
 def ask_model():
-    reply = client.chat.completions.create(model="qwen2.5:3b", messages=messages, tools=TOOLS)
+    reply = client.chat.completions.create(model="qwen2.5:3b", messages=messages, tools=TOOLS, temperature=0)
     return reply.choices[0].message
 
 
@@ -259,6 +259,17 @@ Here is what the new lines do.
 - **`tool_call_id`** The number on each form, so the model knows which result belongs to which form.
 - **`range(5)`** Ask 5 times at most.
 - **The last `else`** It lines up with `for`. That is not a typo. It only runs when 5 tries went by without an answer.
+- **`temperature=0`** From the last step. Keeps the answers more stable.
+
+<details markdown="1">
+<summary>Not sure what a line does?</summary>
+
+- **`**WEATHER[day]`** Puts that day’s temperature and rain chance into the same dictionary.
+- **`json.loads(...)`** The model’s form is plain text. This turns it into a dictionary, so you can get `day`.
+- **`json.dumps(...)`** The other way round: turns the dictionary into text for the model.
+- **`reply.model_dump(exclude_none=True)`** Turns the model’s reply into a dictionary and leaves out empty fields.
+
+</details>
 
 <a id="trip-guard"></a>
 ### Exercise 3: What happens if you ask about Friday?
@@ -295,7 +306,7 @@ In the loop, replace the two lines `day = …` and `result = …` with these.
 
 Then change the question back to “Saturday or Sunday, which is better for a walk?”
 
-Letting the model use only the tools you list is called an **allowlist**. `send_email` is not on the list, so filling it in does nothing.
+Letting the model use only the tools you list is called an **allowlist**. If it asks for `send_email`, nothing runs, because that is not on the list.
 
 **④ See what it looks like when it never stops.** This time the model keeps asking for Saturday and never answers.
 

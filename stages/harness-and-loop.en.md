@@ -20,7 +20,7 @@ Here you first set what it may change, then add an automatic check, and let it f
 ## 🚪 Entry requirements
 
 - **Coming from Track B?** Finish [B4](../tracks/cli/code-and-test.en.md) first, so you have a draft message.
-- **Coming from Track C?** Finish C1 to C3, so you have `my_plan.py`. Skim the core terms (their examples are about dinner), then do [the trip exercise](#for-track-c).
+- **Coming from Track C?** Finish C1 to C3, so you have `my_plan.py`. Skim the core terms (the examples are Track B’s dinner), then do [the trip exercise](#for-track-c).
 
 On Track B, [download the dinner practice kit](../examples/dinner/dinner.en.zip), unzip it, copy its `loop` folder to your desktop and open only that copy in your assistant. The message inside has three mistakes on purpose. The assistant will fix them.
 
@@ -109,6 +109,7 @@ For other assistants, follow the official pages in the link above.
 <a id="harness"></a><a id="exercise-2-tune-the-harness-by-adding-a-check"></a>
 ### Exercise 2: Add an automatic check
 
+<a id="harness-parts"></a>
 You already have most of the parts. Only the last row is missing.
 
 <div align="center" markdown="1">
@@ -255,15 +256,6 @@ In Antigravity, `/goal` has no limit on tries, so it matters even more to write 
 
 </details>
 
-<a id="advanced-choice"></a><a id="ledger-options"></a>
-## ⚖ Optional: Should you add another check?
-
-Do the job three times with the check and three times without. See which makes fewer mistakes.
-
-- [Ask another assistant for a review](review-and-trim.en.md#review)
-- [Compare advanced designs](07.5-advanced-agentic-concepts.en.md)
-- <a href="https://www.anthropic.com/research/harness-design-long-running-apps">How Anthropic decides which checks to keep</a>
-
 <a id="-how-do-tracks-b-and-c-differ"></a><a id="for-track-c"></a>
 ## 🧭 On Track C? Let the trip assistant check itself
 
@@ -305,7 +297,7 @@ else:
 
 - The plan is fixed here, so it is easier to see what changes in the draft.
 - The last `else` lines up with `for`. It runs only when all three tries fail.
-- The core terms are all here. The **boundary**: it only writes and cannot send. The **stop condition**: `MAX_TRIES`. The rules, the plan and the check together are your own **harness**.
+- The core terms are all here. The **boundary**: it only writes and cannot send. The **stop condition**: `MAX_TRIES`. The rules, the plan and the check together are your own **harness**. [This table](#harness-parts) shows which station each part came from.
 - The finished version is `loop.py`.
 
 </details>
@@ -326,6 +318,15 @@ Passed, stop
 **④ Break the check on purpose.** Set it back to `3` and change “Sunday” to “Friday” in `MUST`. In our test, a good draft failed three times. **If the check is wrong, good work fails too.** Change “Friday” back to “Sunday”.
 
 **Why not ask the model, “Is this right?”** We tried. It said no every time, even to the correct draft.
+
+<a id="advanced-choice"></a><a id="ledger-options"></a>
+## ⚖ Optional: Should you add another check?
+
+Do the job three times with the check and three times without. See which makes fewer mistakes.
+
+- [Ask another assistant for a review](review-and-trim.en.md#review)
+- [Compare advanced designs](07.5-advanced-agentic-concepts.en.md)
+- <a href="https://www.anthropic.com/research/harness-design-long-running-apps">How Anthropic decides which checks to keep</a>
 
 <a id="-on-track-c-here-it-is-in-code"></a>
 ## 📖 Want to know more? These are all free

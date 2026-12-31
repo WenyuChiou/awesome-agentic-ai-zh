@@ -37,7 +37,7 @@ messages = [
 
 
 def ask_model():
-    reply = client.chat.completions.create(model="qwen2.5:3b", messages=messages, tools=TOOLS)
+    reply = client.chat.completions.create(model="qwen2.5:3b", messages=messages, tools=TOOLS, temperature=0)
     return reply.choices[0].message
 
 

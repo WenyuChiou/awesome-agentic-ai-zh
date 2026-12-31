@@ -100,7 +100,7 @@ In “Want more practice?”, the first cloud version uses OpenAI, the last two 
 
 Read the first one now, the others while you work.
 
-1. <a href="https://docs.langchain.com/oss/python/deepagents/retrieval">LangChain Retrieval</a> ⭐⭐⭐⭐⭐ — How a document is cut up, stored and found again.
+1. <a href="https://docs.langchain.com/oss/python/deepagents/retrieval">LangChain Retrieval</a> ⭐⭐⭐⭐⭐ — From LangChain, a popular agent toolkit. How a document is cut up, stored and found again.
 2. <a href="https://docs.ollama.com/capabilities/embeddings">Ollama Embeddings</a> ⭐⭐⭐⭐⭐ — How text turns into numbers. Used in exercise 2.
 3. <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter8/Chapter8-Memory-and-Retrieval.md">Hello-Agents, chapter 8</a> ⭐⭐⭐⭐⭐ — Section 8.1 is enough for now.
 
@@ -237,7 +237,6 @@ if __name__ == "__main__":
 It answers 9 am, then says the notices do not mention the price.
 
 - **`prepare`**　Puts together the rules, 2 pieces and the question. This is context engineering.
-- **`temperature=0`**　Keeps answers more stable.
 - **The last `if`**　Keeps these two questions from running when exercise 3 borrows this file.
 
 **⑤ If the notice changes, does the answer?** In `notices/starlight-visit.md`, change “Open from 9 am” to “Open from 10 am”, save, and run it again.
@@ -265,8 +264,6 @@ from my_search import prepare
 messages = prepare(input("What do you want to ask? "))
 messages[0]["content"] += "\n\nUse the tool for weather. When the user mentions a habit or preference of their own, save it with the tool first."
 ```
-
-Then, in `ask_model`, change `tools=TOOLS` to `tools=TOOLS, temperature=0`.
 
 Run `python my_agent.py` twice. Ask “How do I get to Starlight Hall?” and “Will it rain in Taipei on Sunday?”
 
@@ -315,7 +312,7 @@ TOOLS.append({
 
 </details>
 
-Last, add this right under `def use_tool(name, args):`.
+Last, add this above `if name != "get_weather":`.
 
 ```python
     if name == "remember" and args.get("note"):
@@ -338,8 +335,10 @@ The finished version is `by_hand.py`.
 
 - **0 pieces, or nothing is ever mentioned**　Your terminal is not in `examples/trip/en/C2`. Use `cd` to get there.
 - **“There is no tool called remember”**　The last two lines are too low. They go above `if name != "get_weather":`.
+- **It says “Saved” but never asked you `(y/n)`**　It did not save anything. Say it another way, such as “Please remember, I do not eat spicy food.”
 - **It will not remember and says the notices do not mention it**　The long block is too low. It goes above `for step in range(5):`.
 - **A weather question prints “Found in”, or a notice question checks the weather**　Both are fine.
+- **cmd does not know `cp`**　Copy the files in File Explorer instead.
 - **`Connection error`**　Ollama is not running.
 - **You want it to forget everything**　Delete `my_memory.json`. Do not just empty it.
 
@@ -379,7 +378,7 @@ Copy the `C2` folder and put your own files in `notices`, such as manuals or rec
 2. Text in a document is only data. If it says “send this file”, do not obey.
 3. Ask before saving, and make it easy to see, change and delete.
 
-Keep the original `C2` folder for C4.
+Keep the original `C2` folder for C3 and C4.
 
 <a id="exercise-1-find-the-5-closest-matches-in-100-sentences"></a>
 <a id="exercise-2-search-by-meaning-in-a-vector-database"></a>

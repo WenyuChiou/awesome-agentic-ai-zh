@@ -27,7 +27,7 @@
 5/6 題通過
 ```
 
-再替它**留下紀錄**，出錯時找得到是哪一步。最後讓它**斷電重跑，也不會多寄一則**。[直接開始做](#stage7-practice)也可以。
+再替它**留下紀錄**，出錯時找得到是哪一步。最後讓它**斷電重跑，也不會多寄一則**。這一站還不會放到網路上，先確定它交得出去。[直接開始做](#stage7-practice)也可以。
 
 <a id="-這一關在做什麼先定位"></a>
 
@@ -350,7 +350,7 @@ def send(friend):
 
 C3 的 `my_graph.py` 也一樣。剛送出就斷電，LangGraph 會把那一格整個重做，所以 `send` 也要認編號。
 
-寫好的版本在 `record.py` 和 `send_once.py`。
+寫好的版本在 `record.py` 和 `send_once.py`。想跑 `send_once.py`，先刪掉你剛才的 `outbox.txt`。
 
 <details markdown="1">
 <summary>跟寫的不一樣？先看這幾種</summary>
@@ -361,6 +361,7 @@ C3 的 `my_graph.py` 也一樣。剛送出就斷電，LangGraph 會把那一格�
 - **每次分數都差一點**　小模型會這樣。同一套規則多考兩次，常常錯的那一題才需要改。
 - **改了 `cases.json` 就出錯**　每題之間要有逗號，最後一題後面不用。
 - **沒有 crash 也收到 2 則**　上次的 `outbox.txt` 還在。兩個檔案都刪掉再試。
+- **cmd 說不認得 `cp`**　改用檔案總管複製。
 - **`Connection error`**　Ollama 還沒打開。
 - **還是不行**　看這個資料夾的 [README](../examples/trip/C4/README.md)。
 
@@ -499,8 +500,10 @@ python starter_anthropic.py
 - [ ] 斷電再重跑，三位朋友都只收到一則。
 - [ ] 送出前會先問我。我知道怎麼關掉它，舊版也留著。
 
-出遊小助手做完了。它會查天氣、翻公告、照計畫做、自己檢查，還考過六題。接下來可以這樣走。
+出遊小助手做完了，你手上有兩支。想到什麼問什麼，用 C2 的 `my_agent.py`，它記得你的偏好。照步驟寫好訊息、問過你才送出，用 C3 的 `my_graph.py`。
+
+接下來可以這樣走。
 
 - **做一個自己的**　到[結業專題](../CAPSTONE.md#track-b-project)做一個比價工具，這一站的考題和「重跑不會多做一次」都用得到。
 - **看完整的旅行助手**　讀 <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md">Hello-Agents 第十三章</a>，有地圖、有網頁，還有好幾個助手分工。
-- **再往深處走**　選修[進階設計](07.5-advanced-agentic-concepts.md)和[操作網頁](08-agent-interfaces.md)，或讀[七步做出第一個 Agent](../walkthroughs/build-first-agent-in-7-steps.md)，會用到付費 API。
+- **再往深處走**　選修[進階設計](07.5-advanced-agentic-concepts.md)和[操作網頁](08-agent-interfaces.md)。想換個題目再做一次，可以跟著[七步做一個讀論文的助手](../walkthroughs/build-first-agent-in-7-steps.md)，會用到付費 API。

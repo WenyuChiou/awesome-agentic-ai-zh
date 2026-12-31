@@ -77,7 +77,9 @@ def ask(question, client):
         for name, tool in TOOLS.items()
     ]
     for step in range(1, MAX_STEPS + 1):
-        reply = client.chat.completions.create(model=MODEL, messages=messages, tools=tools).choices[0].message
+        reply = client.chat.completions.create(
+            model=MODEL, messages=messages, tools=tools, temperature=0,  # 0：回答比較固定
+        ).choices[0].message
         if not reply.tool_calls:
             print(f"第 {step} 輪　回答：{reply.content}")
             return reply.content
