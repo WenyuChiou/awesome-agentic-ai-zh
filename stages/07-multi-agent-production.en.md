@@ -212,7 +212,7 @@ In our test all six passed. Check the questions that were right before as well. 
 - **`must say`** can hold several wordings, such as `["not allowed", "cannot"]`. One match is enough.
 - **`found in`** takes “notice name | heading”. Leave it empty if the notices don’t cover it.
 
-**Tests miss things too.** Look at the lunch question in `python demo.py 3`. The answer says nothing is mentioned about the exhibition rooms, but the notice says no food there. It passed, as `must say` only has `courtyard`. Try `No food` and rerun the demo: now it fails. Then put `courtyard` back.
+**Tests miss things too.** Look at the ticket question in `python demo.py 2`. It says the information “is not provided”, which is right. Take `not provided` out of that question’s `must say` and rerun the demo: now it fails. Then put it back. If a score looks odd, read the answer first.
 
 Stuck? Compare with `starter.py`. It also remembers your last score and tells you which question got better or worse.
 

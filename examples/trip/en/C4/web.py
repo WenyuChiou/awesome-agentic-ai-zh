@@ -6,7 +6,7 @@ Run it:
     python web.py
     python web.py share    also prints a link friends can open on a phone, with a password
 
-Your finished my_web.py looks like this. Compare when you are stuck.
+Your finished my_web.py looks like this. Compare when you are stuck. It uses the original rules.
 """
 
 import secrets

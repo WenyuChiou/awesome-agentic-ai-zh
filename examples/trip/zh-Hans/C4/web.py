@@ -6,7 +6,7 @@
     python web.py
     python web.py share    多打印一个网址，朋友用手机也打得开，要输入密码
 
-照着做完的 my_web.py 就像这样，卡住时可以对照。
+照着做完的 my_web.py 就像这样，卡住时可以对照。这里用的是原本的规则。
 """
 
 import secrets

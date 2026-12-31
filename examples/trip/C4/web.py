@@ -6,7 +6,7 @@
     python web.py
     python web.py share    多印一個網址，朋友用手機也打得開，要輸入密碼
 
-照著做完的 my_web.py 就像這樣，卡住時可以對照。
+照著做完的 my_web.py 就像這樣，卡住時可以對照。這裡用的是原本的規則。
 """
 
 import secrets

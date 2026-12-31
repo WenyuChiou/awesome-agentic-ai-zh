@@ -16,7 +16,7 @@
 | `starter_anthropic.py` | 云端版，用 Anthropic 考同一组题目 |
 | `record.py` | 每做一步记一行。照练习 2 写完就像这样 |
 | `send_once.py` | 断电再重跑，也只发一次。照练习 3 写完就像这样 |
-| `web.py` | 选做的聊天网页。照[下面](#chat-page)写完就像这样 |
+| `web.py` | 选做的聊天网页。照[下面](#chat-page)写完就像这样，这里用的是原本的规则 |
 | `test.py`、`test_anthropic.py` | 不用模型，检查程序有没有写坏 |
 
 考的是 `../C2` 的助手，记录用的是 `../C3` 的小助手，三个文件夹要放在一起。
@@ -70,6 +70,8 @@ python starter_anthropic.py
 这一题用 [Gradio](https://github.com/gradio-app/gradio)，免费，写几行 Python 就有网页。做起来约 30 分钟。先做完[练习 1](../../../stages/07-multi-agent-production.zh-Hans.md#核心练习-1eval)，文件夹里要有 `my_search.py` 和 `notices`。
 
 练习 1 的 ④ 多加了一句规则。把那一句搬到 `my_search.py` 的 `RULES` 最后面，`my_exam.py` 最后一行改回 `exam(RULES)`。考官和聊天网页就会用同一份规则。
+
+想用自己的数据，就把 `my_exam.py`、`cases.json` 和等一下写的 `my_web.py` 放进你自己那个文件夹，跟 `my_search.py`、`notices` 放一起，再把考题和 `my_web.py` 里 `examples` 的问题换成你的。
 
 ### ① 先在自己的电脑打开
 

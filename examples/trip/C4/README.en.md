@@ -18,7 +18,7 @@ The English files are in `examples/trip/en/C4`.
 | `starter_anthropic.py` | Cloud version. Tests Anthropic with the same questions |
 | `record.py` | Writes one line per step. Exercise 2 looks like this when finished |
 | `send_once.py` | Sends once, even after a power cut. Exercise 3 looks like this when finished |
-| `web.py` | Optional chat page. The [steps below](#chat-page) end up like this |
+| `web.py` | Optional chat page. The [steps below](#chat-page) end up like this. It uses the original rules |
 | `test.py`, `test_anthropic.py` | Check the programs without a model |
 
 It tests the assistant in `../C2` and records the one in `../C3`, so keep the three folders together.
@@ -72,6 +72,8 @@ Your friends don’t use a terminal, and they don’t have your files. Put the n
 This uses [Gradio](https://github.com/gradio-app/gradio). It’s free, and a few lines of Python make a web page. Allow about 30 minutes. Finish [Exercise 1](../../../stages/07-multi-agent-production.en.md#core-exercise-1-eval) first, so the folder has `my_search.py` and `notices`.
 
 Step ④ of Exercise 1 added one sentence to the rules. Move it to the end of `RULES` in `my_search.py`, and change the last line of `my_exam.py` back to `exam(RULES)`. The test and the chat page then use the same rules.
+
+To use your own files, put `my_exam.py`, `cases.json` and the `my_web.py` you are about to write in your own folder, next to `my_search.py` and `notices`. Then replace the test questions, and the `examples` in `my_web.py`, with yours.
 
 ### ① Open it on your own computer first
 
