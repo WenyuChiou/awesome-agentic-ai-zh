@@ -29,7 +29,7 @@ notice.txt
 
 路线 B 做到这里就可以到 [B5](../tracks/cli/A3-cli-production.zh-Hans.md)。下面的买菜清单是选做。只想学怎么删规则，看[练习 2](#trim)。
 
-**路线 C**　上一页的 `check` 也只看你写进 `MUST` 的字。再跑一次 `python my_loop.py`，把“查到”那几行和最后的草稿，贴给 ChatGPT、Claude 或 Gemini 这类聊天助手，前面加上这段。
+**路线 C**　上一页的 `check` 也只看你写进 `MUST` 的字。再跑一次 `python my_loop.py`，把“查到”那几行和最后的草稿，贴给 ChatGPT、DeepSeek 或 Kimi 这类聊天助手，前面加上这段。
 
 ```text
 你是收到消息的朋友。
@@ -39,9 +39,9 @@ notice.txt
 没找到，就说没找到。
 ```
 
-它说的先自己核对。例如它说“没写几点”，资料里真的有“晚上 7 点”，就把这几个字加进 `MUST`。资料没写的事，像在哪里集合，就不用加。
+它说的先自己核对。例如它说“没写要看什么”，资料里真的有，就把“星星”加进 `MUST`。资料没写的事，像在哪里集合，就不用加。
 
-接着做[练习 2 的路线 C](#trim-rules-c)，再到 [C4](07-multi-agent-production.zh-Hans.md)。
+规则也一样，要试过才知道哪句不能少。接着[拿掉一句试试](#trim-rules-c)，再到 [C4](07-multi-agent-production.zh-Hans.md)。
 
 <a id="dinner-review"></a>
 ## 📌 学习目标
@@ -53,7 +53,7 @@ notice.txt
 
 路线 B 接着用上一页的通知。选做的买菜练习才用到 Python 和 Git。没有 Coding Agent，就把练习粘贴给聊天助手。
 
-路线 C 带着 `my_loop.py` 和 C2 的 `my_search.py`。核心词先看误报、漏报和退步就好。
+路线 C 带着 C3 的 `my_loop.py`、C2 的 `my_search.py`，再开一个聊天助手。核心词先看误报、漏报和退步就好。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
@@ -284,14 +284,14 @@ git commit -m "Buy food that is not at home"
 <details markdown="1">
 <summary>走路线 C？拿掉 <code>RULES</code> 的一句试试看</summary>
 
-规则就写在 [C2](06-memory-rag.zh-Hans.md#stage6-museum) 的 `my_search.py` 里。先在最下面多加一题，前面空 4 格：`answer("在星光馆弄丢东西，去哪里找？")`。
+规则在 [C2](06-memory-rag.zh-Hans.md#stage6-museum) 的 `my_search.py` 里。先回到 `C2` 文件夹，在最下面多加一题，前面空 4 格：`answer("在星光馆弄丢东西，去哪里找？")`。
 
 1. 跑 `python my_search.py`，记下三题的答案。
 2. 拿掉“只看下面的公告。”，再跑一次，哪几题变了？
 3. 放回去，换成拿掉最后一句“公告没提到，……不要猜。”，再跑一次。
 4. 全部放回去。C4 会用到这份规则。
 
-实际试过，少了第一句，开门时间那题变成“公告没写”。少了最后一句，弄丢东西那题说可以寄存行李，根本没回答到。少问那一题，就看不出来。[C4](07-multi-agent-production.zh-Hans.md) 会用六题一起看。
+实际试过，第 2 步后，开门时间那题变成“公告没写”。第 3 步后，弄丢东西那题说可以寄存行李，答非所问。少问那一题，就看不出来。[C4](07-multi-agent-production.zh-Hans.md) 会用六题一起看。
 
 </details>
 
@@ -381,11 +381,11 @@ Claude Code 的 [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#
 <tr><th scope="col">分类</th><th scope="col">Project</th><th scope="col">推荐度</th><th scope="col">适合谁</th><th scope="col">先注意什么</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">审查</th><td><a href="https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew">claude-quickstarts：PR review crew</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>做完 C4，想自己写一组审查 Agent</td><td>MIT 授权。要 Linux 和 API 密钥，示范跑一次约 US$1</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>审查</th><td><a href="https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew">claude-quickstarts：PR review crew</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>做完 C4，想自己写一组审查 Agent</td><td>MIT 授权。要 Linux 和 API 密钥，示范跑一次约 US$1</td></tr>
 <tr><td><a href="https://github.com/google/elephant-goldfish-model">Elephant–Goldfish</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看两个助手互相挑错</td><td>Apache-2.0。一个写，另一个只看成品</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">规则文件</th><td><a href="https://github.com/agentsmd/agents.md">agents.md</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想用一份规则，给好几家助手读</td><td>MIT 授权。先看<a href="../tracks/cli/A2-cli-workflow.zh-Hans.md#cli-5">你的助手读哪个文件名</a></td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>规则文件</th><td><a href="https://github.com/agentsmd/agents.md">agents.md</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想用一份规则，给好几家助手读</td><td>MIT 授权。先看<a href="../tracks/cli/A2-cli-workflow.zh-Hans.md#cli-5">你的助手读哪个文件名</a></td></tr>
 </tbody>
 </table>
 </div>

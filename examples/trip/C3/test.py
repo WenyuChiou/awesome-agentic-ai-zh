@@ -76,10 +76,17 @@ def test_the_draft_is_still_there_after_closing_the_program():
         assert sent() == 1
 
 
-def test_an_empty_plan_still_stops_for_you():
-    lines = iter(["我不會列計畫", DRAFT])
-    with trip(lambda *_: next(lines)) as (app, _):
-        assert run(app)["notes"] == [] and sent() == 0
+def test_an_empty_plan_writes_no_draft():
+    with trip(lambda *_: "我不會列計畫") as (app, _):
+        assert run(app)["draft"] == "", "沒有資料，就不要寫草稿"
+        assert run(app, reply="y") is None and sent() == 0
+
+
+def test_a_new_question_does_not_replace_the_waiting_draft():
+    with trip(script()) as (app, _):
+        run(app)
+        assert run(app, "月河館在哪裡？") is None, "先回答完，才能問下一題"
+        assert run(app, reply="y")["draft"] == DRAFT and sent() == 1
 
 
 def test_loop_stops_when_it_passes_or_after_three_tries():

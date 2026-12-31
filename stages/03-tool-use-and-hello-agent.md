@@ -68,6 +68,7 @@
 
 </details>
 
+<a id="-先認識八個核心詞"></a>
 ## 🧩 先認識六個核心詞
 
 <div class="reader-core-terms reader-terms-list">
@@ -272,9 +273,11 @@ KeyError: '週五'
 
 ```python
 def use_tool(name, args):
+    if not isinstance(args, dict):
+        return "格式不對"
     if name != "get_weather":
         return f"沒有 {name} 這個工具"
-    if args.get("day") not in WEATHER:
+    if args.get("day") not in list(WEATHER):
         return "沒有這天的天氣，只有週六和週日"
     return get_weather(args["day"])
 ```
@@ -540,7 +543,7 @@ Windows 的路徑要寫成 `C:\\Users\\...`，反斜線打兩次。
     </tr>
   </thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">官方文件</th><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Anthropic — How Tool Use Works</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看模型在哪裡停下來，等你的程式接手。</td><td>官方文件</td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" nowrap>官方文件</th><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Anthropic — How Tool Use Works</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看模型在哪裡停下來，等你的程式接手。</td><td>官方文件</td></tr>
     <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">Anthropic — Handle Tool Calls</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>工具失敗時，看結果怎麼還給模型。</td><td>官方文件</td></tr>
     <tr><td><a href="https://docs.ollama.com/capabilities/tool-calling">Ollama — Tool Calling</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>照著範例跑一次，再跟你寫的比一比。</td><td>官方文件</td></tr>
     <tr><td><a href="https://developers.openai.com/api/docs/guides/function-calling">OpenAI — Function Calling</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想換 OpenAI 的模型時看。</td><td>官方文件</td></tr>
@@ -548,24 +551,24 @@ Windows 的路徑要寫成 `C:\\Users\\...`，反斜線打兩次。
     <tr><td><a href="https://arxiv.org/abs/2210.03629">ReAct paper</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看摘要和第一張圖就好。</td><td>原始論文；arXiv</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">官方課程與範例</th><td><a href="https://github.com/anthropics/claude-cookbooks/tree/main/tool_use">Anthropic Tool Use Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>從一個工具，練到一次用好幾個。</td><td>維護中；MIT</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>官方課程<br>與範例</th><td><a href="https://github.com/anthropics/claude-cookbooks/tree/main/tool_use">Anthropic Tool Use Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>從一個工具，練到一次用好幾個。</td><td>維護中；MIT</td></tr>
     <tr><td><a href="https://github.com/anthropics/claude-quickstarts">Anthropic Quickstarts</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看完整的應用怎麼接工具時看。</td><td>維護中；MIT</td></tr>
     <tr><td><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft AI Agents for Beginners</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想換一套課程學時，挑一章讀。</td><td>維護中；MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">自己動手寫</th><td><a href="https://github.com/pguso/ai-agents-from-scratch">ai-agents-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用 TypeScript 和本機模型從零寫起，也有 Python 版。對照你在練習 2 寫的迴圈。</td><td>維護中；MIT</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>自己動手寫</th><td><a href="https://github.com/pguso/ai-agents-from-scratch">ai-agents-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用 TypeScript 和本機模型從零寫起，也有 Python 版。對照你在練習 2 寫的迴圈。</td><td>維護中；MIT</td></tr>
     <tr><td><a href="https://huggingface.co/learn/agents-course/en/unit1/tools">Hugging Face · Tools</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>查天氣需要提供什麼資料？</td><td>免費教材，示範工具怎麼運作。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">跟框架比一比</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>這裡的助手用寫程式來呼叫工具，可以比比看。</td><td>維護中；Apache-2.0</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>跟框架比一比</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>這裡的助手用寫程式來呼叫工具，可以比比看。</td><td>維護中；Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/google/adk-python">ADK Python</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>對照查時間的範例，看工具怎麼交給助手。</td><td>Apache-2.0。先看範例，再看原始碼。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">一章一章讀</th><td><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想一章一章完整讀時看這套。先看第一章和第四章。</td><td>維護中；CC BY-NC-SA 4.0</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>一章一章讀</th><td><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想一章一章完整讀時看這套。先看第一章和第四章。</td><td>維護中；CC BY-NC-SA 4.0</td></tr>
     <tr><td><a href="https://github.com/datawhalechina/how-agentic">How-Agentic</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>同一位作者的新書。先看第一章，用一個旅行助手講迴圈。</td><td>維護中；CC BY-NC-SA 4.0，有英文版</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">固定格式</th><td><a href="https://github.com/567-labs/instructor">instructor</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想讓答案一定有固定欄位時看。</td><td>原 <code>jxnl/instructor</code> 已轉址；MIT</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>固定格式</th><td><a href="https://github.com/567-labs/instructor">instructor</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想讓答案一定有固定欄位時看。</td><td>原 <code>jxnl/instructor</code> 已轉址；MIT</td></tr>
     <tr><td><a href="https://github.com/dottxt-ai/outlines">outlines</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想在自己電腦上限制輸出格式時看。</td><td>維護中；Apache-2.0</td></tr>
   </tbody>
 </table>

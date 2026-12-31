@@ -76,6 +76,18 @@ def test_two_preferences_are_both_kept_and_an_empty_file_is_fine():
         assert memory.load() == []
 
 
+def test_a_broken_memory_file_says_so_in_plain_words():
+    with my_answer("n"):
+        for text in ('["1",]', '{"1": "2"}', "[1]"):
+            memory.FILE.write_text(text, encoding="utf-8")
+            try:
+                memory.load()
+            except SystemExit as problem:
+                assert memory.FILE.name in str(problem)
+            else:
+                raise AssertionError("不能把看不懂的檔案當成空的")
+
+
 def test_the_next_question_uses_the_preference_and_forget_removes_it():
     question, find, _ = SCRIPTS["1"]
     with my_answer("n", notes=["都搭捷運"]):

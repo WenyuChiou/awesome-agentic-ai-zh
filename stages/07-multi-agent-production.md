@@ -3,6 +3,7 @@
 > **繁體中文** | [简体中文](./07-multi-agent-production.zh-Hans.md) | [English](./07-multi-agent-production.en.md)
 
 <a id="stage-7--agent-上線工程可測可看可停可恢復"></a>
+<a id="c4--agent-上線工程可測可看可停可恢復"></a>
 
 > [← B、C 共用](review-and-trim.md) · **路線 C · 自己做 Agent** · 下一站：[結業專題](../CAPSTONE.md#track-b-project)
 
@@ -17,6 +18,7 @@
 ```text
 ✓　星光館週日幾點開門？
 　　星光館週日開門時間是上午 9 點到下午 5 點。
+……
 ✗ 答錯　星光館週日有導覽嗎？
 　　星光館週日有導覽服務。
 ✓　星光館門票多少錢？
@@ -56,6 +58,7 @@
 </details>
 
 <a id="-先認識核心詞"></a>
+<a id="-先認識十九個核心詞"></a>
 ## 🧩 先認識七個核心詞
 
 <div class="reader-core-terms reader-terms-list">
@@ -209,7 +212,7 @@ exam(RULES + "公告寫到的時間和地點，也要說出來。")
 - **`要有`** 可以放好幾種說法，例如 `["不能", "不可以"]`，中一個就算對。
 - **`翻到`** 填「公告名稱｜小標題」。公告沒寫的事就留空。
 
-**考題也會漏。** 回頭看 `python demo.py 2` 的第一題。它說開到下午 4 點半，公告寫的是 5 點，考官卻給過，因為 `要有` 只寫了「9 點」。改成「9 點到下午 5 點」，再跑一次就抓得到。
+**考題也會漏。** 回頭看 `python demo.py 2` 的第一題。它說開到下午 4 點半，公告寫的是 5 點，考官卻給過，因為 `要有` 只寫了「9 點」。改成「9 點到下午 5 點」，再跑一次就抓得到。看完改回來。
 
 卡住時，可以對照 `starter.py`。它還會記住上次的成績，直接告訴你哪一題變好、哪一題變差。
 
@@ -264,7 +267,7 @@ record("寫草稿", write, notes)
 - **`finally`**　不管成功還是出錯，都會記一行。
 - **`raise`**　記完還是要停下來，不要假裝沒事。
 
-**② 故意弄錯一個地方，再從紀錄找出來。** 打開剛複製過來的 `my_plan.py`，把 `"週日": 10` 改成 `"週日": 90`，再跑一次。
+**② 故意弄錯一個地方，再從紀錄找出來。** 打開剛複製過來的 `my_plan.py`，把 `"週日": 10` 改成 `"週日": 90`，再跑一次 `my_record.py`。
 
 草稿的理由變怪了。看紀錄，「查天氣：週日」那一行就已經寫著很可能下雨。**問題在資料，不用去改給模型的規則。** 看完改回 `10`。
 
@@ -330,7 +333,7 @@ python my_send.py
 ```python
 def send(friend):
     number = f"看星星-{friend}"
-    if number in read(OUTBOX):
+    if f"{number}｜" in read(OUTBOX):
         print(friend, "寄過了，跳過")
         return
     with OUTBOX.open("a", encoding="utf-8") as file:
@@ -399,6 +402,7 @@ python starter_anthropic.py
 要給更多人用時，每一關該留下什麼證據，看[查閱頁的完整檢查表](../resources/agent-build-reference.md#production-checklist)。
 
 <a id="-推薦小專案有收據的研究助理"></a>
+<a id="-推薦小專案研究助理寄了幾次"></a>
 ## 🎒 推薦小專案：真的讓一位朋友用一次
 
 1. 挑你在 C2 或 C3 換成自己資料的那一個。
@@ -410,6 +414,12 @@ python starter_anthropic.py
 建議先不要讓它替朋友送出東西。訊息先存成檔案，你看過再自己傳。朋友的個資不要留在考題和紀錄裡。
 
 <a id="-進階選修入口保持可見"></a>
+<a id="核心練習-1用-eval-檢查-agent"></a>
+<a id="核心練習-2看見-agent-裡面發生什麼"></a>
+<a id="核心練習-3先停下存好再安全地繼續"></a>
+<a id="核心練習-4把-agent-放進-fastapi-與-docker"></a>
+<a id="選修-a兩個-agent-辯論第三個裁決"></a>
+<a id="選修-b一邊顯示答案一邊確認-cache"></a>
 ## 🔎 想多練一點？挑一題就好
 
 都是選做。每題都有自己的說明，也能先跑不用模型的測試。
@@ -428,6 +438,18 @@ python starter_anthropic.py
 </table>
 
 <a id="-agent-benchmark-landscape怎麼看不要只看排行榜---reward-hacking-警告"></a>
+<a id="-agent-harness先把安全工作間準備好"></a>
+<a id="-agent-loop做一步看結果再決定"></a>
+<a id="-approvalcheckpointresume-與-recovery先停再安全繼續"></a>
+<a id="-eval先說要什麼再決定怎麼評"></a>
+<a id="-harnessloopgraph-與-eval-怎麼合作"></a>
+<a id="-observability出錯時看得見是哪一步"></a>
+<a id="-openrouterpiopencodeorcaqm-到底差在哪"></a>
+<a id="-workflow-graph遇到岔路時知道往哪走"></a>
+<a id="-完整上線路線eval--observability--approvalrecovery--deploy"></a>
+<a id="-排行榜agent-benchmark怎麼看"></a>
+<a id="-進階選修"></a>
+<a id="harness-的-8-個核心元件"></a>
 ## 📖 想多懂一點？
 
 <table align="center">

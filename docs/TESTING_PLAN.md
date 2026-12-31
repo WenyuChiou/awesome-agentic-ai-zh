@@ -254,8 +254,8 @@ Core terms are a table on GitHub and a list on the site. `scripts/test_reader_la
 
 **What is not tested:** no check calls a live model, so answer quality is not claimed. The maintainers ran each
 local exercise with `qwen2.5:3b` in all three languages before writing down its output. The cloud versions were
-checked only with fake replies. C3 needs LangGraph, which CI does not install, so its
-own checks are skipped there. Run `python test.py` in each `C3` folder after changing it.
+checked only with fake replies. C3 needs LangGraph. The `trip-practice` job in `lint.yml` installs it and runs
+the kit plus the `my_graph.py` printed on the C3 page. `pr-gate.yml` does not install it and skips those checks.
 
 `resources/agent-build-reference*` holds what the four pages used to carry: framework and coordination choices,
 hosted services, the full release checklist, Eval Case fields, how to read leaderboards, and terms that are easy to

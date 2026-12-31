@@ -165,7 +165,7 @@ python starter_anthropic.py
 |:---|:---|---:|:---|
 | Stage 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | 纯对话和 Prompt 练习 |
 | C1–C4 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 出游小助手和工具调用练习 |
-| C2 | [`qwen3-embedding:0.6b`](https://ollama.com/library/qwen3-embedding:0.6b) | 639 MB | 找出意思相近的公告（2026-12-30 核查） |
+| C2–C4 | [`qwen3-embedding:0.6b`](https://ollama.com/library/qwen3-embedding:0.6b) | 639 MB | 找出意思相近的公告（2026-12-30 核查） |
 | C4 选做 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | `stage-7/` 的评测、观测与部署；`06-safe-execution` 不需要模型 |
 
 </div>

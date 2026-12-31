@@ -19,7 +19,13 @@ FILE = Path(__file__).parent / "my_memory.json"
 
 def load():
     text = FILE.read_text(encoding="utf-8").strip() if FILE.exists() else ""
-    return json.loads(text or "[]")  # no file yet, or an empty one, both mean nothing is saved
+    try:
+        notes = json.loads(text or "[]")  # no file yet, or an empty one, both mean nothing is saved
+    except ValueError:
+        notes = None
+    if not isinstance(notes, list) or not all(isinstance(note, str) for note in notes):
+        sys.exit(f'{FILE.name} is not readable. Make it look like ["No spicy food"], or delete the file')
+    return notes
 
 
 def save(notes):

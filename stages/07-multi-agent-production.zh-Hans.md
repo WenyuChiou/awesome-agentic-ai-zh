@@ -18,6 +18,7 @@
 ```text
 ✓　星光馆周日几点开门？
 　　星光馆周二到周日，上午 9 点到下午 5 点开放……
+……
 ✗ 答错　可以坐地铁去月河馆吗？
 　　可以坐地铁去月河馆。
 ✓　星光馆门票多少钱？
@@ -198,7 +199,7 @@ exam(RULES)
 - **`grade`**　先看有没有翻对，再看答案。**翻错段**要改找法，**答错**才改规则。
 - **空格不算**　比对前先去掉空格，`9点` 和 `9 点` 都算对。
 
-**④ 只改一句，再考一次。** 坐地铁那题有翻对，只是没说在哪里出站。把最后一行 `exam(RULES)` 换成这样。
+**④ 只改一句，再考一次。** 坐地铁那题翻对了，只是没说在哪里出站。把最后一行 `exam(RULES)` 换成这样。
 
 ```python
 exam(RULES + "公告写到的时间和地点，也要说出来。")
@@ -211,14 +212,14 @@ exam(RULES + "公告写到的时间和地点，也要说出来。")
 - **`要有`** 可以放好几种说法，例如 `["不能", "不可以"]`，中一个就算对。
 - **`翻到`** 填“公告名称｜小标题”。公告没写的事就留空。
 
-**考题也会漏。** 看 `python demo.py 2` 的门票那题，它说“没有提到门票价格”，这是对的。把那题 `要有` 里的“没有提”拿掉，再跑一次，考官却说它答错。看到 ✗，先看看答案，再决定要改规则，还是改考题。
+**考题也会漏。** 看 `python demo.py 2` 的门票那题，它说“没有提到门票价格”，这是对的。把那题 `要有` 里的“没有提”拿掉再跑，考官却说它答错，看完放回去。反过来，要是它答“19 点开门”，里面也有“9 点”，考官照样给过。分数不对劲时，先看答案，再决定改规则还是改考题。
 
 卡住时，可以对照 `starter.py`。它还会记住上次的成绩，直接告诉你哪一题变好、哪一题变差。
 
 <a id="核心练习-2observability"></a>
 ### 练习 2：留下记录，看是哪一步出错
 
-C3 的小助手跑一趟要五步。结果怪怪的时候，光看草稿猜不出是哪一步。
+C3 的小助手跑一趟要五步。结果不对劲的时候，光看草稿猜不出是哪一步。
 
 把你在 C3 写的 `my_plan.py` 复制过来。
 
@@ -266,7 +267,7 @@ record("写草稿", write, notes)
 - **`finally`**　不管成功还是出错，都会记一行。
 - **`raise`**　记完还是要停下来，不要假装没事。
 
-**② 故意弄错一个地方，再从记录找出来。** 打开刚复制过来的 `my_plan.py`，把 `"周日": 10` 改成 `"周日": 90`，再跑一次。
+**② 故意弄错一个地方，再从记录找出来。** 打开刚复制过来的 `my_plan.py`，把 `"周日": 10` 改成 `"周日": 90`，再跑一次 `my_record.py`。
 
 草稿的理由变怪了。看记录，“查天气：周日”那一行就已经写着很可能下雨。**问题在数据，不用去改给模型的规则。** 看完改回 `10`。
 
@@ -332,7 +333,7 @@ python my_send.py
 ```python
 def send(friend):
     number = f"看星星-{friend}"
-    if number in read(OUTBOX):
+    if f"{number}｜" in read(OUTBOX):
         print(friend, "发过了，跳过")
         return
     with OUTBOX.open("a", encoding="utf-8") as file:
@@ -361,7 +362,7 @@ C3 的 `my_graph.py` 也一样。刚发出就断电，LangGraph 会把那一格�
 - **改了 `cases.json` 就出错**　每题之间要有逗号，最后一题后面不用。
 - **没有 crash 也收到 2 条**　上次的 `outbox.txt` 还在。两个文件都删掉再试。
 - **`Connection error`**　Ollama 还没打开。
-- **还是不行**　看这个文件夹的 [README](../examples/trip/C4/README.zh-Hans.md)。
+- **还是不行**　看 C4 的 [README](../examples/trip/C4/README.zh-Hans.md)。
 
 </details>
 
@@ -390,7 +391,7 @@ python starter_anthropic.py
 | 顺序 | 问自己 | 手上要有什么 |
 |:---|:---|:---|
 | 1. **考题** | 改完之后，原本对的还对吗？ | 这次和上次的成绩 |
-| 2. **记录** | 朋友说怪怪的，查得到是哪一步吗？ | 每一步一行的记录 |
+| 2. **记录** | 朋友说不对劲，查得到是哪一步吗？ | 每一步一行的记录 |
 | 3. **停得下来** | 发出、付款、删除前会先问吗？断了再跑，会不会做两次？ | C3 的人工批准、练习 3 的编号 |
 | 4. **部署** | 坏了怎么关掉、怎么换回旧版？ | 停止的方法、旧版的文件 |
 
@@ -410,7 +411,7 @@ python starter_anthropic.py
 4. 答错的，从记录找出是哪一步，再把那一题加进考题。
 5. 改到新旧考题都过，再请朋友问一次。
 
-建议先不要让它替朋友发出东西。消息先存成文件，你看过再自己传。朋友的个人资料不要留在考题和记录里。
+建议先不要让它替朋友发出东西。消息先存成文件，你看过再自己发。朋友的个人资料不要留在考题和记录里。
 
 <a id="-进阶选修入口保持可见"></a>
 <a id="核心练习-1用-eval-检查-agent"></a>
@@ -431,7 +432,7 @@ python starter_anthropic.py
 <tr><th scope="row">怎么看每一步花多少 tokens？</th><td><a href="../examples/stage-7/03-observability/README.zh-Hans.md">记下时间、tokens 和错误</a></td></tr>
 <tr><th scope="row">批准、存盘、复原，怎么一起做？</th><td><a href="../examples/stage-7/06-safe-execution/README.zh-Hans.md">先停下、存好，再安全地继续</a>，不用模型</td></tr>
 <tr><th scope="row">怎么让朋友用网址就能问？</th><td><a href="../examples/stage-7/05-deploy/README.zh-Hans.md">放进 FastAPI 和 Docker</a></td></tr>
-<tr><th scope="row">等太久，能不能边想边显示？</th><td><a href="../examples/stage-7/04-sdk-advanced/README.zh-Hans.md">串流输出和提示词缓存</a></td></tr>
+<tr><th scope="row">等太久，能不能边想边显示？</th><td><a href="../examples/stage-7/04-sdk-advanced/README.zh-Hans.md">流式输出和提示词缓存</a></td></tr>
 <tr><th scope="row">让两个助手吵一架，会更准吗？</th><td><a href="../examples/stage-7/01-multi-agent-debate/README.zh-Hans.md">两个辩论，第三个裁决</a></td></tr>
 </tbody>
 </table>
@@ -502,4 +503,4 @@ python starter_anthropic.py
 
 - **做一个自己的**　到[结业专题](../CAPSTONE.zh-Hans.md#track-b-project)做一个比价工具，这一站的考题和“重跑不会多做一次”都用得到。
 - **看完整的旅行助手**　读 <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md">Hello-Agents 第十三章</a>，有地图、有网页，还有好几个助手分工。
-- **再往深处走**　选修[高端设计](07.5-advanced-agentic-concepts.zh-Hans.md)和[操作网页](08-agent-interfaces.zh-Hans.md)，或读[七步做出第一个 Agent](../walkthroughs/build-first-agent-in-7-steps.zh-Hans.md)，会用到付费 API。
+- **再往深处走**　选修[进阶设计](07.5-advanced-agentic-concepts.zh-Hans.md)和[操作网页](08-agent-interfaces.zh-Hans.md)，或读[七步做出第一个 Agent](../walkthroughs/build-first-agent-in-7-steps.zh-Hans.md)，会用到付费 API。

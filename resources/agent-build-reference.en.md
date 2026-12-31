@@ -45,7 +45,7 @@ For the Ollama exercises, start with LangGraph or CrewAI. After adding tools, re
 
 - **Pick first, then hand over** (dynamic tool selection). Find the few tools the task needs, then give only those to the model. See [LlamaIndex tools](https://docs.llamaindex.ai/en/stable/module_guides/deploying/agents/tools/).
 - **Connect them directly** (tool composition). Pass A's result straight to B without asking the model in between.
-- **Treat look-up as a tool** (tool-augmented retrieval). The model decides whether to look things up, and how many times. C2 shows how.
+- **Treat look-up as a tool** (tool-augmented retrieval). The model decides whether to look things up, and how many times. C2 calls this Agentic RAG.
 
 You can write all three without a framework. A framework saves repeated code and keeps progress and records for you.
 

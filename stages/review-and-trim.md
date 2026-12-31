@@ -39,9 +39,9 @@ notice.txt
 沒找到，就說沒找到。
 ```
 
-它說的先自己核對。例如它說「沒寫幾點」，資料裡真的有「晚上 7 點」，就把這幾個字加進 `MUST`。資料沒寫的事，像在哪裡集合，就不用加。
+它說的先自己核對。例如它說「沒寫要看什麼」，資料裡真的有，就把「星星」加進 `MUST`。資料沒寫的事，像在哪裡集合，就不用加。
 
-接著做[練習 2 的路線 C](#trim-rules-c)，再到 [C4](07-multi-agent-production.md)。
+規則也一樣，要試過才知道哪句不能少。接著[拿掉一句試試](#trim-rules-c)，再到 [C4](07-multi-agent-production.md)。
 
 <a id="dinner-review"></a>
 ## 📌 學習目標
@@ -53,7 +53,7 @@ notice.txt
 
 路線 B 接著用上一頁的通知。選做的買菜練習才用到 Python 和 Git。沒有 Coding Agent，就把練習貼給聊天助手挑錯。
 
-路線 C 帶著 `my_loop.py` 和 C2 的 `my_search.py`。核心詞先看誤報、漏抓和退步就好。
+路線 C 帶著 C3 的 `my_loop.py`、C2 的 `my_search.py`，再開一個聊天助手。核心詞先看誤報、漏抓和退步就好。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
@@ -284,7 +284,7 @@ git commit -m "Buy food that is not at home"
 <details markdown="1">
 <summary>走路線 C？拿掉 <code>RULES</code> 的一句試試看</summary>
 
-規則就寫在 [C2](06-memory-rag.md#stage6-museum) 的 `my_search.py` 裡，做這三步就好。
+規則在 [C2](06-memory-rag.md#stage6-museum) 的 `my_search.py` 裡。先回到 `C2` 資料夾，再做這三步。
 
 1. 拿掉「只看下面的公告。」這一句，跑 `python my_search.py`，看兩題的答案有沒有變。
 2. 放回去，換成拿掉最後一句「公告沒提到，……不要猜。」，再跑一次。
@@ -380,11 +380,11 @@ Claude Code 的 [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#
 <tr><th scope="col">分類</th><th scope="col">Project</th><th scope="col">推薦度</th><th scope="col">適合誰</th><th scope="col">先注意什麼</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">審查</th><td><a href="https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew">claude-quickstarts：PR review crew</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>做完 C4，想自己寫一組審查 Agent</td><td>MIT 授權。要 Linux 和 API 金鑰，示範跑一次約 US$1</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>審查</th><td><a href="https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew">claude-quickstarts：PR review crew</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>做完 C4，想自己寫一組審查 Agent</td><td>MIT 授權。要 Linux 和 API 金鑰，示範跑一次約 US$1</td></tr>
 <tr><td><a href="https://github.com/google/elephant-goldfish-model">Elephant–Goldfish</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看兩個助手互相挑錯</td><td>Apache-2.0。一個寫，另一個只看成品</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">規則檔</th><td><a href="https://github.com/agentsmd/agents.md">agents.md</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想用一份規則，給好幾家助手讀</td><td>MIT 授權。先看<a href="../tracks/cli/A2-cli-workflow.md#cli-5">你的助手讀哪個檔名</a></td></tr>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>規則檔</th><td><a href="https://github.com/agentsmd/agents.md">agents.md</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想用一份規則，給好幾家助手讀</td><td>MIT 授權。先看<a href="../tracks/cli/A2-cli-workflow.md#cli-5">你的助手讀哪個檔名</a></td></tr>
 </tbody>
 </table>
 </div>

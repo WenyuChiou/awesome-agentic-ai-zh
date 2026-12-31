@@ -31,7 +31,7 @@ python -m pip install -r requirements.txt
 python demo.py
 ```
 
-In `python demo.py 2`, the model adds a step to book train tickets. Your program doesn’t know that step, so it skips it.
+In `python demo.py 2`, the model adds a step called “Book tickets”. Your program doesn’t know that step, so it skips it.
 
 ### Local version (Ollama, API cost `$0`)
 
@@ -44,7 +44,7 @@ python starter.py
 python starter.py y
 ```
 
-The first run stops at the draft. Add `y` to send it, or `n` not to. Messages are saved in `outbox.txt`. Nothing is really sent.
+The first run stops at the draft. Add `y` to send it, or `n` not to. Messages are saved in `outbox.txt`. Nothing is really sent. If the power goes out right after sending, a rerun may send it twice. C4 stops that by numbering each message.
 
 Progress is saved in `progress.db`, so you can close the window and carry on later. To start over, delete both files.
 

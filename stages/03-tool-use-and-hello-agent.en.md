@@ -11,7 +11,7 @@
 
 “Which day this weekend is better for a trip?” Ask a model directly and the answer may sound very sure, even though it never saw a forecast.
 
-For an answer you can trust, have it check first. You write a small assistant in a few dozen lines of Python. **It looks up the weather, then stops.** It ends up like this.
+So let it check first. You’ll write a small assistant in a few dozen lines of Python. **It looks up the weather, then stops.** Here is a run.
 
 ```text
 You asked: Saturday or Sunday, which is better for a walk?
@@ -271,27 +271,29 @@ KeyError: 'Friday'
 
 The program crashed. Your data has no Friday, but the model filled it in.
 
-**② Check before you act.** Paste this function above `for step in range(5):`.
+**② Check before you act.** Paste this above `for step in range(5):`.
 
 ```python
 def use_tool(name, args):
+    if not isinstance(args, dict):
+        return "Wrong format"
     if name != "get_weather":
         return f"There is no tool called {name}"
-    if args.get("day") not in WEATHER:
+    if args.get("day") not in list(WEATHER):
         return "No weather for that day, only Saturday and Sunday"
     return get_weather(args["day"])
 ```
 
-Then replace the two lines `day = …` and `result = …` inside the loop with these two.
+In the loop, replace the two lines `day = …` and `result = …` with these.
 
 ```python
         args = json.loads(call.function.arguments)
         result = use_tool(call.function.name, args)
 ```
 
-**③ Ask about Friday again.** This time it prints “No weather for that day, only Saturday and Sunday”, and the model will most likely say it has nothing for Friday. When you block a request, tell the model why.
+**③ Ask about Friday again.** This time it prints “No weather for that day, only Saturday and Sunday”, and the model usually says it has nothing for Friday. When you block a request, tell the model why.
 
-Afterwards, change the question back to “Saturday or Sunday, which is better for a walk?”
+Then change the question back to “Saturday or Sunday, which is better for a walk?”
 
 Letting the model use only the tools you list is called an **allowlist**. `send_email` is not on the list, so filling it in does nothing.
 
@@ -580,7 +582,7 @@ There are three classic ways to write an agent by hand. This station uses the fi
 ## ✅ Self-check before C2
 
 - [ ] I can say which line on screen the model filled in and which one the program looked up.
-- [ ] My `my_agent.py` checks both days, then suggests Sunday.
+- [ ] `my_agent.py` checks both days and usually picks Sunday.
 - [ ] When I ask about Friday, it says there is no data instead of crashing.
 - [ ] I know after how many tries it stops, and why it has to.
 - [ ] I look at what it checked before I trust the answer.

@@ -45,9 +45,9 @@ or confusing? If you
 find nothing, say so.
 ```
 
-Check what it says. If it says the time is missing, and the notes do say 7 pm, add that to `MUST`. If the notes don’t cover it, such as where to meet, leave it.
+Check what it says. If it says stargazing is missing, and the notes do mention it, add that to `MUST`. If the notes don’t cover it, such as where to meet, leave it.
 
-Then do [the Track C part of Exercise 2](#trim-rules-c) and go on to [C4](07-multi-agent-production.en.md).
+Rules need testing too. [Take one sentence out](#trim-rules-c) to see which you need, then go on to [C4](07-multi-agent-production.en.md).
 
 <a id="dinner-review"></a>
 ## 📌 Learning goals
@@ -60,7 +60,7 @@ Then do [the Track C part of Exercise 2](#trim-rules-c) and go on to [C4](07-mul
 
 Track B keeps using the message from the previous page. Only the optional shopping list needs Python and Git. No coding agent? Paste the exercise into a chat assistant and ask it to find mistakes.
 
-On Track C, bring `my_loop.py` and `my_search.py` from C2. The terms you need are **False Positive**, **False Negative** and **Regression**.
+Track C needs `my_loop.py` (C3), `my_search.py` (C2) and a chat assistant. Learn **False Positive**, **False Negative** and **Regression**.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
@@ -302,7 +302,7 @@ For each rule you keep, <a href="https://claude.dev/blog/rethinking-claude-code-
 <details markdown="1">
 <summary>On Track C? Take one sentence out of <code>RULES</code></summary>
 
-The rules are in `my_search.py` from [C2](06-memory-rag.en.md#stage6-museum). First add one more question at the very end, 4 spaces in: `answer("Can I bring my dog to Starlight Hall?")`.
+Go back to the `C2` folder. The rules are in `my_search.py` from [C2](06-memory-rag.en.md#stage6-museum). First add one more question at the very end, 4 spaces in: `answer("Can I bring my dog to Starlight Hall?")`.
 
 1. Run `python my_search.py` and note the three answers.
 2. Take out “Do not guess.” and run it again. Which answers changed?

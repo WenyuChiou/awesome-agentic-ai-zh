@@ -95,6 +95,48 @@ def test_the_practice_passes_its_own_checks(locale: str, station: str, name: str
     assert run.returncode == 0 and "all pass" in run.stdout, run.stderr[-800:]
 
 
+# Stands in for the my_plan.py a reader writes in exercise 2. "boom" makes the second step fail.
+FAKE_PLAN = """
+from pathlib import Path
+QUESTION = "Saturday or Sunday?"
+def make_plan(question): return ["one", "two"]
+def do(step):
+    if step == "two" and Path("boom").exists(): raise RuntimeError("no connection")
+    return step + " done"
+def write(notes): return "a draft from " + ", ".join(notes)
+def send(draft):
+    with open("outbox.txt", "a", encoding="utf-8") as file: file.write(draft + chr(10))
+"""
+
+
+@pytest.mark.parametrize("suffix", ["", ".zh-Hans", ".en"])
+def test_the_graph_from_the_page_never_sends_a_draft_nobody_saw(suffix: str, tmp_path: Path) -> None:
+    pytest.importorskip("langgraph.checkpoint.sqlite", reason="C3 needs LangGraph, which this environment does not have")
+    page = (TRIP.parent.parent / f"stages/04-agent-frameworks{suffix}.md").read_text(encoding="utf-8")
+    exercise = page.split('<a id="stage4-graph"></a>', 1)[1].split("\n## ", 1)[0]
+    nodes, graph = re.findall(r"```python\n(.*?)```", exercise, re.S)[:2]
+    (tmp_path / "my_graph.py").write_text(nodes + graph, encoding="utf-8")
+    (tmp_path / "my_plan.py").write_text(FAKE_PLAN, encoding="utf-8")
+
+    def run(*words: str) -> tuple[int, str, int]:
+        done = subprocess.run([sys.executable, "-B", "-X", "utf8", "my_graph.py", *words],
+                              cwd=tmp_path, capture_output=True, encoding="utf-8", timeout=60)
+        outbox = tmp_path / "outbox.txt"
+        return done.returncode, done.stdout, len(outbox.read_text(encoding="utf-8").splitlines()) if outbox.exists() else 0
+
+    code, nothing_waiting, sent = run("y")
+    assert code == 0 and nothing_waiting.strip() and sent == 0, "saying yes before there is a draft"
+    (tmp_path / "boom").touch()
+    assert run()[0] != 0
+    (tmp_path / "boom").unlink()
+    for _ in range(2):
+        assert run("y") == (0, nothing_waiting, 0), "the run broke before the draft, so there is nothing to agree to"
+    code, screen, sent = run()
+    assert code == 0 and "a draft from one done, two done" in screen and sent == 0
+    assert run("y")[2] == 1
+    assert run("y") == (0, nothing_waiting, 1), "already answered"
+
+
 def test_the_languages_do_not_share_their_words_by_mistake() -> None:
     """Break one string and one step of the program: only the second may count as a difference."""
     source = 'def hello(name):\n    return f"Hi {name}" + "!"\n'

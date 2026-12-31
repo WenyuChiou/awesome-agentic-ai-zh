@@ -36,7 +36,7 @@ def test_the_same_score_can_hide_a_different_mistake():
 
 
 def test_a_lucky_guess_without_the_right_page_does_not_pass():
-    case = CASES[0]
+    case = {**CASES[0], "要有": ["9 点"]}
     assert grade(case, [], "上午 9 点") == "翻错段"
     assert grade(case, pages(case["问题"]), "上午 10 点") == "答错"
     assert grade(case, pages(case["问题"]), "上午9点") == "", "少一个空格，不算错"
@@ -92,6 +92,14 @@ def test_a_new_trip_is_sent_again():
         send_once.send_all("看星星")
         send_once.send_all("看特展")
         assert len(send_once.OUTBOX.read_text(encoding="utf-8").splitlines()) == 6
+
+
+def test_a_longer_trip_name_does_not_hide_a_shorter_one():
+    with empty_folder() as folder:
+        send_once.send_all("看星星")
+        send_once.send_all("星星")
+        assert len(send_once.OUTBOX.read_text(encoding="utf-8").splitlines()) == 6
+        assert not (folder / "progress.tmp").exists(), "写到一半的文件不能留着"
 
 
 if __name__ == "__main__":

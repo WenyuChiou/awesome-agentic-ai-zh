@@ -1178,7 +1178,7 @@ pages:
       odd-results:
         zh-TW: {heading: "🩺 結果怪怪的，先看計畫", anchor: "-結果怪怪的先看計畫"}
         en: {heading: "🩺 Odd result? Read the plan first", anchor: "-odd-result-read-the-plan-first"}
-        zh-Hans: {heading: "🩺 结果怪怪的，先看计划", anchor: "-结果怪怪的先看计划"}
+        zh-Hans: {heading: "🩺 结果不对劲，先看计划", anchor: "-结果不对劲先看计划"}
       mini-project:
         zh-TW: {heading: "🎒 推薦小專案：換成你自己的三步", anchor: "-推薦小專案換成你自己的三步"}
         en: {heading: "🎒 Recommended mini-project: your own three steps", anchor: "-recommended-mini-project-your-own-three-steps"}
@@ -1845,7 +1845,7 @@ pages:
       core-terms:
         zh-TW: {heading: "🧩 先認識七個核心詞", anchor: "-先認識七個核心詞"}
         en: {heading: "🧩 Seven core terms first", anchor: "-seven-core-terms-first"}
-        zh-Hans: {heading: "🧩 先认识七个核心术语", anchor: "-先认识七个核心术语"}
+        zh-Hans: {heading: "🧩 先认识七个核心词", anchor: "-先认识七个核心词"}
       required-reading:
         zh-TW: {heading: "📚 必修閱讀", anchor: "-必修閱讀"}
         en: {heading: "📚 Required reading", anchor: "-required-reading"}
@@ -1885,7 +1885,7 @@ pages:
       projects:
         zh-TW: {heading: "🎯 精選 Projects 與學習資源", anchor: "-精選-projects-與學習資源"}
         en: {heading: "🎯 Curated projects and learning resources", anchor: "-curated-projects-and-learning-resources"}
-        zh-Hans: {heading: "🎯 精选项目与学习资源", anchor: "-精选项目与学习资源"}
+        zh-Hans: {heading: "🎯 精选 Projects", anchor: "-精选-projects"}
       completion:
         zh-TW: {heading: "✅ 進 C3 前的自我檢查", anchor: "-進-c3-前的自我檢查"}
         en: {heading: "✅ Self-check before C3", anchor: "-self-check-before-c3"}
@@ -2145,7 +2145,7 @@ pages:
         zh-Hans: {heading: "练习 3：断电再重跑，也只发一次", anchor: "练习-3断电再重跑也只发一次"}
       before-sharing:
         zh-TW: {heading: "🚀 交給朋友前，先過這四關", anchor: "-交給朋友前先過這四關"}
-        en: {heading: "🚀 Before you hand it to friends, pass these four", anchor: "-before-you-hand-it-to-friends-pass-these-four"}
+        en: {heading: "🚀 Four checks before you hand it to friends", anchor: "-four-checks-before-you-hand-it-to-friends"}
         zh-Hans: {heading: "🚀 交给朋友前，先过这四关", anchor: "-交给朋友前先过这四关"}
       mini-project:
         zh-TW: {heading: "🎒 推薦小專案：真的讓一位朋友用一次", anchor: "-推薦小專案真的讓一位朋友用一次"}

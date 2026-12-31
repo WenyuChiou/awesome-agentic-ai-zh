@@ -32,7 +32,7 @@ Waiting for you. To send it, run
   python starter.py y. If not, use n.
 ```
 
-You write it by hand first, then switch to LangGraph to see what it saves you. You can [start right away](#stage4-practice).
+Write it by hand first, then switch to LangGraph to see what it saves you. You can [start right away](#stage4-practice).
 
 <a id="-start-with-this-choice-map"></a>
 
@@ -99,7 +99,7 @@ In “Want more practice?”, the cloud versions use Haiku 4.5 at `$1 / $5` per 
 </tbody>
 </table>
 
-You can mix all three. Fix what you can. It is easier to check, and it costs less.
+You can mix all three. Fixed steps are easier to check and cost less.
 
 </details>
 
@@ -123,7 +123,7 @@ python -m pip install -r requirements.txt
 
 ### Exercise 1: Run it once and watch it follow the plan
 
-**① Try it without a model.** The plan and the draft are written in advance. At the end it asks whether to send. Type `y` or `n`. The demo keeps no file.
+**① Try it without a model.** The plan and the draft are written in advance. At the end, type `y` or `n`. It says “saved”, but the demo keeps no file.
 
 ```powershell
 python demo.py
@@ -251,7 +251,7 @@ def send(draft):
         file.write(draft + "\n---\n")
 ```
 
-**④ Ask you, then send.** Add these lines at the very end. Start each one 4 spaces in, level with `for`.
+**④ Ask you, then send.** Add these at the very end. Keep the spaces: `draft` is level with `for`.
 
 ```python
     draft = write(notes)
@@ -265,7 +265,7 @@ def send(draft):
 
 Delete the `outbox.txt` left from exercise 1. Run it twice, answer `n` once and `y` once, then open the file. There is only one message.
 
-Your program runs `send`. The model cannot send anything by itself. **For things you cannot undo, let the program hold the line.** Asking the model nicely in the rules is not enough.
+Your program runs `send`. The model cannot send anything by itself. **For things you cannot undo, let the program decide.** Asking the model nicely in the rules is not enough.
 
 Stuck? Compare with `plan.py`. It has a few extra parameters so the tests can swap the model, and does the same work.
 
@@ -351,7 +351,10 @@ app = graph.compile(checkpointer=saver)
 trip = {"configurable": {"thread_id": "stars"}}
 
 if len(sys.argv) > 1:
-    app.invoke(Command(resume=sys.argv[1]), trip)
+    if app.get_state(trip).next == ("approve",):
+        app.invoke(Command(resume=sys.argv[1]), trip)
+    else:
+        print("No draft is waiting")
 else:
     print("Draft:", app.invoke({"notes": []}, trip)["draft"])
     print("Stopped here, waiting for you")
@@ -363,6 +366,7 @@ else:
 - **`thread_id`**　Gives this trip a name, so it can find the same progress next time.
 - **`sys.argv`**　What you type after the file name, such as the `y` in `python my_graph.py y`.
 - **`Command(resume=…)`**　Hands your answer to the node that stopped.
+- **`get_state(trip).next`**　Shows where it stopped. Your answer counts only if that is `approve`, so a draft you have not seen is never sent.
 
 **③ Stop, close it, and carry on.**
 
@@ -389,10 +393,10 @@ The finished version is `starter.py`. It adds checks such as “no draft is wait
 - **The plan is empty, `[]`**　The model did not follow the format. In `PLANNER`, check that each step has a colon and a space after it.
 - **The draft gives an odd reason**　Small models do this. Check the “Found” lines first, then the draft.
 - **`Expected node …` or `KeyError: 'draft'`**　The names a node returns must match the ones in `State`.
-- **`IndentationError`**　The lines from ④ in exercise 2 start 4 spaces in.
+- **`IndentationError`**　Copy ④ in exercise 2 with its leading spaces.
 - **You want to start over**　Delete `my_progress.db` and `outbox.txt`.
-- **`Connection error`**　Ollama is not open yet.
-- **Still stuck**　See the [README](../examples/trip/C3/README.en.md) for this folder.
+- **`Connection error`**　Ollama is not running.
+- **Still stuck**　See the [README](../examples/trip/C3/README.en.md) for C3.
 
 </details>
 
@@ -480,7 +484,7 @@ All optional. Each has its own guide and tests that need no model.
 
 ## 🎯 Curated projects
 
-> Stars show our reading advice for this chapter, not GitHub stars. Five stars first is enough.
+> Stars show our reading advice for this chapter, not GitHub stars. Start with five stars.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Curated projects and learning resources" data-stage-projects="true">
 <table align="center">

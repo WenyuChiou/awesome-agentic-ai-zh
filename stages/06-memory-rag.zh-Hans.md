@@ -37,7 +37,7 @@ C1 的小助手会查天气了。这次问它：“星光馆周日几点开门�
 
 ## 📌 学习目标
 
-- 分清楚哪些事每次查，哪些事记起来。
+- 分清楚哪些事每次查，哪些事记下来。
 - 把公告切成小段，找出最接近问题的两段。
 - 看它翻到哪一段，判断答案有没有根据。
 - 记偏好前先问过你，存了什么看得到，也删得掉。
@@ -62,7 +62,8 @@ C1 的小助手会查天气了。这次问它：“星光馆周日几点开门�
 
 </details>
 
-## 🧩 先认识七个核心术语
+<a id="-先认识七个核心术语"></a>
+## 🧩 先认识七个核心词
 
 <div class="reader-core-terms reader-terms-list">
 <table align="center">
@@ -324,7 +325,7 @@ TOOLS.append({
 
 ```python
     if name == "remember" and args.get("note"):
-        return remember(args["note"])
+        return remember(str(args["note"]))
 ```
 
 **③ 跑两次，看它记不记得。**
@@ -378,7 +379,7 @@ python starter_anthropic.py
 
 复制一份 `C2` 文件夹，把 `notices` 里的文件换成你常要翻的东西，例如家电说明书、社区公告，或自己的食谱。
 
-每个文件第一行写 `# 名称`，每件事前面加 `##` 小标题，再用 `my_search.py` 来问。准备三题考考它：写得很清楚的、换个说法的，还有数据里没有的。
+每个文件第一行写 `# 名称`，每件事前加 `##` 小标题。把 `my_search.py` 最后两行换成你的三题：写得很清楚的、换个说法的、数据里没有的。
 
 **换上自己的数据前，建议先看这三件事。**
 
@@ -426,6 +427,7 @@ python starter_anthropic.py
 <a id="-进阶-rag-技巧跑完基础-rag-之后再看"></a>
 <a id="-进阶-reasoning--reflection--2024-2026-年思潮--覆盖两种路径"></a>
 <a id="2024-2026-最新-memory-作品--三大主线"></a>
+<a id="agent-memory只记值得记允许记能删掉的事"></a>
 <a id="agent-memory只记值得记允许记能删掉的事resourcesagent-memoryzh-hansmd"></a>
 <a id="path-1-prompt-based-reflection--reasoning传统做法"></a>
 <a id="path-2-trained-in-reasoning--reflection2024-2026-年重大转变"></a>
@@ -433,6 +435,7 @@ python starter_anthropic.py
 <a id="四个常被混淆的概念"></a>
 <a id="在五层-stack-里的位置"></a>
 <a id="本-stage-处理-4-个-sub-problem-中的-2-个lance-martin-2025-框架"></a>
+<a id="进阶-rag先找出哪一步坏了再加新技巧"></a>
 <a id="进阶-rag先找出哪一步坏了再加新技巧resourcesadvanced-ragzh-hansmd"></a>
 <a id="进阶coala-framework--agent-memory-的-4-层分类法"></a>
 <a id="进阶generative-agents--三重评分加权经典案例"></a>
@@ -461,16 +464,16 @@ python starter_anthropic.py
 <details markdown="1">
 <summary>记忆只有偏好这一种吗？</summary>
 
-- **语意记忆（Semantic Memory）**　关于你的事，例如“都坐地铁”。
+- **语义记忆（Semantic Memory）**　关于你的事，例如“都坐地铁”。
 - **情节记忆（Episodic Memory）**　发生过的事，例如“上次查过星光馆”。
-- **进程记忆（Procedural Memory）**　做事的步骤，例如“先查公告，再看天气”。
+- **程序记忆（Procedural Memory）**　做事的步骤，例如“先查公告，再看天气”。
 
 </details>
 
 <table align="center">
 <thead><tr><th scope="col">你遇到什么</th><th scope="col">接着看</th></tr></thead>
 <tbody>
-<tr><th scope="row">翻不到，或排太后面</th><td><a href="../resources/advanced-rag.zh-Hans.md">高端 RAG</a></td></tr>
+<tr><th scope="row">翻不到，或排太后面</th><td><a href="../resources/advanced-rag.zh-Hans.md">进阶 RAG</a></td></tr>
 <tr><th scope="row">记错、过期，或好几个人用</th><td><a href="../resources/agent-memory.zh-Hans.md">Agent Memory</a></td></tr>
 <tr><th scope="row">不知道该放什么给模型看</th><td><a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md">Hello-Agents 第九章</a>，先看 9.2 节</td></tr>
 <tr><th scope="row">想看另一种写法</th><td><a href="https://github.com/datawhalechina/how-agentic/blob/main/docs/zh/part01/chapter04.md">How-Agentic 第四章</a>，也是先查资料，再记偏好</td></tr>
@@ -497,7 +500,8 @@ python starter_anthropic.py
 <a id="-精选-projects范本--spec--示例-collection"></a>
 
 <a id="-精选-projects模板--规范--示例合集"></a>
-## 🎯 精选项目与学习资源
+<a id="-精选项目与学习资源"></a>
+## 🎯 精选 Projects
 
 > 星等是这一章的阅读建议，和 GitHub 的星数无关。先看五颗星的就好。
 
@@ -505,18 +509,18 @@ python starter_anthropic.py
 <table align="center">
   <thead><tr><th scope="col">分类</th><th scope="col">资源</th><th scope="col">推荐度</th><th scope="col">先做什么</th><th scope="col">状态／授权</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">文档问答</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>第一次做文档问答，先跑官方示例。</td><td>MIT</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>文档问答</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>第一次做文档问答，先跑官方示例。</td><td>MIT</td></tr>
     <tr><td><a href="https://github.com/deepset-ai/haystack">Haystack</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想比较不同找法时看。</td><td>Apache-2.0</td></tr>
-    <tr><td><a href="https://github.com/infiniflow/ragflow">RAGFlow</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看完整的网页成品时看，架设较费工。</td><td>Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/infiniflow/ragflow">RAGFlow</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看完整的网页成品时看，部署较费事。</td><td>Apache-2.0</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">向量数据库</th><td><a href="https://github.com/chroma-core/chroma">Chroma</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>先在自己电脑上存一段文本，再找回来。</td><td>Apache-2.0</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" nowrap>向量数据库</th><td><a href="https://github.com/chroma-core/chroma">Chroma</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>先在自己电脑上存一段文本，再找回来。</td><td>Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/qdrant/qdrant">Qdrant</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想合并两种找法时看。</td><td>Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/weaviate/weaviate">Weaviate</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想先定好数据字段时看。</td><td>BSD-3-Clause，<code>wl/</code> 要企业授权</td></tr>
     <tr><td><a href="https://github.com/pgvector/pgvector">pgvector</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>已经在用 PostgreSQL 时看。</td><td>PostgreSQL License</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">检查与完整产品</th><td><a href="https://github.com/vibrantlabsai/ragas">Ragas</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用同一组问题，比较修改前后。</td><td>Apache-2.0</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>检查与<br>完整产品</th><td><a href="https://github.com/vibrantlabsai/ragas">Ragas</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用同一组问题，比较修改前后。</td><td>Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/onyx-dot-app/onyx">Onyx</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看完整助手的架构时看。</td><td>MIT，<code>ee</code> 文件夹除外</td></tr>
   </tbody>
 </table>
@@ -529,11 +533,11 @@ python starter_anthropic.py
 <a id="-进入-stage-7-前的自我检查"></a>
 ## ✅ 进 C3 前的自我检查
 
-- [ ] 我能说出哪些事每次查，哪些事记起来。
+- [ ] 我能说出哪些事每次查，哪些事记下来。
 - [ ] 我的 `my_search.py` 找得到盒饭那一段，也会说门票“公告没写”。
 - [ ] 我改了公告，答案就跟着变。
 - [ ] 它先问过我才记，我也知道怎么看、怎么删。
-- [ ] 答案怪怪的，我会先看它翻到哪一段。
+- [ ] 答案不对劲，我会先看它翻到哪一段。
 
 再问它一题：“想去星光馆看星星，周六还是周日好？”屋顶下雨天不开放，要看公告，也要查两天的天气。
 

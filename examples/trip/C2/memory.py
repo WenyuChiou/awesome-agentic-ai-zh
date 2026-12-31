@@ -19,7 +19,13 @@ FILE = Path(__file__).parent / "my_memory.json"
 
 def load():
     text = FILE.read_text(encoding="utf-8").strip() if FILE.exists() else ""
-    return json.loads(text or "[]")  # 還沒有檔案，或內容被清空，都當作沒記過
+    try:
+        notes = json.loads(text or "[]")  # 還沒有檔案，或內容被清空，都當作沒記過
+    except ValueError:
+        notes = None
+    if not isinstance(notes, list) or not all(isinstance(note, str) for note in notes):
+        sys.exit(f'{FILE.name} 的內容看不懂。改成像 ["不吃辣"] 這樣，或整個刪掉重來')
+    return notes
 
 
 def save(notes):

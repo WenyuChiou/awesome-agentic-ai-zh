@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import importlib.util
+import json
 import re
 from pathlib import Path
 
@@ -89,6 +91,21 @@ def test_chapter_titles_put_the_concept_before_the_tool_and_production_details(
     first_screen = stage7.split("## 🧩", 1)[0]
     for name in ("Production Engineering", "Loop Engineering", "Graph Engineering"):
         assert name not in without_closed_details(first_screen)
+
+
+def test_links_to_the_headings_before_the_rewrite_still_land() -> None:
+    """The C pages were rewritten in 2026-12. Blog posts and bookmarks still point at the old headings."""
+    spec = importlib.util.spec_from_file_location("check_anchors_for_old_links", ROOT / "scripts/check-anchors.py")
+    assert spec and spec.loader
+    anchors = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(anchors)
+    old = json.loads((ROOT / "scripts/track-c-old-headings.json").read_text(encoding="utf-8"))
+    assert len(old) == 15 and sum(map(len, old.values())) == 196
+    lost = {
+        page: sorted(set(headings) - anchors.collect_anchors((ROOT / page).read_text(encoding="utf-8")))
+        for page, headings in old.items()
+    }
+    assert not any(lost.values()), {page: names for page, names in lost.items() if names}
 
 
 @pytest.mark.parametrize("locale,config", LOCALES.items())

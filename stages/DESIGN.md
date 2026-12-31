@@ -73,10 +73,10 @@ README、PROGRESS、CAPSTONE、章節頁首、章末下一站與路線圖必須�
 - 順序固定：情境和一段看得到結果的畫面 → 學習目標 → 進入條件 → 核心詞 → 必修閱讀 → 三個練習 → 推薦小專案 → 選做 → 延伸閱讀 → 精選 Projects → 自我檢查。
 - 核心詞 C1 六個，C2、C3、C4 各七個。表格先說意思，再用出遊的例子說這次用在哪裡。GitHub 看表格，文件站改成條列（標記 `reader-core-terms reader-terms-list`）。
 - 三個練習的分工一樣：練習 1 跑寫好的版本，看清楚它做了什麼；練習 2 從空白檔案自己寫；練習 3 加一道保護或換成框架。C1 擋掉不合理的請求並限制次數，C2 問過才記住，C3 換成 LangGraph 並等你同意，C4 斷電重跑也只寄一次。
-- C1 要讓讀者說得出 `schema → call → execute → result → answer`，正文直接寫出 `model → tool call → execute → tool result → model`。模型只提出請求，由程式檢查後才執行。
+- C1 要讓讀者說得出 `schema → call → execute → result → answer`：核心詞表格照這個順序排，練習 1 用一次真的查詢帶著看。模型只提出請求，由程式檢查後才執行。
 - C3 的助手照著計畫一步一步做，寄出前一定停下來等人。B、C 共用的第一頁接著教 Reflection：由程式檢查草稿，最多重寫三次。
 - C4 的寄信先存成本機檔案，不會真的寄出去。交給朋友前的四道關卡順序固定：考過、看得到紀錄、能停能接、最後才是放上去。
-- 本機版用 `qwen2.5:3b`，C2 的語意搜尋多用 `qwen3-embedding:0.6b`。雲端版的檔名是 `starter_anthropic.py`。Anthropic 沒有 embedding API，雲端版翻公告仍用本機的 Ollama。
+- 本機版用 `qwen2.5:3b`，C2 到 C4 翻公告時多用 `qwen3-embedding:0.6b`。雲端版的檔名是 `starter_anthropic.py`。Anthropic 沒有 embedding API，雲端版翻公告仍用本機的 Ollama。
 - 頁面上的畫面都用真的模型跑過，三語各自跑、各自貼。小模型每次寫得不同，頁面要說明哪裡會不一樣，不承諾一定答對。
 - 早期的 `examples/stage-3`、`4`、`6`、`7` 改成選做，頁面只留一張表和第一步。
 - 框架比較、一個做還是分工做、代管服務、完整的上線檢查表、考題欄位、排行榜讀法和名詞差別，放在 `resources/agent-build-reference.md`。四章只留連結，不再重講。

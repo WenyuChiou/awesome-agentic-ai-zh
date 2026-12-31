@@ -42,9 +42,11 @@ def ask_model():
 
 
 def use_tool(name, args):
+    if not isinstance(args, dict):
+        return "格式不對"
     if name != "get_weather":
         return f"沒有 {name} 這個工具"
-    if args.get("day") not in WEATHER:
+    if args.get("day") not in list(WEATHER):
         return "沒有這天的天氣，只有週六和週日"
     return get_weather(args["day"])
 

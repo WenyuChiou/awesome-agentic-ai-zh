@@ -9,7 +9,7 @@
 <a id="c3--排流程workflow-graph-与-agent-框架"></a>
 <!-- freshness: canonical=stages/04-agent-frameworks.md; verified_on=2026-12-16; scope=frameworks,releases,maintenance,licenses,security; max_age_days=90 -->
 
-C2 最后那一题，助手翻了公告，却忘了查天气。要做的事一多，它边想边做，就容易漏掉。
+C2 最后那一题，助手没答出来，或只查了周六。要做的事一多，它边想边做，就容易漏掉。
 
 这一站请它**先把步骤列出来，程序再一步一步照着做**。最后写好约朋友的消息，停下来问你要不要发出。
 
@@ -67,7 +67,7 @@ C2 最后那一题，助手翻了公告，却忘了查天气。要做的事一�
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>交给框架</th><td nowrap><strong>Framework（框架）</strong></td><td>别人写好、可以直接套用的一套程序。</td><td>用 LangGraph 排顺序、存进度。</td></tr>
-<tr><td nowrap><strong>Graph（流程图）</strong></td><td>一格做一件事，叫<strong>节点（Node）</strong>；箭头叫<strong>连接（Edge）</strong>。</td><td>四个节点，查资料那格会重复做。</td></tr>
+<tr><td nowrap><strong>Graph（流程图）</strong></td><td>一格做一件事，叫<strong>节点（Node）</strong>；箭头叫<strong>边（Edge）</strong>。</td><td>四个节点，查资料那格会重复做。</td></tr>
 <tr><td nowrap><strong>State（状态）</strong></td><td>做到哪里、手上有什么，都记在这里。</td><td>计划、查到的资料、草稿。</td></tr>
 </tbody>
 <tbody>
@@ -77,7 +77,7 @@ C2 最后那一题，助手翻了公告，却忘了查天气。要做的事一�
 </table>
 </div>
 
-![由左到右：模型列步骤、程序做一步、模型写草稿，再停下来等你。还有步骤就重复做。你说 y 才发出，说 n 就不送。](../resources/diagrams/trip-plan-flow.zh-Hans.png)
+![由左到右：模型列步骤、程序做一步、模型写草稿，再停下来等你。还有步骤就重复做。你说 y 才发出，说 n 就不发。](../resources/diagrams/trip-plan-flow.zh-Hans.png)
 
 <a id="-先分清loopframework-与-graph"></a>
 <details markdown="1">
@@ -141,7 +141,7 @@ python starter.py y
 
 看到“发出了”，再打开 `outbox.txt` 找刚才那条消息。练习时不会真的发给谁，存进这个文件就当作发出。
 
-再运行一次同样的指令，它会说“没有草稿在等你”，不会多送一条。
+再运行一次同样的命令，它会说“没有草稿在等你”，不会多发一条。
 
 <a id="stage4-plan"></a>
 ### 练习 2：从空白文件开始，自己写一个
@@ -225,7 +225,7 @@ if __name__ == "__main__":
         print("查到：", notes[-1])
 ```
 
-三步都有做，一步也没漏。**这里不让模型决定**，程序照着计划去查就好。翻公告还是会用到 Ollama。
+三步都做了，一步也没漏。**这里不让模型决定**，程序照着计划去查就好。翻公告还是会用到 Ollama。
 
 天气为什么要写“很可能下雨”？实际试过，只写“降雨概率 80%”，小模型反而挑了周六。查到的结果写得白话一点，它比较不会看错。
 
@@ -244,7 +244,7 @@ def send(draft):
         file.write(draft + "\n---\n")
 ```
 
-**④ 问你，才发出。** 在文件最后面加上这几行，前面都空 4 格，跟 `for` 对齐。
+**④ 问你，才发出。** 在文件最后面加上这几行。前面的空格也要复制，`draft` 跟 `for` 对齐。
 
 ```python
     draft = write(notes)
@@ -258,7 +258,7 @@ def send(draft):
 
 先删掉练习 1 留下的 `outbox.txt`。跑两次，一次回答 `n`，一次回答 `y`，再打开它，只会有一条。
 
-`send` 是程序在做，模型自己送不出去。**收不回来的事，交给程序挡比较保险**，只在规则里拜托模型不太够。
+`send` 是程序在做，模型自己发不出去。**收不回来的事，交给程序拦比较保险**，只在规则里拜托模型不太够。
 
 卡住时，可以对照 `plan.py`。它多了几个参数，是为了测试时能换掉模型，做的事一样。
 
@@ -344,7 +344,10 @@ app = graph.compile(checkpointer=saver)
 trip = {"configurable": {"thread_id": "看星星"}}
 
 if len(sys.argv) > 1:
-    app.invoke(Command(resume=sys.argv[1]), trip)
+    if app.get_state(trip).next == ("approve",):
+        app.invoke(Command(resume=sys.argv[1]), trip)
+    else:
+        print("没有草稿在等你")
 else:
     print("草稿：", app.invoke({"notes": []}, trip)["draft"])
     print("停在这里等你")
@@ -354,8 +357,9 @@ else:
 - **`add_conditional_edges`**　先问 `where_next`。还有步骤就再做一步，做完了才写草稿。
 - **`SqliteSaver`**　每做完一格，就把状态存进 `my_progress.db`。存下来的每一份都是 Checkpoint。
 - **`thread_id`**　替这趟出游取个名字，下次才找得到同一份进度。
-- **`sys.argv`**　指令后面多打的字。`python my_graph.py y` 的 `y` 就在这里。
+- **`sys.argv`**　命令后面多打的字。`python my_graph.py y` 的 `y` 就在这里。
 - **`Command(resume=…)`**　把你的回答，交给刚才停住的那一格。
+- **`get_state(trip).next`**　看现在停在哪一格。真的停在 `approve`，才收你的回答。你还没看过的草稿，就不会被发出去。
 
 **③ 停下来，关掉，再接着做。**
 
@@ -363,13 +367,13 @@ else:
 python my_graph.py
 ```
 
-看到草稿后，把终端关掉。重新打开，回到同一个文件夹，再回答它。
+看到草稿后，把终端关掉。重新打开，[激活 `.venv`](../resources/setup-guide.zh-Hans.md#stage-3)，回到同一个文件夹，再回答它。
 
 ```powershell
 python my_graph.py y
 ```
 
-它没有重新列计划，也没有重查，直接发出刚才那份草稿。再回答一次，画面是空的，因为已经没有草稿在等你。
+它没有重新列计划，也没有重查，直接发出刚才那份草稿。再回答一次，它会说“没有草稿在等你”。
 
 **框架省下什么？** 你写的 `make_plan`、`do`、`write` 一行都没改。它帮你管的是顺序、进度和暂停。只有三步、当场就回答，练习 2 的写法就很够用。
 
@@ -379,13 +383,14 @@ python my_graph.py y
 <summary>跟写的不一样？先看这几种</summary>
 
 - **`No module named 'my_search'`**　终端不在 `examples/trip/zh-Hans/C3`，或还没把文件复制过来。
+- **`No module named 'langgraph'`**　`.venv` 还没激活，或还没装第三方库。
 - **计划是空的 `[]`**　模型没照格式写。确认 `PLANNER` 里用的是全角冒号“：”。
-- **草稿写的理由怪怪的**　小模型常这样。先看“查到”有没有错，再看草稿。
+- **草稿写的理由不对劲**　小模型常这样。先看“查到”有没有错，再看草稿。
 - **`Expected node …` 或 `KeyError: 'draft'`**　节点交回的名字，要跟 `State` 里写的一样。
-- **`IndentationError`**　练习 2 的 ④ 前面要空 4 格。
+- **`IndentationError`**　练习 2 的 ④，前面的空格要一起复制。
 - **想从头来过**　直接删掉 `my_progress.db` 和 `outbox.txt`。
 - **`Connection error`**　Ollama 还没打开。
-- **还是不行**　看这个文件夹的 [README](../examples/trip/C3/README.zh-Hans.md)。
+- **还是不行**　看 C3 的 [README](../examples/trip/C3/README.zh-Hans.md)。
 
 </details>
 
@@ -406,7 +411,7 @@ python starter_anthropic.py y
 </details>
 
 <a id="stage4-debug"></a>
-## 🩺 结果怪怪的，先看计划
+## 🩺 结果不对劲，先看计划
 
 - **计划少一步**　在 `PLANNER` 的例子里，补上那种步骤。
 - **计划多一步，或写错馆名**　模型有时会照抄例子。先打印计划看一眼，再让程序动手。
@@ -417,7 +422,7 @@ python starter_anthropic.py y
 <a id="-推荐小项目写一篇台北旅游简介确认后再发布"></a>
 ## 🎒 推荐小项目：换成你自己的三步
 
-挑一件你常做、步骤差不多的事，例如“看冰箱剩什么 → 查食谱 → 写购物清单”，或“看行事历 → 找空档 → 写邀约”。
+挑一件你常做、步骤差不多的事，例如“看冰箱剩什么 → 查食谱 → 写购物清单”，或“看日历 → 找空档 → 写邀请”。
 
 1. 改掉 `PLANNER` 里的两种步骤和例子。
 2. 在 `do` 里，替每种步骤写好要做的事。先用写死的假数据就好。
@@ -499,10 +504,10 @@ python starter_anthropic.py y
 
 - [ ] 我能说出哪些步骤交给模型，哪些由程序做。
 - [ ] 我的 `my_plan.py` 会列出三步，一步也没漏。
-- [ ] 回答 `n` 就没有发出，回答 `y` 只送一条。
+- [ ] 回答 `n` 就没有发出，回答 `y` 只发一条。
 - [ ] 我关掉窗口再打开，`my_graph.py` 还接得下去。
 - [ ] 我知道什么时候练习 2 的写法就够用。
 
-再看一次刚才的草稿，它有写“晚上 7 点”吗？实际试过，常常没写到，朋友收到也不知道几点集合。
+再看一次刚才的草稿，它写了“晚上 7 点”吗？实际试过，常常没写到，朋友收到也不知道几点集合。
 
 下两篇是 B、C 共用课。先教它[写完自己检查，没过再改](harness-and-loop.zh-Hans.md)，再[请另一个助手挑错](review-and-trim.zh-Hans.md)，然后就进 C4。

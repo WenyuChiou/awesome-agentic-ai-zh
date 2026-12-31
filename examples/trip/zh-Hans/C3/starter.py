@@ -62,6 +62,8 @@ def build(saver, ask=plan.ask, search=plan.search):
         return {"sent": yes}
 
     def where_next(state):
+        if not state["plan"]:
+            return END  # 列不出步骤就停，不要用空的数据写草稿
         return "work" if len(state["notes"]) < len(state["plan"]) else "write"
 
     graph = StateGraph(State)
@@ -70,7 +72,7 @@ def build(saver, ask=plan.ask, search=plan.search):
     graph.add_node("write", write_node)
     graph.add_node("approve", approve_node)
     graph.add_edge(START, "plan")
-    graph.add_conditional_edges("plan", where_next, ["work", "write"])
+    graph.add_conditional_edges("plan", where_next, ["work", "write", END])
     graph.add_conditional_edges("work", where_next, ["work", "write"])
     graph.add_edge("write", "approve")
     graph.add_edge("approve", END)
@@ -83,11 +85,15 @@ def run(app, question=QUESTION, reply=None):
     """reply 是你的回答。没有草稿在等，就从头开始。"""
     trip = {"configurable": {"thread_id": "trip"}}  # 同一个名字，就是同一趟
     waiting = app.get_state(trip).next == ("approve",)
+    if reply is None and waiting and question != QUESTION:
+        print("有一份草稿在等你，先回答：python starter.py y 或 n")
+        return None
     if reply is None:
         print(f"你问：{question}")
         state = app.invoke({"question": question}, trip)
-        print(f"草稿：{state['draft']}")
-        print("停在这里等你。同意就运行 python starter.py y，不要就换成 n。")
+        if state["plan"]:  # 计划是空的，就没有草稿
+            print(f"草稿：{state['draft']}")
+            print("停在这里等你。同意就运行 python starter.py y，不要就换成 n。")
         return state
     if not waiting:
         print("没有草稿在等你。先运行 python starter.py")
@@ -99,7 +105,7 @@ def run(app, question=QUESTION, reply=None):
 
 def main(ask=plan.ask):
     words = " ".join(sys.argv[1:])
-    reply = words.lower() if words.lower() in ("y", "n") else None
+    reply = {"y": "y", "yes": "y", "n": "n", "no": "n"}.get(words.strip().lower())
     saver = SqliteSaver(sqlite3.connect(PROGRESS, check_same_thread=False))
     state = run(build(saver, ask), QUESTION if reply else words or QUESTION, reply)
 

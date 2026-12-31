@@ -62,7 +62,7 @@
 
 出游小助手用 Claude Haiku 5.5，每百万 tokens 的输入和输出费用是 `$0.10 / $0.50`（提示不超过 100K tokens）。跑一次约问两次模型，先预留 `$0.01` 就够。
 
-选做的旧练习用 Haiku 4.5，每百万 tokens 是 `$1 / $5`，每题先预留 `$0.05` 到 `$0.25`，各题有写。想换成新模型，先看[要改哪些地方](../examples/README.zh-Hans.md#newer-model)。全章抓 `$1` 就好。
+选做的旧练习用 Haiku 4.5，每百万 tokens 是 `$1 / $5`，每题先预留 `$0.05` 到 `$0.25`，各题都有。想换成新模型，先看[要改哪些地方](../examples/README.zh-Hans.md#newer-model)。全章备 `$1` 就够。
 
 <small>[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)核查 · 2026-12-22 UTC</small>
 
@@ -81,7 +81,7 @@
 <tr><td nowrap><a id="tool-result工具结果"></a><strong>Tool Result（工具结果）</strong></td><td>程序查完，交回给模型看的数据。</td><td>这次是 26 度，降雨概率 80%。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>一直做到好</th><td nowrap><a id="agent-loopagent-执行循环"></a><strong>Agent Loop（助手的循环）</strong></td><td>问模型、用工具、交回结果，再问一次，直到它回答。</td><td>最多问五次，避免停不下来。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>做完才停</th><td nowrap><a id="agent-loopagent-执行循环"></a><strong>Agent Loop（助手的循环）</strong></td><td>问模型、用工具、交回结果，再问一次，直到它回答。</td><td>最多问五次，避免停不下来。</td></tr>
 <tr><td nowrap><a id="reactreasoning--acting"></a><strong>ReAct（Reasoning + Acting）</strong></td><td>看到结果，再想下一步。</td><td>看到周六会下雨，才建议周日。</td></tr>
 </tbody>
 </table>
@@ -102,7 +102,7 @@
 
 建议依序读，读完再动手会顺很多。
 
-1. [Ollama Tool Calling](https://docs.ollama.com/capabilities/tool-calling) ⭐⭐⭐⭐⭐ — 先看“用一次工具”，再看“一直用到好”的示例。
+1. [Ollama Tool Calling](https://docs.ollama.com/capabilities/tool-calling) ⭐⭐⭐⭐⭐ — 先看“用一次工具”，再看“循环用工具”的示例。
 2. [Anthropic — How Tool Use Works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works) ⭐⭐⭐⭐⭐ — 找出模型在哪一步停下来等你，你的程序在哪一步接手。
 3. [Hello-Agents 第一章](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md) ⭐⭐⭐⭐⭐ — 简中教材。看 1.3 节，它也做了一个查天气的旅行助手，可以比比看哪里不一样。
 
@@ -273,9 +273,11 @@ KeyError: '周五'
 
 ```python
 def use_tool(name, args):
+    if not isinstance(args, dict):
+        return "格式不对"
     if name != "get_weather":
         return f"没有 {name} 这个工具"
-    if args.get("day") not in WEATHER:
+    if args.get("day") not in list(WEATHER):
         return "没有这天的天气，只有周六和周日"
     return get_weather(args["day"])
 ```
@@ -456,7 +458,7 @@ claude mcp add weather -- "第一行的路径" "第二行的路径"
 
 用别家助手，照 [B3 的设置表](05-claude-code-ecosystem.zh-Hans.md#connect-recipes)换掉前半段，名称改成 `weather`。
 
-表上写“新增”文件的助手（例如 VS Code），要把两行分开填。第一行放 `command`，第二行放 `args` 的方括号里。
+表上写“新建”文件的助手（例如 VS Code），要把两行分开填。第一行放 `command`，第二行放 `args` 的方括号里。
 
 ```json
 {
@@ -541,7 +543,7 @@ Windows 的路径要写成 `C:\\Users\\...`，反斜杠打两次。
     </tr>
   </thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">官方文档</th><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Anthropic — How Tool Use Works</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看模型在哪里停下来，等你的程序接手。</td><td>官方文档</td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" nowrap>官方文档</th><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Anthropic — How Tool Use Works</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>看模型在哪里停下来，等你的程序接手。</td><td>官方文档</td></tr>
     <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">Anthropic — Handle Tool Calls</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>工具失败时，看结果怎么还给模型。</td><td>官方文档</td></tr>
     <tr><td><a href="https://docs.ollama.com/capabilities/tool-calling">Ollama — Tool Calling</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>照着示例跑一次，再跟你写的比一比。</td><td>官方文档</td></tr>
     <tr><td><a href="https://developers.openai.com/api/docs/guides/function-calling">OpenAI — Function Calling</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想换 OpenAI 的模型时看。</td><td>官方文档</td></tr>
@@ -549,24 +551,24 @@ Windows 的路径要写成 `C:\\Users\\...`，反斜杠打两次。
     <tr><td><a href="https://arxiv.org/abs/2210.03629">ReAct paper</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>看摘要和第一张图就好。</td><td>原始论文；arXiv</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">官方课程与示例</th><td><a href="https://github.com/anthropics/claude-cookbooks/tree/main/tool_use">Anthropic Tool Use Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>从一个工具，练到一次用好几个。</td><td>维护中；MIT</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>官方课程<br>与示例</th><td><a href="https://github.com/anthropics/claude-cookbooks/tree/main/tool_use">Anthropic Tool Use Cookbook</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>从一个工具，练到一次用好几个。</td><td>维护中；MIT</td></tr>
     <tr><td><a href="https://github.com/anthropics/claude-quickstarts">Anthropic Quickstarts</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看完整的应用怎么接工具时看。</td><td>维护中；MIT</td></tr>
     <tr><td><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft AI Agents for Beginners</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想换一套课程学时，挑一章读。</td><td>维护中；MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">自己动手写</th><td><a href="https://github.com/pguso/ai-agents-from-scratch">ai-agents-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用 TypeScript 和本地模型从零写起，也有 Python 版。对照你在练习 2 写的循环。</td><td>维护中；MIT</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>自己动手写</th><td><a href="https://github.com/pguso/ai-agents-from-scratch">ai-agents-from-scratch</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用 TypeScript 和本地模型从零写起，也有 Python 版。对照你在练习 2 写的循环。</td><td>维护中；MIT</td></tr>
     <tr><td><a href="https://huggingface.co/learn/agents-course/en/unit1/tools">Hugging Face · Tools</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>查天气需要提供什么数据？</td><td>免费教材，演示工具怎么工作。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">跟框架比一比</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>这里的助手用写程序来调用工具，可以比比看。</td><td>维护中；Apache-2.0</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>跟框架比一比</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>这里的助手用写程序来调用工具，可以比比看。</td><td>维护中；Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/google/adk-python">ADK Python</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>对照查时间的示例，看工具怎么交给助手。</td><td>Apache-2.0。先看示例，再看源代码。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">一章一章读</th><td><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想一章一章完整读时看这套。先看第一章和第四章。</td><td>维护中；CC BY-NC-SA 4.0</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>一章一章读</th><td><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想一章一章完整读时看这套。先看第一章和第四章。</td><td>维护中；CC BY-NC-SA 4.0</td></tr>
     <tr><td><a href="https://github.com/datawhalechina/how-agentic">How-Agentic</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>同一位作者的新书。先看第一章，用一个旅行助手讲循环。</td><td>维护中；CC BY-NC-SA 4.0，有英文版</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">固定格式</th><td><a href="https://github.com/567-labs/instructor">instructor</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想让答案一定有固定字段时看。</td><td>原 <code>jxnl/instructor</code> 已跳转；MIT</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>固定格式</th><td><a href="https://github.com/567-labs/instructor">instructor</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想让答案一定有固定字段时看。</td><td>原 <code>jxnl/instructor</code> 已跳转；MIT</td></tr>
     <tr><td><a href="https://github.com/dottxt-ai/outlines">outlines</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想在自己电脑上限制输出格式时看。</td><td>维护中；Apache-2.0</td></tr>
   </tbody>
 </table>

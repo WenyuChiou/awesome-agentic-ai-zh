@@ -100,7 +100,8 @@ def test_the_agent_written_from_the_page_checks_before_it_acts(
     exec(parts["function"].replace("\nprint(", "\nstr("), names)
     saturday, sunday = names["WEATHER"]
     bad = ({}, {"day": "Friday"}, {"day": ""}, {"day": 6}, {"city": saturday}, {"day": None})
-    calls = [("get_weather", json.dumps(args)) for args in bad]
+    wrong_shapes = ([], None, "Saturday", [saturday], {"day": []}, {"day": [saturday]}, {"day": {"name": saturday}})
+    calls = [("get_weather", json.dumps(args)) for args in bad + wrong_shapes]
     calls += [("send_email", json.dumps({"day": saturday})), ("get_weather", json.dumps({"day": sunday}))]
     results, asked = _run(source, [_Message("", calls), _Message("done", [])], monkeypatch)
     # Every form gets an answer, and only the last one is real weather.

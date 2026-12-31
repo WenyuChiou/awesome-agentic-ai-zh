@@ -42,9 +42,11 @@ def ask_model():
 
 
 def use_tool(name, args):
+    if not isinstance(args, dict):
+        return "Wrong format"
     if name != "get_weather":
         return f"There is no tool called {name}"
-    if args.get("day") not in WEATHER:
+    if args.get("day") not in list(WEATHER):
         return "No weather for that day, only Saturday and Sunday"
     return get_weather(args["day"])
 

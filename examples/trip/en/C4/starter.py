@@ -66,11 +66,12 @@ def compare(results, file=LAST):
 
 def main(answer=answer):
     results = exam(" ".join(sys.argv[1:]) or RULES, answer)
-    compare(results)
 
     # === Self-check ===
     assert len(results) == len(CASES), "A question is repeated, or was not asked"
     assert grade(CASES[0], [], "9 am") == "wrong notice", "A lucky guess without the notice should not pass"
+
+    compare(results)
 
 
 if __name__ == "__main__":

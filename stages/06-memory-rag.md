@@ -9,6 +9,7 @@
 <!-- freshness: canonical=stages/06-memory-rag.md; verified_on=2026-12-16; scope=rag,retrieval,embeddings,vector-stores,memory,evaluation,project-status; max_age_days=90 -->
 
 <a id="stage-6--rag-與-memory先找資料再記住重要的事"></a>
+<a id="c2--查資料記偏好"></a>
 
 C1 的小助手會查天氣了。這次問它：「星光館週日幾點開門？」
 
@@ -32,6 +33,7 @@ C1 的小助手會查天氣了。這次問它：「星光館週日幾點開門�
 <a id="4-個常被搞混的概念--一張表分清楚"></a>
 <a id="rag-vs-long-context-vs-fine-tuning--何時用什麼"></a>
 <a id="-進入條件"></a>
+<a id="-進入條件與閱讀路線"></a>
 <a id="-單元指引漸進式-flow"></a>
 <a id="-adaptive--agentic-rag--self-rag--crag--adaptive-rag讓-retrieval-變成可判斷的流程"></a>
 
@@ -323,7 +325,7 @@ TOOLS.append({
 
 ```python
     if name == "remember" and args.get("note"):
-        return remember(args["note"])
+        return remember(str(args["note"]))
 ```
 
 **③ 跑兩次，看它記不記得。**
@@ -372,11 +374,12 @@ python starter_anthropic.py
 - **只說了一半**　問「可以帶便當去星光館嗎？」，它常漏掉「展場裡不能吃」。重要的事，打開原文看最準。
 
 <a id="推薦小專案會翻資料也會記偏好的助理"></a>
+<a id="-推薦小專案會翻資料也會記偏好的助理"></a>
 ## 🎒 推薦小專案：換成你自己的資料
 
 複製一份 `C2` 資料夾，把 `notices` 裡的檔案換成你常要翻的東西，例如家電說明書、社區公告，或自己的食譜。
 
-每個檔案第一行寫 `# 名稱`，每件事前面加 `##` 小標題，再用 `my_search.py` 來問。準備三題考考它：寫得很清楚的、換個說法的，還有資料裡沒有的。
+每個檔案第一行寫 `# 名稱`，每件事前加 `##` 小標題。把 `my_search.py` 最後兩行換成你的三題：寫得很清楚的、換個說法的、資料裡沒有的。
 
 **換上自己的資料前，建議先看這三件事。**
 
@@ -386,6 +389,11 @@ python starter_anthropic.py
 
 原本的 `C2` 資料夾先留著，C4 會拿來出考題。
 
+<a id="練習-1從-100-句話找出意思最接近的-5-句"></a>
+<a id="練習-2存進向量資料庫按意思找"></a>
+<a id="練習-3同一份文件三種切法"></a>
+<a id="練習-4先找資料再請模型回答rag"></a>
+<a id="練習-5記住一項偏好"></a>
 ## 🔎 想多練一點？挑一題就好
 
 都是選做，不做也能直接去 C3。
@@ -408,6 +416,10 @@ python starter_anthropic.py
 
 <a id="-rag-基礎流水線"></a>
 <a id="-rag-怎麼從文件找到答案"></a>
+<a id="agent-memory只記值得記允許記能刪掉的事"></a>
+<a id="agent-memory只記值得記允許記能刪掉的事resourcesagent-memorymd"></a>
+<a id="進階-rag先找出哪一步壞了再加新技巧"></a>
+<a id="進階-rag先找出哪一步壞了再加新技巧resourcesadvanced-ragmd"></a>
 ## 📖 想多懂一點？
 
 <details markdown="1">
@@ -476,18 +488,18 @@ python starter_anthropic.py
 <table align="center">
   <thead><tr><th scope="col">分類</th><th scope="col">資源</th><th scope="col">推薦度</th><th scope="col">先做什麼</th><th scope="col">狀態／授權</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">文件問答</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>第一次做文件問答，先跑官方範例。</td><td>MIT</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>文件問答</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>第一次做文件問答，先跑官方範例。</td><td>MIT</td></tr>
     <tr><td><a href="https://github.com/deepset-ai/haystack">Haystack</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想比較不同找法時看。</td><td>Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/infiniflow/ragflow">RAGFlow</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看完整的網頁成品時看，架設較費工。</td><td>Apache-2.0</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">向量資料庫</th><td><a href="https://github.com/chroma-core/chroma">Chroma</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>先在自己電腦上存一段文字，再找回來。</td><td>Apache-2.0</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" nowrap>向量資料庫</th><td><a href="https://github.com/chroma-core/chroma">Chroma</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>先在自己電腦上存一段文字，再找回來。</td><td>Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/qdrant/qdrant">Qdrant</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想合併兩種找法時看。</td><td>Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/weaviate/weaviate">Weaviate</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想先定好資料欄位時看。</td><td>BSD-3-Clause，<code>wl/</code> 要企業授權</td></tr>
     <tr><td><a href="https://github.com/pgvector/pgvector">pgvector</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>已經在用 PostgreSQL 時看。</td><td>PostgreSQL License</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">檢查與完整產品</th><td><a href="https://github.com/vibrantlabsai/ragas">Ragas</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用同一組問題，比較修改前後。</td><td>Apache-2.0</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>檢查與<br>完整產品</th><td><a href="https://github.com/vibrantlabsai/ragas">Ragas</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用同一組問題，比較修改前後。</td><td>Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/onyx-dot-app/onyx">Onyx</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看完整助手的架構時看。</td><td>MIT，<code>ee</code> 資料夾除外</td></tr>
   </tbody>
 </table>

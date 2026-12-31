@@ -12,13 +12,14 @@ Your assistant checks the weather, reads the notices, follows a plan and asks be
 
 Your friends ask other things: “Can I bring lunch?” “Can I bring my dog?” You can’t ask every question again by hand each time you change something.
 
-So first you **write a test with six questions** and run it again after every change.
+So first, **write a test with six questions** and rerun it after every change.
 
 ```text
 ✓  What time does Starlight Hall
    open on Sunday?
     Starlight Hall opens at 9 am
     on Sundays.
+...
 ✗ wrong answer  Does Starlight Hall
    have guided tours on Sunday?
     The notice does not specify
@@ -31,7 +32,7 @@ So first you **write a test with six questions** and run it again after every ch
 5/6 passed
 ```
 
-Then you **keep a record**, so you can find the step that went wrong. Last, you make sure that **a power cut and a rerun never send a message twice**. You can [start right away](#stage7-practice).
+Then **keep a record**, so you can find the step that went wrong. Last, make sure that **a power cut and a rerun never send a message twice**. You can [start right away](#stage7-practice).
 
 <a id="-what-this-stop-does-start-here"></a>
 
@@ -131,7 +132,7 @@ The total alone looks the same. What matters is **which question changed**. The 
 
 The notices say nothing about two of the six. “Not mentioned” is the right answer there. Making something up gets no credit.
 
-**③ Write your own examiner.** Copy your program and the notices from C2.
+**③ Write your own grader.** Copy your program and the notices from C2.
 
 ```powershell
 cp ../C2/my_search.py .
@@ -195,7 +196,7 @@ exam(RULES)
 Run `python my_exam.py`. Your score may differ by one. Write down which question fails.
 
 - **`answer`** works as in C2: the rules plus the pieces it found, then the question.
-- **`grade`** first checks whether it found the right piece, then the answer. For **wrong piece**, change how you search. Only for **wrong answer**, change the rules.
+- **`grade`** first checks whether it found the right piece, then the answer. For **wrong notice**, change how you search. For **wrong answer**, change the rules.
 - **Spaces and capitals don’t count.** The code removes spaces and ignores case, so `9 AM` and `9am` both pass.
 
 **④ Change one sentence and test again.** For the tours question it found the right piece but did not use it. Replace the last line, `exam(RULES)`, with this.
@@ -211,7 +212,7 @@ In our test, all six passed. Check the questions that were right before as well.
 - **`must say`** can hold several wordings, such as `["not allowed", "cannot"]`. One match is enough.
 - **`found in`** takes “notice name | heading”. Leave it empty if the notices don’t cover it.
 
-**Tests miss things too.** Look at the lunch question in `python demo.py 3`. The answer says nothing is mentioned about the exhibition rooms, but the notice says no food there. It still passed, because `must say` only has `courtyard`. Change that to `No food` and run it again. Now the test catches it.
+**Tests miss things too.** Look at the lunch question in `python demo.py 3`. The answer says nothing is mentioned about the exhibition rooms, but the notice says no food there. It passed, as `must say` only has `courtyard`. Try `No food` and rerun the demo: now it fails. Then put `courtyard` back.
 
 Stuck? Compare with `starter.py`. It also remembers your last score and tells you which question got better or worse.
 
@@ -264,9 +265,9 @@ Run `python my_record.py` and you will see five lines. Which step is slowest? Us
 - **`record`** calls the function for you, so it can time the step and write it down. These lines are a trace.
 - **`*args`** passes on whatever the function needs, unchanged.
 - **`finally`** writes a line whether the step works or fails.
-- **`raise`** still stops afterwards. It doesn’t pretend nothing happened.
+- **`raise`** passes the error on, so the program still stops.
 
-**② Break one thing on purpose, then find it in the record.** Open the `my_plan.py` you just copied, change `"Sunday": 10` to `"Sunday": 90` and run it again.
+**② Break one thing on purpose, then find it in the record.** In the `my_plan.py` you just copied, change `"Sunday": 10` to `"Sunday": 90` and rerun `my_record.py`.
 
 The draft may still look fine or have an odd reason. In the record, the “Check weather: Sunday” line already says rain is likely. **The problem is in the data, so don’t touch the rules you give the model.** Change it back to `10` afterwards.
 
@@ -332,7 +333,7 @@ Ann and Mia got 1 each. **Leo got 2.** The message went out but was not written 
 ```python
 def send(friend):
     number = f"stars-{friend}"
-    if number in read(OUTBOX):
+    if f"{number} | " in read(OUTBOX):
         print(friend, "already sent, skipped")
         return
     with OUTBOX.open("a", encoding="utf-8") as file:
@@ -355,13 +356,13 @@ The finished versions are `record.py` and `send_once.py`.
 <summary>Something looks different? Check these first</summary>
 
 - **`No module named 'my_search'` or `'my_plan'`**: your terminal is not in `examples/trip/en/C4`, or you haven’t copied the file.
-- **Every question about a notice says “wrong piece”**: the `notices` folder wasn’t copied.
+- **Every question about a notice says “wrong notice”**: the `notices` folder wasn’t copied.
 - **It looks right but says “wrong answer”**: it used other words. Add that wording to `must say`.
 - **The score changes by one each time**: small models do that. Test the same rules twice more, and only fix the question that fails often.
 - **An error after you edit `cases.json`**: put a comma between questions, but not after the last one.
 - **2 messages even without crash**: the old `outbox.txt` is still there. Delete both files and try again.
 - **`Connection error`**: Ollama is not running.
-- **Still stuck?** Read the [README](../examples/trip/C4/README.en.md) in this folder.
+- **Still stuck?** Read the [README](../examples/trip/C4/README.en.md) for C4.
 
 </details>
 
@@ -381,7 +382,7 @@ To check the programs without a model or a key, run `python test.py` and `python
 </details>
 
 <a id="core-exercise-4-deploy"></a>
-## 🚀 Before you hand it to friends, pass these four
+## 🚀 Four checks before you hand it to friends
 
 Go from top to bottom. If one fails, don’t hand it over yet.
 
@@ -470,7 +471,7 @@ All of these are optional. Each has its own guide, and tests you can run without
 <a id="-featured-projects-templates--sdks--tool-collections"></a>
 ## 🎯 Curated projects
 
-> Stars show our reading advice for this chapter, not GitHub stars. Five stars first is enough.
+> Stars show our reading advice for this chapter, not GitHub stars. Start with five stars.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Curated projects and learning resources" data-stage-projects="true">
 <table align="center">

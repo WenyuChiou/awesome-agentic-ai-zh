@@ -3,6 +3,7 @@
 > **繁體中文** | [简体中文](./04-agent-frameworks.zh-Hans.md) | [English](./04-agent-frameworks.en.md)
 
 <a id="stage-4--workflow-graph-與-agent-框架"></a>
+<a id="c3--排流程workflow-graph-與-agent-框架"></a>
 
 > [← C2 查資料、記偏好](06-memory-rag.md) · **路線 C · 自己做 Agent** · [下一站：B、C 共用](harness-and-loop.md)
 
@@ -54,6 +55,7 @@ C2 最後那一題，助手翻了公告，卻忘了查天氣。要做的事一�
 
 </details>
 
+<a id="-先認識八個核心詞"></a>
 ## 🧩 先認識七個核心詞
 
 <div class="reader-core-terms reader-terms-list">
@@ -242,7 +244,7 @@ def send(draft):
         file.write(draft + "\n---\n")
 ```
 
-**④ 問你，才送出。** 在檔案最後面加上這幾行，前面都空 4 格，跟 `for` 對齊。
+**④ 問你，才送出。** 在檔案最後面加上這幾行。前面的空格也要複製，`draft` 跟 `for` 對齊。
 
 ```python
     draft = write(notes)
@@ -342,7 +344,10 @@ app = graph.compile(checkpointer=saver)
 trip = {"configurable": {"thread_id": "看星星"}}
 
 if len(sys.argv) > 1:
-    app.invoke(Command(resume=sys.argv[1]), trip)
+    if app.get_state(trip).next == ("approve",):
+        app.invoke(Command(resume=sys.argv[1]), trip)
+    else:
+        print("沒有草稿在等你")
 else:
     print("草稿：", app.invoke({"notes": []}, trip)["draft"])
     print("停在這裡等你")
@@ -354,6 +359,7 @@ else:
 - **`thread_id`**　替這趟出遊取個名字，下次才找得到同一份進度。
 - **`sys.argv`**　指令後面多打的字。`python my_graph.py y` 的 `y` 就在這裡。
 - **`Command(resume=…)`**　把你的回答，交給剛才停住的那一格。
+- **`get_state(trip).next`**　看現在停在哪一格。真的停在 `approve`，才收你的回答。你還沒看過的草稿，就不會被送出去。
 
 **③ 停下來，關掉，再接著做。**
 
@@ -361,26 +367,27 @@ else:
 python my_graph.py
 ```
 
-看到草稿後，把終端機關掉。重新打開，回到同一個資料夾，再回答它。
+看到草稿後，把終端機關掉。重新打開，[啟用 `.venv`](../resources/setup-guide.md#stage-3)，回到同一個資料夾，再回答它。
 
 ```powershell
 python my_graph.py y
 ```
 
-它沒有重新列計畫，也沒有重查，直接送出剛才那份草稿。再回答一次，畫面是空的，因為已經沒有草稿在等你。
+它沒有重新列計畫，也沒有重查，直接送出剛才那份草稿。再回答一次，它會說「沒有草稿在等你」。
 
 **框架省下什麼？** 你寫的 `make_plan`、`do`、`write` 一行都沒改。它幫你管的是順序、進度和暫停。只有三步、當場就回答，練習 2 的寫法就很夠用。
 
-寫好的版本在 `starter.py`，多了「沒有草稿在等你」這類檢查。
+寫好的版本在 `starter.py`。
 
 <details markdown="1">
 <summary>跟寫的不一樣？先看這幾種</summary>
 
 - **`No module named 'my_search'`**　終端機不在 `examples/trip/C3`，或還沒把檔案複製過來。
+- **`No module named 'langgraph'`**　`.venv` 還沒啟用，或還沒裝套件。
 - **計畫是空的 `[]`**　模型沒照格式寫。確認 `PLANNER` 裡用的是全形冒號「：」。
 - **草稿寫的理由怪怪的**　小模型常這樣。先看「查到」有沒有錯，再看草稿。
 - **`Expected node …` 或 `KeyError: 'draft'`**　節點交回的名字，要跟 `State` 裡寫的一樣。
-- **`IndentationError`**　練習 2 的 ④ 前面要空 4 格。
+- **`IndentationError`**　練習 2 的 ④，前面的空格要一起複製。
 - **想從頭來過**　直接刪掉 `my_progress.db` 和 `outbox.txt`。
 - **`Connection error`**　Ollama 還沒打開。
 - **還是不行**　看這個資料夾的 [README](../examples/trip/C3/README.md)。
@@ -412,6 +419,7 @@ python starter_anthropic.py y
 - **都查對了，草稿卻漏掉時間**　模型常這樣。下一站教它寫完先檢查，沒寫到就重寫。
 
 <a id="-推薦小專案有人先檢查的研究摘要流程"></a>
+<a id="-推薦小專案寫一篇台北旅遊簡介確認後再發布"></a>
 ## 🎒 推薦小專案：換成你自己的三步
 
 挑一件你常做、步驟差不多的事，例如「看冰箱剩什麼 → 查食譜 → 寫購物清單」，或「看行事曆 → 找空檔 → 寫邀約」。
@@ -422,6 +430,11 @@ python starter_anthropic.py y
 
 **換上自己的三步前，先分清楚哪些收不回來。** 寄信、付款、刪檔案，都放在你同意之後。查資料那幾步，只讓它讀，不讓它改。
 
+<a id="練習-1同一段簡介用兩個框架各做一次"></a>
+<a id="練習-2一個查一個寫一個審稿"></a>
+<a id="練習-3寫好先暫停你同意才發布"></a>
+<a id="練習-4讓它寫程式還是只准用工具"></a>
+<a id="練習-5答案格式不對就擋下來"></a>
 ## 🔎 想多練一點？挑一題就好
 
 都是選做，不做也能直接往下走。每題都有自己的說明，也能先跑不用模型的測試。
@@ -442,6 +455,11 @@ python starter_anthropic.py y
 </tbody>
 </table>
 
+<a id="-一個做還是分工做先看選擇地圖"></a>
+<a id="-先分清loopgraph-與-framework"></a>
+<a id="五種協作-pattern"></a>
+<a id="什麼是-agent-framework"></a>
+<a id="依需求選工具"></a>
 ## 📖 想多懂一點？
 
 <a id="兩個維度先分清楚workflow-vs-agent--single-vs-multi"></a>

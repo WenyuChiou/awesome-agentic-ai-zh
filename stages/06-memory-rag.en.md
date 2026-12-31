@@ -12,7 +12,7 @@
 
 Your C1 assistant can check the weather. Now ask it, “What time does Starlight Hall open on Sunday?”
 
-The answer is in a notice the model never saw, so it can only guess. Pasting them all in is slow and hard to read.
+The answer is in a notice the model never saw, so it can only guess. Pasting in every notice is slow and costly.
 
 Instead, **find the right piece first, then answer from it**. This is **Retrieval-Augmented Generation (RAG)**.
 
@@ -50,7 +50,7 @@ The **local version** uses Ollama, so **the API cost is `$0`**. Besides `qwen2.5
 
 The **cloud version** uses Claude Haiku 5.5 and is optional. It costs `$0.10 / $0.50` per million input and output tokens. Set aside `$0.01` for one run. Finding the notices still uses Ollama on your computer.
 
-In “Want more practice?”, the cloud version of exercise 1 uses OpenAI, and 4 and 5 use Haiku 4.5. Set aside `$0.05` to `$0.25` for each.
+In “Want more practice?”, the first cloud version uses OpenAI, the last two Haiku 4.5. Set aside `$0.05` to `$0.25` for each.
 
 <small>[Standard rates](https://platform.claude.com/docs/en/about-claude/pricing) checked · 2026-12-22 UTC</small>
 
@@ -237,12 +237,12 @@ if __name__ == "__main__":
 It answers 9 am, then says the notices do not mention the price.
 
 - **`prepare`**　Puts together the rules, 2 pieces and the question. This is context engineering.
-- **`temperature=0`**　Keeps the answers more stable.
+- **`temperature=0`**　Keeps answers more stable.
 - **The last `if`**　Keeps these two questions from running when exercise 3 borrows this file.
 
 **⑤ If the notice changes, does the answer?** In `notices/starlight-visit.md`, change “Open from 9 am” to “Open from 10 am”, save, and run it again.
 
-The answer becomes 10 am, with the same model. **Keep facts that change in your files.** Change it back when you are done.
+The answer becomes 10 am, with the same model. **Keep facts that change in your files.** Then change it back.
 
 Stuck? Compare with `search.py`.
 
@@ -257,7 +257,7 @@ cp ../C1/my_agent.py .
 
 If you did not keep it, use `cp ../C1/by_hand.py my_agent.py`.
 
-**① Connect the notices.** In `my_agent.py`, paste this above `for step in range(5):`. It replaces the old `messages`.
+**① Connect the notices.** In `my_agent.py`, paste this above `for step in range(5):`. The old `messages` can stay.
 
 ```python
 from my_search import prepare
@@ -319,7 +319,7 @@ Last, add this right under `def use_tool(name, args):`.
 
 ```python
     if name == "remember" and args.get("note"):
-        return remember(args["note"])
+        return remember(str(args["note"]))
 ```
 
 **③ Run it twice. Does it remember?**
@@ -339,8 +339,8 @@ The finished version is `by_hand.py`.
 - **0 pieces, or nothing is ever mentioned**　Your terminal is not in `examples/trip/en/C2`. Use `cd` to get there.
 - **“There is no tool called remember”**　The last two lines are too low. They go above `if name != "get_weather":`.
 - **It will not remember and says the notices do not mention it**　The long block is too low. It goes above `for step in range(5):`.
-- **A weather question also prints “Found in”**　The program always checks the notices first. That is fine.
-- **`Connection error`**　Ollama is not open yet.
+- **A weather question prints “Found in”, or a notice question checks the weather**　Both are fine.
+- **`Connection error`**　Ollama is not running.
 - **You want it to forget everything**　Delete `my_memory.json`. Do not just empty it.
 
 </details>
@@ -371,7 +371,7 @@ To check the code first, run `python test.py` and `python test_anthropic.py`. Th
 <a id="-recommended-mini-project-an-assistant-that-retrieves-and-remembers"></a>
 ## 🎒 Recommended mini-project: use your own documents
 
-Copy the `C2` folder and put your own files in `notices`, such as manuals or recipes. Start each file with `# Name`, put `##` before each topic, and ask with `my_search.py`. Include one question your files do not cover.
+Copy the `C2` folder and put your own files in `notices`, such as manuals or recipes. Start each file with `# Name`, put `##` before each topic. Put your questions in the last two lines of `my_search.py`, one of them not covered.
 
 **Before you use your own files, check three things.**
 
@@ -429,7 +429,9 @@ All optional.
 <a id="3-design-patterns-when-to-use-what--essential-for-track-b"></a>
 <a id="advanced-coala-framework--a-4-layer-taxonomy-for-agent-memory"></a>
 <a id="advanced-generative-agents--triple-score-weighting-classic-case-study"></a>
+<a id="advanced-rag-find-the-broken-step-before-adding-new-techniques"></a>
 <a id="advanced-rag-find-the-broken-step-before-adding-new-techniquesresourcesadvanced-ragenmd"></a>
+<a id="agent-memory-save-only-what-is-useful-permitted-and-removable"></a>
 <a id="agent-memory-save-only-what-is-useful-permitted-and-removableresourcesagent-memoryenmd"></a>
 <a id="four-concepts-commonly-mixed-up"></a>
 <a id="how-to-choose-between-the-two-paths"></a>
@@ -489,7 +491,7 @@ The part that finds data is a **retriever**. It can also search a website or a t
 <a id="-recommended-tools-for-common-memory--rag-use-cases-categorized-by-purpose"></a>
 ## 🎯 Curated projects and learning resources
 
-> Stars show our reading advice for this chapter, not GitHub stars. Five stars first is enough.
+> Stars show our reading advice for this chapter, not GitHub stars. Start with five stars.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Curated projects and learning resources">
 <table align="center">

@@ -62,6 +62,8 @@ def build(saver, ask=plan.ask, search=plan.search):
         return {"sent": yes}
 
     def where_next(state):
+        if not state["plan"]:
+            return END  # no steps means no facts, so do not write a draft
         return "work" if len(state["notes"]) < len(state["plan"]) else "write"
 
     graph = StateGraph(State)
@@ -70,7 +72,7 @@ def build(saver, ask=plan.ask, search=plan.search):
     graph.add_node("write", write_node)
     graph.add_node("approve", approve_node)
     graph.add_edge(START, "plan")
-    graph.add_conditional_edges("plan", where_next, ["work", "write"])
+    graph.add_conditional_edges("plan", where_next, ["work", "write", END])
     graph.add_conditional_edges("work", where_next, ["work", "write"])
     graph.add_edge("write", "approve")
     graph.add_edge("approve", END)
@@ -83,11 +85,15 @@ def run(app, question=QUESTION, reply=None):
     """reply is your answer. With no draft waiting, it starts from the beginning."""
     trip = {"configurable": {"thread_id": "trip"}}  # the same name means the same run
     waiting = app.get_state(trip).next == ("approve",)
+    if reply is None and waiting and question != QUESTION:
+        print("A draft is waiting. Answer first: python starter.py y, or n")
+        return None
     if reply is None:
         print(f"You asked: {question}")
         state = app.invoke({"question": question}, trip)
-        print(f"Draft: {state['draft']}")
-        print("Waiting for you. To send it, run python starter.py y. If not, use n.")
+        if state["plan"]:  # an empty plan has no draft
+            print(f"Draft: {state['draft']}")
+            print("Waiting for you. To send it, run python starter.py y. If not, use n.")
         return state
     if not waiting:
         print("No draft is waiting. Run python starter.py first")
@@ -99,7 +105,7 @@ def run(app, question=QUESTION, reply=None):
 
 def main(ask=plan.ask):
     words = " ".join(sys.argv[1:])
-    reply = words.lower() if words.lower() in ("y", "n") else None
+    reply = {"y": "y", "yes": "y", "n": "n", "no": "n"}.get(words.strip().lower())
     saver = SqliteSaver(sqlite3.connect(PROGRESS, check_same_thread=False))
     state = run(build(saver, ask), QUESTION if reply else words or QUESTION, reply)
 

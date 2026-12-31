@@ -19,16 +19,16 @@
 ## 🚪 进入条件
 
 - **从路线 B 来**　做完 [B4](../tracks/cli/code-and-test.zh-Hans.md)，手上有一份通知草稿。
-- **从路线 C 来**　做完 C1 到 C3，手上有 `my_plan.py`。看完核心词，直接到[出游小助手的练习](#for-track-c)。
+- **从路线 C 来**　做完 C1 到 C3，手上有 `my_plan.py`。核心词的例子是约饭，看懂就到[出游小助手的练习](#for-track-c)。
 
-路线 B [下载约饭练习包](../examples/dinner/dinner.zh-Hans.zip)，解压后把里面的 `loop` 复制到桌面，让助手只打开这一份。通知故意写错三个地方，等一下让助手自己改对。
+路线 B [下载约饭练习包](../examples/dinner/dinner.zh-Hans.zip)，解压后把里面的 `loop` 复制到桌面，让助手只打开这一份。通知故意写错三处，让它自己改对。
 
 路线 B 的检查要用 Python。先问助手“这台电脑有 Python 吗？”没有就到 <a href="https://www.python.org/downloads/">Python 官网</a>下载，再重开助手。
 
 <details markdown="1">
 <summary>要花多久？会收费吗？</summary>
 
-路线 B 约 40 分钟，不用另外装第三方库。检查不收费，请助手做事会用到你的套餐额度。路线 C 约 15 分钟，在自己电脑上跑，不收费。
+路线 B 约 40 分钟，不用装第三方库。检查不收费，请助手做事会用到你的套餐额度。路线 C 约 15 分钟，在自己电脑上跑，不收费。
 
 </details>
 
@@ -39,7 +39,7 @@
 <thead><tr><th scope="col" nowrap>先想什么</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>先设界线</th><td><strong>边界（Boundary）</strong></td><td>哪些事能做、哪些事不能碰。</td><td>只能改通知，不能改朋友的回复。</td></tr>
-<tr><td><strong>人工批准（Human Approval）</strong></td><td>做之前先停下来问人。</td><td>要传给朋友，得先给你看过。</td></tr>
+<tr><td><strong>人工批准（Human Approval）</strong></td><td>做之前先停下来问人。</td><td>要发给朋友，得先给你看过。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>补上检查</th><td><strong>Harness（执行架构）</strong></td><td>规则、工具、流程和检查，合起来就是它。</td><td>这一页补上检查。</td></tr>
@@ -73,7 +73,7 @@
 | 分类 | 约饭的例子 | 怎么判断 |
 |:---|:---|:---|
 | **自己做** | 读回复、跑检查、改 `notice.txt` | 做错了，能马上还原 |
-| **先问我** | 传给朋友、安装软件、花钱 | 别人会看到，或收不回来 |
+| **先问我** | 发给朋友、安装软件、花钱 | 别人会看到，或收不回来 |
 | **不能做** | 改 `replies.csv`、改 `check.py`、删文件夹 | 改了就不知道原本是什么 |
 
 </div>
@@ -259,7 +259,7 @@ Antigravity 的 `/goal` 没有次数上限，更要自己写明。
 <a id="-路线-bc-差在哪"></a><a id="for-track-c"></a>
 ## 🧭 走路线 C？让出游小助手自己检查
 
-C3 的草稿常漏掉“晚上 7 点”。写完由程序检查，漏了就请它重写，这叫 **Reflection（反思）**。
+C3 的草稿常漏掉“晚上 7 点”。写完由程序检查，漏了就请它重写。这是最简单的 **Reflection（反思）**。
 
 **① 在 `examples/trip/zh-Hans/C3` 新建 `my_loop.py`**，粘贴这段。
 

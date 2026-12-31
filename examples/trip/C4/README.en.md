@@ -14,7 +14,7 @@ The English files are in `examples/trip/en/C4`.
 |:--|:--|
 | `cases.json` | Six questions. You can add your own |
 | `demo.py` | Compares three test results without a model |
-| `starter.py` | Local examiner, with Ollama. Exercise 1 looks like this when finished. It also compares with your last score |
+| `starter.py` | Local grader, with Ollama. Exercise 1 looks like this when finished. It also compares with your last score |
 | `starter_anthropic.py` | Cloud version. Tests Anthropic with the same questions |
 | `record.py` | Writes one line per step. Exercise 2 looks like this when finished |
 | `send_once.py` | Sends once, even after a power cut. Exercise 3 looks like this when finished |
@@ -68,7 +68,7 @@ The questions and the pieces it finds go to Anthropic. Don’t put anything priv
 | What you see | Try this first |
 |:--|:--|
 | The score changes by one each time | Small models do that. Test twice more and only fix the question that fails often |
-| “wrong piece” | Change how it searches, or make the heading in the notice clearer. The rules are not the cause |
+| “wrong notice” | Change how it searches, or make the heading in the notice clearer. The rules are not the cause |
 | “wrong answer”, but it looks right | It used other words. Open `cases.json` and add that wording to `must say` |
 | An error after you edit `cases.json` | Put a comma between questions, but not after the last one |
 | `No module named 'search'` or `'plan'` | The `C2` or `C3` folder is missing or was moved |

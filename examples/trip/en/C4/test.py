@@ -36,7 +36,7 @@ def test_the_same_score_can_hide_a_different_mistake():
 
 
 def test_a_lucky_guess_without_the_right_page_does_not_pass():
-    case = CASES[0]
+    case = {**CASES[0], "must say": ["9 am"]}
     assert grade(case, [], "9 am") == "wrong notice"
     assert grade(case, pages(case["question"]), "10 am") == "wrong answer"
     assert grade(case, pages(case["question"]), "9am") == "", "A missing space is not a mistake"
@@ -92,6 +92,14 @@ def test_a_new_trip_is_sent_again():
         send_once.send_all("stars")
         send_once.send_all("exhibition")
         assert len(send_once.OUTBOX.read_text(encoding="utf-8").splitlines()) == 6
+
+
+def test_a_longer_trip_name_does_not_hide_a_shorter_one():
+    with empty_folder() as folder:
+        send_once.send_all("see stars")
+        send_once.send_all("stars")
+        assert len(send_once.OUTBOX.read_text(encoding="utf-8").splitlines()) == 6
+        assert not (folder / "progress.tmp").exists(), "No half-written file is left behind"
 
 
 if __name__ == "__main__":

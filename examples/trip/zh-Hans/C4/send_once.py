@@ -23,7 +23,7 @@ def read(file):
 
 def send(number, friend):
     """同一个编号只发一次。真的发邮件时，由收邮件的服务帮你认编号。"""
-    if f"{number}｜" in read(OUTBOX):
+    if any(line.startswith(f"{number}｜") for line in read(OUTBOX).splitlines()):
         print(f"{friend}：发过了，跳过")
         return
     with OUTBOX.open("a", encoding="utf-8") as file:
@@ -41,7 +41,9 @@ def send_all(trip="看星星", crash_at=None):
         if friend == crash_at:
             sys.exit("断电了！这一条发了，可是还没记下来")
         done.append(number)
-        PROGRESS.write_text(json.dumps(done, ensure_ascii=False), encoding="utf-8")
+        beside = PROGRESS.with_suffix(".tmp")  # 先写到旁边再换名字，写到一半断电也不会坏
+        beside.write_text(json.dumps(done, ensure_ascii=False), encoding="utf-8")
+        beside.replace(PROGRESS)
 
 
 if __name__ == "__main__":

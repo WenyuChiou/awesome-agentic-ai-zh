@@ -84,6 +84,13 @@
     "scope": "License wording review; GitHub SPDX metadata remains unchanged."
   },
   {
+    "repository": "datawhalechina/how-agentic",
+    "reviewed_on": "2026-12-31",
+    "source_url": "https://github.com/datawhalechina/how-agentic/blob/main/LICENSE",
+    "source_blob_sha": "cbe5ad1670406e4402217edfb82d2c56af7e8631",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
     "repository": "excalidraw/excalidraw-mcp",
     "reviewed_on": "2026-12-23",
     "source_url": "https://github.com/excalidraw/excalidraw-mcp/blob/main/README.md",

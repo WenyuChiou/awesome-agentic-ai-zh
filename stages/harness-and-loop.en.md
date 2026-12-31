@@ -20,7 +20,7 @@ Here you first set what it may change, then add an automatic check, and let it f
 ## 🚪 Entry requirements
 
 - **Coming from Track B?** Finish [B4](../tracks/cli/code-and-test.en.md) first, so you have a draft message.
-- **Coming from Track C?** Finish C1 to C3, so you have `my_plan.py`. Read the core terms, then go straight to [the trip assistant exercise](#for-track-c).
+- **Coming from Track C?** Finish C1 to C3, so you have `my_plan.py`. Skim the core terms (their examples are about dinner), then do [the trip exercise](#for-track-c).
 
 On Track B, [download the dinner practice kit](../examples/dinner/dinner.en.zip), unzip it, copy its `loop` folder to your desktop and open only that copy in your assistant. The message inside has three mistakes on purpose. The assistant will fix them.
 
@@ -267,7 +267,7 @@ Do the job three times with the check and three times without. See which makes f
 <a id="-how-do-tracks-b-and-c-differ"></a><a id="for-track-c"></a>
 ## 🧭 On Track C? Let the trip assistant check itself
 
-The C3 draft often leaves out “7 pm”. Your program checks each draft. If something is missing, the model writes it again. This is called **Reflection**.
+The C3 draft often leaves out “7 pm”. Your program checks each draft. If something is missing, the model rewrites it: a simple kind of **Reflection**.
 
 **① In `examples/trip/en/C3`, add `my_loop.py`** and paste this.
 

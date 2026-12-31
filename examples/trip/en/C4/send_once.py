@@ -23,7 +23,7 @@ def read(file):
 
 def send(number, friend):
     """Sends each number only once. With real email, the service that takes your message checks the number for you."""
-    if f"{number} | " in read(OUTBOX):
+    if any(line.startswith(f"{number} | ") for line in read(OUTBOX).splitlines()):
         print(f"{friend}: already sent, skipped")
         return
     with OUTBOX.open("a", encoding="utf-8") as file:
@@ -41,7 +41,9 @@ def send_all(trip="stars", crash_at=None):
         if friend == crash_at:
             sys.exit("Power cut! This one was sent, but not written down yet")
         done.append(number)
-        PROGRESS.write_text(json.dumps(done, ensure_ascii=False), encoding="utf-8")
+        beside = PROGRESS.with_suffix(".tmp")  # write beside it, then rename, so a power cut cannot leave half a file
+        beside.write_text(json.dumps(done, ensure_ascii=False), encoding="utf-8")
+        beside.replace(PROGRESS)
 
 
 if __name__ == "__main__":

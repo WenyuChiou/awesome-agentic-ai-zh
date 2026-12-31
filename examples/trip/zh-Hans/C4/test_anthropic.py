@@ -4,7 +4,7 @@ import contextlib
 import io
 from types import SimpleNamespace as Obj
 
-from demo import pages
+from demo import SAID, pages
 from starter import CASES, exam
 from starter_anthropic import MODEL, make_answer
 
@@ -22,8 +22,9 @@ def fake(reason, text):
 
 def test_every_question_is_asked_with_its_notice():
     client, asked = fake("end_turn", "公告没写")
-    results = exam(answer=make_answer(client), search=pages)
-    assert len(asked) == len(CASES) and list(results.values()).count("") == 2
+    known = [case for case in CASES if case["问题"] in SAID]  # 你自己加的题目不算
+    results = exam(answer=make_answer(client), search=pages, cases=known)
+    assert len(asked) == len(known) and list(results.values()).count("") == 2
     assert asked[0]["model"] == MODEL and "上午 9 点" in asked[0]["system"]
     assert asked[0]["messages"] == [{"role": "user", "content": CASES[0]["问题"]}]
     assert not {"temperature", "top_p", "top_k"} & set(asked[0]), "Haiku 5.5 不收这些设置"

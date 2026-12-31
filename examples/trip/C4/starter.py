@@ -66,11 +66,12 @@ def compare(results, file=LAST):
 
 def main(answer=answer):
     results = exam(" ".join(sys.argv[1:]) or RULES, answer)
-    compare(results)
 
     # === 自我驗證 ===
     assert len(results) == len(CASES), "有考題重複了，或沒有考到"
     assert grade(CASES[0], [], "9 點") == "翻錯段", "沒翻到公告，猜對也不能算過"
+
+    compare(results)
 
 
 if __name__ == "__main__":
