@@ -133,9 +133,9 @@ page.launch()
 page.launch(share=True, auth=("friend", "換成你的密碼"))
 ```
 
-再跑一次，會多印一個 `gradio.live` 結尾的網址。把網址、帳號 `friend` 和密碼傳給朋友。
+再跑一次，會多印一個 `gradio.live` 結尾的網址。把網址、帳號 `friend` 和密碼傳給朋友，也請他每題都問完整。
 
-電腦和終端機要開著，網址才打得開。問完就按 Ctrl+C 關掉。照 [Gradio 的說明](https://github.com/gradio-app/gradio/blob/main/guides/04_additional-features/07_sharing-your-app.md)，網址最久一週就會失效，朋友打的字會經過它的伺服器轉送，不會存下來。還是別請朋友輸入個資。
+電腦和終端機要開著，網址才打得開。重跑一次會換新網址，要再傳一次。問完就按 Ctrl+C 關掉。照 [Gradio 的說明](https://github.com/gradio-app/gradio/blob/main/guides/04_additional-features/07_sharing-your-app.md)，網址最久一週就會失效，朋友打的字會經過它的伺服器轉送，不會存下來。還是別請朋友輸入個資。
 
 ### ③ 他問倒你的那一題，加進考題
 
@@ -155,6 +155,6 @@ page.launch(share=True, auth=("friend", "換成你的密碼"))
 | `Connection error` | Ollama 還沒打開 |
 | `No module named 'gradio'` | 先執行上面安裝 Gradio 的那一行 |
 | 登入時打錯密碼 | 帳號和密碼都要重新輸入 |
-| 沒有印出 `gradio.live` 的網址 | 公司或學校的網路可能擋住了。換個網路，或請朋友用你的電腦試 |
+| 沒有印出 `gradio.live` 的網址 | 公司或學校的網路、防毒軟體可能擋住了。換個網路，或請朋友用你的電腦試 |
 
 想換成自己的考題，看教材的[真的讓一位朋友用一次](../../../stages/07-multi-agent-production.md#-推薦小專案真的讓一位朋友用一次)。

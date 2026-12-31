@@ -192,9 +192,9 @@
 <a id="b5-own-tool"></a>
 ## 🎒 推薦小專案：換成你自己的麻煩事
 
-同一套方法還能再用。挑一件一頁就做得完、不用登入的小事，例如「出去玩，誰還要補多少錢」。
+同一套方法還能再用。挑一件一頁做得完、不用登入的小事，例如「出去玩，誰還要補多少錢」。
 
-用助手打開一個新的空資料夾，貼上這段。
+用助手打開新的空資料夾，貼上這段。
 
 ```text
 我想做一個小網頁，
@@ -204,23 +204,24 @@
 先不要寫程式。
 請一次問我一個問題，
 問三個就好，
-再存成 plan.txt。
+再存成 plan.txt，
+也寫下先不做什麼。
 ```
 
-接著照同樣的順序走。B2 到 B4 有需要再加。
+接著照順序走，B2 到 B4 有需要再加。
 
 <table align="center">
 <thead><tr><th scope="col">在哪一站</th><th scope="col">這次怎麼做</th></tr></thead>
 <tbody>
-<tr><td>B1</td><td>看過 <code>plan.txt</code>，它猜錯的先改，再做草稿</td></tr>
+<tr><td><a href="A1-cli-intro.md#dinner-first">B1</a></td><td>看過 <code>plan.txt</code>，它猜錯的先改，再做草稿</td></tr>
 <tr><td>B2</td><td>複製約飯的規則檔，改掉吃飯的部分</td></tr>
 <tr><td>B3</td><td>有現成表格再做匯入</td></tr>
-<tr><td>B4</td><td>步驟固定了，再寫 <code>flow.md</code></td></tr>
+<tr><td>B4</td><td>步驟固定再寫 <code>flow.md</code></td></tr>
 <tr><td>B5</td><td>出五題考題，答案先自己算好</td></tr>
 </tbody>
 </table>
 
-想跟著做一次，試試[記帳本](../../examples/ledger/README.md)。
+想跟著做，試試[記帳本](../../examples/ledger/README.md)。
 
 <a id="先走安全階梯"></a><a id="只記得這個-production-安全迴圈"></a><a id="要多開一項權限嗎先問三個問題"></a>
 ## 🔑 想讓它做更多？先問三個問題
