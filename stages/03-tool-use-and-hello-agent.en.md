@@ -253,11 +253,13 @@ else:
 
 Run it again. It checks both days, then answers. The screen is simpler: only “Found” and “Answer”. Seeing a result and then choosing the next step is ReAct. **This is your first agent.**
 
+The new lines:
+
 - **`messages.append(...)`** The model does not remember the last round, so send it the forms and results again.
 - **`tool_call_id`** The number on each form, so the model knows which result belongs to which form.
 - **`range(5)`** Ask 5 times at most.
 - **The last `else`** It lines up with `for`. That is not a typo. It runs only after 5 tries without an answer.
-- **`temperature=0`** From the last step. Keeps the answers more stable.
+- **`temperature=0`** From before. Keeps answers stable.
 
 <details markdown="1">
 <summary>Not sure what a line does?</summary>
