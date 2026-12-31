@@ -33,8 +33,8 @@ def test_moving_and_still_pictures_are_the_same(locale):
     assert root.attrib['lang'] == locale
     images = root.findall('.//' + role_map.NS + 'image')
     assert len(images) == 1
-    assert len(root.findall('.//' + role_map.NS + 'use')) == 5
-    assert len(root.findall('.//' + role_map.NS + 'clipPath')) == 5
+    assert len(root.findall('.//' + role_map.NS + 'use')) == 6
+    assert len(root.findall('.//' + role_map.NS + 'clipPath')) == 6
     assert {g.attrib['id'] for g in root.findall(role_map.NS + 'g')} == {
         'role-' + name for name in role_map.ROLES
     }
@@ -49,10 +49,10 @@ def test_moving_and_still_pictures_are_the_same(locale):
         assert 0 <= x < x+w <= width and 0 <= y < y+h <= height
 
 
-def test_five_exclusive_motion_windows_leave_the_end_still():
+def test_six_exclusive_motion_windows_leave_the_end_still():
     css = role_map.animation_css()
-    assert len(role_map.ROLES) == len(role_map.POSES) == 5
-    windows = [(1+i*3, 3+i*3) for i in range(5)]
+    assert len(role_map.ROLES) == len(role_map.POSES) == 6
+    windows = [(1+i*2.5, 3+i*2.5) for i in range(6)]
     assert all(end < next_start for (_, end), (next_start, _) in zip(windows, windows[1:]))
     assert windows[-1][1] < 16
     assert '.role-layer{opacity:0!important}' in css

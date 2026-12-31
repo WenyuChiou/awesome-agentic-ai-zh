@@ -101,6 +101,7 @@
 |:---|:---|:---|
 | <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> for-researcher | （社群 PR 機會） | — |
 | <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> for-developer | （社群 PR 機會） | — |
+| <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> for-student | （社群 PR 機會） | — |
 | <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" align="absmiddle" alt=""> for-teacher | **特別歡迎自薦**（學術引用待深化） | — |
 | <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> for-knowledge-worker | **特別歡迎自薦**（目前最薄） | — |
 | <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> for-everyday-users | （社群 PR 機會） | — |

@@ -193,6 +193,10 @@ Stage 0–3 是共用基礎。想用手機交代小事，選 A，讀完 Stage 0 
     <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span>
     <span><strong>開發者</strong> <span class="aaz-role-task">改一句專案說明，比對前後差異</span></span>
   </a></li>
+<li><a href="branches/for-student.md#first-exercise">
+    <span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span>
+    <span><strong>學生、自學的人</strong> <span class="aaz-role-task">準備一題小考，讓助手問你</span></span>
+  </a></li>
 <li><a href="branches/for-teacher.md#first-exercise">
     <span class="aaz-glyph aaz-glyph--teacher" aria-hidden="true"></span>
     <span><strong>教師</strong> <span class="aaz-role-task">設計 15 分鐘的影子實驗</span></span>

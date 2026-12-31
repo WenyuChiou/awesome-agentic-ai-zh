@@ -4,7 +4,7 @@
 
 <div align="center" markdown="1">
 
-![Read the shared foundation, Stages 0–3, first. Then choose A to use a personal agent, B to use a coding agent, or C to build your own agent. B and C share a section in the middle, and all three tracks end at the shared optional chapters. You can also pick a role exercise at any time.](resources/diagrams/banner.en.svg)
+![Start with Stages 0–3. Then choose A to use a personal agent, B to use a coding agent, or C to build your own. B and C share a section, and all three end at optional chapters. Role exercises work any time.](resources/diagrams/banner.en.svg)
 
 # awesome-agentic-ai-zh
 
@@ -52,13 +52,13 @@ Rain changed your plans? It can check museum hours and prices. With permission t
 <a id="stage-0-through-stage-8-plus-the-stage-75-reading-stop"></a>
 <a id="-course-map"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Course map
-Stages 0–3 are shared. Skip what you know, [pick a task by role](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
+Stages 0–3 are shared. Skip what you know, [try a work or school task](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
 
 **How long?** At 5–8 hours/week, **Track A takes about 2 weeks, B 8–10 and C 16–22** with foundations, reading and retries. Chapter times cover one pass.
 
 <a id="shared-foundations-stages-02"></a>
 ### Shared foundation: Stages 0–3
-[Try a meal expense report](stages/00-foundations.en.md#expense-practice): see what you spent and can claim.
+[Add up meals](stages/00-foundations.en.md#expense-practice): spent vs. claimable.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Shared foundation chapters">
 <table align="center">
@@ -66,7 +66,7 @@ Stages 0–3 are shared. Skip what you know, [pick a task by role](#choose-an-ex
 <tbody>
 <tr><td><a href="stages/00-foundations.en.md"><img class="course-symbol" src="resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""> <strong>0</strong><br>Meet AI agents</a></td><td><strong>Is a personal assistant an AI agent?</strong><br>See when it should ask first.</td></tr>
 <tr><td><a href="stages/01-llm-basics.en.md"><img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> <strong>1</strong><br>Language models</a></td><td><strong>What’s the “brain” of an AI agent?</strong><br>Learn which answers to check.</td></tr>
-<tr><td><a href="stages/02-prompt-engineering.en.md"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>2</strong><br>Writing prompts</a></td><td><strong>How do I explain what I need?</strong><br>Write a prompt for a relaxed Tokyo trip.</td></tr>
+<tr><td><a href="stages/02-prompt-engineering.en.md"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>2</strong><br>Writing prompts</a></td><td><strong>How do I explain what I need?</strong><br>Write a prompt for a Tokyo trip.</td></tr>
 <tr><td><a href="stages/tools-and-skills.en.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>3</strong><br>Tools, connections, skills, and memory</a></td><td><strong>How does the assistant know if you have eggs?</strong><br>Cook dinner to learn tools, connections, <strong>Skills</strong> and <strong>memory</strong>.</td></tr>
 </tbody>
 </table>
@@ -74,7 +74,7 @@ Stages 0–3 are shared. Skip what you know, [pick a task by role](#choose-an-ex
 
 <a id="track-a-use-an-existing-agent"></a><a id="-track-a-use-an-ai-agent-directly"></a>
 ### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> Track A: Use a personal agent
-Too many messages? A **personal agent** like Meta Muse or <a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a> makes next week’s list. By A4, it does so on Sundays. ChatGPT works too. [See the four stations](branches/for-everyday-users.en.md).
+Too many messages? A **personal agent** like Meta Muse or <a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a> makes next week’s list. By A4, it runs on Sundays. ChatGPT works too. [See the four stations](branches/for-everyday-users.en.md).
 
 <details class="readme-fold" markdown="1">
 <summary>See stations A1–A4</summary>
@@ -84,9 +84,9 @@ Too many messages? A **personal agent** like Meta Muse or <a href="https://grok.
 <thead><tr><th scope="col" width="31%">Exercise</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
 <tr><td><a href="tracks/personal/A1-read-messages.en.md"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A1</strong><br>Hand over a task</a></td><td><strong>So many messages this week. Where do I start?</strong><br>Paste them. Get dates and to-dos.</td></tr>
-<tr><td><a href="tracks/personal/A2-check-calendar.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A2</strong><br>Connections and permissions</a></td><td><strong>Am I free that day?</strong><br>Check your calendar for clashes, then take back access.</td></tr>
-<tr><td><a href="tracks/personal/A3-save-the-method.en.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A3</strong><br>Make a Skill</a></td><td><strong>Explain it again every week?</strong><br>Reply in your tone. Save the method as a Skill.</td></tr>
-<tr><td><a href="tracks/personal/A4-every-sunday.en.md"><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A4</strong><br>Build a workflow</a></td><td><strong>Can it start on its own?</strong><br>Every Sunday it lists your week. You decide what to send.</td></tr>
+<tr><td><a href="tracks/personal/A2-check-calendar.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A2</strong><br>Connections and permissions</a></td><td><strong>Am I free that day?</strong><br>Check your calendar, then take back access.</td></tr>
+<tr><td><a href="tracks/personal/A3-save-the-method.en.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A3</strong><br>Make a Skill</a></td><td><strong>Explain it again every week?</strong><br>Reply in your tone. Save it as a Skill.</td></tr>
+<tr><td><a href="tracks/personal/A4-every-sunday.en.md"><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A4</strong><br>Build a workflow</a></td><td><strong>Can it start on its own?</strong><br>Every Sunday it lists your week. You pick what to send.</td></tr>
 </tbody>
 </table>
 </div>
@@ -94,7 +94,7 @@ Too many messages? A **personal agent** like Meta Muse or <a href="https://grok.
 
 <a id="track-a-get-work-done-with-a-cli-agent"></a><a id="-track-b-develop-with-a-coding-agent"></a>
 ### <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> Track B: Use a coding agent
-A **coding agent** reads and edits files and runs commands. Start at [B1](tracks/cli/A1-cli-intro.en.md) and make a dinner page friends can use.
+A **coding agent** reads and edits files and runs commands. Start at [B1](tracks/cli/A1-cli-intro.en.md): make a dinner page for friends.
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters B1–B5</summary>
@@ -108,7 +108,7 @@ A **coding agent** reads and edits files and runs commands. Start at [B1](tracks
 <tr><td><a href="stages/05-claude-code-ecosystem.en.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>Connect tools</a></td><td><strong>Copy each reply from Google Sheets?</strong><br>A connector reads it. Model Context Protocol (<strong>MCP</strong>) is the standard for tools.</td></tr>
 <tr><td><a href="tracks/cli/code-and-test.en.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>Build a workflow</a></td><td><strong>Ask again at every step?</strong><br>Tell it once. On a tie, it asks you. This setup is a <strong>harness</strong>.</td></tr>
 <tr><td><a href="stages/harness-and-loop.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>Shared by B and C</strong><br>Boundaries, harness, and loop</a></td><td><strong>Can it check and fix its own work?</strong><br>Set limits, add a check, allow three tries.</td></tr>
-<tr><td><a href="tracks/cli/A3-cli-production.en.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>Finish it</a></td><td><strong>Will it work for a friend?</strong><br>Pass six tests, then let them try it.</td></tr>
+<tr><td><a href="tracks/cli/A3-cli-production.en.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>Finish it</a></td><td><strong>Will it work for a friend?</strong><br>Pass six tests, then share it.</td></tr>
 </tbody>
 </table>
 </div>
@@ -116,7 +116,7 @@ A **coding agent** reads and edits files and runs commands. Start at [B1](tracks
 
 <a id="track-b-build-an-agent-from-scratch"></a><a id="-track-c-build-your-own-agentic-workflow"></a>
 ### <img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Track C: Build your own agent
-Each chapter adds a skill to one trip assistant. Its **workflow** checks the weather, reads notices, drafts an invite and sends only if you agree.
+Each chapter adds to one trip assistant. Its **workflow** checks the weather, reads notices, drafts an invite and sends only if you agree.
 
 <details class="readme-fold" markdown="1">
 <summary>See chapters C1–C4</summary>
@@ -131,7 +131,7 @@ Each chapter adds a skill to one trip assistant. Its **workflow** checks the wea
 <tr><td><a href="stages/06-memory-rag.en.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>Look up and remember</a></td><td><strong>When does Starlight Hall open?</strong><br>It reads notices first: Retrieval-Augmented Generation (<strong>RAG</strong>).</td></tr>
 <tr><td><a href="stages/04-agent-frameworks.en.md"><img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C3</strong><br>Arrange the workflow</a></td><td><strong>Stargazing Saturday or Sunday?</strong><br>List the steps, look things up, and wait for your OK before sending.</td></tr>
 <tr><td><a href="stages/harness-and-loop.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>Shared by B and C</strong><br>Boundaries, harness, and loop</a></td><td><strong>It keeps retrying. When should it stop?</strong><br>No time in the invite? It rewrites, up to three times.</td></tr>
-<tr><td><a href="stages/07-multi-agent-production.en.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>Go live</a></td><td><strong>Still right with other questions?</strong><br>Test every change (<strong>Eval</strong>). A power cut won’t send a message twice.</td></tr>
+<tr><td><a href="stages/07-multi-agent-production.en.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>Go live</a></td><td><strong>Still right with other questions?</strong><br>Test every change (<strong>Eval</strong>). A power cut won’t send messages twice.</td></tr>
 </tbody>
 </table>
 </div>
@@ -155,35 +155,35 @@ After B4 or C3, **B adjusts settings. C writes code.**
 - <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> [Advanced design](stages/07.5-advanced-agentic-concepts.en.md): for B and C.
 
 <details markdown="1">
-<summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> Learn the terms from one trip invite</summary>
+<summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> Learn the terms from a trip invite</summary>
 
 - [Stage 2](stages/02-prompt-engineering.en.md) · A **Prompt** is a request. “Taipei’s temperature in °C?” has no examples (Zero-Shot). Add one (One-Shot) or a few (Few-Shot).
 - [C1](stages/03-tool-use-and-hello-agent.en.md) · In an **Agent Loop**, act, check, then decide.
 - [C2](stages/06-memory-rag.en.md) · **Context Engineering** picks what a model sees. Long-term memory can keep “I take the metro.” For contextual retrieval, add the hall’s name to passages before indexing.
 - [C3](stages/04-agent-frameworks.en.md) · Draw the **Workflow Graph**, then use a framework. Ask before sending (Human-in-the-loop).
 - [Shared by B and C](stages/harness-and-loop.en.md#harness) · The **Harness** sets up tools and rules.
-- [C4](stages/07-multi-agent-production.en.md) · A **Trace** records each step to show what failed.
+- [C4](stages/07-multi-agent-production.en.md) · A **Trace** records steps to show what failed.
 - [Advanced design](stages/07.5-advanced-agentic-concepts.en.md) · Plan, act, reflect (PAR loop), or use an agent-as-judge.
 
 They work together, not as layers.
 </details>
 
-<img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> **When can I start the [Capstone](CAPSTONE.en.md)?**　[Track your progress](PROGRESS.en.md)
+<img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> **When can I start the [Capstone](CAPSTONE.en.md)?**　[Track progress](PROGRESS.en.md)
 
 <details class="readme-fold" markdown="1">
-<summary>What to finish first</summary>
+<summary>What to do first</summary>
 
-- **Track A** A1–A4 work on a phone. After the A1 list, try [comparing quotes](CAPSTONE.en.md#track-a-project). Use a computer for files and Excel.
+- **Track A** A1–A4 work on a phone. After the A1 list, try [comparing quotes](CAPSTONE.en.md#track-a-project). Excel is easier on a computer.
 - **Track B** Stages 0–3, B1–B5 and the shared part, then the same project.
 - **Track C** Stages 0–3, C1–C4 and the shared part, then [build a price comparison tool](CAPSTONE.en.md#track-b-project).
 </details>
 
 <a id="keep-going-by-who-you-are"></a>
 ### Choose an exercise for work or home
-![Five roles, one exercise each. You can start with any of them.](resources/diagrams/branch-decision-tree.en.svg)
+![Six roles, one exercise each. You can start with any of them.](resources/diagrams/branch-decision-tree.en.svg)
 
 <details class="readme-fold" markdown="1">
-<summary>Five exercises</summary>
+<summary>Six exercises</summary>
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Exercises by role">
 <table align="center">
@@ -191,9 +191,10 @@ They work together, not as layers.
 <tbody>
 <tr><td>Researchers</td><td><a href="branches/for-researcher.en.md#-what-this-path-helps-you-do">Check a number in a literature review</a><br>What does it measure?</td></tr>
 <tr><td>Developers</td><td><a href="branches/for-developer.en.md#first-exercise">Edit a sentence in the README</a><br>Anything else change?</td></tr>
-<tr><td>Teachers</td><td><a href="branches/for-teacher.en.md#first-exercise">Plan a 15-minute shadow experiment</a><br>Is the science correct?</td></tr>
-<tr><td>Knowledge workers</td><td><a href="branches/for-knowledge-worker.en.md#first-exercise">Turn meeting notes into tasks</a><br>Who does each task, by when?</td></tr>
-<tr><td>Everyday users</td><td><a href="tracks/personal/A1-read-messages.en.md">Sort a week of messages</a><br>Set a weekly reminder in A4.</td></tr>
+<tr><td>Students</td><td><a href="branches/for-student.en.md#first-exercise">Get ready for a quiz</a><br>No book. Can you explain it?</td></tr>
+<tr><td>Teachers</td><td><a href="branches/for-teacher.en.md#first-exercise">Plan a 15-minute shadow experiment</a><br>Is the science right?</td></tr>
+<tr><td>Knowledge workers</td><td><a href="branches/for-knowledge-worker.en.md#first-exercise">Turn meeting notes into tasks</a><br>Who does what, by when?</td></tr>
+<tr><td>Everyday users</td><td><a href="tracks/personal/A1-read-messages.en.md">Sort a week of messages</a><br>Weekly reminder in A4.</td></tr>
 </tbody>
 </table>
 </div>

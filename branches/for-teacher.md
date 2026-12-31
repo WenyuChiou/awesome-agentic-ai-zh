@@ -256,4 +256,5 @@ AI 可以草擬家長信、會議摘要與常見問題。寄出前刪除不必�
 - 下次換單元還要再做一次：把活動草稿的步驟[做成 Skill](../tracks/personal/A3-save-the-method.md)。
 - 想連學校的行事曆或雲端硬碟：先看[連接與權限](../tracks/personal/A2-check-calendar.md)，再問校方能不能開。
 - 想讓學生對著教材提問：走路線 C，從 [C1](../stages/03-tool-use-and-hello-agent.md) 學到 [C2](../stages/06-memory-rag.md)。
+- 想讓學生自己練：把[學生路線](./for-student.md)的練習給他們，先確認校方規定。
 - 也做研究：看[研究人員路線](./for-researcher.md)。

@@ -241,6 +241,7 @@ E18 确认乙家周五 16:00 前能送到。更新乙家的到货条件、来源
 
 - <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> **[研究人员](branches/for-researcher.zh-Hans.md)**　同一篇论文收到两个版本，哪个数字改了？
 - <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> **[开发者](branches/for-developer.zh-Hans.md)**　两次测试报告里，哪些错误是新出现的？
+- <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> **[学生、自学的人](branches/for-student.zh-Hans.md)**　上次小测验错的题，哪些还是讲不清楚？
 - <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" align="absmiddle" alt=""> **[教师](branches/for-teacher.zh-Hans.md)**　教材有了新版，哪些题目的答案要跟着改？
 - <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> **[知识工作者](branches/for-knowledge-worker.zh-Hans.md)**　两次会议后，还有哪些事没人接手？
 - <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> **[日常用户](branches/for-everyday-users.zh-Hans.md)**　两家店的商品加上运费，哪家能准时送到又便宜？

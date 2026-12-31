@@ -240,6 +240,7 @@ E18 確認乙家週五 16:00 前能送到。更新乙家的到貨條件、來源
 
 - <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> **[研究人員](branches/for-researcher.md)**　同一篇論文收到兩個版本，哪個數字改了？
 - <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> **[開發者](branches/for-developer.md)**　兩次測試報告裡，哪些錯誤是新出現的？
+- <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> **[學生、自學的人](branches/for-student.md)**　上次小考錯的題目，哪些還是講不清楚？
 - <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" align="absmiddle" alt=""> **[教師](branches/for-teacher.md)**　教材有了新版，哪些題目的答案要跟著改？
 - <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> **[知識工作者](branches/for-knowledge-worker.md)**　兩次會議後，還有哪些事沒人接手？
 - <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> **[日常使用者](branches/for-everyday-users.md)**　兩家店的商品加上運費，哪家能準時送到又便宜？

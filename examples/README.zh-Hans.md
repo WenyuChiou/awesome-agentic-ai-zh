@@ -152,6 +152,7 @@ python starter_anthropic.py
 | [C2](../stages/06-memory-rag.zh-Hans.md) | **查资料、记偏好** | [`trip/C2`](trip/C2/README.zh-Hans.md)。选做：`stage-6/`，5 个 |
 | [C4](../stages/07-multi-agent-production.zh-Hans.md) | **上线** | [`trip/C4`](trip/C4/README.zh-Hans.md)。选做：`stage-7/`，6 个，可以照 Eval → Observability → Safe Execution → Deploy 的顺序做 |
 | [B1–B5](../tracks/cli/A1-cli-intro.zh-Hans.md) | 用 Coding Agent 做约饭网页 | [约饭练习包](dinner/README.zh-Hans.md)。选做：[离线记账本](ledger/README.zh-Hans.md)、[买菜清单](shopping-list/shopping-list.zh-Hans.zip) |
+| [选修：操作网页](../stages/08-agent-interfaces.zh-Hans.md) | 请助手买一盒蛋，停在付款前 | [练习步骤](../stages/08-agent-interfaces.zh-Hans.md#s8-read)，网页在 `practice-shop/`，不用安装 |
 
 </div>
 

@@ -2393,16 +2393,16 @@ pages:
         en: {heading: "🎯 Curated projects and learning resources", anchor: -curated-projects-and-learning-resources}
         zh-Hans: {heading: "🎯 精选 Projects 与学习资源", anchor: -精选-projects-与学习资源}
       complete-resources:
-        zh-TW: {heading: "📚 22 筆完整學習資源與限制", anchor: -22-筆完整學習資源與限制}
-        en: {heading: "📚 22 complete learning resources and limits", anchor: -22-complete-learning-resources-and-limits}
-        zh-Hans: {heading: "📚 22 项完整学习资源与限制", anchor: -22-项完整学习资源与限制}
+        zh-TW: {heading: "📚 21 筆完整學習資源與限制", anchor: -21-筆完整學習資源與限制}
+        en: {heading: "📚 21 complete learning resources and limits", anchor: -21-complete-learning-resources-and-limits}
+        zh-Hans: {heading: "📚 21 项完整学习资源与限制", anchor: -21-项完整学习资源与限制}
       completion:
         zh-TW: {heading: "✅ 自我檢查", anchor: -自我檢查}
         en: {heading: "✅ Self-check", anchor: -self-check}
         zh-Hans: {heading: "✅ 自我检查", anchor: -自我检查}
     visible_section_minimums:
       required-reading: {min_links: 4}
-      complete-resources: {min_links: 22, min_ratings: 22}
+      complete-resources: {min_links: 21, min_ratings: 21}
     core_terms:
       section_id: core-terms
       first_exercise_section_id: hands-on
@@ -2440,7 +2440,7 @@ pages:
           zh-TW: {term: Prompt Injection, label: "Prompt Injection（提示注入）"}
           en: {term: Prompt Injection, label: Prompt Injection}
           zh-Hans: {term: Prompt Injection, label: "Prompt Injection（提示注入）"}
-    resource_group_rowspans: [5, 6, 4, 5, 2]
+    resource_group_rowspans: [5, 5, 4, 5, 2]
 
   - id: track-a1
     canonical: tracks/cli/A1-cli-intro.md
@@ -3308,6 +3308,118 @@ pages:
     visible_section_minimums:
       required-reading: {min_links: 6}
       resources: {min_links: 14, min_ratings: 14}
+
+  - id: student-path
+    canonical: branches/for-student.md
+    mirrors:
+      en: branches/for-student.en.md
+      zh-Hans: branches/for-student.zh-Hans.md
+    max_visible_chars:
+      zh-TW: 4358
+      en: 9372
+      zh-Hans: 4443
+    max_open_details: 0
+    required_details_count: 2
+    visible_section_order:
+      - purpose
+      - learning-goals
+      - core-terms
+      - safety
+      - first-exercise
+      - your-subject
+      - required-reading
+      - resources
+      - help
+      - completion
+    forbidden_terms:
+      zh-TW: ["★ ", 保證考過, 幫你寫作業, AI 不會錯]
+      en: ["★ ", guaranteed to pass, write your homework for you, AI is never wrong]
+      zh-Hans: ["★ ", 保证考过, 帮你写作业, AI 不会错]
+    parity:
+      ordered_external_urls: true
+      resource_url_ratings: true
+      literals:
+        - "2026-12-31"
+        - "Retrieval Practice"
+        - "Follow-up Question"
+        - "Study Mode"
+        - "Hallucination"
+        - "Academic Integrity"
+        - "@study"
+    required_visible_sections:
+      purpose:
+        zh-TW: {heading: "📌 這條路幫你做什麼", anchor: -這條路幫你做什麼}
+        en: {heading: "📌 What this path helps you do", anchor: -what-this-path-helps-you-do}
+        zh-Hans: {heading: "📌 这条路帮你做什么", anchor: -这条路帮你做什么}
+      learning-goals:
+        zh-TW: {heading: "🎯 學習目標", anchor: -學習目標}
+        en: {heading: "🎯 Learning goals", anchor: -learning-goals}
+        zh-Hans: {heading: "🎯 学习目标", anchor: -学习目标}
+      core-terms:
+        zh-TW: {heading: "🧩 六個核心詞", anchor: -六個核心詞}
+        en: {heading: "🧩 Six core terms", anchor: -six-core-terms}
+        zh-Hans: {heading: "🧩 六个核心词", anchor: -六个核心词}
+      safety:
+        zh-TW: {heading: "🛡 動手前先看三件事", anchor: -動手前先看三件事}
+        en: {heading: "🛡 Three things to check first", anchor: -three-things-to-check-first}
+        zh-Hans: {heading: "🛡 动手前先看三件事", anchor: -动手前先看三件事}
+      first-exercise:
+        zh-TW: {heading: "🛠 第一個練習：夏天的芒果為什麼變便宜？", anchor: -第一個練習夏天的芒果為什麼變便宜}
+        en: {heading: "🛠 First exercise: why do mangoes get cheaper in summer?", anchor: -first-exercise-why-do-mangoes-get-cheaper-in-summer}
+        zh-Hans: {heading: "🛠 第一个练习：夏天的芒果为什么变便宜？", anchor: -第一个练习夏天的芒果为什么变便宜}
+      your-subject:
+        zh-TW: {heading: "🌱 換成自己的科目", anchor: -換成自己的科目}
+        en: {heading: "🌱 Switch to your own subject", anchor: -switch-to-your-own-subject}
+        zh-Hans: {heading: "🌱 换成自己的科目", anchor: -换成自己的科目}
+      required-reading:
+        zh-TW: {heading: "📚 必修閱讀", anchor: -必修閱讀}
+        en: {heading: "📚 Required reading", anchor: -required-reading}
+        zh-Hans: {heading: "📚 必读", anchor: -必读}
+      resources:
+        zh-TW: {heading: "⭐ 精選 Projects 與學習資源", anchor: -精選-projects-與學習資源}
+        en: {heading: "⭐ Curated projects and learning resources", anchor: -curated-projects-and-learning-resources}
+        zh-Hans: {heading: "⭐ 精选 Projects 与学习资源", anchor: -精选-projects-与学习资源}
+      help:
+        zh-TW: {heading: "🙋 時間、費用與常見問題", anchor: -時間費用與常見問題}
+        en: {heading: "🙋 Time, costs, and help", anchor: -time-costs-and-help}
+        zh-Hans: {heading: "🙋 时间、费用与常见问题", anchor: -时间费用与常见问题}
+      completion:
+        zh-TW: {heading: "✅ 完成檢查與下一站", anchor: -完成檢查與下一站}
+        en: {heading: "✅ Completion check and next stop", anchor: -completion-check-and-next-stop}
+        zh-Hans: {heading: "✅ 完成检查与下一站", anchor: -完成检查与下一站}
+    visible_section_minimums:
+      required-reading: {min_links: 3, min_ratings: 3}
+      resources: {min_links: 6, min_ratings: 6}
+    core_terms:
+      section_id: core-terms
+      first_exercise_section_id: first-exercise
+      min_definition_chars: 20
+      terms:
+        - id: retrieval-practice
+          zh-TW: {term: "Retrieval Practice", label: "回想練習（Retrieval Practice）"}
+          en: {term: "Retrieval Practice", label: "Retrieval Practice"}
+          zh-Hans: {term: "Retrieval Practice", label: "回想练习（Retrieval Practice）"}
+        - id: hint
+          zh-TW: {term: "Hint", label: "提示（Hint）"}
+          en: {term: "Hint", label: "Hint"}
+          zh-Hans: {term: "Hint", label: "提示（Hint）"}
+        - id: follow-up-question
+          zh-TW: {term: "Follow-up Question", label: "追問（Follow-up Question）"}
+          en: {term: "Follow-up Question", label: "Follow-up Question"}
+          zh-Hans: {term: "Follow-up Question", label: "追问（Follow-up Question）"}
+        - id: study-mode
+          zh-TW: {term: "Study Mode", label: "學習模式（Study Mode）"}
+          en: {term: "Study Mode", label: "Study Mode"}
+          zh-Hans: {term: "Study Mode", label: "学习模式（Study Mode）"}
+        - id: hallucination
+          zh-TW: {term: "Hallucination", label: "幻覺（Hallucination）"}
+          en: {term: "Hallucination", label: "Hallucination"}
+          zh-Hans: {term: "Hallucination", label: "幻觉（Hallucination）"}
+        - id: academic-integrity
+          zh-TW: {term: "Academic Integrity", label: "學術誠信（Academic Integrity）"}
+          en: {term: "Academic Integrity", label: "Academic Integrity"}
+          zh-Hans: {term: "Academic Integrity", label: "学术诚信（Academic Integrity）"}
+    resource_group_rowspans: [2, 2, 2]
 
   - id: teacher-path
     canonical: branches/for-teacher.md

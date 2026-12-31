@@ -256,6 +256,7 @@ The write demo changes only four cells for A in `.cache/practice.xlsx`. The star
 
 - <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> **[Researcher](branches/for-researcher.en.md)**　Which figures changed between versions of a paper?
 - <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> **[Developer](branches/for-developer.en.md)**　Which failures are new in the second test report?
+- <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> **[Student or self-learner](branches/for-student.en.md)**　Of the questions you missed last time, which ones still trip you up?
 - <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" align="absmiddle" alt=""> **[Teacher](branches/for-teacher.en.md)**　Which answers need updating after a lesson changes?
 - <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> **[Knowledge worker](branches/for-knowledge-worker.en.md)**　After two meetings, which tasks still have no owner?
 - <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> **[Everyday user](branches/for-everyday-users.en.md)**　Which store can deliver on time for less, including shipping?

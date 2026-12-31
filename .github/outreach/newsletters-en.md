@@ -31,7 +31,7 @@ every stop. MIT. Rendered site: https://wenyuchiou.github.io/awesome-agentic-ai-
 Most "awesome-AI-agents" lists are flat link dumps — useful to look
 things up, useless as a path. This is a sequenced roadmap instead:
 everyone reads the shared basics, then picks one of three tracks (use a
-personal agent, use a coding agent, build your own agent). It adds first exercises for five roles, curated
+personal agent, use a coding agent, build your own agent). It adds first exercises for six roles, curated
 projects with "what it teaches / how to run", and small runnable
 exercises that work locally (Ollama) before any paid API. Trilingual and
 MIT; the English edition is fully maintained, not machine-translated.

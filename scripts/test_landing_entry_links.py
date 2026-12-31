@@ -11,7 +11,7 @@ from mkdocs.config import load_config
 from mkdocs_hooks import rewrite_local_html_links
 
 ROOT = Path(__file__).resolve().parents[1]
-ROLES = ("researcher", "developer", "teacher", "knowledge-worker")
+ROLES = ("researcher", "developer", "student", "teacher", "knowledge-worker")
 
 
 @pytest.mark.parametrize(
