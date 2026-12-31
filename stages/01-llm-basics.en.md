@@ -30,7 +30,7 @@ You might finish that sentence with “your keys,” “your phone” or “your
 
 A model generates text a bit like finishing that sentence. Each piece of text the model handles is called a **token**. Given the text so far, the model estimates the probability of each possible next token. The system picks one, adds it to the text and repeats the process.
 
-**Using an assistant (A)?** Read up to “Required reading”, try the first four [self-check](#self-check) questions, then go to Stage 2. **Having an assistant edit code (B)?** Read the first two required items too. **Writing code yourself (C)?** Try [the first exercise](#how-do-i-start-the-first-exercise).
+**Using an assistant (A)?** Read up to “Required reading”, try the first four [self-check](#self-check) questions, then go to Stage 2. **Having an assistant edit code (B)?** Read the first two required items too. **Writing code yourself (C)?** Do [the first exercise](#how-do-i-start-the-first-exercise). You’ll need it for C1.
 
 <a id="three-core-terms" name="user-content-three-core-terms"></a>
 <a id="1-token" name="user-content-1-token"></a>

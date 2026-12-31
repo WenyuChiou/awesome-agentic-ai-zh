@@ -34,7 +34,7 @@
 ## 🚪 进入条件
 
 - **一个能聊天的 AI 助手**　手机或电脑都可以，免费版就能开始。还没有？看 [A1 的表](../tracks/personal/A1-read-messages.zh-Hans.md#choose-assistant)挑一个。
-- **读过 [Stage 0](../stages/00-foundations.zh-Hans.md)**　做 A3 前再读 [Stage 3](../stages/tools-and-skills.zh-Hans.md)。用惯助手了，可直接试 [A1](../tracks/personal/A1-read-messages.zh-Hans.md)。
+- **读过 [Stage 0](../stages/00-foundations.zh-Hans.md)**　做 A3 前再读 <a href="../stages/tools-and-skills.zh-Hans.md#step-card">Stage 3</a>。用惯助手了，可直接试 [A1](../tracks/personal/A1-read-messages.zh-Hans.md)。
 - **不想连账号也没关系**　每一站都能贴文字做。练习用的消息和日程都是编的。
 
 <a id="起步你应该从哪一层进入"></a><a id="起步你应该从哪一层进来"></a><a id="给日常用户的层级建议"></a><a id="-按工作选四扇门"></a><a id="tier-2--cli-agent愿意学命令行的进阶用户"></a><a id="-写草稿查日历改文件分别用什么工具"></a><a id="-写草稿查日历改文件各用什么工具"></a><a id="-你的助手设置在哪里"></a><a id="product-settings"></a><a id="必修阅读"></a><a id="-必读"></a><a id="-精选-projects"></a><a id="-精选-projects-与学习资源"></a><a id="-账号费用与常见问题"></a><a id="可以建的流程按使用频率"></a>

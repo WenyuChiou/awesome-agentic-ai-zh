@@ -17,7 +17,7 @@
 
 </div>
 
-> <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> **第一次用 AI 助手？** 拿起手機，[請它算一次三餐的報帳金額](stages/00-foundations.md#expense-practice)。<br>
+> <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> **第一次用 AI 助手？** 拿起手機，[請它算一次三餐的報帳金額](stages/00-foundations.md#expense-practice)，約 5 分鐘。<br>
 > <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" align="absmiddle" alt=""> **想一章一章讀？** 打開[線上文件站](https://wenyuchiou.github.io/awesome-agentic-ai-zh/)，手機也好讀。<br>
 > <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> **想直接看程式？** 從[可執行範例](examples/README.md#first-run)開始，先跑免費的離線測試。
 
@@ -31,7 +31,7 @@
 
 <a id="-現在就開始"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 我該從哪裡開始？
-想先弄懂 AI 代理人，可以從 [Stage 0](stages/00-foundations.md) 讀起。想直接動手，從下面挑一個。時間只算第一個練習，不含安裝。
+讀完 [Stage 0](stages/00-foundations.md) 就能做 A。<br>B、C 建議先讀完 Stage 0–3。時間只算第一個練習，不含安裝。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你的選擇">
 <table align="center">

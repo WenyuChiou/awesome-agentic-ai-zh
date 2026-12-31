@@ -34,7 +34,7 @@ An assistant that can keep working on things for you is called a **personal agen
 ## 🚪 Entry requirements
 
 - **An AI assistant you can chat with.** A phone or a computer both work, and a free plan is enough to start. None yet? Pick from [the table in A1](../tracks/personal/A1-read-messages.en.md#choose-assistant).
-- **Read [Stage 0](../stages/00-foundations.en.md) first.** Read [Stage 3](../stages/tools-and-skills.en.md) before A3. Already use an assistant? You can start with [A1](../tracks/personal/A1-read-messages.en.md).
+- **Read [Stage 0](../stages/00-foundations.en.md) first.** Read <a href="../stages/tools-and-skills.en.md#step-card">Stage 3</a> before A3. Already use an assistant? You can start with [A1](../tracks/personal/A1-read-messages.en.md).
 - **You don’t have to connect an account.** Every station has a way to do it by pasting text. The messages and events are made up.
 
 <a id="where-to-start-4-tiers-by-how-hands-on-are-you"></a><a id="tier-recommendations-for-everyday-users"></a><a id="-choose-one-of-four-doors-for-the-job"></a><a id="-which-tool-should-i-use-to-draft-a-message-check-a-calendar-or-edit-a-file"></a><a id="tier-2--cli-agents-advanced-users-willing-to-learn-the-command-line"></a><a id="-where-are-the-settings-in-your-assistant"></a><a id="product-settings"></a><a id="required-reading"></a><a id="-required-reading"></a><a id="-curated-projects"></a><a id="-curated-projects-and-learning-resources"></a><a id="-accounts-costs-and-help"></a><a id="workflows-you-can-build-by-frequency"></a>
@@ -59,7 +59,7 @@ The [look-up page for personal agents](../resources/personal-assistant-reference
 **What next?**
 
 - For work email and weekly reports, try the [knowledge worker exercises](./for-knowledge-worker.en.md) or the [comparison project](../CAPSTONE.en.md#track-a-project).
-- [Watch an assistant use a web page](../stages/08-agent-interfaces.en.md) (works on a phone).
+- [Watch an assistant use a web page](../stages/08-agent-interfaces.en.md) (optional, on a phone).
 - Want to make a small tool of your own with an assistant? [Build a dinner page on Track B](../tracks/cli/A1-cli-intro.en.md). No coding needed.
 - Want to write your own assistant? [Track C starts with a weather tool](../stages/03-tool-use-and-hello-agent.en.md). You’ll need a little Python.
 - [Help improve this path](../CONTRIBUTING.en.md).

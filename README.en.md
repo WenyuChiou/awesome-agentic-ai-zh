@@ -17,7 +17,7 @@
 
 </div>
 
-> <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> **New to AI assistants?** [Check a meal claim](stages/00-foundations.en.md#expense-practice) on your phone.<br>
+> <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> **New to AI assistants?** [Check a meal claim](stages/00-foundations.en.md#expense-practice) in 5 minutes.<br>
 > <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" align="absmiddle" alt=""> **[Docs site](https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/)** on mobile or desktop.<br>
 > <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> **Run an [example](examples/README.en.md#first-run)** with free offline tests.
 
@@ -30,7 +30,7 @@ Explore [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-pro
 
 <a id="-start-now"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> Where should I start?
-See what an agent is in [Stage 0](stages/00-foundations.en.md), or pick a task below. Times cover the first exercise, not setup.
+Read [Stage 0](stages/00-foundations.en.md) before A, or Stages 0–3 before B or C. Times cover the first exercise, not setup.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Your choice">
 <table align="center">
@@ -52,7 +52,7 @@ Rain changed your plans? It can check museum hours and prices. With permission t
 <a id="stage-0-through-stage-8-plus-the-stage-75-reading-stop"></a>
 <a id="-course-map"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Course map
-Every track uses Stages 0–3. For A1, Stage 0 is enough. Skip ahead, [pick a task by role](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
+Every track uses Stages 0–3. For A1, Stage 0 is enough. Skip what you know, [pick a task by role](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
 
 **How long?** At 5–8 hours/week, **Track A takes about 2 weeks, B 8–10 and C 16–22** with foundations and retries.
 
@@ -104,11 +104,11 @@ A **coding agent** reads and edits files and runs commands. Start at [B1](tracks
 <thead><tr><th scope="col" width="31%">Chapter</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
 <tr><td><a href="tracks/cli/A1-cli-intro.en.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>Plan it</a></td><td><strong>Everyone replied. Which day works?</strong><br>It asks first. Your answers become a plan and a draft.</td></tr>
-<tr><td><a href="tracks/cli/A2-cli-workflow.en.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>Keep the rules</a></td><td><strong>Why did it forget?</strong><br>Save what you agreed in a rules file and your checks as a <strong>Skill</strong>.</td></tr>
+<tr><td><a href="tracks/cli/A2-cli-workflow.en.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>Keep the rules</a></td><td><strong>Why did it forget?</strong><br>Keep agreements in a rules file. Make your checks a <strong>Skill</strong>.</td></tr>
 <tr><td><a href="stages/05-claude-code-ecosystem.en.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>Connect tools</a></td><td><strong>Copy each reply from Google Sheets?</strong><br>A connector reads it. Model Context Protocol (<strong>MCP</strong>) is the standard for tools.</td></tr>
 <tr><td><a href="tracks/cli/code-and-test.en.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>Build a workflow</a></td><td><strong>Ask again at every step?</strong><br>Tell it once. If two days tie, it asks you. This setup is a <strong>harness</strong>.</td></tr>
 <tr><td><a href="stages/harness-and-loop.en.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>Shared by B and C</strong><br>Boundaries, harness, and loop</a></td><td><strong>Can it check and fix its own work?</strong><br>Set limits, add a check, and allow three tries.</td></tr>
-<tr><td><a href="tracks/cli/A3-cli-production.en.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>Finish it</a></td><td><strong>Will it work for a friend?</strong><br>Pass six test cases, then let one try it.</td></tr>
+<tr><td><a href="tracks/cli/A3-cli-production.en.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>Finish it</a></td><td><strong>Will it work for a friend?</strong><br>Pass six tests, then let a friend try it.</td></tr>
 </tbody>
 </table>
 </div>

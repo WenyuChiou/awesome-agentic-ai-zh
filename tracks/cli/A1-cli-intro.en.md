@@ -83,7 +83,7 @@ Use an assistant you already have if it opens folders and creates files.
 <thead><tr><th scope="col" nowrap>When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" nowrap>Before</th><td><strong>Coding agent</strong></td><td>An assistant that reads and writes files and runs programs on your computer.</td><td>It asks, then writes a draft.</td></tr>
-<tr><td><strong>Requirement</strong></td><td>Who it’s for, their problem, and what counts as done.</td><td>Goes in <code>plan.txt</code> for later stops.</td></tr>
+<tr><td><strong>Requirement</strong></td><td>Who it’s for, their problem, and what counts as done.</td><td>Goes in <code>plan.txt</code>.</td></tr>
 <tr><td><strong>Workspace</strong></td><td>The folder the assistant can use.</td><td>Use an empty <code>dinner</code> folder, not your whole desktop.</td></tr>
 <tr><td><strong>Permission</strong></td><td>What it may do alone, and what it must ask about.</td><td>Allow edits once you agree on the plan.</td></tr>
 </tbody>
@@ -95,18 +95,18 @@ Use an assistant you already have if it opens folders and creates files.
 
 ## 📚 Required reading
 
-Read only your assistant’s part: how to open a folder, and whether it asks before editing.
+Read your assistant’s part: how to open a folder and whether it asks before editing.
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code:** <a href="https://code.claude.com/docs/en/quickstart">Quickstart</a>, <a href="https://code.claude.com/docs/en/permission-modes">permission modes</a>
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex:** <a href="https://learn.chatgpt.com/docs/codex/cli">CLI quickstart and setup</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex:** <a href="https://learn.chatgpt.com/docs/app">Desktop app</a>, <a href="https://learn.chatgpt.com/docs/codex/cli">CLI quickstart and setup</a>
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> **Grok Build (formerly Cursor):** <a href="https://docs.grok.com/build/agents-window/help/ai-features/agent">Agent modes</a>
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> **GitHub Copilot:** <a href="https://code.visualstudio.com/docs/agents/run/review-code-edits">Review edits in VS Code</a>, <a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli">Copilot CLI</a>
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> **OpenCode:** <a href="https://opencode.ai/docs/agents/">Built-in agents</a>
-- **Google:** <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> <a href="https://antigravity.google/docs/cli/modes/">Antigravity CLI modes</a>, <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> <a href="https://geminicli.com/docs/cli/plan-mode/">Gemini CLI plan mode</a>
+- **Google:** <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> <a href="https://antigravity.google/docs/plan">Antigravity plan mode</a>, <a href="https://antigravity.google/docs/cli/modes/">Antigravity CLI modes</a>, <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> <a href="https://geminicli.com/docs/cli/plan-mode/">Gemini CLI plan mode</a>
 
 ## 🛠 Hands-on exercises
 
-> **Safety tip:** Use made-up names. No passwords, keys or phone numbers anywhere.
+> **Safety tip:** Use made-up names. No passwords, keys or phone numbers.
 
 <a id="dinner-ask"></a>
 <a id="practice-copy"></a><a id="exercise-1-look-dont-edit"></a>

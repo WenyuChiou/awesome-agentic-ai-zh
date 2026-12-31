@@ -115,7 +115,7 @@ The venue and date are enough to look up hours. Before you share your itinerary,
 
 ## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> Practice: Meal costs
 
-Filing expenses after a trip? If you correct lunch, will the total be right? Try this in a new chat. A free account works. No receipts or bank account.
+If you correct lunch, will the total be right? Paste this into a free chat app like ChatGPT or Gemini. About 5 minutes. No receipts or bank account.
 
 ```text
 Meals on my work trip
@@ -166,8 +166,8 @@ If you haven’t said whether you can claim dinner, it should ask or mark it as 
 
 ## <img class="course-symbol" src="../resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> What’s next?
 
-- **Use one first:** On <a href="../tracks/personal/A1-read-messages.en.md">Track A</a>, sort next week’s messages on your phone (30 minutes).
-- **Understand it first:** If you say “I got lunch wrong,” how does it know which number to change? See <a href="01-llm-basics.en.md" target="_self">Stage 1</a>. Tracks B and C start there too.
+- **Use one first:** On <a href="../tracks/personal/A1-read-messages.en.md">Track A</a>, sort next week’s messages on your phone (about 30 min).
+- **Understand it first:** If you say “I got lunch wrong,” how does it know which one to change? See <a href="01-llm-basics.en.md" target="_self">Stage 1</a>. Tracks B and C start there too.
 
 <a id="find-a-project"></a>
 <a id="-find-an-open-source-tool"></a>

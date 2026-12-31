@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=tracks/personal/A1-read-messages.md; verified_on=2026-12-31; scope=chat-apps,free-plans,privacy; max_age_days=90 -->
 
-> <a href="../../stages/tools-and-skills.md">← Stage 3 工具與技能</a> · **路線 A · 用 Personal Agent** · <a href="./A2-check-calendar.md">下一站：A2 看行事曆 →</a>
+> <a href="../../stages/00-foundations.md">← Stage 0 認識 AI 代理人</a> · **路線 A · 用 Personal Agent** · <a href="./A2-check-calendar.md">下一站：A2 看行事曆 →</a>
 
 星期五晚上，手機裡躺著五則訊息。牙醫說醫師請假，要改時間。老師說下週四校外教學。電費快到期，朋友約吃飯，媽媽說牛奶快沒了。
 
@@ -161,7 +161,7 @@
 
 剛才只說「幫我整理」，怎麼排、缺的怎麼辦，都是它決定的。這次你來決定。
 
-Stage 3 用過「待確認」，這次再多兩招：把**待辦事項**固定分成三段，每一行都註明是誰說的。
+沒寫清楚的，請它標「待確認」。再加兩招：把**待辦事項**固定分成三段，每一行都註明是誰說的。
 
 **① 在同一個對話，貼上這段。**
 

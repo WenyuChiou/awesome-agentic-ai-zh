@@ -17,7 +17,7 @@
 
 </div>
 
-> <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> **第一次用 AI 助手？** 拿起手机，[请它算一次三餐的报销金额](stages/00-foundations.zh-Hans.md#expense-practice)。<br>
+> <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> **第一次用 AI 助手？** 拿起手机，[请它算一次三餐的报销金额](stages/00-foundations.zh-Hans.md#expense-practice)，约 5 分钟。<br>
 > <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" align="absmiddle" alt=""> **想一章一章读？** 打开[在线文档站](https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/)，手机也好读。<br>
 > <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> **想直接看代码？** 从[可运行示例](examples/README.zh-Hans.md#first-run)开始，先跑免费的离线测试。
 
@@ -31,7 +31,7 @@
 
 <a id="-现在就开始"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 我该从哪里开始？
-想先弄懂 AI 智能体，可以从 [Stage 0](stages/00-foundations.zh-Hans.md) 读起。想直接动手，从下面挑一个。时间只算第一个练习，不含安装。
+读完 [Stage 0](stages/00-foundations.zh-Hans.md) 就能做 A。<br>B、C 建议先读完 Stage 0–3。时间只算第一个练习，不含安装。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你的选择">
 <table align="center">

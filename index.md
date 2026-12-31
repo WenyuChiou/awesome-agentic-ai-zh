@@ -20,14 +20,16 @@ hide:
 
 不管想用現成的 **AI Agent**、用 **Coding Agent** 改專案，還是自己寫一套流程，都能找到白話解說、第一個練習和下一步。
 
-第一次用？<a href="stages/00-foundations.md" target="_self">從 Stage 0 試算三餐的報帳金額</a>，用手機就能練習。
+第一次用？<a href="stages/00-foundations.md#expense-practice" target="_self">從 Stage 0 試算三餐的報帳金額</a>，用手機就行，約 5 分鐘。
 
 <div class="aaz-start-actions" markdown="1">
 
 <a class="aaz-primary" href="tracks/personal/A1-read-messages.md"><span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 用 Personal Agent</strong> <span class="aaz-choice-task">整理下週的訊息，免寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
-<a class="aaz-coding" href="tracks/cli/A1-cli-intro.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">做一個約飯小網頁，不用會寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
+<a class="aaz-coding" href="tracks/cli/A1-cli-intro.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">用電腦做一個約飯小網頁，不用會寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
 <a class="aaz-build" href="stages/03-tool-use-and-hello-agent.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己做 Agent</strong> <span class="aaz-choice-task">從&nbsp;C1&nbsp;開始，寫程式讓它查天氣。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
+讀完 Stage 0 就能做 A。<br>
+B、C 建議先讀完 Stage 0–3。<br>
 第一個練習（不含安裝）：A&nbsp;約&nbsp;30&nbsp;分&#8288;鐘、B&nbsp;約&nbsp;40&nbsp;分&#8288;鐘、C&nbsp;約&nbsp;2&nbsp;小時。<br>
 每週學 5–8 小時：A&nbsp;約&nbsp;2&nbsp;週、B&nbsp;約&nbsp;8–10&nbsp;週、C&nbsp;約&nbsp;16–22&nbsp;週。
 
@@ -39,7 +41,7 @@ hide:
 
 <div class="aaz-showcase">
 <a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B5/index.html"><img src="examples/dinner/screens/B2.png" alt="做好的約飯網頁。週六、週日都有三個人有空，網頁兩天都推薦，由你決定。"></a>
-<p><strong>先看看做好的樣子</strong><br>路線 B 會做出這個約飯網頁。點格子改一下誰有空，看它推薦哪一天。<br><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B5/index.html">打開來點點看</a></p>
+<p><strong>先看看做好的樣子</strong><br>路線 B 會做出這個約飯網頁。點名字旁的「有空」或「沒空」，看它推薦哪一天。<br><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B5/index.html">打開來點點看</a></p>
 </div>
 
 <a id="course-map"></a>

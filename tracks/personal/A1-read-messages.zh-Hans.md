@@ -4,9 +4,9 @@
 
 <!-- freshness: canonical=tracks/personal/A1-read-messages.md; verified_on=2026-12-31; scope=chat-apps,free-plans,privacy; max_age_days=90 -->
 
-> <a href="../../stages/tools-and-skills.zh-Hans.md">← Stage 3 工具与技能</a> · **路线 A · 用 Personal Agent** · <a href="./A2-check-calendar.zh-Hans.md">下一站：A2 看日历 →</a>
+> <a href="../../stages/00-foundations.zh-Hans.md">← Stage 0 认识 AI 智能体</a> · **路线 A · 用 Personal Agent** · <a href="./A2-check-calendar.zh-Hans.md">下一站：A2 看日历 →</a>
 
-星期五晚上，手机里躺着五条消息。牙医说医生请假，要改时间。老师说下周四校外活动。电费快到期，朋友约吃饭，妈妈说牛奶快没了。
+周五晚上，手机里躺着五条消息。牙医说医生请假，要改时间。老师说下周四校外活动。电费快到期，朋友约吃饭，妈妈说牛奶快没了。
 
 一条一条看都不难，五条挤在一起就容易漏。哪个要先回？哪天已经有事？这一站，你会把整堆消息贴给 AI 助手，请它排成一张下周清单。
 
@@ -161,7 +161,7 @@
 
 刚才只说“帮我整理”，怎么排、缺的怎么办，都是它决定的。这次你来决定。
 
-Stage 3 用过“待确认”，这次再多两招：把**待办事项**固定分成三段，每一行都注明是谁说的。
+没写清楚的，请它标“待确认”。再加两招：把**待办事项**固定分成三段，每一行都注明是谁说的。
 
 **① 在同一个对话，粘贴这段。**
 

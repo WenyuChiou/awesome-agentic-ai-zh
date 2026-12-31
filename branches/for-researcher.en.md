@@ -27,7 +27,7 @@ The number is real. What did the authors count?
 <a id="choose-your-route"></a>
 ### Which track next?
 
-Try the [first exercise](#first-exercise) first.
+Try the [exercise below](#first-exercise) first.
 
 <div class="reader-table-picker" align="center" markdown="1">
 
