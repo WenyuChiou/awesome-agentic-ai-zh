@@ -6,16 +6,17 @@
 
 ---
 
-## 為什麼是 5 個 branch（不是 3 個或 10 個）
+## 為什麼是 6 個 branch（不是 3 個或 10 個）
 
 ### Branch 跟 Track 的關係
 
-五頁裡有四頁是角色頁，一頁是路線 A：
+六頁裡有五頁是角色頁，一頁是路線 A：
 
 - `for-everyday-users` 是路線 A 的入口。A1–A4 各有一頁，放在 `tracks/personal/`；各家助手的設定、方案和完整資源表放在 `resources/personal-assistant-reference.md`，需要時再查。舊連結的錨點都留在入口頁。
-- `for-researcher`、`for-developer`、`for-teacher`、`for-knowledge-worker` 用自己的工作情境帶一個練習，再用一張小表告訴讀者接下來走 A、B 還是 C。
+- `for-researcher`、`for-developer`、`for-student`、`for-teacher`、`for-knowledge-worker` 用自己的情境帶一個練習，再用一張小表告訴讀者接下來走 A、B 還是 C。
 - Branch entry 的 curation 標準**不依路線區分**。同一個工具不論是現成拿來用，還是自己接 SDK，都放在對應讀者的頁面。
-- 四個角色頁的第一個練習都有 `#first-exercise` 錨點，日常使用者從 A1 的 `#week-paste` 開始。首頁和文件站可以連到這裡，換標題也不會斷。研究人員頁的第一個練習是「51.5% 在算什麼」，錨點放在「對原文」那一步。
+- `for-student` 給要考試的學生，也給自學的人。練習要讀者先自己講一次，再請助手提問，最後對課本。年齡、校規和個資放在練習前面。
+- 五個角色頁的第一個練習都有 `#first-exercise` 錨點，日常使用者從 A1 的 `#week-paste` 開始。首頁和文件站可以連到這裡，換標題也不會斷。研究人員頁的第一個練習是「51.5% 在算什麼」，錨點放在「對原文」那一步。
 
 Branch maintainer 應該意識到：**進來的讀者背景可能差很多**。有人第一次用助手，有人剛做完 B5，有人已經會寫程式。頁面要讓這幾種讀者都看得懂，第一次用助手的人先導回 Stage 0，讀完就能試路線 A。走路線 B、C 的，再導回共用基礎 Stage 0–3。
 

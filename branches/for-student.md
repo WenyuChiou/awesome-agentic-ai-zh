@@ -26,13 +26,13 @@
 | 你想做的事 | 走哪一條 | 從這裡開始 |
 |:---|:---|:---|
 | 整理作業、考試和社團的時間 | **路線 A** | [A1 交代事情](../tracks/personal/A1-read-messages.md) |
-| 每週都要複習，想固定下來 | **路線 A** | [A3 做成 Skill](../tracks/personal/A3-save-the-method.md) |
+| 每週都要複習，想固定下來 | **路線 A** | [A3 做成 Skill](../tracks/personal/A3-save-the-method.md)，先做過 A1、A2 |
 | 做一個班上或社團用的小網頁 | **路線 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.md) |
 | 學過一點 Python，想做專題 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md) |
 
 </div>
 
-第一次用 AI 助手？讀完 [Stage 0](../stages/00-foundations.md)，就能先試路線 A。走路線 B、C，建議先讀完[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
+第一次用 AI 助手？讀完 [Stage 0](../stages/00-foundations.md)，就能先試路線 A。走路線 B、C，要用電腦，建議先讀完[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
 
 ## 🎯 學習目標
 
@@ -47,7 +47,7 @@
 <table align="center">
 <thead><tr><th scope="col">核心詞</th><th scope="col" width="32%">白話說法</th><th scope="col" width="32%">這次怎麼用</th></tr></thead>
 <tbody>
-<tr><td><strong>回想練習（Retrieval Practice）</strong></td><td>先不看書，把記得的講出來，再翻書補上漏掉的。</td><td>問助手之前，自己先講一次。</td></tr>
+<tr><td><strong>回想練習（Retrieval Practice，也叫提取練習）</strong></td><td>先不看書，把記得的講出來，再翻書補上漏掉的。</td><td>問助手之前，自己先講一次。</td></tr>
 <tr><td><strong>提示（Hint）</strong></td><td>告訴你往哪裡想，不說答案。</td><td>卡住了，請它給一個提示就好。</td></tr>
 <tr><td><strong>追問（Follow-up Question）</strong></td><td>照你剛才的回答，再往下問一題。</td><td>答不出來的地方，就是要再看一次的地方。</td></tr>
 <tr><td><strong>學習模式（Study Mode）</strong></td><td>有些助手內建的設定，會用問題帶著你想。</td><td>省下交代的力氣。它偶爾還是會直接說答案。</td></tr>
@@ -61,13 +61,15 @@
 ## 🛡 動手前先看三件事
 
 1. **老師和學校的規定優先**　作業能不能用 AI、要不要註明，不確定就先問。
-2. **年紀到了再用**　ChatGPT 要滿 13 歲，未滿 18 歲要家長同意。Gemini 的個人帳號要滿 13 歲。Claude 要滿 18 歲。有些國家規定的年紀更高。還不到的話，可以請家長操作自己的帳號，陪你一起做。
-3. **別貼同學的名字、成績和照片**　考卷拍照前，先把姓名和座號遮起來。
+2. **年紀到了再用**　ChatGPT 要滿 13 歲，未滿 18 歲要家長同意。Gemini 的個人帳號要滿 13 歲。Claude 要滿 18 歲。有些國家規定的年紀更高。還不到的話，可以請家長用家長的帳號操作，陪你一起做。
+3. **別貼個人資料**　自己和同學的全名、學校、成績和照片都不用給。考卷拍照前，先把姓名和座號遮起來。
 
 <small>年齡規定 · [OpenAI](https://openai.com/policies/row-terms-of-use/)、[Google](https://support.google.com/gemini/answer/13278668?hl=zh-Hant)、[Anthropic](https://www.anthropic.com/legal/consumer-terms) · 2026-12-31 UTC</small>
 
 <a id="first-exercise"></a>
 ## 🛠 第一個練習：夏天的芒果為什麼變便宜？
+
+還沒看過[三件事](#before-you-start)的話，先花一分鐘看完：學校規定、年紀，還有哪些資料別貼。
 
 **① 先自己講一次。** 不查資料，用一兩句話說說看。
 
@@ -95,7 +97,7 @@
 先不要告訴我答案。
 ```
 
-它應該只問一題，沒有直接講答案。寫這一頁的時候試過，其中一個模型這樣問：
+它應該只問一題，不直接講答案。例如：
 
 > 想吃的人變多，東西通常會變貴還是變便宜？
 
@@ -111,15 +113,16 @@
 賣的芒果變多了嗎？
 ```
 
-這次說通了。**價格要看兩邊，一邊是想買的人，一邊是拿出來賣的芒果。** 夏天是產季，芒果多到賣不完，老闆就得便宜一點。
+這次說通了。**價格要看兩邊，一邊是想買的人，一邊是拿出來賣的芒果。** 夏天是產季，芒果多到賣不完，老闆就得便宜一點。課本把想買的叫「需求」，拿出來賣的叫「供給」。
 
 它可能會接著再問一題。想多練就答，想換題就往下。
 
-**④ 換一個情況考自己。** 颱風把很多芒果吹落，價格會怎麼變？先寫下答案和理由，再整段貼給它。
+**④ 換一個情況考自己。** 貼上後先別送出，在「我的答案」下面寫好答案和理由，再交給助手。
 
 ```text
-換一題考我：
-颱風過後，
+換一個情況。
+颱風把很多芒果
+吹落、撞壞了，
 芒果會變貴還是變便宜？
 
 我的答案：
@@ -128,7 +131,7 @@
 給我一個提示就好。
 ```
 
-貼完先別送出，把答案寫在「我的答案」下面。跟助手練完，再對照這張表。
+跟助手練完，再對照這張表。
 
 <table align="center">
 <thead><tr><th scope="col">情況</th><th scope="col">拿出來賣的</th><th scope="col">想買的人</th><th scope="col">價格</th></tr></thead>
@@ -150,12 +153,14 @@
 讓我自己填。
 ```
 
-翻課本或講義，一行一行填上頁碼。**找不到的那一行先打問號，明天問老師。**
+把三行抄進筆記本，翻課本填上頁碼。**找不到的那一行先打問號，明天問老師。**
+
+課本沒教到芒果，或你是自學？這一步先留著，等換成自己的科目再做，拿你正在讀的書來對。
 
 <a id="your-subject"></a>
 ## 🌱 換成自己的科目
 
-明天要考什麼？挑一題你覺得「好像懂」的，再做一次。
+明天要考什麼？挑一題你覺得「好像懂」的，再做一次。貼上後先填好三個空格，再送出。
 
 ```text
 我要考的科目是：
@@ -175,6 +180,7 @@
 - **數學、理化**　把自己算的步驟貼上去，補一句「只指出第一個出錯的步驟，先別幫我算完」。
 - **英文**　先自己造句，再問它「哪裡怪怪的？給提示，先別改」。
 - **一整章都不熟**　先讀一遍課本，再請它「照這一章出五題，一次問一題」。
+- **自學**　「科目」寫你正在學的主題，最後拿你在讀的書或講義來對。
 - **寫報告**　請它問你問題，幫你把想法想清楚。文字自己寫，用了 AI 就照老師規定註明。
 
 ## 📚 必修閱讀
@@ -182,8 +188,8 @@
 挑你用的那一家看就好，大概五分鐘。打開學習模式，就不用每次都交代「先不要說答案」。
 
 1. <picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle" /></picture> [ChatGPT 學習模式](https://help.openai.com/zh-hant/articles/11780217-using-study-mode-in-chatgpt) ⭐⭐⭐⭐⭐：在訊息開頭打 `@study`，再選「學習」。各種方案都有。
-2. <img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> [Gemini 引導式學習](https://support.google.com/gemini/answer/16448384?hl=zh-Hant) ⭐⭐⭐⭐⭐：點「新增檔案」，再選「引導式學習」。電腦上收在「更多工具」裡，手機版還在逐步開放。
-3. <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> [第一次使用 Claude](https://support.claude.com/en/articles/8114491-get-started-with-claude) ⭐⭐⭐⭐：說明頁沒有寫到學習模式，貼上面那段提示詞就能這樣練。
+2. <img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> [Gemini 引導式學習](https://support.google.com/gemini/answer/16448384?hl=zh-Hant) ⭐⭐⭐⭐⭐：用電腦的話，依序點「新增檔案」「更多工具」「引導式學習」。手機 App 還在逐步開放，找不到就貼上面那段提示詞。
+3. <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> [第一次使用 Claude](https://support.claude.com/en/articles/8114491-get-started-with-claude) ⭐⭐⭐⭐：要滿 18 歲。說明頁沒有寫到學習模式，貼上面那段提示詞就能這樣練。
 
 <small>照官方說明整理，沒有逐一登入試過 · 2026-12-31 UTC</small>
 
@@ -196,7 +202,7 @@
 <thead><tr><th scope="col">分類</th><th scope="col" width="300">專案／文件</th><th scope="col">評分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">拿講義出題</th><td><div data-field="entry"><strong><a href="https://support.google.com/gemininotebook/answer/16958963?hl=zh-Hant">Gemini Notebook（原 NotebookLM）</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">放進自己的講義，做成學習卡或測驗</div></td><td><div data-field="status">正式可用；雲端服務</div><div data-field="limits">題目照你放的資料出，資料錯了題目也會錯</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemini/answer/16275879?hl=zh-Hant">Gemini 測驗與學習卡</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">打一句話就能出題，答錯可以看提示</div></td><td><div data-field="status">正式可用；雲端服務</div><div data-field="limits">要登入；沒附講義的話，記得拿課本對答案</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemini/answer/16275879?hl=zh-Hant">Gemini 測驗與學習卡</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">打一句話就能出題，卡住可以按「提示」</div></td><td><div data-field="status">正式可用；雲端服務</div><div data-field="limits">要登入；沒附講義的話，記得拿課本對答案</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">自己慢慢學</th><td><div data-field="entry"><strong><a href="https://github.com/ankitects/anki">Anki</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">做字卡，快忘記的時候再拿出來考你</div></td><td><div data-field="status">活躍；AGPL-3.0 以上</div><div data-field="limits">卡片要自己做，一張只放一個問題</div></td></tr>
@@ -235,8 +241,8 @@
 
 - [ ] 問助手之前，我先用自己的話講過一次。
 - [ ] 我說得出來，芒果在夏天變便宜、颱風過後變貴，差在哪裡。
-- [ ] 三行重點都對過課本，找不到的先打問號。
-- [ ] 我用自己的科目練過一題。
+- [ ] 我用自己的科目練過一題，三行重點也對過課本。
+- [ ] 課本裡找不到的，我先打問號，沒有直接相信助手。
 - [ ] 作業能不能用 AI，我知道要問誰。
 
 **下一站，挑一個。**
