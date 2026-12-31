@@ -264,7 +264,7 @@ Along with startup time, check files, networking, how secrets are supplied, envi
 - Start with built-in search. For a date picker, use a tool with site restrictions, action previews and confirmation.
 - Use test data and isolation for work across apps. Define stop conditions and evidence before letting work continue in the background.
 
-Official help still describes Gemini in Chrome as a **gradual rollout**, so it is not available to everyone. Desktop, mobile, region, language, account, and administrator settings also differ. [Google Chrome Help](https://support.google.com/chrome/answer/16283624?hl=en)
+Official help still describes Gemini in Chrome as a **gradual rollout**, so it is not available to everyone. Desktop, mobile, region, language, account, and administrator settings also differ. [Google Chrome Help](https://support.google.com/chrome/answer/16283624)
 
 Do not bypass region, account, or organizational policy when a product is unavailable. Choose another tool at the same layer or return to Search / Fetch.
 
@@ -450,7 +450,7 @@ Two “Register now” buttons? [Locate](https://playwright.dev/python/docs/loca
 <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool">Anthropic Browser Use tool</a></td><td>Interact with controls on a site.</td><td>Supply a browser whose permissions you can restrict.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://developers.openai.com/api/docs/guides/tools-computer-use">OpenAI Computer Use guide</a></td><td>Run on-screen actions.</td><td>Avoid the old preview format.</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://openai.github.io/openai-agents-python/sandbox/guide/">OpenAI Agents SDK Sandbox guide</a></td><td>Reuse files in a later session.</td><td>Isolation depends on the backend and settings.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://support.google.com/chrome/answer/16283624?hl=en">Google Chrome Help: Gemini in Chrome</a></td><td>Check account eligibility.</td><td>Gradual rollout varies by platform and region.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+<tr><td><a href="https://support.google.com/chrome/answer/16283624">Google Chrome Help: Gemini in Chrome</a></td><td>Check account eligibility.</td><td>Gradual rollout varies by platform and region.</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Executor / framework</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>Study the official desktop demo.</td><td>Check account access and networking in the container.</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>

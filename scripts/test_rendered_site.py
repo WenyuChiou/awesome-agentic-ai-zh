@@ -448,12 +448,13 @@ def test_site_copy_of_the_readme_does_not_send_readers_to_the_site(suffix: str) 
     page = SimpleNamespace(file=SimpleNamespace(src_path=f"about{suffix}.md"))
     copy = hooks.on_page_markdown(source, page=page, config=None, files=None)
     pointers = [line for line in source.splitlines() if line.startswith("> ")]
-    assert len(pointers) == 2
-    assert pointers[0] not in copy, "this line only helps GitHub visitors"
-    assert pointers[1] in copy, "the runnable examples help readers of both"
+    newcomers, site_link, examples = pointers
+    assert newcomers in copy, "a first exercise helps readers of both"
+    assert site_link not in copy, "this line only helps GitHub visitors"
+    assert examples in copy, "the runnable examples help readers of both"
     # Every other page keeps its links to the site.
     other = SimpleNamespace(file=SimpleNamespace(src_path=f"stages/page{suffix}.md"))
-    assert pointers[0] in hooks.on_page_markdown(source, page=other, config=None, files=None)
+    assert site_link in hooks.on_page_markdown(source, page=other, config=None, files=None)
 
 
 def test_only_theme_search_share_placeholder_is_sanitized() -> None:

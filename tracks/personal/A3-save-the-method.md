@@ -32,6 +32,8 @@
 
 做過 [A1](./A1-read-messages.md) 和 [A2](./A2-check-calendar.md)。不用連行事曆，也不用真的傳訊息給誰。
 
+第一次聽到 Skill？先看 [Stage 3](../../stages/tools-and-skills.md#step-card)。
+
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
 

@@ -72,6 +72,16 @@ LANDING_AGENT_HEADINGS = {
     "en": _section_icon("key") + " First: what is an AI agent?",
     "zh-Hans": _section_icon("key") + " 先懂一件事：AI Agent 是什么？",
 }
+# One finished result, shown on both home pages before a visitor picks a track.
+FINISHED_EXAMPLE = {
+    locale: f"https://wenyuchiou.github.io/awesome-agentic-ai-zh/{prefix}examples/dinner/B5/index.html"
+    for locale, prefix in {"zh-TW": "", "en": "en/", "zh-Hans": "zh-Hans/"}.items()
+}
+FINISHED_PICTURE = {
+    "zh-TW": "examples/dinner/screens/B2.png",
+    "en": "examples/dinner/screens/B2.en.png",
+    "zh-Hans": "examples/dinner/screens/B2.zh-Hans.png",
+}
 LANDING_AGENT_MARKERS = {
     "zh-TW": ("目標", "下一步", "工具", "結果", "繼續", "換個做法", "停下來問你", "權限", "博物館", "買票"),
     "zh-Hans": ("目标", "下一步", "工具", "结果", "继续", "换个做法", "停下来问你", "权限", "博物馆", "买票"),
@@ -263,9 +273,16 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     visible = _plain_titles(_without_details(text))
     positions = [visible.index(heading) for heading in HEADINGS[locale]]
     assert positions == sorted(positions)
-    start = _section(visible, HEADINGS[locale][1], HEADINGS[locale][2])
+    # Choosing comes first. The definition follows, before the map that uses the term.
+    start = _section(visible, HEADINGS[locale][1], _section_icon("model"))
+    assert visible.index(_section_icon("model")) < visible.index(HEADINGS[locale][2])
     rows = re.findall(r"<tr><td\b[^>]*>(.*?)</tr>", start)
     assert len(rows) == 3
+    # Each choice says how long its first exercise takes.
+    minutes, hours = {"zh-TW": ("分鐘", "小時"), "zh-Hans": ("分钟", "小时"), "en": ("minutes", "hours")}[locale]
+    assert [re.search(r"<br>\D*(\d+) (\w+)</td>$", row).groups() for row in rows] == [
+        ("30", minutes), ("40", minutes), ("2", hours),
+    ]
     # The app is a complete first task. Files and code belong to B and C.
     assert not re.search(rf"{TRACK[locale]} [ABC]", start)
     suffix = "" if locale == "zh-TW" else f".{locale}"
@@ -320,7 +337,12 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     assert re.findall(r'href="([^"]+)"', table) == roles
     assert re.findall(r'href="([^"]+)"', start) == [
         "https://muse.ai/", roles[-1], *tracks[1:], f"resources/first-python{suffix}.md#developer-tools",
+        FINISHED_EXAMPLE[locale], FINISHED_EXAMPLE[locale],
     ]
+    finished = _section(landing, 'class="aaz-showcase"', '<a id="course-map"></a>')
+    for copy in (start, finished):
+        assert f'src="{FINISHED_PICTURE[locale]}"' in copy
+    assert re.findall(r'href="([^"]+)"', finished) == [FINISHED_EXAMPLE[locale]] * 2
     personal = TRACK_A_LINKS[1].format(suffix)
     opening = landing.split('class="aaz-map-foundation"', 1)[0]
     site_map = _section(landing, 'class="aaz-start"', 'class="aaz-role-links"')
@@ -358,7 +380,7 @@ def test_readme_and_site_explain_the_roadmap_and_link_to_learning_material(
 ) -> None:
     import markdown
 
-    section = _section(_text(page), HEADINGS[locale][0], _section_icon("model"))
+    section = _section(_text(page), HEADINGS[locale][0], HEADINGS[locale][1])
     landing = _text(LANDING_PAGES[locale])
     section = re.sub(r'\n<a id="-[^"]+"></a>\s*$', "", section)
     intro = section.split("\n", 1)[1].strip()
@@ -379,7 +401,7 @@ def test_readme_and_site_explain_the_roadmap_and_link_to_learning_material(
     assert "Meta Muse" not in subtitle and "Python" not in subtitle
     # The site says what the roadmap is, offers both routes and the map, and only
     # then explains the term and lists resources. Each paragraph appears once.
-    definition = _section(_without_details(_text(page)), _section_icon("model"), HEADINGS[locale][1])
+    definition = _section(_without_details(_text(page)), _section_icon("model"), HEADINGS[locale][2])
     site = _without_details(landing)
     lead, resources = intro.split("\n\n")
     heading = LANDING_AGENT_HEADINGS[locale]
@@ -563,10 +585,12 @@ def test_readme_and_site_home_each_serve_their_own_readers(locale: str, page: Pa
     """GitHub visitors judge a project. Site readers came to learn, often on a phone."""
     suffix = {"zh-TW": "", "en": ".en", "zh-Hans": ".zh-Hans"}[locale]
     readme, home = _text(page), _text(ROOT / f"index{suffix}.md")
-    # GitHub: right under the badges, one line for learners and one for people who read code.
+    # GitHub: right under the badges, a first exercise, then one line for learners and one for
+    # people who read code.
     top = readme[:readme.index("\n## ")]
-    learners, coders = [line for line in top.splitlines() if line.startswith("> ")]
+    newcomers, learners, coders = [line for line in top.splitlines() if line.startswith("> ")]
     site = "https://wenyuchiou.github.io/awesome-agentic-ai-zh/" + {"zh-TW": "", "en": "en/"}.get(locale, f"{locale}/")
+    assert f"](stages/00-foundations{suffix}.md#expense-practice)" in newcomers
     assert f"]({site})" in learners
     assert f"](examples/README{suffix}.md#first-run)" in coders
     assert '<a id="first-run"></a>' in _text(ROOT / f"examples/README{suffix}.md")
@@ -822,7 +846,7 @@ def test_trilingual_links_and_stable_facts_match() -> None:
             if not re.match(r"(?:https?:|mailto:|#)", target)
         ]
         external[locale] = [
-            re.sub(r"(?<=github.io/awesome-agentic-ai-zh/)(?:en|zh-Hans)/(?=(?:about/)?$)", "", target)
+            re.sub(r"(?<=github.io/awesome-agentic-ai-zh/)(?:en|zh-Hans)/(?=(?:about/)?$|examples/dinner/)", "", target)
             for target in targets if re.match(r"https?://", target)
             and "img.shields.io/badge/" not in target
         ]
@@ -913,8 +937,8 @@ def test_homepage_is_shorter_without_deleting_key_terms(page: Path) -> None:
     measured, track_aliases = re.subn(r'<a id="-[^"]+"></a>(?=\n### )', "", measured)
     assert track_aliases == 3
     # Eleven sections, three tracks, four shared steps, two optional chapters, two background
-    # rows, the capstone line and two lines for visitors. The map test checks the ones in tables.
-    assert (images, aliases) == (25, 9)
+    # rows, the capstone line and three lines for visitors. The map test checks the ones in tables.
+    assert (images, aliases) == (26, 9)
     # A row hides its table until a reader opens it. Its name counts, its tags do not.
     measured = _README_FOLD.sub(r"\1 \2\n", measured)
 

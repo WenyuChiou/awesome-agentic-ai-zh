@@ -62,7 +62,7 @@ _HTML_LINK = re.compile(
 )
 _UI_ASSET = re.compile(
     r'(?P<attr>\b(?:src|srcset)=")(?:\.\./)*'
-    r'(?P<path>resources/ui/(?:brands|course)/[a-z-]+\.(?:svg|png|webp))(?=")'
+    r'(?P<path>resources/ui/(?:brands|course)/[a-z-]+\.(?:svg|png|webp)|examples/dinner/screens/[\w.-]+\.png)(?=")'
 )
 _GITHUB_BLOB_ROOT = "https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/"
 _THEME_SEARCH_SHARE = re.compile(

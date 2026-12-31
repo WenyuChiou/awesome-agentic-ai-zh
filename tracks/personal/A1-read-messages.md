@@ -33,7 +33,7 @@
 
 ## 🚪 進入條件
 
-做完 [Stage 0–3](../../stages/00-foundations.md)，準備一支手機或一台電腦，還有一個能聊天的 AI 助手。
+讀過 [Stage 0](../../stages/00-foundations.md) 就能開始。準備一支手機或一台電腦，還有一個能聊天的 AI 助手。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>

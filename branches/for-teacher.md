@@ -29,7 +29,7 @@
 
 </div>
 
-第一次用 AI 助手？三條路都建議先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
+第一次用 AI 助手？讀完 [Stage 0](../stages/00-foundations.md)，就能先試路線 A。走路線 B、C，建議先讀完[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
 
 ## 🎯 學習目標
 
@@ -134,7 +134,7 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">需由學校核准的教師雲端工具</th><td><div data-field="entry"><strong><a href="https://www.anthropic.com/news/claude-for-teachers">Claude for Teachers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">備課、標準對照與教師工作流</div></td><td><div data-field="status">限區可用；雲端服務</div><div data-field="limits">目前面向通過驗證的美國 K-12 教師；不能把產品方案當全球通用</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://openai.com/index/chatgpt-for-teachers/">ChatGPT for Teachers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">在學校管理的 workspace 草擬教材</div></td><td><div data-field="status">限區可用；雲端服務</div><div data-field="limits">目前面向通過驗證的美國 K-12 教育工作者；仍須遵守校方 Student Data 規則</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemininotebook/answer/16337734?hl=en">Gemini Notebook（原 NotebookLM）</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">用指定來源做摘要、提問與 citation 回查</div></td><td><div data-field="status">正式可用；雲端服務</div><div data-field="limits">分享、保存與資料使用依帳號而異；先看學校政策和 Workspace for Education 條款</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemininotebook/answer/16337734">Gemini Notebook（原 NotebookLM）</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">用指定來源做摘要、提問與 citation 回查</div></td><td><div data-field="status">正式可用；雲端服務</div><div data-field="limits">分享、保存與資料使用依帳號而異；先看學校政策和 Workspace for Education 條款</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">可改編課程</th><td><div data-field="entry"><strong><a href="https://github.com/huggingface/agents-course">agents-course</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">改編成 Agent 入門課或工作坊</div></td><td><div data-field="status">活躍；Apache-2.0</div><div data-field="limits">它教人建立 Agent，不是教師日常工具</div></td></tr>

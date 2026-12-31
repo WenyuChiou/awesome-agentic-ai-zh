@@ -33,13 +33,13 @@
 
 | 你想做的事 | 走哪一條 | 從這裡開始 |
 |:---|:---|:---|
-| 找論文、做筆記 | **路線 A** | [A1 交代事情](../tracks/personal/A1-read-messages.md) |
+| 整理開會訊息、投稿期限 | **路線 A** | [A1 交代事情](../tracks/personal/A1-read-messages.md) |
 | 整理資料檔、改分析程式 | **路線 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.md) |
 | 對幾百篇論文提問 | **路線 C** | [C1 工具與迴圈](../stages/03-tool-use-and-hello-agent.md)，再到 [C2](../stages/06-memory-rag.md) |
 
 </div>
 
-第一次用 AI 助手？先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
+第一次用 AI 助手？讀完 [Stage 0](../stages/00-foundations.md)，就能先試路線 A。走路線 B、C，建議先讀完[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
 
 ## 🎯 學習目標
 

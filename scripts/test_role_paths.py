@@ -136,7 +136,7 @@ RESOURCE_PAIRS = {
         ("https://www.teachai.org/toolkit", "⭐⭐⭐⭐⭐"),
         ("https://www.anthropic.com/news/claude-for-teachers", "⭐⭐⭐⭐"),
         ("https://openai.com/index/chatgpt-for-teachers/", "⭐⭐⭐⭐"),
-        ("https://support.google.com/gemininotebook/answer/16337734?hl=en", "⭐⭐⭐⭐⭐"),
+        ("https://support.google.com/gemininotebook/answer/16337734", "⭐⭐⭐⭐⭐"),
         ("https://github.com/huggingface/agents-course", "⭐⭐⭐⭐⭐"),
         ("https://github.com/datawhalechina/hello-agents", "⭐⭐⭐⭐⭐"),
         ("https://github.com/microsoft/ai-agents-for-beginners", "⭐⭐⭐⭐"),
@@ -147,7 +147,7 @@ RESOURCE_PAIRS = {
     "knowledge-worker": (
         ("https://help.openai.com/en/articles/11487775-connectors-in", "⭐⭐⭐⭐⭐"),
         ("https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory", "⭐⭐⭐⭐⭐"),
-        ("https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop&hl=en", "⭐⭐⭐⭐⭐"),
+        ("https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop", "⭐⭐⭐⭐⭐"),
         ("https://support.microsoft.com/en-us/microsoft-365-copilot/understand-copilot-connectors", "⭐⭐⭐⭐⭐"),
         ("https://github.com/n8n-io/n8n", "⭐⭐⭐⭐⭐"),
         ("https://academy.make.com/courses/FoundationC01?pc=workflow", "⭐⭐⭐⭐"),
@@ -177,7 +177,7 @@ RESOURCE_PAIRS = {
         ("https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively", "⭐⭐⭐⭐⭐"),
         ("https://support.claude.com/en/articles/8114491-get-started-with-claude", "⭐⭐⭐⭐⭐"),
         ("https://help.openai.com/en/articles/11487775-connectors-in", "⭐⭐⭐⭐⭐"),
-        ("https://support.google.com/gemini/answer/13594961?hl=en", "⭐⭐⭐⭐⭐"),
+        ("https://support.google.com/gemini/answer/13594961", "⭐⭐⭐⭐⭐"),
         ("https://github.com/f/prompts.chat", "⭐⭐⭐⭐"),
     ),
 }
@@ -239,7 +239,7 @@ DEVELOPER_REQUIRED_READING_URLS = (
 KNOWLEDGE_WORKER_REQUIRED_READING_URLS = (
     "https://help.openai.com/en/articles/11487775-connectors-in",
     "https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory",
-    "https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop&hl=en",
+    "https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop",
     "https://support.microsoft.com/en-us/microsoft-365-copilot/understand-copilot-connectors",
     "https://modelcontextprotocol.io/registry/about",
     "https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide",
@@ -249,7 +249,7 @@ EVERYDAY_USER_REQUIRED_READING_URLS = (
     "https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively",
     "https://support.claude.com/en/articles/8114491-get-started-with-claude",
     "https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt",
-    "https://support.google.com/gemini/answer/13594961?hl=en",
+    "https://support.google.com/gemini/answer/13594961",
     "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
     "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt",
 )
@@ -360,7 +360,7 @@ RESOURCE_STATUS = {
     "https://www.teachai.org/toolkit": "current",
     "https://www.anthropic.com/news/claude-for-teachers": "limited",
     "https://openai.com/index/chatgpt-for-teachers/": "limited",
-    "https://support.google.com/gemininotebook/answer/16337734?hl=en": "available",
+    "https://support.google.com/gemininotebook/answer/16337734": "available",
     "https://github.com/huggingface/agents-course": "active",
     "https://github.com/datawhalechina/hello-agents": "active",
     "https://github.com/microsoft/ai-agents-for-beginners": "active",
@@ -368,7 +368,7 @@ RESOURCE_STATUS = {
     "https://github.com/f/prompts.chat": "active",
     "https://help.openai.com/en/articles/11487775-connectors-in": "commercial",
     "https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory": "commercial",
-    "https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop&hl=en": "commercial",
+    "https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop": "commercial",
     "https://support.microsoft.com/en-us/microsoft-365-copilot/understand-copilot-connectors": "commercial",
     "https://github.com/n8n-io/n8n": "active",
     "https://academy.make.com/courses/FoundationC01?pc=workflow": "commercial",
@@ -386,7 +386,7 @@ RESOURCE_STATUS = {
     "https://perplexity.ai": "available",
     "https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively": "current",
     "https://support.claude.com/en/articles/8114491-get-started-with-claude": "current",
-    "https://support.google.com/gemini/answer/13594961?hl=en": "current",
+    "https://support.google.com/gemini/answer/13594961": "current",
 }
 
 STATUS_TOKENS = {
@@ -451,7 +451,7 @@ RESOURCE_LICENSE_OR_SERVICE = {
     "https://www.teachai.org/toolkit": {"zh-TW": "教育工具包", "en": "education toolkit", "zh-Hans": "教育工具包"},
     "https://www.anthropic.com/news/claude-for-teachers": {"zh-TW": "雲端服務", "en": "cloud service", "zh-Hans": "云服务"},
     "https://openai.com/index/chatgpt-for-teachers/": {"zh-TW": "雲端服務", "en": "cloud service", "zh-Hans": "云服务"},
-    "https://support.google.com/gemininotebook/answer/16337734?hl=en": {"zh-TW": "雲端服務", "en": "cloud service", "zh-Hans": "云服务"},
+    "https://support.google.com/gemininotebook/answer/16337734": {"zh-TW": "雲端服務", "en": "cloud service", "zh-Hans": "云服务"},
     "https://github.com/huggingface/agents-course": "Apache-2.0",
     "https://github.com/datawhalechina/hello-agents": "CC BY-NC-SA 4.0",
     "https://github.com/microsoft/ai-agents-for-beginners": "MIT",
@@ -459,7 +459,7 @@ RESOURCE_LICENSE_OR_SERVICE = {
     "https://github.com/f/prompts.chat": {"zh-TW": "MIT／CC0", "en": "MIT / CC0", "zh-Hans": "MIT／CC0"},
     "https://help.openai.com/en/articles/11487775-connectors-in": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
     "https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
-    "https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop&hl=en": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
+    "https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
     "https://support.microsoft.com/en-us/microsoft-365-copilot/understand-copilot-connectors": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
     "https://github.com/n8n-io/n8n": "Sustainable Use License",
     "https://academy.make.com/courses/FoundationC01?pc=workflow": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
@@ -477,7 +477,7 @@ RESOURCE_LICENSE_OR_SERVICE = {
     "https://perplexity.ai": {"zh-TW": "商業雲端服務", "en": "commercial cloud service", "zh-Hans": "商业云服务"},
     "https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively": {"zh-TW": "官方指引", "en": "official guidance", "zh-Hans": "官方指南"},
     "https://support.claude.com/en/articles/8114491-get-started-with-claude": {"zh-TW": "官方指引", "en": "official guidance", "zh-Hans": "官方指南"},
-    "https://support.google.com/gemini/answer/13594961?hl=en": {"zh-TW": "官方隱私指引", "en": "official privacy guidance", "zh-Hans": "官方隐私指南"},
+    "https://support.google.com/gemini/answer/13594961": {"zh-TW": "官方隱私指引", "en": "official privacy guidance", "zh-Hans": "官方隐私指南"},
 }
 
 RESOURCE_LIMIT_TOKENS = {
@@ -523,7 +523,7 @@ RESOURCE_LIMIT_TOKENS = {
     "https://www.teachai.org/toolkit": {"zh-TW": "校方政策", "en": "school policy", "zh-Hans": "校方政策"},
     "https://www.anthropic.com/news/claude-for-teachers": {"zh-TW": "美國 K-12", "en": "U.S. K-12", "zh-Hans": "美国 K-12"},
     "https://openai.com/index/chatgpt-for-teachers/": {"zh-TW": "美國 K-12", "en": "U.S. K-12", "zh-Hans": "美国 K-12"},
-    "https://support.google.com/gemininotebook/answer/16337734?hl=en": {"zh-TW": "學校政策", "en": "school policy", "zh-Hans": "学校政策"},
+    "https://support.google.com/gemininotebook/answer/16337734": {"zh-TW": "學校政策", "en": "school policy", "zh-Hans": "学校政策"},
     "https://github.com/huggingface/agents-course": {"zh-TW": "日常工具", "en": "daily tool for teachers", "zh-Hans": "日常工具"},
     "https://github.com/datawhalechina/hello-agents": {"zh-TW": "非商業", "en": "noncommercial", "zh-Hans": "非商业"},
     "https://github.com/microsoft/ai-agents-for-beginners": {"zh-TW": "版本", "en": "versions", "zh-Hans": "版本"},
@@ -531,7 +531,7 @@ RESOURCE_LIMIT_TOKENS = {
     "https://github.com/f/prompts.chat": {"zh-TW": "品質", "en": "quality", "zh-Hans": "质量"},
     "https://help.openai.com/en/articles/11487775-connectors-in": {"zh-TW": "人工確認", "en": "human confirmation", "zh-Hans": "人工确认"},
     "https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory": {"zh-TW": "管理員", "en": "administrator", "zh-Hans": "管理员"},
-    "https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop&hl=en": {"zh-TW": "來源", "en": "sources", "zh-Hans": "来源"},
+    "https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop": {"zh-TW": "來源", "en": "sources", "zh-Hans": "来源"},
     "https://support.microsoft.com/en-us/microsoft-365-copilot/understand-copilot-connectors": {"zh-TW": "權限", "en": "permissions", "zh-Hans": "权限"},
     "https://github.com/n8n-io/n8n": {"zh-TW": "自架安全", "en": "self-hosting security", "zh-Hans": "自架安全"},
     "https://academy.make.com/courses/FoundationC01?pc=workflow": {"zh-TW": "費用", "en": "cost", "zh-Hans": "费用"},
@@ -549,7 +549,7 @@ RESOURCE_LIMIT_TOKENS = {
     "https://perplexity.ai": {"zh-TW": "逐一打開來源", "en": "open each source", "zh-Hans": "逐一打开来源"},
     "https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively": {"zh-TW": "仍要查證", "en": "still verify", "zh-Hans": "仍要查证"},
     "https://support.claude.com/en/articles/8114491-get-started-with-claude": {"zh-TW": "使用限制", "en": "usage limits", "zh-Hans": "使用限制"},
-    "https://support.google.com/gemini/answer/13594961?hl=en": {"zh-TW": "機密資料", "en": "confidential data", "zh-Hans": "机密数据"},
+    "https://support.google.com/gemini/answer/13594961": {"zh-TW": "機密資料", "en": "confidential data", "zh-Hans": "机密数据"},
 }
 
 DEVELOPER_ROW_FACTS = {
@@ -1854,7 +1854,7 @@ def test_teacher_tools_require_school_approval_and_use_current_product_names() -
         "en": "School-approved tools",
         "zh-Hans": "学校批准工具",
     }
-    current_url = "https://support.google.com/gemininotebook/answer/16337734?hl=en"
+    current_url = "https://support.google.com/gemininotebook/answer/16337734"
     for locale, page in PAGES["teacher"].items():
         text = page.read_text(encoding="utf-8")
         assert approval_labels[locale] in text

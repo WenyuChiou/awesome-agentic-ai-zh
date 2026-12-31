@@ -242,9 +242,9 @@ python check.py
 
 Claude Code、Codex 和 Antigravity 都有 `/goal`，可以設一個目標，讓助手一直做到達成。用之前，一樣要先說清楚三件事：能改哪些檔案、用什麼檢查、最多試幾次。
 
-Antigravity 的 `/goal` 沒有次數上限，更要自己寫明。
+Claude Code 和 Antigravity 的 `/goal` 都沒有固定的次數上限，要自己寫進目標裡，例如「試滿三次就停」。
 
-<small>官方說明查核 · 2026-12-30 UTC · 沒有實測：[Claude Code](https://code.claude.com/docs/en/goal)、<a href="https://learn.chatgpt.com/docs/developer-commands?surface=cli">Codex</a>、<a href="https://antigravity.google/docs/commands/goal/">Antigravity</a></small>
+<small>官方說明查核 · 2026-12-31 UTC · 沒有實測：[Claude Code](https://code.claude.com/docs/en/goal)、<a href="https://learn.chatgpt.com/docs/developer-commands?surface=cli">Codex</a>、<a href="https://antigravity.google/docs/commands/goal/">Antigravity</a></small>
 
 </details>
 

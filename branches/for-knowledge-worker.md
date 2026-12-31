@@ -30,7 +30,7 @@
 
 </div>
 
-第一次用 AI 助手？三條路都建議先讀[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
+第一次用 AI 助手？讀完 [Stage 0](../stages/00-foundations.md)，就能先試路線 A。走路線 B、C，建議先讀完[共用基礎 Stage 0–3](../README.md#共用基礎stage-03)，約一週。
 
 ## 🎯 學習目標
 
@@ -134,7 +134,7 @@
 
 1. [OpenAI — Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connectors-in)：認識 App 能搜尋、同步與執行哪些動作，以及方案、地區與管理員限制。
 2. [Anthropic — Skills、Connectors 與 Plugins 統一目錄](https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory)：先分清三種東西，不把安裝視為安全核准。
-3. [Google — 工作／學校帳號的 Gemini Connected Apps](https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop&hl=en)：確認管理員、帳號與 Source 限制，並核對可能過時的回答。
+3. [Google — 工作／學校帳號的 Gemini Connected Apps](https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop)：確認管理員、帳號與 Source 限制，並核對可能過時的回答。
 4. [Microsoft — Understand Copilot connectors](https://support.microsoft.com/en-us/microsoft-365-copilot/understand-copilot-connectors)：確認 connector 只會看到使用者原本有權限的內容。
 5. [Model Context Protocol — 官方 MCP Registry](https://modelcontextprotocol.io/registry/about)：官方的 MCP Server 目錄，還在預覽（Preview）。上架只核對名稱和基本資料，不代表程式碼通過安全審查。
 6. [Zapier — Classic Zaps quick start guide](https://help.zapier.com/hc/en-us/articles/22234847450893-Zap-workflows-quick-start-guide)：用 trigger、action、測試與發布理解自動化的基本形狀。
@@ -164,7 +164,7 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">AI 工作空間與組織內 App</th><td><div data-field="entry"><strong><a href="https://help.openai.com/en/articles/11487775-connectors-in">ChatGPT Apps</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">在 ChatGPT 內搜尋來源或執行已允許的動作</div></td><td><div data-field="status">商業；商業雲端服務</div><div data-field="limits">功能依方案、地區與管理員而異；外部動作保留人工確認</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory">Claude directory</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">尋找 Skills、Connectors 與 Plugins</div></td><td><div data-field="status">商業；商業雲端服務</div><div data-field="limits">三者用途不同；組織資料先由管理員核准</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop&hl=en">Gemini Connected Apps</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">在 Gemini 使用 Gmail、Drive、Calendar 等工作來源</div></td><td><div data-field="status">商業；商業雲端服務</div><div data-field="limits">可用性依帳號與管理員；回答仍要回到來源核對</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemini/answer/14959807?co=GENIE.Platform%3DDesktop">Gemini Connected Apps</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">在 Gemini 使用 Gmail、Drive、Calendar 等工作來源</div></td><td><div data-field="status">商業；商業雲端服務</div><div data-field="limits">可用性依帳號與管理員；回答仍要回到來源核對</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://support.microsoft.com/en-us/microsoft-365-copilot/understand-copilot-connectors">Microsoft 365 Copilot connectors</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">搜尋 Microsoft 365 與組織核准的外部內容</div></td><td><div data-field="status">商業；商業雲端服務</div><div data-field="limits">只應看到原本有權限的內容；需授權與管理員設定</div></td></tr>
 </tbody>
 <tbody>

@@ -28,7 +28,8 @@ hide:
 <a class="aaz-coding" href="tracks/cli/A1-cli-intro.md"><span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 用 Coding Agent</strong> <span class="aaz-choice-task">做一個約飯小網頁，不用會寫程式。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a><br>
 <a class="aaz-build" href="stages/03-tool-use-and-hello-agent.md"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己做 Agent</strong> <span class="aaz-choice-task">從&nbsp;C1&nbsp;開始，寫程式讓它查天氣。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span></a>
 
-每週學 5–8 小時：A 約 2 週、B 約 8–10 週、C 約 16–22 週。
+第一個練習（不含安裝）：A&nbsp;約&nbsp;30&nbsp;分&#8288;鐘、B&nbsp;約&nbsp;40&nbsp;分&#8288;鐘、C&nbsp;約&nbsp;2&nbsp;小時。<br>
+每週學 5–8 小時：A&nbsp;約&nbsp;2&nbsp;週、B&nbsp;約&nbsp;8–10&nbsp;週、C&nbsp;約&nbsp;16–22&nbsp;週。
 
 [看課程地圖](#course-map)
 [請 AI 陪你練](resources/study-plan.md)
@@ -36,11 +37,16 @@ hide:
 </div>
 </div>
 
+<div class="aaz-showcase">
+<a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B5/index.html"><img src="examples/dinner/screens/B2.png" alt="做好的約飯網頁。週六、週日都有三個人有空，網頁兩天都推薦，由你決定。"></a>
+<p><strong>先看看做好的樣子</strong><br>路線 B 會做出這個約飯網頁。點格子改一下誰有空，看它推薦哪一天。<br><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B5/index.html">打開來點點看</a></p>
+</div>
+
 <a id="course-map"></a>
 
 ## 課程地圖
 
-Stage 0–3 是共用基礎。想用手機交代小事，選 A。想和助手做一個自己的小工具，選 B。想自己做 Agent，選 C。也可以[按情境挑練習](#role-exercises)。
+Stage 0–3 是共用基礎。想用手機交代小事，選 A，讀完 Stage 0 就能開始。想和助手做一個自己的小工具，選 B。想自己做 Agent，選 C。也可以[按情境挑練習](#role-exercises)。
 
 <div class="aaz-map-foundation" markdown="1">
 

@@ -34,7 +34,7 @@
 ## 🚪 進入條件
 
 - **一個能聊天的 AI 助手**　手機或電腦都可以，免費版就能開始。還沒有的話，可以看 [A1 的表](../tracks/personal/A1-read-messages.md#choose-assistant)挑一個。
-- **先讀過 [Stage 0–3](../stages/00-foundations.md)**　平常就在用 AI 助手，也可以直接試 [A1](../tracks/personal/A1-read-messages.md)。
+- **讀過 [Stage 0](../stages/00-foundations.md)**　做 A3 前再讀 [Stage 3](../stages/tools-and-skills.md)。用慣助手了，也能直接試 [A1](../tracks/personal/A1-read-messages.md)。
 - **不想連帳號也沒關係**　每一站都有貼文字的做法。練習用的訊息和行程都是編的。
 
 <a id="起步你應該從哪一層進來"></a><a id="給日常使用者的層級建議"></a><a id="-按工作選四扇門"></a><a id="tier-2--cli-agent願意學命令列的進階使用者"></a><a id="-寫草稿查行事曆改檔案各用什麼工具"></a><a id="-你的助手設定在哪裡"></a><a id="product-settings"></a><a id="必修閱讀"></a><a id="-必修閱讀"></a><a id="-精選-projects"></a><a id="-精選-projects-與學習資源"></a><a id="-帳號費用與常見問題"></a><a id="可以建的流程按使用頻率"></a>
