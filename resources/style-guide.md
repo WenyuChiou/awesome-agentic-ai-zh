@@ -536,7 +536,7 @@ Glossary 的快速地圖、工具身分表、每個詞的 heading 與一句白�
 
 ## 相關內部設計文件
 
-這份 style-guide 講「entry 怎麼寫」。為什麼分這 5 個 branch、為什麼是 8 個 stage 這類**設計理由**，見：
+這份 style-guide 講「entry 怎麼寫」。為什麼分這 6 個 branch、為什麼是 8 個 stage 這類**設計理由**，見：
 
 - [`branches/DESIGN.md`](../branches/DESIGN.md)——branch 設計筆記（為什麼這樣切、entry 該放哪）
 - [`stages/DESIGN.md`](../stages/DESIGN.md)——stage 設計筆記（為什麼這結構、動手練習 怎麼挑）

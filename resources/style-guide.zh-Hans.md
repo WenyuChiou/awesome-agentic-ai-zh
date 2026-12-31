@@ -539,7 +539,7 @@ Glossary 的快速地图、工具身份表、每个词的 heading 和一句白�
 
 ## 相关内部设计文件
 
-这份 style-guide 讲“entry 怎么写”。为什么分这 5 个 branch、为什么是 8 个 stage 这类**设计理由**，见：
+这份 style-guide 讲“entry 怎么写”。为什么分这 6 个 branch、为什么是 8 个 stage 这类**设计理由**，见：
 
 - [`branches/DESIGN.md`](../branches/DESIGN.md)—branch 设计笔记（为什么这样切、entry 该放哪）
 - [`stages/DESIGN.md`](../stages/DESIGN.md)—stage 设计笔记（为什么这结构、动手练习 怎么挑）
