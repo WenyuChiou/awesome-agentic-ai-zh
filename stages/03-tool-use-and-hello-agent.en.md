@@ -34,7 +34,7 @@ The weather is made up, so you can check the answer. You can also <a href="#trip
 
 ![C1 checks the weather, C2 reads notices, C3 follows a plan, the shared chapter checks its own work, and C4 goes to friends.](../resources/diagrams/trip-roadmap.en.png)
 
-Track C builds one trip assistant all the way through, with one new skill per station. First, it learns to check the weather.
+Track C builds one trip assistant, with one new skill per station.
 
 <a id="-entry-conditions"></a>
 ## 🚪 Entry requirements
@@ -42,9 +42,22 @@ Track C builds one trip assistant all the way through, with one new skill per st
 Finish the <a href="../README.en.md#shared-foundation-stages-03">shared foundation, Stages 0–3</a>, then get two things ready.
 
 1. Run the examples in <a href="../resources/first-python.en.md">your first Python program</a>, so a function and a dictionary (`dict`) look familiar.
-2. Do <a href="01-llm-basics.en.md#exercise-1-ask-a-model-from-code">coding Exercise 1 in Stage 1</a>, so you have asked a model something from code once.
+2. Do <a href="01-llm-basics.en.md#exercise-1-ask-a-model-from-code">coding Exercise 1 in Stage 1</a>, so you have asked a model from code once.
 
 In Stage 3 you saw other people’s tools. This time you write one.
+
+**Already write code?** Take this shorter route, and come back for the rest when you need it.
+
+1. <a href="#trip-build">Exercise 2</a> in C1. Write a tool and the loop.
+2. <a href="04-agent-frameworks.en.md#stage4-plan">Exercises 2</a> and <a href="04-agent-frameworks.en.md#stage4-graph">3</a> in C3. List the steps, then stop for your approval.
+3. <a href="07-multi-agent-production.en.md#core-exercise-1-eval">Exercises 1</a> and <a href="07-multi-agent-production.en.md#stage7-send">3</a> in C4. Test it, and never send twice after a power cut.
+
+You can skip C2, because there is a ready-made `search.py` to copy. Still run the install line at the start of each station, and download these two models first.
+
+```powershell
+ollama pull qwen2.5:3b
+ollama pull qwen3-embedding:0.6b
+```
 
 No project files yet? On <a href="https://github.com/WenyuChiou/awesome-agentic-ai-zh">GitHub</a>, choose **Code → Download ZIP** and unzip it. First <a href="../resources/setup-guide.en.md#install-python">install uv and Python 3.12</a>, then <a href="../resources/setup-guide.en.md#stage-3">activate the project’s virtual environment</a>.
 
@@ -102,11 +115,11 @@ The model on the top row only fills in the form. Your program on the bottom row 
 
 ## 📚 Required reading
 
-Read these in order. They make the practice easier.
+Read these in order.
 
-1. <a href="https://docs.ollama.com/capabilities/tool-calling">Ollama Tool Calling</a> ⭐⭐⭐⭐⭐ — See the example that uses a tool once, then the one that keeps going until it is done.
-2. <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Anthropic — How Tool Use Works</a> ⭐⭐⭐⭐⭐ — Find the step where the model stops and waits for you, and the step where your program takes over.
-3. <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter1/Chapter1-Introduction-to-Agents.md">Hello-Agents, Chapter 1</a> ⭐⭐⭐⭐⭐ — A free textbook. Read section 1.3. It also builds a travel assistant that checks the weather, so you can compare them.
+1. <a href="https://docs.ollama.com/capabilities/tool-calling">Ollama Tool Calling</a> ⭐⭐⭐⭐⭐ — See the one-tool example, then the one that keeps going until it is done.
+2. <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Anthropic — How Tool Use Works</a> ⭐⭐⭐⭐⭐ — See where the model stops and your program takes over.
+3. <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter1/Chapter1-Introduction-to-Agents.md">Hello-Agents, Chapter 1</a> ⭐⭐⭐⭐⭐ — A free textbook. Section 1.3 also builds a travel assistant that checks the weather.
 
 ## 🛠 Hands-on exercises
 
@@ -121,13 +134,13 @@ python -m pip install -r requirements.txt
 <a id="exercise-1-function-calling-one-tool-one-call"></a><a id="exercise-1-let-the-model-check-the-weather-with-a-tool"></a>
 ### Exercise 1: Run it once. How many times did it ask the model?
 
-**① Without a model first.** The replies are written in advance. The checks and the weather look-up run for real.
+**① Without a model first.** The replies are written in advance. The checks and look-up run for real.
 
 ```powershell
 python demo.py
 ```
 
-**② Now with a real model.** Open Ollama ([get it here](https://ollama.com/download)), then run these two lines. The first time, wait for the model to download.
+**② Now with a real model.** Open Ollama ([get it here](https://ollama.com/download)), then run these two lines. The first time, wait for the download.
 
 ```powershell
 ollama pull qwen2.5:3b
@@ -155,7 +168,7 @@ It asked the model **twice**. First the model said which two days to check. Then
 <a id="exercise-3-implement-react-from-scratch-no-framework"></a><a id="exercise-3-write-the-loop-yourself-react"></a>
 ### Exercise 2: Start from an empty file and write your own
 
-Create `my_agent.py` in the same folder. After each step, run `python my_agent.py` and see what is new.
+Create `my_agent.py` in the same folder. After each step, run `python my_agent.py`.
 
 **① Start with a plain function.** No AI yet.
 
@@ -196,7 +209,7 @@ TOOLS = [{
 }]
 ```
 
-JSON (JavaScript Object Notation) is a way to write data as fields and values. When you use it to say what goes in each field, it is called a **JSON Schema**.
+JSON (JavaScript Object Notation) writes data as fields and values. Used to say what goes in each field, it is called a **JSON Schema**.
 
 **③ Ask the model once and see what comes back.** Add this at the end too.
 
@@ -251,7 +264,7 @@ else:
     print("Asked 5 times and still no answer, so it stops.")
 ```
 
-Run it again. It checks both days, then answers. The screen is simpler: only “Found” and “Answer”. Seeing a result and then choosing the next step is ReAct. **This is your first agent.**
+Run it again. It checks both days, then answers, showing only “Found” and “Answer”. Seeing a result and then choosing the next step is ReAct. **This is your first agent.**
 
 The new lines:
 
@@ -316,9 +329,9 @@ python demo.py 3
 
 After the 5th time, the program stops. With a cloud model you pay for every call, so set a limit.
 
-> **It sounds right, but is it?** If you add `"enum": ["Saturday", "Sunday"]` to the description of `day`, the model can only pick those two. Ask about Friday then and it may quietly check another day instead, without telling you. So see which day it checked before you read the answer.
+> **It sounds right, but is it?** If you add `"enum": ["Saturday", "Sunday"]` to the description of `day`, the model can only pick those two. Ask about Friday and it may quietly check another day. So see which day it checked before you read the answer.
 
-The finished version is in `by_hand.py`. Compare when you are stuck. Keep your `my_agent.py`, because C2 builds on it.
+Stuck? Compare with `by_hand.py`. Keep your `my_agent.py`, because C2 builds on it.
 
 <details markdown="1">
 <summary>Want to try it with a cloud model? (Anthropic, set aside <code>$0.01</code>)</summary>
@@ -372,7 +385,7 @@ Text that a tool brings back is only data. Never treat it as a new instruction.
 
 ## 🔎 Want more practice? Pick just one
 
-These are all optional, and each has a local and a cloud version. You can also go straight to C2.
+All optional, each with a local and a cloud version.
 
 <a id="exercise-2-multi-tool-selection"></a><a id="exercise-2-three-tools-pick-the-right-one"></a>
 <a id="exercise-4-multi-step-reasoning-task"></a><a id="exercise-4-add-more-steps-from-ratio-to-percentage"></a>
@@ -392,7 +405,7 @@ These are all optional, and each has a local and a cloud version. You can also g
 <a id="weather-mcp"></a><a id="exercise-7-turn-the-weather-tool-into-an-mcp-server"></a>
 ### Optional: turn the weather tool into an MCP server
 
-Right now only your own program can use your tool. Rewrite it to follow **MCP** (Model Context Protocol, a shared way to connect tools) and ready-made assistants such as Claude Code and Codex can use it too. This one calls no model and costs nothing.
+Right now only your program can use your tool. Rewrite it for **MCP** (Model Context Protocol, a shared way to connect tools), and assistants such as Claude Code and Codex can use it too. No model, no cost.
 
 <details markdown="1">
 <summary>Show the two files and the steps</summary>
@@ -494,7 +507,7 @@ On Windows, write the path as `C:\\Users\\...`, with every backslash typed twice
 <a id="structured-outputs-put-the-answer-into-fixed-fields"></a>
 ### Optional reading: do I need a tool just to get a fixed format?
 
-To pull a name and a date out of a letter, nothing has to be looked up. **Structured Output** is enough. It sets which fields the answer must have. The format can be right while the content is still wrong.
+To pull a name and a date out of a letter, nothing has to be looked up. **Structured Output** is enough. It sets which fields the answer must have. The content can still be wrong.
 
 <details markdown="1">
 <summary>How do you set it up with each provider? What should you watch out for?</summary>
@@ -527,7 +540,7 @@ No. Some model services come with a search tool and do the searching for you. De
 
 <a id="classic-agent-paradigms-thinking-patterns"></a>
 <a id="-reflection-reflexion--self-refine--concept--routing"></a><a id="-reflection-reflexion--self-refine--look-at-the-result-then-improve-it"></a>
-There are three classic ways to write an agent by hand. This station uses the first. The other two come later.
+There are three classic ways to write an agent by hand. This station uses the first.
 
 <table align="center">
 <thead><tr><th scope="col">Way</th><th scope="col">When you need it</th><th scope="col">Where to learn it</th></tr></thead>
@@ -538,11 +551,11 @@ There are three classic ways to write an agent by hand. This station uses the fi
 </tbody>
 </table>
 
-<a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/Chapter4-Building-Classic-Agent-Paradigms.md">Hello-Agents, Chapter 4</a> writes all three by hand. Read it when you want to see the full programs.
+<a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/Chapter4-Building-Classic-Agent-Paradigms.md">Hello-Agents, Chapter 4</a> has the full programs for all three.
 
 ## 🎯 Curated projects
 
-> The stars are our reading suggestions for this chapter, not GitHub stars. The five-star ones are enough to start with.
+> Stars show our reading advice for this chapter, not GitHub stars. Start with five stars.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Curated projects and learning resources" data-stage-projects="true">
 <table align="center">

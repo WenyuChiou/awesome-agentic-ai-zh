@@ -18,6 +18,7 @@ The English files are in `examples/trip/en/C4`.
 | `starter_anthropic.py` | Cloud version. Tests Anthropic with the same questions |
 | `record.py` | Writes one line per step. Exercise 2 looks like this when finished |
 | `send_once.py` | Sends once, even after a power cut. Exercise 3 looks like this when finished |
+| `web.py` | Optional chat page. The [steps below](#chat-page) end up like this |
 | `test.py`, `test_anthropic.py` | Check the programs without a model |
 
 It tests the assistant in `../C2` and records the one in `../C3`, so keep the three folders together.
@@ -63,6 +64,87 @@ python starter_anthropic.py
 
 The questions and the pieces it finds go to Anthropic. Don’t put anything private in them.
 
+<a id="chat-page"></a>
+## Optional: make a chat page and send friends a link
+
+Your friends don’t use a terminal, and they don’t have your files. Put the notice assistant on a chat page, and they can ask it from a phone.
+
+This uses [Gradio](https://github.com/gradio-app/gradio). It’s free, and a few lines of Python make a web page. Allow about 30 minutes. Finish [Exercise 1](../../../stages/07-multi-agent-production.en.md#core-exercise-1-eval) first, so the folder has `my_search.py` and `notices`.
+
+### ① Open it on your own computer first
+
+```powershell
+python -m pip install "gradio>=6,<7"
+```
+
+Add `my_web.py` and paste this in.
+
+```python
+import gradio as gr
+from openai import OpenAI
+
+from my_search import RULES, search
+
+client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
+
+
+def chat(question, history):
+    print("Someone asked:", question)
+    found = search(question)
+    reply = client.chat.completions.create(
+        model="qwen2.5:3b",
+        temperature=0,
+        messages=[
+            {"role": "system", "content": "\n\n".join([RULES, *found])},
+            {"role": "user", "content": question},
+        ],
+    )
+    titles = [chunk.split("\n")[0] for chunk in found]
+    return reply.choices[0].message.content + "\n\nFound in: " + ", ".join(titles)
+
+
+page = gr.ChatInterface(
+    chat,
+    title="Trip assistant",
+    examples=["Can I bring lunch to Starlight Hall?", "What time does Starlight Hall open on Sunday?", "How much is a ticket to Starlight Hall?"],
+    analytics_enabled=False,
+)
+page.launch()
+```
+
+Start Ollama and run `python my_web.py`. In a browser, open the address it prints, usually `http://127.0.0.1:7860`. Click a question to try it.
+
+- **`chat`** Gradio calls it once per question. It does the same work as Exercise 1.
+- **`history`** What was said before. It isn’t used here, so ask a full question each time, such as “What time does Starlight Hall open on Sunday?”
+- **`Found in:`** Shows friends the source too. If an answer looks odd, they can check the notice.
+- **`analytics_enabled=False`** Sends no usage statistics back to Gradio.
+
+To stop it, press Ctrl+C in the terminal.
+
+### ② Give a friend the link
+
+This lets other people reach the page on your computer. Check three things first.
+
+- **It can only look things up.** Don’t connect tools that send messages, pay or change files.
+- **It uses a model on your computer.** With a paid model, you pay for every question your friends ask.
+- **`notices` holds only public information.** Friends can ask about everything in it.
+
+Replace the last line with this. Make up a new password, not one you already use.
+
+```python
+page.launch(share=True, auth=("friend", "your password"))
+```
+
+Run it again. It also prints a link ending in `gradio.live`. Send your friend the link, the username `friend` and the password, and ask them to write full questions.
+
+The link works only while your computer and the terminal stay open. Every run makes a new link, so send it again. Press Ctrl+C when you’re done. [Gradio says](https://github.com/gradio-app/gradio/blob/main/guides/04_additional-features/07_sharing-your-app.md) a link lasts one week at most, and that what friends type passes through its servers but isn’t stored. Even so, ask them not to type personal details.
+
+### ③ Add the question that beat it
+
+The terminal prints “Someone asked”. If an answer was poor, add that question to `cases.json`, fix it and test again. A question a friend really asked beats one you made up.
+
+<small>Gradio 6.34.0 · checked 2026-12-31 UTC</small>
+
 ## Something looks different?
 
 | What you see | Try this first |
@@ -73,5 +155,8 @@ The questions and the pieces it finds go to Anthropic. Don’t put anything priv
 | An error after you edit `cases.json` | Put a comma between questions, but not after the last one |
 | `No module named 'search'` or `'plan'` | The `C2` or `C3` folder is missing or was moved |
 | `Connection error` | Ollama is not running |
+| `No module named 'gradio'` | Run the Gradio install line above first |
+| You typed the wrong password | Enter the username and the password again |
+| No `gradio.live` link appears | A work or school network, or antivirus software, may be blocking it. Try another network, or let your friend use your computer |
 
 To use your own questions, see [Let one real friend use it](../../../stages/07-multi-agent-production.en.md#-recommended-mini-project-let-one-real-friend-use-it).

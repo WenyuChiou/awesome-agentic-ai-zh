@@ -199,7 +199,7 @@ exam(RULES)
 - **`grade`**　先看有没有翻对，再看答案。**翻错段**要改找法，**答错**才改规则。
 - **空格不算**　比对前先去掉空格，`9点` 和 `9 点` 都算对。
 
-**④ 只改一句，再考一次。** 坐地铁那题翻对了，只是没说在哪里出站。把最后一行 `exam(RULES)` 换成这样。
+**④ 只改一句，再考一次。** 坐地铁那题翻对了，没说在哪出站。把最后一行 `exam(RULES)` 换成这样。
 
 ```python
 exam(RULES + "公告写到的时间和地点，也要说出来。")
@@ -212,7 +212,7 @@ exam(RULES + "公告写到的时间和地点，也要说出来。")
 - **`要有`** 可以放好几种说法，例如 `["不能", "不可以"]`，中一个就算对。
 - **`翻到`** 填“公告名称｜小标题”。公告没写的事就留空。
 
-**考题也会漏。** 看 `python demo.py 2` 的门票那题，它说“没有提到门票价格”，这是对的。把那题 `要有` 里的“没有提”拿掉再跑，考官却说它答错，看完放回去。反过来，要是它答“19 点开门”，里面也有“9 点”，考官照样给过。分数不对劲时，先看答案，再决定改规则还是改考题。
+**考题也会漏。** 看 `python demo.py 2` 的门票那题，它说“没有提到门票价格”，这是对的。把那题 `要有` 里的“没有提”拿掉再跑，考官却说它答错，看完放回去。要是它答“19 点开门”，里面也有“9 点”，照样给过。分数不对劲时，先看答案，再决定改规则还是改考题。
 
 卡住时，可以对照 `starter.py`。它还会记住上次的成绩，直接告诉你哪一题变好、哪一题变差。
 
@@ -408,7 +408,7 @@ python starter_anthropic.py
 
 1. 挑你在 C2 或 C3 换成自己数据的那一个。
 2. 先出五题，公告或数据没写的至少一题。
-3. 请朋友坐在旁边问它五个问题，你只看，不要帮忙。
+3. 请朋友坐在旁边问它五个问题，你只看，不要帮忙。朋友不在身边，可以发[聊天网页](../examples/trip/C4/README.zh-Hans.md#chat-page)。
 4. 答错的，从记录找出是哪一步，再把那一题加进考题。
 5. 改到新旧考题都过，再请朋友问一次。
 
@@ -432,7 +432,8 @@ python starter_anthropic.py
 <tr><th scope="row">考题变多，怎么比新旧两版？</th><td><a href="../examples/stage-7/02-eval/README.zh-Hans.md">每题考好几次，找出退步的那一题</a></td></tr>
 <tr><th scope="row">怎么看每一步花多少 tokens？</th><td><a href="../examples/stage-7/03-observability/README.zh-Hans.md">记下时间、tokens 和错误</a></td></tr>
 <tr><th scope="row">批准、存盘、复原，怎么一起做？</th><td><a href="../examples/stage-7/06-safe-execution/README.zh-Hans.md">先停下、存好，再安全地继续</a>，不用模型</td></tr>
-<tr><th scope="row">怎么让朋友用网址就能问？</th><td><a href="../examples/stage-7/05-deploy/README.zh-Hans.md">放进 FastAPI 和 Docker</a></td></tr>
+<tr><th scope="row">怎么让朋友用网址就能问？</th><td><a href="../examples/trip/C4/README.zh-Hans.md#chat-page">做成聊天网页，再把网址发给朋友</a></td></tr>
+<tr><th scope="row">想让它一直开着呢？</th><td><a href="../examples/stage-7/05-deploy/README.zh-Hans.md">放进 FastAPI 和 Docker</a></td></tr>
 <tr><th scope="row">等太久，能不能边想边显示？</th><td><a href="../examples/stage-7/04-sdk-advanced/README.zh-Hans.md">流式输出和提示词缓存</a></td></tr>
 <tr><th scope="row">让两个助手吵一架，会更准吗？</th><td><a href="../examples/stage-7/01-multi-agent-debate/README.zh-Hans.md">两个辩论，第三个裁决</a></td></tr>
 </tbody>
@@ -501,6 +502,15 @@ python starter_anthropic.py
 - [ ] 发出前会先问我。我知道怎么关掉它，旧版也留着。
 
 出游小助手做完了，你手上有两个程序。想到什么问什么，用 C2 的 `my_agent.py`，它记得你的偏好。照步骤写好消息、问过你才发出，用 C3 的 `my_graph.py`。
+
+<a id="stage7-show"></a>
+**想拿给别人看？留这三样就很够。**
+
+1. **改之前和之后的成绩**　同一组考题，哪一题从错变对。
+2. **一次出错怎么找到的**　贴上那一行记录，写下你改了哪里。
+3. **发出前怎么停下来**　截两张画面：停下来等你，还有重跑后每人还是 1 条。
+
+放在作品 README 的最前面。密钥和朋友的个人信息先拿掉。
 
 接下来可以这样走。
 

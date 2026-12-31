@@ -2227,7 +2227,7 @@ def test_track_b_project_has_a_fresh_start_and_a_safe_handover(suffix: str) -> N
 
     # B5 finishes the page: one button, one loop with a limit, one guide for a friend.
     b5 = _without_details(lesson("tracks/cli/A3-cli-production"))
-    button, loop, guide = re.findall(r"```text\n(.*?)\n```", b5.split("## 🛠", 1)[1], re.S)
+    button, loop, guide, own = re.findall(r"```text\n(.*?)\n```", b5.split("## 🛠", 1)[1], re.S)
     leave, stop = {
         "": ("不要動到我的回覆", "最多改 3 次"),
         ".zh-Hans": ("不要动到我的回复", "最多改 3 次"),
@@ -2237,6 +2237,14 @@ def test_track_b_project_has_a_fresh_start_and_a_safe_handover(suffix: str) -> N
     assert "cases.csv" in loop and stop in " ".join(loop.split())
     language = suffix.lstrip(".") or "zh-TW"
     assert guide.strip() == (ROOT / f"examples/dinner/src/{language}/guide.txt").read_text(encoding="utf-8").strip()
+    # The mini-project starts the same way as B1: questions first, a plan, and no code yet.
+    questions, no_code = {
+        "": ("一次問我一個問題", "先不要寫程式"),
+        ".zh-Hans": ("一次问我一个问题", "先不要写代码"),
+        ".en": ("one question at a time", "Don't write code yet"),
+    }[suffix]
+    asked = own.replace("\n", " " if suffix == ".en" else "")
+    assert questions in asked and no_code in asked and "plan.txt" in asked
     # Friends try it with made-up replies. The real file has everyone's names in it.
     hand_over = b5.split('id="hand-over"', 1)[1].split("\n## ", 1)[0]
     assert "`replies.csv`" in hand_over.split("```text", 1)[0]

@@ -147,7 +147,7 @@ It lists three steps, does them one by one and writes a draft. Then **the progra
 python starter.py y
 ```
 
-When you see “Sent”, open `outbox.txt` and find the message. Nothing goes to a real person here. Saving it to this file counts as sending.
+When you see “Sent”, open `outbox.txt` and find the message. Nothing goes to a real person here.
 
 Run the same line again. It says no draft is waiting, and nothing is sent twice.
 
@@ -277,7 +277,7 @@ Stuck? Compare with `plan.py`. It has a few extra parameters so the tests can sw
 
 Exercise 2 has a problem. If you close the window while it waits for your answer, everything it found and wrote is gone.
 
-You could save progress yourself, but you would write it again for every workflow. A **framework** has done this already. Here you use LangGraph, which is free and widely used.
+You could save progress yourself, but every new workflow means writing it again. A **framework** has done this already. Here you use LangGraph, which is free.
 
 Add `my_graph.py`.
 
@@ -437,7 +437,7 @@ To check the code first, run `python test.py` and `python test_anthropic.py`. Th
 ## 🩺 Odd result? Read the plan first
 
 - **A step is missing**　Add that kind of step to the example in `PLANNER`.
-- **There is an extra step, or the wrong hall**　The model sometimes copies the example. In our test we asked “Is Saturday good for Moonriver Hall?”, and it listed the photos from the example. Print the plan and read it before the program acts.
+- **There is an extra step, or the wrong hall**　The model sometimes copies the photos from the example. Print the plan and read it before the program acts.
 - **The plan is right, the findings are wrong**　The problem is in `do`, not in the model.
 - **The findings are right, but the draft leaves out the time**　This is common. On the next page, it checks the draft and rewrites it.
 
@@ -445,7 +445,7 @@ To check the code first, run `python test.py` and `python test_anthropic.py`. Th
 <a id="-recommended-mini-project-a-taipei-travel-guide-with-approval-before-publication"></a>
 ## 🎒 Recommended mini-project: your own three steps
 
-Pick something you do often in roughly the same steps, such as “see what is in the fridge → find a recipe → write a shopping list”, or “check the calendar → find a free slot → write an invitation”.
+Pick something you do often in roughly the same steps, such as “see what is in the fridge → find a recipe → write a shopping list”.
 
 1. Change the two kinds of step and the example in `PLANNER`.
 2. In `do`, write what each kind of step does. Made-up data is fine at first.
@@ -460,7 +460,7 @@ Pick something you do often in roughly the same steps, such as “see what is in
 <a id="exercise-5-reject-an-answer-in-the-wrong-format"></a>
 ## 🔎 Want more practice? Pick just one
 
-All optional. Each has its own guide and tests that need no model.
+All optional.
 
 <a id="exercise-1-same-agent-two-frameworks"></a>
 <a id="exercise-2-multi-agent-role-assignment"></a>
@@ -492,7 +492,7 @@ All optional. Each has its own guide and tests that need no model.
 <thead><tr><th scope="col">What happened</th><th scope="col">Read next</th></tr></thead>
 <tbody>
 <tr><th scope="row">You want several assistants to share the work<br>(Multi-Agent)</th><td>Let one finish it first. If it really cannot, see <a href="../resources/agent-build-reference.en.md#agent-patterns">one agent or several?</a></td></tr>
-<tr><th scope="row">You are not sure which framework to pick</th><td><a href="../resources/agent-build-reference.en.md#agent-frameworks">19 projects compared</a></td></tr>
+<tr><th scope="row">You are not sure which framework to pick</th><td><a href="../resources/agent-build-reference.en.md#agent-frameworks">21 projects compared</a></td></tr>
 <tr><th scope="row">You want another LangGraph example</th><td><a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph">Hugging Face: sorting mail</a></td></tr>
 <tr><th scope="row">You want to compare four frameworks</th><td><a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter6/Chapter6-Framework-Development-Practice.md">Hello-Agents, chapter 6</a>. LangGraph is in section 6.5</td></tr>
 <tr><th scope="row">You want ready-made assistants to split the work</th><td><a href="../resources/coding-agent-reference.en.md#track-b-start">How to hand work to a subagent (B3 reference page)</a></td></tr>
@@ -515,13 +515,15 @@ All optional. Each has its own guide and tests that need no model.
     <tr><td><a href="https://github.com/crewAIInc/crewAI">CrewAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>To set up a researcher, a writer and a reviewer quickly.</td><td>MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Other styles</th><td><a href="https://github.com/huggingface/smolagents">Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>To let the model work by writing code. Run it in isolation.</td><td>Apache-2.0</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" nowrap>Other styles</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>To have your program ask Claude Code to edit files.</td><td>MIT, plus Anthropic’s commercial terms</td></tr>
+    <tr><td><a href="https://github.com/huggingface/smolagents">Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>To let the model work by writing code. Run it in isolation.</td><td>Apache-2.0</td></tr>
     <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>To check the format of every field. You still check whether it is true.</td><td>MIT</td></tr>
+    <tr><td><a href="https://github.com/google/adk-python">Google ADK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>If you use Gemini.</td><td>Apache-2.0</td></tr>
   </tbody>
 </table>
 </div>
 
-<small>Project status and licenses checked on 2026-12-16 UTC.</small>
+<small>Project status and licenses checked on 2026-12-31 UTC.</small>
 
 <a id="-self-check-before-stage-5"></a>
 <a id="-self-check-before-you-move-on"></a>

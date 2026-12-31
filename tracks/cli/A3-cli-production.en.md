@@ -11,9 +11,9 @@
 
 > [← Shared by B and C](../../stages/review-and-trim.en.md) · **Track B · Use a coding agent** · Next: [Capstone](../../CAPSTONE.en.md#track-a-project)
 
-The page works well for you. Now a friend wants to use it, with other people and other days. Will it still get the answer right?
+A friend wants to use your page too, with other people and other days. Will it still be right?
 
-Here you’ll prepare six test cases and use a [loop](../../stages/harness-and-loop.en.md#loop) to fix the page until all of them pass. Then a friend tries being the organizer. After that, the idea you started with in B1 is a tool other people can use.
+Here you’ll prepare six test cases and use a [loop](../../stages/harness-and-loop.en.md#loop) to fix the page until all pass. Then a friend tries being the organizer. After that, your B1 idea is a tool other people can use.
 
 ## 📌 Learning goals
 
@@ -54,8 +54,8 @@ About an hour, plus the time your friend needs to try it. Nothing to install. Wh
 
 ## 📚 Required reading
 
-1. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/10-ai-agents-production/README.md">Microsoft: AI Agents in Production</a>. Includes a video. Start with “Offline Evaluation”, which is what the six cases do here.
-2. [Previous page: ask another assistant to find mistakes](../../stages/review-and-trim.en.md). Read the Track B part at the top. A review catches what the test cases don’t cover.
+1. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/10-ai-agents-production/README.md">Microsoft: AI Agents in Production</a>. Includes a video. Start with “Offline Evaluation”, like the six cases here.
+2. [Previous page: ask another assistant to find mistakes](../../stages/review-and-trim.en.md). Read the Track B part. A review catches what the test cases don’t cover.
 
 <a id="ledger-b5"></a><a id="try-a-second-breakfast"></a><a id="dinner-b5"></a>
 
@@ -63,7 +63,7 @@ About an hour, plus the time your friend needs to try it. Nothing to install. Wh
 
 ### Exercise 1: Turn the tricky situations into test cases
 
-You’ve now met several kinds of trouble. Turn them into six cases.
+Turn the trouble you’ve met so far into six cases.
 
 <table align="center">
 <thead><tr><th scope="col">Test case</th><th scope="col">What the page should do</th></tr></thead>
@@ -101,7 +101,7 @@ Click it and see how many are correct. Some may be wrong. That’s what test cas
 <a id="fix-until-pass"></a>
 ### Exercise 2: Use a loop until all six pass
 
-You used a loop to fix a message. This time it fixes the page. Again, set the limits, the check and the stop condition first.
+This time the loop fixes the page. Set the limits, the check and the stop condition first.
 
 ```text
 Goal: all six cases in
@@ -124,11 +124,11 @@ page, ask me to click.
 I'll paste the result.
 ```
 
-**Click it once more yourself at the end.** You’re done when all six are correct. Run the ones that passed before too, because fixing case 6 might break case 2.
+**Click it once more yourself at the end.** You’re done when all six are correct. Rerun the ones that passed too. Fixing case 6 might break case 2.
 
 <a class="aaz-live-demo" href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/index.html"><img src="../../examples/dinner/screens/B5.en.png" alt="The result of running the cases. All six are correct, and each one lists the expected day next to what the page says." width="560" /></a>
 
-Compare it with <a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/index.html">the finished page</a>. If you’d like the assistant to open the page and click the button itself, see [Playwright CLI](https://github.com/microsoft/playwright-cli).
+Compare it with <a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/index.html">the finished page</a>. To have the assistant open the page and click by itself, see [Playwright CLI](https://github.com/microsoft/playwright-cli).
 
 <details markdown="1">
 <summary>Your page passed first time? Practice finding bugs</summary>
@@ -194,7 +194,7 @@ Before you use it:
 2. Pick a friend who must come.
 3. Tell you which day to choose.
 
-**③ Note where they stop.** Write down buttons they couldn’t find or words that confused them. Test cases can’t show you this.
+**③ Note where they stop.** Write down buttons they couldn’t find or words that confused them.
 
 **④ Improve the page, then run all six cases again.** When they pass, give your friend the new version.
 
@@ -205,21 +205,41 @@ No. The data stays in their own browser. It isn’t sent to you or uploaded.
 
 </details>
 
-## 📦 Look back: how much has this folder grown?
+<a id="-look-back-how-much-has-this-folder-grown"></a>
+<a id="b5-own-tool"></a>
+## 🎒 Recommended mini-project: fix a problem of your own
+
+The same steps work again. Pick something that fits on one page and needs no sign-in, such as “who owes what after a trip”.
+
+Open an empty folder with your assistant and paste this.
+
+```text
+I want a web page
+to solve this:
+(write your problem)
+
+Don't write code yet.
+Ask me one question at
+a time, three in all.
+Then save plan.txt,
+and list what we won't
+do for now.
+```
+
+Go in order. Add B2 to B4 if needed.
 
 <table align="center">
-<thead><tr><th scope="col">Station</th><th scope="col">What you added</th><th scope="col">What it solved</th></tr></thead>
+<thead><tr><th scope="col">Station</th><th scope="col">What to do this time</th></tr></thead>
 <tbody>
-<tr><td>B1</td><td><code>plan.txt</code>, a draft</td><td>You can say what you want</td></tr>
-<tr><td>B2</td><td>A rules file, <code>check-dinner</code></td><td>No more repeating yourself</td></tr>
-<tr><td>B3</td><td>Import, a connector</td><td>No more copying cell by cell</td></tr>
-<tr><td>B4</td><td><code>flow.md</code></td><td>You ask once, and it’s done</td></tr>
-<tr><td>B and C shared</td><td><code>check.py</code>, a stop condition</td><td>It checks and fixes its own work</td></tr>
-<tr><td>B5</td><td><code>cases.csv</code>, <code>guide.txt</code></td><td>Other people can use it</td></tr>
+<tr><td><a href="A1-cli-intro.en.md#dinner-first">B1</a></td><td>Fix wrong guesses in <code>plan.txt</code>, then make a draft</td></tr>
+<tr><td>B2</td><td>Copy the dinner rules file and change the dinner parts</td></tr>
+<tr><td>B3</td><td>Add an import if you already have a table</td></tr>
+<tr><td>B4</td><td>Write <code>flow.md</code> once the steps are fixed</td></tr>
+<tr><td>B5</td><td>Write five cases and work out the answers first</td></tr>
 </tbody>
 </table>
 
-You can follow the same order with a different idea. For practice, try the [expense tracker](../../examples/ledger/README.en.md), or pick a problem of your own.
+Or follow the [expense tracker](../../examples/ledger/README.en.md).
 
 <a id="three-questions-before-you-grant-more-access"></a><a id="exercise-8-hand-it-to-someone-else"></a><a id="remember-only-this-production-safety-loop"></a><a id="follow-the-safety-ladder-first"></a>
 ## 🔑 Want it to do more? Ask three questions first
@@ -228,19 +248,19 @@ You can follow the same order with a different idea. For practice, try the [expe
 - **Where can I see what it did?** Logs, test results and the previous version of a file all help.
 - **How do I undo a mistake?**
 
-If you can’t answer one of them, keep the permissions you have. After an assistant upgrade, run the six cases again too, then see [whether you can shorten the rules](../../stages/review-and-trim.en.md#trim).
+If you can’t answer one of them, keep the permissions you have. After an assistant upgrade, run the six cases again, then see [whether you can shorten the rules](../../stages/review-and-trim.en.md#trim).
 
 <a id="github-practice"></a><a id="optional--work-on-the-code-together"></a><a id="-three-core-terms-first"></a><a id="put-online"></a><a id="exercise-1-put-the-project-on-github"></a><a id="cli-10"></a><a id="hands-on-exercise-cli-10-give-a-pr-one-more-read-only-checker"></a><a id="plan-first"></a><a id="exercise-2-ask-github-to-run-the-tests-too"></a><a id="exercise-3-read-the-plan-before-you-say-yes"></a><a id="run-the-flow"></a><a id="exercise-4-let-it-finish-then-take-over"></a><a id="open-pr"></a><a id="exercise-5-open-a-pr-and-confirm-the-check-really-works"></a><a id="you-decide"></a><a id="exercise-6-you-decide-whether-to-merge"></a><a id="cli-11"></a><a id="hands-on-exercise-cli-11-read-the-receipt-for-one-run"></a><a id="exercise-7-keep-a-receipt"></a><a id="cli-12"></a><a id="exercise-7-how-long-did-it-take-with-the-assistant"></a><a id="hands-on-exercise-cli-12-safely-hand-a-skill-to-a-teammate"></a><a id="ai-in-ci"></a><a id="optional-let-ai-look-at-the-pr-too"></a><a id="cli-9"></a><a id="-playbook-4-dispatching-subagents-for-independent-tasks"></a><a id="hands-on-exercise-cli-9-connect-only-one-mcp-server"></a><a id="verify-list"></a><a id="borrow-accounts"></a><a id="hand-it-to-someone-else"></a><a id="ledger-options"></a><a id="optional--test-a-different-project"></a>
 ### What else would you like to learn?
 
-- [Work with others on GitHub](github-lab.en.md). Tests run automatically on every change, and you decide what to accept.
+- [Work with others on GitHub](github-lab.en.md). Tests run on every change, and you decide what to accept.
 - [How two assistants divide the work](../../resources/coding-agent-reference.en.md#track-b-start) · [Subagent cookbook](../../resources/subagent-cookbook.en.md)
 - [Compare multiple runs](../../stages/07-multi-agent-production.en.md)
 - <a id="from-your-phone"></a>[Leave your computer and follow along on your phone](../../resources/coding-agent-reference.en.md#from-your-phone)
 
 ## 📖 Want to know more? These are all free
 
-Pick just one to start. For the paper, the abstract at the top is enough.
+Pick just one. For the paper, the abstract is enough.
 
 <table align="center">
 <thead><tr><th scope="col">You might wonder</th><th scope="col">Try this</th></tr></thead>
@@ -256,7 +276,7 @@ Pick just one to start. For the paper, the abstract at the top is enough.
 <a id="b5-resources"></a>
 ## 🎯 Curated projects
 
-Stars show this course’s recommendations. Start with five-star entries.
+Start with five stars. Check the source and permissions first.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="CLI tools and learning resources">
 <table align="center">

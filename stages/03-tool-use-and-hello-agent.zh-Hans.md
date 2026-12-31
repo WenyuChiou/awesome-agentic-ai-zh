@@ -44,6 +44,19 @@
 
 在 Stage 3，你看过别人做好的工具。这一站换你写。
 
+**平常就在写程序？** 可以先走这条短的，其他的有需要再回头补。
+
+1. C1 的[练习 2](#trip-build)　自己写工具和循环。
+2. C3 的[练习 2](04-agent-frameworks.zh-Hans.md#stage4-plan)和[练习 3](04-agent-frameworks.zh-Hans.md#stage4-graph)　先列步骤，停下来等你同意。
+3. C4 的[练习 1](07-multi-agent-production.zh-Hans.md#核心练习-1eval)和[练习 3](07-multi-agent-production.zh-Hans.md#stage7-send)　出考题，断电重跑也不会多做一次。
+
+跳过 C2 也没关系，后面有现成的 `search.py` 可以复制。每站开头的安装命令还是要跑，也要先下载这两个模型。
+
+```powershell
+ollama pull qwen2.5:3b
+ollama pull qwen3-embedding:0.6b
+```
+
 还没有项目文件？到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 选 **Code → Download ZIP** 并解压。先[安装 uv 和 Python 3.12](../resources/setup-guide.zh-Hans.md#install-python)，再[激活项目的虚拟环境](../resources/setup-guide.zh-Hans.md#stage-3)。
 
 <details markdown="1">

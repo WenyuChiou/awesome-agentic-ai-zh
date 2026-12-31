@@ -484,7 +484,7 @@ python starter_anthropic.py y
 <thead><tr><th scope="col">你遇到什麼</th><th scope="col">接著看</th></tr></thead>
 <tbody>
 <tr><th scope="row">想分給好幾個助手做<br>（Multi-Agent）</th><td>先讓一個做完。真的做不好，再看<a href="../resources/agent-build-reference.md#agent-patterns">查閱頁：一個做，還是分工做？</a></td></tr>
-<tr><th scope="row">不知道選哪個框架</th><td><a href="../resources/agent-build-reference.md#agent-frameworks">查閱頁：19 個專案比一比</a></td></tr>
+<tr><th scope="row">不知道選哪個框架</th><td><a href="../resources/agent-build-reference.md#agent-frameworks">查閱頁：21 個專案比一比</a></td></tr>
 <tr><th scope="row">想看 LangGraph 的另一個例子</th><td><a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph">Hugging Face：把信件分類</a>，英文</td></tr>
 <tr><th scope="row">想比較四種框架的寫法</th><td><a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md">Hello-Agents 第六章</a>，簡中，LangGraph 在 6.5 節</td></tr>
 <tr><th scope="row">想用現成的助手分工</th><td><a href="../resources/coding-agent-reference.md#track-b-start">怎麼把工作交給子助手（B3 查閱頁）</a></td></tr>
@@ -515,7 +515,7 @@ python starter_anthropic.py y
 </table>
 </div>
 
-<small>專案狀態與授權查核於 2026-12-16 UTC。</small>
+<small>專案狀態與授權查核於 2026-12-31 UTC。</small>
 
 <a id="-進-stage-5-前的自我檢查"></a>
 ## ✅ 往下走之前的自我檢查

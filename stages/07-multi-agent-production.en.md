@@ -408,7 +408,7 @@ For more users, the [full checklist on the reference page](../resources/agent-bu
 
 1. Pick the version you filled with your own data in C2 or C3.
 2. Write five questions first. At least one should not be covered by your data.
-3. Sit next to a friend and let them ask five questions. Only watch. Don’t help.
+3. Sit next to a friend and let them ask five questions. Only watch. Don’t help. Far away? Send them the [chat page](../examples/trip/C4/README.en.md#chat-page).
 4. When an answer is wrong, find the step in the record and add that question to your test.
 5. Keep going until old and new questions pass, then ask your friend to try again.
 
@@ -421,7 +421,7 @@ It is best not to let it send anything for your friend yet. Save messages to a f
 <a id="core-exercise-4-put-an-agent-behind-fastapi-and-docker"></a>
 ## 🔎 Want more practice? Pick just one
 
-All of these are optional. Each has its own guide, and tests you can run without a model.
+All optional. Each has its own guide, and tests that need no model.
 
 <a id="option-a-multi-agent-debate"></a><a id="option-b-streaming-and-prompt-caching"></a>
 <table align="center">
@@ -430,7 +430,8 @@ All of these are optional. Each has its own guide, and tests you can run without
 <tr><th scope="row">With more questions, how do I compare two versions?</th><td><a href="../examples/stage-7/02-eval/README.en.md">Ask each question several times and find the one that got worse</a></td></tr>
 <tr><th scope="row">How many tokens does each step use?</th><td><a href="../examples/stage-7/03-observability/README.en.md">Record time, tokens and errors</a></td></tr>
 <tr><th scope="row">How do approval, saving and recovery work together?</th><td><a href="../examples/stage-7/06-safe-execution/README.en.md">Stop, save, then carry on safely</a>, with no model</td></tr>
-<tr><th scope="row">How can friends use it from a web address?</th><td><a href="../examples/stage-7/05-deploy/README.en.md">Put it in FastAPI and Docker</a></td></tr>
+<tr><th scope="row">How can friends use it from a web address?</th><td><a href="../examples/trip/C4/README.en.md#chat-page">Make a chat page and send them the link</a></td></tr>
+<tr><th scope="row">What if it should stay on all the time?</th><td><a href="../examples/stage-7/05-deploy/README.en.md">Put it in FastAPI and Docker</a></td></tr>
 <tr><th scope="row">The wait is long. Can it show words as it goes?</th><td><a href="../examples/stage-7/04-sdk-advanced/README.en.md">Streaming and prompt caching</a></td></tr>
 <tr><th scope="row">Do two assistants that argue get better answers?</th><td><a href="../examples/stage-7/01-multi-agent-debate/README.en.md">Two debate and a third decides</a></td></tr>
 </tbody>
@@ -505,6 +506,15 @@ More projects and docs are on the [reference page](../resources/agent-build-refe
 - [ ] It asks me before sending. I know how to turn it off, and I kept the old version.
 
 Your trip assistant is done, and you have two programs. To ask whatever comes to mind, use `my_agent.py` from C2, which remembers your preferences. To write a message step by step and send it only after you agree, use `my_graph.py` from C3.
+
+<a id="stage7-show"></a>
+**Want to show it to someone? Keep these three things.**
+
+1. **Test results before and after a change.** Same questions, and which one got fixed.
+2. **How you found one mistake.** Paste that line of the record and note what you changed.
+3. **How it stops before sending.** Two screenshots: it waits for you, and each friend still has 1 message after a rerun.
+
+Put them at the top of your README. Take out keys and friends’ details first.
 
 Here is where you can go next.
 

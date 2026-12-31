@@ -1125,7 +1125,7 @@ pages:
       ordered_external_urls: true
       resource_url_ratings: true
       literals:
-        - "2026-12-16"
+        - "2026-12-31"
         - "qwen2.5:3b"
     visible_section_order:
       - learning-goals
@@ -1235,7 +1235,7 @@ pages:
           zh-TW: {term: "Human-in-the-loop", label: "Human-in-the-loop（HITL，人工核准）"}
           en: {term: "Human-in-the-loop", label: "Human-in-the-loop (HITL)"}
           zh-Hans: {term: "Human-in-the-loop", label: "Human-in-the-loop（HITL，人工批准）"}
-    resource_group_rowspans: [2, 2, 2]
+    resource_group_rowspans: [2, 2, 4]
 
   - id: track-b-c-shared
     canonical: stages/harness-and-loop.md
@@ -1738,7 +1738,7 @@ pages:
         - "Developer preview"
     visible_section_order:
       - frameworks
-      - nineteen-projects
+      - framework-projects
       - agent-patterns
       - hosted-agents
       - release-checklist
@@ -1752,10 +1752,10 @@ pages:
         zh-TW: {heading: "選框架", anchor: "選框架"}
         en: {heading: "Choose a framework", anchor: "choose-a-framework"}
         zh-Hans: {heading: "选框架", anchor: "选框架"}
-      nineteen-projects:
-        zh-TW: {heading: "19 個專案比一比", anchor: "19-個專案比一比"}
-        en: {heading: "Compare 19 projects", anchor: "compare-19-projects"}
-        zh-Hans: {heading: "19 个项目比一比", anchor: "19-个项目比一比"}
+      framework-projects:
+        zh-TW: {heading: "21 個專案比一比", anchor: "21-個專案比一比"}
+        en: {heading: "Compare 21 projects", anchor: "compare-21-projects"}
+        zh-Hans: {heading: "21 个项目比一比", anchor: "21-个项目比一比"}
       agent-patterns:
         zh-TW: {heading: "一個做，還是分工做？", anchor: "一個做還是分工做"}
         en: {heading: "One assistant, or shared work?", anchor: "one-assistant-or-shared-work"}
@@ -1789,9 +1789,10 @@ pages:
         en: {heading: "Curated projects", anchor: "curated-projects"}
         zh-Hans: {heading: "精选 Projects", anchor: "精选-projects"}
     visible_section_minimums:
-      nineteen-projects: {min_links: 19, min_ratings: 19}
-      projects: {min_links: 24, min_ratings: 24}
-    resource_group_rowspans: [5, 7, 7, 5]
+      framework-projects: {min_links: 21, min_ratings: 21}
+      # Was 24. The Claude Agent SDK moved up to framework-projects.
+      projects: {min_links: 23, min_ratings: 23}
+    resource_group_rowspans: [5, 7, 6, 5]
 
   - id: stage-06
     canonical: stages/06-memory-rag.md
@@ -2813,7 +2814,7 @@ pages:
       - exercise-1
       - exercise-2
       - exercise-3
-      - look-back
+      - mini-project
       - three-questions
       - next-topics
       - read-more
@@ -2860,10 +2861,10 @@ pages:
         zh-TW: {heading: "練習 3：請朋友當一次主辦人", anchor: "練習-3請朋友當一次主辦人"}
         en: {heading: "Exercise 3: Let a friend be the organizer", anchor: "exercise-3-let-a-friend-be-the-organizer"}
         zh-Hans: {heading: "练习 3：请朋友当一次组织者", anchor: "练习-3请朋友当一次组织者"}
-      look-back:
-        zh-TW: {heading: "📦 回頭看看，這個資料夾長大了多少", anchor: "-回頭看看這個資料夾長大了多少"}
-        en: {heading: "📦 Look back: how much has this folder grown?", anchor: "-look-back-how-much-has-this-folder-grown"}
-        zh-Hans: {heading: "📦 回头看看，这个文件夹长大了多少", anchor: "-回头看看这个文件夹长大了多少"}
+      mini-project:
+        zh-TW: {heading: "🎒 推薦小專案：換成你自己的麻煩事", anchor: "-推薦小專案換成你自己的麻煩事"}
+        en: {heading: "🎒 Recommended mini-project: fix a problem of your own", anchor: "-recommended-mini-project-fix-a-problem-of-your-own"}
+        zh-Hans: {heading: "🎒 推荐小项目：换成你自己的麻烦事", anchor: "-推荐小项目换成你自己的麻烦事"}
       three-questions:
         zh-TW: {heading: "🔑 想讓它做更多？先問三個問題", anchor: "-想讓它做更多先問三個問題"}
         en: {heading: "🔑 Want it to do more? Ask three questions first", anchor: "-want-it-to-do-more-ask-three-questions-first"}
