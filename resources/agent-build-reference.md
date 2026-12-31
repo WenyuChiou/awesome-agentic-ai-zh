@@ -70,7 +70,7 @@ C3、C4 只用到最少的幾樣東西。這一頁把其他選擇收在一起，
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" nowrap>排流程</th><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>要存進度、等人核准，還想重播每一步。</td><td>維護中；MIT。比較底層，很多設計要自己來。</td></tr>
     <tr><td><a href="https://github.com/microsoft/semantic-kernel">Microsoft Semantic Kernel</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>本來就用 Microsoft 的 .NET、Java 或 Python 工具。</td><td>維護中；MIT。想搬到 Agent Framework，Microsoft 有寫指南。</td></tr>
-    <tr><td><a href="https://github.com/agno-agi/agno">Agno</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>要把 Agent、Team、Workflow 接到 AgentOS 管理。</td><td>維護中；Apache-2.0。平台很大，先看需不需要整套。</td></tr>
+    <tr><td><a href="https://github.com/agno-agi/agno">Agno</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>要把 Agent、Team、Workflow 接到 AgentOS 管理。</td><td>維護中；Apache-2.0。平台很大，先看需不需要。</td></tr>
     <tr><td><a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>新建 Python／.NET Microsoft Agent 專案。</td><td>Python 1.x stable；MIT。從 AutoGen 或 Semantic Kernel 搬過來，官方有寫步驟。</td></tr>
   </tbody>
   <tbody>
@@ -82,7 +82,7 @@ C3、C4 只用到最少的幾樣東西。這一頁把其他選擇收在一起，
     <tr><td><a href="https://github.com/strands-agents/harness-sdk">Strands Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>AWS／Bedrock 團隊，或需要 Python／TypeScript SDK。</td><td>維護中；Apache-2.0。canonical repo 已由舊 <code>sdk-python</code> 移到 <code>harness-sdk</code>。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" nowrap>其他寫法</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想在自己的程式裡用 Claude Code，讓它讀檔、改檔、跑指令。</td><td>程式碼採 MIT，另受 Anthropic 商業條款約束。先設好權限再用。</td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" nowrap>其他寫法</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想在自己的程式裡用 Claude Code，讓它讀檔、改檔、跑指令。</td><td>維護中；程式碼採 MIT，另受 Anthropic 商業條款約束。先設好權限。</td></tr>
     <tr><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想比較「寫程式來做」和「呼叫工具」，或平常就用 Hugging Face。</td><td>維護中；Apache-2.0。模型寫的程式要放在隔離環境跑。</td></tr>
     <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想替每個欄位指定型別，讓程式自動檢查格式。</td><td>維護中，MIT。假設城市欄只要求文字，你問台北，助手填了高雄，仍能通過格式檢查（Schema 驗證）。還要核對內容。</td></tr>
     <tr><td><a href="https://github.com/letta-ai/letta-code">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想要一個聊很久、隔天還記得你、個性不變的助手。</td><td>現行程式碼在 <code>letta-code</code>，採 Apache-2.0。舊版 V1 API 伺服器已退役。記憶設計見 C2。</td></tr>

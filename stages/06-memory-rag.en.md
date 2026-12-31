@@ -33,7 +33,7 @@ It will also **remember what you prefer**. You can [start right away](#stage6-pr
 - Know what to look up and what to remember.
 - Cut notices into pieces and find the two closest.
 - Check which piece an answer came from.
-- Save a preference only after it asks you.
+- Save a preference only after it asks. See or delete it later.
 
 <a id="-entry-requirements-and-reading-paths"></a>
 <a id="-prerequisites"></a>
@@ -377,7 +377,7 @@ To check the code first, run `python test.py` and `python test_anthropic.py`. Th
 
 - **Wrong piece**　Say which hall. “What time does it open?” is not enough.
 - **Right piece, wrong answer**　Make the rules clearer, or use a larger model.
-- **Half an answer**　It may skip a detail. If it matters, open the notice.
+- **Half an answer**　If it matters, open the notice.
 
 <a id="recommended-mini-project-an-assistant-that-retrieves-and-remembers"></a>
 <a id="-recommended-mini-project-an-assistant-that-retrieves-and-remembers"></a>
