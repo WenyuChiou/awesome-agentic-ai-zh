@@ -45,4 +45,4 @@ if __name__ == "__main__":
         run(app)
         run(app, reply=input("（示范时直接回答，不会留下文件）要发出吗？(y/n) ").strip().lower())
         db.close()
-        print("（示范结束，outbox.txt 也删掉了）")
+        print("（示范结束，这次不会留下 outbox.txt）")

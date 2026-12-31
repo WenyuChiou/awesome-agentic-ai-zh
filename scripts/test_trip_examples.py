@@ -182,7 +182,9 @@ def test_the_graph_from_the_page_never_sends_a_draft_nobody_saw(suffix: str, tmp
     assert code == 0 and nothing_waiting.strip() and sent == 0, "saying yes before there is a draft"
     # A draft that could not be shown (an old Windows screen, say) is not waiting for a yes.
     (tmp_path / "my_plan.py").write_text(FAKE_PLAN.replace("a draft from", "\U0001f31f a draft from"), encoding="utf-8")
-    assert run(screen="cp950")[0] != 0
+    old_screen = {"": "cp950", ".zh-Hans": "gbk", ".en": "cp1252"}[suffix]
+    code, screen, sent = run(screen=old_screen)
+    assert code != 0 and screen.count("two") == 2, "it stops at the draft, after both steps"
     assert run("y")[2] == 0, "nobody saw this draft"
     (tmp_path / "my_plan.py").write_text(FAKE_PLAN, encoding="utf-8")
     (tmp_path / "boom").touch()
@@ -192,7 +194,10 @@ def test_the_graph_from_the_page_never_sends_a_draft_nobody_saw(suffix: str, tmp
         assert run("y") == (0, nothing_waiting, 0), "the run broke before the draft, so there is nothing to agree to"
     code, screen, sent = run()
     assert code == 0 and "a draft from one done, two done" in screen and sent == 0
-    assert run("y")[2] == 1
+    assert run("n")[::2] == (0, 0), "no means no"
+    assert run("y") == (0, nothing_waiting, 0), "a refused draft is gone"
+    run()
+    assert run("Y")[2] == 1
     assert run("y") == (0, nothing_waiting, 1), "already answered"
 
 

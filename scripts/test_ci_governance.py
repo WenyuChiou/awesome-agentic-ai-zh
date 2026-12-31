@@ -28,13 +28,19 @@ def test_required_gate_covers_the_reader_contract() -> None:
         "check-duplicate-repos.py",
         "check-changed-links.py",
         "check-repository-freshness.py changed",
-        "langgraph==",  # Without it, the C3 "ask before sending" tests are skipped.
         "python -m pytest scripts -q",
         "python -m mkdocs build",
         "check-image-delivery.py --site _build/site",
     )
     missing = [item for item in required if item not in text]
     assert not missing, f"required gate lost: {missing}"
+
+
+def test_required_gate_runs_the_ask_before_sending_tests() -> None:
+    """Without LangGraph, the C3 tests are skipped and nobody notices."""
+    text = (WORKFLOWS / "pr-gate.yml").read_text(encoding="utf-8")
+    installs = [line for line in map(str.strip, text.splitlines()) if line.startswith("python -m pip install")]
+    assert any("langgraph==" in line and "langgraph-checkpoint-sqlite==" in line for line in installs)
 
 
 def test_content_health_never_changes_or_merges_curriculum() -> None:

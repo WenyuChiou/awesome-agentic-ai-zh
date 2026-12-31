@@ -134,7 +134,7 @@ ollama pull qwen2.5:3b
 python starter.py
 ```
 
-If it suggests **Sunday**, it worked.
+If it suggests **Sunday**, it worked. The wording may differ.
 
 **③ Look at the screen and find out who did what.**
 
@@ -251,14 +251,12 @@ else:
     print("Asked 5 times and still no answer, so it stops.")
 ```
 
-Run it again. It checks both days, then answers. Seeing a result and then choosing the next step is ReAct. **This is your first agent.**
+Run it again. It checks both days, then answers. The screen is simpler: only “Found” and “Answer”. Seeing a result and then choosing the next step is ReAct. **This is your first agent.**
 
-Here is what the new lines do.
-
-- **`messages.append(...)`** The model does not remember the last round. Add its forms and the results to the end, then send everything back together.
+- **`messages.append(...)`** The model does not remember the last round, so send it the forms and results again.
 - **`tool_call_id`** The number on each form, so the model knows which result belongs to which form.
 - **`range(5)`** Ask 5 times at most.
-- **The last `else`** It lines up with `for`. That is not a typo. It only runs when 5 tries went by without an answer.
+- **The last `else`** It lines up with `for`. That is not a typo. It runs only after 5 tries without an answer.
 - **`temperature=0`** From the last step. Keeps the answers more stable.
 
 <details markdown="1">

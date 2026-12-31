@@ -336,8 +336,9 @@ app.invoke({"notes": []})
 - **Each `_node`**　Reads the state, does one thing, and returns what changed.
 - **`add_edge`**　After this node, always go to that one.
 - **`add_conditional_edges`**　Asks `where_next` first. If steps remain, it does another. If not, it writes the draft.
+- **`compile()` and `invoke(…)`**　Turn the graph into something you can run, then run it from the start. Nothing has been found yet, so `notes` is empty.
 
-Run `python my_graph.py`. It looks like exercise 2, but it does not ask you anything yet.
+Run `python my_graph.py`. You see the plan, each step and the draft. It does not ask you anything yet.
 
 **② Save progress, and make it stop and ask.** Delete the last three lines, starting at `graph.add_edge("write", END)`, and put this in their place.
 
@@ -350,7 +351,7 @@ from langgraph.types import Command, interrupt
 
 
 def approve_node(state):
-    if interrupt("Send it?") == "y":
+    if interrupt("Send it?").lower() == "y":
         send(state["draft"])
         print("Sent, saved in outbox.txt")
     else:
@@ -369,7 +370,7 @@ if len(sys.argv) > 1:
     if app.get_state(trip).next == ("approve",):
         app.invoke(Command(resume=sys.argv[1]), trip)
     else:
-        print("No draft is waiting")
+        print("No draft is waiting. Run python my_graph.py first")
 else:
     app.invoke({"notes": []}, trip)
     print("Stopped here, waiting for you")
@@ -407,7 +408,7 @@ The finished version is `starter.py`. It checks one more thing: with an empty pl
 - **`No module named 'langgraph'`**　Your `.venv` is not active, or the packages are not installed.
 - **cmd does not know `cp`**　Copy the files in File Explorer instead.
 - **The plan is empty, `[]`**　The model did not follow the format. In `PLANNER`, check that each step has a colon and a space after it.
-- **The draft gives an odd reason**　Small models do this. Check the “Found” lines first, then the draft.
+- **The draft gives an odd reason**　Small models do this. Run `python my_plan.py` and check its “Found” lines first, then the draft.
 - **`Expected node …` or `KeyError: 'draft'`**　The names a node returns must match the ones in `State`.
 - **`IndentationError`**　Copy ④ in exercise 2 with its leading spaces.
 - **You want to start over**　Delete `my_progress.db` and `outbox.txt`.

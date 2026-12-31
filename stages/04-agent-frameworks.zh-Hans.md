@@ -326,11 +326,12 @@ app.invoke({"notes": []})
 ```
 
 - **`State`**　写好要记住哪三样东西。
-- **每个 `_node`**　读现在的状态，做一件事，再交回改过的。
+- **每个 `_node`**　读现在的状态，做一件事，再把改过的交回去。
 - **`add_edge`**　做完这格，固定去下一格。
 - **`add_conditional_edges`**　先问 `where_next`。还有步骤就再做一步，做完了才写草稿。
+- **`compile()` 和 `invoke(…)`**　把流程图变成能跑的程序，再从头跑一次。这时还没查到东西，所以 `notes` 是空的。
 
-跑 `python my_graph.py`。画面跟练习 2 一样，只是还不会问你。
+跑 `python my_graph.py`。会看到计划、每一步和草稿，还不会问你。
 
 **② 加上存盘，也让它停下来问你。** 删掉最后三行，从 `graph.add_edge("write", END)` 开始，换成这一段。
 
@@ -343,7 +344,7 @@ from langgraph.types import Command, interrupt
 
 
 def approve_node(state):
-    if interrupt("要发出吗？") == "y":
+    if interrupt("要发出吗？").lower() == "y":
         send(state["draft"])
         print("发出了，存在 outbox.txt")
     else:
@@ -362,7 +363,7 @@ if len(sys.argv) > 1:
     if app.get_state(trip).next == ("approve",):
         app.invoke(Command(resume=sys.argv[1]), trip)
     else:
-        print("没有草稿在等你")
+        print("没有草稿在等你。先运行 python my_graph.py")
 else:
     app.invoke({"notes": []}, trip)
     print("停在这里等你")
@@ -391,7 +392,7 @@ python my_graph.py y
 
 **框架省下什么？** 你写的 `make_plan`、`do`、`write` 一行都没改。它帮你管的是顺序、进度和暂停。只有三步、当场就回答，练习 2 的写法就很够用。
 
-写好的版本在 `starter.py`。计划是空的，它就不写草稿。
+写好的版本在 `starter.py`。它多一道检查：计划是空的，就不写草稿。
 
 <details markdown="1">
 <summary>跟写的不一样？先看这几种</summary>
@@ -400,7 +401,7 @@ python my_graph.py y
 - **`No module named 'langgraph'`**　`.venv` 还没激活，或还没装第三方库。
 - **cmd 说不认得 `cp`**　改用文件资源管理器复制。
 - **计划是空的 `[]`**　模型没照格式写。确认 `PLANNER` 里用的是全角冒号“：”。
-- **草稿写的理由不对劲**　小模型常这样。先看“查到”有没有错，再看草稿。
+- **草稿写的理由不对劲**　小模型常这样。先跑 `python my_plan.py`，看“查到”有没有错，再看草稿。
 - **`Expected node …` 或 `KeyError: 'draft'`**　节点交回的名字，要跟 `State` 里写的一样。
 - **`IndentationError`**　练习 2 的 ④，前面的空格要一起复制。
 - **想从头来过**　直接删掉 `my_progress.db` 和 `outbox.txt`。

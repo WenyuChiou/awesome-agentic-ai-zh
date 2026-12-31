@@ -19,7 +19,7 @@
 ## 🚪 进入条件
 
 - **从路线 B 来**　做完 [B4](../tracks/cli/code-and-test.zh-Hans.md)，手上有一份通知草稿。
-- **从路线 C 来**　做完 C1 到 C3，手上有 `my_plan.py`。核心词用约饭的例子，看懂就到[出游小助手的练习](#for-track-c)。
+- **从路线 C 来**　做完 C1 到 C3，有 `my_plan.py`。核心词用路线 B 约饭的例子，看懂就到[出游小助手的练习](#for-track-c)。
 
 路线 B [下载约饭练习包](../examples/dinner/dinner.zh-Hans.zip)，解压后把里面的 `loop` 复制到桌面，让助手只打开这一份。通知故意写错三处，让它自己改对。
 

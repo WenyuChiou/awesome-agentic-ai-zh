@@ -1116,9 +1116,9 @@ pages:
       en: stages/04-agent-frameworks.en.md
       zh-Hans: stages/04-agent-frameworks.zh-Hans.md
     max_visible_chars:
-      zh-TW: 8300
-      en: 13950
-      zh-Hans: 8350
+      zh-TW: 8400
+      en: 14100
+      zh-Hans: 8450
     max_open_details: 0
     required_details_count: 4
     parity:

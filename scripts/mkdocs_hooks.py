@@ -1269,7 +1269,8 @@ _NOTE_MARK = re.compile(
 # ---- Sections that open on demand -------------------------------------------------
 # A lesson used to show 10 to 30 phone screens at once. The site now shows the opening,
 # the first section, and one line for each later title. Readers open what they need.
-# The chapters that all tracks share also show their core terms and exercises.
+# The chapters that all tracks share also show their core terms and exercises. In C1–C4 only the extra
+# exercises are closed, and the second and third main exercise show their titles.
 # This runs after the search plugin has read the page, so results still name a section.
 _FOLD_LABELS = {
     "zh-TW": ("展開全部段落", "收合全部段落"),
@@ -1294,6 +1295,9 @@ _FOUNDATION_PAGE = re.compile(r"stages/(?:00-foundations|01-llm-basics|02-prompt
 _FOUNDATION_HEADING = re.compile(
     r"接下[來来]走哪一[條条]|Which track is next|核心名?[詞词]|[動动]手[練练][習习]|\bcore terms\b|\bhands-on exercises\b|^practice:", re.I
 )
+# C1–C4 build one assistant. Only their extra exercises are optional, so only those stay closed.
+_TRIP_PAGE = re.compile(r"stages/(?:03-tool-use-and-hello-agent|04-agent-frameworks|06-memory-rag|07-multi-agent-production)\.")
+_EXTRA_EXERCISES = "🔎"
 # Policies and other one-minute pages stay whole.
 _FOLD_MIN_BLOCKS = 32
 # An old anchor on its own line makes a paragraph that shows nothing, so it does not count.
@@ -1430,7 +1434,9 @@ def _everyone_needs(title: str, *, foundation: bool) -> bool:
     return bool(_EXIT_HEADING.search(text) or (foundation and _FOUNDATION_HEADING.search(text)))
 
 
-def fold_sections(content: str, *, locale: str, foundation: bool = False, continuous: bool = False) -> str:
+def fold_sections(
+    content: str, *, locale: str, foundation: bool = False, continuous: bool = False, trip: bool = False
+) -> str:
     """Keep a continuous lesson open while retaining navigation and author-supplied details."""
     head, landing, page = content.partition(_LANDING)
     if landing:
@@ -1463,7 +1469,7 @@ def fold_sections(content: str, *, locale: str, foundation: bool = False, contin
             guide_intro = False
         opened = (
             readable or guide_intro or index == 0 or bool(_SAFETY_HEADING.search(title)) or _holds_little(body)
-            or _everyone_needs(title, foundation=foundation)
+            or _everyone_needs(title, foundation=foundation) or (trip and _EXTRA_EXERCISES not in title)
         )
         folds.append(_folded(
             title, body if readable else _fold_steps(body), level=2, opened=opened, hinted=bool(landing),
@@ -1480,6 +1486,7 @@ def on_page_context(context, *, page, config, nav):
         try:
             page.content = fold_sections(
                 page.content, locale=_locale_for_page(src, page.url), foundation=bool(_FOUNDATION_PAGE.match(src)),
+                trip=bool(_TRIP_PAGE.match(src)),
                 # A1–A4 follow one email. Folding A3's subheadings hides the reusable instructions.
                 continuous=_strip_locale_suffix(src)[0] == "branches/for-everyday-users",
             )

@@ -45,4 +45,4 @@ if __name__ == "__main__":
         run(app)
         run(app, reply=input("(In this demo, just answer here. No file is kept.) Send it? (y/n) ").strip().lower())
         db.close()
-        print("(End of the demo. Its outbox.txt is deleted too)")
+        print("(End of the demo. It keeps no outbox.txt)")

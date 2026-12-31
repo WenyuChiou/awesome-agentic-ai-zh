@@ -158,7 +158,7 @@ cp -r ../C2/notices .
 
 新增 `my_plan.py`。每做完一步，就跑一次 `python my_plan.py`。
 
-這次用不到 `my_agent.py`，記偏好也先放著。步驟先列好了，就不用讓模型邊做邊挑工具。兩支都留著：想到什麼問什麼，用 `my_agent.py`；步驟固定、最後要送出東西，用這一支。
+這次用不到 `my_agent.py`，記偏好也先放著。步驟先列好了，就不用讓模型邊做邊挑工具。兩支程式都留著：想到什麼問什麼，用 `my_agent.py`；步驟固定、最後要送出東西，用這一支。
 
 **① 只請模型列步驟。**
 
@@ -270,7 +270,7 @@ def send(draft):
 
 練習 2 有個麻煩。它問「要送出嗎？」時，你把視窗關掉，剛才查的、寫的就全沒了。
 
-自己存進度當然可以，只是每換一個流程就要重寫。**框架**把這些做好了。這裡用 LangGraph，它是免費的，用的人也多。
+自己存進度當然可以，只是每換一個流程就要重寫。**框架**把這些做好了。這裡用 LangGraph，免費，用的人也多。
 
 新增 `my_graph.py`。
 
@@ -326,11 +326,12 @@ app.invoke({"notes": []})
 ```
 
 - **`State`**　寫好要記住哪三樣東西。
-- **每個 `_node`**　讀現在的狀態，做一件事，再交回改過的。
+- **每個 `_node`**　讀現在的狀態，做一件事，再把改過的交回去。
 - **`add_edge`**　做完這格，固定去下一格。
 - **`add_conditional_edges`**　先問 `where_next`。還有步驟就再做一步，做完了才寫草稿。
+- **`compile()` 和 `invoke(…)`**　把流程圖變成能跑的程式，再從頭跑一次。這時還沒查到東西，所以 `notes` 是空的。
 
-跑 `python my_graph.py`。畫面跟練習 2 一樣，只是還不會問你。
+跑 `python my_graph.py`。會看到計畫、每一步和草稿，還不會問你。
 
 **② 加上存檔，也讓它停下來問你。** 刪掉最後三行，從 `graph.add_edge("write", END)` 開始，換成這一段。
 
@@ -343,7 +344,7 @@ from langgraph.types import Command, interrupt
 
 
 def approve_node(state):
-    if interrupt("要送出嗎？") == "y":
+    if interrupt("要送出嗎？").lower() == "y":
         send(state["draft"])
         print("送出了，存在 outbox.txt")
     else:
@@ -362,7 +363,7 @@ if len(sys.argv) > 1:
     if app.get_state(trip).next == ("approve",):
         app.invoke(Command(resume=sys.argv[1]), trip)
     else:
-        print("沒有草稿在等你")
+        print("沒有草稿在等你。先執行 python my_graph.py")
 else:
     app.invoke({"notes": []}, trip)
     print("停在這裡等你")
@@ -391,7 +392,7 @@ python my_graph.py y
 
 **框架省下什麼？** 你寫的 `make_plan`、`do`、`write` 一行都沒改。它幫你管的是順序、進度和暫停。只有三步、當場就回答，練習 2 的寫法就很夠用。
 
-寫好的版本在 `starter.py`。計畫是空的，它就不寫草稿。
+寫好的版本在 `starter.py`。它多一道檢查：計畫是空的，就不寫草稿。
 
 <details markdown="1">
 <summary>跟寫的不一樣？先看這幾種</summary>
@@ -400,7 +401,7 @@ python my_graph.py y
 - **`No module named 'langgraph'`**　`.venv` 還沒啟用，或還沒裝套件。
 - **cmd 說不認得 `cp`**　改用檔案總管複製。
 - **計畫是空的 `[]`**　模型沒照格式寫。確認 `PLANNER` 裡用的是全形冒號「：」。
-- **草稿寫的理由怪怪的**　小模型常這樣。先看「查到」有沒有錯，再看草稿。
+- **草稿寫的理由怪怪的**　小模型常這樣。先跑 `python my_plan.py`，看「查到」有沒有錯，再看草稿。
 - **`Expected node …` 或 `KeyError: 'draft'`**　節點交回的名字，要跟 `State` 裡寫的一樣。
 - **`IndentationError`**　練習 2 的 ④，前面的空格要一起複製。
 - **想從頭來過**　直接刪掉 `my_progress.db` 和 `outbox.txt`。

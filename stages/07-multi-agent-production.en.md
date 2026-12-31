@@ -32,7 +32,7 @@ So first, **write a test with six questions** and rerun it after every change.
 5/6 passed
 ```
 
-Then **keep a record**, so you can find the step that went wrong. Last, make sure that **a power cut and a rerun never send a message twice**. Nothing goes online yet. First you make sure it is ready to hand over. You can [start right away](#stage7-practice).
+Then **keep a record**, so you can find the step that went wrong. Last, make sure that **a power cut and a rerun never send a message twice**. Nothing goes online yet. First make sure it is steady enough for other people to use. You can [start right away](#stage7-practice).
 
 <a id="-what-this-stop-does-start-here"></a>
 
