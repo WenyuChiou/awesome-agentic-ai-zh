@@ -560,7 +560,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 **教什么**：通过 MCP 为 coding agent 提供跨会话记忆。采三步渐进召回（`search`、`timeline`、`get_observations`）与项目隔离。安装见[官方文档](https://docs.claude-mem.ai/)。
 **适合谁**：在长周期项目使用 Claude Code 或其他 MCP 客户端、想保留决策的开发者。
-**备注**：会话观察与 `save_memory` 笔记会存于 `~/.claude-mem/` SQLite。`cmem.ai` 云端同步为可选。移除请跑 `npx claude-mem uninstall` 并删该目录。有开同步请另于 `cmem.ai` 清除。
+**备注**：会话观察与 `save_memory` 笔记会存于 `~/.claude-mem/` SQLite。`cmem.ai` 云端同步为可选。移除请跑 `npx claude-mem uninstall` 并删该目录。有开同步请另于 `cmem.ai` 清除。默认会[回传使用统计](https://docs.claude-mem.ai/telemetry)并[自动更新](https://docs.claude-mem.ai/auto-update)，两者都可以关掉。
 
 </details>
 

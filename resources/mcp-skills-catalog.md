@@ -560,7 +560,7 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 **教什麼**：透過 MCP 為 coding agent 提供跨工作階段記憶。採三步漸進召回（`search`、`timeline`、`get_observations`）與專案隔離。安裝見[官方文件](https://docs.claude-mem.ai/)。
 **適合誰**：在長週期專案使用 Claude Code 或其他 MCP 客戶端、想保留決策的開發者。
-**備註**：工作階段觀察與 `save_memory` 筆記會存於 `~/.claude-mem/` SQLite。`cmem.ai` 雲端同步為選用。移除請跑 `npx claude-mem uninstall` 並刪該目錄。有開同步請另於 `cmem.ai` 清除。
+**備註**：工作階段觀察與 `save_memory` 筆記會存於 `~/.claude-mem/` SQLite。`cmem.ai` 雲端同步為選用。移除請跑 `npx claude-mem uninstall` 並刪該目錄。有開同步請另於 `cmem.ai` 清除。預設會[回傳使用統計](https://docs.claude-mem.ai/telemetry)並[自動更新](https://docs.claude-mem.ai/auto-update)，兩者都可以關掉。
 
 </details>
 
