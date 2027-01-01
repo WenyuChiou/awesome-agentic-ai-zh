@@ -7,8 +7,8 @@
 
 ## Current automated inventory
 
-On 2026-12-24, the repository contained 89 `scripts/test_*.py` modules and
-`python -m pytest scripts --collect-only -q` collected 2,688 tests. This is a dated
+On 2026-12-30, the repository contained 94 `scripts/test_*.py` modules and
+`python -m pytest scripts --collect-only -q` collected 2,912 tests. This is a dated
 inventory, not a permanent badge. The required PR gate and a fresh collection run are
 the source of truth after any later change; historical exercise counts below must not
 be quoted as the current whole-repository total.
@@ -200,29 +200,36 @@ The 2026-08-31 coherence layer adds `scripts/test_walkthrough_coherence.py`. It 
 
 ## 🔵 Tracks A and B — current coverage
 
-### Track A — four stops on one page
+### Track A — one week, four stops
 
-`branches/for-everyday-users*` is the whole of Track A. One dinner invitation runs through A1 (hand over
-a task), A2 (connections and permissions), A3 (make a Skill), and A4 (build a workflow). Every exercise
-uses fictional text and works on a phone. `scripts/test_role_paths.py` checks the four anchors, the
-prompts, the settings table for six assistants, and the rule that the real-calendar step stays optional
-and read-only.
+`tracks/personal/A1*` to `A4*` are the four stops, and `branches/for-everyday-users*` is the way in. The
+same week of messages runs through all four: sort them into a list (A1), check the calendar (A2), save the
+method as a Skill (A3), and run it every Sunday (A4). Every exercise uses fictional text, works on a phone,
+and has a paste-only version for readers without connectors, Skills or schedules.
+`scripts/test_role_paths.py` checks the four stops, the prompts, the settings table for six assistants on
+`resources/personal-assistant-reference*`, and the rule that connecting a calendar stays optional and
+read-only.
 
-### Track B — five stops, no `examples/track-b/` answer key by design
+### Track B — one dinner page, five checkpoints
 
-| Stop | File | Exercises |
+| Stop | File | Exercise |
 |---|---|---|
-| B1 | `tracks/cli/A1-cli-intro.md` | Read a folder without changing it, change one line, undo it |
-| B2 | `tracks/cli/code-and-test.md` | Commit first, read a failing test, ask why, let the agent fix it, check four things, undo |
-| B3 | `tracks/cli/A2-cli-workflow.md` | Save a rules file, turn a check into a Skill, try the same steps with another agent |
-| B4 | `stages/05-claude-code-ecosystem.md` | Connect a read-only recipe folder, ask five questions before connecting, choose the right extension |
-| Shared by B and C | `stages/harness-and-loop.md` | Set boundaries, adjust the harness, run a loop that stops after three tries |
-| Shared by B and C | `stages/review-and-trim.md` | Ask a second assistant to find a planted mistake; keep, shorten or delete nine old rules |
-| B5 | `tracks/cli/A3-cli-production.md` | Put the project on GitHub, run tests on every change, plan, hand over, review the PR, decide on the merge, keep a receipt |
+| B1 | `tracks/cli/A1-cli-intro.md` | Let the assistant ask questions, save `plan.txt`, make a draft page, count the replies by hand, and note what is missing. |
+| B2 | `tracks/cli/A2-cli-workflow.md` | Save rules, change one thing at a time with a copy to go back to, and turn the checks into a Skill. |
+| B3 | `stages/05-claude-code-ecosystem.md` | Import ten made-up replies, let a read-only connector read a sheet, spot a planted instruction, and choose between rules, Skill and tools. |
+| B4 | `tracks/cli/code-and-test.md` | Write the steps into `flow.md`, run three reply files, ask a second helper, and stop before sending. |
+| Shared by B and C | `stages/harness-and-loop.md` | Set a boundary, add `check.py` as an automatic check, and loop with a limit. |
+| Shared by B and C | `stages/review-and-trim.md` | Ask a second assistant to find mistakes, and shorten the rules. |
+| B5 | `tracks/cli/A3-cli-production.md` | Turn six tricky cases into tests, loop until they pass, and let a friend use the page. |
 
-All five use the small shopping-list project in `examples/shopping-list/`, which readers download as a ZIP.
-Its tests are run by `scripts/test_shopping_list.py`. The lessons name no single vendor as the
-default: B1 lists several coding agents, and the settings for each stay in one table.
+`scripts/test_dinner.py` runs the check program from each language's kit against right and wrong notices, and
+compares the copyable text in the lessons with the kit. `scripts/build-dinner.py --check` compares the pages and
+the three ZIP files with `examples/dinner/src/`.
+Three pages are optional: the expense tracker (`examples/ledger/`), the shopping list with Git and Python
+(`tracks/cli/shopping-list-lab.md`), and GitHub (`tracks/cli/github-lab.md`). `scripts/test_ledger.py` and
+`scripts/test_shopping_list.py` check their kits. Run `python scripts/smoke-ledger.py` with Playwright and
+Chromium to exercise the ledger pages at five widths.
+B1 lists several coding agents. Readers only need one.
 
 **What is not tested:** no check runs a real coding agent, pushes to GitHub, or opens a PR. Whether each
 agent follows the prompts still needs a person to try it.
@@ -230,24 +237,45 @@ agent follows the prompts still needs a person to try it.
 **Core reference**: [`resources/cli-agents-guide.md`](../resources/cli-agents-guide.md) — CLI identity,
 provider, sign-in, and safety reference; the full comparison is collapsed by default.
 
-### C1 and C3 (files `03` and `04`) — Agent Loop to Workflow Graph bridge covered
+### C1–C4 (files `03`, `06`, `04`, `07`) — one trip assistant
 
-C1 is the first **Agent Loop** chapter. Its three localized titles, opening definition, and visible core terms use the exact sequence `model → tool call → execute → tool result → model`. Three required readings, all six exercise outcomes and first actions, and the complete 21-row rated resource map remain visible. Thirteen closed disclosures hold setup, budget, long code, provider-specific detail, troubleshooting, and optional depth.
+All four stations build the same weekend trip assistant. The kit is `examples/trip/C1`–`C4`, with a separate
+copy for English (`examples/trip/en`) and Simplified Chinese (`examples/trip/zh-Hans`). Each page has three
+exercises: run the finished version, write it from an empty file, then add a safeguard or a framework.
 
-C3 is titled “Arrange the workflow” and teaches **Workflow Graphs** before **Agent Frameworks**; it is not renamed to Graph Engineering. A five-row visible bridge separates Agent Loop, Agent Framework, Workflow Graph, Loop Engineering, and Production orchestration. The contract treats a framework as a toolbox, a Workflow Graph as the node／edge／branch／state map built with those tools, and Production orchestration as the C4 work that makes the route observable, recoverable, and safe to operate. Graph Engineering remains an emerging alternate label rather than a cross-vendor standard. The contract also rejects the old implication that an Agent framework requires multiple Agents. Four required-reading steps with five official links, five exercise entries, and the complete 18-row rated project map remain visible; six disclosures hold setup and secondary detail.
+| Area | What the tests cover |
+|---|---|
+| The kit | `scripts/test_trip_examples.py` runs every `test.py` and `test_anthropic.py` in all three languages, checks that the three copies are the same program, and checks that each test question points at a real notice |
+| Code on the pages | `scripts/test_stage03_snippets.py` parses every Python block in C1–C4 and the shared page. It also builds `my_agent.py` from the C1 page and runs it with a fake model: a bad request is refused, and it stops after five questions |
+| Files carried forward | `scripts/test_copyable_commands.py` runs the printed `cp` commands in a temporary folder, for readers who kept their files and for readers who did not |
+| Shared page, Track C part | `scripts/test_shopping_list.py` runs the `my_loop.py` printed on the page with a fake `my_plan.py`: one draft without the time, one with it, then it stops. With one try it gives up |
+| Page structure | `scripts/test_stage04_content.py` (C1 and C3), `scripts/test_stage06_content.py` (C2), and `scripts/test_stage07_content.py` (C4 and the look-up page) check titles, core terms, required readings, exercises, resource tables, old anchors, and the approval step |
+| Names in menus and checklists | `scripts/test_site_route_coherence.py` keeps the station names the same in README, index, PROGRESS, the examples overview, the example folders, and both menus |
 
-`scripts/test_stage04_content.py` locks the three localized H1s, the exact visible loop sequence in both stages, the five-row bridge, old and new framework-heading anchors, Agent-framework boundary, required-reading URLs, 21／18 resource counts and ratings, mdBook summary labels, and the localized Stage 3／4 return labels in the directly affected example READMEs. `scripts/test_agent_engineering_route.py` locks the C1 → C3 → C4 terminology route. `scripts/test_site_route_coherence.py` additionally locks the same localized titles in README, index, PROGRESS, the examples overview and the example folders, and scans non-historical Markdown for legacy full-title strings. `scripts/check-reader-ux.py` requires exactly `13／6` closed disclosures, zero default-open disclosures, the visible resource minimums, and the localized section order. These title changes do not alter executable behavior, filenames, or legacy anchors.
+Core terms are a table on GitHub and a list on the site. `scripts/test_reader_layout.py` checks both.
 
-### B4 (file `05`) and the part shared by B and C
+**What is not tested:** no check calls a live model, so answer quality is not claimed. The maintainers ran each
+local exercise with `qwen2.5:3b` in all three languages before writing down its output. The cloud versions were
+checked only with fake replies. C3 needs LangGraph. `pr-gate.yml` installs a pinned version, so the
+kit and the `my_graph.py` printed on the C3 page must pass before a merge. The `trip-practice` job in `lint.yml`
+runs the same tests with the versions a reader would get that day. Other jobs do not have it and skip them.
 
-B4 has three exercises about connecting a tool, then a clearly marked “look it up when you need it” section
-with the eight references (5.1–5.8). All 36 rated learning resources stay visible. Thirteen disclosures hold
+`resources/agent-build-reference*` holds what the four pages used to carry: framework and coordination choices,
+hosted services, the full release checklist, Eval Case fields, how to read leaderboards, and terms that are easy to
+mix up. The four pages link to it.
+
+`scripts/test_agent_engineering_route.py` locks C1 as the Agent Loop entry, C3 as the Workflow Graph／Agent Framework entry, and C4 as the Agent Production Engineering chapter that integrates Harness, Loop, Graph, and Eval. It also locks the glossary boundary: Loop Engineering can happen in one long run or across sessions, Graph means an execution／workflow graph rather than GraphRAG, and the responsibility names are not misrepresented as one formal cross-vendor standard. The glossary must keep the course order separate from the overlapping responsibilities and must not fall back to either the old Harness-only or Loop／Graph-only Stage 7 label.
+
+### B3 (file `05`) and the part shared by B and C
+
+B3 adds three optional exercises about connecting a tool, then a clearly marked “look it up when you need it” section
+with the eight references (5.1–5.8). All 36 rated learning resources stay visible. Expandable sections hold
 syntax, optional depth, and troubleshooting. The Hook example moved to `stages/harness-and-loop*`, where it is
 optional and follows a Git check that works with any agent.
 
 | Area | Current evidence |
 |---|---|
-| B4 exercises | Read-only, confined recipe folder with an explicit inside/outside success condition; five questions before connecting; a table for choosing an extension |
+| B3 exercises | Read A.csv and B.csv in `demo/inbox` and check that `demo/private.txt` is denied. Review five questions before connecting. Choose an extension by task. |
 | 5.1–5.8 references | `CLAUDE.md`, MCP, Skills, Plugins, Subagents, Worktree, Agent loop, and Agent SDK, with current official links |
 | 5.3 Skills | [`examples/stage-5/tool-calling-tutor/`](../examples/stage-5/tool-calling-tutor/); the example keeps its own 05B hardening layer |
 | Commit check (shared page) | A two-line Git `pre-commit` file runs the tests; the reader breaks the program on purpose to see the commit refused |
@@ -258,27 +286,13 @@ optional and follows a Git check that works with any agent.
 
 The 05B layer validates the `tool-calling-tutor` frontmatter, installed and repository-relative links, translations, eval contract, model／SDK wording, and offline behavior. It stays separate from 05A so the reader rewrite and executable-example migration can be reviewed and rolled back independently.
 
-### C2 (file `06`) — reader path and executable hardening covered in separate layers
-
-Stage 6 (`stages/06-memory-rag.md`) now keeps seven core terms, four required readings, five cumulative exercise outcomes, the first copyable PowerShell action, one RAG + Memory mini-project, the 18-row rated resource table, and the Stage 7 check visible. Time, setup, advanced RAG patterns, memory taxonomy, chunking, reflection, and evaluation depth stay closed by default.
-
-`scripts/test_stage06_content.py` locks the three locales to the same freshness marker, concepts, five exercise headings, 109 legacy heading aliases, four visible required-reading URLs, 18 visible resource URLs and ratings, five accessible rowgroups (`4／5／4／3／2`), distinct `1672×941` localized images, current project owners/statuses, the honest temporary-storage boundary in Exercise 5, and the absence of stale or mixed-language text. `scripts/check-reader-ux.py` excludes empty compatibility anchors because they render no reader-visible text, measures the first-view path at `7,482／11,546／7,530` non-whitespace characters, permits only 50 characters of growth per locale, and blocks any attempt to hide the four readings or 18 rated resources in a disclosure.
+### C2 (file `06`) — optional exercises and the two deeper pages
 
 `scripts/test_stage06_rag_pipeline.py` separately locks the detailed closed-disclosure diagram: three distinct high-resolution locale images, exact locale references, two-lane wording, optional-step language, vector-database-independent retrieval, 2-step／Agentic／Hybrid RAG distinctions, current Qdrant／Weaviate URLs, and Microsoft GraphRAG's maintenance-mode caveat. The diagram's arrow geometry and localized glyphs still require visual inspection; the prompt log records the corrected retrieve landing point and the Simplified-Chinese cleanup.
 
 `scripts/test_stage06_examples.py` locks the five example folders after their separate hardening layer: model-backed folders preserve Ollama／Anthropic paths, Chroma collections are isolated, `overlap >= chunk_size` is rejected, long-term memory uses disk persistence, and the teaching tests run offline against behavior rather than live model quality. A cross-process check proves saved memory survives a fresh Python process. Live end-to-end answer quality remains unverified and must not be inferred from these offline checks.
 
-### C4 (file `07`) — reader path and executable hardening covered in separate stacked layers
-
-The synchronized Stage 7 title is **Agent Production Engineering: Testable, Observable, Stoppable, and Recoverable** (with localized equivalents). It is the learning map's umbrella for production responsibilities, not a claim that every vendor uses one formal standard name. Nineteen terms remain visible in one grouped table and follow the teaching order: Agent Harness, Agent Loop, Workflow Graph, Orchestration, Multi-Agent, Handoff, Evaluation／Eval, Outcome, Trajectory, Grader, Evaluation Harness, Trace, Observability, Guardrail, Human Approval, Checkpoint, Resume, Recovery, and Idempotency.
-
-Stage 7 (`stages/07-multi-agent-production.md`) keeps the single-Agent／Multi-Agent decision, 19 bold core terms in a visible `6／7／6` grouped table, six required readings, a visible Harness／Loop／Graph／Eval relationship diagram, the eight-part Harness checklist, separate Harness, Loop, Graph, Eval, Observability, and Approval／Recovery sections, the OpenRouter／Pi／OpenCode／Orca／QM role split, four core exercises in Eval → Observability → Approval／Recovery → Deploy order, two visible advanced-option entrances, the research-assistant-with-receipt mini-project, benchmark-reading discipline, the 21-row rated resource map, and self-check visible. It uses one three-source research-helper story throughout, distinguishes a program loop, an Agent Loop, and Loop Engineering, and says that Eval can affect the Loop, Graph, and Harness without becoming only one Graph node or making `Harness + Eval` equal a Loop. Seven closed disclosures hold setup, further reading, recovery／cost details, Graph／Multi-Agent depth, full exercise steps, and benchmark links. Required reading, the project, rated resources, core terms, and completion checks stay visible.
-
-`scripts/test_stage07_content.py` locks the three locales to the same 19 production terms in one accessible `6／7／6` table, including Grader before Evaluation Harness and no duplicated bold bullet glossary; it also locks the full Eval Case fields, Outcome → Eval Case → Eval Suite → Reviewed Eval Set → Golden／Reference label order, three Loop scopes, the four Harness／Loop／Graph／Eval responsibilities, six visible required-reading URLs, 21 resource URLs, four accessible resource rowgroups (`4／6／6／5`), 21 editorial ratings, seven closed disclosures, six real example directories, the four ordered core commands, two optional entrances without mainline commands, the matching Docker entry sentence, quiet `2026-09-13 UTC` verification date, current canonical project owners, and the absence of frozen SOTA scores, stale redirects, GitHub star counts, old “project teaching term” labels, or empty-quote artifacts. It verifies six distinct `1672×941` localized PNGs across the relationship and Eval Case triplets; the built-in generator does not expose a selectable model ID, so the provenance record does not claim an exact engine. English diagrams and prose must not contain untranslated CJK.
-
-`scripts/test_agent_engineering_route.py` locks C1 as the Agent Loop entry, C3 as the Workflow Graph／Agent Framework entry, and C4 as the Agent Production Engineering chapter that integrates Harness, Loop, Graph, and Eval. It also locks the glossary boundary: Loop Engineering can happen in one long run or across sessions, Graph means an execution／workflow graph rather than GraphRAG, and the responsibility names are not misrepresented as one formal cross-vendor standard. The glossary must keep the course order separate from the overlapping responsibilities and must not fall back to either the old Harness-only or Loop／Graph-only Stage 7 label.
-
-`scripts/check-reader-ux.py` ratchets each locale's visible mainline with a narrow measured ceiling, requires at least six visible required-reading links plus 21 visible resource links and ratings, and locks all 19 core-term definitions before Core Exercise 1. `scripts/check-image-locale.py` ensures the English and Simplified Chinese pages use their own bright image variants. The localized relationship diagrams show Harness as the work environment, Loop as the repeat-and-check rhythm, Graph as the branching route, and Eval using a Grader to check Outcome and Trajectory across the system without implying a product-generation sequence. The localized Eval Case diagrams show input as one field inside a complete case rather than the whole Golden／Reference Set.
+### C4 (file `07`) — optional exercises
 
 The example-hardening layer keeps six folders separate and uses `scripts/test_stage07_examples.py`. It locks 18 trilingual READMEs, each model-backed folder's rated `hello-agents` route to chapter-length material, five current-major requirements files, `qwen3.5:4b`, the pinned `claude-haiku-4-5-20251001` ID, PowerShell-first isolated setup, closed disclosures, ordered URL／price parity, and the absence of old fixed cost／latency／cache claims. The sixth folder is a no-model safe-execution exercise with checkpoint, approval, ledger reconciliation, recovery, and fail-closed tests. The shared examples guide and three setup guides separately keep `qwen2.5:3b`／`llama3.2:3b` for Stage 3–6 function-calling exercises and `qwen3.5:4b` for Stage 7 production mechanics, so “Stage 3+” cannot silently choose two defaults or preserve `$0/run` wording outside the example folders.
 
@@ -302,8 +316,8 @@ terminology, Track A／B depth, security cases, and future interfaces. The four 
 cards are alternatives chosen by task need; the test rejects wording that turns them into a ladder.
 
 `scripts/test_stage08_content.py` locks the three locales to the same eight terms, nine closed
-disclosures, 22 visible resource URL/rating pairs, scoped content-check dates, the Cortex typed-MCP
-description and gRPC schema-only limitation, five accessible rowgroups (`5／6／4／5／2`), one matching
+disclosures, 21 visible resource URL/rating pairs, scoped content-check dates, the Cortex typed-MCP
+description and gRPC schema-only limitation, five accessible rowgroups (`5／5／4／5／2`), one matching
 freshness marker, all legacy H2／H3 anchors, safe `example.com` exercises, current tool and license
 facts, and identical official-source order. It rejects the old Computer Use preview contract,
 unsupported model rankings, volatile GitHub stars, fixed line/startup claims, blanket Gemini
@@ -325,13 +339,14 @@ the 90-day fact pack for Computer Use, Browser Use, sandboxes, availability, ben
 
 ### Role paths — progressive entry, current identities, and safe first tasks
 
-All five enrolled role paths keep the next safe action visible before optional detail. The researcher
+All six enrolled role paths keep the next safe action visible before optional detail. The researcher
 path starts with a public-paper citation check. The developer path starts with a one-sentence README
 edit, then a copyable `read-only plan → small change → diff → test → human approval → rollback` exercise
-that explicitly withholds push, merge, and deploy authority. The teacher path starts with a 15-minute
-shadow experiment, the knowledge-worker path with a fictional meeting-to-action table, and the
-everyday-user page is Track A itself. The other four pages end with a short table that points to
-Track A, B or C.
+that explicitly withholds push, merge, and deploy authority. The student path starts with explaining
+one school topic before asking for hints, then checks the notes against a textbook. The teacher path
+starts with a 15-minute shadow experiment, the knowledge-worker path with a fictional
+meeting-to-action table, and the everyday-user page is Track A itself. The other pages end with next
+steps on Track A, B or C.
 
 The current structural contract is:
 
@@ -339,13 +354,14 @@ The current structural contract is:
 |---|---:|---:|---:|---|
 | Researcher | 8 | 4 | 15 | `3／4／5／2／1` |
 | Developer | 8 | 3 | 14 | `5／6／2／1` |
+| Student | 6 | 2 | 6 | `2／2／2` |
 | Teacher | 8 | 5 | 12 | `3／3／3／3` |
 | Knowledge worker | 9 | 3 | 15 | `4／4／2／3／2` |
 | Everyday user (Track A) | 4 | 6 | 17 | `4／8／4／1` |
 
-`scripts/test_role_paths.py` compares the five role paths and three locales structurally rather than by keyword count.
+`scripts/test_role_paths.py` compares the six role paths and three locales structurally rather than by keyword count.
 It locks each resource row's identity, surface, status, license or service type, safety limitation,
-URL, and rating; the five rowgroup shapes and disclosure counts in the table above; freshness
+URL, and rating; the six rowgroup shapes and disclosure counts in the table above; freshness
 markers; copy-block steps; and semantic legacy-anchor landings. A mutation
 test proves that a row cannot borrow a surface or safety fact from the row above it. It also
 rejects volatile GitHub stars, maintainer self-promotion, fixed line-count safety rules, current use
@@ -361,7 +377,7 @@ starter workflows, and blanket local-privacy claims. Ollama cloud models and LM 
 features must remain distinct from local execution in the setup guide; write actions keep an
 Approval Gate and human confirmation.
 
-This gate covers the researcher, developer, teacher, knowledge-worker, and everyday-user pages
+This gate covers the researcher, developer, student, teacher, knowledge-worker, and everyday-user pages
 enrolled in `scripts/reader-ux-pages.yml`, across all three locales. Package and repository
 identifiers keep their published names. Cookbook, glossary, README, and other site-wide surfaces
 have separate contracts and release layers; passing the role-path gate does not claim those surfaces

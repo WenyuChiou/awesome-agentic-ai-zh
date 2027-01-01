@@ -6,7 +6,7 @@
 
 [回到專題](../../../CAPSTONE.md#track-a-project)
 
-十一點再查一次。把九點的比價表和後來收到的六封信交給助手。它看得出乙家只補了到貨時間嗎？**能用檔案做完兩輪就已經結業**。下面教你怎麼少做幾次重複的事。
+到了十一點，把九點的比價表和後來收到的六封信交給助手。它看得出乙家只補了到貨時間嗎？**用檔案做完兩輪就能結業。** 下週還要比價的話，可以先把這次用過的規則存下來。
 
 ## 先把比價規則存下來
 
@@ -36,9 +36,11 @@
 
 [下載練習包（信件和 Excel）](materials/zh-TW.zip)
 
-用練習包裡的 `reference/round-1.xlsx` 副本和 `batch-2` 試一次。再對照 `reference/round-2.xlsx`，看看週報裡乙家有沒有補上 E18、丙家有沒有補上 E16。歷次報價應該還是三筆。
+把練習包裡的 `reference/round-1.xlsx` 副本和 `batch-2` 交給助手，請它列出修改建議。對照 `reference/round-2.xlsx`，看看週報裡乙家有沒有補上 E18，丙家有沒有補上 E16。
 
-技能只能告訴助手怎麼做。能讀哪些信、能改哪份表，還得看工具和帳號的權限。
+**為什麼歷次報價還是三筆？** 回頭看乙家的兩封信。E10 說「今天可以出貨」，只知道貨何時能寄出。E18 才說「明天下午四點前保證送到，價格不變」。兩封信說的都是 Q28，價格和版本都沒變。比價表只要更新到貨時間和來源，再把查核時間從 09:00 改成 11:00。
+
+能說清楚這個差別，就可以先停在這裡。想讓助手直接讀信或查表，再看下面的串接方式。技能只說明怎麼做，能讀哪些信、能改哪份表，取決於工具和帳號權限。
 
 ## 哪些工具需要連接？
 
@@ -51,7 +53,7 @@
 | 改表 | 手動貼進練習副本<br>**串接時** [Excel Online (Business)](https://learn.microsoft.com/en-us/connectors/excelonlinebusiness/) 只給執行帳號必要的檔案權限。核對[上層資料夾的分享設定](https://support.microsoft.com/en-us/onedrive/sharepoint/manage-sharing-and-permissions-in-onedrive-and-sharepoint) |
 | 查紀錄 | 用 `history.csv` 找 USB32，11 月 3 日每支 87 元<br>**串接時** 先問管理員有沒有唯讀查詢，只看品號、日期、數量、幣別和單價 |
 
-公司已有查詢工具的話，可以用一套共通規則讓助手呼叫它。這套規則叫[**模型上下文協定（Model Context Protocol，MCP）**](https://modelcontextprotocol.io/docs/getting-started/intro)。例如管理員可用 [Microsoft SQL MCP Server](https://learn.microsoft.com/en-us/azure/data-api-builder/mcp/overview) 提供查詢。這份練習不必架資料庫。
+公司已經有查價工具嗎？管理員可以用 [**MCP（Model Context Protocol）**](https://modelcontextprotocol.io/docs/getting-started/intro) 這套共通標準，讓助手向工具查詢。例如用 [Microsoft SQL MCP Server](https://learn.microsoft.com/en-us/azure/data-api-builder/mcp/overview) 查上次成交價。這份練習用 `history.csv` 就夠了。
 
 **先看授權畫面。** 遇到不需要的寄信、刪信或廣泛讀寫權限，先停下來，改用匯出檔。別用真實客戶資料試跑。
 

@@ -1,0 +1,68 @@
+* { box-sizing: border-box }
+:root { font: 16px/1.6 system-ui,sans-serif; color: #263f40; background: #f6f2e9; accent-color: #326960 }
+body { margin: 0; background: radial-gradient(#71482010 1px,transparent 1px) 0 0/15px 15px }
+main { max-width: 960px; margin: auto; padding: 26px clamp(14px,4vw,40px); overflow-wrap: anywhere }
+header,.row,.check,form { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+header { border-bottom:2px solid; gap:14px }
+.book { width:36px; height:42px; border:2px solid; border-radius:3px 7px 7px 3px;
+  background:linear-gradient(90deg,#426963 14%,transparent 14%),linear-gradient(white 54%,#d49267 54% 62%,white 62%);
+  box-shadow:3px 3px 0 #ddbc85; transform:rotate(-8deg) }
+h1 { font: bold clamp(1.5rem,5vw,2.1rem) Georgia,serif; letter-spacing:.02em; margin-block:14px }
+small { margin-left:auto; white-space:nowrap; font-weight:700; letter-spacing:.12em }
+h2,p { margin:0 0 10px }
+h2 { font-size:1.1rem }
+.guide,footer { margin:16px 0; color:#515e56 }
+.spread { display:flex; gap:12px; flex-wrap:wrap }
+.total { flex:1 1 125px; padding:14px 18px; border-radius:12px; background:#dfece4 }
+.total:nth-child(2) { background:#f6e4ce }
+.total:nth-child(3) { background:#e4e8f2 }
+.total h2 { font-size:1rem; font-weight:550; margin:0 }
+strong { font-size:clamp(1.4rem,4vw,2rem); font-variant-numeric:tabular-nums }
+.paper,.block { margin:18px 0; background:#fffefa; border:1px solid #d5d6c9;
+  border-radius:12px; padding:clamp(12px,2vw,22px); box-shadow:0 3px 0 #d5d6c944 }
+form { align-items:end; padding-bottom:20px; border-bottom:2px solid #638d81 }
+label { display:block; max-width:100%; min-width:0; font-size:.94rem; font-weight:600 }
+form label { flex:1 1 125px }
+button,input,select { display:block; font:inherit; color:inherit; border-radius:8px; border:1px solid #bac7c2;
+  background:white; padding:6px 10px; min-height:44px; max-width:100% }
+form input,select { width:100%; min-width:0 }
+.check { display:flex; min-height:44px; gap:6px; align-items:center }
+input[type=checkbox] { width:20px; min-height:22px; margin:0 }
+input[type=file] { padding:8px; margin-block:6px }
+button { cursor:pointer; background:#30655e; color:white; border-color:#30655e; font-weight:600 }
+button:hover { filter:brightness(.94) }
+.row { padding:10px 0; gap:8px; font-variant-numeric:tabular-nums }
+.row + .row { border-top:1px dashed #cad2ca }
+.row button,#cancel { background:transparent; color:#255f55; border-color:#b1cbc1 }
+.row button:last-child { color:#8a4632; border-color:#d8b8ae }
+.row span { flex:1 1 125px }
+.row b { min-width:4em; text-align:right }
+.row time { color:#626f6a; min-width:108px }
+#chart div { border-left:4px solid #ba714d; background:linear-gradient(to right,#f8e2cc var(--length),transparent 0); padding:6px; margin:8px 0 }
+#months { width:auto; margin-bottom:12px }
+#preview,#review { margin-top:10px }
+[hidden] { display:none }
+@media(max-width:620px) {
+  main { padding-block:8px }
+  .row time { width:100%; font-size:.9rem }
+  .row span { flex-basis:60% }
+  .row button { flex:1 1 38% }
+  .spread { gap:6px }
+  .total { padding:10px; flex-basis:110px }
+  .total:first-child { flex-basis:100% }
+  .total h2 { font-size:.88rem }
+}
+#chart div:nth-child(even) { border-color:#547c72; background:linear-gradient(to right,#dfece4 var(--length),transparent 0) }
+#months { font-weight:600 }
+#comparison { font-weight:700; font-size:1.18em }
+#entry button:first-of-type { min-width:68px }
+.pick { display:inline-block; position:relative; overflow:hidden; vertical-align:middle; padding:9px 16px;
+  border-radius:8px; background:#e1ebe4; color:#25524f; min-height:44px; font-weight:650; margin:4px 0 }
+.pick input { position:absolute; inset:0; width:100%; margin:0; opacity:0; cursor:pointer }
+.pick:focus-within { outline:3px solid #ac552b; outline-offset:2px }
+
+.claimSheet { border-top:1px solid #d5d6c9; margin-top:14px; padding-top:14px }
+#claimLines { margin:0 0 12px; padding-left:1.2em; font-variant-numeric:tabular-nums }
+#claimLines:empty { display:none }
+#saveClaim:disabled { background:#e7e8df; color:#4e5753; cursor:default }
+#labWarning { padding:12px; border-left:4px solid #b36a43; background:#f8e8d7 }

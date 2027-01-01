@@ -159,7 +159,7 @@
 - Ollama 也有[云端模型](https://docs.ollama.com/cloud)。只想用本机，依[常见问题](https://docs.ollama.com/faq)设置 `disable_ollama_cloud` 或 `OLLAMA_NO_CLOUD=1`。
 - LM Studio 下载好模型后可以[离线使用](https://lmstudio.ai/docs/app/offline)。哪些功能会连网，看[隐私说明](https://lmstudio.ai/app-privacy)。
 
-这份教材的练习用这三个本地模型：Stage 1–2 用 `gemma4:e4b`，C1–C3 的工具练习用 `qwen2.5:3b`，C4 用 `qwen3.5:4b`。这是教材的默认，不是模型排名。
+这份教材的练习主要用这几个本地模型：Stage 1–2 用 `gemma4:e4b`，C1–C4 用 `qwen2.5:3b`，C2–C4 找资料再加 `qwen3-embedding:0.6b`，C4 的选做练习用 `qwen3.5:4b`。这是教材的默认，不是模型排名。
 
 </details>
 
@@ -228,7 +228,7 @@ uv venv --python 3.12 --seed .venv
 - Windows PowerShell 用 `.\.venv\Scripts\Activate.ps1`
 - Windows 命令提示符（cmd）用 `.venv\Scripts\activate.bat`
 
-如果 PowerShell 不允许运行脚本，请改用命令提示符（cmd）。回到项目最外层，运行上面 cmd 那一行。
+如果 PowerShell 不允许运行脚本，请改用命令提示符（cmd）。回到项目最外层，运行上面 cmd 那一行。cmd 没有 `cp`，练习要复制文件时，用文件资源管理器就好。
 
 在刚才的窗口执行 `python -m pip --version`，确认路径包含 `.venv`，版本显示 `python 3.12`。回到 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md)，用同一个终端做练习。
 
@@ -373,7 +373,7 @@ Claude Code 要付费方案、Console 账号，或官方支持的云端服务才
 
 **Skill（技能包）** 是一个文件夹，写好名称、什么时候用、怎么做，下次就能重复用。它不会帮你拦下危险动作。
 
-第一个动作：建立 `.claude/skills/hello-skill/SKILL.md`。
+先创建 `.claude/skills/hello-skill/SKILL.md`。测试时，分开看两件事。回复有两种语言吗？工具有没有记录这次用到 `hello-skill`？
 
 <details markdown="1">
 <summary>查看可以直接复制的 SKILL.md</summary>
@@ -386,14 +386,18 @@ description: 当用户明确请你打招呼时，用两种语言回复。
 
 当用户请你打招呼时：
 
-1. 用繁体中文说一次 hello。
-2. 用英文说一次 hello。
+1. 先用繁体中文打个招呼。
+2. 再用英语打个招呼。
 3. 不读文件、不联网、不执行其他工具。
 ```
 
-在这个项目打开 `claude`，输入“请打招呼”。看到两种语言，而且没有多做其他动作，就完成了。
+在这个项目里打开 `claude`，输入“请跟我打个招呼”。先看回复是否先用繁体中文、再用英语，并确认没有其他操作。
 
-想多了解，看 [B4 5.3 — Skills](../stages/05-claude-code-ecosystem.zh-Hans.md#53--skillsclaude-code-的行为层-claude-code-生态最关键的一层)，更多示例看 [Cookbook](cookbook.zh-Hans.md)。
+再查这次的使用记录，看看有没有列出 `hello-skill`。如果工具没有显示记录，就只记下回复是否符合预期。光看回答，无法确定助手用了哪个 Skill。
+
+换个说法再试一次，比如“请向新同事打招呼”。
+
+想多了解，看 [B3 5.3 — Skills](coding-agent-reference.zh-Hans.md#53--skillsclaude-code-的行为层-claude-code-生态最关键的一层)，更多示例看 [Cookbook](cookbook.zh-Hans.md)。
 
 </details>
 
@@ -420,8 +424,8 @@ description: 当用户明确请你打招呼时，用两种语言回复。
 |:---|:---|
 | 认识模型、词元和上下文窗口 | [Stage 1 — 认识语言模型](../stages/01-llm-basics.zh-Hans.md) |
 | 直接学怎么写提示词 | [Stage 2 — 提示词设计](../stages/02-prompt-engineering.zh-Hans.md) |
-| 用终端里的助手工作 | [B1 — 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md) |
-| 把工具接给助手，看各家还能做什么 | [B4 — 接工具](../stages/05-claude-code-ecosystem.zh-Hans.md) |
+| 用终端里的助手工作 | [B1 — 想清楚](../tracks/cli/A1-cli-intro.zh-Hans.md) |
+| 把工具接给助手，看各家还能做什么 | [B3 — 接工具](../stages/05-claude-code-ecosystem.zh-Hans.md) |
 | 用自己电脑上的模型 | [Cookbook：本地模型教程](cookbook.zh-Hans.md#6-用自己电脑上的模型改代码) |
 | 还分不清 OpenRouter、Ollama、OpenCode 或 Pi | [术语表：先分清五种工具身份](glossary.zh-Hans.md#-先分清五种工具身份) |
 

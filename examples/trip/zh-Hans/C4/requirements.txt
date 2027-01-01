@@ -1,0 +1,2 @@
+openai>=3.5,<4
+anthropic>=1.1,<2  # Only the cloud versions need this package.

@@ -198,6 +198,8 @@ def test_c1_links_to_an_activated_python_with_pip(locale: str, page: Path) -> No
     stage = ROOT / "stages" / page.name.replace("setup-guide", "03-tool-use-and-hello-agent")
     lesson = _without_details(stage.read_text(encoding="utf-8"))
     entry = lesson[lesson.index("## 🚪") : lesson.index("## 🧩")]
+    # The lesson writes some links as HTML. Read both kinds the same way.
+    entry = re.sub(r'<a href="([^"]+)">(.*?)</a>', r"[\2](\1)", entry)
     assert f"](../resources/{page.name}#install-python)" in entry
     assert f"](../resources/{page.name}#stage-3)" in entry
 

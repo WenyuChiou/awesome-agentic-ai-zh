@@ -16,9 +16,9 @@ PAGES = {
 
 CORE_DEFINITION_LABELS = {
     "zh-TW": (
-        "**Recipe（實作配方）**",
-        "**Skill（操作卡）**",
-        "**MCP Server（工具轉接站）**",
+        "**Recipe（實作範例）**",
+        "**Skill（技能）**",
+        "**MCP Server（MCP 伺服器）**",
         "**Community Integration（社群整合）**",
         "**Model Runtime（模型執行環境）**",
         "**Coding Agent（程式開發助手）**",
@@ -35,9 +35,9 @@ CORE_DEFINITION_LABELS = {
         )
     ),
     "zh-Hans": (
-        "**Recipe（实践配方）**",
-        "**Skill（操作卡）**",
-        "**MCP Server（工具转接站）**",
+        "**Recipe（实战示例）**",
+        "**Skill（技能）**",
+        "**MCP Server（MCP 服务器）**",
         "**Community Integration（社区集成）**",
         "**Model Runtime（模型运行环境）**",
         "**Coding Agent（程序开发助手）**",

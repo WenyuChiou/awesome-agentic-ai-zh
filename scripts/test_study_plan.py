@@ -44,10 +44,13 @@ def test_study_plan_is_readable_without_scripting(suffix, tmp_path):
     # Every step must be available on its own, including the last one.
     topics = re.findall(r"<h2\b[^>]*>.*?</h2>\s*<p>(.*?)</p>\s*<ol>(.*?)</ol>", guide, re.S)
     assert len(topics) == guide.count("<h2") == 4
+    assert re.findall(r'^## <img class="course-symbol" src="[^"]+/([a-z-]+)\.webp"', text, re.M) == [
+        "everyday-users", "reading", "check", "tools", "prompt",
+    ]
     for (example, tasks), slug in zip(topics, (
         "../stages/tools-and-skills",
         "../stages/01-llm-basics",
-        "../branches/for-everyday-users",
+        "../tracks/personal/A2-check-calendar",
         "../stages/03-tool-use-and-hello-agent",
     ), strict=True):
         assert example and tasks.count("<li>") == 3
@@ -62,11 +65,16 @@ def test_study_plan_is_readable_without_scripting(suffix, tmp_path):
         assert sum(2 if east_asian_width(c) in "FW" else 1 for c in line) <= 22, line
     prompt = (" " if suffix == ".en" else "").join(lines)
     # The selected plan may begin at step 2 or 3. Ask for source text only if missing.
-    supplied, absent, missing = {
-        "": ("有計畫就從列出的第一步開始", "沒有計畫才問我", "需要原文卻沒看到時，才請我貼"),
-        ".zh-Hans": ("有计划就从列出的第一步开始", "没有计划才问我", "需要原文却没看到时，才请我贴"),
-        ".en": ("start with the first step listed", "If there's no plan", "only if you need it and I haven't sent it"),
+    supplied, absent, missing, scope = {
+        "": ("從我列的第一步開始", "如果我沒列步驟", "需要原文卻沒收到時，再請我貼上來", "不要替我執行任何操作"),
+        ".zh-Hans": ("从我列的第一步开始", "如果我没列步骤", "需要原文却没收到时，再请我贴上原文", "不要替我执行任何操作"),
+        ".en": ("start with the first one on my list", "Otherwise ask", "only if you need it and I haven’t shared it", "Don’t take any action on my behalf"),
     }[suffix]
+    assert scope in prompt
+    context = {"": "主題、原來的情境", ".zh-Hans": "主题、原来的情境",
+               ".en": "topic, original scenario"}[suffix]
+    assert context in text.split("```")[-1]
+    assert f"../PROGRESS{suffix}.md" in text
     assert prompt.index(supplied) < prompt.index(absent) < prompt.index(missing)
 
 
@@ -96,12 +104,16 @@ def test_resume_links_and_weekly_report_order(suffix):
     assert f"03-tool-use-and-hello-agent{suffix}.md" in build
     assert "#expense-practice" not in build
     shared = home.split("</table>", 1)[1].split("<strong>A1</strong>", 1)[0]
-    assert f"00-foundations{suffix}.md#expense-practice" in shared
+    # The first exercise has one place on each home page: before the three choices.
+    for stem, choices in (("README", "<table"), ("index", 'class="aaz-primary"')):
+        opening, rest = page(stem).split(choices, 1)
+        assert opening.count(f"00-foundations{suffix}.md#expense-practice") == 1
+        assert "#expense-practice" not in rest
     assert f"01-llm-basics{suffix}.md" in shared
     production = page("tracks/cli/A3-cli-production")
     assert f"](../../stages/harness-and-loop{suffix}.md)" in production.split("<details", 1)[0].split("## 🚪", 1)[1]
-    assert f"](A2-cli-workflow{suffix}.md#cli-5)" in production
-    assert "#reminder-practice" in page("branches/for-knowledge-worker")
+    assert f"](A2-cli-workflow{suffix}.md#cli-5)" in page("tracks/cli/github-lab")
+    assert f"](../tracks/personal/A1-read-messages{suffix}.md)" in page("branches/for-knowledge-worker")
     text = page("CAPSTONE")
     assert "E01" in text and "E12" in text
     # Keep the workbook in supplier order even when the recommendation starts with B.
@@ -137,7 +149,18 @@ def test_planner_in_chromium(suffix, tmp_path):
         document.addEventListener("DOMContentLoaded", async () => {
           try {
             const card = document.querySelector(".study-card");
-            const [, start, time] = card.querySelectorAll("select");
+            const [topic, start, time] = card.querySelectorAll("select");
+            for (const [i, heading] of document.querySelectorAll(".study-guide > h2").entries()) {
+              topic.selectedIndex = i;
+              topic.dispatchEvent(new Event("change", {bubbles: true}));
+              const original = heading.querySelector("img");
+              const picture = card.querySelector(".study-result img");
+              if (!original || !picture || picture.src !== original.src || picture.alt !== "") {
+                throw Error("topic picture " + i);
+              }
+            }
+            topic.selectedIndex = 0;
+            topic.dispatchEvent(new Event("change", {bubbles: true}));
             const [today, next] = card.querySelectorAll("button");
             const third = document.querySelector(".study-guide > ol li:nth-child(3)").textContent.trim();
             let copied;
@@ -150,6 +173,7 @@ def test_planner_in_chromium(suffix, tmp_path):
             today.click();
             await Promise.resolve();
             const result = card.querySelector(".study-result");
+            if (copied.includes(".webp") || copied.includes("<img")) throw Error("image in prompt");
             if (result.querySelector("ol").start !== 3 || !copied.includes(third) ||
                 !result.querySelector("strong").textContent.includes("10 ")) throw Error("standalone step");
 

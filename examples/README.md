@@ -10,8 +10,13 @@
 
 在章節裡讀過一個觀念，來這裡動手試一次。先挑一題，從它的 README 開始。只裝這題需要的工具就好。
 
+**走路線 C？** 四站的程式都在 [`trip/`](trip/C1/README.md)，從 C1 開始。
+
+**走路線 B？** 先看[約飯練習包](dinner/README.md)，每一站做好的網頁都能直接打開。想再做一個，還有[開源記帳本](ledger/README.md)。
+
 > **雲端範例相容性**：範例保留 Haiku 4.5 相容性基準。使用雲端前先看該題預算；換新模型不能只改型號。離線測試不代表真實模型品質。
 
+<a id="newer-model"></a>
 <details markdown="1">
 <summary>改用 Haiku 5.5 前要檢查什麼</summary>
 
@@ -80,7 +85,7 @@ python test.py
 </div>
 
 <details markdown="1">
-<summary>展開本機版和雲端版的完整命令、環境與費用提醒</summary>
+<summary>本機版怎麼用 Ollama 跑？</summary>
 
 <a id="path-aollama"></a><a id="本機版ollama"></a>**本機版：Ollama**
 
@@ -93,24 +98,45 @@ python starter.py
 
 本機執行不會產生供應商模型 API 帳單，但仍會使用下載空間、記憶體、電力與時間。檔案、log 和工具權限仍要保護。
 
-<a id="path-banthropic-api"></a><a id="雲端版anthropic-api"></a>**雲端版：Anthropic API**
+</details>
 
-先確認預算。在 PowerShell 提示輸入時再貼上練習用的金鑰，避免寫進指令歷史。
+<a id="cloud-key"></a>
+
+<a id="path-banthropic-api"></a><a id="雲端版anthropic-api"></a>
+
+**雲端版｜怎麼設定 Anthropic API 金鑰？**
+
+程式會用你的 **API 金鑰** 呼叫 Claude，費用會算在你的帳戶上。還沒有金鑰的話，可以參考 [Claude 官方入門指南](https://platform.claude.com/docs/en/get-started)，在 Claude Console 建立一把。
+
+第一次試用前，可以看看還剩多少額度，估算一次要花多少錢。金鑰只在終端機提示時輸入，別貼進程式或提交到 Git。
+
+依你用的終端機選一組。看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
+
+**PowerShell**
 
 ```powershell
-$env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "ANTHROPIC_API_KEY" -AsSecureString)).Password
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+**Bash** 用 Mac 的話，可以先輸入 `bash` 再按 Enter，切換到 Bash。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+設定好就可以回到原來的練習，在同一個視窗執行程式。
+
+金鑰會放在這個終端機的環境變數裡。從這裡啟動的程式可以讀到它。練習結束後，建議關閉這個視窗。
+
+**選做**　如果你還在前面測試工具的資料夾（`01-function-calling`），可以執行下面這行，看看 Claude 怎麼回答。這一步會使用帳戶額度。
+
+```powershell
 python starter_anthropic.py
 ```
 
-macOS／Linux 把第一行換成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`，貼上金鑰再按 Enter。畫面不會顯示你貼的字。
-
-雲端呼叫可能使用額度或產生費用。執行前看當日官方 pricing／usage 頁，設定自己能接受的上限；不要把 key 寫進程式或 commit。
-
-</details>
-
 ## 🧭 依 Stage 找範例
 
-這裡只列實際存在的資料夾；短練習仍會直接放在 Stage 章節中。
+先在表格左欄找你正在讀的章節，再看右欄的資料夾。C1–C4 的主要練習放在 `trip/`。`stage-3/`、`stage-4/`、`stage-6/`、`stage-7/` 是選做練習，沿用早期編號。**做 `stage-4/` 時，每一題都要另建一個 Python 3.11 環境。** 有些短練習直接放在章節裡。
 
 <div align="center" markdown="1">
 
@@ -118,12 +144,13 @@ macOS／Linux 把第一行換成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_
 |:---|:---|:---|
 | [Stage 1](../stages/01-llm-basics.md) | 認識語言模型、處理錯誤 | `stage-1/`：2 個 |
 | [Stage 2](../stages/02-prompt-engineering.md) | 提示詞設計與小型評測迴圈 | `stage-2/`：1 個 |
-| [C1](../stages/03-tool-use-and-hello-agent.md) | **工具使用與第一個 Agent Loop** | `stage-3/`：6 個 |
-| [C3](../stages/04-agent-frameworks.md) | **Workflow Graph 與 Agent 框架** | `stage-4/`：5 個；各用自己的 Python 3.11 環境 |
-| [B4](../stages/05-claude-code-ecosystem.md) | 接工具、Claude Code 零件與 Skill | `stage-5/`：1 個；其餘是章內練習 |
-| [C2](../stages/06-memory-rag.md) | Embedding、RAG 與 Memory | `stage-6/`：5 個 |
-| [C4](../stages/07-multi-agent-production.md) | **Agent Production Engineering** | `stage-7/`：6 個；核心順序是 Eval → Observability → Safe Execution → Deploy |
-| [B1–B5](../tracks/cli/A1-cli-intro.md) | CLI 工作流 | 章內練習，用同一份[買菜清單](shopping-list/shopping-list.zip) |
+| [C1](../stages/03-tool-use-and-hello-agent.md) | **工具與迴圈** | [`trip/C1`](trip/C1/README.md)。選做：`stage-3/`，6 個 |
+| [C3](../stages/04-agent-frameworks.md) | **排流程** | [`trip/C3`](trip/C3/README.md)。選做：`stage-4/`，5 個，各用自己的 Python 3.11 環境 |
+| [B3](../stages/05-claude-code-ecosystem.md) | 接工具、Claude Code 零件與 Skill | `stage-5/`：1 個；其餘是章內練習 |
+| [C2](../stages/06-memory-rag.md) | **查資料、記偏好** | [`trip/C2`](trip/C2/README.md)。選做：`stage-6/`，5 個 |
+| [C4](../stages/07-multi-agent-production.md) | **上線** | [`trip/C4`](trip/C4/README.md)。選做：`stage-7/`，6 個，可以照 Eval → Observability → Safe Execution → Deploy 的順序做 |
+| [B1–B5](../tracks/cli/A1-cli-intro.md) | 用 Coding Agent 做約飯網頁 | [約飯練習包](dinner/README.md)。選做：[離線記帳本](ledger/README.md)、[買菜清單](shopping-list/shopping-list.zip) |
+| [選修：操作網頁](../stages/08-agent-interfaces.md) | 請助手買一盒蛋，停在付款前 | [練習步驟](../stages/08-agent-interfaces.md#s8-read)，網頁在 `practice-shop/`，不用安裝 |
 
 </div>
 
@@ -136,12 +163,13 @@ macOS／Linux 把第一行換成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_
 | 範圍 | 預設 tag | 官方顯示下載大小 | 為什麼 |
 |:---|:---|---:|:---|
 | Stage 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | 純對話與 Prompt 練習 |
-| C1–C3 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 目前範例的工具呼叫練習預設 |
-| C4 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | 評測、觀測與部署；`06-safe-execution` 不需要模型 |
+| C1–C4 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 出遊小助手和工具呼叫練習 |
+| C2–C4 | [`qwen3-embedding:0.6b`](https://ollama.com/library/qwen3-embedding:0.6b) | 639 MB | 找出意思相近的公告（2026-12-30 查核） |
+| C4 選做 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | `stage-7/` 的評測、觀測與部署；`06-safe-execution` 不需要模型 |
 
 </div>
 
-**C2 前三題**練習文字向量、檢索與切分，第 4 題才用語言模型生成答案。第 1 題的雲端版用 OpenAI 向量 API，請先看該題的金鑰和費用說明。
+**C2 的選做練習**，前三題練習文字向量、檢索與切分，第 4 題才用語言模型生成答案。第 1 題的雲端版用 OpenAI 向量 API，請先看該題的金鑰和費用說明。
 
 完整的現行模型、價格、Context 與替代方案只在 [Stage 1](../stages/01-llm-basics.md) 維護，避免兩頁講成不同版本。
 
@@ -162,7 +190,7 @@ macOS／Linux 把第一行換成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_
 
 </div>
 
-設計底線：每個 Python 練習都要能用離線測試檢查固定邏輯；Skill 套件由 repository 結構測試檢查。starter 保持小；環境變數只放假 key 範例；真實模型行為用固定 eval 核對；不要關掉必要 hook 或 approval。
+**想補充範例嗎？** 建議起始程式只放練習需要的部分。Python 的固定邏輯要能離線測試，Skill 套件則要通過專案的檔案結構檢查。需要金鑰時，可以沿用上面的輸入方式，讓讀者等提示出現再貼上。測試真實模型時，可以用固定題目比較結果。有些步驟會在指定時機自動執行（Hook）。請保留必要的 Hook 和核准步驟。
 
 <details markdown="1">
 <summary>展開 Windows 編碼、貢獻規則與排錯</summary>

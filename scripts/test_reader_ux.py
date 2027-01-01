@@ -18,7 +18,7 @@ SCRIPT = Path(__file__).with_name("check-reader-ux.py")
 
 def _copy_checker(root: Path) -> None:
     (root / "scripts").mkdir()
-    for name in (SCRIPT.name, "md_fences.py", "check-anchors.py"):
+    for name in (SCRIPT.name, "md_fences.py", "own_language_pages.py", "check-anchors.py"):
         source = SCRIPT.with_name(name)
         (root / "scripts" / name).write_text(
             source.read_text(encoding="utf-8"), encoding="utf-8"
@@ -306,6 +306,52 @@ def test_each_locale_may_link_to_the_python_docs_in_its_language() -> None:
     ):
         rc, out = _run_locales(pages | wrong, config=_config(parity_urls=True))
         assert rc == 1 and "ordered external URLs differ" in out, out
+
+
+COURSE_PAGES_PER_LANGUAGE = (
+    (
+        "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-TW/07-planning-design/README.md",
+        "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/07-planning-design/README.md",
+        "https://github.com/microsoft/ai-agents-for-beginners/blob/main/07-planning-design/README.md",
+    ),
+    (
+        "https://support.google.com/docs/answer/2917686?hl=zh-Hant",
+        "https://support.google.com/docs/answer/2917686?hl=zh-Hans",
+        "https://support.google.com/docs/answer/2917686?hl=en",
+    ),
+    (
+        "https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B1/index.html",
+        "https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/examples/dinner/B1/index.html",
+        "https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B1/index.html",
+    ),
+    (
+        "https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/practice-shop/index.html",
+        "https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/examples/practice-shop/index.html",
+        "https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/practice-shop/index.html",
+    ),
+    (
+        "https://help.openai.com/zh-hant/articles/11780217-using-study-mode-in-chatgpt",
+        "https://help.openai.com/zh-hans-cn/articles/11780217-using-study-mode-in-chatgpt",
+        "https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt",
+    ),
+)
+
+
+def test_each_locale_may_link_to_a_course_page_in_its_language() -> None:
+    for zh_tw, zh_hans, en in COURSE_PAGES_PER_LANGUAGE:
+        pages = {"page.md": zh_tw, "page.en.md": en, "page.zh-Hans.md": zh_hans}
+        rc, out = _run_locales(pages, config=_config(parity_urls=True))
+        assert rc == 0, out
+        # Another lesson, or the same lesson in another language, is still an error.
+        for wrong in (
+            {"page.en.md": en + "other"},
+            {"page.en.md": zh_tw},
+            {"page.zh-Hans.md": zh_tw},
+            {"page.md": zh_hans},
+            {"page.md": en},
+        ):
+            rc, out = _run_locales(pages | wrong, config=_config(parity_urls=True))
+            assert rc == 1 and "ordered external URLs differ" in out, (wrong, out)
 
 
 def test_exact_literal_parity_is_blocking() -> None:

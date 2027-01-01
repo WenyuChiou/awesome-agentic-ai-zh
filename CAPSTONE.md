@@ -17,11 +17,11 @@
 
 在 GitHub 的檔案頁按 **Download raw file** 就能下載單一檔案。這裡的信件、報價單和商品頁都是虛構的，兩個專題都不用連公司帳號。
 
-先看信，再查商品頁。把兩邊的數字放在一起比，自己確認過才改表，最後寫週報。
+助手讀信、查商品頁，把官網價和廠商報價分兩欄。**你也算一次含運總價。** 如果和助手算的不同，先別改表。
 
-![助手先讀信、查商品頁，再比一比含運的價錢。你核對數字後，助手才改 Excel、寫三行週報。數字對不上，就先不改表。](resources/diagrams/quote-to-report.png)
+![讀信、查價、比含運總價。你核對計算後，才能改 Excel、寫三行週報。](resources/diagrams/quote-to-report.png)
 
-助手不能改檔？圖裡「改表格」那一步就由你自己填。
+**路線 A、B** 兩輪都更新同一份 Excel。助手不能改檔就自己填。每輪各存一份副本和一份三行週報。
 
 <a id="track-a-project"></a>
 <a id="track-a-capstone--cli-power-user"></a>
@@ -32,15 +32,17 @@
 
 [下載練習包](examples/capstone/quotation-review/materials/zh-TW.zip)，解壓縮後把 `quotes.xlsx` 複製成 `work.xlsx`。兩輪都改這份副本。用能開啟 Excel 檔的試算表軟體就行，建議在電腦上做。先看 `batch-1`。
 
-**只用 App？** 先試著[寫一則提醒](branches/for-everyday-users.md#reminder-practice)。能指出原句、把沒寫的時間標成「待確認」，也確認提醒還沒送出，就能來比價。這次不用連信箱。
+**只用 App？** 可以先[整理一份下週清單](tracks/personal/A1-read-messages.md)。分得清訊息裡寫了什麼、還缺什麼資料，就可以試著比價。這裡也不用連信箱。
 
-**走路線 A？** 做完 A1 就能開始。A1–A4 都做過再來，可以把約聚餐的流程換成比價。
+**走路線 A？** 做完 A1 就能開始。做過 A1–A4 的話，也可以用跟行事曆核對的方法，一家一家核對報價。
 
-**走路線 B？** 通過 Stage 0–3、B1–B5 和 B、C 共用（[第一頁](stages/harness-and-loop.md)、[第二頁](stages/review-and-trim.md)）的自我檢查，就能開始。在 [B5](tracks/cli/A3-cli-production.md)，你先看計畫、再驗收、最後才決定合併。今天把買菜清單換成報價表，順序一樣。操作網頁那章是選修。
+**走路線 B？** 通過 Stage 0–3、B1–B5 和 B、C 共用（[第一頁](stages/harness-and-loop.md)、[第二頁](stages/review-and-trim.md)）的自我檢查，就能開始。在 [B5](tracks/cli/A3-cli-production.md)，你用六題考題核對過網頁推薦的日期。這次換成報價表，看看哪筆報價還需要確認。操作網頁那章是選修。
 
 ### 1. 早上九點，先讀第一批信
 
-現在是台北時間 12 月 17 日星期四。打開 `work.xlsx`，看看甲家上週報多少錢，順便找出同事留的收貨備註。
+現在是台北時間 12 月 17 日星期四。先打開 `batch-1/E10.txt`。乙家說「今天可以出貨」。**光看這封信，你能跟同事保證週五下午五點前收得到嗎？**
+
+再打開 `work.xlsx`，看看甲家上週報多少錢，順便找出同事留的收貨備註。
 
 打開你常用的助手，例如 [Meta Muse](https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/)。先給它「本週比價」和第一批資料。
 
@@ -95,7 +97,7 @@
 | 乙 | Q28 每盒 10 支。12 盒 × 800 ＝ **9,600 元**，免運 | E10 只說今天出貨，還得問到貨時間 |
 | 丙 | 網頁上的 75 元是 16 GB | 等 32 GB 的報價、運費和交期 |
 
-乙家便宜 **900 元**。如果現在就要決定，只有甲家確定趕得上。別讓轉寄的舊附件把甲家的折扣蓋掉。
+**乙家便宜 900 元，為什麼先選甲家？** 乙家只說今天出貨，沒說哪天到。現在只有甲家確認能準時送到。可以再核對信件時間，別讓轉寄的舊附件蓋掉甲家的折扣。
 
 ### 4. 把核對過的數字填回去
 
@@ -118,7 +120,7 @@
 
 ### 5. 十一點又來了六封信，這次改哪裡？
 
-把 `batch-2` 的六封信和九點那份 `work.xlsx` 交給助手。只能貼文字就把四張工作表分開貼，每張保留表名和欄名。再貼上這段。
+先讀 `batch-2` 的六封信。**哪一封讓你能回答早上那個到貨問題？** 找出那句話，再把這六封信和九點那份 `work.xlsx` 交給助手。如果不能上傳檔案，可以把四張工作表分開貼，每張都保留表名和欄名。再貼上這段。
 
 ~~~text
 接著用九點那份表。
@@ -206,6 +208,8 @@ E18 確認乙家週五 16:00 前能送到。更新乙家的到貨條件、來源
 
 **八題只檢查比價規則。** 還要自己補上乙家的寫入、歷次報價和週報更新。請同事試一次拒絕、一次核准、一次中途失敗，再看能不能復原。最後重跑同一批，確認沒有重複記帳。
 
+**一個人練習？** 先用一份乾淨的副本，照自己的說明重做。把自己驗證過的結果記下來。別人能不能照著做？這一項先註明「待他人實測」。
+
 **路線 C 完成了嗎？** 交出程式、練習資料、操作說明、測試報告和一次失敗後的復原紀錄。畫一張小圖或寫幾句話，說明資料從哪裡進來、誰能改表、哪一步會停下來等人。換一位同事照著做，能重現結果才算完成。
 
 <a id="track-b-自評"></a><a id="track-b-評分-rubric自評四級"></a>
@@ -236,9 +240,12 @@ E18 確認乙家週五 16:00 前能送到。更新乙家的到貨條件、來源
 
 - <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> **[研究人員](branches/for-researcher.md)**　同一篇論文收到兩個版本，哪個數字改了？
 - <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> **[開發者](branches/for-developer.md)**　兩次測試報告裡，哪些錯誤是新出現的？
+- <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> **[學生、自學的人](branches/for-student.md)**　上次小考錯的題目，哪些還是講不清楚？
 - <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" align="absmiddle" alt=""> **[教師](branches/for-teacher.md)**　教材有了新版，哪些題目的答案要跟著改？
 - <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> **[知識工作者](branches/for-knowledge-worker.md)**　兩次會議後，還有哪些事沒人接手？
 - <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> **[日常使用者](branches/for-everyday-users.md)**　兩家店的商品加上運費，哪家能準時送到又便宜？
+
+**想把 C1–C4 的出遊小助手做大？** 可以讀 [Hello-Agents 第十三章](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md)（簡中），它做了一個有地圖、有預算、有網頁的旅行助手。
 
 ## 怎麼展示
 

@@ -48,11 +48,11 @@
 
 | 站 | Maintainer | 加入日期 |
 |:---|:---|:---|
-| B1 — 改一行，再還原 | （社群 PR 機會） | — |
-| B2 — 改程式，跑測試 | （社群 PR 機會） | — |
-| B3 — 存規則，做 Skill | （社群 PR 機會） | — |
-| B4 — 接工具 | （社群 PR 機會） | — |
-| B5 — 從需求跑到合併 | （社群 PR 機會） | — |
+| B1 — 想清楚 | （社群 PR 機會） | — |
+| B2 — 守規則 | （社群 PR 機會） | — |
+| B3 — 接工具 | （社群 PR 機會） | — |
+| B4 — 串流程 | （社群 PR 機會） | — |
+| B5 — 做完成 | （社群 PR 機會） | — |
 
 </div>
 
@@ -101,6 +101,7 @@
 |:---|:---|:---|
 | <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> for-researcher | （社群 PR 機會） | — |
 | <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> for-developer | （社群 PR 機會） | — |
+| <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> for-student | （社群 PR 機會） | — |
 | <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" align="absmiddle" alt=""> for-teacher | **特別歡迎自薦**（學術引用待深化） | — |
 | <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> for-knowledge-worker | **特別歡迎自薦**（目前最薄） | — |
 | <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> for-everyday-users | （社群 PR 機會） | — |

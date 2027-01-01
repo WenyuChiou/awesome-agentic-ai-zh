@@ -4,17 +4,19 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-想用平常的聊天視窗試試看？從 A1 寫一則提醒開始就好。想自己寫程式，再看 Python 範例。
+想用平常的聊天視窗試試看？從 A1 整理下週的訊息開始就好。想自己寫程式，再看 Python 範例。
 
-## 🧭 你現在卡在哪裡？
+<a id="-你現在卡在哪裡"></a>
+
+## 🧭 你想先試哪一件事？
 
 <div class="reader-route-table" data-guide-index="true" role="region" tabindex="0" aria-label="你想做什麼">
 <table align="center">
 <thead><tr><th scope="col">你想做什麼</th><th scope="col">從這裡開始</th></tr></thead>
 <tbody>
-<tr><td align="left">試用助手</td><td align="left"><a href="../branches/for-everyday-users.md#reminder-practice">A1 寫一則提醒</a></td></tr>
+<tr><td align="left">試用助手</td><td align="left"><a href="../tracks/personal/A1-read-messages.md">A1 整理下週的訊息</a></td></tr>
 <tr><td align="left">認識代理人</td><td align="left"><a href="../stages/00-foundations.md">Stage 0 入門</a></td></tr>
-<tr><td align="left">讓助手教我</td><td align="left"><a href="study-plan.md">用食譜練習</a></td></tr>
+<tr><td align="left">讓助手教我</td><td align="left"><a href="study-plan.md">用番茄炒蛋練習列購物清單</a></td></tr>
 <tr><td align="left">挑一門課</td><td align="left"><a href="courses.md">比較課程</a></td></tr>
 <tr><td align="left">自己寫程式</td><td align="left"><a href="../resources/first-python.md">跑 Python 範例</a></td></tr>
 </tbody>
@@ -25,9 +27,9 @@
 
 ## 🧩 先分清楚五個詞
 
-- **Reference（參考資料）** 卡住時，可以翻回來查一個觀念或一個做法。
+- **Reference（參考資料）**　遇到不熟的詞，或忘了某一步怎麼做，可以回來查。
 - **Guide（指南）** 跟著步驟準備工具，再試著完成第一個小任務。
-- **Cookbook（食譜）** 挑一個例子照著做，再對照結果看有沒有做對。
+- **Cookbook（實作範例集）** 挑一個範例，跟著步驟做出成品，再對照說明檢查結果。
 - **Catalog（目錄）** 把能做類似工作的工具放在一起，方便你挑選。
 - **Glossary（詞典）** 先查一個詞的意思，再回到原來的章節繼續讀。
 
@@ -41,14 +43,14 @@
 <table align="center">
 <thead><tr><th scope="col">分類</th><th scope="col">教材</th><th scope="col">你可以學到什麼</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">入門</th><td align="left"><a href="study-plan.md">請 AI 陪你練</a></td><td align="left">用番茄炒蛋的例子，請助手一步步教你。</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">入門</th><td align="left"><a href="study-plan.md">請 AI 陪你練</a></td><td align="left">盤點家裡的食材，請助手幫你檢查還缺什麼。</td></tr>
 <tr><td align="left"><a href="glossary.md">名詞表</a></td><td align="left">查一個看不懂的詞，回原章看例子。</td></tr>
 <tr><td align="left"><a href="courses.md">課程地圖</a></td><td align="left">比較上課條件、費用和證書。</td></tr>
 <tr><td align="left"><a href="setup-guide.md">環境設定</a></td><td align="left">選網頁版、桌面版，或設定開發工具。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">工具</th><td align="left"><a href="cli-agents-guide.md">工具比較</a></td><td align="left">OpenRouter 轉接模型，Ollama 在本機跑模型，OpenCode 和 Pi 能幫你改程式。開哪些權限、要不要付費，都由你決定。</td></tr>
-<tr><td align="left"><a href="cookbook.md">實作範例</a></td><td align="left">用 Office 做摘要，或用 Gemini Notebook、Zotero 核對資料。</td></tr>
+<tr><td align="left"><a href="cookbook.md">實作範例集（Cookbook）</a></td><td align="left">用 Office 做摘要，或用 Gemini Notebook、Zotero 核對資料。</td></tr>
 <tr><td align="left"><a href="mcp-skills-catalog.md">工具與技能</a></td><td align="left">用 MCP 接資料庫，用技能（Skill）讓助手照固定步驟做事。使用前先查風險和可用狀態。</td></tr>
 <tr><td align="left"><a href="agent-security.md">權限與安全</a></td><td align="left">讓助手只能讀指定資料，對外送出前先問你。</td></tr>
 </tbody>
@@ -72,8 +74,8 @@
 ## 🔁 看完要回哪裡？
 
 - 想先弄懂原理，從 [Stage 0](../stages/00-foundations.md) 開始。
-- 用現成助手，從 [A1 寫一則提醒](../branches/for-everyday-users.md#reminder-practice)開始。
-- 請 Coding Agent 改檔案，到 [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md)。
+- 用現成助手，從 [A1 整理下週的訊息](../tracks/personal/A1-read-messages.md)開始。
+- 想和 Coding Agent 做一個自己的小工具，從 [B1](../tracks/cli/A1-cli-intro.md) 開始。
 - 想自己做 Agent，到 [C1 接上第一個工具](../stages/03-tool-use-and-hello-agent.md)。
 - 想讀更完整的中文教材，挑 [Hello-Agents](https://github.com/datawhalechina/hello-agents) 的對應章節。它從基本原理講到實作。
 - <a href="../index.md#course-map">回到課程地圖</a>

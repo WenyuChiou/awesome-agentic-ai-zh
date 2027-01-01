@@ -17,10 +17,10 @@ stage01_fact_pack:
     claude_opus_sonnet_56: '2026-12-22'
     gpt: '2026-11-19'
     gpt_astra63: '2026-12-19'
-    kimi: '2026-12-26'
+    kimi: '2027-01-01'
     llama: '2026-12-21'
     phi: '2026-12-21'
-    grok: '2026-12-21'
+    grok: '2027-01-01'
     yi: '2026-12-21'
     gemini: '2026-10-29'
     gemini_hydrogen: '2026-11-15'
@@ -35,8 +35,12 @@ stage01_fact_pack:
     anthropic: '2026-10-08'
     gemma4: '2026-12-21'
     hunyuan: '2026-12-20'
-    gemini_flash38: '2026-12-20'
-    typesafe_jev: '2026-12-26'
+    tokenhub_api: '2027-01-01'
+    gemini_flash38: '2027-01-01'
+    typesafe_jev: '2027-01-01'
+    qwen_speech_image: '2027-01-01'
+    openai_gpt5_mini_shutdown: '2027-01-01'
+    minicpm_o_55: '2027-01-01'
     muse: '2026-12-21'
     minimax: '2026-12-26'
     qwen4_open_weights: '2026-12-11'
@@ -51,9 +55,9 @@ stage01_fact_pack:
     gemini_decision_2: '2026-12-26'
     openai_voyager: '2026-12-26'
   model_price_recheck:
-    verified_on: '2026-12-26'
+    verified_on: '2027-01-01'
     providers: ['claude', 'gpt', 'gemini', 'qwen']
-    scope_limit: 'Model IDs and prices only. Tencent TokenHub and MiMo pages could not be read, so their dates did not change.'
+    scope_limit: 'Model IDs and prices only. Kimi, Grok, Jev and TokenHub Guangzhou pricing were checked on the same day and keep their own dates in provider_updates. The 2027-01-01 TokenHub page lists only the batch price for Hy3, so its standard price was last confirmed on 2026-12-28. MiMo remains unverified.'
   scope: ['models', 'pricing', 'availability', 'deprecations', 'model-lifecycle']
   official_sources:
     gemini_live_duplex_1: 'https://aistudio.google.com/docs/models/gemini-live-duplex-1'
@@ -132,6 +136,12 @@ stage01_fact_pack:
     gemini_decision_2: 'https://aistudio.google.com/docs/decisions-api'
     openai_voyager: 'https://openai.com/index/voyager/'
     kimi_k32_flash: 'https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart'
+    kimi_changelog: 'https://platform.kimi.ai/docs/platform-changelog'
+    openai_deprecations: 'https://developers.openai.com/api/docs/deprecations'
+    qwen_new_models: 'https://www.alibabacloud.com/help/en/model-studio/newly-released-models'
+    minicpm_o_55: 'https://github.com/OpenBMB/MiniCPM-o'
+    grok_models: 'https://docs.grok.com/developers/models'
+    tokenhub_pricing: 'https://cloud.tencent.com/document/product/1823/130055'
     minimax_current: 'https://platform.minimax.io/docs/pricing/overview'
     minimax_m4: 'https://www.minimax.io/blog/m4'
     qwen4_open_weights: 'https://huggingface.co/Qwen/Qwen4-35B-A3B'
@@ -232,7 +242,7 @@ stage01_fact_pack:
     hunyuan: 'https://cloud.tencent.com/announce/detail/2391'
 
 everyday_user_product_updates:
-  canonical: 'branches/for-everyday-users.md'
+  canonical: 'resources/personal-assistant-reference.md'
   claude_duet:
     verified_on: '2026-12-11'
     scope: ['availability', 'permissions', 'memory', 'usage-limits']
@@ -336,13 +346,35 @@ cli_agents_guide_updates:
 
 track_b2_fact_pack:
   canonical: 'tracks/cli/code-and-test.md'
-  verified_on: '2026-12-22'
-  scope: ['licenses', 'project-status']
+  verified_on: '2026-12-30'
+  scope: ['licenses', 'project-status', 'availability']
   official_sources:
     learn_git_branching: 'https://github.com/pcottle/learnGitBranching'
     pytest: 'https://github.com/pytest-dev/pytest'
     python_unittest: 'https://docs.python.org/3/library/unittest.html'
     claude_code_best_practices: 'https://code.claude.com/docs/en/best-practices'
+    antigravity_goal: 'https://antigravity.google/docs/commands/goal/'
+    antigravity_swarm: 'https://antigravity.google/docs/swarm/'
+    antigravity_teamwork: 'https://antigravity.google/docs/teamwork/'
+    codex_goals: 'https://developers.openai.com/codex/cli/slash-commands/'
+
+track_b5_fact_pack:
+  canonical: 'tracks/cli/A3-cli-production.md'
+  verified_on: '2026-12-30'
+  scope: ['evaluation-resources']
+  official_sources:
+    demystifying_evals: 'https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents'
+    promptfoo: 'https://github.com/promptfoo/promptfoo'
+    playwright_cli: 'https://github.com/microsoft/playwright-cli'
+
+ledger_fact_pack:
+  canonical: 'examples/ledger/README.md'
+  verified_on: '2026-12-30'
+  scope: ['actual-budget-license', 'firefly-iii-license']
+  official_sources:
+    actual_budget: 'https://github.com/actualbudget/actual'
+    actual_budget_importing: 'https://actualbudget.org/docs/transactions/importing/'
+    firefly_iii: 'https://github.com/firefly-iii/firefly-iii'
 
 track_a2_fact_pack:
   canonical: 'tracks/cli/A2-cli-workflow.md'
@@ -408,7 +440,6 @@ stage03_fact_pack:
   scope: ['models', 'pricing', 'tool-apis', 'security']
   scoped_updates:
     deepseek_hosted_tools: '2026-12-01'
-    lfm25_local_comparison: '2026-12-03'
   official_sources:
     openai_function_calling: 'https://developers.openai.com/api/docs/guides/function-calling'
     openai_structured_outputs: 'https://developers.openai.com/api/docs/guides/structured-outputs'
@@ -420,8 +451,6 @@ stage03_fact_pack:
     gemini_function_calling: 'https://ai.google.dev/gemini-api/docs/function-calling'
     ollama_tool_calling: 'https://docs.ollama.com/capabilities/tool-calling'
     ollama_openai_compatibility: 'https://docs.ollama.com/api/openai-compatibility'
-    lfm25_ollama_tag: 'https://ollama.com/library/lfm2.5/tags'
-    lfm25_model_card: 'https://huggingface.co/LiquidAI/LFM2.5-8B-A1B'
     react_paper: 'https://arxiv.org/abs/2210.03629'
     openai_python_sdk: 'https://pypi.org/project/openai/'
     anthropic_python_sdk: 'https://pypi.org/project/anthropic/'
@@ -458,6 +487,29 @@ stage04_fact_pack:
 
 stage05_fact_pack:
   canonical: 'stages/05-claude-code-ecosystem.md'
+  verified_on: '2026-12-22'
+  scope: ['connectors', 'mcp', 'security']
+  official_sources:
+    google_forms_to_sheets: 'https://support.google.com/docs/answer/2917686'
+    claude_code_mcp: 'https://code.claude.com/docs/en/mcp'
+    chatgpt_connectors: 'https://help.openai.com/en/articles/11487775-connectors-in-chatgpt'
+    codex_mcp: 'https://learn.chatgpt.com/docs/extend/mcp'
+    antigravity_mcp: 'https://antigravity.google/docs/mcp'
+    blender_connector: 'https://claude.com/connectors/blender'
+    filesystem_server: 'https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem'
+
+github_lab_fact_pack:
+  canonical: 'tracks/cli/github-lab.md'
+  verified_on: '2026-12-30'
+  scope: ['github-actions']
+  official_sources:
+    pull_requests: 'https://docs.github.com/en/pull-requests/get-started/about-pull-requests'
+    actions_secure_use: 'https://docs.github.com/en/actions/reference/security/secure-use'
+    claude_code_action: 'https://code.claude.com/docs/en/github-actions'
+    codex_action: 'https://learn.chatgpt.com/docs/github-action'
+
+coding_agent_reference_fact_pack:
+  canonical: 'resources/coding-agent-reference.md'
   verified_on: '2026-12-16'
   scope: ['claude-code', 'mcp', 'skills', 'plugins', 'subagents', 'workflows', 'agent-sdk', 'security']
   official_sources:
@@ -634,7 +686,7 @@ stage08_fact_pack:
     anthropic_browser_use: 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool'
     openai_computer_use: 'https://developers.openai.com/api/docs/guides/tools-computer-use'
     openai_sandbox_agents: 'https://openai.github.io/openai-agents-python/sandbox/guide/'
-    google_gemini_in_chrome: 'https://support.google.com/chrome/answer/16283624?hl=en'
+    google_gemini_in_chrome: 'https://support.google.com/chrome/answer/16283624'
     osworld2: 'https://osworld-v2.xlang.ai/'
     omniparser: 'https://github.com/microsoft/OmniParser'
     playwright_mcp: 'https://github.com/microsoft/playwright-mcp'
@@ -851,7 +903,13 @@ verified_pages:
     required_scopes: ['cli-tools', 'access', 'permissions', 'maintenance']
     max_age_days: 90
   - canonical: 'tracks/cli/code-and-test.md'
-    required_scopes: ['licenses', 'project-status']
+    required_scopes: ['licenses', 'project-status', 'availability']
+    max_age_days: 90
+  - canonical: 'tracks/cli/A3-cli-production.md'
+    required_scopes: ['evaluation-resources']
+    max_age_days: 90
+  - canonical: 'examples/ledger/README.md'
+    required_scopes: ['actual-budget-license', 'firefly-iii-license']
     max_age_days: 90
   - canonical: 'stages/tools-and-skills.md'
     required_scopes: ['skills', 'connectors', 'mcp', 'memory', 'availability']
@@ -872,7 +930,13 @@ verified_pages:
     required_scopes: ['frameworks', 'releases', 'maintenance', 'licenses', 'security']
     max_age_days: 90
   - canonical: 'stages/05-claude-code-ecosystem.md'
+    required_scopes: ['connectors', 'mcp', 'security']
+    max_age_days: 90
+  - canonical: 'resources/coding-agent-reference.md'
     required_scopes: ['claude-code', 'mcp', 'skills', 'plugins', 'subagents', 'workflows', 'agent-sdk', 'security']
+    max_age_days: 90
+  - canonical: 'tracks/cli/github-lab.md'
+    required_scopes: ['github-actions']
     max_age_days: 90
   - canonical: 'stages/06-memory-rag.md'
     required_scopes: ['rag', 'retrieval', 'embeddings', 'vector-stores', 'memory', 'evaluation', 'project-status']
@@ -957,10 +1021,11 @@ current_frontier_models:
   moonshot:
     - "Kimi K3.1 Pro / kimi-k3.1-pro (API available; full weights announced for 2026-11-04)"
     - "Kimi K3.1 Pro Highspeed / kimi-k3.1-pro-highspeed"
+    - "Kimi K3.2 Flash / kimi-k3.2-flash"
     - "Kimi K3 (previous generation)"
   tencent:
     - "Hy4 / hy4"
-    - "Hy4 Flash / hy4-flash"
+    - "Hy4.1 Flash / hy4-flash"
     - "Hy3 / hy3"
   minimax:
     - "MiniMax M4 / MiniMax-M4"
@@ -985,6 +1050,7 @@ current_frontier_models:
     - "Muse Spark 1.3 / muse-spark-1.3 (Standard; Contributor retired 2026-12-16)"
   xai:
     - "Grok 4.7"
+    - "Grok 5 Beta / grok-5-beta (selected enterprise teams only)"
   xiaomi:
     - "MiMo V2.6 Pro"
   google_gemma:
@@ -1091,12 +1157,12 @@ stale_patterns:
   - pattern: 'Hunyuan T1|TurboS'
     include_files: ['stages/01-llm-basics.md']
     qualifier_terms: ['前身', '歷史', '历史', '舊', '旧', 'legacy', 'historical', 'migrated', 'migration', 'closed', '關閉', '关闭', '遷移', '迁移']
-    note: 'Tencent migrated or closed the former Hunyuan model line; see Hy4 and Hy4 Flash'
+    note: 'Tencent migrated or closed the former Hunyuan model line; see Hy4 and Hy4.1 Flash'
 
   - pattern: 'hy3-preview'
     include_files: ['stages/01-llm-basics.md']
     qualifier_terms: ['sunset', 'shutdown', 'shuts down', '2026-08-31', '下線', '下线', '歷史', '历史', 'legacy']
-    note: 'Tencent shut down hy3-preview on 2026-08-31; see Hy4 and Hy4 Flash'
+    note: 'Tencent shut down hy3-preview on 2026-08-31; see Hy4 and Hy4.1 Flash'
 
   - pattern: 'deepseek-chat|deepseek-reasoner'
     include_files: ['stages/01-llm-basics.md']
@@ -1140,6 +1206,10 @@ stale_patterns:
   - pattern: 'DeepSeek-V3(?!\.)'
     qualifier_terms: ['前身', '歷史', 'lineage', '舊版', 'baseline', '基線', '基线']
     note: 'Pre-V4 DeepSeek base model'
+
+  - pattern: 'gpt-5-(?:mini|nano|pro)'
+    qualifier_terms: ['停用', 'shut it down', 'shutdown', 'historical', '歷史', '历史']
+    note: 'OpenAI shut down gpt-5-mini, gpt-5-nano and gpt-5-pro on 2026-12-11'
 
   - pattern: 'o1-preview|o1-mini'
     qualifier_terms: ['前身', '歷史', 'lineage', '原始', 'baseline', '基線', '基线']
@@ -1250,7 +1320,7 @@ stale_patterns:
     note: 'Cookbook commands must stay on MCP v2, current OpenCode, and the current Aider Ollama path'
 
   - pattern: '(?i)(?:OpenCode V2|OpenCode 2 beta|opencode2|opencode\.ai/v2(?!/install(?![\w/-]|\.\w))|v2\.opencode\.ai|opencode\.ai/install|opencode-ai\b)'
-    include_files: ['branches/for-everyday-users.md', 'branches/for-developer.md', 'tracks/cli/A1-cli-intro.md', 'tracks/cli/A2-cli-workflow.md', 'resources/cli-agents-guide.md', 'resources/cookbook.md', 'stages/DESIGN.md']
+    include_files: ['resources/personal-assistant-reference.md', 'branches/for-developer.md', 'tracks/cli/A1-cli-intro.md', 'tracks/cli/A2-cli-workflow.md', 'resources/cli-agents-guide.md', 'resources/cookbook.md', 'stages/DESIGN.md']
     qualifier_terms: []
     note: 'Current learner pages must use the OpenCode name, opencode binary, and canonical docs; the one official installer now lives at opencode.ai/v2/install'
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib.util
 import io
+import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -32,8 +33,8 @@ def test_moving_and_still_pictures_are_the_same(locale):
     assert root.attrib['lang'] == locale
     images = root.findall('.//' + role_map.NS + 'image')
     assert len(images) == 1
-    assert len(root.findall('.//' + role_map.NS + 'use')) == 5
-    assert len(root.findall('.//' + role_map.NS + 'clipPath')) == 5
+    assert len(root.findall('.//' + role_map.NS + 'use')) == 6
+    assert len(root.findall('.//' + role_map.NS + 'clipPath')) == 6
     assert {g.attrib['id'] for g in root.findall(role_map.NS + 'g')} == {
         'role-' + name for name in role_map.ROLES
     }
@@ -48,10 +49,10 @@ def test_moving_and_still_pictures_are_the_same(locale):
         assert 0 <= x < x+w <= width and 0 <= y < y+h <= height
 
 
-def test_five_exclusive_motion_windows_leave_the_end_still():
+def test_six_exclusive_motion_windows_leave_the_end_still():
     css = role_map.animation_css()
-    assert len(role_map.ROLES) == len(role_map.POSES) == 5
-    windows = [(1+i*3, 3+i*3) for i in range(5)]
+    assert len(role_map.ROLES) == len(role_map.POSES) == 6
+    windows = [(1+i*2.5, 3+i*2.5) for i in range(6)]
     assert all(end < next_start for (_, end), (next_start, _) in zip(windows, windows[1:]))
     assert windows[-1][1] < 16
     assert '.role-layer{opacity:0!important}' in css
@@ -68,3 +69,15 @@ def test_role_fallbacks_are_budgeted_and_counted_as_references():
         assert delivery['_image_targets'](f'![Role]({stem}.svg)') == [stem+'.svg', stem+'.png']
         assert locale.BANNER_FALLBACK_RE.search(f'[Static]({stem}.png)')
     assert not locale.BANNER_FALLBACK_RE.search('[Other](resources/diagrams/branch-decision-tree-custom.png)')
+
+
+@pytest.mark.parametrize(('locale', 'term'), [
+    ('zh-TW', '下週清單'), ('zh-Hans', '下周清单'), ('en', 'list for next week'),
+])
+def test_everyday_role_starts_with_the_same_request_as_a1(locale, term):
+    source = json.loads((ROOT / 'scripts/lesson-diagrams.json').read_text(encoding='utf-8'))
+    task = source['branch-decision-tree'][locale]['roles'][-1][1]
+    assert term in task.replace('<br>', ' ')
+    assert term in role_map.LOCALES[locale][2]
+    svg = ET.parse(role_map.asset_path(locale, 'svg'))
+    assert term in svg.findtext('{http://www.w3.org/2000/svg}desc', default='')

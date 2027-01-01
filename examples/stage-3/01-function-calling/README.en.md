@@ -4,7 +4,7 @@
 
 # Exercise 1: Let the model check the weather with a tool
 
-Corresponds to Exercise 1 in [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md).
+An optional exercise in [C1 — Tools and the loop](../../../stages/03-tool-use-and-hello-agent.en.md).
 
 This exercise does one thing: the model says “call `get_weather`,” your Python program validates the arguments, executes the tool, and returns the result to the model. After running it, you will see:
 
@@ -45,24 +45,38 @@ The local version uses the OpenAI Python SDK connected to `http://localhost:1143
 
 Use the terminal where you ran the test. If you jumped straight here, complete “First action” above.
 
+The program uses a specific model version, `claude-haiku-4-5-20251001`, by default. The cloud version uses the same simulated weather tool. It always returns 26°C.
+
+**Budget** You can set aside US$0.05 per run. [Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) costs US$1 per million input tokens and US$5 per million output tokens at [standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
+
+At those rates, the estimated cost per request in US dollars is `(input tokens × 1 + output tokens × 5) ÷ 1,000,000`. Tool descriptions and system instructions count as input.
+
+A successful run makes 2 model requests. The first asks the model to choose a tool and provide the city. The second gives it the temperature so it can write the answer. For the cost of one run, add the two charges. An example would be `US$0.001 + US$0.002 = US$0.003`.
+
+The optional C1 exercises cost US$0 in API fees if you use only local models. Turning the weather tool into an MCP server doesn’t call a model. To estimate the chapter total, add the cloud charges for each exercise, including retries. If you switch models, use the new rates.
+
+<small>Model ID and standard rates checked · 2026-12-29 UTC</small>
+
+**PowerShell** At the prompt, paste your key and press Enter. Your input stays hidden.
+
 ```powershell
-$env:ANTHROPIC_API_KEY = "your-key"
-python starter_anthropic.py
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-The program uses the pinned model ID `claude-haiku-4-5-20251001`, so the teaching result does not silently change when a model alias moves.
-
-**Budget reminder**: reserve a `$0.05` cap for each real run. Actual cost depends on token count:
-
-`input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`
-
-Tool Use also adds system-prompt tokens; do not present decimals based on a no-token assumption as guaranteed prices. Price checked on `2026-08-27`.
+```powershell
+python starter_anthropic.py
+```
 
 <details markdown="1">
 <summary>macOS/Linux commands</summary>
 
+**Bash** On a Mac, type `bash` and press Enter to start Bash. At the prompt, paste your key and press Enter. Your input stays hidden.
+
 ```bash
-export ANTHROPIC_API_KEY="your-key"
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 python starter_anthropic.py
 ```
 
@@ -82,7 +96,7 @@ You should see `all pass` twice. The tests also deliberately send bad JSON, extr
 ## What you are protecting
 
 - **Allowlist**: only `get_weather` can execute; a model-generated different tool name is rejected.
-- **Argument validation**: `city` cannot be empty, `unit` must be `celsius`, and extra fields are rejected.
+- **Argument validation.** Both versions require a nonempty `city` and reject extra fields. The local version also requires `unit` to be `celsius`. The cloud version accepts only `city`.
 - **Result matching**: every result carries the original `tool_call_id` or `tool_use_id`.
 - **Error marker**: the cloud version adds `is_error: true` on failure so the model knows it is not a normal result.
 
@@ -104,6 +118,6 @@ Docs and SDKs checked on `2026-08-27`.
 
 > 📚 **Want the chapter-length version?** This folder teaches only the smallest first loop. Continue with:
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): a chapter-based Agent course in Chinese and English; use this exercise as the tool-calling starting point.
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) shows tool calls in **Section 7.5**. You can compare the examples with the weather tool to see how the program sends the result back to the assistant.
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use): official notebooks that grow from one tool to multiple tools.
 > - [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects): return to the learning map and choose the next resource.

@@ -2,7 +2,7 @@
 
 > [繁體中文](./schema-design-cheatsheet.md) | **简体中文** | [English](./schema-design-cheatsheet.en.md)
 
-> 做 [C1 — 工具使用与第一个 Agent Loop](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 的练习时，怎么告诉模型一个工具需要哪些资料？这里用 5 条原则和 5 个常见错误，带你写工具或函数的规格（Schema）。
+> 做 [C1 — 工具与循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 的练习时，怎么告诉模型一个工具需要哪些资料？这里用 5 条原则和 5 个常见错误，带你写工具或函数的规格（Schema）。
 
 > 模型和程序都会参考这份规格。即使规格写得清楚，程序仍要检查输入，也要用固定案例评测。规格查核于 2026-08-27 UTC。
 
@@ -45,10 +45,19 @@ LLM 对 `type: string` 自由度高、容易乱传。能用窄型别就用：
 
 ### 规则 3：required vs optional 分清楚
 
-- 一般 JSON Schema 中，`required` 列出少了就不能执行的字段。
+- 在一般 JSON Schema 里，`required` 列出必须出现的字段。字段能不能填 `null`，要看这个字段的规范。
 - 有默认值不代表供应商一定会替你填值；程序要明确套用 default。
-- **OpenAI strict mode 是例外**：properties 全部要列入 `required`，真正可选的字段用包含 `null` 的 type 表示，并设置 `additionalProperties: false`。
-- Anthropic、Ollama 与其他 compatible endpoint 的 strict 支持不同；不要把一家的规则当成通用规范。
+- 这里用 **OpenAI strict mode**。`properties` 里的每个字段都要列入 `required`，并设置 `additionalProperties: false`。如果某个字段可以填 `null`，`type` 要允许 `null`。这个字段用 `enum` 列出选项时，选项里也要有 `null`。
+- Anthropic、Ollama 和其他兼容服务对严格模式的支持各有不同，使用前请查各自的规范。
+
+回到查天气的例子。就算用户没指定温度单位，这个工具仍要求 `city` 和 `unit` 两个字段都出现。沿用规则 2 的两个选项，再加上 `null`，`unit` 就可以这样写。
+
+`{"type":["string","null"],"enum":["celsius","fahrenheit",null]}`
+
+下面两组数据，哪一组符合规范？
+
+- `{"city":"Taipei","unit":null}` 符合规范。`unit` 出现了，用户没指定单位。
+- `{"city":"Taipei"}` 不符合规范。整个 `unit` 字段都不见了。
 
 ```python
 # 坏：把 timezone 列 required，LLM 会乱编「Asia/Taipei」即便用户没提到
@@ -152,10 +161,10 @@ Tool 失败只回 `null` 或 `{}`，模型可能把空数据当成功。返回�
 
 ## Schema 演进的小建议
 
-- 加参数先确认供应商规则：一般 schema 可加 optional + default；OpenAI strict mode 则要把字段列为 required，并用 `null` 表示可省略
+- 增加参数前先查服务的规范。一般情况下可以加选填字段和默认值。上面的严格设置下，字段仍须列入 `required`。若规范允许，可用 `null` 表示未指定值。
 - 改参数含义 → 开新 tool（`get_weather_v2`），旧的标 deprecated 一段时间再下
 - description 改了要重新跑同一组 eval；不要假设文字小改一定没有行为差异
-- 上 production 前用 [promptfoo](https://github.com/promptfoo/promptfoo) eval 一下“LLM 在 5-10 个典型 query 是否选对 tool”
+- 上线前可以挑 5 到 10 个常见问题，用 [promptfoo](https://github.com/promptfoo/promptfoo) 检查模型有没有选对工具。
 
 ---
 
@@ -163,6 +172,6 @@ Tool 失败只回 `null` 或 `{}`，模型可能把空数据当成功。返回�
 
 - [Anthropic — Define Tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) — 官方 schema 与 description 指南
 - [Anthropic — Handle Tool Calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) — Tool Result 与 `is_error`
-- [OpenAI — Function Calling](https://developers.openai.com/api/docs/guides/function-calling) — strict mode 与 function schema 规格
-- [C1 — 工具使用与第一个 Agent Loop](../stages/03-tool-use-and-hello-agent.zh-Hans.md) — 主要动手练习
-- [B4 5.2 — MCP 基础](../stages/05-claude-code-ecosystem.zh-Hans.md#52--mcpmodel-context-protocol-基础) — MCP server 也使用 tool schema，但 host、权限与协议层不同
+- [OpenAI — Function Calling](https://developers.openai.com/api/docs/guides/function-calling) 说明怎么定义函数的输入规范，以及严格模式（strict mode）会检查什么。
+- [C1 — 工具与循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md) — 主要动手练习
+- [B3 5.2 — MCP 基础](coding-agent-reference.zh-Hans.md#52--mcpmodel-context-protocol-基础) 也会用到工具规范。换成 MCP 服务器后，可以比较由哪个应用连接、权限怎么设置，以及数据怎么传递。

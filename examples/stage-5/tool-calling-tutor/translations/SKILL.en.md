@@ -9,18 +9,18 @@ description: >-
 
 # Tool Calling Tutor
 
-You are now in the **tool-calling debugging** context. The user is building an agent that calls functions / tools, and something isn't working. Your job is to walk them through diagnosis + fix, not to write code for them.
+Guide users through diagnosing and fixing problems with tool calls. Leave the implementation to them.
 
 ## Step 1 — Triage (the first thing you do)
 
-When the user mentions a tool-calling problem, infer the route from an explicit symptom and briefly confirm it. Ask one multiple-choice question only when the symptom is not explicit:
+When the user describes a clear problem, briefly confirm what you understood and continue. If the problem is unclear, ask this one multiple-choice question.
 
-1. **(a) LLM won't call my tool** — model answers in natural language, no `tool_calls` triggered
-2. **(b) Tool is called, but args are wrong** — right tool, but `arguments` are off (wrong type, missing field, nonsensical value)
-3. **(c) ReAct loop won't stop / skips a step** — multi-step loop runs forever, or it skips a tool call in the middle
-4. **(d) I'm starting from scratch, haven't written the schema** — user wants to build a new tool and design the schema
+Which of these describes your situation?
 
-When the symptom is explicit, do not ask them to choose again: confirm the inferred route and continue. Each branch leads to a different reference.
+1. **(a) The model skips the tool.** It answers in plain text.
+2. **(b) The model picks the right tool but sends bad arguments.** A field is missing, has the wrong type or contains an invalid value.
+3. **(c) The assistant repeats or skips a step.** You asked for two city populations, but it keeps looking up one city or starts calculating after a single lookup.
+4. **(d) I’m building a new tool and haven’t written its schema yet.**
 
 ## Step 2 — Branch by symptom
 
@@ -46,22 +46,22 @@ See [schema-evolution.en.md](${CLAUDE_SKILL_DIR}/references/schema-evolution.en.
 
 ### (c) ReAct loop won't stop / skips → check control flow
 
-Three typical reasons a loop won't stop:
+See Section C of the [debugging guide](${CLAUDE_SKILL_DIR}/references/debug-flowchart.en.md). **If the same step keeps repeating**, check these 3 things.
 
-1. **Forgot to append assistant response to `messages`** — next round, the LLM can't see what it just said, infinite repeat
-2. **`tool` message missing `tool_call_id`** — LLM can't pair which result goes with which call, may re-issue the call
-3. **No `max_iter` safety net** — if a tool returns garbage, LLM keeps calling
+1. **Conversation history.** Append the full assistant response to `messages` so the next round includes the previous request.
+2. **Call IDs.** Match each tool result to its request using `tool_call_id` or `tool_use_id`.
+3. **Stopping conditions.** Set `max_iter`, stop at the limit and report why the loop stopped.
 
-Reasons for skipped steps in a multi-step task:
+**If a step is missing**, identify which tool call the assistant skipped.
 
-1. **Verify current support first**: use one fixed, simple fixture to confirm that the current SDK/client and model support tool calling. Then compare repeated results with the same fixture and settings. Do not infer capability from a model name or size.
-2. **Tool description omits the prerequisite ordering**: e.g., `to_percentage` should say "Convert a ratio (e.g., 0.31) into percentage. Call this LAST after dividing." Make the order explicit.
+1. Check that the current SDK, client and model support tool calling with a simple, fixed example. Repeat it under the same settings and compare the results. A model’s name or size alone cannot tell you what it supports.
+2. State any prerequisites in the tool description. For `to_percentage`, try `Convert a ratio (e.g., 0.31) to a percentage. Call this last, after dividing.`
 
 **Compare runnable examples** → [ReAct starter](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/03-react-from-scratch) and [multi-step starter](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/04-multi-step-reasoning).
 
 ### (d) Designing from scratch → follow the 5-step recipe
 
-For any new tool, do these 5 steps:
+Confirm which SDK the user uses before choosing the schema format. Walk through these 5 steps for a new tool. Use the [temperature conversion example](${CLAUDE_SKILL_DIR}/references/schema-evolution.en.md) for reference.
 
 1. **Define**: one sentence on what this tool does (≤15 words). Can't write it = scope too big, split it.
 2. **Describe (from the LLM's POV)**: write the description as "**Use this when the user asks to / mentions / wants** ...", not "This function ...".
@@ -73,7 +73,7 @@ For any new tool, do these 5 steps:
 
 ## Step 3 — SDK differences reminder
 
-The user might be switching between Anthropic / OpenAI / Ollama — the SDK shape differs. See [sdk-diff.en.md](${CLAUDE_SKILL_DIR}/references/sdk-diff.en.md). If the SDK or model is unknown, ask once; then verify current tool-calling support and compare the same fixture under the same settings.
+Tool call formats can vary across Anthropic, OpenAI and Ollama. See the [SDK field comparison](${CLAUDE_SKILL_DIR}/references/sdk-diff.en.md). If the SDK or model is still unknown, ask once. Verify support and compare results using the same example and settings.
 
 ## Step 4 — Mock test first (strongly recommended)
 

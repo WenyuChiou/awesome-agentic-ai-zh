@@ -8,12 +8,15 @@ import unicodedata
 
 import pytest
 
+import mkdocs_hooks
 from md_fences import code_line_flags
+from own_language_pages import without_own_language
 
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ("entry", "identity", "use", "status", "limits")
 ROLE_LAYOUTS = {
+    "student": ((2, 2, 2), ("entry", "use", "status", "limits")),
     "developer": ((5, 6, 2, 1), ("entry", "identity", "surface", "use", "status")),
     "researcher": ((3, 4, 5, 2, 1), ("entry", "use", "status", "limits")),
     "teacher": ((3, 3, 3, 3), ("entry", "use", "status", "limits")),
@@ -121,9 +124,9 @@ def test_role_catalog_rejects_owner_prefixes_and_forced_breaks(role: str, mutati
 def test_role_catalog_mirrors_keep_urls_ratings_and_group_order(role: str) -> None:
     group_sizes, field_names = ROLE_LAYOUTS[role]
     observations = []
-    for suffix in ("", ".en", ".zh-Hans"):
+    for suffix, locale in (("", "zh-TW"), (".en", "en"), (".zh-Hans", "zh-Hans")):
         text = (ROOT / f"branches/for-{role}{suffix}.md").read_text(encoding="utf-8")
-        table = compact_catalog(text, group_sizes, field_names)
+        table = compact_catalog(without_own_language(text, locale), group_sizes, field_names)
         observations.append((
             re.findall(r'<a href="([^"]+)"', table),
             re.findall(r'<span data-field="rating">(⭐+)</span>', table),
@@ -147,8 +150,26 @@ def test_developer_identity_and_surface_are_visibly_distinct(
 
 
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
+def test_reply_examples_stress_prose_without_changing_copyable_prompts(suffix):
+    text = (ROOT / f"tracks/personal/A3-save-the-method{suffix}.md").read_text(encoding="utf-8")
+    flags = code_line_flags(text)
+    for line, in_code in zip(text.split("\n"), flags, strict=True):
+        if in_code:
+            assert "**" not in line and not re.search(r"</?\w+>", line)
+
+    # The first reply gives away what the learner is busy with. That part is in bold, so readers spot it.
+    tone = text.split('id="skill-tone"', 1)[1].split('id="skill-write"', 1)[0]
+    leak, = re.findall(r"^> [^\n]*?\*\*([^*\n]+)\*\*", tone, re.M)
+    busy = {"": ("接小孩", "客戶簡報"), ".en": ("pick up my kid", "client presentation"), ".zh-Hans": ("接孩子", "客户汇报")}[suffix]
+    assert all(reason in leak for reason in busy)
+    # The reply that sounds like the learner keeps the greeting and drops the reasons.
+    final = re.findall(r"^> [^\n]+", tone, re.M)[-1]
+    assert not any(reason in final for reason in busy)
+
+
+@pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
 def test_everyday_catalog_is_compact_complete_and_visible(suffix: str) -> None:
-    text = (ROOT / f"branches/for-everyday-users{suffix}.md").read_text(encoding="utf-8")
+    text = (ROOT / f"resources/personal-assistant-reference{suffix}.md").read_text(encoding="utf-8")
     table = compact_catalog(text)
     assert len(re.findall(r'<div data-field="entry">', table)) == 17
     assert len(re.findall(r'<a href="', table)) == 17
@@ -165,7 +186,7 @@ def test_everyday_catalog_is_compact_complete_and_visible(suffix: str) -> None:
 
 @pytest.mark.parametrize("field", ("identity", "use", "status", "limits"))
 def test_compact_catalog_rejects_losing_an_original_field(field: str) -> None:
-    text = (ROOT / "branches/for-everyday-users.md").read_text(encoding="utf-8")
+    text = (ROOT / "resources/personal-assistant-reference.md").read_text(encoding="utf-8")
     changed, count = re.subn(rf'<div data-field="{field}">.*?</div>', "", text, count=1, flags=re.S)
     assert count == 1
     with pytest.raises(AssertionError):
@@ -283,30 +304,102 @@ def test_stage07_explanations_are_left_aligned_and_deploy_is_bold(suffix: str) -
     assert "|---:|" not in text  # the stage order is explanatory text, not a numeric measure
 
 
+# How many core terms each group of a page with a term list holds.
+# Track A has only four terms a page, so its tables have no group column. Neither does the student
+# page, which is also read on phones: a fourth column leaves two or three characters a line.
+TERM_LISTS = {
+    "branches/for-student": (6,),
+    "tracks/personal/A1-read-messages": (4,),
+    "tracks/personal/A2-check-calendar": (4,),
+    "tracks/personal/A3-save-the-method": (4,),
+    "tracks/personal/A4-every-sunday": (4,),
+    "tracks/cli/A1-cli-intro": (4, 1),
+    "tracks/cli/A2-cli-workflow": (3, 1),
+    "stages/05-claude-code-ecosystem": (1, 2, 1),
+    "tracks/cli/code-and-test": (2, 2),
+    "stages/harness-and-loop": (2, 2, 2),
+    "stages/review-and-trim": (2, 2, 2),
+    "tracks/cli/A3-cli-production": (2, 2),
+    "tracks/cli/shopping-list-lab": (3, 2),
+    "tracks/cli/github-lab": (2, 2),
+    "stages/03-tool-use-and-hello-agent": (4, 2),
+    "stages/06-memory-rag": (3, 2, 2),
+    "stages/04-agent-frameworks": (2, 3, 2),
+    "stages/07-multi-agent-production": (3, 1, 2, 1),
+}
+
+
 @pytest.mark.parametrize("suffix", ("", ".zh-Hans", ".en"))
-def test_b3_terms_read_as_one_list_on_github(suffix):
-    text = (ROOT / f"tracks/cli/A2-cli-workflow{suffix}.md").read_text(encoding="utf8")
+@pytest.mark.parametrize("stem", TERM_LISTS)
+def test_core_terms_are_a_table_on_github_and_a_list_on_the_site(stem: str, suffix: str) -> None:
+    text = (ROOT / f"{stem}{suffix}.md").read_text(encoding="utf-8")
     terms = text.split("## 🧩", 1)[1].split("\n## ", 1)[0]
-    assert "<details" not in terms and not re.search(r"^\|", terms, re.M)
-    assert len(re.findall(r"^- \*\*.+?\*\* .+", terms, re.M)) == 3
+    # The list itself is never folded. A short comparison after it may be.
+    assert "<details" not in terms.split("</table>", 1)[0] and terms.count('class="reader-core-terms reader-terms-list"') == 1
+    table = terms.split('<div class="reader-core-terms', 1)[1].split("</div>", 1)[0]
+    # On GitHub, `nowrap` keeps a short group name such as 動手前 on one line.
+    grouped = not stem.startswith(("tracks/personal/", "branches/for-student"))
+    head = (
+        r'<th scope="col" nowrap>[^<]+</th>(?:<th scope="col">[^<]+</th>){3}' if grouped
+        # Without widths, a phone squeezes the plain-words column to two or three characters a line.
+        else r'<th scope="col">[^<]+</th>(?:<th scope="col" width="32%">[^<]+</th>){2}'
+    )
+    assert re.search(rf"<tr>{head}</tr>", table)
+    rows = []
+    for group, size in zip(re.findall(r"<tbody>(.*?)</tbody>", table, re.S), TERM_LISTS[stem], strict=True):
+        assert grouped == (f'<th scope="rowgroup" rowspan="{size}" align="center" valign="middle" nowrap>' in group)
+        found = [re.findall(r"<td(?: nowrap)?>(.*?)</td>", row, re.S) for row in re.findall(r"<tr>(.*?)</tr>", group, re.S)]
+        assert len(found) == size
+        rows += found
+    # Name, plain words and how this page uses it: none may go missing.
+    assert all(len(row) == 3 and re.sub(r'<a id="[^"]+"></a>', "", row[0]).startswith("<strong>") and all(map(str.strip, row)) for row in rows)
+
+    site = mkdocs_hooks.list_short_terms(text, locale={"": "zh-TW", ".en": "en", ".zh-Hans": "zh-Hans"}[suffix])
+    items = re.findall(r"<li>(.*?)</li>", site, re.S)
+    assert "reader-terms-list" not in site and len(items) == len(rows)
+    dash, gap = (" — ", " ") if suffix == ".en" else (" ", "")
+    assert items == [f"{term}{dash}{meaning}{gap}{use}" for term, meaning, use in rows]
+
+
+def test_every_page_with_a_term_list_is_checked_here() -> None:
+    marked = {
+        path.relative_to(ROOT).as_posix()
+        for folder in ("stages", "tracks", "branches", "resources", "examples")
+        for path in (ROOT / folder).rglob("*.md")
+        if 'class="reader-core-terms reader-terms-list"' in path.read_text(encoding="utf-8")
+    }
+    assert marked == {f"{stem}{suffix}.md" for stem in TERM_LISTS for suffix in ("", ".en", ".zh-Hans")}
+
+
+@pytest.mark.parametrize("broken", (
+    lambda text: text.replace("<tr><td><strong>", '<tr class="x"><td><strong>', 1),
+    lambda text: re.sub(r"<thead>.*?</thead>\n", "", text, count=1, flags=re.S),
+    lambda text: re.sub(r"<tbody>.*?</tbody>\n", "", text, flags=re.S),
+    lambda text: re.sub(r"(<td><strong>[^<]+</strong></td>)<td>.*?</td>", r"\1", text, count=1),
+), ids=("row it cannot read", "no header", "no terms", "missing cell"))
+def test_a_broken_term_table_stops_the_build(broken) -> None:
+    text = (ROOT / "tracks/cli/A1-cli-intro.md").read_text(encoding="utf-8")
+    terms = '<div class="reader-core-terms' + text.split('<div class="reader-core-terms', 1)[1].split("</div>", 1)[0] + "</div>"
+    assert "<ul>" in mkdocs_hooks.list_short_terms(terms, locale="zh-TW")
+    assert broken(terms) != terms
+    with pytest.raises(ValueError):
+        mkdocs_hooks.list_short_terms(broken(terms), locale="zh-TW")
+
+
+def test_only_marked_term_tables_become_a_list() -> None:
+    text = (ROOT / "stages/00-foundations.md").read_text(encoding="utf-8")
+    assert 'class="reader-core-terms"' in text
+    assert mkdocs_hooks.list_short_terms(text, locale="zh-TW") == text
 
 
 @pytest.mark.parametrize("suffix", ("", ".en", ".zh-Hans"))
 def test_b1_groups_the_five_visible_terms(suffix: str) -> None:
     text = (ROOT / f"tracks/cli/A1-cli-intro{suffix}.md").read_text(encoding="utf-8")
     terms = text.split("## 🧩", 1)[1].split("\n## ", 1)[0]
-    assert "<details" not in terms and not re.search(r"^\|", terms, re.M)
-    assert terms.count('class="reader-core-terms"') == 1
-    groups = re.findall(r"<tbody>(.*?)</tbody>", terms, re.S)
-    assert len(groups) == 2
-    for group, labels in zip(groups, (("Coding agent" if suffix == ".en" else "Coding Agent", "Workspace", "Read-only"), ("Diff", "Restore")), strict=True):
-        assert f'scope="rowgroup" rowspan="{len(labels)}"' in group
-        rows = re.findall(r"<tr>(.*?)</tr>", group, re.S)
-        for row, label in zip(rows, labels, strict=True):
-            cells = re.findall(r"<td>(.*?)</td>", row, re.S)
-            assert len(cells) == 3
-            assert label in cells[0] and "<strong>" in cells[0]
-            assert all(cell.strip() for cell in cells)
+    assert not re.search(r"^\|", terms, re.M)
+    labels = ("Coding agent" if suffix == ".en" else "Coding Agent", "Requirement", "Workspace", "Permission", "Prototype")
+    for name, label in zip(re.findall(r"<td><strong>(.*?)</strong></td>", terms), labels, strict=True):
+        assert label in name
     # The guide linked from B1 now separates the assistant from the model behind it.
     assert f"resources/cli-agents-guide{suffix}.md" in text
     guide = (ROOT / f"resources/cli-agents-guide{suffix}.md").read_text(encoding="utf-8")
@@ -438,25 +531,45 @@ def test_track_b_outcomes_and_copyable_rules(suffix: str) -> None:
 
     # Each B1 exercise shows, outside every fold, what the reader should end up seeing.
     b1 = re.sub(r"<details\b.*?</details>", "", lesson("tracks/cli/A1-cli-intro"), flags=re.S)
-    found = {"": "**第 4 行**", ".zh-Hans": "**第 4 行**", ".en": "**line 4**"}[suffix]
-    outcomes = {"practice-copy": (found, "`shoping.py`", "`shopping.py`"),
-                "cli-1": ("`python shopping.py`", "`shoping.py`")}
+    counts = {"": ("**1 人**", "**3 人**", "**2 人**"), ".zh-Hans": ("**1 人**", "**3 人**", "**2 人**"),
+              ".en": ("**1**", "**3**", "**2**")}[suffix]
+    outcomes = {"dinner-ask": ("`plan.txt`",), "dinner-first": ("`index.html`", *counts), "ledger-b1": (counts[1],)}
     for anchor, results in outcomes.items():
-        exercise = b1.split(f'id="{anchor}"', 1)[1].split("### ", 1)[1].split("\n### ", 1)[0]
+        exercise = b1.split(f'id="{anchor}"', 1)[1].split("### ", 1)[1].split("\n### ", 1)[0].split("\n## ", 1)[0]
         prose = re.sub(r"```.*?```", "", exercise, flags=re.S)
-        assert all(result in prose for result in results)
+        assert all(result in prose for result in results), anchor
+    # The optional Git lab must save a correct README, even when starting from a fresh kit.
+    setup = lesson("tracks/cli/shopping-list-lab").split('id="recipe-run"', 1)[1].split("git init", 1)[0]
+    assert "`README.txt`" in setup and "`python shopping.py`" in setup
 
-    # The notice rule became the A3 step card. The B3 rules file keeps the project safe.
+    # The Track A steps never pick a time, tell others the learner's plans or send anything. The Track B requests say what to
+    # leave alone, how many tries are allowed, and that saving or sharing waits for the reader.
     cards = {
-        ("branches/for-everyday-users", "make-a-skill", "text"): {
-            "": ("空檔", "日期、時間、地點", "待確認", "停下來問我", "只寫草稿，不要傳送"),
-            ".zh-Hans": ("空档", "日期、时间、地点", "待确认", "停下来问我", "只写草稿，不要发送"),
-            ".en": ("free", "date, time\n   and place", "Needs confirmation", "stop and ask me", "Draft only. Don’t send."),
+        ("tracks/personal/A3-save-the-method", "skill-write", "text"): {
+            "": ("一項寫一行", "標「待確認」", "還沒對行事曆", "時間讓我自己選", "不說我在忙什麼", "不要寄出"),
+            ".zh-Hans": ("一项写一行", "标“待确认”", "还没对日历", "时间让我自己选", "不说我在忙什么", "不要发出去"),
+            ".en": ("one line per item", 'write "to confirm"', "not checked yet", "Let me choose\n   the times",
+                    "Don't say what\n   I'm busy with", "Don't send anything"),
         },
         ("tracks/cli/A2-cli-workflow", "cli-5", "markdown"): {
-            "": ("只改我說到的地方", "不要動測試檔", "python -m unittest", "沒有全部通過就停", "不要自己提交"),
-            ".zh-Hans": ("只改我说到的地方", "不要动测试文件", "python -m unittest", "没有全部通过就停", "不要自己提交"),
-            ".en": ("Change only what I", "Leave the test file", "python -m unittest", "If any test fails,\n   stop", "Don't commit"),
+            "": ("沒回覆的人不算有空", "由我決定", "一次只改我說的那件事"),
+            ".zh-Hans": ("没回复的人不算有空", "由我决定", "一次只改我说的那件事"),
+            ".en": ("No reply doesn't\ncount as free", "let me\nchoose", "Change only the one\nthing I ask for"),
+        },
+        ("tracks/cli/A3-cli-production", "fix-until-pass", "text"): {
+            "": ("只改 index.html", "不要改考題", "六題全部重跑", "最多改 3 次", "說明卡在哪一題"),
+            ".zh-Hans": ("只改 index.html", "不要改考题", "六题全部重跑", "最多改 3 次", "说明卡在哪一题"),
+            ".en": ("Only edit\n   index.html", "Don't\n   change the cases", "run all six again", "3 edits at\n   most", "say which\ncase is stuck"),
+        },
+        ("tracks/cli/shopping-list-lab", "fix-it", "text"): {
+            "": ("只改 shopping.py", "不要改測試", "python -m unittest"),
+            ".zh-Hans": ("只改 shopping.py", "不要改测试", "python -m unittest"),
+            ".en": ("Edit only shopping.py", "Keep tests unchanged", "python -m unittest"),
+        },
+        ("tracks/cli/github-lab", "run-the-flow", "text"): {
+            "": ("先寫測試", "最多改三次", "分享前檢查", "不要提交或上傳"),
+            ".zh-Hans": ("先写测试", "最多改三次", "分享前检查", "不要提交或上传"),
+            ".en": ("Write the\ntests first", "three edits\nat most", "share check", "Don't commit or push"),
         },
     }
     for (stem, anchor, language), fields in cards.items():
@@ -569,7 +682,7 @@ def test_every_stop_keeps_the_seven_signposts() -> None:
     # Stage 0 shows the same signposts as pictures, so its titles carry no symbols.
     stops = [page for folder in ("stages", "tracks/cli") for page in (ROOT / folder).glob("*.md")
              if not page.name.startswith(("00-", "DESIGN"))]
-    assert len(stops) == 48
+    assert len(stops) == 54
     missing = {}
     for page in stops:
         titles = set(re.findall(r"^## (.)", page.read_text(encoding="utf-8"), re.M))
@@ -593,7 +706,7 @@ def test_a_check_date_is_never_hidden_from_the_reader() -> None:
 FEWER_STARS = {
     "https://github.com/anthropics/skills": "resources/cookbook",
     "https://github.com/f/prompts.chat": "branches/for-teacher",
-    "https://github.com/run-llama/llama_index": "stages/04-agent-frameworks",
+    "https://github.com/run-llama/llama_index": "resources/agent-build-reference",
     "https://platform.claude.com/docs/en/get-started": "stages/01-llm-basics",
 }
 
@@ -624,11 +737,16 @@ def test_a_resource_has_the_same_stars_on_every_page() -> None:
 BRAND_ICON_PAGES = {
     "tracks/cli/A1-cli-intro": 42,
     "tracks/cli/A2-cli-workflow": 23,
-    "stages/05-claude-code-ecosystem": 16,
+    "stages/05-claude-code-ecosystem": 14,
+    "resources/coding-agent-reference": 5,
     "resources/cli-agents-guide": 17,
     "resources/setup-guide": 16,
     "branches/for-developer": 16,
-    "branches/for-everyday-users": 13,
+    "resources/personal-assistant-reference": 13,
+    "tracks/personal/A1-read-messages": 13,
+    "tracks/personal/A2-check-calendar": 12,
+    "tracks/personal/A3-save-the-method": 7,
+    "tracks/personal/A4-every-sunday": 10,
 }
 
 

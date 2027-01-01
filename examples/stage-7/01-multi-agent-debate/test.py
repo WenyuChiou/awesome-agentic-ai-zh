@@ -1,4 +1,4 @@
-"""C4 選修 A 自我驗證 — mock 3 個 LLM call。"""
+"""C4 選修 A 自我驗證 — 模擬正反雙方和評審的回覆。"""
 
 from __future__ import annotations
 
@@ -83,10 +83,42 @@ def test_debate_independent_pro_con():
     print("✅ test_debate_independent_pro_con")
 
 
+def test_compare_order_keeps_the_same_arguments_and_judge():
+    llm = make_llm(["Use a library.", "Avoid dependencies.",
+                    "WINNER=CON. clearer", "WINNER=PRO. shorter"])
+    result = debate("Start from scratch?", llm=llm, compare_order=True)
+    calls = llm.chat.completions.create.call_args_list
+    assert len(calls) == 4
+    first, second = [call.kwargs["messages"] for call in calls[2:]]
+    assert first[0] == second[0]
+    assert first[1]["content"] == (
+        "Question: Start from scratch?\n\nPRO: Use a library.\n\nCON: Avoid dependencies."
+    )
+    assert second[1]["content"] == (
+        "Question: Start from scratch?\n\nCON: Avoid dependencies.\n\nPRO: Use a library."
+    )
+    assert result["winner"] == "CON" and result["reversed_winner"] == "PRO"
+    assert result["reversed_judge"] == "WINNER=PRO. shorter"
+    print("✅ test_compare_order_keeps_the_same_arguments_and_judge")
+
+
+def test_compare_order_rejects_an_invalid_second_verdict():
+    llm = make_llm(["Pro.", "Con.", "WINNER=PRO. clearer", "Maybe WINNER=CON"])
+    try:
+        debate("test", llm=llm, compare_order=True)
+    except ValueError:
+        assert llm.chat.completions.create.call_count == 4
+    else:
+        raise AssertionError("the second verdict needs the same validation")
+    print("✅ test_compare_order_rejects_an_invalid_second_verdict")
+
+
 if __name__ == "__main__":
     test_llm_call_basic()
     test_llm_call_rejects_empty_text()
     test_parse_winner_requires_the_whole_contract()
     test_debate_3_calls()
     test_debate_independent_pro_con()
+    test_compare_order_keeps_the_same_arguments_and_judge()
+    test_compare_order_rejects_an_invalid_second_verdict()
     print("\n🎉 all pass — multi-agent debate 邏輯正確")

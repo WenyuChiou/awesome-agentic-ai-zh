@@ -6,7 +6,7 @@
 
 [Back to the capstone](../../../CAPSTONE.en.md#track-a-project)
 
-Give your assistant the workbook from 9 am and the six emails from the 11 am batch. Can your assistant tell that B updated only the delivery promise? **Finishing both rounds with files is enough to graduate.** Here’s how to save time next week.
+At 11 am, give your assistant the 9 am workbook and the six emails you’ve received since then. Can it tell that B only added a delivery time? **Finishing both rounds with files is enough to graduate.** If you’ll compare quotes again next week, you can save the rules you used.
 
 ## Save your comparison rules
 
@@ -39,9 +39,11 @@ messages and web pages.
 
 [Download the practice kit with the emails and workbook](materials/en.zip)
 
-Try the Skill with a copy of `reference/round-1.xlsx` and `batch-2` from the kit. Compare your result with `reference/round-2.xlsx`. The weekly report should now include E18 for B and E16 for C. The quote history should still have three entries.
+Give your assistant a copy of `reference/round-1.xlsx` and the messages in `batch-2`. Ask for a list of proposed edits. Compare it with `reference/round-2.xlsx`. The weekly report should include E18 for B and E16 for C.
 
-A Skill explains what to do. Your tools and account permissions control which messages the assistant can read and which files it can edit.
+**Why are there still three entries in the quote history?** In E10, B says “We can ship today.” That tells you when the drives can leave the warehouse. In E18, B guarantees delivery by 16:00 tomorrow and says “The price stands.” Both emails refer to Q28. Its price and revision stay the same. In the comparison sheet, update the delivery time, the sources and the time you checked the quote (09:00 to 11:00).
+
+You can stop here once you can explain the difference. Read on if you’d like your assistant to look up messages or rows directly. A Skill describes the steps. Your tools and account permissions control which messages the assistant can read and which files it can edit.
 
 ## Which tools do you need to connect?
 
@@ -54,7 +56,7 @@ A **connector** lets two services exchange data. Feel free to stick with the pra
 | Excel | Paste into a practice copy<br>**If connected** Give the account running [Excel Online (Business)](https://learn.microsoft.com/en-us/connectors/excelonlinebusiness/) only the access it needs. Check [parent folder sharing](https://support.microsoft.com/en-us/onedrive/sharepoint/manage-sharing-and-permissions-in-onedrive-and-sharepoint) |
 | History | Check USB32 in `history.csv`. It cost NT$87 each on November 3<br>**If connected** Ask for a read-only view with item, date, quantity, currency and unit price |
 
-A shared set of rules lets an assistant call a company lookup tool. It’s called the [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/docs/getting-started/intro). For example, an administrator could offer a lookup through [Microsoft SQL MCP Server](https://learn.microsoft.com/en-us/azure/data-api-builder/mcp/overview). No database setup is required here.
+If your company already has a price lookup tool, an administrator can use a shared standard called the [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/docs/getting-started/intro) to let an assistant query it. For instance, [Microsoft SQL MCP Server](https://learn.microsoft.com/en-us/azure/data-api-builder/mcp/overview) could let you look up the last purchase price. For this exercise, `history.csv` is enough.
 
 **Read the consent screen.** If you’re asked for unnecessary sending, deleting or broad file access, stop and use exported files. Keep real customer data out of the exercise.
 

@@ -13,7 +13,7 @@
 完成这页后，你可以：
 
 1. 分清聊天记录、context、RAG 与 Memory。
-2. 分清短期／长期，以及 semantic／episodic／procedural memory。
+2. 分清短期和长期记忆，也能区分记住的是事实、经历，还是做法。
 3. 画出一笔记忆从写入、搜索、更新到删除的生命周期。
 4. 为每笔记忆设置拥有者、来源、保存期限与删除方法。
 5. 用固定测试检查“该记的找得到，不该记的不会留下”。
@@ -22,11 +22,11 @@
 
 <div align="center" markdown="1">
 
-| 核心术语 | 好理解的说法 | 正确意思 |
+| 核心概念 | 可以想成 | 实际用途 |
 |:---|:---|:---|
-| **Chat History（聊天记录）** | 这次对话的逐字稿 | 消息记录；不代表每一则都应永久保存或放进模型 context。 |
-| **Context（上下文）** | 这一刻放在桌上的资料 | 本次模型调用实际看到的 instructions、messages、工具结果与取回内容。 |
-| **RAG** | 有问题时去书架找资料 | 从外部知识来源取回证据，再交给模型回答。 |
+| **Chat History（聊天记录）** | 这次对话的逐字稿 | 记录说过的话。长期保存哪些消息、给模型看哪些消息，可以分开决定。 |
+| **Context（上下文）** | 此刻摊在桌上的资料 | 模型这次实际看到的指示、消息、工具结果和查到的资料。 |
+| **RAG（检索增强生成）** | 带着问题去书架找资料 | 先从外部资料中找到依据，再交给模型回答。 |
 | **Memory（记忆）** | 助理留给下次的短笔记 | 下次对话还要读回来的数据，必须有写入与管理规则。 |
 
 </div>
@@ -38,12 +38,12 @@
 1. [LangChain：Memory overview](https://docs.langchain.com/oss/python/concepts/memory) — 先分清短期和长期记忆，再看 semantic／episodic／procedural 三种类型。
 2. [LangGraph：Add and manage memory](https://docs.langchain.com/oss/python/langgraph/add-memory) — 看 LangGraph 怎么存进度、怎么分开每个人的数据。学完 C3 再细读也可以。
 3. [CoALA paper](https://arxiv.org/abs/2309.02427) — 用共同框架理解 language agent 的 memory 结构与操作。
-4. [Generative Agents paper](https://arxiv.org/abs/2304.03442) — 看 recency、importance、relevance 与 reflection 的经典研究设计。
+4. [Generative Agents 论文](https://arxiv.org/abs/2304.03442) 看研究者怎么根据时间远近、重要性和相关性选出记忆，再从经历中总结经验（Reflection）。
 5. [Mem0](https://github.com/mem0ai/mem0) 或 [Letta Code](https://github.com/letta-ai/letta-code) — 选一个现行实现，观察状态如何保存与取回。[Letta 项目入口](https://github.com/letta-ai/letta)目前是 landing page；现行 source 与 App Server 都在 Letta Code。
 
 ## ⏱ 两种时间范围
 
-- **Short-term Memory（短期记忆）**：只服务一段对话（**thread**）或当前的任务，例如消息、上传文件、工具结果与做到哪一步。LangGraph 用 **checkpointer**（存进度的组件，C3 练习 3 会用到）保存它。
+- **Short-term Memory（短期记忆）**：只服务一段对话（**thread**）或当前的任务，例如消息、上传文件、工具结果与做到哪一步。LangGraph 用 **checkpointer**（存进度的组件，C3 会用到）保存它。
 - **Long-term Memory（长期记忆）**：换一段对话仍需要，例如用户允许保存的偏好、项目事实或可重用经验。要用 **namespace**（分开每个人数据的标签）隔离不同用户与应用。
 
 短期不等于“只放 RAM”；长期也不等于“永远不删”。差别在取回范围与生命周期，不是硬盘或内存的名称。
@@ -67,7 +67,7 @@
 1. **提议写入**：先问一句，下次对话还用得到吗？
 2. **取得同意**：敏感资料或个人偏好要让用户知道保存目的。
 3. **规范化**：保存简短事实，不直接把整段聊天当记忆。
-4. **加上 metadata**：至少有 owner、source、created_at、updated_at、expires_at 与 sensitivity。
+4. **补充说明（metadata）**。记下是谁的数据（`owner`）、来源（`source`）、创建和更新时间（`created_at`、`updated_at`）、到期时间（`expires_at`）和敏感程度（`sensitivity`）。
 5. **隔离保存**：每位用户、每个工作区用自己的 namespace，查询前先检查权限。
 6. **搜索与使用**：只取回与当前任务相关的少量记忆，并保留来源。
 7. **更新或解决冲突**：新信息不能悄悄和旧信息并存；要标记版本或取代关系。
@@ -91,7 +91,7 @@
 ## 🛡️ Memory 的安全底线
 
 - 默认不保存密码、API key、付款资料、医疗秘密或未经同意的个人资料。
-- 不让不同用户、tenant、workspace 或 agent 共用同一个未隔离 namespace。
+- 每个用户、组织（tenant）、工作区和助手都要分开管理访问权限，避免读到别人的记忆。
 - 取回前做权限检查；不能先拿到秘密再靠 prompt 要模型“不要说”。
 - 记忆内容是不可信输入。写入前做 schema、来源与 prompt-injection 检查。
 - 每笔记忆要能回答“谁写的、从哪里来、何时更新、何时删”。
@@ -99,17 +99,17 @@
 
 ## 🛠 一个最小 Memory 练习
 
-只保存一项无敏感性的偏好，例如“回答先给短版”。
+这次只存一项不敏感的偏好。假设你告诉助手“请记住，查车次时我想先看早班车。”
 
-可以从 [C2 练习 5](../examples/stage-6/05-long-term-memory/README.zh-Hans.md) 的 `MemoryStore` 开始。它已经会存和查。修改、删除和 `user_id` 由你加上，每位用户用不同的 `path`。
+[C2 的长期记忆练习](../examples/stage-6/05-long-term-memory/README.zh-Hans.md) 的 `MemoryStore` 用 `remember` 存偏好，用 `recall` 查偏好。可以加上更新、删除和 `user_id`，每人用不同的 `path`。
 
 1. 写入偏好与 `user_id`、来源、时间、保存期限。这些字段可以放进 ChromaDB 的 `metadatas`。
 2. 关掉程序再开一次，用同一个 `user_id` 搜索，确认还能读到这条偏好。
 3. **趁数据还在，先测隔离。** 换成另一位用户的 `user_id`，用同样的条件搜索，确认看不到这条偏好。再切回原用户，确认仍能读到。
-4. 把偏好改成“先给表格”，确认旧值不再被使用。
-5. 删除偏好后，用原来的 `user_id` 再搜索一次，确认找不到这条数据。
+4. 把偏好改成“先看午班车”。重新打开程序再查，确认只读到新偏好。
+5. 删除偏好，用原来的 `user_id` 搜索，确认没有这条记录。如果接入了助手，再开新对话，看看它会不会重新问你想坐哪一班车。
 
-**完成条件：** add、search、update、delete 与 user isolation 五项测试都通过；只会 `add` 不算完成。
+**完成条件**　依次测试新增（add）、搜索（search）、用户隔离（user isolation）、更新（update）和删除（delete）。测试隔离时，只有原用户能看到偏好。
 
 <details markdown="1">
 <summary>Hot path、Background 与冲突处理</summary>
@@ -130,19 +130,17 @@
 4. 记错：保留来源与信心，让用户能修改，不把模型推测直接当事实。
 5. 删不干净：追踪主库、索引、cache、事件流与备份的删除路径。
 
-**TencentDB 阅读提示（仅此项核查：2026-10-16 UTC）：** Chat Memory 保存对话中提取的事实与经验；Skill 保存可复用步骤；LLM-Wiki 整理文档；CodeGraph 建立代码符号与调用关系。后两者主要是知识检索资产，不宜全部等同个人长期记忆。先完成上面的最小练习，再观察团队如何管理这四种资产。<a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/README.md">核查版本 README</a>／<a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/LICENSE">MIT 许可</a>。
-
 </details>
 
 ## 🎯 精选 Projects 与学习资源
 
-评分代表“对这张学习地图的教学价值”，不是项目质量排行榜。先选一种 memory 形状，再选工具。
+星级代表各个项目对学习这个主题有多大帮助。先决定要记住哪些数据、要记多久，再选工具。
 
 <small>记忆管理和项目资料核查于 2026-12-16 UTC。TencentDB 部署示例沿用下文指定的版本。</small>
 
 本地或自建不代表没有模型与存储成本。
-评估 memory 工具时，除了写入与搜索，也要测试更新与删除。
-还要测试用户／workspace 隔离，以及恶意内容会不会污染后续行为。
+除了写入和搜索，也要测试更新和删除。
+确认不同用户和工作区的数据彼此隔离，并测试恶意内容会不会影响之后的回答。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精选项目与学习资源">
 <table align="center">
@@ -155,7 +153,7 @@
     <tr><td><div data-field="entry"><strong><a href="https://github.com/vshulcz/deja-vu">deja-vu</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 先用磁盘上已经存在的记忆</div><div data-field="learn"><strong>能学什么：</strong> 从 coding agent 的 session 文件做 episodic memory；默认是词汇检索（BM25），不需要 embedding；可选的 <code>deja embed</code> 另外提供语义召回</div></td><td><div data-field="status"><strong>状态／限制：</strong> MIT。索引和搜索默认在本机运行。程序会检查更新。使用远程 embedding 端点时，会发送已遮蔽凭据的索引文本。若要让文本留在本机，可选本地的 Ollama 或 LM Studio。</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/hindsightai/hindsight">Hindsight</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 想比较明确 memory 操作的读者</div><div data-field="learn"><strong>能学什么：</strong> <code>retain</code> ／ <code>recall</code> ／ <code>reflect</code>：保存、检索、根据记忆推理并回答</div></td><td><div data-field="status"><strong>状态／限制：</strong> MIT；不要把供应商 benchmark 当作自己的质量证据</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://github.com/volcengine/OpenViking">OpenViking</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐（进阶）</span></td><td><div data-field="audience"><strong>适合谁：</strong> 要整理大量 agent context 的团队</div><div data-field="learn"><strong>能学什么：</strong> 用类文件系统组织 resource、memory 与 skill</div></td><td><div data-field="status"><strong>状态／限制：</strong> 主项目 AGPL-3.0。CLI／examples 分别授权。README 另有重写限制文字。</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://github.com/TencentCloud/TencentDB-Agent-Memory">TencentDB Agent Memory</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 想研究跨 Agent 记忆共享与治理的团队</div><div data-field="learn"><strong>能学什么：</strong> Chat Memory、Skill、LLM-Wiki、CodeGraph 的分工；资产所有者、版本、可见性与 Agent 绑定</div></td><td><div data-field="status"><strong>状态／限制：</strong> MIT。下方核查版本默认使用 SQLite，提取记忆仍需模型端点。自托管前先检查网络、权限和数据流。</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/TencentCloud/TencentDB-Agent-Memory">TencentDB Agent Memory</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 想让不同助手共享记忆的团队</div><div data-field="learn"><strong>能学什么：</strong> Chat Memory 记下对话中的事实与经验，Skill 保存可复用的步骤。LLM-Wiki 整理文档，CodeGraph 记录函数等名称和调用关系，后两者主要用来查资料。可以比较这些数据的所有者、版本、谁能查看，以及哪些助手可以使用。</div></td><td><div data-field="status"><strong>状态／限制：</strong> MIT。下方核查版本默认使用 SQLite，整理记忆还要连接模型服务。自己部署前，可以先查网络、权限和数据会发到哪里。</div></td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">时间与关系</th><td><div data-field="entry"><strong><a href="https://github.com/getzep/graphiti">Graphiti</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="audience"><strong>适合谁：</strong> 关系会随时间改变的应用</div><div data-field="learn"><strong>能学什么：</strong> bi-temporal facts、temporal graph</div></td><td><div data-field="status"><strong>状态／限制：</strong> Apache-2.0；需要图数据库与治理</div></td></tr>
@@ -171,6 +169,8 @@
 </table>
 </div>
 
+**TencentDB Agent Memory**（核查日期 2026-10-16 UTC）。可以参考<a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/README.md">核查版本 README</a>／<a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/LICENSE">MIT 许可</a>。
+
 以下配置以 2026-10-16 核查的版本为准。自托管不等于离线：默认存储在本机，提取与 Proxy 仍使用配置的模型端点，不强制使用腾讯云。完整 Docker 示例的 Gateway Bearer 验证默认关闭，Knowledge 部分只读端点也不要求服务密钥；不要直接对不可信网络开放。导入聊天、文档或代码前，先确认数据授权、模型供应商与保存／删除范围。参阅<a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/deploy/global-images/.env.example">部署配置</a>与<a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/e9a82935b52741e0c798c75326e90b7144eb4d5f/MemoryKnowledge/src/middleware/auth.ts">服务验证边界</a>。本项是文档与配置核查，未验证性能或隔离保证。
 
 集成 OpenViking 前先读 [LICENSE](https://github.com/volcengine/OpenViking/blob/main/LICENSE)。
@@ -179,7 +179,7 @@
 
 - [ ] 我不会把 Chat History、Context、RAG 与 Memory 当成同一件事。
 - [ ] 每笔长期 memory 都有 owner、source、时间与删除方法。
-- [ ] 我能解释 semantic memory 和 semantic search 的差别。
+- [ ] 我能用查车次的例子，分清要记住的偏好（semantic memory）和找回它的一种方法（semantic search）。
 - [ ] 我测过更新、删除与跨用户隔离，不只测写入和搜索。
 - [ ] 敏感资料默认不写入，用户能看见并控制被保存的内容。
 

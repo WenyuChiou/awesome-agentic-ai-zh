@@ -4,13 +4,13 @@
 
 # Exercise 3: Write the loop yourself (ReAct)
 
-Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 3.
+An optional exercise in [C1 — Tools and the loop](../../../stages/03-tool-use-and-hello-agent.en.md).
 > 🎓 Open a terminal in the project folder that contains `stages` and `examples`. [Activate `.venv`](../../../resources/setup-guide.en.md#stage-3), then run `cd examples/stage-3/03-react-from-scratch`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **On your first read, look for three things.** How does the assistant request a tool? How does the program return the result? When does the loop stop?
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **This exercise matches Section 4.2 (ReAct); compare your code with the [`learn_version` branch](https://github.com/jjyaoao/HelloAgents/tree/learn_version)**
-> - [The original ReAct paper](https://arxiv.org/abs/2210.03629) (Yao et al. 2022, Section 3) + [pguso/ai-agents-from-scratch](https://github.com/pguso/ai-agents-from-scratch) (built from zero with a local model)
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) covers ReAct in **Section 4.2**. The code on the [`learn_version` branch](https://github.com/jjyaoao/HelloAgents/tree/learn_version) shows how an assistant uses a tool’s result to decide what to do next.
+> - [The original ReAct paper](https://arxiv.org/abs/2210.03629) (Yao et al. 2022, Section 3) + [ai-agents-from-scratch](https://github.com/pguso/ai-agents-from-scratch) (built from zero with a local model)
 > - More resources: [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
 
@@ -54,15 +54,44 @@ Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 <a id="path-b-anthropic-cloud-comparison"></a>
 ### Cloud version (Anthropic, for comparison)
 
+**Budget** You can set aside US$0.05 per run. [Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) costs US$1 per million input tokens and US$5 per million output tokens at [standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
+
+At those rates, the estimated cost per request in US dollars is `(input tokens × 1 + output tokens × 5) ÷ 1,000,000`. Tool descriptions and system instructions count as input.
+
+When you run the example as shown, the program makes 1 model request per round for up to 5 rounds. Add the charges for the rounds that actually ran.
+
+The optional C1 exercises cost US$0 in API fees if you use only local models. Turning the weather tool into an MCP server doesn’t call a model. To estimate the chapter total, add the cloud charges for each exercise, including retries. If you switch models, use the new rates.
+
+<small>Model ID and standard rates checked · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
-$env:ANTHROPIC_API_KEY = "your-key"
-python starter_anthropic.py
 ```
 
-On macOS or Linux, replace the second line with `export ANTHROPIC_API_KEY="your-key"`.
+Choose the command for your shell. At the prompt, paste your key and press Enter. Your input stays hidden.
 
-Budget: reserve **$0.05** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
+**PowerShell**
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>How do I set a key in Bash on macOS or Linux?</summary>
+
+On a Mac, type `bash` and press Enter to start Bash.
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+</details>
+
+Run the exercise in the same terminal.
+
+```powershell
+python starter_anthropic.py
+```
 
 Expected output (local version). The program prints in Chinese, so this is a translation. The model may word its lines differently:
 
@@ -102,9 +131,10 @@ Both tests use `unittest.mock`, so they make no real API calls and cost $0. The 
 ✅ test_react_loop_respects_max_iter
 ```
 
-## Program structure walkthrough
+<a id="program-structure-walkthrough"></a>
+## How does the next step get the population figures?
 
-Open `starter.py` and look for these in order:
+Find Taipei’s sample population, `2602000`, in `starter.py`. When `lookup_fact` returns that number, `react_loop` adds it to the conversation in `messages`. Once both figures are there, the model can ask `calculator` to evaluate `2602000 / 8336000`.
 
 | Section | What it does |
 |---|---|
@@ -114,7 +144,9 @@ Open `starter.py` and look for these in order:
 | `TOOL_IMPL` | Which function each tool name runs |
 | `TOOL_FIELDS` | The one field each tool accepts |
 | `execute_tool` | Checks the name and arguments, then runs the tool |
-| `react_loop` | Main loop. Puts each tool result back into `messages` and stops at `max_iter` |
+| `react_loop` | Returns tool results to the model so it can look up another fact, calculate or answer |
+
+The local starter calls the loop with `max_iter=5`. If the model has no answer after 5 rounds, the program stops and prints a warning.
 
 ## Common pitfalls
 

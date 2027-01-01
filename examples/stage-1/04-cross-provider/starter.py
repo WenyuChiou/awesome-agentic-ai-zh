@@ -6,9 +6,7 @@ Stage 1 練習 4：同一題，問不同的模型 — starter.py
 
 跑法：
     pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=...   # 至少設一個
-    export OPENAI_API_KEY=...      # （可選）
-    export GOOGLE_API_KEY=...      # （可選）
+    # 依同一個資料夾的 README 設定 ANTHROPIC_API_KEY、OPENAI_API_KEY、GOOGLE_API_KEY。
     python starter.py
 
 驗證：
@@ -35,7 +33,7 @@ class Reply:
     model: str
     text: str
     in_tokens: int
-    out_tokens: int
+    out_tokens: int | None
     latency_ms: int
 
 
@@ -69,7 +67,7 @@ def call_openai(prompt: str) -> Reply | None:
     client = OpenAI()
     t0 = time.time()
     r = client.chat.completions.create(
-        model="gpt-5-mini",
+        model="gpt-6-luna",
         # 推理模型不收 max_tokens。這個上限也包含看不到的推理 token，所以留寬一點。
         max_completion_tokens=1000,
         reasoning_effort="low",
@@ -77,7 +75,7 @@ def call_openai(prompt: str) -> Reply | None:
     )
     return Reply(
         provider="OpenAI",
-        model="gpt-5-mini",
+        model="gpt-6-luna",
         text=r.choices[0].message.content or "",
         in_tokens=r.usage.prompt_tokens,
         out_tokens=r.usage.completion_tokens,
@@ -90,19 +88,23 @@ def call_gemini(prompt: str) -> Reply | None:
         return None
     from google import genai
 
+    model = "gemini-3.6-flash"
     client = genai.Client()
     t0 = time.time()
     r = client.models.generate_content(
-        model="gemini-3.5-flash",
+        model=model,
         contents=prompt,
     )
     usage = getattr(r, "usage_metadata", None)
+    # Google 把回答和思考分開記錄，兩者都算輸出。缺少回答用量時不能當成零。
+    answer_tokens = getattr(usage, "candidates_token_count", None)
+    thinking_tokens = getattr(usage, "thoughts_token_count", None) or 0
     return Reply(
         provider="Google",
-        model="gemini-3.5-flash",
+        model=model,
         text=r.text,
         in_tokens=getattr(usage, "prompt_token_count", 0) or 0,
-        out_tokens=getattr(usage, "candidates_token_count", 0) or 0,
+        out_tokens=answer_tokens + thinking_tokens if answer_tokens is not None else None,
         latency_ms=int((time.time() - t0) * 1000),
     )
 
@@ -123,7 +125,8 @@ if __name__ == "__main__":
     replies = compare(PROMPT)
 
     for r in replies:
-        print(f"\n[{r.provider} / {r.model}]  latency={r.latency_ms}ms  in={r.in_tokens} out={r.out_tokens}")
+        out = r.out_tokens if r.out_tokens is not None else "?"
+        print(f"\n[{r.provider} / {r.model}]  latency={r.latency_ms}ms  in={r.in_tokens} out={out}")
         print(r.text)
 
     # === 自我驗證 ===
@@ -131,4 +134,4 @@ if __name__ == "__main__":
     for r in replies:
         assert len(r.text) > 5, f"{r.provider} 的回答太短"
         assert r.in_tokens > 0, f"{r.provider} 沒有回報輸入詞元數"
-    print(f"\n✅ 練習 4 完成：收到 {len(replies)} 家的回答，可以比較說法、長度和費用")
+    print(f"\n✅ 練習 4 完成：收到 {len(replies)} 份回答。可以看看回答內容、等待時間和用量。")

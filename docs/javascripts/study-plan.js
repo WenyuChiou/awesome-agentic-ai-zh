@@ -18,6 +18,7 @@
       const list = passage?.nextElementSibling;
       return {
         name: title.textContent.trim(),
+        icon: heading.querySelector("img.course-symbol"),
         example: passage?.textContent.trim(),
         steps: list?.matches("ol") ? Array.from(list.children) : [],
       };
@@ -103,7 +104,9 @@
       const steps = node("ol");
       steps.start = start + 1;
       selected.forEach(step => steps.append(step.cloneNode(true)));
-      output.replaceChildren(node("strong", today.heading), node("p", topic.example), steps);
+      const heading = node("strong", today.heading);
+      if (topic.icon) heading.prepend(topic.icon.cloneNode(true), " ");
+      output.replaceChildren(heading, node("p", topic.example), steps);
       handoff.hidden = !next;
       if (next) {
         resume.textContent = labels.resume.replace("#", after + 1);

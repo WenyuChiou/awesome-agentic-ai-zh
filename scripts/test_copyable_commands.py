@@ -33,57 +33,75 @@ def test_walkthrough_gitignore_command_really_ignores_the_key_file(suffix: str, 
     assert "`git check-ignore .env`" in text
 
 
-TRACK_C_EXERCISES = {
-    "stages/06-memory-rag": 5,
-    "stages/04-agent-frameworks": 5,
-    "stages/07-multi-agent-production": 5,
+# The four stations of Track C and the folder each one works in.
+TRACK_C = {
+    "stages/03-tool-use-and-hello-agent": "C1",
+    "stages/06-memory-rag": "C2",
+    "stages/04-agent-frameworks": "C3",
+    "stages/07-multi-agent-production": "C4",
 }
+KIT = {"": "examples/trip", ".en": "examples/trip/en", ".zh-Hans": "examples/trip/zh-Hans"}
 
 
-def _exercise_blocks(stem: str, suffix: str) -> list[list[str]]:
-    blocks = re.findall(r"```(\w+)\n(cd examples/.*?)\n```", _page(stem, suffix), re.S)
-    # One block for every system: PowerShell, bash and zsh all accept these lines.
-    assert {language for language, _ in blocks} == {"bash"}
-    return [block.splitlines() for _, block in blocks]
+def _printed_lines(stem: str, suffix: str) -> list[str]:
+    blocks = re.findall(r"```(?:powershell|bash)\n(.*?)```", _page(stem, suffix), re.S)
+    return [line for block in blocks for line in block.splitlines()]
+
+
+@pytest.mark.parametrize("stem", TRACK_C)
+@pytest.mark.parametrize("suffix", LOCALES)
+def test_each_station_opens_its_own_folder_once(stem: str, suffix: str) -> None:
+    lines = _printed_lines(stem, suffix)
+    folder = f"{KIT[suffix]}/{TRACK_C[stem]}"
+    assert [line for line in lines if line.startswith("cd ")] == [f"cd {folder}"]
+    assert lines[lines.index(f"cd {folder}") + 1] == "python -m pip install -r requirements.txt"
+    assert (ROOT / folder / "requirements.txt").is_file()
+    # A script is either in the folder, or one the reader has just written.
+    text = _page(stem, suffix)
+    for script in {name for line in lines for name in re.findall(r"^python ([\w.]+\.py)", line)}:
+        assert (ROOT / folder / script).is_file() or f"`{script}`" in text.split(f"python {script}", 1)[0], script
 
 
 @needs_bash
-@pytest.mark.parametrize("stem", TRACK_C_EXERCISES)
 @pytest.mark.parametrize("suffix", LOCALES)
-def test_exercise_blocks_can_be_pasted_one_after_another(stem: str, suffix: str, tmp_path: Path) -> None:
-    blocks = _exercise_blocks(stem, suffix)
-    assert len(blocks) == TRACK_C_EXERCISES[stem]
-    folders = [line.removeprefix("cd ") for block in blocks for line in block if line.startswith("cd examples/")]
-    for folder in folders:
-        assert (ROOT / folder).is_dir()
-        (tmp_path / folder).mkdir(parents=True)
-        (tmp_path / folder / "here.txt").write_text(f"{folder}\n", encoding="utf-8", newline="\n")
-    (tmp_path / "examples/stage-7/04-sdk-advanced").mkdir(parents=True, exist_ok=True)
-    (tmp_path / "home.txt").write_text("project folder\n", encoding="utf-8", newline="\n")
-    # Keep the navigation lines of every block, and run them in one shell.
-    script = "\n".join(
-        "\n".join([block[0], "cat here.txt", *(line for line in block[1:] if line.startswith("cd ")), "cat home.txt"])
-        for block in blocks
-    )
-    run = subprocess.run([BASH, "-c", script], cwd=tmp_path, capture_output=True, text=True, check=True)
-    # A marker file, because Git Bash and Python spell the same Windows path differently.
-    assert run.stdout.splitlines() == [line for folder in folders for line in (folder, "project folder")]
-    assert run.stderr == ""
+def test_files_carried_to_the_next_station_really_arrive(suffix: str, tmp_path: Path) -> None:
+    trip = tmp_path / "trip"
+    shutil.copytree(ROOT / KIT[suffix], trip, ignore=shutil.ignore_patterns("en", "zh-Hans", "__pycache__"))
+    for stem, station in list(TRACK_C.items())[1:]:
+        text = _page(stem, suffix)
+        copies = [line for line in _printed_lines(stem, suffix) if line.startswith("cp ")]
+        assert copies, station
+        # A reader who kept nothing copies the finished file, or runs the finished script.
+        fallbacks = re.findall(r"`(cp \.\./(C\d)/([\w.]+) (my_\w+\.py))`", text)
+        assert fallbacks, station
+        for command, previous, finished, name in fallbacks:
+            subprocess.run([BASH, "-c", command], cwd=trip / station, check=True)
+            assert (trip / station / name).read_bytes() == (trip / previous / finished).read_bytes()
+        # A reader who kept their work has the same file, under the name the page told them.
+        for name, written in {"my_agent.py": "C1/by_hand.py", "my_search.py": "C2/search.py", "my_plan.py": "C3/plan.py"}.items():
+            shutil.copy(trip / written, trip / written.split("/")[0] / name)
+        for command in copies:
+            subprocess.run([BASH, "-c", command], cwd=trip / station, check=True)
+            assert (trip / station / command.split()[-2].rsplit("/", 1)[1]).exists(), command
 
 
-@pytest.mark.parametrize("stem", TRACK_C_EXERCISES)
+@pytest.mark.parametrize("stem", TRACK_C)
 @pytest.mark.parametrize("suffix", LOCALES)
 def test_exercise_commands_only_use_tools_the_setup_guide_installs(stem: str, suffix: str) -> None:
     text = _page(stem, suffix)
     # The setup guide installs uv, which gives no `py` launcher and no Git Bash.
     assert not re.search(r"^\s*py -|^\s*python3|Test-Path|Set-Location|Git Bash", text, re.M)
-    for block in _exercise_blocks(stem, suffix):
-        for line in block:
-            assert re.match(r"cd |uv run --python 3\.11 |python -m pip install -r requirements\.txt$|python starter\.py$", line), line
+    # These lines mean the same thing in PowerShell, bash and zsh.
+    allowed = re.compile(
+        r"cd examples/trip/|python -m pip install (?:-r requirements\.txt|\"mcp>=)|python [\w.]+\.py(?: |$)"
+        r"|python -c \"|ollama pull |cp (?:-r )?\.\./C\d/\S+ \S+$|claude mcp add "
+    )
+    for line in _printed_lines(stem, suffix):
+        assert allowed.match(line), line
     assert re.search(r"setup-guide\S*#(?:install-python|stage-3)", text)
 
 
-@pytest.mark.parametrize("stem", ["stages/04-agent-frameworks", "stages/06-memory-rag", "stages/07-multi-agent-production"])
+@pytest.mark.parametrize("stem", TRACK_C)
 @pytest.mark.parametrize("suffix", LOCALES)
 def test_exercises_do_not_need_a_git_checkout(stem: str, suffix: str) -> None:
     text = _page(stem, suffix)
@@ -129,7 +147,7 @@ def _table_rows(text: str, columns: int) -> list[tuple[str, ...]]:
 @pytest.mark.parametrize("suffix", LOCALES)
 def test_b1_shows_how_to_start_read_only_and_ask_first(suffix: str) -> None:
     page = _page("tracks/cli/A1-cli-intro", suffix)
-    look, edit = page.split('<a id="permission-modes"></a>', 1)[1].split('<a id="cli-1"></a>', 1)
+    look, edit = page.split('<a id="permission-modes"></a>', 1)[1].split('<a id="switch-mode"></a>', 1)
     rows = _table_rows(look.split("```", 1)[0], 2)
     assert len(rows) == 10
     commands = {tool: how.strip("`") for tool, how in rows if re.fullmatch(r"`[a-z]+ [^`]+`", how)}
@@ -139,7 +157,7 @@ def test_b1_shows_how_to_start_read_only_and_ask_first(suffix: str) -> None:
         assert tool in commands or re.search(r"\*\*(?:Ask|Plan)\*\*|plan mode|`/plan`", how), tool
 
     # Reading and editing happen in one chat, so every tool also says how to switch back.
-    switch = edit.split('<a id="switch-mode"></a>', 1)[1].split("```", 1)[0]
+    switch = edit.split("\n## ", 1)[0]
     switches = _table_rows(switch, 3)
     assert [tool for tool, *_ in switches] == [tool for tool, _ in rows]
     yes, no, covers_several = ASK_FIRST[suffix]
@@ -153,7 +171,8 @@ def test_b1_shows_how_to_start_read_only_and_ask_first(suffix: str) -> None:
             assert how.index("`Esc`") < how.index("`Shift+Tab`") and "`manual mode on`" in how
 
     # Antigravity CLI starts in auto mode where it can, so it needs a setting before it asks.
-    restart, = re.findall(r'<details markdown="1">(.*?)</details>', switch, re.S)
+    settings, restart = re.findall(r'<details markdown="1">(.*?)</details>', switch, re.S)
+    assert _table_rows(settings, 3) == switches
     assert re.findall(r"`([^`]+)`", restart) == [
         "claude --permission-mode manual",
         "codex --sandbox read-only --ask-for-approval on-request",
@@ -162,10 +181,11 @@ def test_b1_shows_how_to_start_read_only_and_ask_first(suffix: str) -> None:
         "default",
     ]
     # Later lessons send readers back here for both modes instead of repeating the commands.
-    for lesson in ("code-and-test", "A3-cli-production"):
+    for lesson in ("tracks/cli/shopping-list-lab", "tracks/cli/github-lab", "stages/review-and-trim"):
         for anchor in ("permission-modes", "switch-mode"):
-            assert f"A1-cli-intro{suffix}.md#{anchor}" in _page(f"tracks/cli/{lesson}", suffix)
-    assert f"A1-cli-intro{suffix}.md#switch-mode" in _page("tracks/cli/A2-cli-workflow", suffix)
+            assert f"A1-cli-intro{suffix}.md#{anchor}" in _page(lesson, suffix), lesson
+    for lesson in ("tracks/cli/A2-cli-workflow", "stages/harness-and-loop"):
+        assert f"A1-cli-intro{suffix}.md#switch-mode" in _page(lesson, suffix), lesson
 
 
 @pytest.mark.parametrize("suffix", LOCALES)

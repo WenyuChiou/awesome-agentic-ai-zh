@@ -28,24 +28,32 @@ cat > "$SRC_DIR/SUMMARY.md" <<'EOF'
 
 # 路線 A — 用 Personal Agent
 
-- [A1–A4 — 交代、連接、Skill、流程](branches/for-everyday-users.md)
+- [路線 A 怎麼走](branches/for-everyday-users.md)
+- [A1 — 整理訊息](tracks/personal/A1-read-messages.md)
+- [A2 — 看行事曆](tracks/personal/A2-check-calendar.md)
+- [A3 — 存成 Skill](tracks/personal/A3-save-the-method.md)
+- [A4 — 時間到就做](tracks/personal/A4-every-sunday.md)
+- [各家個人助手的設定（查閱）](resources/personal-assistant-reference.md)
 
 # 路線 B — 用 Coding Agent
 
-- [B1 — 改一行，再還原](tracks/cli/A1-cli-intro.md)
-- [B2 — 改程式，跑測試](tracks/cli/code-and-test.md)
-- [B3 — 存規則，做 Skill](tracks/cli/A2-cli-workflow.md)
-- [B4 — 接工具](stages/05-claude-code-ecosystem.md)
+- [B1 — 想清楚](tracks/cli/A1-cli-intro.md)
+- [B2 — 守規則](tracks/cli/A2-cli-workflow.md)
+- [B3 — 接工具](stages/05-claude-code-ecosystem.md)
+- [B4 — 串流程](tracks/cli/code-and-test.md)
 - [B、C 共用 — 邊界、Harness 與 Loop](stages/harness-and-loop.md)
 - [B、C 共用 — 挑錯與精簡規則](stages/review-and-trim.md)
-- [B5 — 從需求跑到合併](tracks/cli/A3-cli-production.md)
+- [B5 — 做完成](tracks/cli/A3-cli-production.md)
+- [各家助手的功能（查閱）](resources/coding-agent-reference.md)
+- [用 GitHub 一起改（選做）](tracks/cli/github-lab.md)
 
 # 路線 C — 自己做 Agent
 
-- [C1 — 工具使用與第一個 Agent Loop](stages/03-tool-use-and-hello-agent.md)
+- [C1 — 工具與迴圈](stages/03-tool-use-and-hello-agent.md)
 - [C2 — 查資料、記偏好](stages/06-memory-rag.md)
-- [C3 — 排流程：Workflow Graph 與 Agent 框架](stages/04-agent-frameworks.md)
-- [C4 — Agent 上線工程：可測、可看、可停、可恢復](stages/07-multi-agent-production.md)
+- [C3 — 排流程](stages/04-agent-frameworks.md)
+- [C4 — 上線](stages/07-multi-agent-production.md)
+- [框架、分工與上線檢查（查閱）](resources/agent-build-reference.md)
 
 # 選修與專題
 
@@ -58,6 +66,7 @@ cat > "$SRC_DIR/SUMMARY.md" <<'EOF'
 
 - [研究人員](branches/for-researcher.md)
 - [開發者](branches/for-developer.md)
+- [學生](branches/for-student.md)
 - [教師](branches/for-teacher.md)
 - [知識工作者](branches/for-knowledge-worker.md)
 

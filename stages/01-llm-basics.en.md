@@ -4,7 +4,9 @@
 
 <a id="stage-1--llm-basics" name="user-content-stage-1--llm-basics"></a>
 
-If you ask <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> <strong>Meta Muse</strong></a> “It’s going to rain in Tokyo. What should I pack?” it might suggest an umbrella.
+“I got lunch wrong. It was TWD 130.” How does the assistant know to replace the 120 you listed for lunch? It can refer back to the three meals in the conversation.
+
+The same idea helps with travel plans. If you ask <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> <strong>Meta Muse</strong></a> “It’s going to rain in Tokyo. What should I pack?” it might suggest an umbrella.
 
 A **Large Language Model (LLM)** helps the assistant answer. Think of it as the assistant’s brain. How does it get from “rain” to “umbrella”?
 
@@ -28,7 +30,7 @@ You might finish that sentence with “your keys,” “your phone” or “your
 
 A model generates text a bit like finishing that sentence. Each piece of text the model handles is called a **token**. Given the text so far, the model estimates the probability of each possible next token. The system picks one, adds it to the text and repeats the process.
 
-**On Track A, stop at “Required reading”. On Track B, read its first two items too.** Then try the first four questions in the [self-check](#self-check) and go to Stage 2. On Track C, go on to the coding exercises and start with [the first one](#how-do-i-start-the-first-exercise).
+**Using an assistant (A)?** Read up to “Required reading”, try the first four [self-check](#self-check) questions, then go to Stage 2. **Having an assistant edit code (B)?** Read the first two required items too. **Writing code yourself (C)?** Do [the first exercise](#how-do-i-start-the-first-exercise). You’ll need it for C1.
 
 <a id="three-core-terms" name="user-content-three-core-terms"></a>
 <a id="1-token" name="user-content-1-token"></a>
@@ -38,7 +40,7 @@ A model generates text a bit like finishing that sentence. Each piece of text th
 <a id="six-core-terms"></a>
 ## 🧩 Six core terms
 
-If someone says “Change it to 130,” which expense should you edit? It helps if the line above says “I got the lunch amount wrong.”
+Start a fresh chat and say only “Change it to 130.” Without the list of meals, can the assistant tell you mean lunch?
 
 Start with the first three terms. Get the idea of the fourth. Save the last two for when you write code.
 
@@ -148,6 +150,8 @@ See <a href="00-foundations.en.md#agent-types" target="_self">what other assista
 
 Your program sends a question and receives the answer through an **Application Programming Interface (API)**. Pick one path.
 
+**Do I pay API fees to chat in the app?** Your plan usually covers the app’s built-in chat. The API prices below apply when a program calls the model.
+
 - **Local Ollama** runs on your computer with no model API fees.
 - **Anthropic cloud** needs an API key. Check prices first.
 
@@ -168,7 +172,7 @@ New to Python? [Try the first Python example](../resources/first-python.en.md#fi
 The programming exercises take about 5–8 hours and can be spread across a week. Prepare only the version you choose.
 
 - **Local version** Install Ollama and open it. Then run `ollama pull gemma4:e4b` in a terminal to download the model. It takes several GB of disk space. If your computer lacks memory, try `gemma4:e2b` and change the model name in the code too.
-- **Cloud version** Set the key in the terminal window where you will run the code. In PowerShell, use `$env:ANTHROPIC_API_KEY = "your key"`. On macOS or Linux, use `export ANTHROPIC_API_KEY="your key"`. Set it again after you close the window.
+- **Cloud version** Follow the [key setup example](../examples/README.en.md#cloud-key) to set `ANTHROPIC_API_KEY`. Run the code in that terminal. Set the key again if you close the window.
 - **Made a `.env` file with the setup guide?** Save the exercise in the same folder and start the command with `uv run --env-file .env`.
 
 Never paste the key into a conversation or code. You don’t need to install Python or packages yourself. `uv` gets them ready when it runs.
@@ -199,7 +203,7 @@ uv run --python 3.12 --with openai python practice_1.py
 - Already have your own Python environment? Run `python -m pip install openai` once. After that, `python practice_1.py` is enough.
 - Using the cloud version? Change `openai` to `anthropic` and the file name to `practice_1_anthropic.py`.
 - Exercises 2, 3 and 6 run the same way. Just change the file name.
-- If you see an error, open [“Stuck? See which kind of problem it is”](#-stuck-see-which-kind-of-problem-it-is), just below Exercise 3.
+- If you see an error, look it up in the [list of common errors](#-stuck-see-which-kind-of-problem-it-is) after Exercise 3.
 
 **Check the usage.** Local input and output counts are in `prompt_tokens` and `completion_tokens`. Cloud counts are in `input_tokens` and `output_tokens`.
 
@@ -371,7 +375,7 @@ print(f"input_total={total_in} output_total={total_out}")
 print(f"Estimated USD: {(total_in + 5 * total_out) / 1_000_000:.6f}")
 ```
 
-At [standard Haiku 4.5 rates](https://platform.claude.com/docs/en/about-claude/pricing), a million tokens cost US$1 for input or US$5 for output. The last two lines show usage and estimated cost for both languages combined.
+This exercise uses Haiku 4.5. Exercise 1 uses 5.5. If you switch models, update the rates in the calculation too. At [standard Haiku 4.5 rates](https://platform.claude.com/docs/en/about-claude/pricing), a million tokens cost US$1 for input or US$5 for output. The last two lines show usage and estimated cost for both languages combined.
 
 <small>Rates checked · 2026-12-18 UTC</small>
 
@@ -479,7 +483,9 @@ print(f"\n✅ Exercise 3 passed (Anthropic) — this call is costed; cross-model
 
 </details>
 
-## 🙋 Stuck? See which kind of problem it is
+<a id="-stuck-see-which-kind-of-problem-it-is"></a>
+
+## 🙋 Trouble connecting, getting an answer or checking costs?
 
 - **It cannot connect (`Connection error`, `Connection refused`).** Make sure Ollama is running, then check that `base_url` uses port `11434`. If it is not running, execute `ollama serve`.
 - **It cannot find the model.** Run `ollama list` to see what is installed. If this chapter’s default model is missing, run `ollama pull gemma4:e4b`.
@@ -579,7 +585,7 @@ For code, try the official examples. For training, pick a Chinese tutorial or En
 
 ## 🧪 Optional exercises 4–6
 
-Want a little more practice? Pick any of the next three. If you see an error, the same list helps: [“Stuck? See which kind of problem it is”](#-stuck-see-which-kind-of-problem-it-is).
+For more practice, pick any of the next three exercises. If the program won’t run, check the [list of common errors](#-stuck-see-which-kind-of-problem-it-is).
 
 Exercises 4 and 5 use files from this project. Need them? On [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh), choose **Code → Download ZIP** and unzip the file.
 
@@ -875,7 +881,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 
 **Haiku 5.5 (released 2026-10-07)** suits classification, summarization, and narrowly scoped subagents; evaluate Sonnet/Opus for complex coding agents. Its fixed API ID is `claude-haiku-5-5`, without a date suffix or separate alias. Exercises 1 and 3 use 5.5; Exercise 2 and cross-stage examples retain a Haiku 4.5 compatibility baseline. With adaptive thinking enabled by default, select text by block `type`, preserve thinking blocks, and recount tokens; an ID-only swap is insufficient. See the [announcement](https://www.anthropic.com/claude-haiku-5-5) and [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide).
 
-<small>Models and prices checked · 2026-12-26 UTC</small>
+<small>Models and prices checked · 2027-01-01 UTC</small>
 
 <small>Checked · Haiku · 2026-10-08 UTC · Fable / Mythos · 2026-11-09 UTC · Opus / Sonnet 5.6 · 2026-12-22 UTC</small>
 
@@ -936,7 +942,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
 
 **Seen GPT-Ada in the news?** It is only for the companies and research organizations in [OpenAI Voyager](https://openai.com/index/voyager/). You don’t need to look for it yet, so choose from the table above.
 
-<small>Models and prices checked · 2026-12-26 UTC</small>
+<small>Models and prices checked · 2027-01-01 UTC</small>
 
 <small>Checked · 2026-12-19 UTC · Astra 6.3 API and pricing · Other GPT models checked 2026-10-26 and 2026-11-19 UTC</small>
 
@@ -979,7 +985,7 @@ Fable 5.2 and Mythos 5.2 were released on 2026-11-09. This is a documentation up
     <tr><td>Hydrogen Standard: per million tokens, input/output (including thinking) $1.50/$7.50; implicit cached input $0.075. Tool charges are separate.</td></tr>
     <tr><td>Neon: input/cache/output $3/$0.15/$15.</td></tr>
     <tr><td>Carbon: input/cache/output $4/$0.20/$20. The launch discount ended on 2026-11-30.</td></tr>
-    <tr><td>Gemini 3.8 Flash input/output per million tokens. Through 2026-12-31, $0.75/$3.75. From 2027-01-01, $1.50/$7.50.</td></tr>
+    <tr><td>Gemini 3.8 Flash costs $1.50/$7.50 per million input/output tokens. That price started on 2027-01-01 and matches Helium and Hydrogen.</td></tr>
     <tr><td>Google has announced that from 2027-01-12, Gemini 4 tokens written to the cache will cost 1.25 times the base input rate. You can disable writes per request.</td></tr>
     <tr><td>3.5 Flash-Lite per million tokens in USD · $0.30 input, $0.03 cache read, $2.50 output.</td></tr>
   </tbody>
@@ -1013,9 +1019,9 @@ Want to speak to an assistant and hear its answer? Start with [Gemini Live 1](ht
 
 Want to interrupt the assistant while it speaks? [Gemini Live Duplex 1](https://aistudio.google.com/docs/models/gemini-live-duplex-1) (`gemini-live-duplex-1`, `v1beta`) can listen and respond at the same time. It listens continuously, so close the session when you finish. The paid tier [bills by the second](https://aistudio.google.com/docs/pricing#gemini-live-duplex-1) at US$0.09 per minute for audio or US$0.105 with video. Background reasoning and tools may cost extra.
 
-<small>Models and prices checked · 2026-12-26 UTC</small>
+<small>Models and prices checked · 2027-01-01 UTC</small>
 
-<small>Checked · Gemini family 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon/Carbon 2026-11-19 UTC · Gemini 4 Live 2026-12-03 UTC · Helium / Antigravity / Argon / Live 1 2026-12-19 UTC · 3.8 Flash and Gemini 4 cache pricing 2026-12-20 UTC</small>
+<small>Checked · Gemini family 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon/Carbon 2026-11-19 UTC · Gemini 4 Live 2026-12-03 UTC · Helium / Antigravity / Argon / Live 1 2026-12-19 UTC · 3.8 Flash and Gemini 4 cache pricing 2027-01-01 UTC</small>
 
 <small>3.5 Flash-Lite / Live Duplex 1 · 2026-12-21 UTC</small>
 
@@ -1032,7 +1038,7 @@ Want to interrupt the assistant while it speaks? [Gemini Live Duplex 1](https://
     <tr><th scope="row">Models</th><td>Grok 4.7 (<code>grok-4.7</code>)</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Generally available</td></tr>
+    <tr><th scope="row">Status</th><td>Grok 4.7 is generally available. The next one, Grok 5 (<code>grok-5-beta</code>), is still in beta, and its API is open only to selected enterprise teams. Most accounts won’t see it, so start with Grok 4.7.</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="row">Context</th><td>500K</td></tr>
@@ -1047,11 +1053,11 @@ Want to interrupt the assistant while it speaks? [Gemini Live Duplex 1](https://
     <tr><th scope="row">Limits</th><td>Grok Bot is the assistant. Grok 4.7 is a model. The US regional endpoint costs 10% extra. Server tools may incur separate fees.</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">Official source</th><td><a href="https://docs.grok.com/developers/models/grok-4.7">Grok 4.7 specs</a> · <a href="https://docs.grok.com/developers/pricing">Grok API pricing</a></td></tr>
+    <tr><th scope="row">Official source</th><td><a href="https://docs.grok.com/developers/models/grok-4.7">Grok 4.7 specs</a> · <a href="https://docs.grok.com/developers/models">Model list</a> · <a href="https://docs.grok.com/developers/pricing">Grok API pricing</a></td></tr>
   </tbody>
 </table>
 
-<small>Checked · 2026-12-21 UTC</small>
+<small>Checked · 2027-01-01 UTC</small>
 
 </details>
 
@@ -1074,8 +1080,7 @@ Want to interrupt the assistant while it speaks? [Gemini Live Duplex 1](https://
     <tr><th scope="row">Context</th><td>TypeSafe direct allows 64K per request and 32K per question including shared context. The Cloudflare route allows 32K.</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Price or license</th><td>TypeSafe direct costs US$0.042 per million input tokens. Output is unmetered. Check the Cloudflare route separately.</td></tr>
-    <tr><td>Only Jev 1.16 has an introductory rate of US$0.021 through 2026-12-31 UTC. It returns to US$0.042 on 2027-01-01 UTC.</td></tr>
+    <tr><th scope="row">Price or license</th><td>On TypeSafe direct, Jev 1.14 and 1.16 both cost US$0.042 per million input tokens. Output is unmetered. Check the Cloudflare route separately.</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">Good for</th><td>Sort mail into returns, exchanges and other requests for the right team (routing). Score messages against a rubric to flag those needing human review (a guardrail).</td></tr>
@@ -1090,7 +1095,7 @@ Want to interrupt the assistant while it speaks? [Gemini Live Duplex 1](https://
 
 A **Typed Decision Model** works with predefined answers. Which team should handle this email? Jev can pick an option (Choice), assign a rating (Score), or estimate the probability that a statement is true (Noul). Have a person review uncertain results.
 
-<small>Checked · 2026-12-26 UTC</small>
+<small>Checked · 2027-01-01 UTC</small>
 
 </details>
 
@@ -1128,7 +1133,9 @@ A **Typed Decision Model** works with predefined answers. Which team should hand
 
 <p class="model-release-note"><code>qwen4-max-preview</code> retired on 2026-11-25. Its old ID routes to <code>qwen4-max</code> and is billed at the standard rate. <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a></p>
 
-<small>Models and prices checked · 2026-12-26 UTC</small>
+<p class="model-release-note">New speech and image models arrived on 2026-12-30. Use <code>qwen-audio-4-asr</code> to turn recordings into text and <code>qwen-audio-4-tts</code> to read text aloud. Try <code>qwen-audio-4-live</code> to listen and talk at the same time, or <code>qwen-image-3.5</code> to create and edit images. <a href="https://www.alibabacloud.com/help/en/model-studio/newly-released-models">Official list of new models</a></p>
+
+<small>Models and prices checked · 2027-01-01 UTC</small>
 
 <small>Checked · 2026-11-30 UTC · official docs, no live API test</small>
 
@@ -1181,27 +1188,30 @@ A **Typed Decision Model** works with predefined answers. Which team should hand
 <table data-model-family="Kimi" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Models</th><td>Kimi K3.1 Pro (<code>kimi-k3.1-pro</code>)</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Models</th><td>Kimi K3.1 Pro (<code>kimi-k3.1-pro</code>)</td></tr>
     <tr><td>Kimi K3.1 Pro Highspeed (<code>kimi-k3.1-pro-highspeed</code>)</td></tr>
+    <tr><td>Kimi K3.2 Flash (<code>kimi-k3.2-flash</code>)</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">Status</th><td>Generally available API after a minimum US$1 top-up. Moonshot publishes the <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/main">official weight shards</a> under the custom <code>kimi-k3.1-pro</code> license. The hardware requirements make this a poor fit for the beginner local exercise.</td></tr>
+    <tr><th scope="row">Status</th><td>All three are generally available through the API after a minimum US$1 top-up. K3.1 Pro also has <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/main">official weight shards</a> under the custom <code>kimi-k3.1-pro</code> license. The hardware requirements make this a poor fit for the beginner local exercise.</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="row">Context</th><td>1,048,576 tokens.</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Price or license</th><td>International API, US$ per 1M tokens, input/cache read/cache write (5 minutes)/output; excluding taxes.</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">Price or license</th><td>International API, US$ per 1M tokens, input/cache read/cache write (5 minutes)/output; excluding taxes.</td></tr>
     <tr><td>Pro $2/$0.20/$2/$10.</td></tr>
     <tr><td>Highspeed $4/$0.20/$4/$20.</td></tr>
+    <tr><td>K3.2 Flash $0.30/$0.006/$0.30/$1.20.</td></tr>
     <tr><td>Repeated prefixes are cached automatically; 1-hour retention has separate write rates. API usage billing is separate from Kimi membership or Kimi Code subscriptions.</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Long coding tasks, images and video, and long-document work. Test your own tasks; vendor scores do not guarantee outcomes.</td></tr>
+    <tr><th scope="row">Good for</th><td>Use K3.1 Pro for harder coding and planning. For small jobs you do often, such as tidying documents or pulling out data, try the cheaper K3.2 Flash first. K3.1 Pro and K3.2 Flash can both read images and video. Test your own tasks; vendor scores do not guarantee outcomes.</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Limits</th><td>Thinking is always on. <code>reasoning_effort</code> supports <code>low</code>/<code>high</code>/<code>max</code>, default <code>max</code>. Preserve complete assistant messages in tool conversations.</td></tr>
-    <tr><td>K2.5 is deprecated. K2.6 and K2.7 Code, including the high-speed variants, are expected to retire around the end of 2026-12. Don’t choose them for new work. The new K3.2 Flash isn’t open yet; ask Kimi’s sales team for access.</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Limits</th><td>Thinking is always on. <code>reasoning_effort</code> supports <code>low</code>/<code>high</code>/<code>max</code>, default <code>max</code>. K3.2 Flash adds <code>medium</code> and <code>xhigh</code>; Kimi suggests starting everyday tasks at <code>high</code>. Preserve complete assistant messages in tool conversations.</td></tr>
+    <tr><td>Kimi notes that K3.2 Flash, when used as an agent, may sometimes open files outside the area you gave it. Before you start, limit which folders it can open.</td></tr>
+    <tr><td>K2.5 is retired. K2.6 and K2.7 Code, including the high-speed variants, were expected to retire by the end of 2026-12 and may already be gone. For new work, start with K3.1 Pro or K3.2 Flash.</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">Official source</th><td><a href="https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart">K3.1 Pro guide</a> · <a href="https://platform.kimi.ai/docs/models">Models and migration</a> · <a href="https://platform.kimi.ai/">International API pricing</a> · <a href="https://platform.kimi.ai/docs/pricing/chat">Billing guide</a> · <a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart">K3.2 Flash</a> · <a href="https://platform.kimi.ai/docs/guide/context-caching">Cache billing</a></td></tr>
@@ -1210,7 +1220,7 @@ A **Typed Decision Model** works with predefined answers. Which team should hand
 
 <p class="model-release-note">Alibaba Cloud Model Studio also offers <code>kimi-k3.1-pro-prime</code> as a low-latency hosted option. It is not a direct Moonshot API model ID or a separate set of weights. <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a></p>
 
-<small>Checked · 2026-12-26 UTC</small>
+<small>Checked · 2027-01-01 UTC</small>
 
 </details>
 
@@ -1357,30 +1367,28 @@ A **Typed Decision Model** works with predefined answers. Which team should hand
 <table data-model-family="Hunyuan" align="center">
   <thead><tr><th scope="col">Field</th><th scope="col">Details</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Models</th><td>Hy4 · <code>hy4</code></td></tr>
-    <tr><td>Hy4 Flash · <code>hy4-flash</code></td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Models</th><td>Hy4 · <code>hy4</code></td></tr>
+    <tr><td>Hy4.1 Flash · <code>hy4-flash</code></td></tr>
     <tr><td>Hy3 · <code>hy3</code></td></tr>
-    <tr><td>Hy4.1 Flash · downloadable weights</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Status</th><td>Hy4, Hy4 Flash and Hy3 are available through Tencent TokenHub.</td></tr>
-    <tr><td>Hy4.1 Flash weights came out on 2026-12-22. It reads text and images. To call it by API, check the TokenHub model list first.</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Status</th><td>Hy4, Hy4.1 Flash and Hy3 are available through Tencent TokenHub.</td></tr>
+    <tr><td>Hy4.1 Flash reads text and images. To run it locally, you can download the weights released on 2026-12-22.</td></tr>
   </tbody>
   <tbody data-field="context">
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Context</th><td>Hy4 / Hy4 Flash · 1M (960K input, 64K output)</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Context</th><td>Hy4 / Hy4.1 Flash · 1M (960K input, 64K output)</td></tr>
     <tr><td>Hy3 · 256K</td></tr>
-    <tr><td>Hy4.1 Flash · 1M</td></tr>
   </tbody>
   <tbody data-field="pricing">
     <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">Price or license</th><td>Guangzhou list prices in CNY per million tokens, in input / cache hit / output order.</td></tr>
     <tr><td>Hy4 · 6/0.30/18</td></tr>
-    <tr><td>Hy4 alone receives a 50% discount through 2026-12-31 23:59:59 Beijing time. List prices apply afterwards.</td></tr>
-    <tr><td>Hy4 Flash · 0.50/0.02/2</td></tr>
+    <tr><td>Hy4 alone receives a 50% discount, now extended through 2027-03-31 23:59:59 Beijing time. List prices apply afterwards.</td></tr>
+    <tr><td>Hy4.1 Flash · 0.50/0.02/2</td></tr>
     <tr><td>Hy3 · 1/0.25/4</td></tr>
     <tr><td>Hy4.1 Flash weights · Tencent Hy License 1.0</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">Good for</th><td>Try the same image with Hy4 and Hy4 Flash to compare the fields they extract.</td></tr>
+    <tr><th scope="row">Good for</th><td>Try the same image with Hy4 and Hy4.1 Flash to compare the fields they extract.</td></tr>
   </tbody>
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Limits</th><td>Legacy versions <code>hy4-preview</code> and <code>hy3-preview</code> shut down on 2026-12-07 and 2026-08-31 respectively.</td></tr>
@@ -1391,7 +1399,7 @@ A **Typed Decision Model** works with predefined answers. Which team should hand
   </tbody>
 </table>
 
-<small>Checked · 2026-12-20 UTC · Hy4.1 Flash 2026-12-26 UTC</small>
+<small>Checked · 2026-12-20 UTC · Hy4.1 Flash model card 2026-12-26 UTC · TokenHub API 2027-01-01 UTC · Hy3 price 2026-12-28 UTC</small>
 
 </details>
 

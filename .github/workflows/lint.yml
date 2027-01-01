@@ -395,6 +395,28 @@ jobs:
         # merely because a verified page crossed its review interval.
         run: python scripts/check-2026-freshness.py
 
+  trip-practice:
+    name: Track C practice kit (with LangGraph)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # The required gate runs the same tests with pinned versions. This job installs what
+    # a reader gets today, so a new release that breaks C3 shows up here. No model, no key.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Install what a C3 reader installs
+        run: pip install pytest==8.4.2 -r examples/trip/C3/requirements.txt
+
+      - name: Run every check of the trip assistant
+        run: |
+          python -c "import langgraph.checkpoint.sqlite"
+          python -m pytest -q -p no:cacheprovider scripts/test_trip_examples.py
+
   anchor-slug-parity:
     name: Anchor slug parity (site vs check-anchors)
     runs-on: ubuntu-latest

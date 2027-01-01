@@ -39,7 +39,7 @@
 </table>
 </div>
 
-在 **History（版本歷史）** 找到一筆 Commit，點開看 **Diff（差異）**，就知道哪幾行改了。作者名稱無法證明身分。
+從 **History（版本歷史）** 看 **Diff（差異）**，就知道改了哪幾行。作者名能自己填，光看名字無法確認身分。
 
 ![先在電腦開分支（Branch），記下修改（Commit），再上傳（Push）到 GitHub。請人看過修改（PR）才合併（Merge），最後把更新拿回電腦（Pull）。](diagrams/github-change-flow.png)
 
@@ -100,18 +100,16 @@ git pull --ff-only
 
 ### 看一筆真實修改
 
-看本專案的截圖，照紅框編號找位置。手機可開原圖放大。
+可以打開下面的原頁，照著文字找位置。PR 那頁的內容比較多，附一張有編號的截圖，手機可開原圖放大。
 
 **1. Commit：一筆修改紀錄。** [Commit 原頁](https://github.com/WenyuChiou/awesome-agentic-ai-zh/commit/2956dc0b4960f6fecf5d3ab00f8b89bacc886e18)
 
-![Commit：一筆修改紀錄](diagrams/github-commit-example.png)
-
-- <strong>① 版本編號（SHA）</strong>：找回這一筆版本。
-- <strong>② 作者與撰寫時間</strong>：作者欄記下的名字與日期。
-- <strong>③ 修改說明（Message）</strong>：這次改了什麼。
-- <strong>④ 分支（Branch）</strong>：這裡顯示 main 分支。
-- <strong>⑤ 變更檔案數</strong>：這筆改了 10 個檔案。
-- <strong>⑥ 前後差異（Diff）</strong>：綠色＋是新增的文字。
+- <strong>版本編號（SHA）</strong>：找回這一筆版本。
+- <strong>作者與撰寫時間</strong>：作者欄記下的名字與日期。
+- <strong>修改說明（Message）</strong>：這次改了什麼。
+- <strong>分支（Branch）</strong>：這裡顯示 main 分支。
+- <strong>變更檔案數</strong>：這筆改了 10 個檔案。
+- <strong>前後差異（Diff）</strong>：綠色＋是新增的文字。
 
 **2. PR：請人檢查修改。** [PR #343 原頁](https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/343)
 
@@ -125,12 +123,10 @@ git pull --ff-only
 
 **3. Issue：提出問題。** [Issue #314 原頁](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues/314)
 
-![Issue：提出問題](diagrams/github-issue-example.png)
-
-- <strong>① 問題標題與編號</strong>：用一句話說出問題。
-- <strong>② 狀態（Closed）</strong>：已結束追蹤，不一定修好了。
-- <strong>③ 問題描述</strong>：做了什麼？發生什麼？
-- <strong>④ 受影響的檔案</strong>：指出出問題的檔案。
+- <strong>問題標題與編號</strong>：用一句話說出問題。
+- <strong>狀態（Closed）</strong>：已結束追蹤，不一定修好了。
+- <strong>問題描述</strong>：做了什麼？發生什麼？
+- <strong>受影響的檔案</strong>：指出出問題的檔案。
 
 <details markdown="1">
 <summary>再認識幾個小差別</summary>

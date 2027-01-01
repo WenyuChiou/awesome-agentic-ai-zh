@@ -2,7 +2,7 @@
 
 > [繁體中文](./debug-flowchart.md) | [简体中文](./debug-flowchart.zh-Hans.md) | **English**
 
-> Start with the symptom, then run the smallest check. This supports Step 2 in `SKILL.md`.
+> Follow Step 2 in `SKILL.md`. Use A for a missing tool call, B for incorrect arguments and C for repeated or skipped steps. Start with D if you haven’t written a schema yet.
 
 ## Section A — Symptom (a): the LLM never produces tool_calls
 
@@ -71,20 +71,26 @@ See [`schema-evolution.en.md`](schema-evolution.en.md) for the complete example.
 
 ## Section C — Symptom (c): the ReAct loop never stops
 
-Check three things:
+If the same step keeps repeating, check these three things.
 
-1. Append the complete assistant response to `messages`.
-2. Return each result with the matching `tool_call_id` or `tool_use_id`.
-3. Make the result self-contained, such as `{"city":"Taipei","forecast":"rain"}`, not just `"ok"`.
+1. Append the assistant’s full response to `messages`.
+2. Send each result back with the matching `tool_call_id` or `tool_use_id`.
+3. Include enough information to answer the question. `"ok"` tells you nothing about the weather. `{"city":"Taipei","forecast":"rain"}` gives both the city and the forecast.
 
-Every loop needs `MAX_STEPS`. Stop and report when the limit is reached; never retry forever.
+Set a limit with `MAX_STEPS`. When the loop reaches it, stop and report any unfinished work.
 
-## Section D — Symptom (d): a multi-step task skips a step
+<a id="section-d--symptom-d-a-multi-step-task-skips-a-step"></a>
+<a id="section-d-symptom-d-a-multi-step-task-skips-a-step"></a>
+### (c) A multi-step task skips a step
 
-For example, the model divides two numbers but forgets to convert the ratio to a percentage. Check it this way:
+Suppose the assistant looks up two city populations and divides them, then stops. The user asked for a percentage. Which step is missing?
 
-1. Record the actual tool sequence for a fixed case.
-2. State ordering in the description, such as `Call this last after dividing.`
+1. Repeat the same question and record the actual sequence of tool calls.
+2. Make the order clear in the `description` for `to_percentage`, for example `Call this last after dividing.`
 3. Ask for a short, observable tool plan containing only steps and tool names. Do not request, store, or reveal hidden reasoning.
 
 Runnable multi-step example: [C1 multi-step reasoning](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/04-multi-step-reasoning).
+
+## Section D (d) Writing your first tool schema
+
+Building a temperature converter and wondering what inputs it needs? Follow Step 2 (d) in `SKILL.md`. Confirm the SDK, then define the tool’s purpose, when to use it, argument types, field constraints and error handling. See how the [temperature conversion example](schema-evolution.en.md) defines `value` and `unit`.

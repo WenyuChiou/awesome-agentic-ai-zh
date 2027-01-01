@@ -11,18 +11,14 @@ from mkdocs.config import load_config
 from mkdocs_hooks import rewrite_local_html_links
 
 ROOT = Path(__file__).resolve().parents[1]
-ROLES = ("researcher", "developer", "teacher", "knowledge-worker", "everyday-users")
+ROLES = ("researcher", "developer", "student", "teacher", "knowledge-worker")
 
 
 @pytest.mark.parametrize(
-    "suffix, exercise, reminder, permissions",
-    [
-        ("", "第一個練習", "朋友沒說幾點", "行事曆"),
-        (".zh-Hans", "第一个练习", "朋友没说几点", "日历"),
-        (".en", "First exercise", "didn’t say what time", "calendar"),
-    ],
+    "suffix, exercise",
+    [("", "第一個練習"), (".zh-Hans", "第一个练习"), (".en", "First exercise")],
 )
-def test_landing_entry_destinations(tmp_path, suffix, exercise, reminder, permissions):
+def test_landing_entry_destinations(tmp_path, suffix, exercise):
     config = load_config(str(ROOT / "mkdocs.yml"), docs_dir=str(tmp_path))
 
     def render(stem):
@@ -52,7 +48,7 @@ def test_landing_entry_destinations(tmp_path, suffix, exercise, reminder, permis
         page_url=f"{suffix[1:]}/" if suffix else "",
     )
     assert re.findall(r'<a href="([^"]+)" class="aaz-map-track">', html) == [
-        "branches/for-everyday-users/#reminder-practice",
+        "tracks/personal/A1-read-messages/",
         "tracks/cli/A1-cli-intro/",
         "stages/03-tool-use-and-hello-agent/",
     ]
@@ -65,13 +61,15 @@ def test_landing_entry_destinations(tmp_path, suffix, exercise, reminder, permis
     assert route.split('id="role-exercises"', 1)[1].count("<h2 ") == 1
     intro = html.split('class="aaz-map-foundation"', 1)[0]
     primary = re.findall(r'<a class="aaz-primary" href="([^"]+)">', intro)
-    first_reminder = destination("everyday-users", reminder, "reminder-practice")
-    assert primary == [first_reminder]
+    assert primary == ["tracks/personal/A1-read-messages/"]
     assert 'class="aaz-coding" href="tracks/cli/A1-cli-intro/"' in intro
     assert 'class="aaz-build" href="stages/03-tool-use-and-hello-agent/"' in intro
     # The route choice leads. Its explanation and Stage 0 link follow the map.
     explanation = route.split('class="aaz-map-tracks"', 1)[1]
-    assert '<a href="https://muse.ai/">Meta Muse</a>' in explanation
+    assert re.search(
+        r'<a href="https://muse\.ai/"><img\b[^>]*src="resources/ui/brands/muse\.webp"[^>]*> Meta Muse</a>',
+        explanation,
+    )
     assert 'href="stages/00-foundations/"' in explanation
     # Instant navigation can change a Stage 0 hash without scrolling to it
     # after entry from the homepage. Load the lesson in the same tab natively.
@@ -80,8 +78,7 @@ def test_landing_entry_destinations(tmp_path, suffix, exercise, reminder, permis
     assert all('target="_self"' in link for link in lesson_links)
     assert "Python" not in intro
     assert 'href="resources/first-python/#first-local-exercise"' in html
-    calendar = destination("everyday-users", permissions, "agent-permissions")
-    assert f'href="{calendar}"' in html.split('class="aaz-role-links"', 1)[0]
+    assert 'href="tracks/personal/A2-check-calendar/"' in html.split('class="aaz-role-links"', 1)[0]
     choices = html.split('<div class="aaz-role-links">', 1)[1].split("</div>", 1)[0]
     links = ElementTree.fromstring(choices.strip()).findall("li/a")
     # The researcher's first exercise is the number check in the opening
@@ -104,8 +101,8 @@ def test_landing_entry_destinations(tmp_path, suffix, exercise, reminder, permis
     assert f'<a id="{message}"></a>' in render("branches/for-everyday-users")
     assert [link.get("href") for link in links] == [
         destination("researcher", "📌"),
-        *(destination(role, exercise, "first-exercise") for role in ROLES[1:-1]),
-        first_reminder,
+        *(destination(role, exercise, "first-exercise") for role in ROLES[1:]),
+        "tracks/personal/A1-read-messages/",
     ]
     for link in links:
         assert link.findtext(".//strong")

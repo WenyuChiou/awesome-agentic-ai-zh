@@ -1,396 +1,286 @@
-# B5 — From one request to a change you can merge
+# B5 — Before you give it to a friend, how do you know it works?
 
 > [繁體中文](./A3-cli-production.md) | [简体中文](./A3-cli-production.zh-Hans.md) | **English**
 
+<!-- freshness: canonical=tracks/cli/A3-cli-production.md; verified_on=2026-12-30; scope=evaluation-resources; max_age_days=90 -->
+
+<a id="b5--can-you-take-your-tracker-to-another-computer"></a>
+<a id="b5--from-one-request-to-a-change-you-can-merge"></a>
 <a id="a3--check-links-with-github"></a>
 <a id="a3--connect-a-cli-agent-to-a-safe-team-workflow"></a>
 
 > [← Shared by B and C](../../stages/review-and-trim.en.md) · **Track B · Use a coding agent** · Next: [Capstone](../../CAPSTONE.en.md#track-a-project)
 
-“The tomatoes expire tomorrow. Can the list remind us to use them first?”
+A friend wants to use your page too, with other people and other days. Will it still be right?
 
-This stop joins the earlier steps into one flow.
-
-**Request → plan first → change → test → check before sharing → open a pull request (PR) → GitHub checks again → you decide**
+Here you’ll prepare six test cases and use a [loop](../../stages/harness-and-loop.en.md#loop) to fix the page until all pass. Then a friend tries being the organizer. After that, your B1 idea is a tool other people can use.
 
 ## 📌 Learning goals
 
-- Turn a one-sentence request into a plan you can read and check.
-- Have GitHub test every change.
-- Read the results, then decide whether to merge.
-- Share the project with the same rules and checks.
+- Turn the tricky situations into test cases, and run them all after every change.
+- Have the assistant fix the page until every case passes, or stop and ask you.
+- Write a short guide, so a friend can use it without asking you.
+- Optional: put it on GitHub and work on it with others.
 
+<a id="which-files-can-the-assistant-read"></a>
 ## 🚪 Entry requirements
 
-- You’ve finished [Shared by B and C](../../stages/harness-and-loop.en.md), and `shopping-list` has a rules file, a Skill and a check before each save.
-- You have a GitHub account. New to it? Read [Getting started with GitHub](../../resources/github-guide.en.md).
+Keep using the `dinner` folder from [B4](code-and-test.en.md). Your page needs to import replies. Joining halfway? [Download the dinner practice kit](../../examples/dinner/dinner.en.zip), unzip it, copy its `B3` folder to your desktop and rename it `dinner`.
+
+Then copy in `cases.csv` and `guide.txt` from the kit’s `B5` folder. The [last two pages](../../stages/harness-and-loop.en.md) used `loop`, so switch your assistant back to `dinner`.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
 
-About an hour. The example is small, so each check usually takes less than a minute. A private project uses your free GitHub Actions minutes. Check how many are left on your account’s Billing page first. When you ask the assistant to do something, it uses your plan’s allowance.
+About an hour, plus the time your friend needs to try it. Nothing to install. What you ask the assistant to do counts toward your plan’s usage.
 
 </details>
 
-<a id="-three-core-terms-first"></a>
 ## 🧩 Four core terms first
 
-- **Branch** — A separate copy of the project. Changes there don’t touch the main version, `main`.
-- **Pull request (PR)** — Shows a change to people. It joins the main version only after someone agrees.
-- **Continuous integration (CI)** — Checks every submitted change automatically. Here **GitHub Actions** runs the tests.
-- **Review** — Before merging, a person reads the changes and check results, then decides whether to accept them.
+<div class="reader-core-terms reader-terms-list">
+<table align="center">
+<thead><tr><th scope="col" nowrap>When</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Test it yourself</th><td><strong>Testing</strong></td><td>Write the questions and answers first, then see whether the page gets them right.</td><td>All six cases are in <code>cases.csv</code>.</td></tr>
+<tr><td><strong>Evaluation (eval)</strong></td><td>Run the same cases again and see whether anything got worse.</td><td>After every change, rerun all six.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Let someone else use it</th><td><strong>Review</strong></td><td>Ask someone else to use it and find what you didn’t think of.</td><td>A friend plays the organizer. Note where they get stuck.</td></tr>
+<tr><td><strong>Delivery</strong></td><td>It counts as handed over when the other person can use it without you there.</td><td>Add <code>guide.txt</code>, which explains how to use it.</td></tr>
+</tbody>
+</table>
+</div>
 
 ## 📚 Required reading
 
-1. [GitHub: About pull requests](https://docs.github.com/en/pull-requests/get-started/about-pull-requests) — see what each tab on a PR page is for.
-2. [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use) — start with granting only the permissions needed.
+1. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/10-ai-agents-production/README.md">Microsoft: AI Agents in Production</a>. Includes a video. Start with “Offline Evaluation”, like the six cases here.
+2. [Previous page: ask another assistant to find mistakes](../../stages/review-and-trim.en.md). Read the Track B part. A review catches what the test cases don’t cover.
+
+<a id="ledger-b5"></a><a id="try-a-second-breakfast"></a><a id="dinner-b5"></a>
 
 ## 🛠 Hands-on exercises
 
-<a id="put-online"></a>
-### Exercise 1: Put the project on GitHub
+### Exercise 1: Turn the tricky situations into test cases
 
-**① Look at what you’re about to upload.** The folder should hold only the example. No passwords, phone numbers or addresses. You can also ask “Is this project ready to share?” and let the Skill from B3 check.
+Turn the trouble you’ve met so far into six cases.
 
-**② Create a new project on GitHub.** Name it `shopping-list` and choose **Private**. Leave the rest unchecked. The page then gives you a web address.
+<table align="center">
+<thead><tr><th scope="col">Test case</th><th scope="col">What the page should do</th></tr></thead>
+<tbody>
+<tr><th scope="row">One clear winner</th><td>Suggest that day</td></tr>
+<tr><th scope="row">Two days tie</th><td>List both days</td></tr>
+<tr><th scope="row">Birthday guest is busy</th><td>Don’t suggest that day</td></tr>
+<tr><th scope="row">Nobody replied</th><td>Don’t force a day</td></tr>
+<tr><th scope="row">Someone replied twice</th><td>Use the later one</td></tr>
+<tr><th scope="row">Unclear reply</th><td>Don’t count it as free</td></tr>
+</tbody>
+</table>
 
-**③ Send the folder up.** Replace `YOUR_URL` with that address.
-
-```bash
-git branch -M main
-git remote add origin YOUR_URL
-git push -u origin main
-```
-
-Refresh the page. If you see `shopping.py`, it worked.
-
-<details markdown="1">
-<summary>Asked to sign in? Do this</summary>
-
-- **A browser opens.** Sign in there.
-- **The terminal asks for Username and Password.** GitHub won’t accept your account password. Install [GitHub CLI](https://cli.github.com/), run `gh auth login`, follow the steps and push again.
-
-Don’t paste passwords or keys to your assistant.
-
-</details>
-
-<a id="cli-10"></a>
-<a id="hands-on-exercise-cli-10-give-a-pr-one-more-read-only-checker"></a>
-### Exercise 2: Ask GitHub to run the tests too
-
-The check from the last stop runs only on your computer. It misses edits made on another computer or on the web page.
-
-**① Add the check file.** On the project page, choose **Add file → Create new file**. Name it `.github/workflows/tests.yml` and paste this.
-
-```yaml
-name: Tests
-on: pull_request
-permissions:
-  contents: read
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - run: python3 -m unittest
-```
-
-Each PR runs the tests on a clean computer. `contents: read` lets it only read files. `timeout-minutes` gives it five minutes at most.
-
-**② Click Commit changes** and save it straight to `main`.
-
-**③ Bring it to your own computer.**
-
-```bash
-git pull
-```
-
-<a id="plan-first"></a>
-### Exercise 3: Read the plan before you say yes
-
-[Set your assistant to read-only](A1-cli-intro.en.md#permission-modes) and paste the request.
+They’re all in `cases.csv`. Each case has a few friends’ replies and the day the page should suggest. Keep a copy of your page, then ask the assistant to add a button.
 
 ```text
-My family wants this:
-if food expires today
-or tomorrow, the list
-says "Use soon".
-No reminder if it lasts
-longer than that.
-None if it has already
-expired.
+Only edit index.html.
+Do just one thing:
+add a button called
+"Run the cases" that
+lets me pick
+cases.csv.
 
-Plan first:
-1. Which tests to add
-2. Which files
-   to change
-3. How to tell
-   it's done
+Work out each case the
+same way the page
+already does.
+Show "Expected" next
+to "Page says".
+Leave my replies
+alone.
+```
+
+Click it and see how many are correct. Some may be wrong. That’s what test cases are for.
+
+<a id="fix-until-pass"></a>
+### Exercise 2: Use a loop until all six pass
+
+This time the loop fixes the page. Set the limits, the check and the stop condition first.
+
+```text
+Goal: all six cases in
+cases.csv pass.
+
+1. Only edit
+   index.html. Don't
+   change the cases.
+2. After every edit,
+   run all six again.
+3. Make 3 edits at
+   most.
+
+Stop when all pass.
+Also stop after 3
+edits and say which
+case is stuck.
+If you can't open the
+page, ask me to click.
+I'll paste the result.
+```
+
+**Click it once more yourself at the end.** You’re done when all six are correct. Rerun the ones that passed too. Fixing case 6 might break case 2.
+
+<a class="aaz-live-demo" href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/index.html"><img src="../../examples/dinner/screens/B5.en.png" alt="The result of running the cases. All six are correct, and each one lists the expected day next to what the page says." width="560" /></a>
+
+Compare it with <a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/index.html">the finished page</a>. To have the assistant open the page and click by itself, see [Playwright CLI](https://github.com/microsoft/playwright-cli).
+
+<details markdown="1">
+<summary>Your page passed first time? Practice finding bugs</summary>
+
+The kit’s `lab/index.html` has two mistakes left in on purpose, yet it looks perfectly normal. Run `cases.csv` in it, and only four cases are correct. Open the `lab` folder in your assistant for this, then switch back to `dinner`.
+
+Guess where it goes wrong first, then ask the assistant.
+
+```text
 Don't edit files yet.
+Why are cases 5 and 6
+wrong?
+Show me which part of
+the code it is, and
+explain it in plain
+words.
 ```
 
-Ask yourself three things as you read.
-
-- **Do the tests tell four kinds of dates apart?** Expired, today, tomorrow and the day after each have their own answer.
-- **Does it touch only the files it should?** Just `shopping.py` and `test_shopping.py`.
-- **Do you understand it?** If not, ask for plain words before you say yes.
-
-<a id="run-the-flow"></a>
-### Exercise 4: Let it finish, then take over
-
-Happy with the plan? [Switch back to a mode that can edit files](A1-cli-intro.en.md#switch-mode) and paste this in **the same chat**. If switching starts a new chat, copy the plan first and paste it in too.
-
-```text
-Follow the plan.
-1. Create a branch
-   named use-soon.
-2. Add the tests first
-   and see them fail.
-3. Edit the code and
-   run the tests.
-   If they fail, change
-   it 3 times at most.
-4. Once they pass,
-   check if it's ready
-   to share.
-5. List the files you
-   changed, how many
-   tries it took and
-   anything you're
-   unsure about.
-Don't commit or push.
-```
-
-The sharing check will flag two uncommitted files. That’s fine, because you haven’t checked them yet.
-
-**When it stops, it’s your turn to check.** First run `python -m unittest`. Then open `shopping.py`, change the tomato’s expiry date to `2026-10-09`, save the file and run it.
-
-```bash
-python shopping.py
-```
-
-```text
-Buy: egg x 3
-Use soon: tomato
-```
-
-Your wording may differ. Just check for the tomato reminder. Then change the date back to `2026-10-12`. `git diff` should show only the new feature.
-
-**All correct? Save and upload.** First run `git branch --show-current`. It should say `use-soon`. If it says `main`, run `git switch -c use-soon`.
-
-```bash
-git add shopping.py test_shopping.py
-git commit -m "Remind me to use food soon"
-git push -u origin use-soon
-```
-
-<details markdown="1">
-<summary>Did the assistant already commit?</summary>
-
-Then `git diff` is empty. Use `git diff origin/main` to see what it changed. If it’s all correct, run only the last line. Afterwards, go back to the rules in [B3](A2-cli-workflow.en.md#cli-5) and make it ask you before it commits.
+In case 5, Jay replied twice and the page counted both. In case 6, “It depends” was treated as free. Check that its explanation makes sense, then use the loop above to have it fixed.
 
 </details>
 
-<a id="open-pr"></a>
-### Exercise 5: Open a PR and confirm the check really works
+<a id="hand-over"></a>
+### Exercise 3: Let a friend be the organizer
 
-**① Open the PR.** On GitHub, click **Compare & pull request**. Write three things in the description, then click **Create pull request**.
+**① Get three files ready.** Give your friend `index.html`, `guide.txt` and the made-up `replies.csv` from the kit’s `B3` folder. Your real replies contain names, so leave those out for now. Send them as one zip file, to unzip on a computer.
+
+The guide can look like this. Put it in your own words.
 
 ```text
-What changed:
-Food that expires today
-or tomorrow now gets a
-"Use soon" reminder.
-How I checked:
-Added tests.
-All tests pass.
-Please look at:
-Is the reminder clear?
+When can we all have
+dinner? How to use it
+
+1. Open index.html in
+   a browser.
+2. Click "Import
+   replies" and pick
+   your CSV file.
+   Its first row needs
+   Name and the days.
+   Fill the cells with
+   "Free" or "Busy".
+3. If someone must
+   come, choose them
+   from the menu.
+
+Before you use it:
+- Data stays in this
+  computer's browser.
+  Nothing is uploaded.
+- Blank or unclear
+  replies don't count
+  as free. They are
+  listed separately.
+- If someone replies
+  twice, the later one
+  counts.
 ```
 
-Scroll down until **Tests** shows a green check mark.
+**② Ask your friend to do three things. Try not to help.**
+
+1. Follow the guide and import the replies.
+2. Pick a friend who must come.
+3. Tell you which day to choose.
+
+**③ Note where they stop.** Write down buttons they couldn’t find or words that confused them.
+
+**④ Improve the page, then run all six cases again.** When they pass, give your friend the new version.
 
 <details markdown="1">
-<summary>No Tests, or is it red?</summary>
+<summary>Can I see my friend’s replies?</summary>
 
-- **You can’t see Tests.** The check file must be in `main`, at `.github/workflows/tests.yml`. Save the check file first, then open the PR.
-- **Green on your computer, red on GitHub.** Click in and see which test failed. A common cause is a file you forgot to save to Git.
+No. The data stays in their own browser. It isn’t sent to you or uploaded.
 
 </details>
 
-**② Break it once on purpose.** On the PR page, click `use-soon` under the title and edit `shopping.py` right there. Add `oops` as the last line, with no spaces before it. Save to the same branch.
+<a id="-look-back-how-much-has-this-folder-grown"></a>
+<a id="b5-own-tool"></a>
+## 🎒 Recommended mini-project: fix a problem of your own
 
-The check on your computer doesn’t cover the web page, so it saves. Soon the PR gets a **red cross**. Click it to find `NameError`.
+The same steps work again. Pick something that fits on one page and needs no sign-in, such as “who owes what after a trip”.
 
-**③ Change it back.** Edit the file again and delete `oops`. Wait for it to turn green.
-
-**Seeing only green doesn’t prove the check works.** Once it has turned red, you can trust it.
-
-<a id="you-decide"></a>
-### Exercise 6: You decide whether to merge
-
-Open **Files changed** in the PR and check each item before you decide.
-
-- [ ] Only `shopping.py` and `test_shopping.py` changed.
-- [ ] All the original tests are still there, with the same answers.
-- [ ] I understand each new piece of code, or had the assistant explain it.
-- [ ] The latest check is green, not just an earlier one.
-
-All checked? Click **Merge pull request**. Unsure about one? Don’t merge yet. Leave a comment and ask.
-
-Then get the merged version on your computer.
-
-```bash
-git switch main
-git pull
-```
-
-<a id="cli-11"></a>
-<a id="hands-on-exercise-cli-11-read-the-receipt-for-one-run"></a>
-### Exercise 7: Keep a receipt
-
-To judge later whether this was worth it, you need a record to compare. Fill in this card once.
+Open an empty folder with your assistant and paste this.
 
 ```text
-Request:
-Use-soon reminder
-Tries before it passed:
-Minutes I spent:
-Allowance it used:
-Problems I caught:
+I want a web page
+to solve this:
+(write your problem)
+
+Don't write code yet.
+Ask me one question at
+a time, three in all.
+Then save plan.txt,
+and list what we won't
+do for now.
 ```
 
-Can’t find a number? Write “unknown.” After three records, you’ll see which step takes longest.
+Go in order. Add B2 to B4 if needed.
 
-<a id="cli-12"></a>
-<a id="hands-on-exercise-cli-12-safely-hand-a-skill-to-a-teammate"></a>
-### Exercise 8: Hand it to someone else
+<table align="center">
+<thead><tr><th scope="col">Station</th><th scope="col">What to do this time</th></tr></thead>
+<tbody>
+<tr><td><a href="A1-cli-intro.en.md#dinner-first">B1</a></td><td>Fix wrong guesses in <code>plan.txt</code>, then make a draft</td></tr>
+<tr><td>B2</td><td>Copy the dinner rules file and change the dinner parts</td></tr>
+<tr><td>B3</td><td>Add an import if you already have a table</td></tr>
+<tr><td>B4</td><td>Write <code>flow.md</code> once the steps are fixed</td></tr>
+<tr><td>B5</td><td>Write five cases and work out the answers first</td></tr>
+</tbody>
+</table>
 
-The rules, Skill and checks travel with the project.
+Or follow the [expense tracker](../../examples/ledger/README.en.md).
 
-Ask a relative or colleague to help. First invite them under **Settings → Collaborators** in the GitHub project. On your own? Run `cd ..` to leave this folder, then pretend you’re new.
-
-```bash
-git clone YOUR_URL new-friend
-cd new-friend
-git config core.hooksPath hooks
-```
-
-Run the third line yourself, once. For safety, Git doesn’t turn on other people’s check files.
-
-Open an assistant, set it to read-only and ask:
-
-```text
-I'm new here.
-Read the project rules
-and the readme.
-Tell me:
-1. What it does
-2. Which rules apply
-   when I edit files
-3. How to check that
-   nothing broke
-Just answer.
-Don't edit files.
-```
-
-If it answers all three, the handoff is done. If not, add what’s missing to the instructions.
-
-<a id="three-questions-before-you-grant-more-access"></a>
-<a id="remember-only-this-production-safety-loop"></a>
-<a id="which-files-can-the-assistant-read"></a>
-<a id="follow-the-safety-ladder-first"></a>
+<a id="three-questions-before-you-grant-more-access"></a><a id="exercise-8-hand-it-to-someone-else"></a><a id="remember-only-this-production-safety-loop"></a><a id="follow-the-safety-ladder-first"></a>
 ## 🔑 Want it to do more? Ask three questions first
 
 - **What can it reach?** One more folder or one more account counts.
-- **Where can I look up what it did?** Differences, test results and PRs are all records.
+- **Where can I see what it did?** Logs, test results and the previous version of a file all help.
 - **How do I undo a mistake?**
 
-If you can’t answer one, keep the permissions as they are for now. After an assistant upgrade, try exercise 5 again in the practice project to confirm the check still blocks mistakes. Then see [which rules you can delete](../../stages/review-and-trim.en.md#trim).
+If you can’t answer one of them, keep the permissions you have. After an assistant upgrade, run the six cases again, then see [whether you can shorten the rules](../../stages/review-and-trim.en.md#trim).
 
-<a id="ai-in-ci"></a>
-### Optional: let AI look at the PR too
-
-Tests only catch what they ask about. Another assistant can point out anything suspicious. You still decide. Use a separate, read-only chat, as in [Exercise 1 on the previous page](../../stages/review-and-trim.en.md#review).
-
-```text
-Compare the use-soon
-branch with main.
-Look for anything that
-could go wrong.
-Give file names and
-line numbers.
-If you're not sure,
-say so.
-Don't edit files.
-```
-
-<details markdown="1">
-<summary>Want AI to review automatically on GitHub? Look at the risks first</summary>
-
-Claude Code and Codex both have official GitHub Actions that can comment on a PR. For setup, see the [official Claude Code docs](https://code.claude.com/docs/en/github-actions) or the [official Codex docs](https://learn.chatgpt.com/docs/github-action). For GitHub Copilot or Grok Build, start from [the previous page](../../stages/review-and-trim.en.md#review). Check these points before you start.
-
-- Test only in your own practice project and on branches you created. A PR from someone else may hide instructions meant for your assistant.
-- Keep keys in GitHub **Secrets**, never in files, prompts or logs.
-- Give the workflow only `contents: read`. If it needs to comment, add just that one permission.
-- Don’t use `pull_request_target` to download and run a stranger’s code.
-- Pin third-party Actions to a full commit SHA. A version tag can be moved to different content.
-- Set a time limit and a monthly spending limit. Look at model fees and GitHub Actions minutes separately.
-
-</details>
-
-<a id="-playbook-4-dispatching-subagents-for-independent-tasks"></a>
-<a id="cli-9"></a>
-<a id="hands-on-exercise-cli-9-connect-only-one-mcp-server"></a>
+<a id="github-practice"></a><a id="optional--work-on-the-code-together"></a><a id="-three-core-terms-first"></a><a id="put-online"></a><a id="exercise-1-put-the-project-on-github"></a><a id="cli-10"></a><a id="hands-on-exercise-cli-10-give-a-pr-one-more-read-only-checker"></a><a id="plan-first"></a><a id="exercise-2-ask-github-to-run-the-tests-too"></a><a id="exercise-3-read-the-plan-before-you-say-yes"></a><a id="run-the-flow"></a><a id="exercise-4-let-it-finish-then-take-over"></a><a id="open-pr"></a><a id="exercise-5-open-a-pr-and-confirm-the-check-really-works"></a><a id="you-decide"></a><a id="exercise-6-you-decide-whether-to-merge"></a><a id="cli-11"></a><a id="hands-on-exercise-cli-11-read-the-receipt-for-one-run"></a><a id="exercise-7-keep-a-receipt"></a><a id="cli-12"></a><a id="exercise-7-how-long-did-it-take-with-the-assistant"></a><a id="hands-on-exercise-cli-12-safely-hand-a-skill-to-a-teammate"></a><a id="ai-in-ci"></a><a id="optional-let-ai-look-at-the-pr-too"></a><a id="cli-9"></a><a id="-playbook-4-dispatching-subagents-for-independent-tasks"></a><a id="hands-on-exercise-cli-9-connect-only-one-mcp-server"></a><a id="verify-list"></a><a id="borrow-accounts"></a><a id="hand-it-to-someone-else"></a><a id="ledger-options"></a><a id="optional--test-a-different-project"></a>
 ### What else would you like to learn?
 
-- **Connect outside data** — Go back to [B4](../../stages/05-claude-code-ecosystem.en.md#connect-recipes) and practice reading just one folder.
-- **Split work between two assistants** — One looks things up while the other edits files. See [5.5 in B4](../../stages/05-claude-code-ecosystem.en.md#track-b-start) and the [Subagent cookbook](../../resources/subagent-cookbook.en.md).
-- **Compare results from many runs** — Start with [evaluation and records in C4](../../stages/07-multi-agent-production.en.md), then pick a tool below.
-- **Follow along by phone** — Steps are below. Don’t approve a command you can’t follow.
+- [Work with others on GitHub](github-lab.en.md). Tests run on every change, and you decide what to accept.
+- [How two assistants divide the work](../../resources/coding-agent-reference.en.md#track-b-start) · [Subagent cookbook](../../resources/subagent-cookbook.en.md)
+- [Compare multiple runs](../../stages/07-multi-agent-production.en.md)
+- <a id="from-your-phone"></a>[Leave your computer and follow along on your phone](../../resources/coding-agent-reference.en.md#from-your-phone)
 
-<a id="from-your-phone"></a>
-<details markdown="1">
-<summary>Want to follow along from your phone?</summary>
+## 📖 Want to know more? These are all free
 
-You can leave your desk while the assistant works. From your phone, check its progress, add a message, or decide whether it may run something.
+Pick one. For the paper, the abstract is enough.
 
-- **Claude Code** — Type `/remote-control` inside a Claude Code session and scan the QR code with the Claude app. It needs a paid plan; an API key alone won’t work. [Official guide](https://code.claude.com/docs/en/remote-control)
-- **Codex** — In the ChatGPT desktop app, open **Settings → Connections → Control this Mac or PC** and scan the QR code with your phone. The official steps cover ChatGPT for iOS. [Official guide](https://learn.chatgpt.com/docs/mobile)
-- **Antigravity** — In the desktop app, turn it on under **Settings → Environments → Remote Control** and scan the QR code with the phone app. In the CLI, type `/remote-control`, open the link it prints on your phone and keep the terminal window open. Sign in to the same Google Account on both. The phone app isn’t available in the European Economic Area, the UK or Switzerland. [Setup steps](https://antigravity.google/docs/remote-control/) · [Where it’s available](https://antigravity.google/docs/mobile/overview/)
+<table align="center">
+<thead><tr><th scope="col">You might wonder</th><th scope="col">Try this</th></tr></thead>
+<tbody>
+<tr><th scope="row">Where do test cases come from?</th><td>Article: <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic: Demystifying evals for AI agents</a><br>Start with “Going from zero to one”.</td></tr>
+<tr><th scope="row">Can test cases run by themselves?</th><td>GitHub: <a href="https://github.com/promptfoo/promptfoo#readme">promptfoo’s getting started guide</a><br>Write the cases in a text file and run them all at once.</td></tr>
+<tr><th scope="row">People say an assistant is great. How was it tested?</th><td>Paper: <a href="https://arxiv.org/abs/2310.06770">SWE-bench</a><br>It uses 2,294 real issues from 12 open-source projects as test cases.</td></tr>
+</tbody>
+</table>
 
-**Keep your computer on and online.** All three do the work on your computer, so it stops when the computer sleeps. If you want to turn the computer off, use their cloud versions instead. The work then runs on the vendor’s machines. On a company account, an admin may need to turn this on first.
+<small>Checked · 2026-12-30 UTC</small>
 
-**Read carefully before you approve on a small screen.** If a command isn’t clear, or you haven’t seen the whole diff, don’t approve it. Decide when you’re back at your computer. The same goes for merging a PR.
-
-<small>Official docs checked · 2026-12-26 UTC · not run</small>
-
-</details>
-
+<a id="b5-resources"></a>
 ## 🎯 Curated projects
 
-Stars show this course’s recommendations. Start with five-star entries.
+Start with five stars. Before you install, check the source and permissions.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="CLI tools and learning resources">
 <table align="center">
 <thead><tr><th scope="col">Group</th><th scope="col">Project / document</th><th scope="col">Rating</th><th scope="col">Use</th><th scope="col">Sources</th></tr></thead>
-<tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Safe MCP connections</th><td><div data-field="entry"><strong>MCP Connect to local servers</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> How to open only certain folders</div><div data-field="when"><strong>Use for:</strong> Connecting your first local tool</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers">Official docs</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>MCP Security Best Practices</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> Granting few permissions, protecting sign-ins</div><div data-field="when"><strong>Use for:</strong> Connecting an account or remote service</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices">Official docs</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>github-mcp-server</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> <code>--read-only</code> and choosing tools</div><div data-field="when"><strong>Use for:</strong> Reading GitHub PRs and issues</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/github/github-mcp-server">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>servers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> Official samples, not meant for production</div><div data-field="when"><strong>Use for:</strong> Seeing how an MCP server is written</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/modelcontextprotocol/servers">GitHub repo</a></div></td></tr>
-</tbody>
-<tbody>
-<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="80">Verification and review</th><td><div data-field="entry"><strong>GitHub Actions Secure Use</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> Fewest permissions, untrusted input, pinned versions</div><div data-field="when"><strong>Use for:</strong> Any workflow that uses keys</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://docs.github.com/en/actions/reference/security/secure-use">Official docs</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>Claude Code GitHub Actions</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> Setup and permissions</div><div data-field="when"><strong>Use for:</strong> Running Claude Code on GitHub</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://code.claude.com/docs/en/github-actions">Official docs</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>claude-code-action</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> Official examples and settings</div><div data-field="when"><strong>Use for:</strong> Starting from a working template</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/anthropics/claude-code-action">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>Codex GitHub Action</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> Permissions, triggers and output</div><div data-field="when"><strong>Use for:</strong> Running Codex on GitHub</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://learn.chatgpt.com/docs/github-action">OpenAI official docs</a></div></td></tr>
-<tr><td><div data-field="entry"><strong><code>codex-action</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> <code>:read-only</code> and safety settings</div><div data-field="when"><strong>Use for:</strong> Latest settings and examples</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/openai/codex-action">GitHub repo</a></div></td></tr>
-<tr><td><div data-field="entry"><strong>Playwright CLI</strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> Opening pages, clicking and taking screenshots</div><div data-field="when"><strong>Use for:</strong> Checking a button after you edit a page</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/microsoft/playwright-cli">GitHub repo</a> · Apache-2.0<br><small>Checked 2026-11-19 UTC</small></div></td></tr>
-</tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Observability and evaluation</th><td><div data-field="entry"><strong><code>langfuse</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> Steps, usage and scores for each run</div><div data-field="when"><strong>Use for:</strong> Viewing many runs together</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/langfuse/langfuse">GitHub repo</a></div></td></tr>
 <tr><td><div data-field="entry"><strong><code>phoenix</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> Recording steps and scoring runs</div><div data-field="when"><strong>Use for:</strong> Watching runs locally</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/Arize-ai/phoenix">GitHub repo</a></div></td></tr>
@@ -403,25 +293,25 @@ Stars show this course’s recommendations. Start with five-star entries.
 <tr><td><div data-field="entry"><strong><code>superpowers-marketplace</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> The least a plugin marketplace needs</div><div data-field="when"><strong>Use for:</strong> Making your own plugin list</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/obra/superpowers-marketplace">GitHub repo</a></div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Directories and complete examples</th><td><div data-field="entry"><strong><code>awesome-mcp-servers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> Browse by category, then check each source</div><div data-field="when"><strong>Use for:</strong> When official lists lack what you need</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/wong2/awesome-mcp-servers">GitHub repo</a></div></td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Directories and complete examples</th><td><div data-field="entry"><strong><code>awesome-mcp-servers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> Browse by category, then check each source</div><div data-field="when"><strong>Use for:</strong> Tools the official lists don’t have</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/wong2/awesome-mcp-servers">GitHub repo</a></div></td></tr>
 <tr><td><div data-field="entry"><strong><code>superpowers</code></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="read"><strong>Read:</strong> How Skills, rules and steps fit together</div><div data-field="when"><strong>Use for:</strong> A complete example after this stop</div></td><td><div data-field="sources"><strong>Source:</strong> <a href="https://github.com/obra/superpowers">GitHub repo</a></div></td></tr>
 </tbody>
 </table>
 </div>
 
-Before you install a tool, check its source, permissions, recent updates and how to remove it.
-
 <a id="a3-check"></a>
 
 <a id="-track-a-completion-check"></a>
+
+<a id="b5-check"></a>
+
 ## ✅ Track B completion check
 
-- [ ] I read the plan before I agreed to changes, and the final differences match it.
-- [ ] I saw the PR turn red, and I saw it turn green again.
-- [ ] I clicked merge myself. The assistant didn’t.
-- [ ] In a different folder, a new chat could tell me the project rules and how to check a change.
+- [ ] All six cases pass, and I ran them again after my last change.
+- [ ] My friend found the right day with the page, without asking me.
+- [ ] I can explain what testing, evaluation and review each do.
 
-If you did all four, you’ve finished Track B.
+Pick a direction for what comes next.
 
 - To use the whole flow at work, do the [Capstone](../../CAPSTONE.en.md#track-a-project), with quotes and a weekly report.
 - To have an assistant operate web pages, see [Operate web pages (optional)](../../stages/08-agent-interfaces.en.md).

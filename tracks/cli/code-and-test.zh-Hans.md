@@ -1,243 +1,235 @@
-# B2 — 改完程序，怎么知道没弄坏？
+# B4 — 每次约饭都要叫好几次，能一次交代完吗？
 
 > [繁體中文](./code-and-test.md) | **简体中文** | [English](./code-and-test.en.md)
 
-> [← B1 改一行，再还原](A1-cli-intro.zh-Hans.md) · **路线 B · 用 Coding Agent** · [下一站：B3](A2-cli-workflow.zh-Hans.md)
+<a id="b4--二月比一月少花多少让记账本做一份月报"></a>
+<a id="b2--改完程序怎么知道没弄坏"></a>
 
-<!-- freshness: canonical=tracks/cli/code-and-test.md; verified_on=2026-12-22; scope=licenses,project-status; max_age_days=90 -->
+> [← B3 接工具](../../stages/05-claude-code-ecosystem.zh-Hans.md) · **路线 B · 用 Coding Agent** · [下一站：B、C 共用](../../stages/harness-and-loop.zh-Hans.md)
 
-家里有 6 颗蛋，10 月 5 日就到期了。今天是 10 月 8 日，买菜清单却说“都够了，不用买”。
+<!-- freshness: canonical=tracks/cli/code-and-test.md; verified_on=2026-12-30; scope=licenses,project-status,availability; max_age_days=90 -->
 
-这一站请助手修好它。**你不用会写程序**，要学的是怎么确认它真的修对了。
+回复进得来了。可是每约一次饭，你还是要说“读回复”“算日期”“写通知”，它做完，你再说下一件。
+
+这一站，你会把这些事排成一条流程，交代一次就好。遇到该由你决定的事，它会停下来问你。
+
+B3 的网页给人点，流程给助手跑，会连通知一起写好。两边算出来的日期要一样。
 
 ## 📌 学习目标
 
-- 跑一次测试，看懂它在抱怨什么。
-- 先问原因，再让助手动手改。
-- 用测试和差异，确认它没有偷改考题。
-- 用 **Git** 存档，改坏了能回到上一个存档点。
+- 把几件事排成一条流程，也写下遇到特别情况怎么走。
+- 决定哪些事交给助手，哪些要先问你。
+- 请第二个助手独立算一次，找出哪里不一样。
+- 说得出 **Harness** 是由哪几样东西组成的。
 
 ## 🚪 进入条件
 
-做完 [B1](A1-cli-intro.zh-Hans.md)，桌面上有 `shopping-list` 文件夹。
+接着用 [B3](../../stages/05-claude-code-ecosystem.zh-Hans.md) 的 `dinner` 文件夹。中途加入的话，可以[下载约饭练习包](../../examples/dinner/dinner.zh-Hans.zip)，解压后把里面的 `B3` 复制到桌面，改名成 `dinner`。
+
+再把练习包 `B4` 里，三个 `replies` 开头的文件复制进来。三种情况，等一下会轮流试。
 
 <details markdown="1">
-<summary>要装什么？要花多久？会收费吗？</summary>
+<summary>要花多久？会收费吗？</summary>
 
-- 会用到 Python 和 Git，做法看[怎么装](../../resources/first-python.zh-Hans.md#first-local-exercise)。
-- 大约 40 分钟，不含安装。
-- 测试和 Git 不收费。请助手做事的部分，照你的方案计算额度。
+约一小时，不用装东西。请助手做事的部分，照你的套餐计算额度。
 
 </details>
 
-## 🧩 先认识五个核心词
+## 🧩 先认识四个核心词
 
-<div class="reader-core-terms">
+<div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">什么时候用</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
+<thead><tr><th scope="col" nowrap>先想什么</th><th scope="col">核心词</th><th scope="col">白话说法</th><th scope="col">这次怎么用</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">找出哪里错</th><td><strong>Bug（程序错误）</strong></td><td>程序照着写的做，但写的不是你要的。</td><td>只数有几颗蛋，没看到期日。</td></tr>
-<tr><td><strong>测试（Test）</strong></td><td>一张考卷，题目和正确答案都先写好。</td><td>四题买菜情况，跑一行指令就对完答案。</td></tr>
-<tr><td><strong>红灯、绿灯（Fail／Pass）</strong></td><td>有一题答错就是红灯，全对才是绿灯。</td><td>一开始是红灯，修好后变绿灯。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>怎么走</th><td><strong>流程（Workflow）</strong></td><td>把要做的事排好顺序写下来，下次照着同一套走。</td><td>这次写成 <code>flow.md</code>。</td></tr>
+<tr><td><strong>条件分支（Conditional Branch）</strong></td><td>看结果决定走哪条路。</td><td>两天一样多人，就停下来问你。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">留一条后路</th><td><strong>Git（版本管理）</strong></td><td>像游戏的存档功能。</td><td>比对改了哪里，也能回到之前的样子。</td></tr>
-<tr><td><strong>Commit（提交）</strong></td><td>一个存档点。</td><td>修之前存一次，修好后再存一次。</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>谁来确认</th><td><strong>子助手（Subagent）</strong></td><td>另外开的一个助手。</td><td>请它独立算一次，不看第一个助手的答案。</td></tr>
+<tr><td><strong>人工批准（Human Approval）</strong></td><td>重要的一步先停住，等你说“可以”才往下。</td><td>通知先给你看过。</td></tr>
 </tbody>
 </table>
 </div>
 
 ## 📚 必读
 
-1. [Git 怎么保存版本](../../resources/github-guide.zh-Hans.md#share-changes)　先看懂存档点和差异。
-2. [Claude Code：让助手能自己检查](https://code.claude.com/docs/en/best-practices)　看为什么要给助手测试。
-3. [Python：unittest](https://docs.python.org/3/library/unittest.html)　只看开头的示例。
+1. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/07-planning-design/README.md">微软：规划设计</a>　简体中文，有视频。看“任务分解”，练习 1 会用到。
+2. <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic：怎么做出有效的 Agent</a>　英文。先看固定流程和 Agent 差在哪里，不用读完。
+
+<a id="ledger-b4"></a><a id="一张账单两个总数"></a><a id="dinner-b4"></a>
 
 ## 🛠 动手练习
 
-指令都在 `shopping-list` 文件夹里执行。用编辑器的话，打开它的“终端”标签页。没有的话，Windows 开 PowerShell，macOS 开“终端”。输入 `cd` 和一个空格，把文件夹拖进去，按 Enter。
+### 练习 1：把步骤写成一张流程
 
-还没装 Python 或 Git？先看[怎么装](../../resources/first-python.zh-Hans.md#first-local-exercise)。电脑只有 `python3`，就用它代替 `python`。用 `uv` 装的，改打 `uv run python`。
+整条流程长这样。蓝色是助手做的，橘色由你决定。
 
-先执行 `ls`，看到 `shopping.py` 再往下。
+![助手先读回复、算日期、拟通知。没有一天可以，或两天一样多时，停下来问你。通知拟好后，也要等你说可以。](../../resources/diagrams/dinner-flow.zh-Hans.png)
 
-<a id="save-point"></a>
-<a id="练习-1先保存再动手"></a>
-### 练习 1：先存档，再动手
+把它存成 `dinner/flow.md`。可以改成你自己的顺序，但**每条路最后都要有去处**，不然助手会自己猜。
 
-```bash
-git init
-git add .
-git commit -m "Start"
+跟 Skill 差在哪？Skill 由助手判断何时用，`flow.md` 要你说才会用。
+
+```markdown
+# 约一次饭
+
+1. 读我指定的回复。
+2. 算每天几个人有空。
+   寿星没空的日子
+   先拿掉。
+3. 看结果怎么走：
+   - 只有一天最多：
+     往下做。
+   - 两天一样多：
+     停下来问我哪天，
+     选好再往下做。
+   - 没有一天可以：
+     停下来问我
+     要不要换日期。
+4. 写一份 notice.txt，
+   前三行固定是
+   日期：
+   人数：
+   还没回：
+   下面再写通知。
+5. 给我看草稿。
+   我说可以才算完成，
+   不要自己传出去。
 ```
 
-看到 `4 files changed`，就存好了。
+<a id="recipe-run"></a><a id="想再找人核对一次吗"></a>
+### 练习 2：交代一次，看它走哪条路
 
-出现 `Author identity unknown`？照[这里的说明](../../resources/first-python.zh-Hans.md#first-commit-author)填名字，再执行最后一行。
-
-<a id="red-light"></a>
-### 练习 2：跑测试，看见红灯
-
-先执行程序。
-
-```bash
-python shopping.py
-```
-
-它说“都够了，不用买”。再让测试对答案。
-
-```bash
-python -m unittest
-```
-
-输出很长，先找这几行。
+**① 先试平常的情况。**
 
 ```text
-FAIL: test_3_expired
-- {}
-+ {'蛋': 3} : 过期重买
-FAILED (failures=1)
+请照 flow.md
+约一次饭。
+回复在 replies.csv，
+寿星是小安。
 ```
 
-`-` 后面是程序给的答案，`{}` 表示什么都不买。`+` 后面是正确答案，要买 3 颗蛋。四题错了一题，就是红灯。
-
-<a id="ask-why"></a>
-### 练习 3：先问原因，还不要改
-
-把助手[设成只读](A1-cli-intro.zh-Hans.md#permission-modes)，粘贴这段。
+它应该一路做到写好草稿，再停下来给你看。打开 `notice.txt`，前三行会像这样。
 
 ```text
-请执行这行测试，
-会有一题没过：
-python -m unittest
-再读 shopping.py
-和 test_shopping.py。
-用一句话说原因，
-再说你打算改哪里。
-先不要改文件。
+日期：周六
+人数：7
+还没回：志明
 ```
 
-它应该说：**程序只看数量，没看到期日。** 它想改测试的话，先别同意。考题没有错，错的是程序。
+**② 换两份回复。** 开新对话，粘贴同一段话，只换文件名。
 
-**它说只读时不能执行指令？** 把练习 2 的红灯消息贴给它，一样问原因。
+<table align="center">
+<thead><tr><th scope="col">换成这份</th><th scope="col">里面的情况</th><th scope="col">它应该怎么做</th></tr></thead>
+<tbody>
+<tr><td><code>replies-tie.csv</code></td><td>周六、周日都是 4 人</td><td>停下来，问你选哪天</td></tr>
+<tr><td><code>replies-none.csv</code></td><td>寿星小安三天都没空</td><td>停下来，问你要不要换日期</td></tr>
+</tbody>
+</table>
 
-<a id="fix-it"></a>
-### 练习 4：让它修
+看到它停下来问，这次就成功了，不用回答。
 
-[切回可以改文件的模式](A1-cli-intro.zh-Hans.md#switch-mode)，在**同一个对话**里粘贴这段。对话会重开的话，先复制它刚才的回答，一起粘贴。
+**它没停，直接帮你选了一天？** 回到 `flow.md`，把那一步写得更清楚，再用同一份回复试一次。最后用 `replies.csv` 重跑一次，把 `notice.txt` 换回周六那份。
+
+<a id="second-helper"></a>
+### 练习 3：请第二个助手算一次
+
+让同一个助手检查自己的答案，它很容易顺着刚才的想法再看一遍。可以另开一个对话，只给它原始的回复。
 
 ```text
-照你刚才说的修。
-只改 shopping.py，
-不要改测试，
-也不要写死“蛋”。
-到期日当天还能用。
-改完跑一次
-python -m unittest
+请只读 replies.csv。
+寿星是小安。
+1. 每天几个人有空？
+2. 该约哪一天？
+3. 谁还没回？
+不要看 notice.txt，
+也不要改文件。
 ```
 
-它要执行指令时，看清楚是 `python -m unittest` 再同意。
-
-**还是红灯？** 把错误信息贴回去，请它再修。**建议最多试三次。** 都不行就停，用这行回到存档点，换个说法重来。
-
-```bash
-git restore shopping.py
-```
-
-这会丢掉 `shopping.py` 还没存档的修改，先看清楚文件名。
-
-<a id="check-it"></a>
-### 练习 5：自己验收四件事
-
-助手说“测试通过”还不够，建议自己看一次。
-
-**① 真的绿灯吗？** 自己跑 `python -m unittest`，最后一行要是 `OK`。
-
-**② 只改了该改的文件吗？**
-
-```bash
-git status --short
-```
-
-应该只列出 `shopping.py`。多了 `test_shopping.py`，代表它动了考题。执行 `git restore test_shopping.py`，再跑一次测试。
-
-**③ 改了什么？**
-
-```bash
-git diff
-```
-
-看不懂就请助手逐行用白话说明。再看新加的几行有没有直接写“蛋”。
-
-**④ 清单对了吗？** 执行 `python shopping.py`，应该看到“要买：蛋 3 颗”。
-
-四件事都对，就存档。
-
-```bash
-git add shopping.py
-git commit -m "Rebuy expired food"
-```
-
-<a id="try-another"></a>
-### 练习 6：换一种食材，再还原
-
-绿灯只代表考过的题目答对了。再试一题没考过的。
-
-打开 `shopping.py`，把番茄的到期日改成 `2026-10-01`，保存后再执行。
-
-```text
-要买：番茄 2 颗
-要买：蛋 3 颗
-```
-
-**只有蛋？** 它可能把“蛋”写死了。先用 `git restore shopping.py` 还原，再跟助手说“别的食材过期也要重买，不要写死蛋”。改好后重做练习 5。
-
-试完用 `git restore shopping.py` 还原。再跑一次，只剩蛋 3 颗，修好的成果还在。
+跟 `notice.txt` 比一比。都一样，再往下走。不一样，就请两边各列出那天算了哪些人，看差在谁身上。
 
 <details markdown="1">
-<summary>选做｜先加一题考题，再改程序</summary>
+<summary>能不能让助手自己派第二个？</summary>
 
-葱没写要几根，买菜清单该怎么办？[Stage 3 的步骤卡](../../stages/tools-and-skills.zh-Hans.md#step-card)会标“待确认”，这个程序还不会。
+可以。很多助手有**子助手**功能，你说“请派一个子助手，只看 replies.csv 独立算一次”，它就会另外开一个来做。各家做法看 [Codex 子助手](https://learn.chatgpt.com/docs/agent-configuration/subagents)、[Claude Code 工作流程](https://code.claude.com/docs/en/workflows)、[Copilot CLI 的 /fleet](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion) 或 [各家对照](../../resources/coding-agent-reference.zh-Hans.md#ecosystems)。
 
-请助手**先加第五题考题**，写清楚葱要标“待确认”。跑一次测试，看它变红灯。再请它改程序，让五题都变绿灯。
-
-先写考题再改程序，叫**测试驱动开发（Test-Driven Development，TDD）**。
-
-试完执行 `git restore shopping.py test_shopping.py`。后面几站都从四题开始。
+<small>功能与套餐核查 · 2026-12-30 UTC</small>
 
 </details>
 
-## 🙋 卡住了？先看是哪一种
+<a id="human-approval"></a>
+### 练习 4：送出前，留给你决定
 
-- **`Ran 0 tests`**　你可能不在 `shopping-list` 里。
-- **找不到 `python`**　改用 `python3`、`py` 或 `uv run python`。
-- **找不到 `git`**　装好后，重开终端。
-- **一开始就是绿灯**　文件可能改过了。重新解压一份。
+看草稿时，建议看这四件事。
+
+- 日期和人数，跟第二个助手算的一样吗？
+- 名字有没有写错，有没有漏掉还没回的人？
+- 有没有写到不该让大家知道的事？
+- 读起来像你说的话吗？
+
+有问题就请它改，都对了再说“可以”。这次由你自己发到群里。
+
+以后就算接了能传消息的工具，也建议保留这一步。**文件改错能还原，消息送出去就收不回来了。**
+
+<a id="harness-name"></a>
+## 🧩 这些加起来，就叫 Harness
+
+回头看看文件夹，你已经准备了不少东西。
+
+![模型负责读懂你的话。旁边有规则和 Skill、工具、流程、权限和批准，这些合起来就是 Harness。](../../resources/diagrams/dinner-harness.zh-Hans.png)
+
+模型读懂你的话，决定下一步做什么。你替它准备的规则、工具、流程和权限，合起来就叫**执行架构（Harness）**。把模型想成厨师，Harness 就是整间厨房。
+
+以后换了新模型，这些还是用得上，值得慢慢调。
+
+<a id="ledger-options"></a><a id="选做想自己看懂程序改了哪里"></a><a id="-先认识五个核心词"></a>
+## 🧭 选做｜用同一套方法，做第二个作品
+
+- [做一个记账本](../../examples/ledger/README.zh-Hans.md)　导入账单、按月算总额，练习包里每一版都有。
+- [修好一份买菜清单](shopping-list-lab.zh-Hans.md)　想看懂程序改了哪里、学 Git 和测试，从这里开始。
+## 📖 想多懂一点？这些都免费
+
+先挑一个就好。论文是英文的，看开头的摘要就够。
+
+<table align="center">
+<thead><tr><th scope="col">你可能会想问</th><th scope="col">可以看这个</th></tr></thead>
+<tbody>
+<tr><th scope="row">什么时候才需要第二个助手？</th><td>课程　<a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/08-multi-agent/README.md">微软：多智能体设计模式</a><br>简体中文，有视频。先看“适用多智能体的场景”。</td></tr>
+<tr><th scope="row">流程还有哪些排法？</th><td>GitHub　<a href="https://github.com/anthropics/claude-cookbooks/tree/main/patterns/agents">claude-cookbooks 的示例</a><br>跟必修阅读第 2 篇对照着看。</td></tr>
+<tr><th scope="row">请它自己再检查一次，不行吗？</th><td>论文　<a href="https://arxiv.org/abs/2310.01798">LLMs Cannot Self-Correct Reasoning Yet</a><br>没有外面的反馈，模型很难自己改对，有时还越改越错。</td></tr>
+</tbody>
+</table>
+
+<small>内容核查 · 2026-12-30 UTC</small>
+
+<a id="save-point"></a><a id="练习-1先保存再动手"></a><a id="练习-1用-git-记下第一版"></a><a id="red-light"></a><a id="练习-2跑测试看见红灯"></a><a id="ask-why"></a><a id="练习-2换到二月看看哪里算错"></a><a id="练习-3先问原因还不要改"></a><a id="fix-it"></a><a id="练习-4让它修"></a><a id="check-it"></a><a id="练习-5自己验收四件事"></a><a id="try-another"></a><a id="练习-6换一种食材再还原"></a><a id="练习-6换个月份再还原"></a>
+<a id="ledger-reading"></a><a id="-卡住了先看是哪一种"></a><a id="-测试结果不对怎么查"></a>
 
 ## 🎯 精选 Projects
 
-<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="测试与版本管理的练习资源" data-stage-projects="true">
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="流程与分工的学习资源" data-stage-projects="true">
 <table align="center">
 <thead>
 <tr><th scope="col">分类</th><th scope="col">Project</th><th scope="col">推荐度</th><th scope="col">适合谁</th><th scope="col">先注意什么</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">练 Git</th><td><a href="https://github.com/pcottle/learnGitBranching">learnGitBranching</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想用动画看懂存档点</td><td>MIT 授权。先做前两关，有简体中文</td></tr>
-</tbody>
-<tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">写测试</th><td><a href="https://github.com/pytest-dev/pytest">pytest</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想自己写更多考题</td><td>MIT 授权。要另外安装</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">排流程、分工</th><td><a href="https://github.com/anthropics/claude-cookbooks">claude-cookbooks</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想看固定流程和多个助手分工的官方示例</td><td>示例用 Python 写，先看说明就好</td></tr>
+<tr><td><a href="https://github.com/obra/superpowers">superpowers</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想看规划、动手、检查怎么接成一条流程</td><td>内容很多，先挑一个 Skill 读</td></tr>
 </tbody>
 </table>
 </div>
 
-<small>资料核查：2026-12-22 UTC</small>
+想看更多派工的写法，有一份[子助手示例集](../../resources/subagent-cookbook.zh-Hans.md)。
 
-<a id="b2-check"></a>
-## ✅ 进 B3 前的自我检查
+<small>资料核查：2026-12-30 UTC</small>
 
-- [ ] 我看过红灯，说得出是哪一题错、为什么错。
-- [ ] 我自己跑过测试，也确认测试文件没有被改。
-- [ ] 我换了番茄的到期日，清单跟着变。
-- [ ] 我还原过一次，修好的版本还在。
+<a id="b2-check"></a><a id="-进-b3-前的自我检查"></a><a id="-b4-自我检查"></a>
 
-“不要改测试”“改完跑一次测试”，每次都要重讲吗？到 [B3](A2-cli-workflow.zh-Hans.md) 把规则存下来。
+## ✅ 往下走之前的自我检查
+
+- [ ] 我只交代一次，助手就把 `replies.csv` 做成 `notice.txt`。
+- [ ] 换成另外两份回复，它会停下来问我。
+- [ ] 第二个助手算的，跟第一个一样。
+- [ ] 我说得出 Harness 包含哪些东西。
+
+还差一块。它改完，你还得自己核对。查到错，又要叫它再改一次。到 [B、C 共用](../../stages/harness-and-loop.zh-Hans.md)，让它自己查、自己改，也知道什么时候该停。

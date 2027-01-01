@@ -4,19 +4,19 @@
 
 # Exercise 2: Three tools, pick the right one
 
-Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 2.
+An optional exercise in [C1 — Tools and the loop](../../../stages/03-tool-use-and-hello-agent.en.md).
 > 🎓 Open a terminal in the project folder that contains `stages` and `examples`. [Activate `.venv`](../../../resources/setup-guide.en.md#stage-3), then run `cd examples/stage-3/02-multi-tool-selection`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **Start with tool selection.** Read the three tool descriptions. Which line tells you to use `calculator` for the arithmetic problem?
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **For more practice with tool calls, read Section 7.5 (the tool system)**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) covers the tool system in **Section 7.5**. It’s a good place to explore how an assistant chooses among several tools.
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use) (runnable notebooks: one tool, several tools, and calls made at the same time)
 > - More resources: [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
 
 ## Why this matters
 
-Ask the model, “Do I have a meeting tomorrow?” Will it pick `web_search`, `calculator` or `calendar_lookup`? Change the `name`, `description` or `parameters` in a tool’s schema and see whether the model makes a different choice.
+Both versions start with “What is (19 × 42) − 8?” The model can choose `web_search`, `calculator` or `calendar_lookup`. Check that `tool` is `calculator`, then look for `790` in `observation`.
 
 <a id="how-to-run--two-paths"></a>
 ## How to run — two versions
@@ -38,15 +38,44 @@ Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 <a id="path-b-anthropic-cloud-comparison"></a>
 ### Cloud version (Anthropic, for comparison)
 
+**Budget** You can set aside US$0.05 per run. [Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) costs US$1 per million input tokens and US$5 per million output tokens at [standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
+
+At those rates, the estimated cost per request in US dollars is `(input tokens × 1 + output tokens × 5) ÷ 1,000,000`. Tool descriptions and system instructions count as input.
+
+The model picks the tool and supplies the expression. The program does the math, so a normal run costs the price of 1 model request.
+
+The optional C1 exercises cost US$0 in API fees if you use only local models. Turning the weather tool into an MCP server doesn’t call a model. To estimate the chapter total, add the cloud charges for each exercise, including retries. If you switch models, use the new rates.
+
+<small>Model ID and standard rates checked · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
-$env:ANTHROPIC_API_KEY = "your-key"
-python starter_anthropic.py
 ```
 
-On macOS or Linux, replace the second line with `export ANTHROPIC_API_KEY="your-key"`.
+Choose the command for your shell. At the prompt, paste your key and press Enter. Your input stays hidden.
 
-Budget: reserve **$0.05** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
+**PowerShell**
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>How do I set a key in Bash on macOS or Linux?</summary>
+
+On a Mac, type `bash` and press Enter to start Bash.
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+</details>
+
+Run the exercise in the same terminal.
+
+```powershell
+python starter_anthropic.py
+```
 
 Expected output (local version). The program prints in Chinese, so this is a translation:
 
@@ -57,6 +86,8 @@ Expected output (local version). The program prints in Chinese, so this is a tra
    observation: 790
 ✅ Exercise 2 passed — you ran multi-tool selection locally on qwen2.5:3b, $0/run
 ```
+
+What if you ask “Do I have a meeting tomorrow?” In `test.py`, `test_llm_selects_calendar` simulates a model choosing `calendar_lookup` and checks the result against sample events. If you try that question in `starter.py` or `starter_anthropic.py`, update its final tool name check (`assert`) to expect `calendar_lookup` instead of `calculator`.
 
 <a id="validate-the-logic-without-api-credits-mock-based"></a>
 ## Validate the logic without API credits

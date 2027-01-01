@@ -20,26 +20,26 @@
 <a id="1-connect-the-site-into-one-route"></a>
 ### 1. Make the three tracks easy to follow
 
-All three tracks start with the shared foundation, `Stage 0 → 1 → 2 → 3`, then split.
+On Track A, you can start A1 right after Stage 0. Read Stage 3 before A3. For Track B or C, finish the shared foundation first, `Stage 0 → 1 → 2 → 3`, then go your own way.
 
-- **Track A · Use a personal agent** · `A1 → A2 → A3 → A4`. Once you’ve [checked a reminder draft](branches/for-everyday-users.en.md#reminder-practice), you can [compare quotes with an assistant](CAPSTONE.en.md#track-a-project). No terminal needed.
+- **Track A · Use a personal agent** · `A1 → A2 → A3 → A4`. Once you’ve [sorted a week of messages](tracks/personal/A1-read-messages.en.md), you can [compare quotes with an assistant](CAPSTONE.en.md#track-a-project). No terminal needed.
 - **Track B · Use a coding agent** · `B1 → B2 → B3 → B4 → Shared by B and C → B5`. After B5, you can do the same quote project.
 - **Track C · Build your own agent** · `C1 → C2 → C3 → Shared by B and C → C4`. Advanced design is optional. After C4, you can [build a quote comparison tool](CAPSTONE.en.md#track-b-project).
 
-Stuck at one of the stops? [Tell the author](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues), and say which step stopped you.
+If a step is confusing, [tell us](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues) where you were and what you were trying to do.
 
 <a id="2-improve-the-five-role-paths"></a>
 ### 2. Add more real examples to the role pages
 
-Researchers, developers, teachers, knowledge workers and everyday users each get one exercise to try today. Want to add an example from your own work? See the small tasks below.
+Researchers, developers, students, teachers, knowledge workers and everyday users each get one exercise to try today. Want to add an example from your own work? See the small tasks below.
 
 <a id="3-improve-setup-courses-cookbook-glossary-and-catalog"></a>
 ### 3. Make the reference pages easier to search
 
-- The setup guide helps you choose the web, a desktop app, an editor, the command line or the API. Installation comes after that.
-- The Cookbook shows the result first, then the first step you can copy.
-- The glossary explains each term in one sentence. Long examples are folded away.
-- The MCP and Skills list is grouped by use, and shows whether each project is still maintained.
+- The [setup guide](resources/setup-guide.en.md) walks you through choosing and setting up a web app, desktop app, editor, command line or API.
+- If you’d like to try an example, pick one from the [Cookbook](resources/cookbook.en.md).
+- Look up unfamiliar terms in the [glossary](resources/glossary.en.md).
+- Need to look something up or organize files? Browse the [MCP / Skills catalog](resources/mcp-skills-catalog.en.md) by task and check whether a project is still maintained.
 
 <a id="4-keep-repositories-and-volatile-facts-current"></a>
 ### 4. Check the listed projects every week
@@ -54,7 +54,7 @@ A weekly check looks at every GitHub project on the list. Has it moved, been arc
 ## ✅ Recently done
 
 - The learning map grew from two tracks to three. The shared foundation gained [Stage 3](stages/tools-and-skills.en.md).
-- Track B gained [B2, Change code, run tests](tracks/cli/code-and-test.en.md).
+- Track B now uses one dinner page as its example. Start with an idea in [B1](tracks/cli/A1-cli-intro.en.md) and hand the page to a friend in [B5](tracks/cli/A3-cli-production.en.md). The expense tracker stays as an optional practice.
 - Tracks B and C now share two pages: [boundaries, harness, and loop](stages/harness-and-loop.en.md), then [adjusting rules and checks](stages/review-and-trim.en.md).
 - All 22 lesson pictures were redrawn. The example in each picture matches the exercise next to it.
 

@@ -15,10 +15,10 @@ abstract: >-
   leads to three tracks: using a personal agent, using a coding agent, or
   building your own agent with tools, memory/RAG, frameworks, evaluation,
   and deployment. Role pages offer exercises for researchers, developers,
-  teachers, and knowledge workers.
+  knowledge workers, students, and teachers.
 license: MIT
-version: "2026.12.26"
-date-released: "2026-12-26"
+version: "2027.01.01"
+date-released: "2027-01-01"
 keywords:
   - agentic-ai
   - ai-agents

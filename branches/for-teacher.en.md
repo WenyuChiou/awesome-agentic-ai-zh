@@ -23,14 +23,14 @@ Try the first exercise on this page. To learn more after that, pick a track for 
 
 | What you want to do | Track | Start here |
 |:---|:---|:---|
-| Plan lessons, write questions or reword instructions | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
-| Turn a worksheet you make every week into fixed steps | **Track A** | [A3 Make a Skill](./for-everyday-users.en.md#make-a-skill) |
-| Organize many files at once | **Track B** | [B1 Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md) |
+| Plan lessons, write questions or reword instructions | **Track A** | [A1 Hand over a task](../tracks/personal/A1-read-messages.en.md) |
+| Turn a worksheet you make every week into fixed steps | **Track A** | [A3 Make a Skill](../tracks/personal/A3-save-the-method.en.md) |
+| Organize many files at once | **Track B** | [B1 Plan it](../tracks/cli/A1-cli-intro.en.md) |
 | Let students ask questions about your materials | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md), then [C2](../stages/06-memory-rag.en.md) |
 
 </div>
 
-New to AI assistants? Whichever track you pick, try the [shared foundation, Stages 0–3](../README.en.md#shared-foundation-stages-03) first. It takes about a week.
+New to AI assistants? Read [Stage 0](../stages/00-foundations.en.md), then try Track A. For Track B or C, finish the [shared foundation, Stages 0–3](../README.en.md#shared-foundation-stages-03) first (about a week).
 
 ## 🎯 Learning goals
 
@@ -87,7 +87,8 @@ a flashlight.
 2. Describe two trials.
    What stays still?
    Move just one thing.
-3. Give a small hint,
+3. If they need help,
+   give a small hint,
    then a clearer one.
    Let students answer.
 4. Ask one question
@@ -105,9 +106,9 @@ or guess their skills
 or needs.
 ```
 
-Pick up a flashlight and try the activity yourself. Before class, do a **Human Review**.
+Before class, try the activity yourself with a flashlight. Here’s what to look for during your **Human Review**.
 
-- [ ] Students can say what they moved and how the shadow changed.
+- [ ] Students can say what they moved and how the shadow changed. If a student just says “It got longer,” ask “What did you move? What stayed in place?”
 - [ ] I can verify all three facts in a textbook or another reliable source.
 - [ ] Both hints leave room for students to think.
 - [ ] The materials, steps and wording suit my class.
@@ -145,7 +146,7 @@ Read your own school policy first, then the three documents above. Official guid
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">Teacher cloud tools requiring school approval</th><td><div data-field="entry"><strong><a href="https://www.anthropic.com/news/claude-for-teachers">Claude for Teachers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Lesson prep, standards alignment, and teacher workflows</div></td><td><div data-field="status">Region-limited; cloud service</div><div data-field="limits">Currently for verified U.S. K-12 teachers; do not treat the product plan as globally available</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://openai.com/index/chatgpt-for-teachers/">ChatGPT for Teachers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Draft materials in a school-managed workspace</div></td><td><div data-field="status">Region-limited; cloud service</div><div data-field="limits">Currently for verified U.S. K-12 educators; still follow school Student Data rules</div></td></tr>
-<tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemininotebook/answer/16337734?hl=en">Gemini Notebook (formerly NotebookLM)</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Summarize, ask questions, and trace citations against specified sources</div></td><td><div data-field="status">Generally available; cloud service</div><div data-field="limits">Sharing, retention, and data use vary by account; read school policy and Workspace for Education terms first</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemininotebook/answer/16337734">Gemini Notebook (formerly NotebookLM)</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Summarize, ask questions, and trace citations against specified sources</div></td><td><div data-field="status">Generally available; cloud service</div><div data-field="limits">Sharing, retention, and data use vary by account; read school policy and Workspace for Education terms first</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">Adaptable courses</th><td><div data-field="entry"><strong><a href="https://github.com/huggingface/agents-course">agents-course</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Adapt into an Agent introduction course or workshop</div></td><td><div data-field="status">Active; Apache-2.0</div><div data-field="limits">It teaches people to build Agents, not a daily tool for teachers</div></td></tr>
@@ -232,7 +233,7 @@ Allow 20–30 minutes for the first exercise. Want a quick warm-up? In a school-
 
 - For one-off lesson prep: stay with a web tool.
 - When using your own sources: first check your school account’s file, sharing, retention, and training terms, then use a source-based notebook.
-- When repeating the same workflow weekly: practice with [A3 Make a Skill](./for-everyday-users.en.md#make-a-skill) and [A4 Build a workflow](./for-everyday-users.en.md#build-a-workflow) first, then confirm accounts, permissions, and data scope with school IT.
+- When repeating the same workflow weekly: practice with [A3 Make a Skill](../tracks/personal/A3-save-the-method.en.md) and [A4 Build a workflow](../tracks/personal/A4-every-sunday.en.md) first, then confirm accounts, permissions, and data scope with school IT.
 - Prices and plans change, so check the official page. The time above is only an estimate.
 
 </details>
@@ -269,7 +270,8 @@ Contributions of subject-specific templates, age-appropriate cases, safe LMS int
 
 **Next stop: pick one.**
 
-- You’ll do this again for the next unit. [Turn the steps for drafting an activity into a Skill](./for-everyday-users.en.md#make-a-skill).
-- You want to connect the school calendar or cloud drive. Read [Connections and permissions](./for-everyday-users.en.md#agent-permissions) first, then ask your school if you can turn it on.
+- You’ll do this again for the next unit. [Turn the steps for drafting an activity into a Skill](../tracks/personal/A3-save-the-method.en.md).
+- You want to connect the school calendar or cloud drive. Read [Connections and permissions](../tracks/personal/A2-check-calendar.en.md) first, then ask your school if you can turn it on.
 - You want students to ask questions about your materials. Take Track C, from [C1](../stages/03-tool-use-and-hello-agent.en.md) to [C2](../stages/06-memory-rag.en.md).
+- You want students to practice on their own. Share the exercise on the [student path](./for-student.en.md), after you check your school’s policy.
 - You also do research. See the [Researcher path](./for-researcher.en.md).

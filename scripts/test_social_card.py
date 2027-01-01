@@ -23,7 +23,10 @@ def test_card_shows_the_study_time_and_readers_of_the_readme(locale: str) -> Non
     time = re.search(r"\*\*(?:要花多久？|How long\?)\*\*([^*]+\*\*[^*]+)\*\*", readme)[1]
     on_card = " ".join([card["hours"], *(weeks for _, weeks in card["routes"])])
     assert NUMBER.findall(on_card) == NUMBER.findall(time)
-    assert card["readers"] == re.findall(r'<td(?: nowrap)?>([^<]+)</td><td><a href="branches/', readme)
+    # The card and the main picture still show five readers. The README also has a page for students.
+    student = {"zh-TW": "學生、自學的人", "zh-Hans": "学生、自学的人", "en": "Students"}[locale]
+    roles = re.findall(r'<td(?: nowrap)?>([^<]+)</td><td><a href="(?:branches|tracks/personal)/', readme)
+    assert roles.count(student) == 1 and card["readers"] == [role for role in roles if role != student]
 
 
 @pytest.mark.parametrize("locale", SUFFIX)

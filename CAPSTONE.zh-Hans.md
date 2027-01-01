@@ -17,11 +17,11 @@
 
 在 GitHub 的文件页按 **Download raw file** 就能下载单一文件。这里的邮件、报价单和商品页都是虚构的，两个专题都不用连公司账号。
 
-先看信，再查商品页。把两边的数字放在一起比，自己确认过才改表，最后写周报。
+助手读邮件、查商品页，把官网价和供应商报价分两栏。**你也算一次含运费的总价。** 如果和助手算的不同，先别改表。
 
-![助手先读邮件、查商品页，再比一比含运费的价格。你核对数字后，助手才改 Excel、写三行周报。数字对不上，就先不改表。](resources/diagrams/quote-to-report.zh-Hans.png)
+![读邮件、查价、比含运费的总价。你核对计算后，才能改 Excel、写三行周报。](resources/diagrams/quote-to-report.zh-Hans.png)
 
-助手不能改文件？图里“改表格”那一步就由你自己填。
+**路线 A、B** 两轮都更新同一份 Excel。助手不能改文件就自己填。每轮各存一份副本和一份三行周报。
 
 <a id="track-a-project"></a>
 <a id="track-a-capstone--cli-power-user"></a>
@@ -32,15 +32,17 @@
 
 [下载练习包](examples/capstone/quotation-review/materials/zh-Hans.zip)，解压后把 `quotes.xlsx` 复制成 `work.xlsx`。两轮都改这份副本。用能打开 Excel 文件的电子表格软件就行，建议在电脑上做。先看 `batch-1`。
 
-**只用 App？** 先试着[写一条提醒](branches/for-everyday-users.zh-Hans.md#reminder-practice)。能指出原句、把没写的时间标成“待确认”，也确认提醒还没发出，就能来比价。这次不用连接邮箱。
+**只用 App？** 可以先[整理一份下周清单](tracks/personal/A1-read-messages.zh-Hans.md)。分得清消息里写了什么、还缺什么资料，就可以试着比价。这里也不用连邮箱。
 
-**走路线 A？** 做完 A1 就能开始。A1–A4 都做过再来，可以把约聚餐的流程换成比价。
+**走路线 A？** 做完 A1 就能开始。做过 A1–A4 的话，也可以用跟日历核对的方法，一家一家核对报价。
 
-**走路线 B？** 通过 Stage 0–3、B1–B5 和 B、C 共用（[第一页](stages/harness-and-loop.zh-Hans.md)、[第二页](stages/review-and-trim.zh-Hans.md)）的自我检查，就能开始。在 [B5](tracks/cli/A3-cli-production.zh-Hans.md)，你先看计划、再验收、最后才决定合并。今天把买菜清单换成报价表，顺序一样。操作网页那章是选修。
+**走路线 B？** 通过 Stage 0–3、B1–B5 和 B、C 共用（[第一页](stages/harness-and-loop.zh-Hans.md)、[第二页](stages/review-and-trim.zh-Hans.md)）的自我检查，就能开始。在 [B5](tracks/cli/A3-cli-production.zh-Hans.md)，你用六题考题核对过网页推荐的日期。这次换成报价表，看看哪笔报价还需要确认。操作网页那章是选修。
 
 ### 1. 早上九点，先读第一批信
 
-现在是台北时间 12 月 17 日星期四。打开 `work.xlsx`，看看甲家上周报多少钱，顺便找出同事写的收货备注。
+现在是台北时间 12 月 17 日星期四。先打开 `batch-1/E10.txt`。乙家说“今天可以发货”。**光看这封邮件，你能向同事保证周五下午五点前收得到吗？**
+
+再打开 `work.xlsx`，看看甲家上周报多少钱，顺便找出同事写的收货备注。
 
 打开你常用的助手，比如 [Meta Muse](https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/)。先给它“本周比价”和第一批资料。
 
@@ -96,7 +98,7 @@
 | 乙 | Q28 每盒 10 个。12 盒 × 800 ＝ **9,600 元**，包邮 | E10 只说今天发货，还得问到货时间 |
 | 丙 | 网页上的 75 元是 16 GB | 等 32 GB 的报价、运费和交货时间 |
 
-乙家便宜 **900 元**。如果现在就要决定，只有甲家确定赶得上。别让转发的旧附件把甲家的折扣覆盖。
+**乙家便宜 900 元，为什么先选甲家？** 乙家只说今天发货，没说哪天到。目前只有甲家确认能按时送到。可以再核对邮件时间，别让转发的旧附件覆盖甲家的折扣。
 
 ### 4. 把核对过的数字填回去
 
@@ -119,7 +121,7 @@
 
 ### 5. 十一点又来了六封信，这次改哪里？
 
-把 `batch-2` 的六封邮件和九点的 `work.xlsx` 交给助手。只能粘贴文字就分别贴出四张工作表，每张保留表名和列名。再粘贴这段。
+先读 `batch-2` 的六封邮件。**哪一封让你能回答早上那个到货问题？** 找出那句话，再把这六封邮件和九点的 `work.xlsx` 交给助手。如果不能上传文件，可以把四张工作表分开粘贴，每张都保留表名和列名。再粘贴这段。
 
 ~~~text
 接着用九点那份表。
@@ -207,6 +209,8 @@ E18 确认乙家周五 16:00 前能送到。更新乙家的到货条件、来源
 
 **八题只检查比价规则。** 还要自己补上乙家的写入、历次报价和周报更新。请同事试一次拒绝、一次批准、一次中途失败，再看能不能还原。最后重跑同一批，确认没有重复记账。
 
+**一个人练习？** 先用一份干净的副本，照自己的说明重做。把自己验证过的结果记下来。别人能不能照着做？这一项先注明“待他人实测”。
+
 **路线 C 完成了吗？** 交出程序、练习资料、操作说明、测试报告和一次失败后的恢复记录。画一张小图或写几句话，说明资料从哪里进来、谁能改表、哪一步会停下来等人。换一位同事照着做，能重现结果才算完成。
 
 <a id="track-b-自评"></a><a id="track-b-评分-rubric自评四级"></a>
@@ -237,9 +241,12 @@ E18 确认乙家周五 16:00 前能送到。更新乙家的到货条件、来源
 
 - <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> **[研究人员](branches/for-researcher.zh-Hans.md)**　同一篇论文收到两个版本，哪个数字改了？
 - <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> **[开发者](branches/for-developer.zh-Hans.md)**　两次测试报告里，哪些错误是新出现的？
+- <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> **[学生、自学的人](branches/for-student.zh-Hans.md)**　上次小测验错的题，哪些还是讲不清楚？
 - <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" align="absmiddle" alt=""> **[教师](branches/for-teacher.zh-Hans.md)**　教材有了新版，哪些题目的答案要跟着改？
 - <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> **[知识工作者](branches/for-knowledge-worker.zh-Hans.md)**　两次会议后，还有哪些事没人接手？
 - <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> **[日常用户](branches/for-everyday-users.zh-Hans.md)**　两家店的商品加上运费，哪家能准时送到又便宜？
+
+**想把 C1–C4 的出游小助手做大？** 可以读 [Hello-Agents 第十三章](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter13/%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%20%E6%99%BA%E8%83%BD%E6%97%85%E8%A1%8C%E5%8A%A9%E6%89%8B.md)，它做了一个有地图、有预算、有网页的旅行助手。
 
 ## 怎么展示
 

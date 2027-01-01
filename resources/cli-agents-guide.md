@@ -2,9 +2,9 @@
 
 # CLI 助手指南（CLI Agents）
 
-> [← 回主路線](../README.md) · [B1：改一行，再還原](../tracks/cli/A1-cli-intro.md)
+> [← 回主路線](../README.md) · [B1：想清楚](../tracks/cli/A1-cli-intro.md)
 
-想在終端機裡用 AI 寫程式？這裡依官方文件比較 11 款命令列工具（CLI）。先看各自能做什麼，再確認支援哪些模型供應商、怎麼登入，以及可以限制哪些操作。工具依用途整理，沒有按人氣排名。
+想在終端機裡寫程式？這裡依用途比較 11 款命令列工具（CLI）。可以查官方文件，看看支援哪些模型、怎麼登入、哪些操作能限制。
 
 ## 先分清楚：agent 不等於模型或 API
 
@@ -91,17 +91,18 @@ OpenRouter 是 Router，不列入上表的 11 個 coding CLI；它提供統一 A
 <li><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> <strong>Gemini CLI</strong>　<a href="https://geminicli.com/docs/reference/policy-engine/">指令規則</a></li>
 </ul>
 
-## Prompt 跨 CLI 搬移時保留四件事
+<a id="prompt-跨-cli-搬移時保留四件事"></a>
+## 換一個 CLI，怎麼試同一道題？
 
-1. 寫清楚檔案路徑、允許的範圍與「先列計畫、確認後再改」的順序。
-2. 把模型、provider、API key、approval／sandbox 設定分開記錄；不要假設換 CLI 後相同。
-3. 用一般文字描述目標；`/login`、`/permissions` 等斜線指令只在對應工具的區塊使用。
-4. 要求輸出 `git diff`、測試結果與未完成項目，並在另一個 CLI 前先復原工作樹。
+1. 先提交練習專案，用 `git log -1 --oneline` 記下起始編號。連同 `.git` 複製兩份，各用一份。
+2. 記下模型、供應商、登入方式、核准和檔案權限。**不要記錄或貼出金鑰。**
+3. 兩邊給同樣的目標和可改的檔案，先看做法再授權。`/login`、`/permissions` 只在支援時使用。
+4. 把編號填進 `git diff 起始編號` 比對修改，`git status --short` 看新檔。再比測試結果和未完成的事。
 
 <details markdown="1">
 <summary>展開規則檔、sandbox 與常見問題</summary>
 
-- Claude Code 的專案規則是 `CLAUDE.md`；Codex 使用 `AGENTS.md`。OpenCode 以 `AGENTS.md` 優先，沒有時才使用 `CLAUDE.md` 相容 fallback；不要把不存在的 `OPENCODE.md` 當共通格式。
+- Claude Code 的專案規則是 `CLAUDE.md`，找不到時會改讀 `AGENTS.md`（[2.1.277 版起](https://code.claude.com/docs/en/memory#agents-md) · 2026-12-31 UTC 查核）；Codex 使用 `AGENTS.md`。OpenCode 以 `AGENTS.md` 優先，沒有時才使用 `CLAUDE.md` 相容 fallback；不要把不存在的 `OPENCODE.md` 當共通格式。
 - Gemini CLI 的專案上下文與 `.gemini/` 設定依官方文件；`--sandbox`、approval mode 與 `--yolo` 的風險不同，第一次不要跳過確認。
 - Codex CLI 0.180.0 起，有些允許改檔的對話（`workspace-write`）會預設由 AI 審核請求。若政策允許，在 `config.toml` 設 `approvals_reviewer = "user"`，就由你審核需要核准的請求。[官方說明](https://learn.chatgpt.com/docs/agent-approvals-security#automatic-approval-reviews) · 2026-12-26 UTC 查核
 - Pi 的 project trust 不是 sandbox，官方安全文件明確提醒它依啟動使用者權限執行；需要隔離時改用容器或其他 OS 層邊界。
@@ -128,10 +129,11 @@ OpenRouter 是 Router，不列入上表的 11 個 coding CLI；它提供統一 A
 <a id="回到-track-a"></a>
 ## 回到路線 B
 
-- 要第一次安全操作：回到 [B1](../tracks/cli/A1-cli-intro.md)。
-- 要改程式、跑測試：進入 [B2](../tracks/cli/code-and-test.md)。
-- 要把規則檔與重複流程固定下來：進入 [B3](../tracks/cli/A2-cli-workflow.md)。
-- 要接 MCP 工具：進入 [B4](../stages/05-claude-code-ecosystem.md)。
-- 要讓 GitHub 自動檢查、看懂用量：進入 [B5](../tracks/cli/A3-cli-production.md)。
+- [B1](../tracks/cli/A1-cli-intro.md) 想清楚，做草稿
+- [B2](../tracks/cli/A2-cli-workflow.md) 規則與 Skill
+- [B3](../stages/05-claude-code-ecosystem.md) 接工具
+- [B4](../tracks/cli/code-and-test.md) 串流程
+- [B、C 共用](../stages/harness-and-loop.md) 自動檢查與 Loop
+- [B5](../tracks/cli/A3-cli-production.md) 考題與交付
 
 > 維護原則：工具、登入、價格、sandbox 與 provider 都會變動；每次改表前重查官方文件，並更新查核日。這份表保持事實欄位，不維護熱門度或主觀評分。

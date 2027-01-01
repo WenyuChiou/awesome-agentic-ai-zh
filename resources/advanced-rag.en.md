@@ -40,14 +40,14 @@ Question → find candidates → rerank (optional) → answer from evidence. **R
 
 ## 🩺 Start with the symptom, then choose a method
 
-Use a fixed set of questions and mark the relevant material for each one. `k` is how many top results to inspect: `k = 5` means the first five.
+Use the same questions and label their sources. `k` sets how many results to check. `k = 5` means the top five.
 
 - <strong>Recall@k</strong>: the share of all relevant material retrieved in the first k results.
 - <strong>Hit rate</strong>: the share of questions with at least one relevant result in the first k results.
 
-For example, a question has four relevant documents. Finding two in the first five gives Recall@5 of 50%; that question also counts as a hit.
+If four documents are relevant and two appear in the top five, Recall@5 is 50%. That counts as a hit.
 
-Wrong product when searching for AB-123's warranty? If search missed it, try BM25. If it ranks low, try Reranking. If both work, check the answer against the evidence.
+Wrong warranty for AB-123? If it’s missing, try keyword search (BM25) by model number. If it ranks low, try Reranking. If it ranks high, check the cited passage.
 
 <div align="center" markdown="1">
 
@@ -132,13 +132,15 @@ Read: [RAPTOR paper](https://arxiv.org/abs/2401.18059) · [DSPy](https://github.
 
 ## 🛠 A small rerunnable experiment
 
-1. Choose 20 questions and mark the correct source for each.
-2. **A: Baseline.** Use vector search alone; save the first five results and the answer.
-3. **B: Hybrid search.** Keep A, add only BM25 and merge the results, then rerun the same questions.
-4. **C: Add reranking.** Keep B, add only reranking, then rerun the same questions.
-5. Record Recall@5, hit rate, latency, and cost for all three runs. Keep other settings fixed and note which questions improve or regress.
+Index two mock files. AB-123 has a 1-year warranty. AB-124 has 2 years. Ask about AB-123. Where did its file rank? Check the quote.
 
-**Done when:** you can show three results from the same test set, not just one successful example.
+1. Both files fit in the top five. Add files for other models until you have more than five. Label the sources for 20 questions.
+2. **A: Baseline.** Save the top five results and answer from vector search alone.
+3. **B: Hybrid search.** Add BM25 to A, merge results and repeat the questions.
+4. **C: Add reranking.** Rerank B’s results for the same questions.
+5. Keep other settings fixed. Record Recall@5, hit rate, latency and cost for each run.
+
+**Done when:** Show which questions improved or got worse across all three runs.
 
 <details markdown="1">
 <summary>Cost, data, and pre-production checks</summary>

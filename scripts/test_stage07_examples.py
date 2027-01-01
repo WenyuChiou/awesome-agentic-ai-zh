@@ -169,8 +169,9 @@ def test_shared_model_guide_separates_stage7_from_function_calling() -> None:
             for line in guide.splitlines()
             if "`qwen3.5:4b`" in line and "4.0 GB" in line
         )
-        assert qwen25_row.startswith("| C1–C3 |"), path
-        assert qwen35_row.startswith("| C4 |"), path
+        # The trip assistant uses one model from C1 to C4. Only the optional C4 folders use the other.
+        assert qwen25_row.startswith("| C1–C4 |"), path
+        assert re.match(r"\| C4(?:, optional| 選做| 选做) \|", qwen35_row) and "`stage-7/`" in qwen35_row, path
 
     # Station names, not the old stage numbers: "Stage 3" is now a no-code page.
     contract_rows = (ROOT / "CLAUDE.md").read_text(encoding="utf-8").splitlines()
@@ -178,9 +179,9 @@ def test_shared_model_guide_separates_stage7_from_function_calling() -> None:
     production_row = next(
         row for row in contract_rows if row.startswith(f"| **`{OLLAMA_MODEL}`** |")
     )
-    assert "C1–C3 (files `stages/03`, `06`, `04`)" in tool_use_row
-    assert "C4 (stages/07)" in production_row and "4.0 GB" in production_row
-    assert "does not replace the C1–C3 tool-use default" in production_row
+    assert "C1–C4 trip assistant (`examples/trip`)" in tool_use_row
+    assert "Optional C4 exercises (`examples/stage-7`)" in production_row and "4.0 GB" in production_row
+    assert "does not replace the tool-use default" in production_row
 
     setup_paths = tuple(
         ROOT / "resources" / name
@@ -573,7 +574,9 @@ def test_safe_execution_readmes_keep_the_core_path_and_resources_visible() -> No
         resource_index = text.index(RESOURCE_HEADINGS[name])
         first_detail = text.index('<details markdown="1">')
         assert text.startswith('<div align="right">')
-        assert "core exercise" in text or "核心練習" in text or "核心练习" in text
+        # The trip assistant is the main exercise now. This folder says so in its title and its first lines.
+        optional = {"README.md": "選做練習", "README.en.md": "optional exercise", "README.zh-Hans.md": "选做练习"}[name]
+        assert text.split("\n## ", 1)[0].lower().count(optional) == 2
         assert "uv run --python 3.11 python test.py" in text[:first_detail]
         assert all(f"**{term}" in text for term in required_terms)
         assert tuple(re.findall(r"https?://[^)\s]+", text)) == expected_urls
@@ -587,18 +590,10 @@ def test_safe_execution_readmes_keep_the_core_path_and_resources_visible() -> No
         assert "requirements.txt" not in text
     assert "../../../stages/07-multi-agent-production.en.md" in texts[1]
     assert "../../../stages/07-multi-agent-production.zh-Hans.md" in texts[2]
-    assert (
-        "../../../stages/07-multi-agent-production.md#-上線四步eval--observability--approvalrecovery--deploy"
-        in texts[0]
-    )
-    assert (
-        "../../../stages/07-multi-agent-production.en.md#-four-release-steps-eval--observability--approval--recovery--deploy"
-        in texts[1]
-    )
-    assert (
-        "../../../stages/07-multi-agent-production.zh-Hans.md#-上线四步eval--observability--approvalrecovery--deploy"
-        in texts[2]
-    )
+    # Both the first lines and the last step lead back to the chapter.
+    for name, text in zip(README_NAMES, texts):
+        chapter = f"](../../../stages/07-multi-agent-production{name.removeprefix('README')})"
+        assert chapter in text.split("\n## ", 1)[0] and chapter in text.rsplit("</details>", 1)[1]
     english_body = texts[1].split("</div>", 1)[1]
     assert not re.search(r"[\u3400-\u9fff]", english_body)
 

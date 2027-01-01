@@ -4,7 +4,7 @@ CrewAI 用 provider-prefixed model string 選擇後端；
 ``crewai[anthropic]`` 會安裝 Anthropic provider，這份範例再固定 model ID。
 
 跑法：
-    $env:ANTHROPIC_API_KEY="sk-ant-..."
+    # 依同一個資料夾的 README 設定 ANTHROPIC_API_KEY。
     .\.venv\Scripts\python.exe starter_anthropic.py
 
 實際費用依 tokens、呼叫次數與重試而變；README 提供公式與 $0.10 支出上限。

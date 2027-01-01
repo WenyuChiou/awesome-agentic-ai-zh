@@ -31,7 +31,7 @@ CORE_LABELS = {
     "zh-TW": (
         "Reference（參考資料）",
         "Guide（指南）",
-        "Cookbook（食譜）",
+        "Cookbook（實作範例集）",
         "Catalog（目錄）",
         "Glossary（詞典）",
     ),
@@ -39,13 +39,13 @@ CORE_LABELS = {
     "zh-Hans": (
         "Reference（参考资料）",
         "Guide（指南）",
-        "Cookbook（食谱）",
+        "Cookbook（实战示例集）",
         "Catalog（目录）",
         "Glossary（词典）",
     ),
 }
 QUICK_START = (
-    "../branches/for-everyday-users.md#reminder-practice",
+    "../tracks/personal/A1-read-messages.md",
     "../stages/00-foundations.md",
     "study-plan.md",
     "courses.md",

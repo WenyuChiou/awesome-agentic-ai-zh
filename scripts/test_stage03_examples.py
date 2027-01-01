@@ -132,18 +132,33 @@ def test_arithmetic_and_schema_safety_regressions_are_locked() -> None:
         assert "bad_missing" in source and "kelvin-ish" in source
 
 
+def test_weather_run_budgets_for_the_tool_request_and_the_final_answer() -> None:
+    folder = _folder("01-function-calling")
+    for locale in ("README.md", "README.en.md", "README.zh-Hans.md"):
+        path = folder / locale
+        before_run, command, _ = path.read_text(encoding="utf-8").partition("python starter_anthropic.py")
+        assert command
+        assert "US$0.001 + US$0.002 = US$0.003" in before_run, path
+
+
 def test_readmes_use_current_commands_and_verification_date() -> None:
     for name in FOLDERS:
         for locale in ("README.md", "README.en.md", "README.zh-Hans.md"):
             path = _folder(name) / locale
             text = path.read_text(encoding="utf-8")
-            assert "2026-08-27" in text, f"{path}: missing verification date"
-            command = (
-                "python starter_good_anthropic.py"
+            if name == "01-function-calling":
+                assert "2026-08-27" in text, f"{path}: missing SDK verification date"
+            commands = (
+                ("python starter_bad_anthropic.py", "python starter_good_anthropic.py")
                 if name == "06-schema-design"
-                else "python starter_anthropic.py"
+                else ("python starter_anthropic.py",)
             )
-            assert command in text
+            for command in commands:
+                assert command in text, f"{path}: missing {command}"
+            before_run = text[:min(text.index(command) for command in commands)]
+            assert "2026-12-29 UTC" in before_run, f"{path}: missing price verification date"
+            assert "https://platform.claude.com/docs/en/about-claude/pricing" in before_run
+            assert "https://platform.claude.com/docs/en/models/haiku-4-5/overview" in before_run
             assert "$env:ANTHROPIC_API_KEY" in text
             assert "export ANTHROPIC_API_KEY=sk-ant-" not in text
             assert not FLOATING_HAIKU_RE.search(text), f"{path}: floating Haiku alias"
@@ -155,8 +170,10 @@ def test_readmes_use_current_commands_and_verification_date() -> None:
             }
             assert all(target in text for target in sibling_links[locale])
             assert "📚" in text, f"{path}: missing depth route"
+            course = "[hello-agents](https://github.com/datawhalechina/hello-agents)"
+            assert course in text, f"{path}: use the short project name and keep the repository URL"
             if name == "01-function-calling":
-                assert text.rstrip().splitlines()[-3].startswith("> - [`datawhalechina/hello-agents`")
+                assert text.rstrip().splitlines()[-3].startswith("> - " + course)
                 assert "github.com/anthropics/claude-cookbooks/tree/main/tool_use" in text
 
 

@@ -28,6 +28,8 @@ arrows, and borders from overlapping.
 
 ## 圖 A：從失敗證據選一個最小做法
 
+2026-12-31 已從教材移除，圖檔可以從 Git 歷史找回。以下保留當時的製作紀錄。
+
 檔案：
 
 - `advanced-agentic-decision-map.png`

@@ -4,12 +4,12 @@
 
 # Exercise 2: One researches, one writes, one reviews (CrewAI)
 
-Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 2.
+An optional exercise in [C3 — Arrange the workflow](../../../stages/04-agent-frameworks.en.md).
 > 🎓 Open a terminal in the project folder `examples/stage-4/02-multi-agent-roles`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **Want to go deeper?** This folder shows only the main idea. For full chapters, continue with:
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **For more examples of splitting work, read Section 6.2 (a software team built with AutoGen) and Section 6.4 (two agents writing an e-book together with CAMEL)**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) shows an AutoGen software team in **Section 6.2** and two assistants writing an e-book together with CAMEL in **Section 6.4**.
 > - [CrewAI Examples repo](https://github.com/crewAIInc/crewAI-examples) (official examples, both in order and assigned by a manager; ⚠️ archived 2026-04, still useful as a reference)
 > - More resources: [C3 curated projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
 
@@ -23,12 +23,12 @@ Researcher → Writer → Critic
   (find facts)  (write)  (verify, PASS/ISSUES)
 ```
 
-This is a **role-based pipeline**: you write down each role, goal and task, and CrewAI passes the results along in order.
+CrewAI gives the second agent the research so it can draft a two-sentence opening. **The third agent gets both the research and the draft** and can flag any claims the research doesn’t support.
 
 <a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
-> ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not mix the five C3 `requirements.txt` files.
+> ⚠️ **Each exercise needs its own Python 3.11 virtual environment (`.venv`).** Frameworks may need different package versions. Install only this exercise’s `requirements.txt`. Do not combine it with the files from other exercises.
 
 <a id="path-a-default-free-local"></a>
 ### Local version (default, free)
@@ -43,17 +43,26 @@ ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter.py
 ```
 
-Budget: the model API costs **$0**. How long it takes depends on your computer, the model and the prompt, so time it yourself.
+**C3 costs** Running one exercise or all five locally costs **$0** in model API fees. You can time the three roles on your machine. Speed depends on the computer, model and prompt.
 
 <a id="path-b-anthropic-compare-a-cloud-result"></a>
 ### Cloud version (Anthropic, for comparison)
 
+The cloud version uses `anthropic/claude-haiku-4-5-20251001` by default. At [standard rates](https://platform.claude.com/docs/en/about-claude/pricing), a million input tokens cost US$1 and a million output tokens cost US$5. One call with 2,000 input tokens and 1,000 output tokens would cost `(2,000 × 1 + 1,000 × 5) ÷ 1,000,000 = US$0.007`.
+
+Research, drafting and review can each use the model. Retries add to the cost. You could budget **US$0.10** for a first run. Actual costs depend on usage. To see how much the whole chapter cost, add up the cloud charges for all five exercises, including retries.
+
+<small>Model and rates checked · 2026-12-29 UTC</small>
+
+**PowerShell** At the prompt, paste your key and press Enter. Your input stays hidden.
+
 ```powershell
-$env:ANTHROPIC_API_KEY="sk-ant-..."
-.\.venv\Scripts\python.exe starter_anthropic.py
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-Pinned default: `anthropic/claude-haiku-4-5-20251001`. One model request with 2,000 input + 1,000 output tokens costs `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`. Each of the three roles may call the model once and may retry, so first set your provider's spending limit to **$0.10**.
+```powershell
+.\.venv\Scripts\python.exe starter_anthropic.py
+```
 
 <details markdown="1">
 <summary>macOS/Linux commands and verification information</summary>
@@ -64,15 +73,21 @@ uv venv --python 3.11 --seed .venv
 ./.venv/bin/python test.py
 ollama pull qwen2.5:3b
 ./.venv/bin/python starter.py
+```
 
-# Only if you want to compare Claude
-export ANTHROPIC_API_KEY="sk-ant-..."
+On a Mac, type `bash` and press Enter to start Bash. To try Claude instead, run the next two commands in Bash. At the prompt, paste your key and press Enter. Your input stays hidden.
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 ./.venv/bin/python starter_anthropic.py
 ```
 
 Official sources: [CrewAI docs](https://docs.crewai.com/) | [LiteLLM docs](https://docs.litellm.ai/) | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>Packages, model IDs, prices, and official links verified: 2026-08-28 UTC.</small>
+<small>Packages and official links verified: 2026-08-28 UTC.</small>
 </details>
 
 ## Validate the logic
@@ -82,7 +97,7 @@ Official sources: [CrewAI docs](https://docs.crewai.com/) | [LiteLLM docs](https
 .\.venv\Scripts\python.exe test_anthropic.py # cloud version behavior
 ```
 
-The offline tests do not call a real model. They check that there are three roles and three tasks, that the tasks run in order, that results are passed on, and that the crew stops when it is done. To judge the writing, you need a real model.
+Offline tests use sample data to check the 3 roles, the order of the 3 tasks and the stopping conditions. To judge the writing, you’ll need to read the introduction yourself.
 
 <a id="core-crewai-multi-agent-concepts"></a>
 ## How CrewAI organizes the three agents
@@ -138,15 +153,26 @@ This exercise uses `sequential` because the order is easy to follow. `hierarchic
 <a id="observation-across-both-paths"></a>
 ## What to watch in each version
 
-| What to check | Anthropic Claude haiku | Ollama qwen2.5:3b |
-|---|---|---|
-| Did the researcher use `search`? | Read the log and the output | Read the log and the output |
-| Did the writer use the research? | Check with test questions | Check with the same test questions |
-| Did the critic catch mistakes? | It may miss some | It may miss some |
-| How long does it take? | Time it on your network | Time it on your computer |
-| Model API cost | Depends on tokens and number of calls | $0 |
+**Did the critic miss anything?** Both the local and cloud versions print only the final verdict by default. If it starts with `ISSUES`, you may see a list of problems without the draft.
 
-**The point**: more Agents means more handoffs. If one role drops information, the mistake can travel forward. Model size is not the only answer; evaluate role prompts, tool results, handoffs, and stop conditions.
+To check for yourself, you can add these two lines just after `result = crew.kickoff()` in the `run()` function in `starter.py`. Keep the indentation shown. Both versions use this function.
+
+```python
+    for task in result.tasks_output:
+        print(task.raw)
+```
+
+Run it again to see the research notes, draft and verdict in order. Another cloud run incurs a separate charge.
+
+| What do you want to check? | What can you look at? |
+|:---|:---|
+| Did the researcher use `search`? | The three texts alone can’t tell you. You’ll need to log the tool calls separately. |
+| Is the draft supported? | Compare each of its two sentences with the first assistant’s research notes. |
+| Did the critic catch the gaps? | Did it flag the claims you couldn’t find in the notes? |
+| How long does it take? | Time both runs using the same topic. |
+| What does the model API cost? | The local model costs $0 in API fees. For the cloud version, include input and output usage for every call. |
+
+If the first assistant misses a figure, the next two may miss it too. You can check what it found and what it passed on before you change a prompt, a tool or a stopping condition.
 
 ## Common pitfalls
 

@@ -4,12 +4,12 @@
 
 # 练习 4：让它写代码，还是只准用工具？（Smolagents）
 
-对应 [C3 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 4。
+这是 [C3 — 排流程](../../../stages/04-agent-frameworks.zh-Hans.md) 的选做练习。
 > 🎓 在项目的 `examples/stage-4/04-codeact-vs-json-tool` 文件夹打开终端，按下面的命令装好依赖包，先运行离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看模型怎么回答，再启动本地模型。[怎么用这份教材](../../../docs/HOW_TO_USE.zh-Hans.md)
 
 > 📚 **想学得更深？** 这里只示范重点。想看分章节的教材，可以接着读：
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**用 JSON 调用工具，读第七章的 7.4.5 节（FunctionCallAgent）；CodeAct 看下一个链接**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **7.4.5 节** 用 FunctionCallAgent 演示如何用 JSON 调用工具。想和 CodeAct 比较，可以接着看下面的 smolagents 示例。
 > - [Smolagents 官方示例](https://github.com/huggingface/smolagents/tree/main/examples)
 > - 更多教材看 [C3 精选 Projects](../../../stages/04-agent-frameworks.zh-Hans.md#-精选-projects)
 
@@ -22,12 +22,16 @@
 | **JSON tool** | 回一段 JSON：`{"name": "tool_x", "arguments": {...}}` | OpenAI function calling、LangGraph、CrewAI |
 | **CodeAct** | 直接写一段 Python，由框架执行 | Hugging Face Smolagents |
 
-**这次改用 CodeAct 计算人口比例。** 对照练习 1 和 3，看看让模型写程序和让它用 JSON 调用工具有什么不同。
+还记得 [C1 的 ReAct 练习](../../stage-3/03-react-from-scratch/README.zh-Hans.md) 怎么算台北和纽约的人口比吗？当时模型用 JSON 请求程序查人口、做除法。这次用 **CodeAct**，让模型自己写 Python 算同一道题。运行前先想想，这段程序需要读取你电脑上的哪些文件？
 
 <a id="怎么跑--两条路径"></a>
 ## 怎么跑 — 两种版本
 
-> ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 这题还需要 Docker；不要把模型产生的代码直接放到主机执行。这个教学容器仍可能连网，所以里面不要放密码或私密数据。
+> ⚠️ **每个练习都需要单独的 Python 3.11 虚拟环境（`.venv`）。** 不同框架可能需要不同版本的依赖包。请只安装这道题的 `requirements.txt`，不要合并其他练习的依赖清单。
+
+离线测试 `test.py` 和 `test_anthropic.py` 都不用启动 Docker。要运行本地版或云端版，先启动 Docker，确认 `docker version` 成功。接着运行 `test_docker_smoke.py` 检查容器。
+>
+> 模型写的程序只能在容器里运行，别直接在主机上运行。这个示例容器仍可能联网，请把密码和私密数据留在容器外。
 
 <a id="path-a默认本机免费"></a>
 ### 本地版（默认、免费）
@@ -44,17 +48,26 @@ docker version
 .\.venv\Scripts\python.exe starter.py
 ```
 
-预算：模型 API 是 **$0**；本机硬件、电力与 Docker 资源仍有成本。小模型可能需要更多修正步骤，所以程序把 `max_steps` 限制为 4。
+**C3 的费用**　在本地做这一道题或做完全部五道题，模型 API 费用都是 **$0**。Docker 也会占用电脑资源。小模型有时得多改几次，所以示例把步数上限 `max_steps` 设为 4。
 
 <a id="path-banthropic比较云端结果"></a>
 ### 云端版（Anthropic、拿来比较）
 
+如果改用云端版，这道题默认用的是 `anthropic/claude-haiku-4-5-20251001`。按[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，每百万个输入 token 收 1 美元，每百万个输出 token 收 5 美元。假设一次输入 2,000 个 token、输出 1,000 个，这次约花 `(2,000 × 1 + 1,000 × 5) ÷ 1,000,000 = US$0.007`。
+
+CodeAct 可能分几步完成任务，每次请求模型回答都会计费。第一次试这道题，可以先预留 **US$0.10**，实际费用取决于用量。想算这一章花了多少钱，可以把五道题的云端费用加起来，重试也要算进去。
+
+<small>模型与费率核查 · 2026-12-29 UTC</small>
+
+**PowerShell** 看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
+
 ```powershell
-$env:ANTHROPIC_API_KEY="sk-ant-..."
-.\.venv\Scripts\python.exe starter_anthropic.py
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-默认固定型号：`anthropic/claude-haiku-4-5-20251001`。一次请求用 2,000 个输入、1,000 个输出 tokens，费用是 `$0.007`。CodeAct 可能调用好几次，所以先把供应商的花费上限设为 **$0.10**。实际费用看 tokens 和步数。
+```powershell
+.\.venv\Scripts\python.exe starter_anthropic.py
+```
 
 <details markdown="1">
 <summary>macOS／Linux 命令与核查信息</summary>
@@ -67,9 +80,15 @@ docker version
 ./.venv/bin/python test_docker_smoke.py
 ollama pull qwen2.5:3b
 ./.venv/bin/python starter.py
+```
 
-# 只有想比较 Claude 时才需要下面两行
-export ANTHROPIC_API_KEY="sk-ant-..."
+如果用 Mac，可以先输入 `bash` 再按 Enter，切换到 Bash。 想换成 Claude 试试，可以在 Bash 依次运行下面两行。看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 ./.venv/bin/python starter_anthropic.py
 ```
 
@@ -77,7 +96,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 
 官方来源：[Secure code execution](https://huggingface.co/docs/smolagents/tutorials/secure_code_execution)｜[Python executors](https://huggingface.co/docs/smolagents/reference/python_executors)｜[Docker port publishing](https://docs.docker.com/engine/network/port-publishing/)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>依赖包、模型型号、价格与官方链接查核：2026-08-28 UTC。</small>
+<small>依赖包与官方链接查核：2026-08-28 UTC。</small>
 </details>
 
 ## 不花钱验证程序逻辑
@@ -114,8 +133,8 @@ print(ratio)
 | 比什么 | JSON tool | CodeAct |
 |---|---|---|
 | 模型回什么 | 一段 JSON | 一段 Python |
-| 怎么记住中间结果 | 靠模型自己记，不然就再查一次 | 存进变量（`pop_taipei = ...`） |
-| 要算好几步时 | 每一步问一次模型 | 一次写好几行 |
+| 怎么记住中间结果 | 程序把工具结果写进对话记录 | 存进变量（`pop_taipei = ...`） |
+| 要算好几步时 | 模型看完工具结果，再决定下一步 | 一次写好几行 |
 | 每一轮的 tokens | 较少 | 较多，因为代码比较长 |
 | 小模型做得来吗 | 比较容易，格式固定 | 比较难，要写出能跑的 Python |
 | 出错时看哪里 | 每次工具调用的内容 | 代码的运行记录 |
@@ -141,7 +160,7 @@ print(ratio)
 
 - **函数的说明文字（docstring）也是提示**：Smolagents 会把 `@tool` 函数的 docstring 交给模型看。写得不清楚，模型就不知道什么时候该用它
 - **以为放进 Docker 就安全了**：这份示例只是缩小权限。上线前还要检查容器里装了什么、有哪些权限、连得到哪里、资源上限和运行记录
-- **`max_steps` 不够用**：先看卡在哪一步，不要只把数字调大。上限越高越花钱，也越可能一直绕圈
+- **`max_steps` 不够用**　可以先查是哪一步一直重复。调高上限可能多花钱，程序也可能继续重复同一个操作。
 - **模型写的程序有语法错误**：Smolagents 会把错误交回给模型改，但会多用几步。要不要换模型，看测试结果再决定
 
 ## 想看更聪明的答案？

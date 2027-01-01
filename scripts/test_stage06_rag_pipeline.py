@@ -24,13 +24,6 @@ DIAGRAMS = {
     "en": ROOT / "resources/diagrams/rag-pipeline-overview.en.png",
     "zh-Hans": ROOT / "resources/diagrams/rag-pipeline-overview.zh-Hans.png",
 }
-PIPELINE_HEADINGS = {
-    "zh-TW": "## 🌐 RAG 基礎流水線",
-    "en": "## 🌐 Basic RAG pipeline",
-    "zh-Hans": "## 🌐 RAG 基础流水线",
-}
-
-
 def _basic_pipeline_detail(text: str) -> str:
     matches = re.findall(r'<details markdown="1">(.*?)</details>', text, flags=re.DOTALL)
     candidates = [block for block in matches if "2-step RAG" in block]
@@ -55,9 +48,9 @@ def test_each_locale_uses_its_own_readable_distinct_pipeline_diagram() -> None:
 
 def test_pipeline_keeps_two_lanes_and_optional_steps_clear() -> None:
     expected = {
-        "zh-TW": ("先整理資料", "問題來", "可選", "證據", "來源"),
-        "en": ("prepares the data", "question arrives", "optional", "evidence", "citations"),
-        "zh-Hans": ("先整理数据", "问题来", "可选", "证据", "来源"),
+        "zh-TW": ("上排先做一次", "下排每次提問都走", "虛線框的兩步可以晚點再加", "附上出處"),
+        "en": ("The top row runs once", "The bottom row runs for every question", "The two dashed steps can wait", "show the source"),
+        "zh-Hans": ("上排先做一次", "下排每次提问都走", "虚线框的两步可以晚点再加", "附上出处"),
     }
     for locale, page in PAGES.items():
         detail = _basic_pipeline_detail(page.read_text(encoding="utf-8"))
@@ -71,10 +64,11 @@ def test_pipeline_keeps_two_lanes_and_optional_steps_clear() -> None:
 
 def test_retrieval_is_not_reduced_to_vector_database() -> None:
     web_terms = {"zh-TW": "網站", "en": "web", "zh-Hans": "网站"}
+    vector_terms = {"zh-TW": "不一定要用向量資料庫", "en": "with no vector database", "zh-Hans": "不一定要用向量数据库"}
     for locale, page in PAGES.items():
         text = page.read_text(encoding="utf-8")
         detail = _basic_pipeline_detail(text)
-        for term in ("BM25", "SQL", web_terms[locale], "vector database"):
+        for term in ("BM25", "SQL", web_terms[locale], vector_terms[locale]):
             assert term.casefold() in detail.casefold()
 
 
@@ -82,39 +76,37 @@ def test_bm25_has_a_plain_meaning_at_the_stage6_encounter() -> None:
     meanings = {"zh-TW": "關鍵字", "en": "keyword", "zh-Hans": "关键词"}
     for locale, page in PAGES.items():
         text = page.read_text(encoding="utf-8")
-        # The same explanation is visible before the catalog and inside the optional diagram.
-        for part in (_basic_pipeline_detail(text), re.sub(r"<details.*?</details>", "", text, flags=re.S)):
-            first = next(line for line in part.splitlines() if "BM25" in line)
-            assert "Best Matching 25" in first
-            assert meanings[locale] in first.lower()
+        first = next(line for line in text.splitlines() if "BM25" in line)
+        assert "Best Matching 25" in first
+        assert meanings[locale] in first.lower()
+        # A reader who leaves the explanation closed never meets the short name.
+        assert "BM25" not in re.sub(r"<details.*?</details>", "", text, flags=re.S)
 
 
 def test_stage6_copyable_commands_only_run_the_local_path() -> None:
     folders = ("01-embeddings", "02-vector-db", "03-chunking-comparison",
                "04-full-rag-pipeline", "05-long-term-memory")
-    versions = {"zh-TW": ("本機版", "選用版", "雲端版"), "zh-Hans": ("本地版", "选用版", "云端版"),
-                "en": ("local version", "optional version", "cloud version")}
+    versions = {"zh-TW": ("本機版", "雲端版"), "zh-Hans": ("本地版", "云端版"),
+                "en": ("local version", "cloud version")}
     for locale, page in PAGES.items():
-        local, optional, cloud = versions[locale]
+        local, cloud = versions[locale]
         text = page.read_text(encoding="utf-8")
-        commands = re.findall(r"```bash\n(cd examples/stage-6/.*?)```", text, flags=re.DOTALL)
-        assert len(commands) == len(folders)
-        for folder, command in zip(folders, commands):
-            assert command.startswith(f"cd examples/stage-6/{folder}\n")
-            assert command.endswith("\ncd ../../..\n")
-            assert "python starter.py" in command
-            assert "starter_anthropic.py" not in command
-            install = "python -m pip install -r requirements.txt"
-            assert command.index(f"cd examples/stage-6/{folder}") < command.index(install)
-            assert command.index(install) < command.index("python starter.py")
-            assert (ROOT / "examples/stage-6" / folder / "requirements.txt").is_file()
+        visible = re.sub(r"<details.*?</details>", "", text, flags=re.S)
+        folder = "examples/trip/C2" if locale == "zh-TW" else f"examples/trip/{locale}/C2"
+        assert f"cd {folder}\npython -m pip install -r requirements.txt\n" in visible
+        assert "python starter.py" in visible
+        # The paid version is one click away and says what to set aside.
+        assert "starter_anthropic.py" not in visible
+        paid = next(x for x in re.findall(r"<details.*?</details>", text, flags=re.S) if "starter_anthropic.py" in x)
+        assert "$0.01" in paid.split("</summary>", 1)[0]
+        assert local in text.lower() and cloud in text.lower()
+        for name in folders:
             # Both versions remain available in each linked exercise guide.
-            suffix = page.name.removeprefix("06-memory-rag")
-            guide = ROOT / "examples/stage-6" / folder / f"README{suffix}"
-            assert f"../examples/stage-6/{folder}/{guide.name}" in text
+            guide = ROOT / "examples/stage-6" / name / f"README{page.name.removeprefix('06-memory-rag')}"
+            assert f"../examples/stage-6/{name}/{guide.name}" in text
             details = guide.read_text(encoding="utf-8").lower()
-            assert local in details and (optional in details or cloud in details)
-        assert local in text.lower() and optional in text.lower()
+            assert local in details and (cloud in details or "選用版" in details or "选用版" in details or "optional version" in details)
+            assert (ROOT / "examples/stage-6" / name / "requirements.txt").is_file()
 
 
 def test_advanced_experiment_compares_three_cumulative_runs() -> None:
@@ -167,14 +159,10 @@ def test_pipeline_diagram_stays_inside_a_closed_disclosure() -> None:
         assert " open" not in opening
 
 
-def test_pipeline_heading_stays_visible_and_adjacent_to_its_disclosure() -> None:
-    for locale, page in PAGES.items():
+def test_pipeline_is_the_first_thing_under_the_optional_reading() -> None:
+    for page in PAGES.values():
         text = page.read_text(encoding="utf-8")
-        heading = PIPELINE_HEADINGS[locale]
-        expected = (
-            f'{heading}\n\n<details markdown="1">\n'
-            "<summary>"
-        )
-        assert text.count(heading) == 1
-        assert expected in text
+        section = text.split("\n## 📖", 1)[1]
+        assert re.match(r'[^\n]*\n\n<details markdown="1">\n<summary>', section)
+        assert section.index("2-step RAG") < section.index("</details>")
         assert "\n## " not in _basic_pipeline_detail(text)

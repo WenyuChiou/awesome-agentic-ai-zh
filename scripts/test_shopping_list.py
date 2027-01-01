@@ -1,4 +1,4 @@
-"""The B1 and B2 practice project must break, and be fixable, exactly as the lessons say."""
+"""The Track B practice project must break, and be fixable, exactly as the lessons say."""
 from pathlib import Path
 import importlib.util
 import os
@@ -19,9 +19,9 @@ BUG = '            have = fridge[food]["count"]\n'
 FIX = '            if fridge[food]["expires"] >= today:\n                have = fridge[food]["count"]\n'
 # What each language's lesson quotes: the wrong line, the output before the fix, and the output after it.
 QUOTES = {
-    "zh-TW": ("**第 4 行**", "它說「{}」", "都夠了，不用買", "應該看到「{}」", "要買：蛋 3 顆"),
-    "en": ("**line 4**", "It says “{}”", "You have enough. Nothing to buy.", "You should see `{}`", "Buy: egg x 3"),
-    "zh-Hans": ("**第 4 行**", "它说“{}”", "都够了，不用买", "应该看到“{}”", "要买：蛋 3 颗"),
+    "zh-TW": ("第 4 行", "它說「{}」", "都夠了，不用買", "應該看到「{}」", "要買：蛋 3 顆"),
+    "en": ("line 4", "It says “{}”", "You have enough. Nothing to buy.", "You should see `{}`", "Buy: egg x 3"),
+    "zh-Hans": ("第 4 行", "它说“{}”", "都够了，不用买", "应该看到“{}”", "要买：蛋 3 颗"),
 }
 every_kit = pytest.mark.parametrize("language", QUOTES)
 
@@ -61,30 +61,30 @@ def test_download_matches_the_folder_in_the_repository(tmp_path, language):
     assert names == sorted(path.name for path in (FOLDER / language).iterdir() if path.name != "__pycache__")
     for name in names:
         assert (folder / name).read_bytes() == (FOLDER / language / name).read_bytes()
-    assert f"`{len(names)} files changed`" in lesson("tracks/cli/code-and-test", language)
+    assert f"`{len(names)} files changed`" in lesson("tracks/cli/shopping-list-lab", language)
 
 
 @every_kit
-def test_b1_points_at_the_only_wrong_line(tmp_path, language):
+def test_the_lab_fixes_the_only_wrong_line_before_the_first_save(tmp_path, language):
     folder = unpack(tmp_path, language)
-    b1 = lesson("tracks/cli/A1-cli-intro", language)
+    opening = lesson("tracks/cli/shopping-list-lab", language).split('id="recipe-run"', 1)[1].split("## 🧩", 1)[0]
     lines = (folder / "README.txt").read_text(encoding="utf-8").splitlines()
     wrong = [number for number, line in enumerate(lines, 1)
              for name in re.findall(r"\w+\.py", line) if not (folder / name).is_file()]
-    assert wrong == [4] and QUOTES[language][0] in b1
-    assert lines[3] == "python shoping.py" and "`python shopping.py`" in b1
-    assert f"](../../examples/shopping-list/{build.KITS[language]})" in b1
+    assert wrong == [4] and QUOTES[language][0] in opening
+    assert lines[3] == "python shoping.py" and "`python shopping.py`" in opening
+    assert f"](../../examples/shopping-list/{build.KITS[language]})" in opening
 
 
 @every_kit
-def test_b2_starts_red_and_turns_green_after_the_described_fix(tmp_path, language):
+def test_b4_starts_red_and_turns_green_after_the_described_fix(tmp_path, language):
     folder = unpack(tmp_path, language)
-    b2 = lesson("tracks/cli/code-and-test", language)
+    b4 = lesson("tracks/cli/shopping-list-lab", language)
     _line, before, enough, after, buy_eggs = QUOTES[language]
-    assert run(folder, "shopping.py") == (0, enough + "\n") and before.format(enough) in b2
+    assert run(folder, "shopping.py") == (0, enough + "\n") and before.format(enough) in b4
     code, output = run(folder, "-m", "unittest")
     assert code == 1 and "Ran 4 tests" in output
-    shown = quoted_output(b2, "red-light").splitlines()
+    shown = quoted_output(b4, "red-light").splitlines()
     assert shown[-1] == "FAILED (failures=1)"
     for line in shown:
         assert line in output.splitlines() or f"{line} (" in output, line
@@ -95,28 +95,51 @@ def test_b2_starts_red_and_turns_green_after_the_described_fix(tmp_path, languag
     program.write_text(source.replace(BUG, FIX), encoding="utf-8")
     code, output = run(folder, "-m", "unittest")
     assert code == 0 and "Ran 4 tests" in output and output.rstrip().endswith("OK")
-    assert run(folder, "shopping.py")[1] == buy_eggs + "\n" and after.format(buy_eggs) in b2
+    assert run(folder, "shopping.py")[1] == buy_eggs + "\n" and after.format(buy_eggs) in b4
 
     # Exercise 6 changes only the tomato's date.
-    assert source.count("2026-10-12") == 1 and "`2026-10-01`" in b2
+    assert source.count("2026-10-12") == 1 and "`2026-10-01`" in b4
     program.write_text(program.read_text(encoding="utf-8").replace("2026-10-12", "2026-10-01"), encoding="utf-8")
-    assert run(folder, "shopping.py")[1] == quoted_output(b2, "try-another")
+    assert run(folder, "shopping.py")[1] == quoted_output(b4, "try-another")
+
+
+# The trip assistant needs a model. This one leaves the time out until the note tells it what is missing.
+FAKE_PLAN = """
+def do(step):
+    return step
+
+def write(notes):
+    text = "".join(notes)
+    return {full!r} if {time!r} in text else {short!r}
+"""
 
 
 @every_kit
-def test_track_c_gets_the_same_folder_ready_by_replacing_one_line(tmp_path, language):
-    folder = unpack(tmp_path, language)
-    shared = lesson("stages/harness-and-loop", language)
-    assert f"](../examples/shopping-list/{build.KITS[language]})" in shared
-    old = "if food in fridge:"
-    # The code sits inside a numbered step, so it is indented on the page.
-    new = shared.split(f"`{old}`", 1)[1].split("```python\n", 1)[1].split("```", 1)[0].strip()
-    program = folder / "shopping.py"
-    source = program.read_text(encoding="utf-8")
-    assert source.count(old) == 1
-    program.write_text(source.replace(old, new), encoding="utf-8")
-    code, output = run(folder, "-m", "unittest")
-    assert code == 0 and "Ran 4 tests" in output and output.rstrip().endswith("OK")
+def test_track_c_runs_the_same_loop_as_a_program(tmp_path, language):
+    shared = lesson("stages/harness-and-loop", language).split('id="for-track-c"', 1)[1]
+    program = re.search(r"```python\n(.*?)```", shared, re.S)[1]
+    shown = re.search(r"```text\n(.*?)```", shared, re.S)[1].splitlines()
+    time, place = re.search(r'^MUST = \["(.+?)", "(.+?)"\]', program, re.M).groups()
+    (tmp_path / "my_plan.py").write_text(
+        FAKE_PLAN.format(full=f"{time} {place}", time=time, short=place), encoding="utf-8")
+    script = tmp_path / "my_loop.py"
+    script.write_text(program, encoding="utf-8")
+
+    # One draft without the time, one with it, then it stops. The page shows the same four steps.
+    code, output = run(tmp_path, script.name)
+    lines = output.splitlines()
+    assert code == 0 and lines[-1] == shown[-1]
+    found, first, missing = shown[0].rstrip(".…"), shown[1].split("1", 1)[0], f" {time}"
+    assert lines[0].startswith(found.rstrip()) and any(line in lines for line in shown if line.endswith(missing))
+    tries = [line for line in lines if re.match(rf"{first}\d", line)]
+    assert len(tries) == 2 and time not in tries[0] and time in tries[1]
+
+    # With one try it gives up and shows a person, as the page says.
+    assert program.count("MAX_TRIES = 3") == 1 and "`MAX_TRIES`" in shared
+    script.write_text(program.replace("MAX_TRIES = 3", "MAX_TRIES = 1"), encoding="utf-8")
+    code, output = run(tmp_path, script.name)
+    gave_up = re.search(r'^else:\n    print\("(.+?)"\)', program, re.M)[1]
+    assert code == 0 and output.splitlines()[-1] == gave_up
 
 
 @every_kit
@@ -159,3 +182,29 @@ def test_review_exercise_hides_one_mistake_that_the_four_tests_miss(tmp_path, la
     code, output = run(folder, "-m", "unittest")
     assert code == 0 and "Ran 5 tests" in output and output.rstrip().endswith("OK")
     assert food in run(folder, "shopping.py")[1]
+
+@every_kit
+def test_github_lab_compares_grandmas_recipe_across_two_dates(tmp_path, language):
+    """Use the printed code with each real practice archive, before and after the fix."""
+    import ast
+
+    folder = unpack(tmp_path, language)
+    lab = lesson("tracks/cli/github-lab", language)
+    example = lab.split('<a id="verify-list"></a>', 1)[1].split('<a id="projects"></a>', 1)[0]
+    snippet, = re.findall(r"```python\n(.*?)```", example, re.S)
+    (folder / "check_recipe.py").write_text(snippet, encoding="utf-8")
+    tomato, egg = ("tomato", "egg") if language == "en" else ("番茄", "蛋")
+    program = folder / "shopping.py"
+    original = program.read_text(encoding="utf-8")
+    code, output = run(folder, "check_recipe.py")
+    assert code == 0
+    assert [ast.literal_eval(line) for line in output.splitlines()] == [{tomato: 1}] * 2
+    fixed = original.replace(BUG, FIX)
+    program.write_text(fixed, encoding="utf-8")
+    code, output = run(folder, "check_recipe.py")
+    assert code == 0
+    assert [ast.literal_eval(line) for line in output.splitlines()] == [
+        {tomato: 1, egg: 4}, {tomato: 3, egg: 4},
+    ]
+    assert program.read_text(encoding="utf-8") == fixed
+    assert run(folder, "shopping.py")[1] == QUOTES[language][-1] + "\n"

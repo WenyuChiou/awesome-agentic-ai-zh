@@ -50,6 +50,7 @@ INLINE_CODE_SPAN_RE = re.compile(
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from md_fences import code_line_flags, strip_code_blocks  # noqa: E402
+from own_language_pages import without_own_language  # noqa: E402
 
 _ANCHOR_SPEC = importlib.util.spec_from_file_location(
     "check_anchors_for_reader_ux", Path(__file__).with_name("check-anchors.py")
@@ -72,9 +73,6 @@ class PageMetrics:
 
 
 EXTERNAL_URL_RE = re.compile(r"https://[^\s<>)\"']+")
-# The Python docs keep one page per language. Each locale may link to its own.
-PYTHON_DOCS = "https://docs.python.org/"
-PYTHON_DOCS_LANGUAGE = {"zh-TW": "zh-tw/", "zh-Hans": "zh-cn/", "en": ""}
 RATING_RE = re.compile(r"(?<!⭐)(⭐{1,5})(?!⭐)")
 RAW_HTML_TAG_RE = re.compile(
     r'''</?[A-Za-z][A-Za-z0-9:-]*(?:\s+(?:"[^"]*"|'[^']*'|[^'"<>])*)?\s*/?>'''
@@ -1110,7 +1108,7 @@ def check(config_path: Path) -> list[str]:
         parity = page.get("parity") or {}
         if len(localized_text) == len(LOCALES):
             localized_text = {
-                locale: text.replace(PYTHON_DOCS + PYTHON_DOCS_LANGUAGE[locale], PYTHON_DOCS)
+                locale: without_own_language(text, locale)
                 for locale, text in localized_text.items()
             }
             canonical_text = _without_all_html_comments(localized_text["zh-TW"])

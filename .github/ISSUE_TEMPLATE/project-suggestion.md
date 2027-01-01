@@ -11,7 +11,7 @@ labels: suggestion
 <!-- 例如：https://github.com/example/repo -->
 
 ## 建議放在哪一章 / Which page
-<!-- 例如：C3 — Workflow Graphs & Agent Frameworks  或  for-researcher branch -->
+<!-- 例如：C3 — Arrange the workflow  或  for-researcher branch -->
 
 ## 為什麼適合這一章？/ Why does it fit this page?
 <!-- 1-2 段。具體說明它教什麼、跟現有 entries 的差異 -->

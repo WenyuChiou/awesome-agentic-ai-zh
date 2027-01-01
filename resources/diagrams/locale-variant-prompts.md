@@ -24,21 +24,28 @@ node scripts/build-lesson-diagrams.cjs
 |:---|:---|:---|
 | `model-lifecycle-to-agent` | Stage 1、模型訓練指南 | 模型怎麼學會，又怎麼幫你做事 |
 | `prompt-engineering-map` | Stage 2 | 交代哪四件事，再怎麼一次改一處 |
-| `dinner-workflow` | A4 | 約一次聚餐，助手做哪幾步，你決定哪一步 |
-| `coding-agent-parts` | B4 | 什麼時候用到規則檔、Skill、MCP、Hook 等零件 |
-| `guarded-loop` | B、C 共用 | 放手之前，先畫範圍、加檢查、限制次數 |
+| `week-roadmap` | A1 | 同一個下週，從 A1 到 A4 每一站多交一件事 |
+| `week-unseen` | A1 | 助手看得到哪些訊息，看不到你的什麼 |
+| `week-calendar` | A2 | 牙醫給的兩個時間放進行事曆：一個不知道來不來得及，一個撞到 |
+| `week-skill` | A3 | 哪些每週一樣要存進 Skill，哪些每週不同要再給 |
+| `week-sunday` | A4 | 週日晚上自己開始，送出去之前停下來等你 |
+| `dinner-roadmap` | B1 | 同一個約飯網頁，從 B1 到 B5 每一站多了什麼 |
+| `dinner-tools` | B3 | 哪些工具拿資料，哪些工具會動手 |
+| `dinner-flow` | B4 | 約一次飯分幾步，哪些事停下來問你 |
+| `dinner-harness` | B4 | 規則、工具、流程和權限合起來是什麼 |
+| `dinner-loop` | B、C 共用 | 放手之前，先畫範圍、加檢查、限制次數 |
+| `coding-agent-parts` | 助手功能對照 | 什麼時候用到規則檔、Skill、MCP、Hook 等零件 |
 | `agent-review-loop` | B、C 共用 | 另一個助手挑錯，誰決定要不要改 |
 | `model-harness-fit` | B、C 共用、進階設計 | 換了模型，這一步還需要嗎 |
 | `tool-use-loop` | C1 | 模型只提出請求，程式才動手 |
 | `rag-memory-map`、`rag-pipeline-overview` | C2 | 哪些事每次查，哪些事記起來；公告怎麼存，答案怎麼找回來 |
-| `agent-framework-choice-map` | C3 | 先選哪一種流程 |
-| `agent-production-relationship`、`eval-case-anatomy` | C4 | 摘要能不能送出；一題評測要寫好哪七件事 |
+| `trip-roadmap` | C1 | 同一個出遊小助手，從 C1 到 C4 每一站多了什麼 |
+| `trip-plan-flow` | C3 | 先列步驟，再一步一步做，你同意才送出 |
+| `trip-send-once` | C4 | 斷電重跑，有沒有編號差在哪 |
 | `interface-choice-map`、`agent-guardrail-patterns` | 選修：操作網頁 | 先用哪個工具；每一關沒過會怎樣 |
-| `advanced-agentic-decision-map` | 選修：進階設計 | 同一個錯又出現，加哪一種做法 |
 | `research-citation` | 研究人員 | 一句話寫進文獻回顧前要核對什麼 |
 | `teacher-ai-review-loop` | 教師 | AI 幫忙，老師決定 |
 | `github-change-flow` | 開源專案入門 | 改一個錯字，怎麼放上 GitHub |
-| `agent-tool-axes` | Agent 工具怎麼分 | 遇到新工具，先問哪三件事 |
 | `subagent-composition-patterns` | Subagent 進階 | 下一步要不要等結果 |
 | `branch-decision-tree` | 首頁 README | 依角色挑第一個練習 |
 | `quote-to-report` | 結業專題 | 助手對信、查價，你在哪裡確認 |
@@ -46,7 +53,7 @@ node scripts/build-lesson-diagrams.cjs
 改圖時留意這兩件事：
 
 - **Plugin 不連到 Worktree**。Plugin 打包的是 Skill 和 Hook，Worktree 只是另一個資料夾，圖上不能寫成一起打包。
-- `github-commit-example`、`github-pr-example`、`github-issue-example` 是真實畫面的截圖，不用這個產生器。取景和標註在 `github-screenshot-guides.json`。
+- `github-pr-example` 是真實畫面的截圖，不用這個產生器。取景和標註在 `github-screenshot-guides.json`。
 
 ## 首頁動畫與角色練習
 
@@ -126,6 +133,8 @@ verification 混成同一件事。箭頭表示每次 action 會依序接受檢�
 `scripts/check-image-locale.py` 再檢查全站 locale 圖不會串錯。
 
 ## 2026-09-13：Stage 7.5 進階選擇圖
+
+2026-12-31 已從教材移除，圖檔可以從 Git 歷史找回。以下保留當時的製作紀錄。
 
 以 Codex 內建圖片生成工具建立 `advanced-agentic-decision-map.{png,en.png,zh-Hans.png}`。
 工具未提供可驗證的引擎版本，因此紀錄不宣稱特定 Image 型號。三語使用同一個
@@ -383,23 +392,9 @@ GitHub stars 或其他容易漂移的指標。箭頭只能落在卡片／節點�
 - Locale variants must preserve every card position, icon, arrow route, border, spacing, number, and technical English term. Only the explanatory prose changes language.
 - Arrows must use whitespace lanes. Text, icons, arrowheads, borders, and chips must never overlap.
 
-## 2026-09-13 · Stage 7 上線工程關係與 Eval Case
+## 2026-12-30 · 三組舊圖退場
 
-新增兩組三語 PNG：
-
-- `agent-production-relationship.{png,en.png,zh-Hans.png}`
-- `eval-case-anatomy.{png,en.png,zh-Hans.png}`
-
-內建圖片生成工具沒有暴露可選 model ID，因此只記錄實際使用的內建圖片生成工具，不宣稱手動指定某個模型版本。兩組圖皆以本專案既有的 `1672×941`、奶油白背景、深藍文字、亮色圓角卡、簡單代表性圖示與大留白為共同畫風。繁中先定稿，英文與簡中沿用相同格線、卡片位置、箭頭路徑與色彩角色，只替換文字。
-
-Workflow Graph 是帶條件的分支路線。Harness 可以是路線中的工作環境，Harness 裡可以執行 Loop。Eval 橫跨整個流程，不宣稱 `Harness + Eval = Loop`。
-
-2026-12-21 · `agent-production-relationship` 改用「摘要整理好，能送出嗎？」串起四個概念。米白底、灰藍和鼠尾草綠，淡杏色標出反覆核對的 Agent Loop。Agent Harness 限制工具與權限。Workflow Graph 先查三個來源、整理、請人核准。同意才送出，拒絕或未回覆就停。下方列出 Outcome、Trajectory、Grader 三個實際評測元素，讓讀者對照結果、過程與評分方法。三語以繁中圖為構圖參考，使用內建圖片生成工具，保留 1672 × 941 畫布，無損壓縮 PNG。
-
-`eval-case-anatomy` 只回答「完整 Eval Case 有哪些部分」：Input、Initial State、Success Criteria、Forbidden Actions、Optional Reference Answer、Grader 與 Case Metadata 是七個同層欄位。Input 只是完整 Eval Case 的其中一格。下方再整理 `Eval Suite → Reviewed Eval Set`，並註明 Golden／Reference Set 是需回到來源確認定義的外部名稱，不只是 input，也不等於訓練資料或 few-shot 範例。
-
-人工逐張檢查三語標題、七個欄位、箭頭、警告與 footer；文字、圖示、箭頭、邊框沒有重疊。圖中不放價格、stars、模型版本、benchmark 分數或供應商標誌。
-
+`agent-framework-choice-map`、`agent-production-relationship`、`eval-case-anatomy` 用的是「研究助理寄摘要」的例子。C3、C4 改用出遊小助手後就不再使用，三語共九張一起移除。選擇圖改成 C3 頁面裡的小表格，評測七格改成查閱頁 `resources/agent-build-reference` 的表格。
 
 ## 2026-10-28 · Stage 0 Git／GitHub 修改流程
 
@@ -416,6 +411,8 @@ PNG 僅進行無損 IDAT 重壓縮，驗證解壓後掃描列位元組完全相�
 
 ### 真實 Commit 截圖（同批追加）
 
+2026-12-31 已移除 `github-commit-example*` 和 `github-issue-example*`，教材只留 PR 這一組。以下保留當時的製作紀錄。
+
 `github-commit-example.png`、`.en.png`、`.zh-Hans.png` 使用 PR #343 的合併 Commit `2956dc0b4960f6fecf5d3ab00f8b89bacc886e18`。2026-10-29 重新用 Chromium 擷取本專案公開頁面，改成直接圈選欄位的紅框與編號；新增 `github-pr-example*`（PR #343）與 `github-issue-example*`（Issue #314）各三語。九張圖用同一份 `github-screenshot-guides.json` 保存來源 URL、取景、框的位置、編號與三語標註；採 HTML/CSS 疊加標記後截圖，未用生成式工具重製 GitHub 介面。2026-12-23 把 `github-pr-example*` 的 ③ 改成和其他標記一樣大，移到 ② 右邊，用紅線接到 `main`；截圖內容沒有改。
 
 原畫面僅裁切；來源文字、作者、時間、狀態與統計不改寫。Commit 畫面保留 10 個變更檔案、+15／-13 及兩個父版本；時間不是 Push 時間。英文／簡中版替換教學標註，公開紀錄原有的中英文仍照原樣保留。Diff 的教學紅框不代表刪除；Closed 不保證已修好，Checks 數量也不代表通過。原始頁面 URL 與逐號說明在三語正文保持可見。
@@ -423,3 +420,9 @@ PNG 僅進行無損 IDAT 重壓縮，驗證解壓後掃描列位元組完全相�
 截圖先作完整尺寸與手機／桌面呈現檢查，再無損重壓縮 IDAT；解壓後的掃描列位元組一致。三份舊 Commit 大圖由精簡取景版本取代；六份新增 PR／Issue 圖使 PNG 數為 79。容量只依本批實測小幅調整總上限，單圖、單頁上限保持原值。
 
 維護者回饋後，九張圖的標註各縮成一句短說明；保留同一取景、紅框與編號。正文七個步驟各一句，操作指令與次要差別預設收合，逐號文字說明仍可見。
+
+## 2026-12-31：路線 A 改用下週的事
+
+新增五組圖：`week-roadmap`、`week-unseen`、`week-calendar`、`week-skill`、`week-sunday`，都由 `scripts/build-lesson-diagrams.cjs` 產生。
+圖片總數維持原上限，所以移掉五組文字已經講清楚的舊圖：`dinner-workflow`、`github-commit-example`、
+`github-issue-example`、`agent-tool-axes`、`advanced-agentic-decision-map`。需要時可以從 Git 歷史找回來。

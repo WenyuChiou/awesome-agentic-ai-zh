@@ -2,11 +2,13 @@
 
 > [繁體中文](./subagent-cookbook.md) | **简体中文** | [English](./subagent-cookbook.en.md)
 
-> 📋 [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 介绍子助手（subagent）。这里整理了 **15 个情境**。每个情境都会说明适合用哪个子助手、什么时候用不到，并附上可以直接复制的提示词（Prompt）。
+> **这件事值得多找一个助手吗？** 两件事能分开做吗？做完后，你能看出结果对不对吗？如果还不确定，先看[适合留在原对话的四种情况](#什么时候不该派子助手)。
 >
-> ⚠️ **第一次用子助手？** 先看 B4 5.5 的[派 Subagent 前的三个检查](../stages/05-claude-code-ecosystem.zh-Hans.md#subagent-preflight-checks)，把工具和回合数限制好再开始。
+> 📋 [B3 的 5.5](coding-agent-reference.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能) 介绍子助手（subagent）。这里整理了 **15 个情境**。每个情境都会说明适合用哪个子助手、什么时候用不到，并附上可以直接复制的提示词（Prompt）。
 >
-> **用别家助手？** Codex、Antigravity、Grok Build 和 Copilot 也能分工，做法见 [B4 的对照表](../stages/05-claude-code-ecosystem.zh-Hans.md#ecosystems)。
+> ⚠️ **第一次用子助手？** 先看 B3 5.5 的[派 Subagent 前的三个检查](coding-agent-reference.zh-Hans.md#subagent-preflight-checks)，把工具和回合数限制好再开始。
+>
+> **用别家助手？** Codex、Antigravity、Grok Build 和 Copilot 也能分工，做法见 [B3 的对照表](coding-agent-reference.zh-Hans.md#ecosystems)。
 
 ---
 
@@ -55,7 +57,7 @@ suggested fix. Do not edit files.
 
 Claude 找不到它时，再重开一次 Claude Code。不想建文件，就请 Claude 改派 `general-purpose`，提示词照用。
 
-> 📌 每个内置子助手的用途，以[官方清单](https://code.claude.com/docs/en/sub-agents)为准。什么工作值得分出去，看 [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#可派遣的-subagent-有哪些)。哪种任务用哪一个，看本页最后的索引。
+> 📌 每个内置子助手的用途，以[官方清单](https://code.claude.com/docs/en/sub-agents)为准。什么工作值得分出去，看 [B3 的 5.5](coding-agent-reference.zh-Hans.md#可派遣的-subagent-有哪些)。哪种任务用哪一个，看本页最后的索引。
 
 > 💡 **Claude 列出的名称跟这一页不一样？** 可能是你装了插件，或 Claude Code 的版本不同。找用途最接近的来用就好。例如没有 `Explore`，用 `general-purpose` 也能找文件。
 
@@ -407,7 +409,7 @@ React Hook Form + Zod>. Include: component code, validation schema,
 
 ## 接下来
 
-- **想弄懂子助手、Skill 和 MCP 差在哪里** → [B4 的 5.5](../stages/05-claude-code-ecosystem.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)
+- **想弄懂子助手、Skill 和 MCP 差在哪里** → [B3 的 5.5](coding-agent-reference.zh-Hans.md#55--subagentsclaude-code-原生-multi-agent-机制-2025-新功能)
 - **想自己写子助手、让几个分工，或找出问题** → [子助手进阶使用](./subagent-advanced.zh-Hans.md)
 - **想看子助手跟其他 Agent 做法的差别** → [Agent 工具怎么分](./agent-paradigms.zh-Hans.md#subagent--在-agent-runtime-里再-spawn-agent)
 - **查名词** → [术语表的 Subagent](./glossary.zh-Hans.md#subagent子助手)

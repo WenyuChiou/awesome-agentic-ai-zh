@@ -4,20 +4,20 @@
 
 <!-- freshness: canonical=resources/cookbook.md; verified_on=2026-12-16; scope=skills,mcp,documents,gemini-notebook,zotero,local-runtime,cli-tools; max_age_days=90 -->
 
-先挑一个你想做的示例，照着第一步试一次。需要更完整的做法时，再展开后面的步骤。
+想先试试笔记里的步骤管不管用？在聊天窗口粘贴给助手就可以了。[A3](../tracks/personal/A3-save-the-method.zh-Hans.md) 用“整理下周”做示范。想把步骤存在项目里，让助手下次也能照着做，就从下面第一个示例开始。
 
-如果名词还不熟，先回 [B4：接工具](../stages/05-claude-code-ecosystem.zh-Hans.md)。想比较 OpenRouter、Pi、OpenCode 与 Ollama，直接看 [CLI 助手指南](cli-agents-guide.zh-Hans.md)。
+想接入工具，先看 [B3 的示范](../stages/05-claude-code-ecosystem.zh-Hans.md)。想比较 OpenRouter、Pi、OpenCode 和 Ollama，请看 [CLI 助手指南](cli-agents-guide.zh-Hans.md)。
 
 ## 📌 这份 Cookbook 帮你做什么
 
-**Recipe（实践配方）** 是一条从“我想做什么”走到“我怎么知道完成了”的短路线。完成任一份 Recipe，你都会得到一个可以检查的成果，而不是只看懂一段说明：
+每个 **Recipe（实战示例）** 都会说明要做什么、第一步怎么做，以及完成后要检查什么。你可以选一项来试。
 
-- 一张可重复使用的操作卡。
+- 一份可以反复使用的工作步骤。
 - 一个能被 Agent 调用的小工具。
 - 一份文件、研究笔记或文献流程。
 - 一个在自己电脑上运行的 CLI Agent。
 
-你还会看到 **Skill（操作卡）**、**MCP Server（工具转接站）** 和 **Coding Agent（程序开发助手）**。它们分别告诉 Agent 怎么做、替 Agent 接上工具，以及代替你读文件、改文件和检查结果。
+**Skill（技能）** 告诉助手要按哪些步骤做。**MCP Server（MCP 服务器）** 让助手接入工具。**Coding Agent（程序开发助手）** 能帮你读文件、改文件和检查结果。
 
 ## 🧭 先选一份 recipe
 
@@ -25,7 +25,7 @@
 
 | 你想完成什么 | 从哪里开始 | 主要风险 |
 |:---|:---|:---|
-| 让 Claude 记住固定做法 | [1. 第一个 Skill](#1-写你的第一个-skill) | 规则写得太模糊 |
+| 请 Claude 整理项目里改过的地方 | [1. 第一个 Skill](#1-写你的第一个-skill) | 规则写得太模糊 |
 | 让 Agent 调用自己的 Python 工具 | [2. 第一个 MCP server](#2-写你的第一个-mcp-server) | 把不该开放的权限交出去 |
 | 生成 Word／Excel／PowerPoint／PDF | [3. 生成文件](#3-生成-wordexcelpowerpoint-和-pdf) | 没有打开成品进行人工检查 |
 | 从自己的资料得到有引用的答案 | [4. Gemini Notebook](#4-问自己的资料答案附出处gemini-notebook) | 社区集成可能突然失效 |
@@ -36,9 +36,9 @@
 
 ## 🧩 六个核心词
 
-- **Recipe（实践配方）**：一条从“我想做什么”走到“我怎么知道完成了”的短路线。
-- **Skill（操作卡）**：放在 `SKILL.md` 里的可重复指令。Agent 需要时才读它。
-- **MCP Server（工具转接站）**：把程序、资料或服务包装成 Agent 能看懂的 tool、resource 或 prompt。
+- **Recipe（实战示例）** 带你一步步完成一件事，最后还能自己检查结果。
+- **Skill（技能）** 把可重复使用的步骤写进 `SKILL.md`，助手需要时才读取。
+- **MCP Server（MCP 服务器）** 让助手用得上程序、数据或服务。它可以提供工具（tool）、资源（resource）或提示词（prompt）。
 - **Community Integration（社区集成）**：不是产品官方提供的桥接工具。可以很好用，但上游一改就可能坏。
 - **Model Runtime（模型运行环境）**：真正加载并运行模型的程序，例如 Ollama；它不是 Coding Agent。
 - **Coding Agent（程序开发助手）**：读文件、改文件、运行命令，再反复检查结果的助手，例如 Claude Code、OpenCode、Pi 或 Aider。
@@ -57,9 +57,9 @@
 
 ## 1. 写你的第一个 Skill
 
-**成果：** 做出一张项目内可共用的操作卡，并亲手触发一次。
+**成果：** 写一份项目共用的 `SKILL.md`，请 Claude Code 照着做一次，列出还没提交的修改和可能的风险。
 
-先建立文件夹：
+这个示例用 Git 比较文件改了哪些地方。先准备 Git 和 Claude Code，再用终端打开一个用 Git 管理的测试项目。在项目根目录运行下面的命令，创建文件夹。
 
 ```bash
 mkdir -p .claude/skills/summarize-changes
@@ -106,7 +106,7 @@ description: Summarize uncommitted changes and flag risks. Use when the user ask
 
 </div>
 
-先使用 project Skill 最安全：它只跟随这个 repo。确认多个项目都需要同一套做法后，才放到 personal path `~/.claude/skills/<name>/SKILL.md`。
+想先试用这个 Skill，可以只放在当前项目里。要在自己的其他项目沿用，再考虑放到个人目录 `~/.claude/skills/<name>/SKILL.md`（把 `<name>` 换成技能名称）。放在哪里都要先看过内容和需要的权限。
 
 <div align="center" markdown="1">
 
@@ -157,7 +157,7 @@ if __name__ == "__main__":
     mcp.run()
 ```
 
-这段程序很短，是因为 MCP v2 会从 **type hint** 生成 input schema、把 **docstring** 当作 tool description，并把返回值包装成 MCP content。参数名称、类型或 docstring 写错，Agent 就可能选错工具或传错数据。
+为什么只要写这几行？示例中的 MCP v2 软件包会读取参数的**类型提示**（type hint），生成输入规范。它还会把函数的**说明文字**（docstring）当作工具介绍，并把结果转换成 MCP 的返回格式。名称、类型或说明写错，助手就可能选错工具或传错数据。
 
 把这个本地 stdio server 加进 Claude Code：
 
@@ -501,4 +501,4 @@ aider --model ollama_chat/gemma4:e4b
 - [ ] 我知道使用的是官方功能还是 Community Integration。
 - [ ] 任何写入或大量改动都有 preview、diff 或人工批准。
 
-接着回 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md) 选下一个能力；要找更多工具，进入 [MCP／Skills 目录](mcp-skills-catalog.zh-Hans.md)。
+接着回 [B3](../stages/05-claude-code-ecosystem.zh-Hans.md) 选下一个能力；要找更多工具，进入 [MCP／Skills 目录](mcp-skills-catalog.zh-Hans.md)。

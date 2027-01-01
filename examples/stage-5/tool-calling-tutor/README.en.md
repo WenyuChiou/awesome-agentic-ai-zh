@@ -6,7 +6,7 @@
 
 > You ask for the temperature in Taipei, but the model answers without checking the weather. Follow the steps below to install the tutor. Then type `/tool-calling-tutor` in Claude Code and describe what you saw.
 
-Use this with [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md). To write your own Skill, see section 5.3 in [B4](../../../stages/05-claude-code-ecosystem.en.md).
+Use this with [C1 — Tools and the loop](../../../stages/03-tool-use-and-hello-agent.en.md). To write your own Skill, see section 5.3 in [B3](../../../stages/05-claude-code-ecosystem.en.md).
 
 ## Why this skill exists
 
@@ -20,7 +20,7 @@ Describe what happened. The tutor uses these four situations to choose what to c
 ## Dual purpose
 
 - **To fix an exercise**, install the tutor, type `/tool-calling-tutor`, and paste the result you saw.
-- **To write your own tutor**, open [SKILL.md](./translations/SKILL.en.md) and see how it explains when to use it and when to skip it. The supporting material is in `references/`, and the test cases are in `evals/evals.json`.
+- **To see how a Skill works**, open [SKILL.md](./translations/SKILL.en.md) without installing it. Start with the four cases and follow how the tutor decides what to check next. The supporting material is in `references/` and the test cases are in `evals/evals.json`.
 
 ## Install
 
@@ -84,9 +84,11 @@ Enter this command in Claude Code:
 /tool-calling-tutor
 ```
 
-Expected: the skill opens and asks for, or confirms, the matching symptom route. This is the deterministic installation check. Automatic loading is context-dependent, so do not use it as proof that installation worked.
+The tutor should ask what happened. Try “The model called the weather tool but left out the city.” It should guide you through checking the arguments sent to the tool. If you describe the problem up front, it should confirm what it understood and continue.
 
-Claude Code detects changes in an existing personal or project skills directory during the session. Restart only when the top-level skills directory did not exist when the session started.
+Use the command above to check the installation. Whether the tutor opens automatically depends on the conversation.
+
+Claude Code can detect a new tutor in an existing personal or project `skills` directory. Restart Claude Code if you created the top-level `skills` directory during this session.
 
 ## What's inside
 
@@ -140,7 +142,7 @@ To check what data a tool can accept, use the [schema design cheatsheet](../../.
 
 - **Use your own words**: add phrases you often use to the `description` at the top of SKILL.md, so it gets picked up more easily.
 - **Note the odd cases you hit**: add a section to debug-flowchart in `references/`.
-- **Make it yours**: this Skill is the example for B4, section 5.3. Copy it and change it.
+- **Make it yours**: this Skill is the example for B3, section 5.3. Copy it and change it.
 
 <details markdown="1">
 <summary>Current sources</summary>

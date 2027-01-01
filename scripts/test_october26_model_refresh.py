@@ -63,7 +63,7 @@ def test_kimi_direct_api_is_distinct_from_published_weights(locale: str) -> None
 
 @pytest.mark.parametrize("locale", LOCALES)
 @pytest.mark.parametrize("family,counts", (("GPT", {"models": 4, "pricing": 7, "status": 2, "limits": 3}),
-                                          ("Kimi", {"models": 2, "pricing": 4, "limits": 2})))
+                                          ("Kimi", {"models": 3, "pricing": 5, "limits": 3})))
 def test_long_fields_use_real_merged_labels(locale: str, family: str, counts: dict) -> None:
     table = family_table(page(locale), family)
     for field, count in counts.items():
@@ -111,7 +111,7 @@ def test_fact_pack_tracks_only_this_scoped_refresh() -> None:
     pack = config["stage01_fact_pack"]
     assert pack["verified_on"] == "2026-12-20"
     assert pack["provider_updates"]["gpt"] == "2026-11-19"
-    assert pack["provider_updates"]["kimi"] == "2026-12-26"
+    assert pack["provider_updates"]["kimi"] == "2027-01-01"
     assert pack["provider_updates"]["anthropic"] == "2026-10-08"
     assert pack["provider_updates"]["deepseek"] == "2026-12-20"
     assert pack["official_sources"]["gpt_terra"] == TERRA

@@ -7,6 +7,7 @@ import argparse
 import html
 import json
 import math
+import posixpath
 import re
 import shutil
 import subprocess
@@ -21,6 +22,7 @@ from typing import Any
 import yaml
 
 from md_fences import strip_code_blocks
+from own_language_pages import without_own_language
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,6 +46,7 @@ REQUIRED_PAGE_IDS = {
     "role-researcher",
     "role-knowledge-worker",
     "role-teacher",
+    "role-student",
     "walkthrough-paper-bot",
     "capstone",
     "setup",
@@ -78,6 +81,14 @@ LOCAL_BANNER_IMAGE_RE = re.compile(
     r'(?P<embed>!\[[^\]\n]*\]\()'
     r'(resources/diagrams/(?:banner|branch-decision-tree)(?:\.en|\.zh-Hans)?)\.svg(?=\))'
 )
+# A code block or an image, which stay as they are, or one link to another file of this repository.
+LOCAL_LINK_RE = re.compile(
+    r"(?P<keep>^[ \t]*(?P<fence>`{3,}|~{3,}).*?^[ \t]*(?P=fence)[`~]*[ \t]*$|!\[[^\]]*\]\([^)]*\))"
+    r"|(?P<open>\]\(|\bhref=\")(?![a-z][a-z0-9+.-]*:|[#/])(?P<path>[^)\s\"#]+)(?:#(?P<fragment>[^)\s\"]*))?(?=[)\"])",
+    re.MULTILINE | re.DOTALL | re.IGNORECASE,
+)
+HTML_ID_RE = re.compile(r"\bid=\"([^\"]+)\"")
+SOURCE_ROOT = "https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/"
 
 
 class ReleaseManifestError(ValueError):
@@ -215,7 +226,7 @@ def validate_pages_manifest(*, strict_urls: bool = False) -> dict[str, Any]:
             body_key, candidates = _body_key_and_candidates(text, relative.as_posix())
             body_keys[(page_id, locale)] = body_key
             body_candidates[(page_id, locale)] = candidates
-            url_sets[locale] = _external_urls(text, relative.as_posix())
+            url_sets[locale] = _external_urls(without_own_language(text, locale), relative.as_posix())
         if strict_urls:
             canonical_urls = url_sets["zh-TW"]
             for locale in LOCALES[1:]:
@@ -330,6 +341,23 @@ def _strip_remote_images(text: str) -> str:
     return REMOTE_HTML_IMAGE_RE.sub("", REMOTE_MARKDOWN_IMAGE_RE.sub("", text))
 
 
+def _link_inside_pdf(text: str, source: str, chapters: dict[str, str], owners: dict[str, list[str]]) -> str:
+    """Send links to a chapter of this PDF, or to GitHub. Readers have no source files."""
+
+    def replace(match: re.Match[str]) -> str:
+        if match["keep"]:
+            return match[0]
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(source), match["path"]))
+        fragment = match["fragment"]
+        if target not in chapters:
+            return match["open"] + SOURCE_ROOT + target + (f"#{fragment}" if fragment else "")
+        # Two chapters can use the same id, and an id that a heading gets later is not known here.
+        # Then the start of the right chapter is safer.
+        return f"{match['open']}#{fragment if owners.get(fragment) == [target] else chapters[target]}"
+
+    return LOCAL_LINK_RE.sub(replace, text)
+
+
 def assemble_markdown(locale: str, version: str) -> str:
     validate_version(version)
     manifest = validate_pages_manifest()
@@ -353,14 +381,20 @@ def assemble_markdown(locale: str, version: str) -> str:
         "</div>",
         "",
     ]
+    chapters = {page["localized"][locale]: f"release-{page['id']}" for page in manifest["pages"]}
+    sources = {path: (ROOT / path).read_text(encoding="utf-8") for path in chapters}
+    owners: dict[str, list[str]] = {}
+    for path, text in sources.items():
+        for name in set(HTML_ID_RE.findall(text)):
+            owners.setdefault(name, []).append(path)
     for page in manifest["pages"]:
         relative = page["localized"][locale]
-        text = (ROOT / relative).read_text(encoding="utf-8")
+        text = _link_inside_pdf(sources[relative], relative, chapters, owners)
         text = _strip_remote_images(_expand_details(_strip_front_matter(text))).strip()
         text = LOCAL_BANNER_IMAGE_RE.sub(r"\g<embed>\2.png", text)
         lines.extend(
             [
-                '<div class="release-page-break"></div>',
+                f'<div class="release-page-break" id="{chapters[relative]}"></div>',
                 "",
                 f"<!-- release-page:{page['id']} source:{relative} -->",
                 "",
@@ -375,17 +409,18 @@ def render_notes(version: str, *, sha: str | None = None) -> str:
     validate_version(version)
     manifest = validate_notes_manifest(expected_version=version)
     labels = {
-        "zh-TW": "繁體中文",
-        "zh-Hans": "简体中文",
-        "en": "English",
+        "zh-TW": ("繁體中文", "來源"),
+        "zh-Hans": ("简体中文", "来源"),
+        "en": ("English", "source"),
     }
     lines = [f"# {version} — 三語正式版 / Trilingual release", ""]
     for locale in LOCALES:
-        lines.extend([f"## {labels[locale]}", ""])
+        heading, source = labels[locale]
+        lines.extend([f"## {heading}", ""])
         for change in manifest["changes"]:
             links = " · ".join(
-                f"[來源 {index + 1}]({url})" if locale != "en" else f"[source {index + 1}]({url})"
-                for index, url in enumerate(change["links"])
+                f"[{source} {index}]({url})"
+                for index, url in enumerate(change["links"], start=1)
             )
             lines.append(
                 f"- `{change['category']}` {change[locale]} {links}"

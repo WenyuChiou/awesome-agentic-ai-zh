@@ -155,14 +155,15 @@ def test_stage01_fact_pack_separates_full_table_and_gpt_update_dates() -> None:
     assert "verified_on: '2026-12-20'" in fact_pack
     assert "gpt: '2026-11-19'" in fact_pack
     assert "gpt_astra63: '2026-12-19'" in fact_pack
-    for provider in ("grok", "muse", "gemma4", "llama", "phi", "yi"):
+    for provider in ("muse", "gemma4", "llama", "phi", "yi"):
         assert f"{provider}: '2026-12-21'" in fact_pack
-    for provider in ("kimi", "mistral", "glm54_public_api", "typesafe_jev", "minimax"):
+    for provider in ("kimi", "grok", "typesafe_jev", "gemini_flash38", "tokenhub_api"):
+        assert f"{provider}: '2027-01-01'" in fact_pack
+    for provider in ("mistral", "glm54_public_api", "minimax"):
         assert f"{provider}: '2026-12-26'" in fact_pack
     assert "gemini: '2026-10-29'" in fact_pack
     assert "gpt_features: '2026-12-21'" in fact_pack
-    for provider in ("gemini_flash38", "hunyuan"):
-        assert f"{provider}: '2026-12-20'" in fact_pack
+    assert "hunyuan: '2026-12-20'" in fact_pack
     assert "anthropic: '2026-10-08'" in fact_pack
     assert "claude_opus_sonnet_56: '2026-12-22'" in fact_pack
     assert "claude_opus: 'https://platform.claude.com/docs/en/models/opus-5-6/overview'" in fact_pack
@@ -390,7 +391,7 @@ def test_refreshed_model_review_date_sentences_fit_written_style(page: Path) -> 
     text = page.read_text(encoding="utf-8")
     kimi = text.split('id="model-family-kimi"', 1)[1].split("</details>", 1)[0]
     summary = next(line for line in kimi.splitlines() if line.startswith("<small>"))
-    assert "2026-12-26 UTC" in summary
+    assert "2027-01-01 UTC" in summary
     visible = re.sub(r"<[^>]+>", "", summary)
     for sentence in re.split(r"(?<=[。！？])", visible):
         if sentence.strip():
@@ -538,7 +539,7 @@ def test_gemini_reference_keeps_review_dates_below_its_table(page: Path) -> None
     assert "<small>" not in table
     assert "Hydrogen 2026-11-15 UTC" in notes
     assert re.search(r"Neon[/／]Carbon 2026-11-19 UTC", notes)
-    assert re.search(r"<small>[^\n]*3\.8 Flash[^\n]*2026-12-20 UTC</small>", notes)
+    assert re.search(r"<small>[^\n]*3\.8 Flash[^\n]*2027-01-01 UTC</small>", notes)
 
 
 def assert_hydrogen_context(text: str) -> None:
@@ -765,16 +766,22 @@ def test_december_prices_and_limited_offers_stay_with_their_models(page: Path) -
         ("MiniMax", "M4 Highspeed", "US$1.60/$0.10/$6.20"),
         ("Mistral", "5 Nano", "US$0.105/$0.0125/$0.30"),
         ("Mistral", "5 Flash", "US$0.21/$0.025/$0.60"),
-        ("Hunyuan", "Hy4 Flash", "0.50/0.02/2"),
+        ("Hunyuan", "Hy4.1 Flash", "0.50/0.02/2"),
         ("Gemma", "Gemma 4", "Apache 2.0"),
-        ("Gemini", "3.8 Flash", "$0.75/$3.75"),
+        ("Gemini", "3.8 Flash", "$1.50/$7.50"),
         ("Muse", "Ember", "US$0.07/$0.002/$0.35"),
     ]:
         assert any(label in row and price in row for row in parser.records[family]["pricing"])
     flash = next(r for r in parser.records["Gemini"]["pricing"] if "3.8 Flash" in r)
-    assert all(t in flash for t in ("2026-12-31", "2027-01-01", "$1.50/$7.50"))
-    assert any("2026-12-31" in r and "50%" in r for r in parser.records["Hunyuan"]["pricing"])
+    assert "$0.75" not in flash and "2026-12-31" not in flash
+    assert any("2027-03-31" in r and "50%" in r for r in parser.records["Hunyuan"]["pricing"])
     assert any("2027-01-12" in r and "1.25" in r for r in parser.records["Gemini"]["pricing"])
     jev_price = family_cells(page.read_text(encoding="utf-8"), "Jev")[4]
-    assert "2027-01-01" in jev_price and "$0.021" in jev_price
+    assert "1.16" in jev_price and "US$0.042" in jev_price and "$0.021" not in jev_price
+    assert any("Hy4.1 Flash" in row and "hy4-flash" in row for row in parser.records["Hunyuan"]["models"])
+    assert "TokenHub API 2027-01-01 UTC" in page.read_text(encoding="utf-8")
+    assert "tokenhub_api: '2027-01-01'" in (ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8")
+    jev = next(fields for name, fields in parser.records.items() if name.startswith("Jev"))
+    rate = next(row for row in jev["pricing"] if "$0.042" in row)
+    assert any(unit in rate for unit in ("每百萬輸入 token", "每百万输入 token", "per million input tokens"))
     assert "Glimmer 1.5" in " ".join(parser.records["Muse"]["models"])

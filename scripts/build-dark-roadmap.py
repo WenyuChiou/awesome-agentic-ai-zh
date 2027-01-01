@@ -66,7 +66,7 @@ FIRST, FOURTH, LAST = 384, 756, 1138
 LANES = {"a": (BLUE, 286), "b": (MINT, 416), "c": (AMBER, 546)}
 STOPS = {
     "a": ("prompt", "key", "reading", "workflow"),
-    "b": ("knowledge-worker", "terminal", "reading", "integrate", "check"),
+    "b": ("knowledge-worker", "reading", "integrate", "terminal", "check"),
     "c": ("tools", "memory", "branches", "launch"),
 }
 BASE, SHARED, HUB = (176, 416, 124), (956, 481, 102), (1410, 416, 122)

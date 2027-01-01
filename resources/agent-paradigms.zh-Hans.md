@@ -22,6 +22,8 @@
 
 例如，程序开发助手从终端换到编辑器，改变的是**操作界面**（Surface）。从云端模型换成本机模型，改变的是**部署位置**（Deployment）。它的**身份**（Identity）仍然是帮你写程序的助手。
 
+所以，助手装在自己的电脑上，数据还会发出去吗？有可能。下方表格列出工具在哪里运行。还要查它用哪个模型、会把哪些数据发给外部服务。
+
 ## 🎯 你会学会什么
 
 - 分清 OpenCode、Pi、OpenRouter 和 Ollama，不再把它们当作同一类。
@@ -43,9 +45,7 @@
 
 </div>
 
-看图下方的例子。你可以用 OpenCode 或 Pi 改文件，通过 OpenRouter 选云服务，也可以搭配 Ollama 在本机运行模型。选好助手后，还要确认它实际连到哪个模型。
-
-![遇到新工具，先问三件事。它负责什么，从哪里使用，在哪里运行。下方是例子，OpenCode 和 Pi 会改文件，OpenRouter 转发请求，Ollama 在本机跑模型。](diagrams/agent-tool-axes.zh-Hans.png)
+举个例子。你可以用 OpenCode 或 Pi 改文件，通过 OpenRouter 选云服务，也可以搭配 Ollama 在本机运行模型。选好助手后，还要确认它实际连到哪个模型。
 
 ## 🧭 常见工具放在哪里
 
@@ -68,9 +68,9 @@
 ## 📚 必修阅读
 
 1. [CLI 助手指南](cli-agents-guide.zh-Hans.md)：比较登录、Provider、Sandbox、项目规则和权限。
-2. [C3：Workflow Graph 与 Agent 框架](../stages/04-agent-frameworks.zh-Hans.md)：学 Framework 与 Workflow Graph。
-3. [B4：接工具](../stages/05-claude-code-ecosystem.zh-Hans.md)：学 Skills、MCP、Hooks 与 Subagents。
-4. [C4：Agent 上线工程](../stages/07-multi-agent-production.zh-Hans.md)：学 Harness、Loop、Graph、跨系统 Eval 与上线边界。
+2. [C3：排流程](../stages/04-agent-frameworks.zh-Hans.md)：先列步骤再做，再认识 Workflow Graph 和框架。
+3. [B3：接工具](../stages/05-claude-code-ecosystem.zh-Hans.md)：学 Skills、MCP、Hooks 与 Subagents。
+4. [C4：上线](../stages/07-multi-agent-production.zh-Hans.md)：用考题比较新旧版本，留下记录，中断后也能安全接着做。
 
 ## 🪜 三步选择法
 
@@ -91,7 +91,7 @@ Coding Agent 仍负责文件和命令；OpenRouter 只负责转发模型请求�
 
 <a id="手机接收例行整理"></a>**手机接收例行整理**
 
-Hermes Agent 这类工具可以连接 Messaging Gateway。你仍要处理主机更新、密钥、允许的工具、失败重试和消息平台权限。
+Hermes Agent 这类工具可通过消息网关（Messaging Gateway）连接聊天平台。你仍要更新主机、保管密钥、决定能用哪些工具、设置失败时如何重试，并管理聊天平台的权限。
 
 <a id="在-edge-设备处理敏感数据"></a>**在 edge 设备处理敏感数据**
 
@@ -116,7 +116,7 @@ Hermes Agent 这类工具可以连接 Messaging Gateway。你仍要处理主机�
 
 不论哪条路径，都要给子助手明确范围、输出格式、预算、停止条件和验证方式。主助手仍要读取结果；“使用了多个 Agent”不是正确性的证明。
 
-延伸：[B4 的 Subagents](../stages/05-claude-code-ecosystem.zh-Hans.md) 与[派工示例集](subagent-cookbook.zh-Hans.md)。
+延伸：[B3 的 Subagents](../stages/05-claude-code-ecosystem.zh-Hans.md) 与[派工示例集](subagent-cookbook.zh-Hans.md)。
 
 ## 🎯 精选 Projects 与学习资源
 

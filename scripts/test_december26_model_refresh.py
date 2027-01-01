@@ -40,13 +40,13 @@ def test_models_the_reader_cannot_use_yet_are_not_recommended(locale: str) -> No
     assert "GPT-Ada" in gpt and "https://openai.com/index/voyager/" in gpt
     assert "GPT-Ada" not in family_cells(text, "GPT")[1]
     assert "GPT-6.3 Sol" not in text and "gpt-6.3-sol" not in text
-    kimi = family_cells(text, "Kimi")
-    assert "K3.2 Flash" not in kimi[1] and "K3.2 Flash" in kimi[6]
+    grok = family_cells(text, "Grok")
+    assert "grok-5-beta" in grok[2] and "grok-5-beta" not in grok[1]
 
 
 @pytest.mark.parametrize("locale", LOCALES)
 def test_phone_section_stays_closed_and_links_each_official_guide(locale: str) -> None:
-    text = read("tracks/cli/A3-cli-production", locale)
+    text = read("resources/coding-agent-reference", locale)
     section = text.split('<a id="from-your-phone"></a>', 1)[1].split("</details>", 1)[0]
     assert section.lstrip().startswith('<details markdown="1">')
     for url in (
@@ -72,6 +72,6 @@ def test_december_reports_and_dates_match_across_languages() -> None:
     assert signatures[0] == signatures[1] == signatures[2]
     assert "51%" in signatures[0][1]
     pack = yaml.safe_load((ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8"))["stage01_fact_pack"]
-    assert pack["model_price_recheck"]["verified_on"] == "2026-12-26"
+    assert pack["model_price_recheck"]["verified_on"] == "2027-01-01"
     for key in ("hunyuan_hy41_flash", "gemini_decision_2", "openai_voyager"):
         assert pack["provider_updates"][key] == "2026-12-26" and pack["official_sources"][key].startswith("https://")

@@ -4,12 +4,12 @@
 
 # Exercise 5: Reject an answer in the wrong format (Pydantic AI)
 
-Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 5.
+An optional exercise in [C3 — Arrange the workflow](../../../stages/04-agent-frameworks.en.md).
 > 🎓 Open a terminal in the project folder `examples/stage-4/05-typed-agent`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **Want to go deeper?** This folder shows only the main idea. For full chapters, continue with:
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **For another example, read Section 6.3: the werewolf game built with AgentScope makes every role answer in a fixed format**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) uses AgentScope to build a Werewolf game in **Section 6.3**. You can see how the program specifies a response format for each role.
 > - [Pydantic AI official docs](https://ai.pydantic.dev/) + [Instructor library](https://github.com/567-labs/instructor) (another library that makes a model answer in a set format)
 > - More resources: [C3 curated projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
 
@@ -25,12 +25,12 @@ class AnswerWithConfidence(BaseModel):
     sources: list[str]
 ```
 
-Pydantic AI puts the **format check (schema validation)** into the program. If the model does not follow the format, the answer is rejected or the model is asked again. This checks only the format; it **does not prove the answer is true**.
+Pydantic AI checks the **format (schema validation)**. In `test.py`, it rejects a `confidence` of `1.1` because the maximum is 1. What if the score is `0.9` but the answer names a different city? **The format can pass even when the city is wrong.**
 
 <a id="how-to-run--two-paths"></a>
 ## How to run — two versions
 
-> ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not mix this Pydantic requirement set with the CrewAI exercises.
+> ⚠️ **Each exercise needs its own Python 3.11 virtual environment (`.venv`).** Frameworks may need different package versions. Install only this exercise’s `requirements.txt`. Do not combine it with the files from other exercises.
 
 <a id="path-a-default-free-local"></a>
 ### Local version (default, free)
@@ -45,17 +45,26 @@ ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter.py
 ```
 
-Budget: the model API costs **$0**. Local hardware, electricity, and retry time still have a cost.
+**C3 costs** Running one exercise or all five locally costs **$0** in model API fees. Retries take extra time and use more electricity.
 
 <a id="path-b-anthropic-compare-a-cloud-result"></a>
 ### Cloud version (Anthropic, for comparison)
 
+The cloud version uses `claude-haiku-4-5-20251001` by default. At [standard rates](https://platform.claude.com/docs/en/about-claude/pricing), a million input tokens cost US$1 and a million output tokens cost US$5. One call with 2,000 input tokens and 1,000 output tokens would cost `(2,000 × 1 + 1,000 × 5) ÷ 1,000,000 = US$0.007`.
+
+If the answer has the wrong format, the program may ask again. You could budget **US$0.05** for a first run. Actual costs depend on usage. To see how much the whole chapter cost, add up the cloud charges for all five exercises, including retries.
+
+<small>Model and rates checked · 2026-12-29 UTC</small>
+
+**PowerShell** At the prompt, paste your key and press Enter. Your input stays hidden.
+
 ```powershell
-$env:ANTHROPIC_API_KEY="sk-ant-..."
-.\.venv\Scripts\python.exe starter_anthropic.py
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-Pinned default: `claude-haiku-4-5-20251001`. A request with 2,000 input + 1,000 output tokens costs `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`. A wrong format may cause a retry, so first set your provider's spending limit to **$0.05**.
+```powershell
+.\.venv\Scripts\python.exe starter_anthropic.py
+```
 
 <details markdown="1">
 <summary>macOS/Linux commands and verification information</summary>
@@ -66,15 +75,21 @@ uv venv --python 3.11 --seed .venv
 ./.venv/bin/python test.py
 ollama pull qwen2.5:3b
 ./.venv/bin/python starter.py
+```
 
-# Only if you want to compare Claude
-export ANTHROPIC_API_KEY="sk-ant-..."
+On a Mac, type `bash` and press Enter to start Bash. To try Claude instead, run the next two commands in Bash. At the prompt, paste your key and press Enter. Your input stays hidden.
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 ./.venv/bin/python starter_anthropic.py
 ```
 
 Official sources: [Pydantic AI output](https://ai.pydantic.dev/output/) | [Pydantic AI testing](https://ai.pydantic.dev/testing/) | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>Packages, model IDs, prices, and official links verified: 2026-08-28 UTC.</small>
+<small>Packages and official links verified: 2026-08-28 UTC.</small>
 </details>
 
 ## Validate the logic
@@ -90,10 +105,10 @@ Official sources: [Pydantic AI output](https://ai.pydantic.dev/output/) | [Pydan
 ## Why set a format for the answer
 
 ```
-C1 Exercise 6: the format is in the tool spec, for the model to read
+C1, writing tool specs: the format is in the tool spec, for the model to read
     The model can see it, but may not follow it
 
-C3 Exercise 5: the format is in the code, and the program checks it
+This exercise: the format is in the code, and the program checks it
     Wrong format → rejected → the model is asked again
     The answer you get in the end has the right format
     Whether it is true still needs a separate check
@@ -108,7 +123,7 @@ In a real product, this is the difference:
 | Out of range (`confidence=1.5`) | Later code gets a wrong number | Rejected, then tried again |
 | Extra fields | Depends on how your code reads it | Depends on how the Pydantic format is set up |
 
-**When to use it**: set a format when later code has to read fixed fields. C1 Exercise 6 shows how to write the spec; in this one, the program checks against it. Whether the content is true still needs checking.
+**When to use it**: set a format when later code has to read fixed fields. The tool-spec exercise in C1 shows how to write the spec; in this one, the program checks against it. Whether the content is true still needs checking.
 
 ## Core Pydantic AI concepts
 
@@ -125,7 +140,7 @@ result = agent.run_sync(question)
 answer: AnswerWithConfidence = result.output   # already checked
 ```
 
-**Key point**: the framework tells the model the format, checks the answer when it arrives, and retries as you set if it does not pass. A successful retry only means the format is right.
+**Does a successful retry mean the answer is right?** The framework tells the model which format to use, checks each reply and retries according to your settings. Passing this check does not prove the answer is correct.
 
 <a id="field-constraints"></a>
 ### Limit the range of a number (`Field`)
@@ -140,13 +155,15 @@ confidence: float = Field(ge=0.0, le=1.0, description="...")
 ### Retry when the format is wrong (`retries`)
 
 ```python
-Agent(..., retries=3)  # the default is 1; you can change it
+Agent(..., retries=2)  # Up to 2 retries after the first answer
 ```
 
-When the format is wrong, Pydantic AI hands the error message back to the model and asks it to answer again.
+When the format is wrong, Pydantic AI sends the error back to the model and asks it to try again. Both versions use `build_agent()` in `starter.py`. To allow one more retry, change `retries=2` to `retries=3`.
 
 <a id="what-to-watch-on-each-path"></a>
 ## What to watch in each version
+
+The starters print only the final answer. To compare how often the first reply matches the format and how many retries it takes, you’ll need to log each request separately.
 
 | What to check | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|

@@ -10,8 +10,13 @@
 
 在章节里读过一个观念，来这里动手试一次。先挑一题，从它的 README 开始。只装这题需要的工具就好。
 
+**走路线 C？** 四站的程序都在 [`trip/`](trip/C1/README.zh-Hans.md)，从 C1 开始。
+
+**走路线 B？** 先看[约饭练习包](dinner/README.zh-Hans.md)，每一站做好的网页都能直接打开。想再做一个，还有[开源记账本](ledger/README.zh-Hans.md)。
+
 > **云端示例兼容性**：示例保留 Haiku 4.5 兼容性基准。使用云端前先看该题预算；换新模型不能只改型号。离线测试不代表真实模型质量。
 
+<a id="newer-model"></a>
 <details markdown="1">
 <summary>改用 Haiku 5.5 前要检查什么</summary>
 
@@ -81,7 +86,7 @@ python test.py
 </div>
 
 <details markdown="1">
-<summary>展开本地版和云端版的完整命令、环境和费用提醒</summary>
+<summary>本地版怎么用 Ollama 运行？</summary>
 
 <a id="path-aollama"></a><a id="本地版ollama"></a>**本地版：Ollama**
 
@@ -94,25 +99,46 @@ python starter.py
 
 本地运行不会产生供应商模型 API 账单，但仍会使用下载空间、内存、电力和时间。文件、log 和工具权限仍要保护。
 
-<a id="path-banthropic-api"></a><a id="云端版anthropic-api"></a>**云端版：Anthropic API**
+</details>
 
-先确认预算。等 PowerShell 提示输入时再粘贴练习用的密钥，避免写入命令历史。
+<a id="cloud-key"></a>
+
+<a id="path-banthropic-api"></a><a id="云端版anthropic-api"></a>
+
+**云端版｜怎么设置 Anthropic API 密钥？**
+
+程序会用你的 **API 密钥** 调用 Claude，费用会记在你的账号上。还没有密钥的话，可以参考 [Claude 官方入门指南](https://platform.claude.com/docs/en/get-started)，在 Claude Console 创建一个。
+
+第一次试用前，可以看看还剩多少额度，估算一次要花多少钱。只在终端提示时输入密钥，别粘贴到代码里或提交到 Git。
+
+根据你使用的终端选择一组。看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
+
+**PowerShell**
 
 ```powershell
-$env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "ANTHROPIC_API_KEY" -AsSecureString)).Password
-python starter_anthropic.py
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-macOS／Linux 把第一行换成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`，粘贴密钥再按 Enter。屏幕不会显示你粘贴的字。
+**Bash** 如果用 Mac，可以先输入 `bash` 再按 Enter，切换到 Bash。
 
-云端调用可能使用额度或产生费用。运行前查看当天官方 pricing／usage 页面，设置自己能接受的上限；不要把 key 写进程序或 commit。
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
 
-</details>
+设置好后可以回到原来的练习，在同一个窗口运行程序。
+
+密钥会保存在这个终端的环境变量里。从这里启动的程序可以读取它。练习结束后，建议关闭这个窗口。
+
+**选做**　如果你还在前面测试工具的文件夹（`01-function-calling`），可以运行下面这行，看看 Claude 怎么回答。这一步会使用账户额度。
+
+```powershell
+python starter_anthropic.py
+```
 
 <a id="-根据-stage-找范例"></a>
 ## 🧭 根据 Stage 找示例
 
-这里只列实际存在的文件夹；短练习仍会直接放在 Stage 章节中。
+先在表格左栏找你正在读的章节，再看右栏的文件夹。C1–C4 的主要练习放在 `trip/`。`stage-3/`、`stage-4/`、`stage-6/`、`stage-7/` 是选做练习，沿用早期编号。**做 `stage-4/` 时，每道题都要单独创建一个 Python 3.11 环境。** 有些短练习直接放在章节里。
 
 <div align="center" markdown="1">
 
@@ -120,12 +146,13 @@ macOS／Linux 把第一行换成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_
 |:---|:---|:---|
 | [Stage 1](../stages/01-llm-basics.zh-Hans.md) | 认识语言模型、处理错误 | `stage-1/`：2 个 |
 | [Stage 2](../stages/02-prompt-engineering.zh-Hans.md) | 提示词设计和小型评测循环 | `stage-2/`：1 个 |
-| [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) | **工具使用与第一个 Agent Loop** | `stage-3/`：6 个 |
-| [C3](../stages/04-agent-frameworks.zh-Hans.md) | **Workflow Graph 与 Agent 框架** | `stage-4/`：5 个；各用自己的 Python 3.11 环境 |
-| [B4](../stages/05-claude-code-ecosystem.zh-Hans.md) | 接工具、Claude Code 零件与 Skill | `stage-5/`：1 个；其余是章内练习 |
-| [C2](../stages/06-memory-rag.zh-Hans.md) | Embedding、RAG 与 Memory | `stage-6/`：5 个 |
-| [C4](../stages/07-multi-agent-production.zh-Hans.md) | **Agent Production Engineering** | `stage-7/`：6 个；核心顺序是 Eval → Observability → Safe Execution → Deploy |
-| [B1–B5](../tracks/cli/A1-cli-intro.zh-Hans.md) | CLI 工作流 | 章内练习，用同一份[买菜清单](shopping-list/shopping-list.zh-Hans.zip) |
+| [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) | **工具与循环** | [`trip/C1`](trip/C1/README.zh-Hans.md)。选做：`stage-3/`，6 个 |
+| [C3](../stages/04-agent-frameworks.zh-Hans.md) | **排流程** | [`trip/C3`](trip/C3/README.zh-Hans.md)。选做：`stage-4/`，5 个，各用自己的 Python 3.11 环境 |
+| [B3](../stages/05-claude-code-ecosystem.zh-Hans.md) | 接工具、Claude Code 零件与 Skill | `stage-5/`：1 个；其余是章内练习 |
+| [C2](../stages/06-memory-rag.zh-Hans.md) | **查资料、记偏好** | [`trip/C2`](trip/C2/README.zh-Hans.md)。选做：`stage-6/`，5 个 |
+| [C4](../stages/07-multi-agent-production.zh-Hans.md) | **上线** | [`trip/C4`](trip/C4/README.zh-Hans.md)。选做：`stage-7/`，6 个，可以照 Eval → Observability → Safe Execution → Deploy 的顺序做 |
+| [B1–B5](../tracks/cli/A1-cli-intro.zh-Hans.md) | 用 Coding Agent 做约饭网页 | [约饭练习包](dinner/README.zh-Hans.md)。选做：[离线记账本](ledger/README.zh-Hans.md)、[买菜清单](shopping-list/shopping-list.zh-Hans.zip) |
+| [选修：操作网页](../stages/08-agent-interfaces.zh-Hans.md) | 请助手买一盒蛋，停在付款前 | [练习步骤](../stages/08-agent-interfaces.zh-Hans.md#s8-read)，网页在 `practice-shop/`，不用安装 |
 
 </div>
 
@@ -138,12 +165,13 @@ macOS／Linux 把第一行换成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_
 | 范围 | 默认 tag | 官方显示下载大小 | 为什么 |
 |:---|:---|---:|:---|
 | Stage 1–2 | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 9.5 GB | 纯对话和 Prompt 练习 |
-| C1–C3 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 目前示例的工具调用练习默认 |
-| C4 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | 评测、观测与部署；`06-safe-execution` 不需要模型 |
+| C1–C4 | [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b) | 1.9 GB | 出游小助手和工具调用练习 |
+| C2–C4 | [`qwen3-embedding:0.6b`](https://ollama.com/library/qwen3-embedding:0.6b) | 639 MB | 找出意思相近的公告（2026-12-30 核查） |
+| C4 选做 | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB | `stage-7/` 的评测、观测与部署；`06-safe-execution` 不需要模型 |
 
 </div>
 
-**C2 前三题**练习文字向量、检索与切分，第 4 题才用语言模型生成答案。第 1 题的云端版用 OpenAI 向量 API，请先看该题的密钥和费用说明。
+**C2 的选做练习**，前三题练习文字向量、检索与切分，第 4 题才用语言模型生成答案。第 1 题的云端版用 OpenAI 向量 API，请先看该题的密钥和费用说明。
 
 完整的现行模型、价格、Context 和替代方案只在 [Stage 1](../stages/01-llm-basics.zh-Hans.md) 维护，避免两个页面讲成不同版本。
 
@@ -164,7 +192,7 @@ macOS／Linux 把第一行换成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_
 
 </div>
 
-设计底线：每个 Python 练习都要能用离线测试检查固定逻辑；Skill 包由 repository 结构测试检查。starter 保持小；环境变量只放假 key 示例；真实模型行为用固定 eval 核对；不要关闭必要 hook 或 approval。
+**想补充示例吗？** 建议起始程序只放练习需要的部分。Python 的固定逻辑要能离线测试，Skill 包要通过项目的文件结构检查。需要密钥时，可以沿用上面的输入方式，让读者等提示出现后再粘贴。测试真实模型时，可以用固定题目比较结果。有些步骤会在指定时机自动执行（Hook）。请保留必要的 Hook 和批准步骤。
 
 <details markdown="1">
 <summary>展开 Windows 编码、贡献规则和故障排查</summary>

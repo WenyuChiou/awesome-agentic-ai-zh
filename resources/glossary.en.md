@@ -56,7 +56,7 @@ This table keeps names consistent across Stages. General readers do not need to 
 <tr><td>Graph Engineering</td><td>Workflow Graph engineering</td><td>C3 / C4</td></tr>
 <tr><td>Tool Use</td><td>Using tools</td><td>C1</td></tr>
 <tr><td>Function Calling</td><td>Function / tool calling</td><td>C1</td></tr>
-<tr><td>Tool Schema</td><td>Tool description card</td><td>C1</td></tr>
+<tr><td>Tool Schema</td><td>Tool input rules</td><td>C1</td></tr>
 <tr><td>Tool Call</td><td>Tool request</td><td>C1</td></tr>
 <tr><td>Tool Result</td><td>Tool result</td><td>C1</td></tr>
 <tr><td>Structured Output</td><td>Machine-readable output</td><td>C1</td></tr>
@@ -243,7 +243,7 @@ An **Agentic Workflow** is a process you design yourself, where AI decides some 
 
 ### Tool Schema
 
-A **Tool Schema** is a tool description card with its name, purpose, input fields, types, and required values. A schema constrains format, but it cannot prove that model-supplied content is safe or true.
+A **Tool Schema** lists a tool’s name, purpose, input types and required fields. A weather tool may require a city and allow a choice of units. Valid inputs can still be false or unsafe.
 
 ### Tool Call
 
@@ -357,7 +357,7 @@ A **Permission** decides what the assistant can see and change. Turn on only wha
 
 ### Rules
 
-**Rules** are things to follow every time, such as giving amounts in grams. Write them in the settings once.
+**Rules** tell the assistant what to do each time. Try adding “Use grams for ingredients” to custom instructions.
 
 ### Schedule
 
@@ -367,29 +367,29 @@ A **Schedule** runs a task at a set time, such as a grocery reminder every Thurs
 
 ### MCP (Model Context Protocol)
 
-**MCP** is a plug standard many connectors share. It links AI applications to outside data and tools. A Server may expose **Prompts**, **Resources**, and **Tools**, while the Host / Client decides presentation, consent, and transport. Use the <a href="https://modelcontextprotocol.io/specification">current specification</a> for fields, transports, and security rules.
+Many connectors use **MCP** to link assistants to data and tools. A Server can offer **Prompts**, **Resources** and **Tools**. The Host and Client shape display, consent and transport. See the <a href="https://modelcontextprotocol.io/specification">current specification</a> for fields, transports and security rules.
 
-📍 Start with [Stage 3](../stages/tools-and-skills.en.md). To set it up yourself: [5.2 in B4](../stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation)
+📍 Start with [Stage 3](../stages/tools-and-skills.en.md). To set it up yourself: [5.2 in B3](coding-agent-reference.en.md#52--mcp-model-context-protocol--foundation)
 
 ### Project Instructions
 
 **Project Instructions** are shared rules a tool reads for a project, such as purpose, prohibited actions, verification commands, and delivery format. File names and loading order vary by tool.
 
-📍 Start: [B3](../tracks/cli/A2-cli-workflow.en.md)
+📍 Start: [B2](../tracks/cli/A2-cli-workflow.en.md)
 
 ### Skills / SKILL.md
 
-A **Skill** supplies instructions on demand. The [Agent Skills specification](https://agentskills.io/specification) requires a folder with `name` and `description` in the `SKILL.md` frontmatter. Check permissions, scripts and supporting files before installing.
+A **Skill** gives an assistant steps to follow when needed. The [Agent Skills specification](https://agentskills.io/specification) requires `name` and `description` at the top of `SKILL.md` in the Skill folder. Check permissions, scripts and attachments before installing.
 
-📍 See [the example in Stage 3](../stages/tools-and-skills.en.md#step-card), then make one in [B3](../tracks/cli/A2-cli-workflow.en.md)
+📍 Try [A3’s “next week” example](../tracks/personal/A3-save-the-method.en.md) or the [Stage 3 example](../stages/tools-and-skills.en.md#step-card). Write `SKILL.md` in [B2](../tracks/cli/A2-cli-workflow.en.md).
 
 ### One-off Prompt
 
-A **One-off Prompt** is an instruction used only for the current task. Put rules that apply every time in Project Instructions, and turn a repeated workflow into a Skill.
+“Just show me lunch this time” is a **One-off Prompt**. In B2, “no reply doesn’t count as free” goes into the Project Instructions. After each change to the page, the `check-dinner` Skill checks it item by item.
 
 ### Plugin / Marketplace
 
-A **Plugin** packages components such as Skills, commands, hooks, or MCP configuration for distribution; a **Marketplace** is a catalog for finding and installing those packages.
+A **Plugin** bundles Skills, commands, event triggers (hooks) or MCP settings. Find and install plugins in a **Marketplace**.
 
 ### Slash Command
 
@@ -411,7 +411,7 @@ A **Slash Command** begins with `/` and is supplied by an application. It may op
 
 A **Subagent** is an isolated worker that receives delegated work from a main Agent and usually has its own context. Current Claude Code configuration, inheritance, and permission boundaries are in the <a href="https://code.claude.com/docs/en/sub-agents">official documentation</a>; a Subagent still needs a clear task and verification.
 
-📍 Learn: [5.5 in B4](../stages/05-claude-code-ecosystem.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) · [Subagent cookbook](./subagent-cookbook.en.md) · [Advanced subagents](./subagent-advanced.en.md)
+📍 Learn: [B3 §5.5](coding-agent-reference.en.md#55--subagents-claude-codes-native-multi-agent-mechanism--2025-new-feature) · [Subagent cookbook](./subagent-cookbook.en.md) · [Advanced subagents](./subagent-advanced.en.md)
 
 <a id="6-production--eval--cost"></a>
 ## 6. Going live: production, evals, and cost
@@ -527,9 +527,9 @@ A **Frontier Model** is among the most capable models of its time. Check the ID,
 
 ### Agent Production Engineering
 
-**Agent Production Engineering** is this roadmap's umbrella name for making an Agent dependable, safe, and observable over time. It brings Harnesses, Loops, Workflow Graphs, Evals, Guardrails, cost, recovery, and human approval into one chapter.
+**Agent Production Engineering** is this roadmap's name for making an Agent dependable, safe and observable. It covers Harnesses, Loops, Workflow Graphs, Evals, Guardrails, cost, recovery, and human approval.
 
-The learning order is [C1 Agent Loop](../stages/03-tool-use-and-hello-agent.en.md) → [C3 Workflow Graph / Agent Framework](../stages/04-agent-frameworks.en.md) → [Harness and Loop, shared by B and C](../stages/harness-and-loop.en.md) → [C4 Agent Production Engineering](../stages/07-multi-agent-production.en.md). Prompt, Context, Harness, Loop and Graph work together. They are not five layers.
+The learning order is [C1 Agent Loop](../stages/03-tool-use-and-hello-agent.en.md) → [C2 RAG and Memory](../stages/06-memory-rag.en.md) → [C3 Workflow Graph / Agent Framework](../stages/04-agent-frameworks.en.md) → [Harness and Loop, shared by B and C](../stages/harness-and-loop.en.md) → [C4 Agent Production Engineering](../stages/07-multi-agent-production.en.md). Prompt, Context, Harness, Loop and Graph work together. They are not five layers.
 
 ### Agent Harness
 

@@ -4,12 +4,12 @@
 
 # 練習 1：同一段簡介，用兩個框架各做一次（LangGraph、CrewAI）
 
-對應 [C3 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 1。
+這是 [C3 — 排流程](../../../stages/04-agent-frameworks.md) 的選做練習。
 > 🎓 先執行兩個離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看兩套框架寫的摘要，再啟動本機模型。[怎麼用這份教材](../../../docs/HOW_TO_USE.md)
 
 > 📚 **想學得更深？** 這裡只示範重點。想看分章節的教材，可以接著讀：
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**想看更多框架，讀第六章：它用四個小專案比較 AutoGen、AgentScope、CAMEL 和 LangGraph**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的**第六章**用四個小專案，帶你比較 AutoGen、AgentScope、CAMEL 和 LangGraph。
 > - [LangGraph Quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart) + [CrewAI 官方文件](https://docs.crewai.com/)
 > - 更多教材看 [C3 精選 Projects](../../../stages/04-agent-frameworks.md#-精選-projects)
 
@@ -18,16 +18,16 @@
 
 做一個能**先查資料、再寫摘要**的助手。
 
-- 先輸入問題，例如「summarize Taipei」。
-- 助手呼叫 `search`，從知識庫找資料。
+- 兩個版本都請助手介紹台北（`summarize what you know about Taipei`）。
+- 助手可以呼叫 `search`，從範例知識庫找資料。
 - 模型把查到的資料整理成 1–2 句話。
 
-分別用 **LangGraph** 和 **CrewAI** 做一次，比較兩種框架如何安排這些步驟。
+用 **LangGraph** 和 **CrewAI** 各跑一次。打開兩份程式，找到 `taipei` 那筆資料。兩段摘要裡，哪些說法能在這筆資料裡找到？有哪一句需要另外查證？
 
 <a id="怎麼跑--兩條路徑--兩個-framework"></a>
 ## 怎麼跑 — 兩種版本、兩個框架
 
-> ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 不要把五個 `requirements.txt` 混在一起安裝；它們示範不同的框架，套件需求可能互相衝突。
+> ⚠️ **每個練習都需要自己的 Python 3.11 虛擬環境（`.venv`）。** 不同框架可能需要不同版本的套件。請只安裝這一題的 `requirements.txt`，不要合併其他練習的套件清單。
 
 <a id="local-comparison"></a>
 
@@ -52,17 +52,26 @@ ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter_crewai.py # CrewAI + Ollama（對照）
 ```
 
-預算：模型 API 是 **$0**；電腦記憶體、電力與下載時間仍有成本。
+**C3 的費用**　在本機做這一題或做完五題選做練習，模型 API 費用都是 **$0**。下載模型需要一些時間，也會用到電腦的記憶體和電力。
 
 <a id="path-banthropic比較雲端結果"></a>
 ### 雲端版（Anthropic、拿來比較）
 
+如果改用雲端版，這題預設用的是 `claude-haiku-4-5-20251001`。按[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)，每百萬個輸入 token 收 1 美元，每百萬個輸出 token 收 5 美元。假設一次輸入 2,000 個 token、輸出 1,000 個，這次約花 `(2,000 × 1 + 1,000 × 5) ÷ 1,000,000 = US$0.007`。
+
+程式只跑一次，框架就可能會問模型好幾次。第一次試這題，可以先預留 **US$0.05**，實際費用依用量而定。想算整章花了多少錢，可以把五題的雲端費用加起來，重試也要算進去。
+
+<small>模型與費率查核 · 2026-12-29 UTC</small>
+
+**PowerShell** 看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
+
 ```powershell
-$env:ANTHROPIC_API_KEY="sk-ant-..."
-.\.venv\Scripts\python.exe starter_anthropic.py # LangGraph + Claude
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-預設固定型號：`claude-haiku-4-5-20251001`。Haiku 4.5 每百萬個輸入 tokens 收 **$1**，輸出 tokens 收 **$5**。一次請求用 2,000 個輸入、1,000 個輸出 tokens，費用是 `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。框架可能呼叫好幾次，所以先把供應商的花費上限設為 **$0.05**。這是估算，不是帳單。
+```powershell
+.\.venv\Scripts\python.exe starter_anthropic.py # LangGraph + Claude
+```
 
 <details markdown="1">
 <summary>macOS／Linux 指令與查核資訊</summary>
@@ -75,15 +84,21 @@ uv venv --python 3.11 --seed .venv
 ollama pull qwen2.5:3b
 ./.venv/bin/python starter.py
 ./.venv/bin/python starter_crewai.py
+```
 
-# 只有想比較 Claude 時才需要下面兩行
-export ANTHROPIC_API_KEY="sk-ant-..."
+用 Mac 的話，可以先輸入 `bash` 再按 Enter，切換到 Bash。 想換成 Claude 試試看，可以在 Bash 依序執行下面兩行。看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 ./.venv/bin/python starter_anthropic.py
 ```
 
 官方來源：[LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview)｜[CrewAI docs](https://docs.crewai.com/)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>套件、模型型號、價格與官方連結查核：2026-08-28 UTC。</small>
+<small>套件與官方連結查核：2026-08-28 UTC。</small>
 </details>
 
 <a id="不花錢驗證程式邏輯mock-based"></a>
@@ -103,7 +118,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 | 主要零件 | `StateGraph`、節點（node）、連線（edge） | `Agent`、`Task`、`Crew` |
 | 先想什麼 | 「資料走到哪一步」 | 「誰負責哪件事」 |
 | 迴圈誰控制 | 你自己畫出每個分岔 | `Crew.kickoff()` 幫你處理 |
-| 出錯時看哪裡 | 每一步的狀態和檢查點 | 每個任務的輸出和詳細紀錄 |
+| 摘要有誤時先查哪裡 | `starter.py` 的 `tool_node` 怎麼把搜尋結果放進 `messages` | `starter_crewai.py` 的 `Task` 要求助手根據什麼寫摘要 |
 | 適合 | 有分岔、要看清楚每一步的流程 | 想先說好角色和任務怎麼分工 |
 | 上手難度 | 中到高 | 低 |
 

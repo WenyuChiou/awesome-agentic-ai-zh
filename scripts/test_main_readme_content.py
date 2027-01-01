@@ -87,16 +87,16 @@ FOUNDATION_LINKS = (
     "stages/tools-and-skills{}.md",
 )
 TRACK_A_LINKS = (
-    "branches/for-everyday-users{}.md#reminder-practice",
-    "branches/for-everyday-users{}.md#agent-permissions",
-    "branches/for-everyday-users{}.md#make-a-skill",
-    "branches/for-everyday-users{}.md#build-a-workflow",
+    "tracks/personal/A1-read-messages{}.md",
+    "tracks/personal/A2-check-calendar{}.md",
+    "tracks/personal/A3-save-the-method{}.md",
+    "tracks/personal/A4-every-sunday{}.md",
 )
 TRACK_B_LINKS = (
     "tracks/cli/A1-cli-intro{}.md",
-    "tracks/cli/code-and-test{}.md",
     "tracks/cli/A2-cli-workflow{}.md",
     "stages/05-claude-code-ecosystem{}.md",
+    "tracks/cli/code-and-test{}.md",
     "stages/harness-and-loop{}.md",
     "tracks/cli/A3-cli-production{}.md",
 )
@@ -120,6 +120,7 @@ OPTIONAL_LINKS = (
 ROLE_LINKS = (
     "branches/for-researcher",
     "branches/for-developer",
+    "branches/for-student",
     "branches/for-teacher",
     "branches/for-knowledge-worker",
     "branches/for-everyday-users",
@@ -135,6 +136,11 @@ _README_FOLD = re.compile(
     r'<details class="readme-fold" markdown="1">\n<summary>([^\n]+)</summary>\n\n(.*?)\n</details>\n',
     re.DOTALL,
 )
+
+
+def _markdown_links(text: str) -> str:
+    """The lessons write some links as HTML. Read both kinds the same way."""
+    return re.sub(r'<a href="([^"]+)">(.*?)</a>', r"[\2](\1)", text)
 
 
 def _without_details(text: str) -> str:
@@ -258,9 +264,18 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     visible = _plain_titles(_without_details(text))
     positions = [visible.index(heading) for heading in HEADINGS[locale]]
     assert positions == sorted(positions)
-    start = _section(visible, HEADINGS[locale][1], HEADINGS[locale][2])
+    # Choosing comes first. The definition follows, before the map that uses the term.
+    start = _section(visible, HEADINGS[locale][1], _section_icon("model"))
+    assert visible.index(_section_icon("model")) < visible.index(HEADINGS[locale][2])
     rows = re.findall(r"<tr><td\b[^>]*>(.*?)</tr>", start)
     assert len(rows) == 3
+    # Each choice says how long all the exercises at its first station take.
+    scope = {"zh-TW": "第一站的練習", "zh-Hans": "第一站的练习", "en": "A1, B1 or C1 exercises"}[locale]
+    assert scope in start.split("<table", 1)[0]
+    minutes, hours = {"zh-TW": ("分鐘", "小時"), "zh-Hans": ("分钟", "小时"), "en": ("minutes", "hours")}[locale]
+    assert [re.search(r"<br>\D*(\d+) (\w+)</td>$", row).groups() for row in rows] == [
+        ("30", minutes), ("40", minutes), ("2", hours),
+    ]
     # The app is a complete first task. Files and code belong to B and C.
     assert not re.search(rf"{TRACK[locale]} [ABC]", start)
     suffix = "" if locale == "zh-TW" else f".{locale}"
@@ -292,7 +307,8 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     assert "tracks/cli/" not in app_track
     assert f"]({tracks[1]})" in coding_track
     assert re.findall(r"^<img[^>]+> <strong>([ABC])<br>", "\n".join(rows), re.M) == ["A", "B", "C"]
-    assert "app" in rows[0].lower() and '<a href="https://muse.ai/">Meta Muse</a>' in rows[0]
+    assert "app" in rows[0].lower()
+    assert re.search(r'<a href="https://muse\.ai/"><img [^>]*src="resources/ui/brands/muse\.webp"[^>]*> Meta Muse</a>', rows[0])
     assert "coding agent" in rows[1].lower()
     workflow = {"zh-TW": "工作流程", "zh-Hans": "工作流程", "en": "in code"}[locale]
     assert workflow in rows[2] and "agentic workflow" in rows[2].lower() and "C1" in rows[2]
@@ -308,14 +324,17 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
             rf'<a id="{anchor}"></a>(?:<a id="[^"]+"></a>)*\n### {TRACK[locale]} {letter}', visible,
         )
     role_list = landing.split('<div class="aaz-role-links"', 1)[1].split("</ul>", 1)[0]
-    roles = re.findall(r'<a href="(branches/for-[^"]+#[^"]+)">', role_list)
+    roles = re.findall(r'<a href="(branches/for-[^"]+#[^"]+|tracks/personal/[^"]+)">', role_list)
     table = _section(visible, "branch-decision-tree", HEADINGS[locale][3])
-    assert len(roles) == 5
+    assert len(roles) == 6
     assert re.findall(r'href="([^"]+)"', table) == roles
     assert re.findall(r'href="([^"]+)"', start) == [
         "https://muse.ai/", roles[-1], *tracks[1:], f"resources/first-python{suffix}.md#developer-tools",
     ]
-    personal = f"branches/for-everyday-users{suffix}.md#agent-permissions"
+    # Both home pages stay short. The draft dinner page opens from B1, the finished one from B5.
+    for copy in (visible, landing):
+        assert "examples/dinner/" not in copy
+    personal = TRACK_A_LINKS[1].format(suffix)
     opening = landing.split('class="aaz-map-foundation"', 1)[0]
     site_map = _section(landing, 'class="aaz-start"', 'class="aaz-role-links"')
     assert f"]({personal})" in site_map
@@ -325,17 +344,18 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
         for target in ("expense-practice", "first-local-exercise", "developer-tools"):
             lesson = foundation if target == "expense-practice" else f"resources/first-python{suffix}.md"
             assert f"{lesson}#{target}" in copy
-    assert all(f"]({track})" in opening for track in tracks)
+    for cls, track in zip(("primary", "coding", "build"), tracks, strict=True):
+        assert opening.count(f'<a class="aaz-{cls}" href="{track}">') == 1
     import markdown
     rendered = markdown.markdown(visible, extensions=["extra"])
-    no_code, missing_time, unsent = {
-        "zh-TW": ("免寫程式", "待確認", "沒送出"),
-        "zh-Hans": ("不用写代码", "待确认", "没发送"),
-        "en": ("no code", "missing time", "unsent"),
+    no_code, calendar, weekly = {
+        "zh-TW": ("免寫程式", "行事曆", "每週日"),
+        "zh-Hans": ("不用写代码", "日历", "每周日"),
+        "en": ("no code", "calendar", "every Sunday"),
     }[locale]
     assert no_code in rows[0]
     assert no_code in opening
-    assert all(term in app_track and term in site_map for term in (missing_time, unsent))
+    assert all(term.lower() in app_track.lower() and term in site_map for term in (calendar, weekly))
     assert "<strong>AI Agent</strong>" in rendered
     assert all("<strong>" in row for row in rows)
     for term in ("CAPSTONE", "PROGRESS"):
@@ -351,7 +371,7 @@ def test_readme_and_site_explain_the_roadmap_and_link_to_learning_material(
 ) -> None:
     import markdown
 
-    section = _section(_text(page), HEADINGS[locale][0], _section_icon("model"))
+    section = _section(_text(page), HEADINGS[locale][0], HEADINGS[locale][1])
     landing = _text(LANDING_PAGES[locale])
     section = re.sub(r'\n<a id="-[^"]+"></a>\s*$', "", section)
     intro = section.split("\n", 1)[1].strip()
@@ -372,7 +392,7 @@ def test_readme_and_site_explain_the_roadmap_and_link_to_learning_material(
     assert "Meta Muse" not in subtitle and "Python" not in subtitle
     # The site says what the roadmap is, offers both routes and the map, and only
     # then explains the term and lists resources. Each paragraph appears once.
-    definition = _section(_without_details(_text(page)), _section_icon("model"), HEADINGS[locale][1])
+    definition = _section(_without_details(_text(page)), _section_icon("model"), HEADINGS[locale][2])
     site = _without_details(landing)
     lead, resources = intro.split("\n\n")
     heading = LANDING_AGENT_HEADINGS[locale]
@@ -381,7 +401,7 @@ def test_readme_and_site_explain_the_roadmap_and_link_to_learning_material(
     positions = [site.index(part) for part in order]
     assert positions == sorted(positions)
     explanation = _section(site, heading, "\n## ")
-    assert f"](stages/00-foundations{suffix}.md)" in explanation
+    assert f'href="stages/00-foundations{suffix}.md" target="_self"' in explanation
     body = definition.split("\n", 1)[1].split("<a id=", 1)[0].strip().split("\n\n")
     assert len(body) == 2 and "**AI Agent**" in body[0]
     assert all(paragraph in explanation for paragraph in body)
@@ -432,7 +452,12 @@ def test_docs_landing_exposes_the_localized_first_steps(locale: str, page: Path)
         _without_details(_text(page)), extensions=["extra", "meta"]
     )
     actions = html.split('<div class="aaz-start-actions">', 1)[1].split("</div>", 1)[0]
-    assert f'class="aaz-primary" href="branches/for-everyday-users{suffix}.md#' in actions
+    # GitHub strips the route styles. Keep the choices on separate lines there.
+    links = actions.split("</p>", 1)[0]
+    assert len(re.findall(r'</a><br\s*/?>\s*<a class="aaz-(?:coding|build)"', links)) == 2
+    css = _text(ROOT / "docs/stylesheets/extra.css")
+    assert re.search(r'\.aaz-start-actions > p:first-child > br\s*\{\s*display:\s*none;', css)
+    assert f'class="aaz-primary" href="{TRACK_A_LINKS[0].format(suffix)}"' in actions
     assert f'href="resources/first-python{suffix}.md#first-local-exercise"' in html
     assert f'class="aaz-coding" href="tracks/cli/A1-cli-intro{suffix}.md"' in actions
     assert f'class="aaz-build" href="stages/03-tool-use-and-hello-agent{suffix}.md"' in actions
@@ -455,7 +480,7 @@ def test_docs_landing_exposes_the_localized_first_steps(locale: str, page: Path)
         for links in (
             FOUNDATION_LINKS, TRACK_A_LINKS,
             (*TRACK_B_LINKS[:5], "stages/review-and-trim{}.md", TRACK_B_LINKS[5]),
-            TRACK_C_LINKS, OPTIONAL_LINKS[::-1],
+            (*TRACK_C_LINKS[:4], "stages/review-and-trim{}.md", TRACK_C_LINKS[4]), OPTIONAL_LINKS[::-1],
         )
     ]
     # Four route lists on the map, the roles, five chapter groups and the brands.
@@ -482,26 +507,25 @@ def test_cover_uses_the_same_course_and_role_icons_in_each_locale(page: Path) ->
             assert image.getchannel("A").getextrema() == (0, 255)
 
     source = _without_details(_text(page))
-    route_icons = {
-        name: glyph
-        for name, glyph in re.findall(
-            r'<a href="(?:tracks/cli/|branches/for-)(A[123]|code-and-test|researcher|developer|teacher|'
-            r'knowledge-worker|everyday-users)[^"]*">\s*'
-            r'<span class="aaz-glyph aaz-glyph--([^"]+)" aria-hidden="true">',
-            re.sub(r' aria-label="[^"]+"', '', source),
-        )
-    }
-    roles = ("researcher", "developer", "teacher", "knowledge-worker", "everyday-users")
+    # Students share the open book with the reading chapters.
+    roles = ("researcher", "developer", "reading", "teacher", "knowledge-worker", "everyday-users")
+    role_list = source.split('class="aaz-role-links"', 1)[1].split("</ul>", 1)[0]
+    assert tuple(re.findall(r'aaz-glyph--([\w-]+)" aria-hidden="true"', role_list)) == roles
+    route_icons = dict(re.findall(
+        r'<a href="tracks/(personal/A[1-4]|cli/A[1-3]|cli/code-and-test)[^"]*">\s*'
+        r'<span class="aaz-glyph aaz-glyph--([^"]+)" aria-hidden="true">',
+        re.sub(r' aria-label="[^"]+"', '', source.replace(role_list, "")),
+    ))
     assert route_icons == {
-        "A1": "knowledge-worker", "code-and-test": "terminal", "A2": "reading", "A3": "check",
-        **{role: role for role in roles},
+        "personal/A1": "prompt", "personal/A2": "key", "personal/A3": "reading", "personal/A4": "workflow",
+        "cli/A1": "knowledge-worker", "cli/code-and-test": "terminal", "cli/A2": "reading", "cli/A3": "check",
     }
     glyphs = re.findall(r'aaz-glyph--([\w-]+)" aria-hidden="true"', source)
     choices = source.split('class="aaz-start-actions"', 1)[1].split("</div>", 1)[0]
     assert re.findall(r'aaz-glyph--([\w-]+)" aria-hidden="true"', choices) == ["everyday-users", "terminal", "tools"]
     assert choices.count('class="aaz-choice-task"') == 3
-    # Three route choices, 22 course nodes (three shared repeats), five roles and 22 chapter cards.
-    assert len(glyphs) == 52
+    # Three route choices, 22 course nodes (three shared repeats), six roles and 23 chapter cards.
+    assert len(glyphs) == 54
     # Track B fits any vendor, so no stop carries a product mark. Goals are lesson-only.
     assert set(glyphs) == icon_ids - {"goal"}
 
@@ -553,13 +577,19 @@ def test_readme_and_site_home_each_serve_their_own_readers(locale: str, page: Pa
     """GitHub visitors judge a project. Site readers came to learn, often on a phone."""
     suffix = {"zh-TW": "", "en": ".en", "zh-Hans": ".zh-Hans"}[locale]
     readme, home = _text(page), _text(ROOT / f"index{suffix}.md")
-    # GitHub: right under the badges, one line for learners and one for people who read code.
+    # GitHub: right under the badges, a first exercise, then one line for learners and one for
+    # people who read code.
     top = readme[:readme.index("\n## ")]
-    learners, coders = [line for line in top.splitlines() if line.startswith("> ")]
+    newcomers, learners, coders = [line for line in top.splitlines() if line.startswith("> ")]
     site = "https://wenyuchiou.github.io/awesome-agentic-ai-zh/" + {"zh-TW": "", "en": "en/"}.get(locale, f"{locale}/")
+    assert f"](stages/00-foundations{suffix}.md#expense-practice)" in newcomers
     assert f"]({site})" in learners
     assert f"](examples/README{suffix}.md#first-run)" in coders
     assert '<a id="first-run"></a>' in _text(ROOT / f"examples/README{suffix}.md")
+    # The rank badge sits right under the other badges, and nowhere else.
+    badge = "api.star-history.com/badge?repo=WenyuChiou/awesome-agentic-ai-zh&type=rank"
+    assert readme.count(badge) == 1
+    assert top.rindex("img.shields.io") < top.index(badge) < top.index("\n</div>\n\n> ")
     # Site: the first screen offers a first exercise, and project matters stay out of the way.
     for project_matter in (
         "img.shields.io", "star-history", "contrib.rocks", "CONTRIBUTING", "CONTRIBUTORS",
@@ -567,7 +597,9 @@ def test_readme_and_site_home_each_serve_their_own_readers(locale: str, page: Pa
     ):
         assert project_matter in readme, project_matter
         assert project_matter not in home, f"{project_matter} belongs in the README"
-    assert home.index(".aaz-primary") < home.index('class="aaz-map-foundation"')
+    # GitHub displays Markdown attribute lists literally in the source page.
+    assert not re.search(r"\)\s*\{\s*(?:\.aaz-|target=)", home)
+    assert home.index('class="aaz-primary"') < home.index('class="aaz-map-foundation"')
     assert f"(README{suffix}.md)" in home, "curious readers can still reach the project notes"
 
 
@@ -619,7 +651,7 @@ def test_every_stop_uses_the_picture_from_the_roadmap(locale: str) -> None:
         r'<span class="aaz-glyph aaz-glyph--([a-z-]+)" aria-hidden="true"></span>\s*<span class="aaz-route-label">(?:Stage )?([^<]+)</span>',
         landing,
     )
-    assert len(stops) == 22 and len(cards) == 22
+    assert len(stops) == 22 and len(cards) == 23
     for shown in (rows, stops, cards):
         numbered = {name: icon for icon, name in shown if name in expected}
         assert numbered == expected
@@ -640,7 +672,7 @@ def test_only_secondary_homepage_information_is_collapsed(page: Path) -> None:
     # C1 tells builders how to get the files, so the homepage needs no commands.
     assert "git clone" not in text
     suffix = page.name.removeprefix("README")
-    builder = _without_details(_text(ROOT / "stages" / f"03-tool-use-and-hello-agent{suffix}"))
+    builder = _markdown_links(_without_details(_text(ROOT / "stages" / f"03-tool-use-and-hello-agent{suffix}")))
     assert re.search(
         r"\[GitHub\]\(https://github\.com/WenyuChiou/awesome-agentic-ai-zh\)[^\n]+\*\*Code → Download ZIP\*\*", builder,
     )
@@ -675,7 +707,9 @@ def test_course_map_links_directly_to_the_first_exercises(locale: str, page: Pat
     foundations = _section(course, 'class="reader-route-table"', "</table>")
     assert not re.search(r"\b(?:Python|JSON|Git|CLI|CoT)\b", foundations)
     assert "branch-decision-tree" in roles
-    assert roles.count('href="branches/') == 5
+    suffix = "" if locale == "zh-TW" else f".{locale}"
+    first_steps = re.findall(r'href="((?:branches|tracks)/[^"]+)"', roles)
+    assert len(first_steps) == 6 and first_steps[-1] == TRACK_A_LINKS[0].format(suffix)
 
 
 @pytest.mark.parametrize("locale,page", PAGES.items())
@@ -684,19 +718,20 @@ def test_workflow_branch_and_capstone_requirements_are_visible(locale: str, page
     name = TRACK[locale]
     track_c = _section(text, f"### {name} C", "\n### ")
     graph = _section(track_c, "stages/04-agent-frameworks", "</tr>")
-    lookup, direct, review = {
-        "zh-TW": ("先查再寫", "直接寫", "都要等人確認"),
-        "zh-Hans": ("先查再写", "直接写", "都要等人确认"),
-        "en": ("look up", "draft directly", "both for human review"),
+    plan, lookup, approval = {
+        "zh-TW": ("先列步驟", "照著查", "等你同意才送出"),
+        "zh-Hans": ("先列步骤", "照着查", "等你同意才发出"),
+        "en": ("List the steps", "look things up", "wait for your OK before sending"),
     }[locale]
-    assert all(term in graph for term in (lookup, direct, review))
-    draft, shared, same_project = {
-        "zh-TW": ("提醒草稿", "B、C 共用", "同一個專題"),
-        "zh-Hans": ("提醒草稿", "B、C 共用", "同一个专题"),
-        "en": ("draft reminder", "the shared part", "the same project"),
+    positions = [graph.index(term) for term in (plan, lookup, approval)]
+    assert positions == sorted(positions)
+    first_result, shared, same_project = {
+        "zh-TW": ("A1 的下週清單", "B、C 共用", "同一個專題"),
+        "zh-Hans": ("A1 的下周清单", "B、C 共用", "同一个专题"),
+        "en": ("A1 list", "the shared part", "the same project"),
     }[locale]
     rules = dict(re.findall(rf"^- \*\*{name} ([ABC])\*\* (.+)$", text.split("CAPSTONE.", 1)[1], re.M))
-    assert draft in rules["A"] and not re.search(r"\b[BC]\d", rules["A"])
+    assert first_result in rules["A"] and not re.search(r"\b[BC]\d", rules["A"])
     assert all(term in rules["B"] for term in ("0–3", "B1–B5", shared, same_project))
     assert all(term in rules["C"] for term in ("0–3", "C1–C4", shared))
     suffix = page.name.removeprefix("README")
@@ -714,9 +749,9 @@ def test_workflow_branch_and_capstone_requirements_are_visible(locale: str, page
 
     # Optional chapters must never look like a graduation requirement.
     optional, coding_note, building_note = {
-        "zh-TW": ("選修", "操作網頁是選修", "進階設計和操作網頁是選修"),
-        "zh-Hans": ("选修", "操作网页是选修", "进阶设计和操作网页是选修"),
-        "en": ("optional", "Operate web pages is optional", "Advanced design and Operate web pages are optional"),
+        "zh-TW": ("選修", "「操作網頁與電腦」是選修", "「進階設計」和「操作網頁與電腦」是選修"),
+        "zh-Hans": ("选修", "“操作网页与电脑”是选修", "“进阶设计”和“操作网页与电脑”是选修"),
+        "en": ("optional", "“Operate web pages and computers” is optional", "“Advanced design” and “Operate web pages and computers” are optional"),
     }[locale]
     picks = _section(text, f"\n### {optional.capitalize()}", "CAPSTONE.")
     for link in OPTIONAL_LINKS:
@@ -733,12 +768,13 @@ def test_workflow_branch_and_capstone_requirements_are_visible(locale: str, page
     daily_name = "branches/for-everyday-users" + suffix
     daily = _text(ROOT / daily_name)
     brief = _text(page.with_name("CAPSTONE" + suffix))
-    stops = [f"{daily_name}#{anchor}" for anchor in (
-        "reminder-practice", "agent-permissions", "make-a-skill", "build-a-workflow",
-    )]
+    stops = [link.format(suffix.removesuffix(".md")) for link in TRACK_A_LINKS]
     assert f"({stops[0]})" in brief
     assert f"(../{assistant})" in daily
-    assert "tracks/cli/" not in _section(daily, '<a id="reminder-practice"></a>', '<a id="learn-from-source"></a>')
+    for stop in stops:
+        assert f"(../{stop})" in daily or f'href="../{stop}"' in daily
+        assert "tracks/cli" not in _text(ROOT / stop).split("## ✅", 1)[0]
+    assert "tracks/cli/" not in daily.split("## ✅", 1)[0]
     app = progress.split(f"## {name} A · ", 1)[1].split("\n## ", 1)[0]
     assert app.count("- [ ]") == 4
     positions = [app.index(f"({stop})") for stop in (*stops, assistant)]
@@ -766,9 +802,11 @@ def test_track_order_matches_the_canonical_curriculum(locale: str, page: Path) -
         link.format(suffix) for link in SHARED_LINKS
     ]
     # Builders can still start the travel-guide exercise where the old Stage 5 link led.
-    chapter = _text(ROOT / f"stages/05-claude-code-ecosystem{suffix}.md")
-    assert chapter.count('id="track-b-start"') == 1
-    assert f"(stages/05-claude-code-ecosystem{suffix}.md#track-b-start)" in _text(ROOT / f"PROGRESS{suffix}.md")
+    lookup = f"resources/coding-agent-reference{suffix}.md"
+    assert _text(ROOT / lookup).count('id="track-b-start"') == 1
+    assert f"({lookup}#track-b-start)" in _text(ROOT / f"PROGRESS{suffix}.md")
+    # The chapter that used to hold it keeps the address for old bookmarks.
+    assert 'id="track-b-start"' in _text(ROOT / f"stages/05-claude-code-ecosystem{suffix}.md")
 
 
 @pytest.mark.parametrize("page", PAGES.values())
@@ -895,8 +933,8 @@ def test_homepage_is_shorter_without_deleting_key_terms(page: Path) -> None:
     measured, track_aliases = re.subn(r'<a id="-[^"]+"></a>(?=\n### )', "", measured)
     assert track_aliases == 3
     # Eleven sections, three tracks, four shared steps, two optional chapters, two background
-    # rows, the capstone line and two lines for visitors. The map test checks the ones in tables.
-    assert (images, aliases) == (25, 9)
+    # rows, the capstone line and three lines for visitors. The map test checks the ones in tables.
+    assert (images, aliases) == (26, 9)
     # A row hides its table until a reader opens it. Its name counts, its tags do not.
     measured = _README_FOLD.sub(r"\1 \2\n", measured)
 
@@ -942,7 +980,7 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
     visible = _without_details(_text(page))
     tables = re.findall(r'<div class="reader-route-table" role="region" tabindex="0" aria-label="[^"]+">\s*(<table.*?</table>)\s*</div>', visible, re.DOTALL)
     assert len(tables) == 6
-    for index, (table, rows) in enumerate(zip(tables, (3, 4, 4, 6, 5, 5), strict=True)):
+    for index, (table, rows) in enumerate(zip(tables, (3, 4, 4, 6, 5, 6), strict=True)):
         # Keep each lesson's question and answer together on narrow GitHub views.
         assert len(re.findall(r'<th\b', table)) == 2
         if index == 0:
@@ -950,7 +988,7 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
             # C offers the first tool lesson and an optional programming primer.
             assert len(actions) == rows
             assert [action.count('<a href=') for action in actions] == [2, 1, 2]
-            assert 'href="branches/for-everyday-users' in actions[0]
+            assert 'href="tracks/personal/A1-read-messages' in actions[0]
             assert 'href="tracks/cli/A1-cli-intro' in actions[1]
             assert 'href="resources/first-python' in actions[2] and "#developer-tools" in actions[2]
             assert 'href="stages/03-tool-use-and-hello-agent' in actions[2]
@@ -977,12 +1015,13 @@ def test_tool_brand_references_match_in_readme_and_website(locale):
     repo_links, repo_images = brands(PAGES[locale])
     assert brands(LANDING_PAGES[locale]) == (repo_links, repo_images)
     assert [name for _, name in repo_links] == [
-        "Anthropic · Claude Code", "Google Antigravity", "OpenAI", "DeepSeek", "Hermes Agent",
+        "Anthropic · Claude Code", "Google Antigravity", "Gemini", "OpenAI", "DeepSeek", "Hermes Agent",
         "Meta Muse", "Grok Bot",
     ]
     assert repo_images == [
         "resources/ui/brands/claude.svg",
         "resources/ui/brands/antigravity.svg",
+        "resources/ui/brands/gemini.svg",
         "resources/ui/brands/openai-dark.svg",
         "resources/ui/brands/openai.svg",
         "resources/ui/brands/deepseek.svg",
@@ -999,5 +1038,5 @@ def test_role_lists_reuse_the_map_illustrations(locale: str) -> None:
     assert "> " + _section_icon("interface")[3:] in _text(PAGES[locale])
     for stem in ("CAPSTONE", "PROGRESS"):
         text = _text(ROOT / f"{stem}{suffix}.md")
-        for role in ("researcher", "developer", "teacher", "knowledge-worker", "everyday-users"):
+        for role in ("researcher", "developer", "reading", "teacher", "knowledge-worker", "everyday-users"):
             assert text.count(_section_icon(role)[3:]) == 1

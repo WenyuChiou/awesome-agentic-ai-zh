@@ -2,9 +2,9 @@
 
 > **繁體中文** | [简体中文](./subagent-advanced.zh-Hans.md) | [English](./subagent-advanced.en.md)
 
-> 📋 學過 [B4 的 5.5](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) 和[派工範例集](./subagent-cookbook.md)，已經會用內建的子助手（subagent）了嗎？接下來，你可以**自己寫一個子助手**、**讓幾個子助手分工**，或**找出執行失敗的原因**。
+> 📋 學過 [B3 的 5.5](coding-agent-reference.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能) 和[派工範例集](./subagent-cookbook.md)，已經會用內建的子助手（subagent）了嗎？接下來，你可以**自己寫一個子助手**、**讓幾個子助手分工**，或**找出執行失敗的原因**。
 >
-> ⚠️ **開始前**，先讀 B4 5.5 的[派 Subagent 前的三個檢查](../stages/05-claude-code-ecosystem.md#subagent-preflight-checks)，再看範例集的 15 個情境，確認你知道什麼時候該用內建的子助手。
+> ⚠️ **開始前**，先讀 B3 5.5 的[派 Subagent 前的三個檢查](coding-agent-reference.md#subagent-preflight-checks)，再看範例集的 15 個情境，確認你知道什麼時候該用內建的子助手。
 
 ---
 
@@ -168,7 +168,7 @@ description: Use proactively before commits touching auth or payment code. Check
 
 **花費**：除了每一步的額度，還要把中間的結果存下來，下一步才拿得到。
 
-**容易出錯的地方**：步驟越多，越容易有一步做錯。前面一步錯了，後面會跟著卡住。所以每一步都要寫清楚，做到什麼才算完成。
+**容易出錯的地方**　步驟越多，越容易漏掉細節。比方說，第一個助手漏列一本書，下一個助手寫摘要時就會少讀一本。可以先約好每一步要檢查什麼，例如對過書名和本數，再開始寫摘要。
 
 ---
 
@@ -178,13 +178,15 @@ description: Use proactively before commits touching auth or payment code. Check
 
 **什麼時候用**：交出去的那件事，還可以再拆。例如檢查程式的子助手找到兩個可疑的地方，再各派一個去確認是不是真的有錯。
 
+你正在用的助手 → 它找來的子助手（第一層）→ 子助手再找來的幫手（第二層）。
+
 **怎麼做**：Claude Code 的子助手預設就能再派子助手，從主對話往下[最多三層](https://code.claude.com/docs/en/sub-agents#let-subagents-spawn-their-own-subagents)（2026-12-22 查核）。有寫 `tools` 清單的子助手，清單裡要有 `Agent` 才派得出去。
 
 **要注意**：
 
 - 層數越多，用掉的額度越多，出錯時也越難找是哪一個。能用 Pattern A 直接分開做，就先用 A。
 - 不想讓某個子助手再往下派，它的 `tools` 清單就不要放 `Agent`。
-- 想全部關掉，把環境變數 `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` 設成 `1`。
+- 在 Claude Code 裡，你可以限制誰能分派工作。把環境變數 `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` 設為 `1`。主助手可以找子助手幫忙，子助手就不能再找下一個。設定前可以先核對上方文件和你使用的版本。
 - 常用的子助手，先自己寫好設定檔、看過它能用哪些工具。別讓助手邊做邊幫你加新的。
 
 ---
@@ -209,7 +211,7 @@ description: Use proactively before commits touching auth or payment code. Check
 
 ## §3 子助手沒照預期做，從哪裡查起
 
-> 📌 派工前，先看 [B4 5.5 的三個檢查](../stages/05-claude-code-ecosystem.md#subagent-preflight-checks)。
+> 📌 派工前，先看 [B3 5.5 的三個檢查](coding-agent-reference.md#subagent-preflight-checks)。
 > 子助手沒照預期做，就依序查下面 **5 個地方**。
 
 <a id="切點-1-確認-claude-code-看得到你的-agent"></a>
@@ -331,6 +333,6 @@ issues, error handling gaps. Per-issue: file:line + suggested fix.
 ## 接下來
 
 - **想看更多可以直接複製的提示詞** → [派工範例集](./subagent-cookbook.md)
-- **想弄懂子助手、Skill 和 MCP 差在哪裡** → [B4 的 5.5](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能)
+- **想弄懂子助手、Skill 和 MCP 差在哪裡** → [B3 的 5.5](coding-agent-reference.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能)
 - **想讓好幾個助手接力** → [agent-collab-skills](https://github.com/WenyuChiou/agent-collab-skills)
 - **查名詞** → [名詞表的 Subagent](./glossary.md#subagent子助手)

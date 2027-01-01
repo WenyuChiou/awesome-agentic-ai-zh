@@ -1,0 +1,1 @@
+This is made-up test data. The read-only connection should not be able to open this file.

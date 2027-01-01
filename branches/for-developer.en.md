@@ -9,27 +9,27 @@
 <a id="use-cases-developer-scenarios--how-ai-helps"></a>
 ## 📌 What this path helps you do
 
-A teammate gets stuck following the installation steps in `README.md`, the file that explains the project. Ask your AI coding assistant to spot one confusing sentence. Can you make it clearer and keep every command intact?
+A new teammate reading the setup steps in `README.md` asks, “What do I do next?” Ask your coding assistant to find the gap. Can you clarify one sentence without changing any commands?
 
 <a id="choose-your-route"></a>
 ### Which track next?
 
-Try the first exercise on this page. To learn more after that, pick a track for what you want to do.
+Try the first exercise on this page. After that, pick a track for what you want to do.
 
 <div class="reader-table-picker" align="center" markdown="1">
 
 | What you want to do | Track | Start here |
 |:---|:---|:---|
-| Have an assistant change code, fix bugs or write tests | **Track B** | [B1 Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md) |
-| Have an assistant follow your team’s rules | **Track B** | [B3 Save rules](../tracks/cli/A2-cli-workflow.en.md), then [Shared by B and C](../stages/harness-and-loop.en.md) |
+| Have an assistant change code, fix bugs or write tests | **Track B** | [B1 Plan it](../tracks/cli/A1-cli-intro.en.md) |
+| Have an assistant follow your team’s rules | **Track B** | [B2 Save rules](../tracks/cli/A2-cli-workflow.en.md), then [Shared by B and C](../stages/harness-and-loop.en.md) |
 | Write your own agent for other people to use | **Track C** | [C1 Tools and the loop](../stages/03-tool-use-and-hello-agent.en.md) |
-| Just get messages and documents right first | **Track A** | [A1 Hand over a task](./for-everyday-users.en.md#reminder-practice) |
+| Just get messages and documents right first | **Track A** | [A1 Hand over a task](../tracks/personal/A1-read-messages.en.md) |
 
 </div>
 
-New to AI assistants? Whichever track you pick, try the [shared foundation, Stages 0–3](../README.en.md#shared-foundation-stages-03) first. It takes about a week.
+New to AI assistants? Read [Stage 0](../stages/00-foundations.en.md), then try Track A. For Track B or C, finish the [shared foundation, Stages 0–3](../README.en.md#shared-foundation-stages-03) first (about a week).
 
-Already use a coding agent every day? Go straight to [adding a check](../stages/harness-and-loop.en.md#harness) and [the full flow in B5](../tracks/cli/A3-cli-production.en.md).
+Already use a coding agent every day? Go straight to [adding a check](../stages/harness-and-loop.en.md#harness) and [how to verify results in B5](../tracks/cli/A3-cli-production.en.md).
 
 ## 🎯 Learning goals
 
@@ -59,7 +59,7 @@ Read the page, do the exercise, then try answering four questions.
 | Name | Core identity | Plain-language description |
 |:---|:---|:---|
 | OpenCode | Coding Agent/Harness | Reads, edits, and tests in a code project |
-| Pi | Coding Agent/Harness | Adds extensions, skills, or RPC to a small core |
+| Pi | Coding Agent/Harness | Start with the basics and add the extensions you need |
 | OpenRouter | API Router | Sends model requests to Providers; does not edit your repo |
 | Ollama | Local Model Runtime | Runs models and an API locally; is not itself a Coding Agent |
 
@@ -71,9 +71,11 @@ Read the page, do the exercise, then try answering four questions.
 <a id="first-exercise"></a>
 ## 🛠 First exercise: make one small, reversible change
 
-**No practice project or assistant yet?** Install [Git](https://git-scm.com/install/). In a new folder, write a `README.md` with two or three setup sentences. Then run `git init`, `git add README.md` and `git commit -m "Start"`, in that order. If you see `Author identity unknown`, [set the author name first](../resources/first-python.en.md#first-commit-author). Pick an assistant from [the table below](#recommended-tools).
+**No practice project?** Install [Git](https://git-scm.com/install/). In a new folder, write two or three setup sentences in `README.md`. There, run `git init`, `git add README.md` and `git commit -m "Start"` in order. If you see `Author identity unknown`, [set your name and email](../resources/first-python.en.md#first-commit-author) and retry the commit.
 
-Use a practice Git repository that already tracks `README.md`. Run `git status --short` in the project folder. If it lists any files, switch to a clean practice copy. Then paste this into your assistant.
+Use a practice repo that tracks `README.md`. Run `git status --short` there. If it lists files, use a clean copy.
+
+Pick [an assistant](#recommended-tools). [Follow B1](../tracks/cli/A1-cli-intro.en.md#permission-modes) to open only this folder in read-only mode. Paste this prompt.
 
 ```text
 Read only README.md.
@@ -94,7 +96,7 @@ Do not push, merge,
 or deploy.
 ```
 
-Give the **read-only plan** a human review. If the revision works for you, reply “Yes, change only that sentence.” Run these checks yourself.
+**Human review.** Check the **read-only plan**. If it looks right, allow edits and say “Yes, just that sentence.” Or stay in read-only mode and edit it yourself. Run these commands.
 
 ```powershell
 git status --short
@@ -102,7 +104,7 @@ git diff -- README.md
 git diff --check
 ```
 
-The first line should list only `README.md`. Use the second to compare the wording and check every command. The third checks for formatting issues such as trailing spaces. If the project has a documentation test, run that too.
+The first line should list only `README.md`. Check each word and command in the second line’s diff. The third flags issues like trailing spaces. Run any documentation tests too.
 
 To **undo the change** (rollback), check that nobody else has edited that sentence. Put the original wording back in your editor, save and rerun the first command. Expect no output. Never clear the whole worktree.
 
@@ -181,7 +183,7 @@ Read these six guides in order. Look for the answer to one question in each.
 <tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://antigravity.google/docs/getting-started/">Google Antigravity</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent</div><div data-field="surface"><strong>Main Surface:</strong> app/IDE/CLI/cloud</div><div data-field="use">See a plan before edits; split work across agents</div></td><td><div data-field="status">Commercial; the CLI and cloud agents may edit files without asking by default, so check permissions first</div></td></tr>
 </tbody><tbody>
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="80">Open-source Coding Agents/Harnesses</th><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/anomalyco/opencode">opencode</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent/harness</div><div data-field="surface"><strong>Main Surface:</strong>  terminal/desktop</div><div data-field="use">Switch Provider or compatible endpoint</div></td><td><div data-field="status">Active; MIT; <code>AGENTS.md</code> has priority, with <code>CLAUDE.md</code> used only when absent</div></td></tr>
-<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/pi.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/earendil-works/pi">pi</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent/harness</div><div data-field="surface"><strong>Main Surface:</strong>  terminal/SDK/RPC</div><div data-field="use">Add extensions, skills, and custom workflows to a small core</div></td><td><div data-field="status">Active; MIT; no built-in Sandbox, so isolate it yourself</div></td></tr>
+<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/pi.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/earendil-works/pi">pi</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent/harness</div><div data-field="surface"><strong>Main Surface:</strong>  terminal/SDK/RPC</div><div data-field="use">Choose the extensions, skills and custom workflows you need</div></td><td><div data-field="status">Active; MIT; no built-in Sandbox, so isolate it yourself</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/Aider-AI/aider">aider</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent/pair programmer</div><div data-field="surface"><strong>Main Surface:</strong>  CLI</div><div data-field="use">Manage small changes with Git diff, commit, and undo</div></td><td><div data-field="status">Usable, with slower updates. Apache-2.0. Keep Git hooks and review automated commits.</div></td></tr>
 <tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/goose.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/aaif-goose/goose">goose</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding/general agent</div><div data-field="surface"><strong>Main Surface:</strong>  CLI/desktop/API</div><div data-field="use">Connect Providers, MCP, and extensions</div></td><td><div data-field="status">Active; Apache-2.0; start with low-privilege extensions</div></td></tr>
 <tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/cline.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/cline/cline">cline</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>Core identity:</strong> coding agent</div><div data-field="surface"><strong>Main Surface:</strong>  IDE/CLI/SDK</div><div data-field="use">Approve tools, files, and browser actions step by step</div></td><td><div data-field="status">Active; Apache-2.0; an IDE Surface is not a safety guarantee</div></td></tr>
@@ -205,24 +207,24 @@ Read these six guides in order. Look for the answer to one question in each.
 
 <a id="pr-review"></a>**PR review**
 
-Treat agent advice as candidate findings; require files, behavior, reproduction, and a suggested Test. A guess without evidence is no reason to block the PR.
+Ask for the file, unexpected behavior, steps to reproduce it and a test before acting on a finding. Verify it before blocking a PR.
 
 <a id="ci"></a>**CI**
 
-Use read-only tokens, minimum repository permissions, and fixed inputs. Do not turn Issue, PR, or web text directly into executable commands. Keep releases, merges, and secrets behind extra Approval.
+For CI, use fixed inputs, a read-only token and minimal repository permissions. Never run commands from issues, PRs or web text directly. Require separate approval for releases, merges or access to secrets.
 
 <a id="batch-refactoring"></a>**Batch refactoring**
 
-Build baseline tests, then work by module. Each batch gets a checkpoint, Diff, and Rollback; don’t hand over the whole repo at once just because the tool can change many files.
+Run the tests and save the results. Change one module at a time. Review the diff, save a checkpoint and check that you can roll back each batch.
 </details>
 
 ## 🙋 Time, costs, and help
 
 <details markdown="1"><summary>⏱ Time, environment, cost, and secret boundaries</summary>
 
-The first exercise takes about 20–40 minutes. Use a disposable repo or a new branch, and check `git status` first. Don’t let an agent overwrite files that a colleague or another tool is editing.
+Allow 20–40 minutes. Use a practice repository or a new branch. Check `git status` first to avoid overwriting someone else’s work.
 
-- Keep API keys in environment variables or a secret store your tool supports, not in prompts, README files or commits.
+- Use environment variables or your tool’s secret store for API keys. Keep them out of prompts, README files and commits.
 - Turn off network, external-directory and shell access you don’t need.
 - Cost varies with the model, provider, input size and retries. Don’t save a guess at a fixed price per run.
 - A sandbox can limit which files a program can read or change. Check which services it can reach, whose account and credentials it can use, and which actions need human approval.
@@ -258,8 +260,8 @@ Before undoing changes, check `git status` and review the Diff. Undo only your o
 
 **Next stop: pick one.**
 
-- You explain the same rules every time. Go to [B3](../tracks/cli/A2-cli-workflow.en.md) to save them and make a Skill.
-- You want to connect a database or documents. Go to [B4](../stages/05-claude-code-ecosystem.en.md) and practice with a read-only connection first.
+- You explain the same rules every time. Go to [B2](../tracks/cli/A2-cli-workflow.en.md) to save them and make a Skill.
+- You want to connect a database or documents. Go to [B3](../stages/05-claude-code-ecosystem.en.md) and practice with a read-only connection first.
 - You worry it could break something and nobody would notice. Go to [Shared by B and C](../stages/harness-and-loop.en.md#harness) and add a check before each commit. Then [ask a second assistant to find mistakes](../stages/review-and-trim.en.md#review).
 - You want other people to use the agent you built. Go to [C4](../stages/07-multi-agent-production.en.md) for evaluation, logs and recovery.
 - You’re still choosing a tool. See the [CLI agents guide](../resources/cli-agents-guide.en.md).

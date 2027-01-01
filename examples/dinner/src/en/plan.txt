@@ -1,0 +1,9 @@
+Who it's for: me
+Problem: I scroll through messages and count who is free each day
+Not yet: saving data, letting friends fill it in
+Done when: I can see how many are free each day, with no-replies listed by name
+
+Still missing:
+1. When two days tie, only one is marked
+2. After a reload, everything I filled in is gone
+3. I can't say who must come

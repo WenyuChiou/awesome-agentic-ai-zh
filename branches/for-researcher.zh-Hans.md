@@ -22,40 +22,40 @@
 
 ![五步：找论文、查书目、做笔记、对原文、写段落。找不到论文就先标“待查”。原文不支持这句话，就改写或删掉。](../resources/diagrams/research-citation.zh-Hans.png)
 
-**第 4 步“对原文”**，先圈出 51.5%，再看作者数的是“题目”还是“句子”。
+**第 4 步“对原文”**，先圈出 51.5%，再看作者数的是题目还是句子。
 
 <a id="choose-your-route"></a>
 ### 接下来走哪一条？
 
-先做[第一个练习](#first-exercise)，查出 51.5% 在算什么。想再往下学，照你要做的事挑一条。
+先做[第一个练习](#first-exercise)，查清 51.5% 在算什么，再选路线。
 
 <div class="reader-table-picker" align="center" markdown="1">
 
 | 你想做的事 | 走哪一条 | 从这里开始 |
 |:---|:---|:---|
-| 找论文、做笔记 | **路线 A** | [A1 交代事情](./for-everyday-users.zh-Hans.md#reminder-practice) |
-| 整理资料文件、改分析程序 | **路线 B** | [B1 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md) |
+| 整理开会消息、投稿期限 | **路线 A** | [A1 交代事情](../tracks/personal/A1-read-messages.zh-Hans.md) |
+| 整理数据文件、改分析程序 | **路线 B** | [B1 想清楚](../tracks/cli/A1-cli-intro.zh-Hans.md) |
 | 对几百篇论文提问 | **路线 C** | [C1 工具与循环](../stages/03-tool-use-and-hello-agent.zh-Hans.md)，再到 [C2](../stages/06-memory-rag.zh-Hans.md) |
 
 </div>
 
-第一次用 AI 助手？先读[共用基础 Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，约一周。
+第一次用 AI 助手？读完 [Stage 0](../stages/00-foundations.zh-Hans.md)就能试路线 A。走 B、C 建议先读 [Stage 0–3](../README.zh-Hans.md#共用基础stage-03)，约一周。
 
 ## 🎯 学习目标
 
 1. 用浏览器找到两篇论文，核对标题、作者和年份。
 2. 各做一张笔记，记下方法、结果和原文位置。
 3. 查清楚 51.5% 的意思，写一段有出处的文献综述。
-4. 从两篇研究的差异，提出一句能验证的研究问题。
+4. 从两篇研究的差异，提出能验证的研究问题。
 
 ## 🧩 八个核心词
 
 - **Source（来源）**：用来查证的原始材料，如 paper、数据集或研究记录。
 - **Claim（主张）**：可检查的说法，例如“方法 A 在数据集 B 上更好”。
-- **Citation（引用）**：带你回到来源位置的路标，不保证来源真的支持主张。
-- **Source Verification（来源核对）**：打开原文，检查内容、范围与限制是否和答案一致。
+- **Citation（引用）**：带你回到来源的路标，不保证它支持这个主张。
+- **Source Verification（来源核对）**：打开原文，看内容、范围与限制是否和答案一致。
 - **Literature RAG（文献 RAG）**：先从获准使用的文献找片段，再交给模型回答。
-- **Reproducibility（可重复性）**：别人拿到同样的数据、步骤和设置，能重新跑出差不多的结果。
+- **Reproducibility（可重复性）**：别人用同样的数据、步骤和设置，也能跑出差不多的结果。
 - **Private Data（私人资料）**：不能任意公开或上传的内容，如受试者数据、病历、未公开手稿和公司机密。
 - **Human Review（人工审查）**：由人检查文字、引用、代码和表格，也由人负责。AI 不能替你签名。
 
@@ -65,7 +65,7 @@
 
 ### 1. 找两篇做法不同的论文
 
-先打开下表两篇免费论文。找找看，谁负责核对引用？
+打开下表两篇免费论文，看谁负责核对引用。
 
 | 论文 | 怎么查引用？ |
 |---|---|
@@ -74,19 +74,23 @@
 
 ### 2. 查书目，确认找对了论文
 
-**书目**就像书的版权页，记着标题、作者和年份。**DOI（数字对象标识符）** 是作品的固定编号。
+**书目**会列出论文的标题、作者和出版年份。**DOI（数字对象标识符）** 是论文的固定编号。没有 DOI？用标题和作者查 [Google Scholar](https://scholar.google.com/)。
 
-把 `10.18653/v1/2023.findings-emnlp.467` 粘贴到 [Crossref](https://search.crossref.org/)，对照出版页面。第一作者是 Nelson Liu，年份是 2023。查不到 DOI 时，改用标题和作者再找一次。
+对照上表 Liu 的论文和 [Crossref](https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.467) 的记录。核对标题（`title`）、第一位作者（`author` 中的 `given` Nelson、`family` Liu）和出版年份（`published` → `date-parts`，2023）。
 
 <a id="research-notes"></a>
 
 ### 3. 做两张能回查的笔记
 
-书目对了，还要看作者怎么做。先读摘要，再到原文找方法和结果。只有摘要时，把还不能确认的细节标为“待查”。
+读完摘要，再找方法和结果。只有摘要时，核对不了的先记“待查”。
 
-**Skill（技能）** 是助手能重复使用的一套步骤。试试维护者的 [AI Research Skills 与 Zotero Skills](../resources/mcp-skills-catalog.zh-Hans.md#13-研究工作流-skills学术--paper--文献)。装好后，助手才认得下面 `paper-summarize` 这类名称。没装也能做，照着贴提示词就好。文献已存进 Zotero，就用 `zotero-skills` 找出来。
+提示词适用于一般聊天工具。
 
-先确认授权和工具条款允许分享。未公开的资料只留在获准的环境。把允许分享的段落交给 `paper-summarize` 做单篇笔记，或在一般聊天工具中粘贴这段。
+**Skill（技能）** 让助手复用步骤。支持时可按 [技能目录](../resources/mcp-skills-catalog.zh-Hans.md#13-研究工作流-skills学术--paper--文献) 的说明安装或加载 `paper-summarize` 整理摘要。
+
+查本地文献需加载 `zotero-skills`，打开 Zotero 并允许本地访问。
+
+先看授权和工具条款，只粘贴能分享的段落。未公开的资料只留在获准的环境。
 
 ```text
 只读我提供的段落。
@@ -109,9 +113,9 @@ Liu 和 Gao 的论文
 
 打开 [Liu 等人的论文 §4.2](https://aclanthology.org/2023.findings-emnlp.467.pdf#page=7)，搜索 `51.5%`。作者在数“答对的题目”，还是“有充分证据的陈述”？
 
-**看的是每一句话有没有根据。** 一份回答中可能有十句话，每句都要分开查。
+**看的是每一句话有没有根据。** 一份回答可能有十句话，每句分开查。
 
-用 Google Antigravity 的 [Citation Checker](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/) 时，请把**草稿、书目和原文**一起交给它。只给书目，工具无法判断你用对了数字没有。
+用 Google Antigravity 的 [Citation Checker](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/) 时，把**草稿、书目和原文**一起交给它。只给书目，它无法判断你用对数字没有。
 
 <details markdown="1">
 <summary>选读：自己找文献、请助手核对草稿</summary>
@@ -154,26 +158,24 @@ AI 的说法有没有
 
 > Liu 等人（2023）请人逐句检查四个生成式搜索引擎的回答。平均有 51.5% 的陈述得到引用资料的完整支持。Gao 等人（2023）则用模型比对句子与引用段落。
 
-这个百分比只描述第一篇研究测试的四个系统。它无法说明今天的 AI 能答对几题。
+这个百分比只描述第一篇研究测试的四个系统，无法说明今天的 AI 能答对几题。
 
 <a id="想让-ai-帮你整理"></a>
 
 ### 接下来，你还想知道什么？
 
-两篇研究的做法不同，刚好能带出一个**研究问题**。下面是可以试的设计，还没有实验结果。
+两篇研究做法不同，刚好能带出一个**研究问题**。下面是可以试的设计，还没有实验结果。
 
-> 拿同样的 10 句话和相同的引用资料，让人和模型分开判断证据是否充分。有几句判断一致？哪些句子有分歧？
+> 拿同样的 10 句话和相同的引用资料，让人和模型分开判断证据是否充分。有几句判断一致？哪些有分歧？
 
 先查是否有人做过。需要协助时，用 `gap-to-topic` 整理还没解答的问题，再用 `research-design-helper` 设计比较方式。
 
 <a id="文献-rag--qa"></a><a id="-第一个练习核对一篇-paper-的三个答案"></a>
 ## 🛠 再练一次：核对一篇 paper 的三个答案
 
-想复习“51.5% 在算什么”，可以[回看两篇研究](#research-question)。这次换一篇论文。助手答了三题，你能替每个回答找到原文吗？
+想知道“51.5% 在算什么”，可以[回看两篇研究](#research-question)。用浏览器打开 [Attention Is All You Need](https://arxiv.org/abs/1706.03762)，点开 PDF，找到实验结果。
 
-上传前先确认**许可或版权**与**工具条款**都允许。论文公开可读，不代表可以交给另一个服务。
-
-这次用 [Attention Is All You Need](https://arxiv.org/abs/1706.03762)。把论文加到工具后，粘贴这段。
+想请助手一起读？从下表选一个论文问答工具。论文公开可读，不代表可以交给另一个服务。先确认**许可或版权**和**工具条款**都允许，再把论文加到你选的工具里，粘贴这段。
 
 ```text
 只根据这篇论文回答。
@@ -183,11 +185,10 @@ AI 的说法有没有
 
 1. 作者想解决什么问题？
 2. 方法有哪些主要部分？
-3. 哪些实验支持结果？
-   作者提到哪些限制？
+3. 各项实验的结果如何？
 ```
 
-点开引用，对照数字、数据集和适用范围。第三题要分开查。实验结果在哪里？作者真的提过助手列出的限制吗？原文没说的部分，标为**未支持**。
+点开引用，核对数字、数据集和适用范围。再问“作者提到哪些限制？请附原句。”逐条对照论文，没依据的标为**未支持**。
 
 <a id="层级建议"></a>
 ## 📚 先选一个入口
@@ -231,12 +232,12 @@ AI 的说法有没有
 
 上传文件前，建议先读前两份。
 
-1. [Gemini Notebook citation 说明](https://support.google.com/gemininotebook/answer/16179559)：点 citation 回到原文并读完整上下文。
-2. [Gemini Notebook 隐私与使用条款](https://support.google.com/gemininotebook/answer/17004255)：上传前了解数据怎样被处理。
+1. [Gemini Notebook citation 说明](https://support.google.com/gemininotebook/answer/16179559)：点引用回原文读上下文。
+2. [Gemini Notebook 隐私与使用条款](https://support.google.com/gemininotebook/answer/17004255)：上传前了解数据用途。
 3. [Zotero 快速入门](https://www.zotero.org/support/quick_start_guide)：整理作者、年份、PDF 和笔记。
-4. [PaperQA2 README](https://github.com/Future-House/paper-qa)：了解文献 RAG 如何把回答连回文献。
-5. [DVC 常用流程](https://doc.dvc.org/command-reference)：用 Git 管理数据版本和可重跑 pipeline。
-6. [Zenodo 快速入门](https://help.zenodo.org/docs/get-started/quickstart/)：将可公开的数据、代码或材料保存成可引用版本。
+4. [PaperQA2 README](https://github.com/Future-House/paper-qa)：看文献 RAG 如何连回原文。
+5. [DVC 常用流程](https://doc.dvc.org/command-reference)：配合 Git 跟踪数据版本、重跑流程。
+6. [Zenodo 快速入门](https://help.zenodo.org/docs/get-started/quickstart/)：让公开数据和代码有可引用的版本。
 
 <a id="精选-projects"></a><a id="大纲与写作"></a><a id="文献管理集成"></a>
 ## ⭐ 精选研究工具与项目
@@ -309,7 +310,7 @@ AI 的说法有没有
 
 **下一站，挑一个。**
 
-- 每周都有新论文：把核对步骤[做成 Skill](./for-everyday-users.zh-Hans.md#make-a-skill)。
+- 每周都有新论文：把核对步骤[做成 Skill](../tracks/personal/A3-save-the-method.zh-Hans.md)。
 - 文献太多：走路线 C，从 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 学到 [C2](../stages/06-memory-rag.zh-Hans.md)。
 - 想知道答对几题：看 [C4 的评测](../stages/07-multi-agent-production.zh-Hans.md)。
 - 想接书目软件：先问[五个问题](../stages/05-claude-code-ecosystem.zh-Hans.md#before-you-connect)，再查 [MCP／Skills 目录](../resources/mcp-skills-catalog.zh-Hans.md)。

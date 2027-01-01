@@ -19,9 +19,14 @@ const FONT = { "zh-TW": "Noto Sans CJK TC", en: "Noto Sans CJK TC", "zh-Hans": "
 const W = 1045, H = 588, SCALE = 1.6;
 // Same colours as the learning map on the home page.
 const T = {
+  indigo: { line: "#6286a5", ink: "#315774", paper: "#eef4f8" },
+  sage: { line: "#5c907f", ink: "#2a6255", paper: "#eaf3ea" },
+  honey: { line: "#c58e50", ink: "#8b5524", paper: "#fff2dd" },
+  plum: { line: "#8e82ad", ink: "#564978", paper: "#f3eff9" },
+  rose: { line: "#c77d70", ink: "#963f36", paper: "#fbede7" },
   blue: { line: "#0668ff", ink: "#07559e", paper: "#f3f8ff" }, green: { line: "#00965a", ink: "#00693f", paper: "#f0faf5" },
   orange: { line: "#ff8500", ink: "#984605", paper: "#fff8ef" }, purple: { line: "#5820bd", ink: "#4216a8", paper: "#f8f6ff" },
-  red: { line: "#e5264b", ink: "#a8132f", paper: "#fff5f6" }, grey: { line: "#626b79", ink: "#33435c", paper: "#f7f9fc" },
+  red: { line: "#e5264b", ink: "#a8132f", paper: "#fff5f6" }, teal: { line: "#0097a7", ink: "#00626e", paper: "#effafb" }, grey: { line: "#626b79", ink: "#33435c", paper: "#f7f9fc" },
 };
 const NAVY = "#0b1138", TEXT = "#33435c";
 const course = {};
@@ -81,23 +86,183 @@ const lanes = (b, [who, art, tone], [who2, art2, tone2]) => {
   b.icon(art2, 88, LOW + 2, 96); b.label(88, LOW + 56, 122, who2, "", tone2, { size: /^[\w ]{8,}$/.test(who2) ? 23 : 25 });
 };
 
+// A warm background and muted accents for the four pictures in the expense tool workshop.
+const paper = b => b.back.push('<rect width="100%" height="100%" fill="#fffcf5"/>');
+
+// The stops of one track on a single line, with one sentence about all of them underneath.
+function stations(b, t, icons) {
+  paper(b);
+  const tones = ["indigo", "sage", "honey", "plum", "rose", "indigo"], step = 853 / (icons.length - 1);
+  t.steps.forEach(([n, label, note], i) => {
+    const x = 96 + step * i, tone = tones[i];
+    if (i) b.line(`M${x - step + 57.6} 232h${step - 126.6}`, tone, { width: 3 });
+    b.station(x, 232, icons[i], tone, { size: 104 });
+    b.pill(x, 180, n, tone, { w: /^[ABC]\d/.test(n) ? 46 : /C/.test(n) ? 74 : 60 });
+    b.label(x, 298, Math.min(step - 4.6, 184), label, note, tone, { size: 23.5, small: 19.5 });
+  });
+  b.lane(34, 428, 977, 128, "sage");
+  b.icon("check", 92, 492, 70);
+  b.text(142, 446, 800, t.checkTitle, { align: "left", size: 25, weight: 700, color: T.sage.ink });
+  b.text(142, 488, 850, t.checks, { align: "left", size: 21.5 });
+}
+
 const layouts = {
-  // What the assistant does on top, what you decide below.
-  "dinner-workflow": (b, t) => {
-    const x = [230, 410, 612, 762, 936], s = BOXED / 2, stop = 511;
-    lanes(b, [t.helper, "robot", "blue"], [t.you, "you", "orange"]);
-    b.line(`M${x[0] + s} ${UP}H${x[1] - s - 11}`, "blue"); b.line(`M${x[1] + s} ${UP}H${x[2] - s - 11}`, "blue");
-    b.line(`M${stop} ${UP + 3}V${LOW - 58}`, "orange", { dash: true });
-    b.line(`M${x[2] + s} ${UP}H${x[3] - 18}Q${x[3]} ${UP} ${x[3]} ${UP + 18}V${LOW - s - 24}`, "orange");
-    const mid = (x[3] + x[4]) / 2;
-    b.line(`M${x[3] + s} ${LOW}H${x[4] - 52}`, "orange", { dash: true });
-    b.line(`M${x[3] + s} ${LOW - 22}H${mid - 16}Q${mid} ${LOW - 22} ${mid} ${LOW - 38}V${UP + 18}Q${mid} ${UP} ${mid + 18} ${UP}H${x[4] - s - 11}`, "blue");
-    ["ask", "calendar", "envelope"].forEach((a, i) => { b.station(x[i], UP, a, "blue", { n: i + 1 }); b.label(x[i], UP + 53, 186, t.steps[i][0], t.steps[i][1], "blue"); });
-    b.station(x[3], LOW, "check", "orange", { n: 4 }); b.label(x[3], LOW + 53, 190, t.steps[3][0], t.steps[3][1], "orange");
-    b.station(x[4], UP, "bell", "blue", { n: 5 }); b.label(x[4], UP + 53, 166, t.steps[4][0], t.steps[4][1], "blue");
-    b.icon("stop", stop, LOW, 78); b.text(stop, LOW + 52, 240, t.stops[2], { size: 22, weight: 700, color: T.orange.ink });
-    b.icon("stop", x[4], LOW, 78); b.text(x[4], LOW + 52, 156, t.stops[4], { size: 22, weight: 700, color: T.orange.ink });
+  // One dinner planner all the way. Each stop hands the assistant a little more; the check under it grows too.
+  "dinner-roadmap": (b, t) => stations(b, t, ["edit", "rules", "integrate", "branches", "workflow", "package"]),
+  // One trip helper all the way. Each stop fixes the trouble the last one left.
+  "trip-roadmap": (b, t) => stations(b, t, ["weather", "magnifier", "workflow", "check", "package"]),
+  // One weekly list all the way. Each stop leaves you with one thing less to do.
+  "week-roadmap": (b, t) => stations(b, t, ["envelope", "calendar", "reading", "timer"]),
+  // What you pasted on top. Below, what the assistant would need and never saw.
+  "week-unseen": (b, t) => {
+    paper(b);
+    lanes(b, [t.seen, "robot", "sage"], [t.unseen, "ask", "rose"]);
+    ["tooth", "teacher-person", "bolt", "pot", "milk"].forEach((a, i) => { const x = 238 + 174 * i; b.station(x, UP, a, "sage"); b.label(x, UP + 53, 172, ...t.messages[i], "sage", { size: 24, small: 20 }); });
+    ["calendar", "you", "timer"].forEach((a, i) => { const x = 286 + 298 * i; b.station(x, LOW, a, "rose", { dash: true }); b.label(x, LOW + 53, 280, ...t.missing[i], "rose", { size: 24, small: 20 }); });
   },
+  // The dentist's two times on the calendar: one leaves an unknown gap, one lands on a meeting.
+  "week-calendar": (b, t) => {
+    paper(b);
+    const at = hour => 172 + (hour - 9) * 102, rows = [LANE.top, LANE.low];
+    rows.forEach((top, r) => {
+      const tone = ["honey", "indigo"][r];
+      b.lane(26, top, 993, LANE.h, tone);
+      b.icon("calendar", 88, top + 78, 84); b.label(88, top + 128, 122, ...t.days[r], tone, { size: 27, small: 21 });
+      for (const hour of [9, 10, 11, 12, 13, 14, 15, 16, 17]) {
+        b.line(`M${at(hour)} ${top + 37}V${top + 45}`, tone, { head: false, width: 2 });
+        b.text(at(hour), top + 12, 60, `${hour}:00`, { size: 18.5, color: T.grey.line });
+      }
+    });
+    const event = (from, to, y, h, art, tone, words, dash = false) => {
+      const x = at(from) + 3, w = at(to) - at(from) - 6;
+      b.plain(x, y, w, h, tone, { dash, r: 14 });
+      if (art) b.icon(art, x + w / 2, y + 42, 58);
+      b.label(x + w / 2, y + (art ? 76 : 8), w - 8, words[0], words[1], tone, { size: 21.5, small: 18.5 });
+    };
+    const [thu, fri] = rows;
+    event(15, 16, thu + 52, 140, "tooth", "honey", [t.tooth, "15:00"], true);
+    event(16, 17, thu + 52, 140, "you", "indigo", [t.pick, "16:00"]);
+    b.card(at(9) + 10, thu + 58, 574, 128, "ask", "honey", ...t.ask, { art: 76, big: 26, small: 21 });
+    event(10, 11.5, fri + 48, 74, "", "indigo", t.brief);
+    event(10, 11, fri + 130, 74, "", "rose", [t.tooth, "10:00"]);
+    b.station(at(12) - 8, fri + 126, "fail", "rose", { size: 66 });
+    b.beside(at(12) + 36, fri + 126, 142, ...t.clash, "rose", { size: 25, small: 20 });
+    b.plain(at(14) + 3, fri + 52, at(17) - at(14) - 6, 148, "sage", { dash: true, r: 14 });
+    b.label(at(15.5), fri + 72, 288, ...t.free, "sage", { size: 25, small: 21 });
+  },
+  // What a Skill holds, and what you still bring each week.
+  "week-skill": (b, t) => {
+    paper(b);
+    [[t.keep, t.left, "sage", ["sheet", "magnifier", "edit"]], [t.give, t.right, "honey", ["timer", "envelope", "calendar"]]].forEach(([[head, tag], items, tone, art], i) => {
+      const x = 26 + 507 * i;
+      b.lane(x, 124, 486, 336, tone, 24);
+      b.text(x + 26, 138, 300, head, { size: 27, align: "left", weight: 700, color: T[tone].ink });
+      b.pill(x + 398, 157, tag, tone, { w: 132, h: 34, size: 20 });
+      items.forEach(([name, note], n) => b.card(x + 16, 184 + 90 * n, 454, 80, art[n], tone, name, note, { art: 58, big: 24, small: 20 }));
+    });
+    b.lane(26, 474, 993, 92, "indigo", 24);
+    b.icon("package", 84, 520, 66);
+    b.text(138, 484, 850, t.sum[0], { size: 25, align: "left", weight: 700, color: T.indigo.ink });
+    b.text(138, 522, 850, t.sum[1], { size: 21, align: "left" });
+  },
+  // Sunday night: five steps on its own clock, then your yes or no.
+  "week-sunday": (b, t) => {
+    paper(b);
+    const y = 248, s = 46, x = [116, 288, 460, 632, 804], end = 945;
+    b.lane(26, 124, 993, 306, "indigo", 24);
+    for (const i of [0, 1, 2, 3]) b.line(`M${x[i] + s} ${y}H${x[i + 1] - s - 11}`, "indigo");
+    ["timer", "calendar", "envelope", "edit", "you"].forEach((a, i) => {
+      const tone = i === 2 || i === 4 ? "honey" : "indigo";
+      b.station(x[i], y, a, tone, { size: 92 }); b.label(x[i], y + 54, 166, ...t.steps[i], tone, { size: 24, small: 20 });
+    });
+    for (const [to, turn, tone, a, words] of [[180, -10, "sage", "launch", t.yes], [320, 10, "rose", "edit", t.no]]) {
+      b.line(`M${x[4] + s} ${y}H868Q876 ${y} 876 ${y + turn}V${to - turn}Q876 ${to} 884 ${to}H${end - 45}`, tone);
+      b.station(end, to, a, tone, { size: 66 }); b.label(end, to + 36, 144, ...words, tone, { size: 22, small: 18.5 });
+    }
+    b.lane(26, 446, 993, 120, "rose", 24);
+    b.icon("shield", 90, 506, 80);
+    b.text(156, 462, 840, t.guard[0], { size: 25, align: "left", weight: 700, color: T.rose.ink });
+    b.text(156, 504, 846, t.guard[1], { size: 21, align: "left" });
+  },
+  "trip-plan-flow": (b, t) => {
+    // Five stops with one step that repeats, then what the graph calls each part.
+    paper(b);
+    const y = 256, s = 48, x = [112, 306, 500, 694], end = 842;
+    b.lane(26, 134, 993, 260, "indigo", 24);
+    for (const i of [0, 1, 2]) b.line(`M${x[i] + s} ${y}H${x[i + 1] - s - 11}`, "indigo");
+    b.line(`M${x[1] + 24} ${y - s - 1}V194Q${x[1] + 24} 182 ${x[1] + 12} 182H${x[1] - 12}Q${x[1] - 24} 182 ${x[1] - 24} 194V${y - s - 11}`, "honey");
+    b.text(x[1], 146, 200, t.again, { size: 20.5, weight: 700, color: T.honey.ink });
+    ["rules", "magnifier", "edit", "you"].forEach((a, i) => { const tone = i === 3 ? "honey" : "indigo"; b.station(x[i], y, a, tone, { size: 96, art: i === 3 ? .84 : .76 }); b.label(x[i], y + 54, 200, t.steps[i][0], t.steps[i][1], tone, { size: 24, small: 20 }); });
+    for (const [to, turn, tone, a, words] of [[202, -12, "sage", "launch", t.yes], [330, 12, "rose", "stop", t.no]]) {
+      b.line(`M${x[3] + s} ${y}H757Q767 ${y} 767 ${y + turn}V${to - turn}Q767 ${to} 777 ${to}H${end - 47}`, tone);
+      b.station(end, to, a, tone, { size: 72 }); b.beside(end + 46, to, 132, words[0], words[1], tone, { size: 24, small: 20 });
+    }
+    t.parts.forEach(([head, en, note], i) => b.card(26 + i * 335, 412, 323, 154, ["package", "branches", "memory"][i], ["sage", "honey", "plum"][i], head, note, { art: 76, big: 25, small: 20.5, en }));
+  },
+  "trip-send-once": (b, t) => {
+    // The same power cut twice: without a number the friend gets two messages, with one only one.
+    paper(b);
+    t.rows.forEach(([name, steps, result], r) => {
+      const top = 132 + r * 222, y = top + 92, tone = ["rose", "sage"][r], x = [134, 372, 610, 872];
+      b.lane(26, top, 993, 206, tone, 24);
+      b.pill(134, top + 24, name, tone, { w: t.pill, h: 32, size: 20 });
+      for (const i of [0, 1, 2]) b.line(`M${x[i] + 41} ${y}H${x[i + 1] - 52}`, tone);
+      steps.forEach(([head, note], i) => { b.station(x[i], y, [["envelope", "bolt", "envelope"], ["tag", "bolt", "magnifier"]][r][i], tone, { size: 82, art: .78 }); b.label(x[i], y + 42, 226, head, note, tone, { size: 23, small: 20 }); });
+      b.station(x[3], y, ["fail", "check"][r], tone, { size: 82, art: .8 }); b.label(x[3], y + 42, 260, result[0], result[1], tone, { size: 24, small: 20 });
+    });
+  },
+
+  "dinner-tools": (b, t) => {
+    // Two kinds of tools on top, four ways to connect them below, easiest first.
+    paper(b);
+    t.kinds.forEach(([name, what, examples], i) => {
+      const x = 36 + 495 * i, tone = ["indigo", "rose"][i];
+      b.lane(x, 134, 478, 176, tone, 24);
+      b.icon(["sheet", "tools"][i], x + 74, 222, 104);
+      b.text(x + 146, 156, 320, name, { size: 29, align: "left", weight: 700, color: T[tone].ink });
+      b.text(x + 146, 204, 320, what, { size: 22.5, align: "left", weight: 700 });
+      b.text(x + 146, 242, 322, examples, { size: 20.5, align: "left" });
+    });
+    b.text(40, 330, 960, t.waysTitle, { size: 25, align: "left", weight: 700, color: T.sage.ink });
+    t.ways.forEach(([name, note], i) => {
+      const x = 36 + 249 * i, tone = ["sage", "sage", "honey", "plum"][i];
+      if (i) b.line(`M${x - 23} 474h9`, "sage", { width: 3 });
+      b.plain(x, 378, 226, 186, tone);
+      b.icon(["package", "integrate", "bolt", "gear"][i], x + 113, 424, 66);
+      b.label(x + 113, 462, 210, name, note, tone, { size: 24, small: 20 });
+    });
+  },
+
+  // The assistant's three steps on top, your two decisions below.
+  "dinner-flow": (b, t) => {
+    const x = [250, 480, 730], s = BOXED / 2;
+    lanes(b, [t.helper, "robot", "blue"], [t.you, "you", "orange"]);
+    [0, 1].forEach(i => b.line(`M${x[i] + s} ${UP}H${x[i + 1] - s - 11}`, "blue"));
+    ["sheet", "calendar", "envelope"].forEach((a, i) => { b.station(x[i], UP, a, "blue", { n: i + 1 }); b.label(x[i], UP + 53, 210, ...t.steps[i], "blue"); });
+    b.line(`M${x[1] + s + 47} ${UP + 3}V${LOW - s - 14}`, "orange", { dash: true });
+    b.station(x[1] + s + 47, LOW, "scales", "orange", { dash: true }); b.label(x[1] + s + 47, LOW + 53, 220, ...t.stops, "orange");
+    b.icon("stop", x[0] + 45, LOW, 82); b.label(x[0] + 45, LOW + 53, 240, ...t.none, "orange");
+    b.line(`M${x[1] + s + 22} ${UP + 3}V352H${x[0] + 45}V${LOW - 53}`, "orange", { dash: true });
+    b.line(`M${x[2] + s} ${UP}H${898 - 18}Q898 ${UP} 898 ${UP + 18}V${LOW - s - 24}`, "orange");
+    b.station(898, LOW, "check", "orange", { n: 4 }); b.label(898, LOW + 53, 200, ...t.steps[3], "orange");
+  },
+
+  "dinner-harness": (b, t) => {
+    paper(b);
+    b.lane(36, 134, 973, 358, "sage", 28);
+    b.station(176, 270, "robot", "indigo", { size: 150, art: .84 });
+    b.label(176, 356, 236, t.model, t.modelNote, "indigo", { size: 28, small: 21 });
+    t.parts.forEach(([name, from, note], i) => {
+      const x = 330 + (i % 2) * 336, y = 158 + Math.floor(i / 2) * 160, tone = ["sage", "honey", "plum", "rose"][i];
+      b.plain(x, y, 320, 146, tone);
+      b.icon(["rules", "integrate", "branches", "key"][i], x + 52, y + 73, 74);
+      b.text(x + 100, y + 20, 212, name, { size: 24.5, align: "left", weight: 700, color: T[tone].ink });
+      b.text(x + 100, y + 56, 212, from, { size: 19, align: "left", weight: 700 });
+      b.text(x + 100, y + 84, 214, note, { size: 20.5, align: "left" });
+    });
+    b.text(W / 2, 516, 980, t.next, { size: 23.5, weight: 700, color: T.rose.ink });
+  },
+
   // The model asks on top; your program works below.
   "tool-use-loop": (b, t) => {
     const x = [232, 446, 596, 766, 936], s = BOXED / 2, stop = 386;
@@ -134,7 +299,7 @@ const layouts = {
     b.icon("robot", cx, cy - 22, 104); b.text(cx, cy + 34, 150, t.hub, { size: 23.5, weight: 700, color: NAVY });
   },
   // The dashed frame is the boundary; you stand outside it.
-  "guarded-loop": (b, t) => {
+  "dinner-loop": (b, t) => {
     const y = 322, s = 52, low = 512;
     b.back.push(`<rect x="26" y="138" width="664" height="434" rx="24" fill="${T.grey.paper}" stroke="${T.grey.line}" stroke-width="3" stroke-dasharray="11 8"/>`);
     b.pill(74, 138, 1, "grey"); b.icon("key", 76, 186, 54);
@@ -152,41 +317,6 @@ const layouts = {
     b.station(786, y, "you", "green", { size: 92, art: .84 }); b.station(786, low, "stop", "orange", { size: 92 });
     for (const [at, head, note, tone] of [[y, t.pass, t.passNote, "green"], [low, t.full, t.fullNote, "orange"]])
       b.words.push(`<div style="left:844px;top:${at - 44}px;width:178px;height:88px;display:flex;flex-direction:column;justify-content:center"><b style="font-size:25px;line-height:1.3;color:${T[tone].ink}">${head}</b><span style="font-size:20.5px;line-height:1.32;margin-top:2px">${note}</span></div>`);
-  },
-  // Two questions, four boxes. Start in the top left corner.
-  "agent-framework-choice-map": (b, t) => {
-    const w = 424, h = 172, x = [122, 595], y = [174, 388], tones = ["green", "blue", "orange", "purple"];
-    ["terminal", "robot"].forEach((art, i) => { b.icon(art, x[i] + t.headAt[i], 137, 40); b.text(x[i] + t.headAt[i] + 31, 121, 330, t.cols[i], { size: 24, weight: 700, color: NAVY, align: "left" }); });
-    t.rows.forEach((row, i) => b.words.push(`<div style="left:18px;top:${y[i]}px;width:96px;height:${h}px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;line-height:1.3;font-weight:700;color:${NAVY}">${row}</div>`));
-    t.cells.forEach(([name, note], i) => {
-      const cx = x[i % 2], cy = y[i >> 1], mid = cy + h / 2;
-      b.back.push(`<rect data-box x="${cx}" y="${cy}" width="${w}" height="${h}" rx="22" fill="${T[tones[i]].paper}" stroke="${T[tones[i]].line}" stroke-width="${i ? 2.6 : 4}"/>`);
-      b.words.push(`<div style="left:${cx + 194}px;top:${cy + 8}px;width:${w - 200}px;height:${h - 16}px;display:flex;flex-direction:column;justify-content:center"><b style="font-size:${t.nameSize}px;line-height:1.3;color:${T[tones[i]].ink}">${name}</b><span style="font-size:20.5px;line-height:1.36;margin-top:4px">${note}</span></div>`);
-      const small = (from, to) => b.line(`M${from} ${mid}H${to}`, tones[i], { width: 3 });
-      if (i === 0) { b.icon("magnifier", cx + 48, mid, 64); small(cx + 86, cx + 104); b.icon("edit", cx + 144, mid, 64); }
-      if (i === 1) b.icon("robot", cx + 94, mid, 118);
-      if (i === 2) ["student", "teacher-person", "you"].forEach((art, k) => { b.icon(art, cx + 36 + k * 64, mid, 46); if (k) small(cx + k * 64 - 4, cx + k * 64); });
-      if (i === 3) b.icon("team", cx + 94, mid, 136);
-    });
-    b.pill(x[0] + 30 + t.startWidth / 2, y[0], t.start, "green", { w: t.startWidth, h: 34, size: 21 });
-    for (const row of y) b.line(`M${x[0] + w + 2} ${row + h / 2}H${x[1] - 11}`, "grey");
-    for (const col of x) b.line(`M${col + w / 2} ${y[0] + h + 2}V${y[1] - 11}`, "grey");
-  },
-  // Three rows of cards, then how one case grows into a checked set.
-  "eval-case-anatomy": (b, t) => {
-    const art = [["prompt", "setup"], ["goal", "forbidden", "reading"], ["scales", "tag"]], tones = ["blue", "green", "orange"];
-    t.groups.forEach(([name, items], g) => {
-      const y = 122 + g * 119, w = (1009 - 158 - (items.length - 1) * 10) / items.length;
-      b.lane(26, y, 993, 111, tones[g], 20);
-      b.words.push(`<div style="left:34px;top:${y}px;width:118px;height:111px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;line-height:1.3;font-weight:700;color:${T[tones[g]].ink}">${name}</div>`);
-      items.forEach(([head, en, note], k) => b.card(158 + k * (w + 10), y + 9, w, 93, art[g][k], tones[g], head, note, { art: items.length > 2 ? 56 : 62, big: en ? 23 : 21.5, small: 19.5, en }));
-    });
-    b.back.push(`<rect x="26" y="486" width="993" height="88" rx="18" fill="#fff" stroke="#cdd3dd" stroke-width="1.8"/>`);
-    [["rules", t.case], ["knowledge-worker", t.suite], ["check", t.set]].forEach(([a, [head, en]], i) => {
-      const x = 60 + i * 332; b.icon(a, x + 30, 530, 58);
-      b.words.push(`<div style="left:${x + 70}px;top:490px;width:196px;height:80px;display:flex;flex-direction:column;justify-content:center"><b style="font-size:23px;line-height:1.3;color:${NAVY}">${head}</b>${en ? `<span style="font-size:18.5px;line-height:1.3">${en}</span>` : ""}</div>`);
-      if (i) b.line(`M${x - 58} 530H${x - 18}`, "grey");
-    });
   },
   // The line keeps coming back to the teacher.
   "teacher-ai-review-loop": (b, t) => {
@@ -269,20 +399,6 @@ const layouts = {
     b.icon("stop", stop, LOW, 72); b.text(stop, LOW + 52, 136, t.no, { size: 21.5, weight: 700, color: T.orange.ink });
     x.forEach((at, i) => { b.station(at, y[i], art[i], tones[i], { n: i + 1 }); b.label(at, y[i] + 53, 188, t.steps[i][0], t.steps[i][1], tones[i]); });
   },
-  // A mistake you can repeat comes first. Each column starts from what you see.
-  "advanced-agentic-decision-map": (b, t) => {
-    const w = 239, x = [0, 1, 2, 3].map(i => 26 + i * 251.3), tones = ["blue", "orange", "green", "purple"], art = ["compare", "bolt", "shield", "gear"], y = 254;
-    const left = 522 - t.startWidth / 2; b.plain(left, 120, t.startWidth, 62, "red", { fill: T.red.paper }); b.icon("fail", left + 42, 151, 50); b.beside(left + 78, 151, t.startWidth - 84, t.start, "", "red", { size: 25, h: 56 });
-    b.line("M522 183V198", "grey", { head: false });
-    x.forEach((at, i) => {
-      const c = at + w / 2, side = c < 522 ? 14 : -14;
-      b.line(`M522 198H${c + side}Q${c} 198 ${c} 210V${y - 30}`, tones[i]);
-      b.lane(at, y, w, 244, tones[i], 20); b.pill(c, y, t.cards[i][0], tones[i], { w: 212, h: 38, size: t.pillSize });
-      b.icon(art[i], c, y + 82, 100); b.label(c, y + 140, w - 8, t.cards[i][1], "", tones[i], { size: 26 });
-      b.text(c, y + 180, w - 10, t.cards[i][2], { size: 18.5, color: T.grey.line, lh: 1.3 });
-    });
-    b.plain(26, 512, 993, 62, "grey", { fill: T.grey.paper, dash: true, width: 2.2 }); b.icon("reading", 74, 543, 48); b.beside(112, 543, 880, t.more, "", "grey", { size: 22, h: 54 });
-  },
   // Change one thing, take the same test again, then choose one of three.
   "model-harness-fit": (b, t) => {
     const x = [190, 522, 854], art = ["gear", "tools", "check"], y = 188, s = 45, w = 321, cx = [26, 362, 698], tones = ["green", "orange", "purple"], pic = ["shield", "edit", "trash"];
@@ -293,34 +409,6 @@ const layouts = {
     b.pill(522, 334, t.look, "grey", { w: t.lookWidth, h: 36, size: 22 });
     t.cards.forEach(([head, en, note], i) => { b.plain(cx[i], 386, w, 104, tones[i], { fill: T[tones[i]].paper }); b.icon(pic[i], cx[i] + 56, 438, 74); b.beside(cx[i] + 104, 438, w - 110, `${head}${en ? `<span style="font-size:18.5px;font-weight:400;color:${T.grey.line};margin-left:9px">${en}</span>` : ""}`, note, tones[i]); });
     b.plain(26, 502, 993, 72, "grey", { fill: T.grey.paper, dash: true }); b.icon("key", 78, 538, 54); b.beside(120, 538, 890, `${t.keep}<span style="font-weight:400;font-size:21.5px;color:${TEXT};margin-left:14px">${t.keepNote}</span>`, "", "grey", { size: 23, h: 60 });
-  },
-  // Harness is the frame, Loop the way back, Graph the fork, Eval the lane below.
-  "agent-production-relationship": (b, t) => {
-    const y = 286, s = 46, x = [122, 346, 570], up = 238, low = 346, end = 824, fork = 634;
-    b.back.push(`<rect x="26" y="138" width="993" height="282" rx="24" fill="${T.blue.paper}" stroke="${T.blue.line}" stroke-width="3" stroke-dasharray="11 8"/>`);
-    b.icon("key", 70, 172, 42); b.text(98, 154, 560, `<b style="color:${T.blue.ink};font-size:24px;margin-right:12px">${t.harness}</b>${t.harnessNote}`, { size: 20.5, align: "left" });
-    b.line(`M${x[1]} ${y - s - 1}V222Q${x[1]} 208 ${x[1] - 14} 208H${x[0] + 14}Q${x[0]} 208 ${x[0]} 222V${y - s - 11}`, "orange");
-    b.pill((x[0] + x[1]) / 2, 208, t.loop, "orange", { w: 132, h: 32, size: 20 }); b.text((x[0] + x[1]) / 2, 230, 130, t.loopNote, { size: 20, color: T.orange.ink, weight: 700, lh: 1.26 });
-    b.line(`M${x[0] + s} ${y + 14}H${x[1] - s - 11}`, "blue"); b.line(`M${x[1] + s} ${y}H${x[2] - s - 11}`, "blue");
-    ["magnifier", "robot", "you"].forEach((a, i) => { b.station(x[i], y, a, i === 2 ? "orange" : "blue", { size: 92, art: i ? .84 : .8 }); b.label(x[i], y + 52, 212, t.steps[i][0], t.steps[i][1], i === 2 ? "orange" : "blue", { size: 24, small: 20 }); });
-    for (const [to, turn, tone] of [[up, -14, "green"], [low, 14, "red"]]) b.line(`M${x[2] + s} ${y}H${fork - 8}Q${fork} ${y} ${fork} ${y + turn}V${to - turn}Q${fork} ${to} ${fork + 14} ${to}H${end - 49}`, tone);
-    b.pill(716, 176, t.graph, "green", { w: 188, h: 32, size: 20 });
-    b.text(712, up - 34, 110, t.yes, { size: 20.5, weight: 700, color: T.green.ink }); b.text(713, low - 34, 134, t.no, { size: 20.5, weight: 700, color: T.red.ink });
-    b.station(end, up, "launch", "green", { size: 76 }); b.beside(end + 48, up, 142, t.send[0], t.send[1], "green", { size: 24, small: 20 });
-    b.station(end, low, "stop", "red", { size: 76 }); b.beside(end + 48, low, 142, t.halt[0], t.halt[1], "red", { size: 24, small: 20 });
-    b.lane(26, 434, 993, 140, "green"); b.icon("scales", 97, 478, 70); b.label(97, 511, 136, t.grader[0], "", "green", { size: 23 }); b.text(97, 543, 138, t.grader[1], { size: 18, lh: 1.2 });
-    t.checks.forEach(([head, en, note], i) => b.card(172 + i * 421, 450, 409, 108, ["package", "compare"][i], "green", head, note, { art: 70, big: 24, small: 21, en }));
-  },
-  // Three questions first, three familiar names after.
-  "agent-tool-axes": (b, t) => {
-    const w = 321, x = [26, 362, 698], tones = ["blue", "green", "orange"], art = ["idcard", "interface", "cloud"], small = ["edit", "integrate", "model"];
-    t.axes.forEach(([ask, name, en, list], i) => {
-      const c = x[i] + w / 2; b.lane(x[i], 134, w, 268, tones[i], 22); b.pill(c, 134, i + 1, tones[i]);
-      b.icon(art[i], c, 204, 96); b.label(c, 254, w - 14, ask, "", tones[i], { size: 27 }); b.text(c, 292, w - 14, `${name}${en ? `<span style="font-size:18.5px;color:${T.grey.line};margin-left:9px">${en}</span>` : ""}`, { size: 20.5 });
-      b.text(c, 330, w - 14, list, { size: 21, weight: 700, lh: 1.42 });
-    });
-    b.text(40, 416, 900, t.examples, { size: 23, weight: 700, color: NAVY, align: "left" });
-    t.cards.forEach(([head, note], i) => b.card(x[i], 458, w, 112, small[i], "grey", head, note, { art: 72, big: 24, small: 20.5 }));
   },
   // Your computer on top, the website below. Push carries the work across.
   "github-change-flow": (b, t) => {
@@ -372,7 +460,7 @@ const layouts = {
   },
   // Looked up each time on top, kept for next time below.
   "rag-memory-map": (b, t) => {
-    const y = 212, s = 38, spots = k => [0, 1, 2, 3].map(i => 26 + k * 503 + 62 + i * 122), art = [["reading", "chunks", "vector", "database"], ["ask", "magnifier", "podium", "cite"]], tones = ["blue", "green"];
+    const y = 212, s = 38, spots = k => [0, 1, 2, 3].map(i => 26 + k * 503 + 62 + i * 122), art = [["reading", "chunks", "vector", "database"], ["ask", "magnifier", "answer", "cite"]], tones = ["blue", "green"];
     t.top.forEach(([head, steps], k) => {
       b.lane(26 + k * 503, 122, 490, 212, tones[k]); b.text(26 + k * 503 + 18, 128, 462, head, { size: 23, weight: 700, color: T[tones[k]].ink, align: "left" });
       spots(k).forEach((at, i, all) => { if (i) b.line(`M${all[i - 1] + s} ${y}H${at - s - 11}`, tones[k], { width: 3.2 }); b.station(at, y, art[k][i], tones[k], { size: 76 }); b.label(at, y + 43, 121, steps[i][0], "", tones[k], { size: 21.5 }); b.text(at, y + 73, 121, steps[i][1], { size: 18, color: T.grey.line, lh: 1.25 }); });
@@ -386,7 +474,7 @@ const layouts = {
     const x = [234, 407, 580, 753, 922], s = 41, top = 184, low = 428, tones = ["blue", "green"];
     b.lane(26, 122, 993, 206, "blue"); b.lane(26, 366, 993, 208, "green");
     b.icon("knowledge-worker", 90, 190, 84); b.label(90, 236, 122, t.who[0], "", "blue", { size: 23 }); b.icon("ask", 90, 434, 84); b.label(90, 480, 122, t.who[1], "", "green", { size: 23 });
-    const art = [["reading", "chunks", "tag", "vector", "database"], ["prompt", "magnifier", "podium", "answer", "cite"]], dashed = [[2], [0, 2]];
+    const art = [["reading", "chunks", "tag", "vector", "database"], ["prompt", "magnifier", "podium", "answer", "cite"]], dashed = [[], [0, 2]];
     [top, low].forEach((y, k) => x.forEach((at, i) => {
       b.line(i ? `M${x[i - 1] + s} ${y}H${at - s - 11}` : `M140 ${y}H${at - s - 11}`, tones[k]);
       b.station(at, y, art[k][i], tones[k], { size: 82, dash: dashed[k].includes(i) });
@@ -395,16 +483,16 @@ const layouts = {
     b.line(`M${x[4] + s} ${top}H995Q1009 ${top} 1009 ${top + 14}V333Q1009 347 995 347H${x[1] + 14}Q${x[1]} 347 ${x[1]} 361V${low - s - 11}`, "orange");
     b.pill(706, 347, t.from, "orange", { w: t.fromWidth, h: 32, size: 20.5 });
   },
-  // Five roles leave one start point, each with a first exercise. They have no order.
+  // Six roles leave one start point, each with a first exercise. They have no order.
   "branch-decision-tree": (b, t) => {
-    const w = 188, top = 266, h = 306, x = [0, 1, 2, 3, 4].map(i => 26 + w / 2 + i * 201.25), tones = ["blue", "green", "red", "purple", "orange"];
-    b.station(522, 168, "you", "grey", { size: 92, art: .86 });
-    x.forEach((at, i) => {
-      const from = 522 + (i - 2) * 15, y = i % 4 ? 242 : 230, turn = i < 2 ? 14 : -14;
-      b.line(i === 2 ? `M${at} 215V${top - 12}` : `M${from} 215V${y - 10}Q${from} ${y} ${from - Math.sign(turn) * 10} ${y}H${at + turn}Q${at} ${y} ${at} ${y + 10}V${top - 12}`, tones[i]);
-      b.plain(at - w / 2, top, w, h, tones[i], { r: 22 }); b.icon(["researcher", "developer", "teacher", "knowledge-worker", "everyday-users"][i], at, top + 76, 116);
-      b.words.push(`<div style="left:${at - w / 2 + 6}px;top:${top + 140}px;width:${w - 12}px;height:62px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:${t.nameSize}px;line-height:1.2;font-weight:700;color:${T[tones[i]].ink}"><span>${t.roles[i][0]}</span></div>`);
-      b.text(at, top + 212, w - 14, t.roles[i][1], { size: t.taskSize });
+    const w = 287, h = 184, x = [136, 434, 732], y = [134, 390], mid = 354, you = 68;
+    const tones = ["blue", "green", "teal", "red", "purple", "orange"], art = ["researcher", "developer", "reading", "teacher", "knowledge-worker", "everyday-users"];
+    b.station(you, mid, "you", "grey", { size: 86, art: .86 });
+    b.line(`M${you + 45} ${mid}H${x[2] + w / 2}`, "grey", { head: false });
+    t.roles.forEach(([name, task], i) => {
+      const left = x[i % 3], top = y[Math.floor(i / 3)], at = left + w / 2;
+      b.line(i < 3 ? `M${at} ${mid}V${top + h + 12}` : `M${at} ${mid}V${top - 12}`, tones[i]);
+      b.card(left, top, w, h, art[i], tones[i], name, task, { art: 92, big: t.nameSize, small: t.taskSize, r: 22 });
     });
   },
   // Five steps on one line. Papers can go missing in the first, claims can fail in the fourth.
@@ -461,7 +549,7 @@ for path in sys.argv[1:]:
       const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: SCALE });
       const t = tight(raw), board = new Board(t), path = join(OUT, `${name}${SUFFIX[lang]}.png`);
       layouts[name](board, t);
-      await page.setContent(`<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>${css}body{font-family:"${FONT[lang]}",sans-serif}</style><body>${board.svg()}<div class="edge"></div></body></html>`);
+      await page.setContent(`<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>${css}body{font-family:"${FONT[lang]}","${lang === "zh-Hans" ? "Microsoft YaHei" : "Noto Sans TC"}",sans-serif}</style><body>${board.svg()}<div class="edge"></div></body></html>`);
       await page.evaluate(() => document.fonts.ready);
       const found = await page.evaluate(problems);
       if (found.length) { bad += found.length; console.error(`${name} ${lang}\n  ${found.join("\n  ")}`); }

@@ -123,9 +123,9 @@ need to verify.
 
 **Check** Is there at most one sight each day? Is day 3 indoors? Do you get an hour off each afternoon? Does the total fit the TWD 30,000 per person budget?
 
-Want the assistant to look things up online? [The next chapter](#next-steps) covers tools.
+**Different sights?** Check the four conditions first. [Next](#next-steps), try using tools to look things up.
 
-**Extension · Which change helps?** A trip can be planned many ways. Support messages get fixed labels, so you can check the answers. Exercises 2 and 3 compare examples with a new rule on the same six messages. On Track B or C, try both. On Track A, go straight to [the next chapter](#next-steps).
+**Extension · Did it help?** Many itineraries work. To score your prompts, try six support messages with known labels. Exercises 2 and 3 compare adding examples with adding a rule. Try both on B or C. On A, skip to [the next chapter](#next-steps).
 
 **Optional code** Try the four-part request below. Does “I was charged twice” get the label `billing`?
 
@@ -265,13 +265,13 @@ No numbers.
   </tbody>
 </table>
 
-**Scoring** If the reply has more or fewer than six lines, mark it “wrong format” and skip scoring. Otherwise, give 1 point per correct line, up to 6.
+**Scoring** Expect six lines. Otherwise mark “wrong format” and stop. Score in order, 1 point per correct label, up to 6.
 
-Like the code, ignore case, outer spaces, and surrounding backticks or punctuation (`.,:;。`). `Billing.` scores. `billing because of a duplicate charge` adds a reason and scores zero.
+Ignore case, outer spaces, backticks (`` ` ``) and punctuation (`.,:;。`) at either end. `Billing.` counts. `billing because of a duplicate charge` adds a reason and scores zero.
 
 **Check** Record both scores and the missed questions. Same scores? Check whether the same answers were wrong.
 
-**Code budget** Local version: `$0` in API fees. Cloud version: allow up to `$0.05` here and `$0.10` for the chapter.
+**Optional code budget** Local API cost `$0`. Cloud use is metered. Allow up to `$0.05` here and `$0.10` in total for this chapter.
 
 ### Exercise 3: Iterative refinement (change one thing at a time)
 
@@ -305,7 +305,7 @@ No numbers.
 
 > **Sample notes (imaginary scores)** The assistant scored 5/6 at first and 6/6 after I added the invoice rule. Question 4 changed from `other` to `billing`. The other five answers stayed the same.
 
-**Code budget** Local version: `$0` in API fees. Cloud version: up to `$0.05` here and `$0.10` for the chapter.
+**Optional code budget** Local API cost `$0`. Cloud use is metered. Allow up to `$0.05` here. Stop at `$0.10` for the chapter.
 
 <details markdown="1">
 <summary>What if the assistant still gets it wrong?</summary>

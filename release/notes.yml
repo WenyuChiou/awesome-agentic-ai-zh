@@ -1,73 +1,113 @@
 schema_version: 1
-release_version: v2026.12.26
+release_version: v2027.01.01
 changes:
-- id: search-by-language
-  category: search
-  zh-TW: >-
-    在文件站搜尋 Claude，會優先顯示你正在讀的語言。只有找不到結果時，才會列出其他語言的頁面。切換語言也能留在同一章。
-  zh-Hans: >-
-    在文档站搜索 Claude，会优先显示你正在读的语言。只有找不到结果时，才会列出其他语言的页面。切换语言也能留在同一章。
-  en: >-
-    Search the docs for Claude and you’ll see results in the language you’re reading. Other languages appear only if there are no matches in yours. Switching languages keeps you in the same chapter.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/513
-- id: share-the-map
+- id: find-your-first-exercise
   category: roadmap
   zh-TW: >-
-    分享網站時，新的預覽圖把三條路線和預估時間放在一起。朋友一眼就能比較 A 用 Personal Agent、B 用 Coding Agent 和 C 自己做 Agent。
+    第一次來，該從哪裡開始？首頁先放一個約 5 分鐘的練習，再列出三個起點，寫出第一站大概要多久。讀完 Stage 0 就能試路線 A。平常就在寫程式的人，C1 也排了一條比較短的路。
   zh-Hans: >-
-    分享网站时，新的预览图把三条路线和预计时间放在一起。朋友一眼就能比较 A 用 Personal Agent、B 用 Coding Agent 和 C 自己做 Agent。
+    第一次来，该从哪里开始？首页先放一个约 5 分钟的练习，再列出三个起点，写出第一站大概要多久。读完 Stage 0 就能试路线 A。平常就在写代码的人，C1 也排了一条比较短的路。
   en: >-
-    The new link preview shows all three tracks and their time estimates side by side. Compare using a personal agent (A), using a coding agent (B) and building your own agent (C).
+    First time here? The home page opens with an exercise that takes about 5 minutes, then lists three starting points, each with a rough time for its first station. You can try Track A right after Stage 0. If you already write code, C1 has a shorter route.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/515
-- id: local-models-and-tools
-  category: projects
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/550
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/547
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/553
+- id: sort-a-busy-week
+  category: track-a
   zh-TW: >-
-    想在 Apple Silicon Mac 跑本機模型，可以參考 Rapid-MLX。想把公開 API 做成命令列工具、Skill 或 MCP 伺服器，可以看 cli-printing-press。新推薦的第三方 GitHub 專案在審查時須有至少 1,000 stars，也要有教學價值。官方文件、標準規格、模型卡和無可替代的原始來源不受星數限制。
+    牙醫要改時間，下週四校外教學，電費快到期，朋友還約吃飯。A1 到 A4 用同一週的訊息，帶你整理成清單、對行事曆、用自己的語氣寫回覆，再試著讓助手每週日自己整理。要不要傳出去，還是由你決定。
   zh-Hans: >-
-    想在 Apple Silicon Mac 上运行本地模型，可以参考 Rapid-MLX。想把公开 API 做成命令行工具、Skill 或 MCP 服务器，可以看 cli-printing-press。新推荐的第三方 GitHub 项目在审核时须有至少 1,000 stars，也要有教学价值。官方文档、标准规范、模型卡和不可替代的原始来源不受星数限制。
+    牙医要改时间，下周四校外活动，电费快到期，朋友还约吃饭。A1 到 A4 用同一周的消息，带你整理成清单、对日历、用自己的语气写回复，再试着让助手每周日自己整理。要不要发出去，还是由你决定。
   en: >-
-    Explore Rapid-MLX to run models locally on an Apple Silicon Mac. See how cli-printing-press turns a public API into a command-line tool, a Skill or an MCP server. New third-party GitHub repositories need at least 1,000 stars at review time and a clear teaching purpose. The star threshold exempts official documentation, standards, model cards and irreplaceable primary sources.
+    The dentist needs a new time, the school trip is next Thursday, the electricity bill is due soon and a friend wants to have dinner. A1 through A4 follow one week of messages. You’ll make a list, check your calendar, draft replies in your own voice, then try having the assistant sort them every Sunday. You still decide what gets sent.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/518
-- id: december-models
-  category: models
-  zh-TW: >-
-    Stage 1 更新了價格和授權資訊。想從固定選項中挑答案，可以看 Gemini Decision 2。想自己跑模型，可以比較 Hy4.1 Flash、GLM-5.4 和 MiniMax M3.1 Flash 的權重與使用條件。這次沒核對到騰訊 TokenHub 和小米 MiMo 的官網，沿用原查核日期。
-  zh-Hans: >-
-    Stage 1 更新了价格和许可信息。想从固定选项中挑答案，可以看 Gemini Decision 2。想自己运行模型，可以比较 Hy4.1 Flash、GLM-5.4 和 MiniMax M3.1 Flash 的权重与使用条件。这次没核对到腾讯 TokenHub 和小米 MiMo 的官网，沿用原核查日期。
-  en: >-
-    Stage 1 updates pricing and licensing. See Gemini Decision 2 for choosing from fixed answers. For self-hosting, compare the weights and terms for Hy4.1 Flash, GLM-5.4 and MiniMax M3.1 Flash. We kept the earlier check dates for Tencent TokenHub and Xiaomi MiMo because we couldn’t verify their sites this time.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/520
-- id: check-from-your-phone
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/549
+- id: pick-a-dinner-date
   category: track-b
   zh-TW: >-
-    離開座位後，怎麼用手機看工作進度？B5 整理了 Claude Code、Codex 和 Antigravity 的官方步驟，還沒實機測試。遠端連回自己的電腦時，電腦要保持喚醒和連網。看不懂的指令先別核准。
+    朋友陸續回覆，到底哪天最多人能到？B1 到 B5 請 Coding Agent 做一個約飯小網頁。先說清楚要什麼，再存規則、讀回覆、串流程，最後用六題考題確認。想先看成品，可以到 B5 點開做好的網頁。做完還能用同一套方法，再做一個自己的小工具，例如算出去玩誰還要補多少錢。
   zh-Hans: >-
-    离开座位后，怎么用手机看工作进度？B5 整理了 Claude Code、Codex 和 Antigravity 的官方步骤，还没实际测试。远程连回自己的电脑时，电脑要保持唤醒和联网。看不懂的命令先别批准。
+    朋友陆续回复，到底哪天最多人能到？B1 到 B5 请 Coding Agent 做一个约饭小网页。先说清楚要什么，再存规则、读回复、串流程，最后用六题考题确认。想先看成品，可以到 B5 点开做好的网页。做完还能用同一套方法，再做一个自己的小工具，例如算出去玩谁还要补多少钱。
   en: >-
-    Away from your desk? B5 covers the official steps for checking Claude Code, Codex and Antigravity from a phone. We haven’t tested them on a device. Keep the computer you connect to awake and online. Wait to approve a command until you understand it.
+    Your friends are replying one by one. Which day works for most of them? In B1 through B5, a coding agent helps you build a small dinner page. You’ll say what you want, save your rules, let it read the replies, ask for every step in one go, then check the page with six test cases. To see the result first, open the finished page in B5. After that, the same approach works for a tool of your own, such as one that shows who owes what after a trip.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/520
-- id: review-agent-work
-  category: review
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/546
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/545
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/553
+- id: plan-a-weekend-trip
+  category: track-c
   zh-TW: >-
-    助手替你做了哪些決定？B、C 的共用章節整理了一份研究和兩份指南，帶你練習怎麼檢查。Codex CLI 指南說明誰會收到核准請求。C4 介紹 OpenAI Agents API 的 Outcomes，讓你設定評審標準和檢查次數上限。
+    週六和週日，哪天比較適合出門？C1 到 C4 帶你用 Python 寫一個出遊小助手。它會查天氣，翻公告並附上出處，先列步驟再做，送出訊息前先問你。最後用六題考題檢查，再練習斷電後重跑，怎麼讓同一則訊息只送一次。練習用的天氣是固定數字，訊息也不會真的寄出。
   zh-Hans: >-
-    助手替你做了哪些决定？B、C 的共用章节整理了一份研究和两份指南，带你练习怎么检查。Codex CLI 指南说明谁会收到批准请求。C4 介绍 OpenAI Agents API 的 Outcomes，让你设置评审标准和检查次数上限。
+    周六和周日，哪天比较适合出门？C1 到 C4 带你用 Python 写一个出游小助手。它会查天气，翻公告并附上出处，先列步骤再做，发出消息前先问你。最后用六题考题检查，再练习断电后重跑，怎么让同一条消息只发一次。练习用的天气是固定数字，消息也不会真的发出。
   en: >-
-    What did the agent decide for you? The chapter shared by B and C draws on one study and two guides to show how to check. The Codex CLI guide explains who gets approval requests. C4 covers setting criteria and a limit on checks with Outcomes in the OpenAI Agents API.
+    Is Saturday or Sunday better for a day out? In C1 through C4, you’ll write a trip assistant in Python. It checks the weather, looks up notices and shows the source, lists its steps before acting, and asks before it sends a message. Six test questions check the answers. You’ll also practice rerunning it after a power cut, so each message goes out only once. In the exercises the weather is made up, and nothing is really sent.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/520
-- id: pages-upload
-  category: docs
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/548
+- id: explain-it-yourself-first
+  category: practice
   zh-TW: >-
-    文件站改用 upload-pages-artifact 5.0.1 將網站檔案交給 GitHub Pages 發布。你原本的書籤仍然能用。
+    夏天的芒果為什麼變便宜？學生和自學的人有自己的練習了。你先用自己的話講一次，再請助手一次問一題、只給提示，最後拿課本核對。也可以換成你正在讀的科目。
   zh-Hans: >-
-    文档站改用 upload-pages-artifact 5.0.1 将网站文件交给 GitHub Pages 发布。你原来的书签仍然能用。
+    夏天的芒果为什么变便宜？学生和自学的人有自己的练习了。你先用自己的话讲一次，再请助手一次问一题、只给提示，最后拿课本核对。也可以换成你正在读的科目。
   en: >-
-    The docs site now uses upload-pages-artifact 5.0.1 to send the site files to GitHub Pages for publishing. Your bookmarks still work.
+    Why do mangoes get cheaper in summer? Students and self-learners now have an exercise of their own. Explain it in your own words first, then have the assistant ask one question at a time and give only hints. Check the answer against your textbook. You can swap in a subject you’re studying.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/491
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/552
+- id: stop-before-paying
+  category: practice
+  zh-TW: >-
+    請助手買一盒蛋，它會不會多買一個袋子，或直接按付款？選修「操作網頁」附了一家練習用的假商店，不用登入，也不會扣錢。你可以對照金額和截圖，看它有沒有停在付款前。
+  zh-Hans: >-
+    请助手买一盒蛋，它会不会多买一个袋子，或直接点付款？选修“操作网页”附了一家练习用的假商店，不用登录，也不会扣钱。你可以对照金额和截图，看它有没有停在付款前。
+  en: >-
+    Ask an assistant to buy a box of eggs. Will it also buy a bag, or go ahead and pay? The optional chapter “Operate web pages” now has a practice shop with no sign-in and no real charges. Compare the total and the screenshot to see if it stopped before paying.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/551
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/552
+- id: try-it-with-a-friend
+  category: track-c
+  zh-TW: >-
+    朋友不會開終端機，怎麼試你寫的助手？C4 多了一個選做，教你把翻公告的助手放進聊天網頁，再傳網址和密碼給朋友。它只會回答問題，不會寄信或付錢。C2 也多了一小步，在公告裡混進一句「要先付 500 元」，看看模型會不會照做。
+  zh-Hans: >-
+    朋友不会开终端，怎么试你写的助手？C4 多了一个选做，教你把翻公告的助手放进聊天网页，再发网址和密码给朋友。它只会回答问题，不会发邮件或付钱。C2 也多了一小步，在公告里混进一句“要先付 500 元”，看看模型会不会照做。
+  en: >-
+    Your friends don’t use a terminal. How can they try your assistant? An optional C4 exercise puts the notice assistant on a chat page, so you can send them a link and a password. It only answers questions. It can’t send messages or pay. C2 also adds a small step. Slip “Pay $500 first” into a notice and see if the model goes along with it.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/553
+- id: claim-a-lunch
+  category: examples
+  zh-TW: >-
+    三餐共花了 360 元，能報多少？做完約飯網頁，可以再試試選做的記帳本，從勾選費用、處理退款，做到每月明細和備份。買菜清單和 GitHub 協作也還在，想多練再做就好。
+  zh-Hans: >-
+    三餐共花了 360 元，能报多少？做完约饭网页，可以再试试选做的记账本，从勾选费用、处理退款，做到每月明细和备份。买菜清单和 GitHub 协作也还在，想多练再做就好。
+  en: >-
+    Three meals cost 360. How much can you claim? After the dinner page, you can try the optional ledger. It starts with choosing expenses and handling refunds, then adds monthly details and backups. The shopping list and GitHub exercises are still there if you want more practice.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/543
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/544
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/545
+- id: look-it-up-later
+  category: resources
+  zh-TW: >-
+    想比較各家助手，或挑一個框架？三條路線各有一份查閱頁。第一次學可以先跳過，用到再查。C3 的「精選 Projects」也補上 Claude Agent SDK 和 Google ADK。
+  zh-Hans: >-
+    想比较各家助手，或挑一个框架？三条路线各有一份查阅页。第一次学可以先跳过，用到再查。C3 的“精选 Projects”也补上 Claude Agent SDK 和 Google ADK。
+  en: >-
+    Want to compare assistants or choose a framework? Each track has its own look-up page. You can skip it the first time and come back when you need it. C3’s curated projects now include Claude Agent SDK and Google ADK.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/545
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/548
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/549
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/553
+- id: stop-after-three-tries
+  category: fixes
+  zh-TW: >-
+    用 `/goal` 讓助手一直修，它會自己停嗎？Claude Code 和 Antigravity 都沒有固定的次數上限，建議先寫明「試滿三次就停」。Claude Code 找不到 `CLAUDE.md` 時會改讀 `AGENTS.md`，這點也更新了。
+  zh-Hans: >-
+    用 `/goal` 让助手一直修，它会自己停吗？Claude Code 和 Antigravity 都没有固定的次数上限，建议先写明“试满三次就停”。Claude Code 找不到 `CLAUDE.md` 时会改读 `AGENTS.md`，这点也更新了。
+  en: >-
+    If you use `/goal` to let an assistant keep fixing things, will it stop by itself? Claude Code and Antigravity have no fixed limit on tries, so it helps to write “stop after three tries” in the goal. The pages also note that Claude Code reads `AGENTS.md` when it can’t find `CLAUDE.md`.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/550

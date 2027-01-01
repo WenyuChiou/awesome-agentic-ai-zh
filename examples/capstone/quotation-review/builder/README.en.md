@@ -8,7 +8,7 @@
 
 On GitHub, open the repository home, select the branch you’re reading and choose **Code → Download ZIP**. Unzip it and find `examples/capstone/quotation-review`. Keep `materials` and `builder` side by side. The kit for Tracks A and B contains only data.
 
-All three editions use the synthetic messages and C's archived product page in `materials/zh-TW`. Q17's original terms were transcribed by hand. A failed page lookup shows `unavailable`. The demo updates four cells for A. You still need to handle history, the weekly report, B's edits and recovery logs. The program has no mailbox, schedule, sending or ordering tools.
+All three guides use the same program. It reads the practice emails and C’s saved product page in Traditional Chinese from `materials/zh-TW`. To follow along in English, look for the same email ID under `materials/en`. A’s original Q17 terms were transcribed by hand. If the program can’t read C’s page, the preview shows `unavailable`.
 
 Open a terminal in `builder` and run the first batch with Python 3.11 or later. Preview and scoring work offline with the standard library and no account.
 
@@ -29,13 +29,13 @@ python3 starter.py score --save
 
 If you installed Python with `uv`, replace `python` or `python3` with `uv run --python 3.12 python`. Do the same in the next section.
 
-Check [E08](../materials/en/batch-1/E08.txt). A cut the unit price from TWD 90 to 85. With shipping, 120 drives cost **TWD 10,500**. The first task is to fill in `B_total`, which is still `null`. Carrying last week's table forward passes **2/5** cases. The starter passes **4/5**.
+Check [E08](../materials/en/batch-1/E08.txt). A cut the unit price from TWD 90 to 85. With shipping, 120 drives cost **TWD 10,500**. Now look for `B_total`. The preview shows `null` because the starter hasn’t calculated B’s total yet. That explains the failure on `D2`. Carrying last week’s table forward passes **2/5** cases. The starter passes **4/5**.
 
 `--save` stores each answer in `.cache/dev-before.json`. Run it once before you edit the rules. If the file already exists, the program leaves it intact.
 
 ## Complete B's quote
 
-1. Find both `TODO` comments in `quote_rules.py`. Use [E10](../materials/en/batch-1/E10.txt) to calculate whole boxes and total cost including shipping. Keep arrival blank if the message only promises shipment.
+1. Find the two `TODO` comments in `quote_rules.py`. In [E10](../materials/en/batch-1/E10.txt), `10 支一盒` means 10 drives per box. A box costs TWD 800 and shipping is free. How many whole boxes do you need for 120 drives? Calculate `B_total` including shipping. E10 only promises shipment, so leave `B_arrival` as `null`.
 2. Run `python starter.py preview --batch 2` (macOS / Linux: `python3 starter.py preview --batch 2`). The command reads both batches together. Check [E18](../materials/en/batch-2/E18.txt). When did B later promise delivery? Keep the original total and update arrival in Taipei time using `YYYY-MM-DD HH:MM`.
 3. Update `VERSION` and run `python starter.py score --compare --trials 2` (macOS / Linux users can run `python3 starter.py score --compare --trials 2`). Both runs compare each answer with the one you saved. Note which cases failed, why, and how you fixed them.
 
@@ -68,7 +68,9 @@ python3 starter.py approve
 
 </details>
 
-Only one person should edit this practice file. The `stage` command lists A’s revision, unit price, source and check time in `.cache/review.json`. In that list, `E8` is a cell in the sheet. `E08` is an email ID.
+It’s best to have just one person edit the file at a time. The `stage` command lists A’s revision (E8), unit price (G8), source (M8) and check time (N8) in `.cache/review.json`. `E8` is a cell. `E08` is an email ID.
+
+Once you approve, the demo writes only those four cells to the practice copy. B’s total and arrival time still appear only in the preview. You’ll need to add the workbook updates for B, the quote history and the weekly report, and record how you recover from an interruption. The program can’t access a mailbox, run on a schedule, send mail or place orders.
 
 1. Press Enter to reject. Check that the original workbook has not changed.
 2. **Simulate an interruption.** Rename `.cache/review.json` to `paused.json`. Run `python starter.py approve`. With the plan missing, the program should stop without writing. Record the error.
@@ -117,13 +119,13 @@ Start Ollama first. Model API fees are $0 per run and for the full offline or lo
 <details markdown="1">
 <summary>Cloud version | Optional Anthropic comparison</summary>
 
-Install `requirements.txt` and set the `ANTHROPIC_API_KEY` environment variable. Run `python starter_anthropic.py` only if you agree to send this fictional excerpt to the cloud. Each run makes one `claude-haiku-5-5` request with a 512-token output limit and no automatic retries. The full comparison uses one cloud call, billed for actual input and output at your account rates. Extra runs cost extra.
+This comparison sends only a short fictional example. Each run makes one `claude-haiku-5-5` request with a 512-token output limit and no automatic retries. You pay for actual input and output at your account rates. Each new run is billed separately.
 
 **Example cost**　At 500 input and 512 output tokens, one call costs about US$0.000306. One comparison uses one call, so the total is US$0.000306. [Anthropic’s standard rates](https://platform.claude.com/docs/en/about-claude/pricing) for prompts up to 100,000 tokens are US$0.10 per million input tokens and US$0.50 per million output tokens.
 
 <small>Anthropic model ID and rates checked · 2026-12-19 UTC</small>
 
-Only run these commands if you agree to share the practice text and have already set the environment variable.
+If you agree to send the practice text to Anthropic, follow the [key setup example](../../../README.en.md#cloud-key) to set `ANTHROPIC_API_KEY`. In the same terminal, run the first command to install the packages, then the second to run the comparison.
 
 ```powershell
 python -m pip install -r requirements.txt

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="$locale">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>$title · $step</title>
+<style>
+$style
+</style>
+<main>
+  <header><div class="book" aria-hidden="true"></div>
+    <h1>$title</h1><small>$step &nbsp; / &nbsp; TWD</small>
+  </header>
+  <p class="guide">$hint</p>
+  <section class="spread">
+    <div class="total"><h2>$all</h2><strong id="total"></strong></div>
+<!-- B1 -->
+    <div class="total"><h2>$claim</h2><strong id="claims"></strong></div>
+<!-- /B1 -->
+<!-- B2 -->
+    <div class="total"><h2>$pending</h2><strong id="pending"></strong></div>
+<!-- /B2 -->
+  </section>
+<!-- B4 -->
+  <section class="block">
+    <h2>$report</h2>
+    <label>$month<select id="months"></select></label>
+    <p id="comparison"></p>
+    <div id="chart"></div><p id="review"></p>
+    <div class="claimSheet">
+      <h2>$monthly · <span id="monthlyClaim" aria-live="polite"></span></h2>
+      <ul id="claimLines"></ul>
+      <button id="saveClaim" disabled>$saveList</button>
+    </div>
+  </section>
+<!-- /B4 -->
+<!-- B5 -->
+  <section class="block">
+    <h2>$backup</h2><p>$replace</p>
+    <button id="download">$export</button>
+    <label class="pick">$load<input id="json" type="file" accept=".json"></label>
+  </section>
+<!-- /B5 -->
+  <section class="paper">
+    <form id="entry">
+      <label>$date<input type="date" id="date" required value="2026-01-08"></label>
+      <label>$name<input id="name" maxlength="60" required></label>
+      <label>$amount<input id="amount" type="number" min="$min" max="9999999" required></label>
+<!-- B2 -->
+      <label>$category<select id="category"></select></label>
+<!-- /B2 -->
+<!-- B1 -->
+      <label class="check"><input id="claim" type="checkbox">$eligible</label>
+<!-- /B1 -->
+      <button id="save">$add</button><button id="cancel" type="button" hidden>$cancel</button>
+    </form>
+    <div id="entries"></div>
+  </section>
+<!-- B3 -->
+  <section class="block">
+    <h2>$statement</h2>
+    <p>$format</p>
+    <label class="pick">$choose<input id="csv" type="file" accept=".csv"></label>
+    <div id="preview" aria-live="polite"></div>
+    <button id="import" hidden>$confirm</button>
+  </section>
+<!-- /B3 -->
+
+  <footer>$foot</footer>
+</main>
+<script>
+'use strict';
+const words = $words;
+$code
+</script>
+</html>

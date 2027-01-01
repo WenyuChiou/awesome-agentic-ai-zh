@@ -159,7 +159,7 @@ A model on your own computer has no API bill. Hardware, electricity, download ti
 - Ollama also offers [cloud models](https://docs.ollama.com/cloud). To use only local models, follow the [FAQ](https://docs.ollama.com/faq) and set `disable_ollama_cloud` or `OLLAMA_NO_CLOUD=1`.
 - Once you’ve downloaded a model, LM Studio can [work offline](https://lmstudio.ai/docs/app/offline). To see which features connect to the internet, read the [privacy page](https://lmstudio.ai/app-privacy).
 
-The exercises here use three local models: `gemma4:e4b` for Stages 1–2, `qwen2.5:3b` for the tool exercises in C1–C3, and `qwen3.5:4b` for C4. These are our defaults, not a ranking.
+The exercises here mainly use these local models: `gemma4:e4b` for Stages 1–2, `qwen2.5:3b` for C1–C4, `qwen3-embedding:0.6b` for C2–C4, and `qwen3.5:4b` for the optional C4 exercises. These are our defaults, not a ranking.
 
 </details>
 
@@ -228,7 +228,7 @@ In each new terminal, activate the environment from the project root.
 - Windows PowerShell — `.\.venv\Scripts\Activate.ps1`
 - Windows Command Prompt (cmd) — `.venv\Scripts\activate.bat`
 
-If PowerShell blocks the script, open Command Prompt (cmd) in the project root and run the last line above.
+If PowerShell blocks the script, open Command Prompt (cmd) in the project root and run the last line. cmd has no `cp`; use File Explorer.
 
 Run `python -m pip --version` in the same window. Look for `.venv` in the path and `python 3.12`. Keep using this window for [C1](../stages/03-tool-use-and-hello-agent.en.md).
 
@@ -373,7 +373,7 @@ This is a small learning project.
 
 A **Skill** is a folder with a name, when to use it and what to do, so you can use it again. It does not block risky actions.
 
-First action: create `.claude/skills/hello-skill/SKILL.md`.
+Create `.claude/skills/hello-skill/SKILL.md`. Check two things separately. Is the reply bilingual? Does the log show that `hello-skill` ran?
 
 <details markdown="1">
 <summary>View a directly copyable SKILL.md</summary>
@@ -386,14 +386,18 @@ description: When the user explicitly asks for a greeting, reply in two language
 
 When the user asks for a greeting:
 
-1. Say hello once in Traditional Chinese.
-2. Say hello once in English.
+1. Greet the user in Traditional Chinese.
+2. Greet them again in English.
 3. Do not read files, use the network, or run other tools.
 ```
 
-Open `claude` in that project and enter “Please say hello.” Seeing both languages, with no extra actions, means you are done.
+Open `claude` in this project and enter “Please greet me.” Check that the greeting comes first in Traditional Chinese and then in English, with no extra actions.
 
-For fuller responsibility boundaries, see [B4 5.3 — Skills](../stages/05-claude-code-ecosystem.en.md#53--skills-on-demand-procedure-cards); for more examples, see the [Cookbook](cookbook.en.md).
+Look for `hello-skill` in the activity log for that request. If the tool shows no log, record only whether the reply matched your expectations. The reply alone can’t tell you which Skill ran.
+
+Try another request, such as “Please greet my new colleague.”
+
+For fuller responsibility boundaries, see [B3 5.3 — Skills](coding-agent-reference.en.md#53--skills-on-demand-procedure-cards); for more examples, see the [Cookbook](cookbook.en.md).
 
 </details>
 
@@ -420,8 +424,8 @@ Also confirm:
 |:---|:---|
 | Get to know models, tokens and context windows | [Stage 1 — Language Models](../stages/01-llm-basics.en.md) |
 | Learn prompting | [Stage 2 — Prompt Engineering](../stages/02-prompt-engineering.en.md) |
-| Use an assistant in the terminal | [B1 — Change one line, then undo it](../tracks/cli/A1-cli-intro.en.md) |
-| Connect a tool and see what else each assistant can do | [B4 — Connect a tool](../stages/05-claude-code-ecosystem.en.md) |
+| Use an assistant in the terminal | [B1 — Plan it](../tracks/cli/A1-cli-intro.en.md) |
+| Connect a tool and see what else each assistant can do | [B3 — Connect a tool](../stages/05-claude-code-ecosystem.en.md) |
 | Use a model on your own computer | [Cookbook: local model walkthrough](cookbook.en.md#6-edit-code-with-a-model-on-your-own-computer) |
 | Tell OpenRouter, Ollama, OpenCode and Pi apart | [Glossary: five kinds of tools](glossary.en.md#-separate-five-tool-identities-first) |
 

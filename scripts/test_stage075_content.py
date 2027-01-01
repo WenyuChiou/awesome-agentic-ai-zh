@@ -19,18 +19,15 @@ PAGES = {
     "zh-Hans": ROOT / "stages/07.5-advanced-agentic-concepts.zh-Hans.md",
 }
 DIAGRAMS = {
-    "zh-TW": (
-        ROOT / "resources/diagrams/advanced-agentic-decision-map.png",
-        ROOT / "resources/diagrams/model-harness-fit.png",
-    ),
-    "en": (
-        ROOT / "resources/diagrams/advanced-agentic-decision-map.en.png",
-        ROOT / "resources/diagrams/model-harness-fit.en.png",
-    ),
-    "zh-Hans": (
-        ROOT / "resources/diagrams/advanced-agentic-decision-map.zh-Hans.png",
-        ROOT / "resources/diagrams/model-harness-fit.zh-Hans.png",
-    ),
+    "zh-TW": ROOT / "resources/diagrams/model-harness-fit.png",
+    "en": ROOT / "resources/diagrams/model-harness-fit.en.png",
+    "zh-Hans": ROOT / "resources/diagrams/model-harness-fit.zh-Hans.png",
+}
+# Which of the four to try first, in one short paragraph.
+FIRST_CHOICE = {
+    "zh-TW": "先留下每次都會做錯的一題，再看錯在哪裡。",
+    "en": "Keep a task it always gets wrong, then look at the mistake.",
+    "zh-Hans": "先留下每次都会做错的一题，再看错在哪里。",
 }
 FEATURED_CONCEPTS = (
     "Evaluator–Optimizer／Agent-as-Judge",
@@ -177,16 +174,14 @@ def test_four_core_terms_use_one_visible_two_by_two_grouped_table(
 
 
 @pytest.mark.parametrize("locale", PAGES)
-def test_decision_map_appears_only_after_all_terms_are_explained(locale: str) -> None:
+def test_first_choice_appears_only_after_all_terms_are_explained(locale: str) -> None:
     text = PAGES[locale].read_text(encoding="utf-8")
     visible = _without_details(text)
-    diagram_ref = f"../resources/diagrams/{DIAGRAMS[locale][0].name}"
     last_term = max(
         visible.index(f"**{term}")
         for term in (*_featured(locale), *SELECTION_PATTERNS)
     )
-    assert last_term < visible.index(diagram_ref)
-    assert visible.index(diagram_ref) < visible.index("## 🛠")
+    assert last_term < visible.index(FIRST_CHOICE[locale]) < visible.index("## 🛠")
 
 
 @pytest.mark.parametrize("page", PAGES.values())
@@ -267,17 +262,15 @@ def test_legacy_anchor_and_dynamic_workflows_heading_remain_visible(locale: str)
     assert "### 🔀 Dynamic Workflows" in visible
 
 
-def test_six_locale_diagrams_are_distinct_full_size_pngs_and_referenced() -> None:
+def test_three_locale_diagrams_are_distinct_full_size_pngs_and_referenced() -> None:
     hashes: set[str] = set()
-    for locale, diagrams in DIAGRAMS.items():
-        page_text = PAGES[locale].read_text(encoding="utf-8")
-        for diagram in diagrams:
-            data = diagram.read_bytes()
-            assert data.startswith(b"\x89PNG\r\n\x1a\n")
-            assert struct.unpack(">II", data[16:24]) == (1672, 941)
-            hashes.add(hashlib.sha256(data).hexdigest())
-            assert f"../resources/diagrams/{diagram.name}" in page_text
-    assert len(hashes) == 6
+    for locale, diagram in DIAGRAMS.items():
+        data = diagram.read_bytes()
+        assert data.startswith(b"\x89PNG\r\n\x1a\n")
+        assert struct.unpack(">II", data[16:24]) == (1672, 941)
+        hashes.add(hashlib.sha256(data).hexdigest())
+        assert f"../resources/diagrams/{diagram.name}" in PAGES[locale].read_text(encoding="utf-8")
+    assert len(hashes) == 3
 
 
 def test_documentation_records_the_advanced_only_boundary_and_image_contract() -> None:

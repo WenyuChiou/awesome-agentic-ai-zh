@@ -2,70 +2,110 @@
 
 > [繁體中文](./review-and-trim.md) | [简体中文](./review-and-trim.zh-Hans.md) | **English**
 
-> [← Boundaries, harness, and loop](harness-and-loop.en.md) · **Shared by Tracks B and C** · Next: [B5 From request to merge](../tracks/cli/A3-cli-production.en.md) · [C4 Go live](07-multi-agent-production.en.md)
+> [← Boundaries, harness and loop](harness-and-loop.en.md) · **Shared by Tracks B and C** · Next: [B5 Finish it](../tracks/cli/A3-cli-production.en.md) · [C4 Go live](07-multi-agent-production.en.md)
 
 <!-- freshness: canonical=stages/review-and-trim.md; verified_on=2026-12-22; scope=agent-review,instruction-files,model-upgrades,licenses,pricing; max_age_days=90 -->
 
-You switch to a new model. The assistant now changes several files at once, more than you can read. Your rules file still says “Think step by step. Don’t be lazy,” which you wrote six months ago.
+**Track B:** `check.py` on the previous page only reads the first three lines of the message. If the part written for your friends is wrong, will it notice?
 
-This page does two things: **ask a second assistant to find mistakes, then delete the rules you no longer need.** As assistants get better at the work, you can say less about how to do it, and check the result more.
+**Try it yourself first.** Open `notice.txt` in `loop` and read the message under the first three lines. If it still says Sunday, the check has already missed a mistake. If it’s correct, change “Saturday” to “Sunday” there and run the check again. The first three lines haven’t changed, so it still says “All passed”.
 
+An automatic check only finds what you told it to look for. For the rest, ask another assistant. Open a new read-only chat and paste this.
+
+```text
+Read only these files:
+replies.csv
+notice.txt
+Ann is the birthday
+guest.
+Imagine you received
+this message. What
+would be wrong or
+confusing?
+For each problem,
+quote the sentence
+and say why.
+Don't edit files.
+If you find nothing,
+say so.
+```
+
+It should point out that the two days don’t match. After you fix that, add a line to [check-dinner from B2](../tracks/cli/A2-cli-workflow.en.md#shopping-skill): “The day in the message must match the first three lines.” Next time it will check that as well.
+
+That’s all for Track B, so go on to [B5](../tracks/cli/A3-cli-production.en.md). The shopping list below is optional. To learn only how to trim rules, see [Exercise 2](#trim).
+
+**Track C:** Your `check` on the previous page also looks only for the words in `MUST`. Run `python my_loop.py` again. Paste the “Found” lines and the last draft into a chat assistant such as ChatGPT, Claude or Gemini, with this at the top.
+
+```text
+You are the friend who
+got this message. Use
+only the notes below.
+What is wrong, missing
+or confusing? If you
+find nothing, say so.
+```
+
+Check what it says. If it says stargazing is missing, and the notes do mention it, add that to `MUST`. If the notes don’t cover it, such as where to meet, leave it.
+
+Rules need testing too. [Take one sentence out](#trim-rules-c) to see which you need, then go on to [C4](07-multi-agent-production.en.md).
+
+<a id="dinner-review"></a>
 ## 📌 Learning goals
 
-- Ask an assistant that hasn’t seen the chat to find mistakes, then try its example yourself.
-- Turn a real mistake into a test, so it gets caught next time.
-- Shorten your rules file, then repeat the same task to see whether anything got worse.
+- Ask for a review in a new chat, then try out what it says.
+- Turn a real mistake into a test. Repeat it after trimming the rules.
 
+<a id="-entry-conditions"></a>
 ## 🚪 Entry requirements
 
-- You finished [the previous page](harness-and-loop.en.md). You can tell a red light from a green light, and you can save and undo with Git.
-- No coding agent? Paste the text into any chat assistant and ask it to find mistakes.
+Track B keeps using the message from the previous page. Only the optional shopping list needs Python and Git. No coding agent? Paste the exercise into a chat assistant and ask it to find mistakes.
+
+Track C needs `my_loop.py` (C3), `my_search.py` (C2) and a chat assistant. Learn **False Positive**, **False Negative** and **Regression**.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
 
-About an hour. The tests and Git are free. When you ask an assistant to read a change, it counts toward your plan’s usage.
+Allow about an hour for the shopping exercise and 20 minutes for Track C. Tests and Git are free. Agent reviews count toward your plan.
 
 </details>
 
 ## 🧩 Six core terms first
 
-<div class="reader-core-terms">
+<div class="reader-core-terms reader-terms-list">
 <table align="center">
-<thead><tr><th scope="col">Think about</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">How you use it here</th></tr></thead>
+<thead><tr><th scope="col" nowrap>Think about</th><th scope="col">Core term</th><th scope="col">In plain words</th><th scope="col">Here</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Who looks for mistakes?</th><td><strong>Agent Review</strong></td><td>One assistant does the work. Another looks for mistakes.</td><td>Find where the shopping list goes wrong.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Who finds mistakes</th><td><strong>Agent review</strong></td><td>One assistant does the work, another looks for mistakes.</td><td>See whether the message has the wrong day.</td></tr>
 <tr><td><strong>Diff</strong></td><td>Only the lines that changed.</td><td>Give this to the assistant that checks.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Is it right?</th><td><strong>False Positive</strong></td><td>It reports a mistake that isn’t one.</td><td>Try it yourself. If nothing is wrong, leave it.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Is it right?</th><td><strong>False Positive</strong></td><td>It reports a mistake that isn’t one.</td><td>Try it yourself. If nothing is wrong, leave it.</td></tr>
 <tr><td><strong>False Negative</strong></td><td>There is a mistake, and it misses it.</td><td>Even when it finds nothing, run the tests.</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Do you still need the rule?</th><td><strong>Rules file (AGENTS.md, CLAUDE.md)</strong></td><td>Notes the assistant reads every time it starts.</td><td>Keep only what it can’t find out by itself.</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>Do you still need the rule?</th><td><strong>Rules file (AGENTS.md, CLAUDE.md)</strong></td><td>Notes the assistant reads every time it starts.</td><td>Keep only what it can’t find out by itself.</td></tr>
 <tr><td><strong>Regression</strong></td><td>After a change, something that used to work stops working.</td><td>Delete a rule, then repeat the same task.</td></tr>
 </tbody>
 </table>
 </div>
 
-![A second agent checks. You decide. The first agent edits the code and all tests pass. The checker opens a new chat, only reads the diff, and shows a case that goes wrong. You try it yourself. If it is wrong, add a test and ask for a fix. If not, leave it.](../resources/diagrams/agent-review-loop.en.png)
-
-Exercise 1 follows this picture.
+![Review changes in a new chat. Reproduce a mistake yourself, add a test, then ask for a fix.](../resources/diagrams/agent-review-loop.en.png)
 
 ## 📚 Required reading
 
-1. [Claude Code: What you can stop doing](https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing). Compare the table with your own rules file. Do you have the same lines?
-2. [OpenAI: Keep your AGENTS.md lean](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra). Read the section with that title.
-3. [Anthropic: How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/). Optional and longer. Start with “Layer by layer” to see which mistakes each check catches.
+1. <a href="https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing">Claude Code: What you can stop doing</a>. Compare the table with your rules.
+2. <a href="https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra">OpenAI: Keep your AGENTS.md lean</a>. Which rules could you drop?
+3. <a href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the Claude Code team reviews changes</a>. Read “Layer by layer.”
 
+<a id="ledger-options"></a>
 ## 🛠 Hands-on exercises
 
 <a id="review"></a>
 ### Exercise 1: All the tests pass. What could still be wrong?
 
-The assistant says, “Expired eggs are on the list now. All four questions pass.” The change below hides one mistake. See whether another assistant can find it.
+**Optional: the shopping list.** Start with the [Git practice](../tracks/cli/shopping-list-lab.en.md#save-point). All four tests pass. Could it still miss something you need to buy?
 
-**① Get a practice copy ready.** [Download the shopping list](../examples/shopping-list/shopping-list.en.zip), unzip it in an empty folder, and rename `shopping-list` to `review-practice`. Open a terminal there.
+**① [Download the shopping list](../examples/shopping-list/shopping-list.en.zip)** and unzip it in an empty folder. Rename `shopping-list` to `review-practice` and open a terminal there.
 
 ```bash
 git init
@@ -73,9 +113,9 @@ git add .
 git commit -m "Start"
 ```
 
-`Author identity unknown` again? <a href="../resources/first-python.en.md#first-commit-author">Fill in your name</a> for this new folder.
+See `Author identity unknown`? <a href="../resources/first-python.en.md#first-commit-author">Set your author name</a>.
 
-Open `shopping.py`. Replace everything from `def to_buy` to `return result` with the code below, then save the file. Pretend your assistant just handed it back.
+Imagine this was the assistant’s edit. In `shopping.py`, replace `def to_buy` through `return result` with this code and save.
 
 ```python
 def to_buy(recipe, fridge, today):
@@ -104,8 +144,9 @@ All four questions pass, and you see `OK`. The list says `Buy: egg x 3`. **So fa
 **③ Open a new chat in `review-practice` and ask it to find mistakes.** [Make the assistant read-only](../tracks/cli/A1-cli-intro.en.md#permission-modes), then paste this.
 
 ```text
-Check the change that
-isn't committed yet.
+I saved my edits but
+have yet to commit.
+Please review them.
 Look only. Don't edit.
 I asked for this: buy
 expired food again.
@@ -123,7 +164,7 @@ say so.
 
 If you use a chat assistant, or it says it can’t run commands, run `git diff` yourself and paste the output after the prompt.
 
-Why a new chat? The first assistant has just talked itself into the change. A new chat sees only the change, so it spots gaps more easily.
+A new chat can avoid some bias from the earlier explanation. Even if it finds nothing, try the example yourself.
 
 **④ Try it yourself before you believe it.** It may say, “Food that isn’t in the fridge gets skipped.” Replace the `RECIPE` line with the one below, which adds an onion. Save it and run `shopping.py` again.
 
@@ -136,13 +177,13 @@ You have no onion at home, and the list doesn’t tell you to buy one. **This ti
 **⑤ Turn the mistake into a test.** If it happens again, the test catches it first. Open another chat that <a href="../tracks/cli/A1-cli-intro.en.md#switch-mode">can edit files</a>, and paste this.
 
 ```text
-Food that isn't in the
-fridge gets skipped, so
-the list misses it.
+If the fridge has none
+of an ingredient, it
+never makes the list.
 1. Add a 5th question.
    The recipe needs
    1 onion.
-   The fridge has none.
+   None in the fridge.
    Answer: buy 1.
 2. Run the tests and
    see the red light.
@@ -151,7 +192,7 @@ the list misses it.
    five pass.
 ```
 
-Run the two commands yourself. When you see `Ran 5 tests`, `OK`, and the onion on the list, save your work.
+Rerun both commands. Look for `Ran 5 tests`, `OK` and the onion on the list before committing.
 
 ```bash
 git add .
@@ -180,12 +221,7 @@ Run the tests and see the red light. Then in `shopping.py`, replace the five lin
 
 </details>
 
-**Four things to remember**
-
-- Ask it for mistakes, and it will almost always find some. Fix the ones that give a wrong result first. You can skip the rest.
-- “No problems found” doesn’t mean there are none. Keep running the tests.
-- Still not right after three rounds? Stop and try another way.
-- You decide what to accept.
+Prioritize incorrect results. **You decide what to accept.** Always run the tests. If three rounds don’t fix the issue, stop and try another approach.
 
 <details markdown="1">
 <summary>Does your assistant have a review command?</summary>
@@ -198,12 +234,12 @@ Run the tests and see the red light. Then in `shopping.py`, replace the five lin
 
 **On a GitHub pull request**
 
-- [Claude Code Review](https://code.claude.com/docs/en/code-review) is for Team and Enterprise plans. You can write what to check in [REVIEW.md](https://code.claude.com/docs/en/code-review-customize).
-- [Codex](https://learn.chatgpt.com/docs/third-party/github): comment `@codex review` on the pull request.
-- [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review): choose Copilot under Reviewers.
-- [Bugbot in Grok Build](https://docs.grok.com/build/agents-window/bugbot)
+- <a href="https://code.claude.com/docs/en/code-review">Claude Code Review</a> is for Team and Enterprise plans. You can write what to check in <a href="https://code.claude.com/docs/en/code-review-customize">REVIEW.md</a>.
+- <a href="https://learn.chatgpt.com/docs/third-party/github">Codex</a>: comment `@codex review` on the pull request.
+- <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review">GitHub Copilot</a>: choose Copilot under Reviewers.
+- <a href="https://docs.grok.com/build/agents-window/bugbot">Bugbot in Grok Build</a>
 
-Plans and prices differ, so read the official page before you turn one on. To run reviews automatically, read [the risk list in B5](../tracks/cli/A3-cli-production.en.md#ai-in-ci) first.
+Plans and prices differ, so read the official docs before you turn one on. If it will run automatically, read [this list of risks](../tracks/cli/github-lab.en.md#ai-in-ci) first.
 
 <small>Features checked · 2026-12-22 UTC · From the official docs, not each one tested</small>
 
@@ -212,7 +248,7 @@ Plans and prices differ, so read the official page before you turn one on. To ru
 <a id="trim"></a>
 ### Exercise 2: A new model? Shorten the rules first
 
-The assistant reads the whole rules file every time it starts. When the file is too long, the important rules get overlooked. Many things you had to repeat before, a new model does by itself.
+The longer the rules file, the easier it is to miss the important lines.
 
 **① Practice on these nine rules.** Which can go? Which should stay?
 
@@ -230,10 +266,11 @@ The assistant reads the whole rules file every time it starts. When the file is 
    zeros: 2026-01-05
 7. When done, run
    python -m unittest
-8. Before sharing, look
-   for private data,
-   update notes, zip,
-   then unzip and try
+8. Before sharing,
+   check for private
+   data, update notes,
+   zip it, then unzip
+   and test it
 9. Never delete files
 ```
 
@@ -254,22 +291,35 @@ The assistant reads the whole rules file every time it starts. When the file is 
 
 - **Delete** rules 1, 2, 3 and 4.
 - **Keep** rules 5, 6 and 7. A test already covers rule 5, but it’s your family’s own rule and nobody would guess it, so keep one line. Rule 6 is easy to miss: without the zero, this program can compare dates incorrectly.
-- **Move rule 8 to a Skill.** That’s what [“check before sharing” in B3](../tracks/cli/A2-cli-workflow.en.md#cli-6) does.
+- **Move to a Skill:** rule 8. [“Check before sharing”](../tracks/cli/github-lab.en.md#share-check) works this way.
 - **Turn rule 9 into a permission or a check.** Set it up as in [Exercise 1 on the previous page](harness-and-loop.en.md#boundaries).
 
 </details>
 
-**Add a reason to each rule you keep.** For example, “Write dates with zeros, or they compare wrongly.” When something new comes up, the assistant [can judge it better](https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions).
+For each rule you keep, <a href="https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions">add the reason</a>, like “Use leading zeros so dates compare correctly.” The assistant then knows what to do in cases you did not write down.
 
-**Track C**: for steps ② and ③, use the prompt in your program instead, such as `generate()` in the [Starlight Museum project from C2](06-memory-rag.en.md#stage6-museum). Remove one sentence at a time. Ask about the opening hours and ticket price again and see whether the answers get worse. In [C4](07-multi-agent-production.en.md) you’ll write an exam, which makes this comparison more reliable.
+<a id="trim-rules-c"></a>
+<details markdown="1">
+<summary>On Track C? Take one sentence out of <code>RULES</code></summary>
 
-**② Now use your own rules file.** Go back to `shopping-list` first. Ask for a list, and don’t let the assistant edit yet.
+Go back to the `C2` folder. The rules are in `my_search.py` from [C2](06-memory-rag.en.md#stage6-museum). First add one more question at the very end, 4 spaces in: `answer("Can I bring my dog to Starlight Hall?")`.
+
+1. Run `python my_search.py` and note the three answers.
+2. Take out “Do not guess.” and run it again. Which answers changed?
+3. Put it back, take out the last sentence, “If the notices do not mention something, tell the user so.”, and run it once more.
+4. Put everything back. C4 uses these rules.
+
+In our test, step 2 changed nothing. In step 3 it said dogs are not allowed, which no notice says. The other two answers still looked fine, so without that question you would have missed it. [C4](07-multi-agent-production.en.md) looks at six questions together.
+
+</details>
+
+**② Return to `review-practice` from Exercise 1.** If you have no rules file, paste the nine rules above and ask the agent to review them directly.
 
 ```text
 Read the rules file of
 this project. Make a
 list. Don't edit it.
-Give each rule a label:
+Label each rule:
 DELETE: the files show
   it, or it's just
   cheering on
@@ -278,31 +328,25 @@ MOVE: steps needed now
   and then
 BLOCK: must never go
   wrong
-Say why in one sentence
-for each rule.
+Give one sentence per
+rule to say why.
 ```
 
-In Claude Code, you can type [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#audit-your-instruction-files) instead. It finds rules written for older models, rules that contradict each other, and rules about files that no longer exist. It changes nothing until you agree.
+Claude Code’s [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#audit-your-instruction-files) flags outdated or conflicting rules. It waits for approval before changing them.
 
-**③ Delete one kind at a time, then repeat the same task.** Before and after you delete, open a new chat and ask for the same small task, such as “dinner for three tonight” from B3.
+**③ Try one change at a time.** Give the agent all nine rules and ask it to change the recipe to use 4 eggs. Drop rule 2, “Don't be lazy,” and try the remaining eight in a new chat. With your own rules file, try removing a duplicate line.
 
 - Did it run the tests by itself?
-- Did it change a file it shouldn’t?
+- Did it change any other files?
 - How many times did you correct it?
 
-**No rule marked DELETE?** The five from B3 are already lean. Delete rule 1 and see whether the assistant edits other files too.
+After each try, make sure only the practice recipe changed and undo it with `git restore shopping.py`. If the rules file was committed and results got worse, use `git restore` with its name. If results held up and only the rules file changed, save it with `git commit -am "Trim rules"`.
 
-After each try, run `git restore shopping.py` to put the recipe back before the next one.
+<a href="https://www.anthropic.com/research/harness-design-long-running-apps">Anthropic’s approach</a> when a model improves is to remove one step at a time and retest.
 
-If it’s just as good, run `git commit -am "Trim rules"`. If it’s worse, go back with `git restore RULES_FILE`. Replace `RULES_FILE` with your file name.
+![Retest the same cases. Keep a step if mistakes return. Otherwise, simplify. Keep permissions, sandbox, logs, human approval and rollback.](../resources/diagrams/model-harness-fit.en.png)
 
-Anthropic’s engineers found that every extra step <a href="https://www.anthropic.com/research/harness-design-long-running-apps">makes up for something the model couldn’t do</a> at the time. When the model gets better, remove one step and compare.
-
-![New model. Is this step still needed? Pick one step, remove or simplify it, then take the same test. Keep it if the mistake returns, simplify it if fewer steps still pass, remove it if nothing got worse. Permissions, sandbox, audit log, approval and rollback always stay.](../resources/diagrams/model-harness-fit.en.png)
-
-**Some things stay, however good the model gets.** Always keep permissions, human approval, and a way to undo.
-
-**When should you look again?** When you switch models, or when a rule is written down and it still isn’t followed.
+It is best to keep permissions, human approval and a way to undo. Look at the rules again when you change models or one stops working.
 
 <a id="reports"></a>
 ## 📊 What do the public reports say?
@@ -329,7 +373,7 @@ Most companies tested their own tools, so your results may vary. Borrow the meth
 | Published by | What they saw | What you can borrow |
 |:---|:---|:---|
 | Anthropic<br />[Its own reviews](https://claude.com/resources/articles/code-review) | In changes over 1,000 lines, 84% had findings. Under 50 lines, it was 31%. | Change a small piece at a time. It’s easier to check. |
-| Anthropic<br />[Stop after three rounds](https://claude.dev/blog/solving-code-review-at-anthropic/) | One change went through more than fifty rounds of review overnight. Now, after three rounds, they step back and rethink the approach. | Agree on a limit first. |
+| Anthropic<br />[How the Claude Code team reviews changes](https://claude.dev/blog/solving-code-review-at-anthropic/) | Two agents spent more than fifty rounds on one change overnight. The reviewer now asks the author to reconsider the approach after three rounds. | Consider agreeing on a limit before you start. If you reach it, ask someone to review the approach. |
 | Anthropic<br />[Checking every step](https://claude.dev/blog/unhobbling-agent-harnesses/) | In a small support-desk test, a second model checked every step. Cost went up by about 89%, and accuracy didn’t improve. | Check once when the work is done, not at every step. |
 | OpenAI<br />[Rules for the reviewer](https://developers.openai.com/blog/custom-code-review-rules-for-codex) | With written rules, reviews found 98% of the target problems. Without them, 58.3%. | Tell the checker the two or three things you worry about most. |
 
@@ -342,7 +386,7 @@ Most companies tested their own tools, so your results may vary. Borrow the meth
 
 | Published by | What they saw | What you can borrow |
 |:---|:---|:---|
-| OpenAI<br />[Can people keep up?](https://openai.com/index/human-oversight-of-ai-research/) | Researchers had three possible answers to “What did Codex do in this situation?” On questions they rated 7/7 for importance, 51% of the answers they attempted were correct. | Ask “What did you decide for me?” before you look at the result. |
+| OpenAI<br />[Can people keep up?](https://openai.com/index/human-oversight-of-ai-research/) | Researchers had three possible answers to “What did Codex do in this situation?” On the questions they rated most important and tried to answer, they got about half right (51%). | Ask “What did you decide for me?” before you look at the result. |
 | OpenAI<br />[One rule at a time](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) | The GPT-6.3 guide suggests trying to remove broad rules about formatting and style. | Remove one at a time and compare on the same tasks. |
 | Anthropic<br />[Say how much checking you want](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) | Opus 5.6 checks its own work more often, so some tasks take longer. | For a small fix, just say “Check once, then stop.” |
 
@@ -360,7 +404,8 @@ Most companies tested their own tools, so your results may vary. Borrow the meth
 <tr><th scope="col">Category</th><th scope="col">Project</th><th scope="col">Rating</th><th scope="col">Best for</th><th scope="col">Watch first</th></tr>
 </thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Reviews</th><td><a href="https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew">claude-quickstarts: PR review crew</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You finished C4 and want to build your own review agents</td><td>MIT license. Needs Linux and an API key. One demo run costs about US$1</td></tr>
+<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Reviews</th><td><a href="https://github.com/anthropics/claude-quickstarts/tree/main/pr-review-crew">claude-quickstarts: PR review crew</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You finished C4 and want to build your own review agents</td><td>MIT license. Needs Linux and an API key. One demo run costs about US$1</td></tr>
+<tr><td><a href="https://github.com/google/elephant-goldfish-model">Elephant–Goldfish</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>You want one assistant to check another’s draft</td><td>Apache-2.0. The second one sees only the draft</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle">Rules files</th><td><a href="https://github.com/agentsmd/agents.md">agents.md</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>You want one rules file for several assistants</td><td>MIT license. First check <a href="../tracks/cli/A2-cli-workflow.en.md#cli-5">which file name your assistant reads</a></td></tr>
@@ -370,16 +415,15 @@ Most companies tested their own tools, so your results may vary. Borrow the meth
 
 Building review agents? Read the <a href="https://platform.claude.com/cookbook/claude-agent-sdk-pr-review-crew-pr-review-crew">official tutorial</a> first. One run costs about US$0.25.
 
-<small>Data checked: 2026-12-22 UTC</small>
+<small>Data verified: 2026-12-22 UTC</small>
 
 <a id="shared-review-check"></a>
 ## ✅ Self-check before you move on
 
-- [ ] I opened a new chat to find mistakes, and I tried its example myself.
-- [ ] I turned the mistake into a fifth question, and all five pass.
-- [ ] I can name three kinds of lines that don’t belong in a rules file.
-- [ ] I deleted one kind of rule and compared the same task before and after.
+- [ ] I asked for a review in a new chat and checked the results myself.
+- [ ] In the optional exercise I added a fifth test and compared results after trimming a rule.
+- [ ] Track C: I took a sentence out of `RULES` and can say which answer changed.
 
-**Track B** goes to [B5](../tracks/cli/A3-cli-production.en.md), where editing, checking and handing over become one flow.
+**Track B:** Go to [B5](../tracks/cli/A3-cli-production.en.md) and use six test cases to see whether your page still gets it right.
 
-**Track C** goes to [C4](07-multi-agent-production.en.md), where you write an exam for your own assistant before other people use it.
+**Track C:** Go to [C4](07-multi-agent-production.en.md). Give it six test questions, then pull the plug halfway and see whether a friend gets the message twice.

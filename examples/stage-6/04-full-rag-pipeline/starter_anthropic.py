@@ -5,7 +5,7 @@ Chunking + retrieval（vector DB）跨 backend 一致。
 
 跑法：
     pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=sk-ant-...
+    # 依同一個資料夾的 README 設定 ANTHROPIC_API_KEY。
     python starter_anthropic.py
 
 預算：每次 ≈ $0.001（claude-haiku-4-5、短 context + 短答案）。

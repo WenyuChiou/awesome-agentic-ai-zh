@@ -6,12 +6,18 @@
 
 ← 回到 [C2 — 查资料、记偏好](../../../stages/06-memory-rag.zh-Hans.md#练习-5long-term-memory)
 
-普通聊天记录像写在白板上：程序关掉，白板可能就擦掉了。**Long-term memory（长期记忆）** 会把值得保留的事写进磁盘，下次开程序还能找回来。
+假设你用英语告诉助手“我住在台北，比起 JavaScript，我更喜欢 Python”。
+
+> `I live in Taipei and I prefer Python over JavaScript.`
+
+程序看到 `I live` 或 `I prefer` 这样的英文短语，就会把整句话保存到磁盘。只写中文时，这条规则不会触发。
+
+下次打开程序，能从同一个数据库找回这项偏好吗？这就是这道题要验证的 **Long-term memory（长期记忆）**。
 
 ## 📌 学习目标
 
 - 分清楚 **chat history**、**working memory**、**long-term memory**。
-- 把一条用户事实写入 Chroma `PersistentClient`。
+- 用 Chroma 的 `PersistentClient` 保存一项用户偏好。
 - 重新打开同一个数据库后找回记忆。
 - 把相关记忆放进 system prompt，而不是把全部历史都塞进去。
 
@@ -22,7 +28,7 @@
 | **Working memory** | 这次任务眼前正在用的少量信息 |
 | **Long-term memory** | 跨程序重开或跨 session 仍保留的信息 |
 | **Recall** | 用现在的问题找回相关记忆 |
-| **Memory policy** | 决定什么能记、要更新、要忘记、谁能读 |
+| **Memory policy（记忆规则）** | 决定什么能记、要更新、要忘记、谁能读 |
 
 ## 📚 必读与学习资源
 
@@ -30,7 +36,7 @@
 - ★★★★★ [LangGraph Memory 官方概念页](https://docs.langchain.com/oss/python/concepts/memory)：分清楚 thread 与跨 thread 记忆。
 - ★★★★☆ [Mem0](https://github.com/mem0ai/mem0)：fact extraction、更新与删除的成熟项目。
 - ★★★★☆ [Letta Code](https://github.com/letta-ai/letta-code)：现行 stateful agent 与 working／archival memory 的完整实现。
-- ★★★★☆ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：较完整的 Agent memory 教材。
+- ★★★★☆ [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **8.2 节** 介绍助手怎么管理记忆。你可以对照这道题，想想用户改变偏好后，应该更新哪条记录。
 
 <sub>资料核查：2026-08-30 UTC。</sub>
 
@@ -47,26 +53,53 @@ ollama pull qwen2.5:3b
 python starter.py
 ```
 
-程序会把 Chroma 数据放在 `.stage06-memory`。再次执行时，之前写入的记忆仍在。API 费用是 **$0**。
+程序把数据保存在 `.stage06-memory`，API 费用是 **$0**。看第三轮的 `recalled:`，找找提到 Python 的原句。这说明程序能在对话中找回偏好。不过，程序每次启动都会再说一遍同样的话。想确认它重启后还记不记得上次的偏好，可以看下面的离线测试。
 
 <details markdown="1">
 <summary>云端版（Anthropic）</summary>
 
+只用练习数据就好。
+
+程序会把找到的记忆连同问题一起发给 Claude。这些文字都计入输入用量。
+
+这道题默认用 `claude-haiku-4-5`。按[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，每百万个输入 token 收 1 美元，每百万个输出 token 收 5 美元。
+
+如果这个账号只用来练习，建议先设置较低的[每月支出上限](https://platform.claude.com/docs/en/api/rate-limits)。例如账号允许的话，可以先设为 1 美元。如果用的是共享账号，建议先和管理员确认预算，以免调整上限影响其他人。
+
+<small>模型与费率核查 · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
-$env:ANTHROPIC_API_KEY = Read-Host "Anthropic API key"
-python starter_anthropic.py
 ```
 
-一行一行运行。macOS／Linux 把第二行换成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`，粘贴密钥再按 Enter。屏幕不会显示你粘贴的字，这是正常的。
+根据你使用的终端选择一组。看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
 
-默认 `claude-haiku-4-5` 的费用按 token 计算：每百万输入 token **$1**、输出 token **$5**。执行前请核对 [Anthropic 官方价格页](https://platform.claude.com/docs/en/about-claude/pricing)并设置小额上限。
+**PowerShell**
 
-<small>价格核查 · 2026-12-23 UTC</small>
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>macOS／Linux 怎么用 Bash 设置密钥？</summary>
+
+如果用 Mac，可以先输入 `bash` 再按 Enter，切换到 Bash。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
 
 </details>
 
-**C2 总预算**：五题的本地版全部跑完，API 费用仍是 **$0**（不含下载、磁盘空间与电费）。选跑云端版时，费用依 embedding／输入／输出 token 实际用量计算；先设小额账户上限，成功跑一次就停。
+在同一个窗口运行练习。
+
+```powershell
+python starter_anthropic.py
+```
+
+</details>
+
+**C2 的五个选做练习要花多少钱？** 在自己的电脑上做完五道题，模型 API 费用都是 **$0**，但仍然需要下载时间、硬盘空间和电费。想试云端版，可以先选一道题，看看把文字转成向量或请模型回答花了多少钱，再决定要不要继续。
 
 ## ✅ 不写入项目文件夹、不连 API 的检查
 
@@ -75,7 +108,7 @@ python test.py
 python test_anthropic.py
 ```
 
-大多数测试注入小型记忆库与假 LLM；持久化检查会在系统临时文件夹建立真正的 `PersistentClient`，让两个全新的 Python process 一写一读，完成后自动删除。
+运行 `python test.py` 后，看看输出。其中有一项 `test_persistent_store_survives_new_process`。这个测试用 `PersistentClient` 在临时文件夹创建数据库。第一个 Python 程序写入 `User prefers Python.` 后结束，第二个重新打开同一个数据库，直接读取这句话。测试结束后，临时文件夹会自动删除。
 
 ## 记忆流程
 
@@ -102,10 +135,10 @@ recalled = memory.recall("Which language should I learn?")
 | 怎么读 | 最近几轮直接放进 prompt | 先搜索，再取少量相关内容 |
 | 风险 | prompt 变太长 | 记错人、记过期数据、删不干净 |
 
-本练习用简单规则找 `I am`、`I like`、`I prefer` 等句子，只是为了看懂流程。正式系统要有清楚的 **memory policy**：用户同意、user ID 隔离、更新、删除、期限与审计。
+如果用户改变了想法，旧偏好怎么办？选读[记忆的更新与删除](../../../resources/agent-memory.zh-Hans.md#-一笔-memory-的生命周期)。正式上线前，记忆规则还要说明如何取得同意、隔离不同用户的数据、设置保存期限和保留审计记录。
 
 <details markdown="1">
-<summary>常见问题与 production 下一步</summary>
+<summary>常见问题与上线前的准备</summary>
 
 - 不要每句都存；先判断是否真的值得长期保留。
 - 同一事实重复出现时，要去重或更新，不要一直新增。

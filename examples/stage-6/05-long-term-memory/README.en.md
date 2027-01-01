@@ -6,12 +6,18 @@
 
 ← Back to [C2 — Look things up and remember preferences](../../../stages/06-memory-rag.en.md#exercise-5-long-term-memory)
 
-Ordinary chat history is like writing on a whiteboard: close the program, and the whiteboard may well get erased. **Long-term memory** writes what's worth keeping to disk, so it can be found again next time you open the program.
+Imagine you tell your assistant where you live and which language you prefer.
+
+> `I live in Taipei and I prefer Python over JavaScript.`
+
+When the program finds an English phrase such as `I live` or `I prefer`, it saves the whole sentence to disk. A sentence written entirely in Chinese won’t trigger this rule.
+
+Can the program find that preference in the same database after a restart? That’s the test of **long-term memory** in this exercise.
 
 ## 📌 Learning goals
 
 - Tell apart **chat history**, **working memory**, and **long-term memory**.
-- Write one user fact into a Chroma `PersistentClient`.
+- Save a user preference with Chroma’s `PersistentClient`.
 - Recover a memory after reopening the same database.
 - Put relevant memories into the system prompt instead of stuffing in the entire history.
 
@@ -30,7 +36,7 @@ Ordinary chat history is like writing on a whiteboard: close the program, and th
 - ★★★★★ [LangGraph Memory official concepts page](https://docs.langchain.com/oss/python/concepts/memory): tells thread and cross-thread memory apart.
 - ★★★★☆ [Mem0](https://github.com/mem0ai/mem0): a mature project for fact extraction, updates, and deletion.
 - ★★★★☆ [Letta Code](https://github.com/letta-ai/letta-code): the current implementation of stateful agents with working and archival memory.
-- ★★★★☆ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): a fuller course on agent memory.
+- ★★★★☆ [hello-agents](https://github.com/datawhalechina/hello-agents) explains how an assistant manages memory in **Section 8.2**. In this exercise, which record would you update if the user changed a preference?
 
 <sub>Data verified: 2026-08-30 UTC.</sub>
 
@@ -47,26 +53,53 @@ ollama pull qwen2.5:3b
 python starter.py
 ```
 
-The program stores its Chroma data under `.stage06-memory`. On the next run, memories written earlier are still there. The API cost is **$0**.
+The program stores data in `.stage06-memory`. The API cost is **$0**. Look for the sentence mentioning Python under `recalled:` in Turn 3. This shows recall within the conversation. Each run supplies the same sentence again, so use the offline test below to check what survives a restart.
 
 <details markdown="1">
 <summary>Cloud version (Anthropic)</summary>
 
+Use only the sample data for this exercise.
+
+The program sends the retrieved memories and your question to Claude. Both count toward input usage.
+
+The default model is `claude-haiku-4-5`. At [standard rates](https://platform.claude.com/docs/en/about-claude/pricing), a million input tokens cost US$1 and a million output tokens cost US$5.
+
+For a dedicated practice account, consider setting a low [monthly spending limit](https://platform.claude.com/docs/en/api/rate-limits), such as US$1 if your account allows it. On a shared account, check the budget with the administrator first. Changing the limit can affect everyone.
+
+<small>Model and rates checked · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
-$env:ANTHROPIC_API_KEY = Read-Host "Anthropic API key"
-python starter_anthropic.py
 ```
 
-Run the lines one at a time. On macOS or Linux, replace the second line with `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`, paste the key, and press Enter. Nothing shows on screen; that is normal.
+Choose the command for your shell. At the prompt, paste your key and press Enter. Your input stays hidden.
 
-`claude-haiku-4-5` is billed by token, at **$1** per million input tokens and **$5** per million output tokens. Check the [official Anthropic pricing page](https://platform.claude.com/docs/en/about-claude/pricing) before running it and set a small usage cap.
+**PowerShell**
 
-<small>Price checked · 2026-12-23 UTC</small>
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>How do I set a key in Bash on macOS or Linux?</summary>
+
+On a Mac, type `bash` and press Enter to start Bash.
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
 
 </details>
 
-**Total C2 budget**: Running the local version of all five exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud versions are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
+Run the exercise in the same terminal.
+
+```powershell
+python starter_anthropic.py
+```
+
+</details>
+
+**What do the five optional C2 exercises cost?** Running all five locally costs **$0** in model API fees. You still need time for downloads, disk space and electricity. If you want to try a cloud version, start with one exercise and check what you spent on embeddings or model replies before deciding whether to continue.
 
 ## ✅ Check without writing to the project folder or calling an API
 
@@ -75,7 +108,7 @@ python test.py
 python test_anthropic.py
 ```
 
-Most tests inject a small in-memory store and a fake LLM. The persistence check creates a real `PersistentClient` in the system temporary directory, lets two fresh Python processes write and read it, then removes it automatically.
+Look for `test_persistent_store_survives_new_process` in the output of `python test.py`. The test uses `PersistentClient` to create a database in a temporary folder. One Python process writes `User prefers Python.` and exits. A second process reopens the same database and reads that sentence. The test then removes the temporary folder.
 
 ## Memory flow
 
@@ -102,10 +135,10 @@ recalled = memory.recall("Which language should I learn?")
 | How it's read | Recent turns go straight into the prompt | Search first, then pull in a small relevant slice |
 | Risk | The prompt grows too long | Remembering the wrong person, stale data, incomplete deletion |
 
-This exercise uses simple rules to catch sentences like "I am", "I like", "I prefer" — just enough to see the flow. A production system needs a clear **memory policy**: user consent, per-user-ID isolation, updates, deletion, retention limits, and auditing.
+What happens when someone changes their mind? You can read more about [updating and deleting memories](../../../resources/agent-memory.en.md#-a-memory-lifecycle). A production **memory policy** also needs to cover consent, separation of users’ data, retention periods and audit records.
 
 <details markdown="1">
-<summary>Common pitfalls and next steps for production</summary>
+<summary>Common issues and what to check before launch</summary>
 
 - Don't store every sentence; decide first whether it's genuinely worth keeping long-term.
 - When the same fact shows up again, dedupe or update it instead of piling up new entries.

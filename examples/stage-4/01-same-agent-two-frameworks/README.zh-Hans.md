@@ -4,12 +4,12 @@
 
 # 练习 1：同一段简介，用两个框架各做一次（LangGraph、CrewAI）
 
-对应 [C3 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 1。
+这是 [C3 — 排流程](../../../stages/04-agent-frameworks.zh-Hans.md) 的选做练习。
 > 🎓 先运行两个离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看两套框架写的摘要，再启动本地模型。[怎么用这份教材](../../../docs/HOW_TO_USE.zh-Hans.md)
 
 > 📚 **想学得更深？** 这里只示范重点。想看分章节的教材，可以接着读：
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**想看更多框架，读第六章：它用四个小项目比较 AutoGen、AgentScope、CAMEL 和 LangGraph**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的**第六章**用四个小项目，带你比较 AutoGen、AgentScope、CAMEL 和 LangGraph。
 > - [LangGraph Quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart) + [CrewAI 官方文档](https://docs.crewai.com/)
 > - 更多教材看 [C3 精选 Projects](../../../stages/04-agent-frameworks.zh-Hans.md#-精选-projects)
 
@@ -18,16 +18,16 @@
 
 做一个能**先查资料、再写摘要**的助手。
 
-- 先输入问题，例如“summarize Taipei”。
-- 助手调用 `search`，从知识库找资料。
+- 两个版本都请助手介绍台北（`summarize what you know about Taipei`）。
+- 助手可以调用 `search`，从示例知识库找资料。
 - 模型把查到的资料整理成 1–2 句话。
 
-分别用 **LangGraph** 和 **CrewAI** 做一次，比较两种框架如何安排这些步骤。
+用 **LangGraph** 和 **CrewAI** 各运行一次。打开两份程序，找到 `taipei` 那条记录。两段摘要里，哪些说法能在这条记录里找到？有哪一句需要另外核实？
 
 <a id="怎么跑--两条路径--两个-framework"></a>
 ## 怎么跑 — 两种版本、两个框架
 
-> ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 不要把五个 `requirements.txt` 混在一起安装；它们示范不同的框架，依赖包的要求可能互相冲突。
+> ⚠️ **每个练习都需要单独的 Python 3.11 虚拟环境（`.venv`）。** 不同框架可能需要不同版本的依赖包。请只安装这道题的 `requirements.txt`，不要合并其他练习的依赖清单。
 
 <a id="local-comparison"></a>
 
@@ -52,17 +52,26 @@ ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe starter_crewai.py # CrewAI + Ollama（对照）
 ```
 
-预算：模型 API 是 **$0**；电脑内存、电力与下载时间仍有成本。
+**C3 的费用**　在本地做这一道题或做完全部五道题，模型 API 费用都是 **$0**。下载模型需要时间，还会占用电脑内存、消耗电力。
 
 <a id="path-banthropic比较云端结果"></a>
 ### 云端版（Anthropic、拿来比较）
 
+如果改用云端版，这道题默认用的是 `claude-haiku-4-5-20251001`。按[标准费率](https://platform.claude.com/docs/en/about-claude/pricing)，每百万个输入 token 收 1 美元，每百万个输出 token 收 5 美元。假设一次输入 2,000 个 token、输出 1,000 个，这次约花 `(2,000 × 1 + 1,000 × 5) ÷ 1,000,000 = US$0.007`。
+
+程序只运行一次，框架就可能多次调用模型。第一次试这道题，可以先预留 **US$0.05**，实际费用取决于用量。想算这一章花了多少钱，可以把五道题的云端费用加起来，重试也要算进去。
+
+<small>模型与费率核查 · 2026-12-29 UTC</small>
+
+**PowerShell** 看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
+
 ```powershell
-$env:ANTHROPIC_API_KEY="sk-ant-..."
-.\.venv\Scripts\python.exe starter_anthropic.py # LangGraph + Claude
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
 ```
 
-默认固定型号：`claude-haiku-4-5-20251001`。Haiku 4.5 每百万个输入 tokens 收 **$1**，输出 tokens 收 **$5**。一次请求用 2,000 个输入、1,000 个输出 tokens，费用是 `2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。框架可能调用好几次，所以先把供应商的花费上限设为 **$0.05**。这是估算，不是账单。
+```powershell
+.\.venv\Scripts\python.exe starter_anthropic.py # LangGraph + Claude
+```
 
 <details markdown="1">
 <summary>macOS／Linux 命令与核查信息</summary>
@@ -75,15 +84,21 @@ uv venv --python 3.11 --seed .venv
 ollama pull qwen2.5:3b
 ./.venv/bin/python starter.py
 ./.venv/bin/python starter_crewai.py
+```
 
-# 只有想比较 Claude 时才需要下面两行
-export ANTHROPIC_API_KEY="sk-ant-..."
+如果用 Mac，可以先输入 `bash` 再按 Enter，切换到 Bash。 想换成 Claude 试试，可以在 Bash 依次运行下面两行。看到提示后再粘贴密钥，按 Enter。屏幕上不会显示密钥。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+```bash
 ./.venv/bin/python starter_anthropic.py
 ```
 
 官方来源：[LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview)｜[CrewAI docs](https://docs.crewai.com/)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>依赖包、模型型号、价格与官方链接查核：2026-08-28 UTC。</small>
+<small>依赖包与官方链接查核：2026-08-28 UTC。</small>
 </details>
 
 <a id="不花钱验证程序逻辑mock-based"></a>
@@ -103,7 +118,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 | 主要零件 | `StateGraph`、节点（node）、边（edge） | `Agent`、`Task`、`Crew` |
 | 先想什么 | “数据走到哪一步” | “谁负责哪件事” |
 | 循环谁控制 | 你自己画出每个分岔 | `Crew.kickoff()` 帮你处理 |
-| 出错时看哪里 | 每一步的状态和检查点 | 每个任务的输出和详细记录 |
+| 摘要有误时先查哪里 | `starter.py` 的 `tool_node` 怎么把搜索结果放进 `messages` | `starter_crewai.py` 的 `Task` 要求助手根据什么写摘要 |
 | 适合 | 有分岔、要看清楚每一步的流程 | 想先说好角色和任务怎么分工 |
 | 上手难度 | 中到高 | 低 |
 

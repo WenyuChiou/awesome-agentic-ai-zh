@@ -1,34 +1,44 @@
-# B1 — 請助手改一行，改錯了怎麼還原？
+# B1 — 想做一個自己的工具，怎麼跟助手說？
 
 > **繁體中文** | [简体中文](./A1-cli-intro.zh-Hans.md) | [English](./A1-cli-intro.en.md)
 
+<a id="b1--請助手改一行改錯了怎麼還原"></a>
 <a id="a1--請助手改一行改錯了怎麼還原"></a><a id="a1--選一個-cli-agent安全地完成第一個小任務"></a>
-
-> <a href="../../stages/tools-and-skills.md">← Stage 3 工具與技能</a> · **路線 B · 用 Coding Agent** · [下一站：B2](code-and-test.md)
+<a id="b1--第一次用-coding-agent改出自己的記帳本"></a>
 
 <!-- freshness: canonical=tracks/cli/A1-cli-intro.md; verified_on=2026-12-18; scope=cli-tools,access,permissions,maintenance; max_age_days=90 -->
 
-小安寫了一支買菜清單小程式。照著說明檔打指令，畫面卻說找不到檔案。哪裡寫錯了？
+> <a href="../../stages/tools-and-skills.md">← Stage 3 工具與技能</a> · **路線 B · 用 Coding Agent** · [下一站：B2](A2-cli-workflow.md)
 
-請助手進資料夾找原因，只改一行，再練習還原。**不用會寫程式。** 先[拿到練習資料夾](#practice-copy)，或先看[從哪裡開啟助手](#choose-cli)。
+想約朋友吃飯，在群組裡問「哪天有空？」大家陸續回覆，最後還是得一則一則往回找，自己數哪天最多人能到。
+
+如果有個小網頁幫你數，會不會省事一點？想做東西的時候，最難的常常是說清楚自己要什麼。這一站，你會請**程式開發助手（Coding Agent）** 陪你想清楚，再做一個草稿。
+
+<a class="aaz-live-demo" href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B1/index.html"><img src="../../examples/dinner/screens/B1.png" alt="約飯網頁的草稿。週五 1 人、週六 3 人、週日 2 人，建議約週六，大勇還沒回覆。" width="560" /></a>
+
+**草稿大概長這樣。** <a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B1/index.html">打開來點點看</a>，再[開始做自己的](#dinner-ask)。還沒有助手，可以先[挑一個](#choose-cli)。
 
 ## 📌 學習目標
 
-- 讓助手只看一個資料夾，先不改檔。
-- 看懂它的建議，再決定要不要讓它改。
-- 比對前後差異，確認只改了一行。
-- 把檔案還原，再打開檢查一次。
+- 把想要的工具，說成助手聽得懂的需求。
+- 請助手先問問題，再整理成一份說明。
+- 做出一個能打開的草稿，自己核對數字。
+- 找出草稿還缺什麼，留到下一站再改。
+
+![B1 想清楚，B2 守規則，B3 接工具，B4 串流程，共用章節放手跑，B5 做完成。](../../resources/diagrams/dinner-roadmap.png)
+
+路線 B 都在做同一個約飯網頁。這一站先有草稿，到 B5 才交給朋友用。
 
 ## 🚪 進入條件
 
-做完 Stage 0–3，有一台電腦就能開始。只有手機或聊天 App？建議走[路線 A](../../branches/for-everyday-users.md)。
+做完 Stage 0–3，準備一台電腦，和一個能開啟資料夾的助手。**不用會寫程式，也不用打指令。** 只有手機或聊天 App？可以先走[路線 A](../../branches/for-everyday-users.md)。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
 
-- 第一次大約 30 分鐘，不含安裝助手。
-- 登入方式和額度看你用的助手。這一站只有幾次短對話，按用量付費的話，先看剩餘額度。
-- 助手和模型都在自己電腦上跑，就不會有雲端費用。
+- 第一次大約 40 分鐘，不含安裝助手。
+- 登入和額度依助手而異。這裡會用到十幾次短對話，按量付費的話，建議先看一下餘額。
+- 草稿只在你的電腦上，用瀏覽器打開不收費，也不用連網路。
 
 </details>
 
@@ -37,41 +47,11 @@
 <a id="依現有條件選入口"></a><a id="你平常在哪裡工作"></a>
 ## 🧭 你想在哪裡用？
 
-挑你有帳號的那一家就好，做法都一樣。
+能開啟資料夾、幫你建立檔案的助手就可以。選手邊有的就好。
 
-<img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="absmiddle" /> **桌面程式或編輯器**　例如 [ChatGPT 桌面版](https://learn.chatgpt.com/docs/app)裡的 Codex、[Grok Build](https://docs.grok.com/build)（原 Cursor）、VS Code 裡的 [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview)、[Google Antigravity](https://antigravity.google/)。第一次用，建議從這裡開始。
+<img src="../../resources/ui/course/developer.webp" width="28" height="28" alt="" align="absmiddle" /> **桌面版或編輯器（建議）**　可以試試 [ChatGPT 桌面版](https://learn.chatgpt.com/docs/app)裡的 Codex，或 [Google Antigravity](https://antigravity.google/)。平常用 VS Code，裡面就有 [GitHub Copilot](https://code.visualstudio.com/docs/agents/overview)。[Grok Build](https://docs.grok.com/build)（原 Cursor）也可以。
 
-<img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="absmiddle" /> **終端機**　在視窗裡打指令，叫**命令列介面（Command-Line Interface，CLI）**。例如 Claude Code、Codex CLI、OpenCode、Copilot CLI、Antigravity CLI。
-
-## 🧩 先認識五個核心詞
-
-請人來家裡修水龍頭，會先說好能進哪個房間，修完再檢查。請助手改檔案也一樣。
-
-<div class="reader-core-terms">
-<table align="center">
-<thead><tr><th scope="col">什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
-<tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">動手前</th><td><strong>Coding Agent（程式開發助手）</strong></td><td>會進門動手的師傅，不只在電話裡給建議。</td><td>它能讀檔、改檔、執行指令。</td></tr>
-<tr><td><strong>工作資料夾（Workspace）</strong></td><td>這次讓它進哪個房間。</td><td>只開 <code>shopping-list</code>，別開整個桌面。</td></tr>
-<tr><td><strong>唯讀（Read-only）</strong></td><td>可以看，不能動。</td><td>先讓它找出錯在哪一行。</td></tr>
-</tbody>
-<tbody>
-<tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">改完後</th><td><strong>差異（Diff）</strong></td><td>改前、改後擺在一起，看哪裡不一樣。</td><td>應該只有一行不同。</td></tr>
-<tr><td><strong>還原（Restore）</strong></td><td>把檔案放回原來的樣子。</td><td>用留著的原檔蓋回去。</td></tr>
-</tbody>
-</table>
-</div>
-
-## 📚 必修閱讀
-
-只看你用的那一項。先找兩件事：它能讀哪些檔案，改檔前會不會問你。
-
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　[入門](https://code.claude.com/docs/en/quickstart)、[權限模式](https://code.claude.com/docs/en/permission-modes)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex**　[CLI 入門與設定](https://learn.chatgpt.com/docs/codex/cli)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> **Grok Build（原 Cursor）**　[助手模式](https://docs.grok.com/build/agents-window/help/ai-features/agent)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> **GitHub Copilot**　[在 VS Code 看改動](https://code.visualstudio.com/docs/agents/run/review-code-edits)、[Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli)
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> **OpenCode**　[內建助手](https://opencode.ai/docs/agents/)
-- **Google**　<img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> [Antigravity CLI 模式](https://antigravity.google/docs/cli/modes/)、<img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> [Gemini CLI 規劃模式](https://geminicli.com/docs/cli/plan-mode/)
+<img src="../../resources/ui/course/terminal.webp" width="28" height="28" alt="" align="absmiddle" /> **終端機（選用）**　如果你習慣打指令，可以用**命令列介面（Command-Line Interface，CLI）**，例如 Claude Code、Codex CLI、OpenCode、Copilot CLI 或 Antigravity CLI。
 
 <details markdown="1">
 <summary>還沒選工具，或沒有這些帳號？依手邊條件挑一個</summary>
@@ -94,21 +74,199 @@
 <small>[Google 帳號適用範圍](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) · 2026-12-18 UTC · Helium 2026-12-20 UTC</small>
 </details>
 
+## 🧩 先認識五個核心詞
+
+<div class="reader-core-terms reader-terms-list">
+<table align="center">
+<thead><tr><th scope="col" nowrap>什麼時候用</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" nowrap>動手前</th><td><strong>Coding Agent（程式開發助手）</strong></td><td>能在你的電腦上讀檔案、寫檔案、執行程式的助手。</td><td>你說想要什麼，它問問題、寫出草稿。</td></tr>
+<tr><td><strong>需求（Requirement）</strong></td><td>誰要用、遇到什麼麻煩、怎樣才算做好。</td><td>寫進 <code>plan.txt</code>，後面幾站都會用到。</td></tr>
+<tr><td><strong>工作資料夾（Workspace）</strong></td><td>這次開給助手用的資料夾。</td><td>新建一個空的 <code>dinner</code>，別開整個桌面。</td></tr>
+<tr><td><strong>權限（Permission）</strong></td><td>哪些事它可以直接做，哪些要先問你。</td><td>討論時先不讓它改檔，說好了再開放。</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" nowrap>動手時</th><td><strong>草稿（Prototype）</strong></td><td>先做出最簡單、能試的樣子，還不是成品。</td><td>一個網頁檔，打開來核對三天的人數。</td></tr>
+</tbody>
+</table>
+</div>
+
+## 📚 必修閱讀
+
+看你選的助手就好。先找怎麼開啟資料夾，還有改檔前會不會問你。
+
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude Code**　<a href="https://code.claude.com/docs/en/quickstart">入門</a>、<a href="https://code.claude.com/docs/en/permission-modes">權限模式</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> **Codex**　<a href="https://learn.chatgpt.com/docs/app">桌面版</a>、<a href="https://learn.chatgpt.com/docs/codex/cli">CLI 入門與設定</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> **Grok Build（原 Cursor）**　<a href="https://docs.grok.com/build/agents-window/help/ai-features/agent">助手模式</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> **GitHub Copilot**　<a href="https://code.visualstudio.com/docs/agents/run/review-code-edits">在 VS Code 看改動</a>、<a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli">Copilot CLI</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> **OpenCode**　<a href="https://opencode.ai/docs/agents/">內建助手</a>
+- **Google**　<img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> <a href="https://antigravity.google/docs/plan">Antigravity 規劃模式</a>、<a href="https://antigravity.google/docs/cli/modes/">Antigravity CLI 模式</a>、<img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> <a href="https://geminicli.com/docs/cli/plan-mode/">Gemini CLI 規劃模式</a>
+
 ## 🛠 動手練習
 
-> **安全提醒**　密碼、金鑰和登入資料別貼進對話，也別存進專案。
+> **安全提醒**　練習用假名就好。密碼、金鑰和朋友的電話別貼進對話，也別放進資料夾。
 
-<a id="practice-copy"></a>
-### 練習 1：先看，不改
+<a id="dinner-ask"></a>
+<a id="練習-1先看不改"></a><a id="practice-copy"></a>
+### 練習 1：先說想要什麼，請它問你
 
-**① 拿到練習資料夾。** 下載 [shopping-list.zip](../../examples/shopping-list/shopping-list.zip)，解壓縮後放到桌面。**壓縮檔先別刪**，還原要用。
+直接說「幫我做一個約飯工具」，助手也會動手，只是很多事得用猜的。建議先聊幾句。
 
-打開要看得到說明檔 `README.txt`、程式 `shopping.py` 和測試 `test_shopping.py`。Windows 常多包一層資料夾，用裡面那層。
+**① 在桌面新增一個空資料夾，取名 `dinner`。** 接著用助手開啟它，通常選「開啟資料夾」就可以。
+
+**② 貼上這段話。** 現在只是討論，可以先設成[只看不改](#permission-modes)。
+
+```text
+我想做一個小網頁，
+幫我找出哪一天
+最多朋友有空吃飯。
+
+先不要寫程式。
+請先問我三個問題，
+一次問一個，
+幫我想清楚要做什麼。
+```
+
+**③ 照你的情況回答。** 每個助手問的不太一樣，可以參考這張表。
+
+<table align="center">
+<thead><tr><th scope="col">它可能會問</th><th scope="col">這次可以這樣回</th></tr></thead>
+<tbody>
+<tr><td>誰會用？</td><td>只有我自己。朋友在群組回覆，我再輸入。</td></tr>
+<tr><td>有哪幾天可以選？</td><td>先放週五、週六、週日。</td></tr>
+<tr><td>還沒回覆的人怎麼算？</td><td>不算有空，另外列出名字。</td></tr>
+<tr><td>資料要存起來嗎？</td><td>這次先不用。</td></tr>
+</tbody>
+</table>
+
+**「還沒回覆」要特別說清楚。** 如果沒講，助手把它當成有空，算出來的日子就不一樣了。
+
+**④ 請它整理成一份說明。** 這一步會建立檔案，先照[這張表](#switch-mode)開放修改。
+
+```text
+請把我們說好的事
+存成 plan.txt。
+分成四段：
+誰會用、
+想解決什麼麻煩、
+這次先不做什麼、
+怎樣才算做好。
+先不要做網頁。
+```
+
+打開 `plan.txt` 看一次，寫得不對就請它改。內容大概會像這樣。
+
+```text
+誰會用：我自己
+麻煩：要翻訊息，
+自己數誰哪天有空
+先不做：存資料、
+讓朋友自己填
+怎樣算做好：
+看得到每天幾人有空，
+沒回的另外列名字
+```
+
+「先不做什麼」很有用。少了它，助手可能一次做太多。
+
+<a id="dinner-first"></a>
+<a id="練習-2改一行再還原"></a><a id="cli-1"></a>
+<a id="動手練習-cli-1在-demo-repo-內先讀取再做一個可復原的小改動"></a><a id="動手練習-cli-1改一行再還原副本"></a>
+### 練習 2：做一個草稿，自己數一次
+
+**① 請它照著說明做。**
+
+```text
+請照 plan.txt
+做一個草稿。
+只要一個檔案，
+叫 index.html。
+不用安裝東西，
+也不用連網路，
+用瀏覽器就能打開。
+做好後告訴我怎麼開。
+```
+
+如果它想安裝東西，可以先按拒絕，提醒它「只要一個網頁檔」。
+
+`index.html` 就是這個網頁。裡面的程式看不懂沒關係，先看打開以後對不對。
+
+**② 打開 `dinner` 資料夾，點兩下 `index.html`。** 接著把這些回覆填進去。
+
+<table align="center">
+<thead><tr><th scope="col">朋友</th><th scope="col">週五</th><th scope="col">週六</th><th scope="col">週日</th></tr></thead>
+<tbody>
+<tr><th scope="row">小安</th><td>有空</td><td>有空</td><td>沒空</td></tr>
+<tr><th scope="row">阿哲</th><td>沒空</td><td>有空</td><td>有空</td></tr>
+<tr><th scope="row">小雨</th><td>沒空</td><td>有空</td><td>有空</td></tr>
+<tr><th scope="row">大勇</th><td>還沒回</td><td>還沒回</td><td>還沒回</td></tr>
+</tbody>
+</table>
+
+**③ 先別看答案，自己數一次。** 週五 **1 人**、週六 **3 人**、週日 **2 人**，所以是週六。大勇要列在「還沒回」。
+
+跟你數的一樣就對了。畫面可以不同。
+
+**數字不一樣呢？** 把你數的和看到的都告訴它，比只說「算錯了」有用。
+
+```text
+週日我數是 2 個人，
+阿哲和小雨。
+網頁顯示 3 個人。
+請先說明為什麼，
+再修改。
+```
+
+<a id="dinner-change"></a>
+<a id="練習-3午餐可以報帳晚餐呢"></a><a id="ledger-b1"></a>
+### 練習 3：多試幾下，草稿還缺什麼？
+
+這次先找出問題，還不用急著改。
+
+**① 大勇說他只有週日可以。** 改好他的三格，再數一次。週六 3 人，週日也是 **3 人**。草稿兩天都有標出來嗎？
+
+**② 重新整理網頁。** 剛才改的還在嗎？
+
+**③ 想想這次的情況。** 小安是壽星，一定要到。草稿知道這件事嗎？
+
+**④ 把發現記下來。** 你的草稿可能不太一樣，寫自己看到的就好。
+
+```text
+先不要改網頁。
+請在 plan.txt 最後
+加一段「還缺什麼」：
+
+1. 兩天一樣多時，
+   只標出其中一天
+2. 重新整理後，
+   填好的都不見了
+3. 不能指定
+   誰一定要到
+```
+
+**為什麼不現在一次改完？** 三件事一起改，哪裡壞了會很難找。下一站會先教你留一份舊的，再一次改一件。
+
+## 🌱 換成自己的事
+
+**群組裡也能投票，為什麼還要自己做？** 只想知道哪天最多人，投票就夠了。有「壽星一定要到」這種自己的條件，就適合自己做。
+
+還有什麼事，每次都要自己數、自己對？可以寫下這三句，再做一次練習 1。
+
+```text
+我常常要：
+麻煩的地方是：
+做好的話，我會看到：
+```
+
+## 🔐 我的助手能讀什麼、改什麼？
 
 <a id="permission-modes"></a>
-**② 只開這個資料夾，設成唯讀。** 光說「先別改」擋不住它，要在設定裡選。用終端機的話，先輸入 `cd` 和一個空格，把資料夾拖進視窗，按 Enter。
+<details markdown="1">
+<summary>怎麼讓助手先看不改？</summary>
 
-| 助手 | 怎麼選「只看，不改」 |
+找你在用的助手就好。用終端機的話，先輸入 `cd` 和一個空格，把 `dinner` 資料夾拖進去，按 Enter，再啟動助手。
+
+| 助手 | 這次練習可以怎麼設定？ |
 |:---|:---|
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Code | `claude --permission-mode plan` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> Codex CLI | `codex --sandbox read-only --ask-for-approval never` |
@@ -117,26 +275,13 @@
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot（VS Code） | 助手選 **Ask** |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot CLI | 按 `Shift+Tab`，切到 plan mode |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> OpenCode | 按 `Shift+Tab`，切到 **Plan**（1.x 版按 `Tab`） |
-| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity 桌面版 | 在第 ③ 步的問題前面加 `/plan` |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity 桌面版 | 在提示詞前面加 `/plan` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity CLI | `agy --mode=plan` |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini CLI | `gemini --approval-mode=plan` |
 
 <small>設定方式查核 · 2026-12-22 UTC</small>
 
-**③ 請它找原因。**
-
-```text
-讀這個資料夾的檔案。
-README.txt 哪一行
-照著打會找不到檔案？
-說出行號和原句，
-再說你建議怎麼改。
-先不要改檔。
-```
-
-它應該說**第 4 行**。說明檔寫 `shoping.py`，資料夾裡的檔名是 `shopping.py`，少了一個 p。
-
-只看文字找不出這個錯，要打開資料夾對照檔名。這就是 Coding Agent 比聊天 App 多做的事。
+</details>
 
 <details markdown="1">
 <summary>唯讀也有漏洞嗎？</summary>
@@ -146,16 +291,15 @@ README.txt 哪一行
 - **OpenCode** 預設可以讀寫工作資料夾以外的地方。
 - **ChatGPT 桌面版**和 **Antigravity** 的 `/plan` 是請它先提做法，再動手。[ChatGPT](https://learn.chatgpt.com/docs/reference/slash-commands) 和 [Antigravity](https://antigravity.google/docs/plan) 的說明都沒有說會鎖住檔案。
 
-所以練習資料夾只放範例，別放密碼和真實資料。
+**只開這個資料夾，就只能讀這裡嗎？** 還要看工具權限。練習資料夾只放範例，別放密碼和真實資料。
 
 </details>
 
-<a id="cli-1"></a>
-<a id="動手練習-cli-1在-demo-repo-內先讀取再做一個可復原的小改動"></a><a id="動手練習-cli-1改一行再還原副本"></a>
-### 練習 2：改一行，再還原
+[回練習 1，先說想要什麼](#dinner-ask)
 
 <a id="switch-mode"></a>
-**① 切回可以改檔的模式。**
+<details markdown="1">
+<summary>怎麼切換到可以改檔的模式？</summary>
 
 | 助手 | 怎麼換 | 改檔前會先問你嗎 |
 |:---|:---|:---|
@@ -167,10 +311,10 @@ README.txt 哪一行
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot CLI | 按 `Shift+Tab` 回到一般模式，別停在 Autopilot | 會 |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> OpenCode | 按 `Shift+Tab`，切到 **Build** | 不會 |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity 桌面版 | 不加 `/plan`。看到計畫就按 **Proceed** | 不會 |
-| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity CLI | 按 `Shift+Tab`，直到右下角沒有模式的字 | 會 |
+| <img class="aaz-brand-icon" src="../../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity CLI | 重新啟動 `agy --mode=default` | 會 |
 | <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini CLI | 按 `Shift+Tab`，切到 Default | 會 |
 
-會先問的，看清楚只有一行再同意。不會先問的，改完照 ③ 檢查，不對就照 ④ 還原。
+</details>
 
 <details markdown="1">
 <summary>想重新開一個對話？</summary>
@@ -182,24 +326,7 @@ README.txt 哪一行
 
 </details>
 
-**② 貼上這段。**
-
-```text
-只改 README.txt
-第 4 行的檔名。
-改成資料夾裡
-真正有的那個檔案。
-其他地方都不要動。
-改完列出前後差異。
-```
-
-**③ 自己打開檔案看。** 前三行跟原來一樣，第 4 行變成 `python shopping.py`。助手說「改好了」不算數，看到才算。
-
-**④ 練習還原。** 從壓縮檔再拿一份原來的 `README.txt`，蓋掉改過的。打開看，第 4 行變回 `shoping.py`，就成功了。
-
-檔案能還原，執行過的指令不行。
-
-**⑤ 再改一次，這次留著。** 重貼 ② 那段，再檢查一次。下一站接著用。
+[回練習 1，整理成說明](#dinner-ask)
 
 <a id="cli-2下次還要提醒它別猜時間嗎"></a><a id="cli-2"></a>
 <a id="動手練習-cli-2讓專案規則被正確讀到"></a>
@@ -207,19 +334,45 @@ README.txt 哪一行
 <a id="動手練習-cli-3用第二個-harness-重跑同一個請求"></a>
 <a id="cli-4登入了怎麼還是不能改檔"></a><a id="cli-4"></a>
 <a id="動手練習-cli-4用假憑證觀察認證失敗"></a>
-## 🙋 卡住了？先看是哪一種
+<a id="-卡住了先看是哪一種"></a>
 
+<a id="-助手沒照預期做"></a>
+## 🙋 需要幫忙嗎？
+
+<details markdown="1">
+<summary>網頁打不開，或助手沒照預期做？</summary>
+
+- **打開是一堆程式碼**　你可能用文字編輯器開了。在檔案上按右鍵，選「開啟方式」，再選瀏覽器。
+- **網頁一片空白，或按了沒反應**　告訴助手你按了哪裡、看到什麼，請它先找原因再改。
+- **改了卻沒變**　先重新整理網頁，再確認打開的是 `dinner` 裡的 `index.html`。
+- **想傳給朋友自己填**　這一版還不行。朋友打開的是另一份，填了你也看不到，先由你輸入就好。
 - **說「尚未登入」**　先檢查帳號，不用動權限。
-- **說「不允許寫入」**　你可能還在唯讀。切回練習 2 的模式，別急著全部開放。
-- **多改了別的地方**　先還原，把「只改哪個檔案、哪一行」說清楚，再試一次。
-- **想讀別的資料夾**　按拒絕，確認你只開了 `shopping-list`。
-- **每次都要重講規則**　到 [B3](A2-cli-workflow.md#cli-5) 把規則存下來。
+- **說「不允許寫入」**　你可能還在只看不改的模式。切到[可以改檔的模式](#switch-mode)就好，別急著全部開放。
+- **做了一堆你沒要的功能**　請它看 `plan.txt` 的「先不做什麼」，把多的拿掉。
+- **想讀別的資料夾**　可以按拒絕，再確認你只開了 `dinner`。
+
+</details>
+
+## 📖 想多懂一點？這些都免費
+
+先挑一個就好。論文是英文的，看開頭的摘要就夠。
+
+<table align="center">
+<thead><tr><th scope="col">你可能會想問</th><th scope="col">可以看這個</th></tr></thead>
+<tbody>
+<tr><th scope="row">一件大事，怎麼拆小？</th><td>課程　<a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-TW/07-planning-design/README.md">微軟：規劃設計</a><br>繁中，有影片。先看「任務分解」。</td></tr>
+<tr><th scope="row">需求可以寫到多完整？</th><td>GitHub　<a href="https://github.com/github/spec-kit">spec-kit</a><br>先寫規格再動手的工具。看它分成哪幾步。</td></tr>
+<tr><th scope="row">沒說清楚，會怎樣？</th><td>論文　<a href="https://arxiv.org/abs/2505.13360">What Prompts Don't Say</a><br>沒寫的要求，模型約四成會自己猜到。換個模型，更容易出錯。</td></tr>
+</tbody>
+</table>
+
+<small>內容查核 · 2026-12-30 UTC</small>
 
 ## 🎯 精選 Projects
 
-能接哪家模型、怎麼設定權限，看 [CLI 助手指南](../../resources/cli-agents-guide.md)。
+想比較各家助手，可以看 [CLI 助手指南](../../resources/cli-agents-guide.md)。
 
-星號代表這份教材的推薦度。先看跟你有關的五顆星就好。**沙箱**（Sandbox）會限制助手能碰哪些檔案。
+星號是這份教材的推薦度，先看跟你有關的五顆星就好。**沙箱（Sandbox）** 會限制助手能碰哪些檔案。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精選 Coding Agent" data-stage-projects="true">
 <table align="center">
@@ -228,14 +381,14 @@ README.txt 哪一行
 </thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">官方工具</th><td><a href="https://github.com/anthropics/claude-code"><img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> claude-code</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>使用 Anthropic 服務</td><td>開啟操作前確認</td></tr>
-<tr><td><a href="https://github.com/openai/codex"><img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> codex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>已有 ChatGPT 或 OpenAI 帳號</td><td>查核准方式與沙箱</td></tr>
+<tr><td><a href="https://github.com/openai/codex"><img class="aaz-brand-icon" src="../../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> codex</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>已有 ChatGPT 或 OpenAI 帳號</td><td>先看它改檔前會不會問你</td></tr>
 <tr><td><a href="https://github.com/google-gemini/gemini-cli"><img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> gemini-cli</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>已有 Gemini CLI 使用權</td><td>先查登入方式與沙箱</td></tr>
 <tr><td><a href="https://github.com/xai-org/grok-build"><img class="aaz-brand-icon" src="../../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> grok-build</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想在終端機用 Grok Build</td><td>先在練習資料夾試用</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">可換模型服務的助手</th><td><a href="https://github.com/anomalyco/opencode"><img class="aaz-brand-icon" src="../../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> opencode</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想切換模型服務</td><td>規則檔和權限分開設</td></tr>
 <tr><td><a href="https://github.com/aaif-goose/goose"><img class="aaz-brand-icon" src="../../resources/ui/brands/goose.svg" alt="" width="24" height="24" align="absmiddle" /> goose</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想在終端機和桌面操作</td><td>只開需要的擴充功能</td></tr>
-<tr><td><a href="https://github.com/Aider-AI/aider">aider</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用 Git 比對修改</td><td>預設會自動提交</td></tr>
+<tr><td><a href="https://github.com/Aider-AI/aider">aider</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>用 Git 比對修改</td><td>每次改完會自動用 Git 存一版</td></tr>
 <tr><td><a href="https://github.com/earendil-works/pi"><img class="aaz-brand-icon" src="../../resources/ui/brands/pi.svg" alt="" width="24" height="24" align="absmiddle" /> pi</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想自己加裝擴充功能</td><td>沒有內建沙箱</td></tr>
 <tr><td><a href="https://github.com/NousResearch/hermes-agent"><img class="aaz-brand-icon" src="../../resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24" align="absmiddle" /> hermes-agent</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想在聊天平台使用助手</td><td>逐項檢查工具權限</td></tr>
 </tbody>
@@ -251,10 +404,12 @@ README.txt 哪一行
 <a id="a1-check"></a>
 
 <a id="-進-a2-前的自我檢查"></a>
+
 ## ✅ 進 B2 前的自我檢查
 
-- [ ] 我讓助手只看 `shopping-list`，它說出了第 4 行的錯。
-- [ ] 我打開檔案，確認只有第 4 行變了。
-- [ ] 我還原過一次，再把正確的版本留下來。
+- [ ] 我的 `plan.txt` 寫了誰會用、解決什麼、先不做什麼、怎樣算做好。
+- [ ] 我自己數過三天的人數，跟草稿一樣。
+- [ ] 還沒回覆的人有另外列出來，沒有算成有空。
+- [ ] 我記下了草稿還缺什麼。
 
-說明檔修好了，程式算出來的清單對嗎？到 [B2](code-and-test.md) 用測試檢查。
+明天開新對話，請助手把缺的補上。它還記得「沒回覆不算有空」嗎？到 [B2](A2-cli-workflow.md) 看看怎麼不用每次重講。

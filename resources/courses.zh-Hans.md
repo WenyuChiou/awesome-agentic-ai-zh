@@ -4,7 +4,7 @@
 
 <!-- freshness: canonical=resources/courses.md; verified_on=2026-12-16; scope=course-availability,cost,certificate,assessment,repository-status; max_age_days=90 -->
 
-**第一次用助手？** 先到 [A1 写一则提醒](../branches/for-everyday-users.zh-Hans.md#reminder-practice)，用平常的聊天窗口就能试。想继续学，再从下面挑一门课。
+**第一次用助手？** 先到 [A1 整理下周的消息](../tracks/personal/A1-read-messages.zh-Hans.md)，用平常的聊天窗口就能试。想继续学，再从下面挑一门课。
 
 <a href="../index.zh-Hans.md#course-map">回学习地图</a> · [查名词](glossary.zh-Hans.md)
 
@@ -24,7 +24,7 @@
 | 读完整中文教材 | [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)<br />路线 C · 会一点 Python 就能跟着写自己的智能体。 |
 | 自己设计步骤 | [DeepLearning.AI Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)<br />路线 C · 用 Python 拆解任务，逐步检查结果。 |
 | 已选好工具 | [Claude Academy](https://academy.claude.com/) · [LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)<br />Claude 适合路线 A、B、C，可先看操作。LangGraph 适合路线 C，要能读 Python。 |
-| 让助手找到规则 | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />路线 B · 先备好 Python、终端和程序开发助手，再试着让助手找规则。 |
+| 让助手找到规则 | [Hugging Face Context](https://huggingface.co/learn/context-course/unit0/introduction)<br />路线 B 选修 · 这门课用 Python、终端和编程助手练习找规则。 |
 | 分工处理大任务 | [LangChain Deep Agents](https://academy.langchain.com/courses/deep-agents-with-langgraph)<br />路线 C · 建议先会用 Python 调用模型，再练习分工。 |
 | 想学系列课程 | [IBM](https://www.coursera.org/professional-certificates/ibm-rag-and-agentic-ai) · [Vanderbilt](https://www.coursera.org/specializations/ai-agents)<br />路线 C · 两套都用 Python。IBM 还需要网页开发和 AI 基础。 |
 
@@ -56,7 +56,7 @@
 <tbody>
 <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">学了什么</th><td><strong>Course（课程）</strong></td><td>一系列视频、文章和练习。</td><td>先看会做出什么作品。学完不一定有证书。</td></tr>
 <tr><td><strong>Certificate of Completion（完成证书）</strong></td><td>你完成了指定内容。</td><td>它不等于学位，也不能单凭它判断你能否让系统上线。</td></tr>
-<tr><td><strong>Skill Badge（技能徽章）</strong></td><td>平台记录你练过的技能。</td><td>看获得徽章要完成哪项任务。</td></tr>
+<tr><td><strong>Skill Badge（技能徽章）</strong></td><td>平台颁给学员的徽章，记录你练过什么。</td><td>看获得徽章要完成哪项任务。助手用的 Skill 则是一组做事步骤。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">修课或考试</th><td><strong>Professional Certificate（专业课程证书）</strong></td><td>学校或平台在你学完一系列课程后颁发。</td><td>通常不等于学位或执照。</td></tr>
@@ -91,7 +91,7 @@
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="144">中文供应商路线</th><td><div data-field="entry"><strong><a href="https://www.nvidia.cn/training/certification/generative-ai-llm-learning-path/">NVIDIA — 中文 Agentic AI 学习路径</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 简体中文；有免费自学资源，部分自学和讲师授课的课程需付费</div><div data-field="outcome"><strong>学习或实践：</strong> 依次学习 RAG Agent、Agentic AI 应用、评估和 production deployment。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 部分课程授予 DLI 培训证书；价格和排课以官方页面为准，内容偏向 NVIDIA stack。</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://edu.aliyun.com/certification/cldm02">阿里云 — 基于百炼平台构建智能体应用</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 简体中文；目前可以免费启用</div><div data-field="outcome"><strong>学习或实践：</strong> 通过百炼平台设置 Agent 与工作流，练习智能体编排，再连接网站、钉钉等场景。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 完成学习和考试后领取 Clouder 证书；需符合官方网站列出的身份证明文件条件，并且绑定百炼平台。</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://edu.aliyun.com/certification/cldm02">阿里云 — 基于百炼平台构建智能体应用</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="cost"><strong>语言与费用：</strong> 简体中文；目前可以免费启用</div><div data-field="outcome"><strong>学习或实践：</strong> 在百炼设置助手，安排它先做什么、接着做什么，再把流程接到网站或钉钉。</div></td><td><div data-field="limits"><strong>证书／限制：</strong> 完成学习和考试后领取 Clouder 证书；需符合官方网站列出的身份证明文件条件，并且绑定百炼平台。</div></td></tr>
   </tbody>
 </table>
 </div>
@@ -117,7 +117,7 @@
 
 看一下小林那一行。预订会议室的期限应该是 **未定**。如果助手填了周五，请它找出原文哪一句提过这个期限。
 
-**用现成助手**　留下原文、清单和你改过的地方。到 [A3](../branches/for-everyday-users.zh-Hans.md#make-a-skill) 把它做成 Skill，下次换一条消息再试。
+**用现成助手**　留下原文、清单和你改过的地方。参考 [A3 整理下周的例子](../tracks/personal/A3-save-the-method.zh-Hans.md)，把整理清单的步骤写成技能（Skill），换一份会议记录再试。
 
 **自己开发**　保留程序或操作示范。先在 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 接工具，到 [C3](../stages/04-agent-frameworks.zh-Hans.md) 安排步骤，再用 [C4](../stages/07-multi-agent-production.zh-Hans.md) 的评测（Eval）检查助手会不会乱填期限。
 

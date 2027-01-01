@@ -17,19 +17,20 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 NS = "{http://www.w3.org/2000/svg}"
 SIZE = (1672, 941)
-# The same five cards and icon positions are used for all translations.
+# The same six cards and icon positions are used for all translations.
 LOCALES = {
-    "zh-TW": ("", "你想先試哪件事？", "依需求選讀。核對文獻回顧裡的數字、改一句專案說明、設計影子實驗、整理會議待辦或寫提醒草稿。"),
-    "en": (".en", "What would you like to try first?", "Check a number in a literature review, edit one line, plan a shadow experiment, list meeting tasks or draft a reminder."),
-    "zh-Hans": (".zh-Hans", "你想先试哪件事？", "按需选读。核对文献回顾里的数字、改一句项目说明、设计影子实验、整理会议待办或写提醒草稿。"),
+    "zh-TW": ("", "你想先試哪件事？", "依需求選讀。核對文獻回顧裡的數字、改一句專案說明、準備一題小考、設計影子實驗、整理會議待辦或把訊息排成下週清單。"),
+    "en": (".en", "What would you like to try first?", "Check a number in a literature review, edit one line, practice for a quiz, plan a shadow experiment, list meeting tasks or sort messages into a list for next week."),
+    "zh-Hans": (".zh-Hans", "你想先试哪件事？", "按需选读。核对文献回顾里的数字、改一句项目说明、准备一道小测题、设计影子实验、整理会议待办或把消息排成下周清单。"),
 }
-ROLES = ("research", "developer", "teacher", "knowledge", "everyday")
+ROLES = ("research", "developer", "student", "teacher", "knowledge", "everyday")
 # Crops include a small white margin, but never the name below or the card border.
-ICONS = [(96 + 322 * i, 451, 192, 192) for i in range(5)]
-# One meaningful gesture per role, one role at a time. 16–18 seconds is still.
+ICONS = [(x, y, 172, 172) for y in (276, 685) for x in (226, 703, 1180)]
+# One meaningful gesture per role, one role at a time. The last two seconds are still.
 POSES = (
     ((0, "rotate(0deg)"), (.35, "rotate(-5deg)"), (.7, "rotate(4deg)"), (1, "rotate(0deg)")),
     ((0, "scale(1)"), (.4, "scale(1.035)"), (1, "scale(1)")),
+    ((0, "translateY(0px)"), (.4, "translateY(-3px)"), (1, "translateY(0px)")),
     ((0, "rotate(0deg)"), (.35, "rotate(-5deg)"), (.7, "rotate(4deg)"), (1, "rotate(0deg)")),
     ((0, "scaleY(1)"), (.3, "scaleY(.91)"), (.7, "scaleY(1.02)"), (1, "scaleY(1)")),
     ((0, "translateY(0px)"), (.4, "translateY(-3px)"), (1, "translateY(0px)")),
@@ -43,7 +44,7 @@ def percent(seconds):
 def animation_css():
     parts = [".role-layer{opacity:0;pointer-events:none}.role-motion{transform-origin:0 0}"]
     for index, (role, poses) in enumerate(zip(ROLES, POSES, strict=True)):
-        start, end = 1 + index * 3, 3 + index * 3
+        start, end = 1 + index * 2.5, 3 + index * 2.5
         parts += [
             f".role-{role}{{animation:show-{role} 18s linear infinite}}",
             f".move-{role}{{animation:move-{role} 18s cubic-bezier(.25,1,.5,1) infinite}}",

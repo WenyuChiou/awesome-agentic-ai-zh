@@ -20,26 +20,26 @@
 <a id="1-把整站接成同一條路"></a>
 ### 1. 讓三條路線走得順
 
-三條路線都先走共用基礎 `Stage 0 → 1 → 2 → 3`，再各走各的。
+路線 A 讀完 Stage 0 就能先做 A1，做 A3 前再讀 Stage 3。路線 B、C 建議先走完共用基礎 `Stage 0 → 1 → 2 → 3`，再各走各的。
 
-- **路線 A · 用 Personal Agent**　`A1 → A2 → A3 → A4`。[核對過提醒草稿](branches/for-everyday-users.md#reminder-practice)，就能[用助手比價](CAPSTONE.md#track-a-project)，不用學終端機。
+- **路線 A · 用 Personal Agent**　`A1 → A2 → A3 → A4`。[整理過下週的訊息](tracks/personal/A1-read-messages.md)，就能[用助手比價](CAPSTONE.md#track-a-project)，不用學終端機。
 - **路線 B · 用 Coding Agent**　`B1 → B2 → B3 → B4 → B、C 共用 → B5`。通過 B5，也能做「用助手比價」。
 - **路線 C · 自己做 Agent**　`C1 → C2 → C3 → B、C 共用 → C4`。進階設計選修。通過 C4，就能[做一個比價工具](CAPSTONE.md#track-b-project)。
 
-在哪一站卡住了？歡迎[告訴作者](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)，最好附上你卡在哪一步。
+哪一步看不懂？歡迎[告訴我們](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)你讀到哪裡、原本想做什麼。
 
 <a id="2-整理五條角色路徑"></a>
 ### 2. 替角色頁補更多真實例子
 
-研究人員、開發者、教師、知識工作者和日常使用者，各有一個今天就能試的練習。想加一個你工作上的例子？看下面的小任務。
+研究人員、開發者、學生、教師、知識工作者和日常使用者，各有一個今天就能試的練習。想加一個你工作上的例子？看下面的小任務。
 
 <a id="3-整理-setupcoursescookbookglossary-與-catalog"></a>
 ### 3. 讓查資料的頁面更好找
 
-- 設定指南先幫你選網頁、桌面 App、編輯器、命令列或 API，再教安裝。
-- Cookbook 先給你看成果，再給第一個能複製的動作。
-- 名詞表每個詞先用一句話解釋，長例子收起來。
-- MCP／Skills 清單照用途分類，標出還有沒有人維護。
+- [設定指南](resources/setup-guide.md)會幫你選擇網頁版、桌面 App、編輯器、命令列或 API，再說明怎麼設定。
+- 想動手試試，可以到 [Cookbook](resources/cookbook.md) 找一個實作範例。
+- 遇到不熟的詞，可以先查[名詞表](resources/glossary.md)。
+- 想找能查資料或整理檔案的工具？可以到 [MCP／Skills 目錄](resources/mcp-skills-catalog.md) 按用途找，再看看專案還有沒有人維護。
 
 <a id="4-持續檢查-repository-與易變資訊"></a>
 ### 4. 每週檢查收錄的專案
@@ -53,7 +53,7 @@
 ## ✅ 最近完成
 
 - 學習地圖從兩條路線變成三條，共用基礎多了 [Stage 3](stages/tools-and-skills.md)。
-- 路線 B 多了 [B2 改程式，跑測試](tracks/cli/code-and-test.md)。
+- 路線 B 改用同一個約飯網頁當例子。從 [B1](tracks/cli/A1-cli-intro.md) 的一個想法開始，到 [B5](tracks/cli/A3-cli-production.md) 交給朋友用。原本的記帳本留作選做。
 - B、C 共用多了兩頁：[邊界、Harness 與 Loop](stages/harness-and-loop.md)，和[挑錯與精簡規則](stages/review-and-trim.md)。
 - 教材的 22 張圖全部重畫，圖裡的例子和旁邊的練習一致。
 

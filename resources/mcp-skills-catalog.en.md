@@ -10,15 +10,15 @@
 2. Start with an officially hosted service or reference implementation. Check who maintains it, what the license allows and which permissions it needs.
 3. Use test data and grant only the read-only access you need. Require human approval before writing, sending or deleting data.
 
-Installation and testing belong in [B4](../stages/05-claude-code-ecosystem.en.md); this page only helps you find candidates.
+See how an assistant follows a Skill to sort a week of messages in [A3](../tracks/personal/A3-save-the-method.en.md). To practice connecting a tool, follow the [B3 example](../stages/05-claude-code-ecosystem.en.md). For installation and testing, use the instructions for the project you choose.
 
 ## 🧩 Five terms to separate first
 
-- **MCP Server**: a program or hosted service that exposes data or actions as MCP tools.
-- **Skill**: reusable instructions, scripts, templates, and references; loading differs by host.
-- **Plugin**: a host-specific package that may bundle Skills, commands, hooks, or MCP configuration; it is not the MCP specification.
-- **Remote MCP**: an MCP Server operated by a provider, usually using OAuth, so you do not run it locally.
-- **Permission Boundary**: the range an Agent can actually read, write, send, or delete. A tool being capable does not mean every action should run.
+- An **MCP Server** lets an assistant read data or use tools through MCP. You can run it on your computer or use a hosted service.
+- A **Skill** lists reusable steps and may include scripts, templates and references. Assistants may load Skills differently.
+- A **Plugin** adds Skills, commands, actions triggered by events (hooks) or MCP settings together. Each assistant defines its own plugin format outside the MCP standard.
+- With **Remote MCP**, a provider runs the server for you. You usually sign in with OAuth.
+- A **Permission Boundary** sets what an assistant can read, write, send or delete. Check whether each action is appropriate before running it.
 
 ## 📚 Five safe starting points
 
@@ -427,7 +427,7 @@ Collaboration tools may create issues, update PRs, or send messages; keep human 
 
 **What it does**: GitHub's official MCP — issues / PRs / repos / Actions / Codespaces.
 **Audience**: GitHub users who need to look up repositories, organize issues, or assist with PR review.
-**Notes**: prefer OAuth or a least-privilege token. Keep human approval before creating an issue, changing a PR, or triggering a workflow. To practice connecting an MCP server first, start with [B4 on Track B](../stages/05-claude-code-ecosystem.en.md).
+**Notes**: prefer OAuth or a least-privilege token. Keep human approval before creating an issue, changing a PR, or triggering a workflow. To practice connecting an MCP server first, start with [B3 on Track B](../stages/05-claude-code-ecosystem.en.md).
 
 ### [sooperset/mcp-atlassian](https://github.com/sooperset/mcp-atlassian) ⭐⭐⭐⭐⭐
 
@@ -1342,7 +1342,7 @@ Research Skills can organize literature and writing workflows; the researcher re
 
 **What it does**: Uses a set of research Skills to cover literature triage, research design, project context, manuscript writing, and multi-AI delegation, distributed through a marketplace.
 **Audience**: grad students / postdocs wanting a complete "research workflow" skill set in one drop.
-**Notes**: marketplace format, aligns with the plugin/marketplace concept taught in 5.4 of B4.
+**Notes**: marketplace format, aligns with the plugin/marketplace concept taught in 5.4 of B3.
 
 ### [WenyuChiou/academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills) ⭐⭐⭐
 
@@ -1611,7 +1611,7 @@ Security governance tools narrow an Agent's permissions and execution scope; bui
 
 </div>
 
-**What it does**: a sandboxed execution environment for autonomous agents, with declarative policy over files, network and processes. Claude Code and Codex run inside it unmodified; OpenClaw goes through NemoClaw, the next entry below.
+**What you can learn**　Run commands in an isolated environment (a sandbox) and control which files, networks and programs an assistant can use. The [OpenShell support table](https://docs.nvidia.com/openshell/v0.0.116/about/supported-agents) lists different requirements for Claude Code and Codex. For Codex, the policy must specify the OpenAI endpoints and executable paths it can use.
 **Audience**: people who want an agent to actually execute commands without handing it the whole machine.
 **Notes**: Requires Docker, Podman, or host virtualization. The Windows WSL 2 path is experimental. Verify the isolation boundaries in a test environment before production use. The split against `toolhive`: toolhive governs MCP servers, this governs the Agent's own execution boundary.
 

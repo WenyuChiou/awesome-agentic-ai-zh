@@ -4,7 +4,7 @@
 
 跑法：
     pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=sk-ant-...
+    # 依同一個資料夾的 README 設定 ANTHROPIC_API_KEY。
     uvicorn starter_anthropic:app --reload --port 8000
     curl -X POST http://localhost:8000/chat -H 'Content-Type: application/json' -d '{"message": "hi"}'
 

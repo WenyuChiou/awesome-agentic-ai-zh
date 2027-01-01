@@ -4,12 +4,12 @@
 
 # Exercise 4: Add more steps, from ratio to percentage
 
-Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool-use-and-hello-agent.en.md) Exercise 4.
+An optional exercise in [C1 — Tools and the loop](../../../stages/03-tool-use-and-hello-agent.en.md).
 > 🎓 Open a terminal in the project folder that contains `stages` and `examples`. [Activate `.venv`](../../../resources/setup-guide.en.md#stage-3), then run `cd examples/stage-3/04-multi-step-reasoning`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 > 📚 **Follow the two population figures.** Find the two results from `lookup_population` and compare them with the inputs to `divide`. Which number is the denominator?
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese and English. **This exercise matches Section 4.3 (Plan-and-Solve: plan first, then do one step at a time)**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) introduces Plan-and-Solve in **Section 4.3**. You can try it here by listing the steps of the calculation first, then following them one by one.
 > - [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) (when to break a task into steps, and when not to)
 > - More resources: [C1 curated projects](../../../stages/03-tool-use-and-hello-agent.en.md#-curated-projects)
 
@@ -17,6 +17,8 @@ Corresponds to [C1 — Tool Use & Your First Agent Loop](../../../stages/03-tool
 ## Why this matters
 
 What percentage of New York’s population does Taipei have? Reuse the ReAct loop from Exercise 3. Have the model plan **3–5 steps**, using tools to look up both populations, divide one by the other and convert the ratio to a percentage.
+
+Try smaller numbers first. Suppose the two populations are 2 and 8. `divide` gives `2 ÷ 8 = 0.25`. To express that ratio per 100 people, `to_percentage` multiplies 0.25 by 100. The result is 25, or 25%.
 
 Use the same question, prompt and tools for each model. For this evaluation (Eval), record where each model succeeds, fails, skips a step or stops early.
 
@@ -40,15 +42,44 @@ Budget: **$0 API cost**; hardware, memory, and electricity are excluded.
 <a id="path-b-anthropic-cloud-comparison"></a>
 ### Cloud version (Anthropic, for comparison)
 
+**Budget** You can set aside US$0.10 per run. [Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) costs US$1 per million input tokens and US$5 per million output tokens at [standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
+
+At those rates, the estimated cost per request in US dollars is `(input tokens × 1 + output tokens × 5) ÷ 1,000,000`. Tool descriptions and system instructions count as input.
+
+Looking up populations and calculating a percentage can take several rounds. By default the program makes 1 model request per round for up to 8 rounds. Add the charges for the rounds that ran.
+
+The optional C1 exercises cost US$0 in API fees if you use only local models. Turning the weather tool into an MCP server doesn’t call a model. To estimate the chapter total, add the cloud charges for each exercise, including retries. If you switch models, use the new rates.
+
+<small>Model ID and standard rates checked · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
-$env:ANTHROPIC_API_KEY = "your-key"
-python starter_anthropic.py
 ```
 
-On macOS or Linux, replace the second line with `export ANTHROPIC_API_KEY="your-key"`.
+Choose the command for your shell. At the prompt, paste your key and press Enter. Your input stays hidden.
 
-Budget: reserve **$0.10** per run. Actual cost is `input tokens × $1 / 1,000,000 + output tokens × $5 / 1,000,000`; Tool Use also adds prompt tokens. Prices checked on `2026-08-27`.
+**PowerShell**
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>How do I set a key in Bash on macOS or Linux?</summary>
+
+On a Mac, type `bash` and press Enter to start Bash.
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+</details>
+
+Run the exercise in the same terminal.
+
+```powershell
+python starter_anthropic.py
+```
 
 Expected output (local version, when it finishes in exactly four tool steps). The program prints in Chinese, so this is a translation:
 
@@ -87,18 +118,19 @@ The hard part here is not arithmetic. It is splitting one big task into small st
 <a id="what-to-watch-on-each-path"></a>
 ## What to watch in each version
 
-Run each version once and note the results in this table:
+Use this table to check the local run. If you try the cloud version, record its results alongside it.
 
 | What to check | How to tell |
 |---|---|
-| Did it complete all 4 steps? | Count the `tool:` lines. If there are fewer, note which step is missing |
+| Did it complete all 4 steps? | Check the `tool:` lines locally or the tool names in `trace` for the cloud run. Which steps, if any, are missing? |
 | Was the order right? | Look up both populations, divide, then turn the result into a percentage |
 | Did it stop by itself? | It printed a final answer instead of being cut off at round 8 |
 | What did it cost? | The local version costs $0 in API fees; set aside $0.10 per run for the cloud version |
 
-**Same loop, different model: at which step does it start to go wrong?** That is what Exercise 4 wants you to see. When you choose a model for real use, compare results and cost on the same set of questions too.
+You’re done when you can trace both population figures through to the percentage. To compare models, use the same questions, find the first step where the results differ and compare costs.
 
-## Want smarter answers?
+<a id="want-smarter-answers"></a>
+## Optional practice with another model
 
 The default is the pinned model `claude-haiku-4-5-20251001`. To compare Sonnet:
 
@@ -106,7 +138,7 @@ The default is the pinned model `claude-haiku-4-5-20251001`. To compare Sonnet:
 $env:MODEL = "claude-sonnet-5"; python starter_anthropic.py
 ```
 
-Or, in the local version, switch to a larger model:
+If you have enough disk space, you can also use `ollama pull` to download one of the local models below. Run the line for the model you chose.
 
 ```powershell
 $env:MODEL = "qwen2.5:7b"; python starter.py

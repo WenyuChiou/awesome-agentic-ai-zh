@@ -4,19 +4,19 @@
 
 # 練習 2：三個工具，選對一個
 
-對應 [C1 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 2。
+這是 [C1 — 工具與迴圈](../../../stages/03-tool-use-and-hello-agent.md) 的選做練習。
 > 🎓 在專案最外層開終端機，先[啟用 `.venv`](../../../resources/setup-guide.md#stage-3)，再輸入 `cd examples/stage-3/02-multi-tool-selection`。照下面的指令裝好套件，先執行離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看模型怎麼回答，再啟動本機模型。[怎麼用這份教材](../../../docs/HOW_TO_USE.md)
 
 > 📚 **先看助手怎麼選工具。** 找出三個工具的說明。哪一句讓你知道該用 `calculator` 算這道題？
 >
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**想多練工具呼叫，讀第七章的 7.5 節（工具系統）**
+> - [hello-agents](https://github.com/datawhalechina/hello-agents) 的 **7.5 節** 介紹工具系統。想知道助手怎麼從好幾個工具裡選一個，可以從這裡看起。
 > - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use)（從一個工具、多個工具到同時呼叫，都有可以執行的 notebook）
 > - 更多教材看 [C1 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)
 
 
 ## 為什麼這題重要
 
-問模型「明天有會議嗎？」它會選搜尋（`web_search`）、計算（`calculator`），還是查行事曆（`calendar_lookup`）？試著改寫工具規格（Schema）中的名稱（`name`）、說明（`description`）或參數（`parameters`），看看模型的選擇有沒有變。
+兩個版本都先問「(19 × 42) − 8 等於多少？」模型有三個工具可選。它可以搜尋（`web_search`）、計算（`calculator`）或查行事曆（`calendar_lookup`）。先看 `tool` 是不是 `calculator`，再看 `observation` 裡的答案是不是 `790`。
 
 <a id="怎麼跑--兩條路徑"></a>
 ## 怎麼跑 — 兩種版本
@@ -38,15 +38,44 @@ python starter.py
 <a id="path-banthropic雲端比較"></a>
 ### 雲端版（Anthropic、拿來比較）
 
+**預算提醒**　跑一次程式，可以先預留 US$0.05。[Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) 的[標準費率](https://platform.claude.com/docs/en/about-claude/pricing)是每百萬個輸入 token 1 美元、每百萬個輸出 token 5 美元。
+
+按上面的單價，一次請求的費用（美元）約為 `(輸入 token 數 × 1 + 輸出 token 數 × 5) ÷ 1,000,000`。工具說明和系統提示也算輸入。
+
+這題只請模型選工具、填入算式，答案由程式自己算。順利跑完，通常只要付 1 次請求的費用。
+
+C1 的選做練習如果只用本機模型，API 費用是 US$0。把天氣工具接成 MCP 那一題，不會呼叫模型。想知道整章花了多少錢，可以把各題的雲端費用加起來，重試也要算進去。換模型時，記得用新模型的單價。
+
+<small>模型 ID 與標準費率核對 · 2026-12-29 UTC</small>
+
 ```powershell
 pip install -r requirements.txt
-$env:ANTHROPIC_API_KEY = "your-key"
-python starter_anthropic.py
 ```
 
-macOS／Linux 把第二行換成 `export ANTHROPIC_API_KEY="your-key"`。
+依你用的終端機選一組。看到提示後再貼上金鑰，按 Enter。畫面上不會顯示金鑰。
 
-預算：每次先保留 **$0.05**。實際費用依 `輸入 tokens × $1 / 1,000,000 + 輸出 tokens × $5 / 1,000,000` 計算，Tool Use 還會加入 prompt tokens；價格查核日：`2026-08-27`。
+**PowerShell**
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Anthropic API key' -AsSecureString)).Password
+```
+
+<details markdown="1">
+<summary>macOS／Linux 怎麼用 Bash 設定金鑰？</summary>
+
+用 Mac 的話，可以先輸入 `bash` 再按 Enter，切換到 Bash。
+
+```bash
+read -r -s -p 'Anthropic API key: ' ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+</details>
+
+在同一個終端機視窗執行練習。
+
+```powershell
+python starter_anthropic.py
+```
 
 預期看到（本機版）：
 
@@ -57,6 +86,8 @@ macOS／Linux 把第二行換成 `export ANTHROPIC_API_KEY="your-key"`。
    observation: 790
 ✅ 練習 2 通過 — 你已用本機 qwen2.5:3b 跑通 multi-tool selection、$0/run
 ```
+
+換成「明天有會議嗎？」會選哪個工具？先看 `test.py` 的 `test_llm_selects_calendar`。這個測試模擬模型選了 `calendar_lookup`，查的是範例行程。想換題目，可以改 `starter.py` 或 `starter_anthropic.py`。檔案最後的 `assert` 也要跟著改。這一題要檢查的是 `calendar_lookup`，原本的算式才用 `calculator`。
 
 <a id="不花錢驗證程式邏輯mock-based"></a>
 ## 不花錢驗證程式邏輯

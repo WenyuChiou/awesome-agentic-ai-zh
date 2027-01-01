@@ -6,9 +6,11 @@
 
 <div class="aaz-stage-start" markdown="1">
 
-你和朋友要去东京玩五天四夜。假设第三天会下雨，原本安排好的公园行程怎么办？
+和朋友去东京玩五天四夜。第三天下雨，原定的公园行程怎么改？
 
 **AI 智能体（AI Agent）** 是能照着你的目标，一步步帮你做事的 AI 系统。每做完一步，它会看结果，再决定要继续、换个做法，还是停下来问你。
+
+记错一笔餐费，助手会怎么改？你也能算算看。
 
 <div class="aaz-start-actions">
 <a class="aaz-primary" href="#expense-practice" target="_self">试着报销餐费</a>
@@ -20,7 +22,7 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 我该从哪里开始？
 
-新手请往下读。用过 AI 助手，可以先<a href="../branches/for-everyday-users.zh-Hans.md#reminder-practice">试着整理提醒</a>，或<a href="01-llm-basics.zh-Hans.md"><strong>认识语言模型</strong></a>。
+新手请往下读。用过 AI 助手，可以先<a href="../tracks/personal/A1-read-messages.zh-Hans.md">整理下周的消息</a>，或<a href="01-llm-basics.zh-Hans.md"><strong>认识语言模型</strong></a>。
 
 <a id="-学习目标"></a>
 
@@ -64,8 +66,6 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> 核心名词
 
-这段行程会用到五个词。
-
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="安排行程的五个名词">
 <table align="center">
   <thead><tr><th scope="col">先处理什么</th><th scope="col">正式核心词</th><th scope="col">通俗解释</th><th scope="col">在这一章怎么用</th></tr></thead>
@@ -106,7 +106,7 @@
 
 ### 要让助手读取我的文件吗？
 
-查开馆时间只需要日期和场馆名称。若要把行程文件交给助手，先确认它能读取哪些文件。
+查开馆时间只要日期和场馆名称。要给它行程文件，先确认它能读取哪些文件。
 
 <a id="expense-practice"></a>
 <a id="动手练习试着报销餐费"></a>
@@ -115,7 +115,7 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> 动手练习：餐费报销
 
-假设你出差回来，要分清楚花了多少、能报销多少。打开平常用的 AI 助手，把下面这段粘贴到新对话里。没用过？选一个打得开的，例如 DeepSeek、Kimi 或 ChatGPT，免费版就行。不必上传收据或连接银行账户。
+午餐金额改了，助手能算对总额吗？打开 ChatGPT、Gemini 等聊天 App，用免费版粘贴这段，约 5 分钟。不必上传收据或连接银行账户。
 
 ```text
 这是我出差一天的餐费。
@@ -126,7 +126,7 @@
 请列成表格，算出总额。
 ```
 
-80 + 120 + 150 = **350 元**。先记下答案，再把下面这段粘贴到同一个对话里。
+80 + 120 + 150 = **350 元**。再把这段粘贴到同一个对话里。
 
 ```text
 午餐我记错了，是 130 元。
@@ -146,9 +146,9 @@
 | 实际花费 | 80 + 130 + 150 = **360 元** |
 | 可以报销 | 80 + 130 = **210 元** |
 
-晚餐的 150 元要算进实际花费，明细里也要留着。
+**算出 210 元就对了吗？** 再看明细，晚餐 150 元不能报销，仍然要算进实际花费。
 
-如果没说晚餐能不能报销，助手应该先问你，或标成“待确认”。
+要是没说晚餐能不能报销，它应该先问，或标成“待确认”。
 
 <a id="-完成检查"></a>
 
@@ -163,7 +163,8 @@
 
 ## <img class="course-symbol" src="../resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 下一步
 
-计算器能算出总额。可是你说“午餐我记错了”，助手怎么知道该改哪一笔？到 <a href="01-llm-basics.zh-Hans.md" target="_self">Stage 1</a>，看看语言模型怎么回答。
+- **想先拿来用**　到<a href="../tracks/personal/A1-read-messages.zh-Hans.md">路线 A</a>，用手机整理下周的消息，约 30 分钟。
+- **想先弄懂它**　你说“午餐记错了”，它怎么知道改哪一笔？到 <a href="01-llm-basics.zh-Hans.md" target="_self">Stage 1</a> 看看。路线 B、C 也往这里走。
 
 <a id="find-a-project"></a>
 <a id="-怎么找现成的开源工具"></a>

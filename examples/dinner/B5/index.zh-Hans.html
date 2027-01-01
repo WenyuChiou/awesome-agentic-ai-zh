@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>哪天一起吃饭？</title>
+<style>
+* { box-sizing: border-box }
+:root { font: 16px/1.6 system-ui, "Noto Sans SC", "Microsoft YaHei", sans-serif; color: #3a4243; background: #fbf7ef }
+body { margin: 0 }
+main { max-width: 640px; margin: auto; padding: 20px clamp(12px, 4vw, 28px) 24px }
+h1 { font-size: clamp(1.35rem, 6vw, 1.75rem); line-height: 1.35; margin: 0 0 14px; color: #315774 }
+.days { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 8px; margin-bottom: 8px }
+.day { padding: 10px 6px; border: 2px solid #e4dccb; border-radius: 14px; background: #fff; text-align: center }
+.day b { display: block; font-size: 1.7rem; line-height: 1.25; font-variant-numeric: tabular-nums }
+.day small { display: block; min-height: 1.5em; font-size: .84rem; font-weight: 700; color: #2a6255 }
+.day.best { border-color: #5c907f; background: #eaf3ea }
+#answer { margin: 0 0 4px; font-size: 1.08rem; font-weight: 700; color: #2a6255 }
+#waiting { margin: 0 0 14px; font-size: .94rem; color: #8b5524 }
+table { width: 100%; border-collapse: separate; border-spacing: 0 6px; table-layout: fixed }
+th { font-size: .9rem; text-align: left; font-weight: 700; overflow-wrap: anywhere }
+thead th { text-align: center } thead th:first-child { text-align: left }
+td { padding: 0 3px }
+button, input, select { font: inherit; min-height: 44px; border-radius: 10px; border: 1.5px solid #cfd6d2; background: #fff; color: inherit }
+td button { width: 100%; padding: 4px 0; font-size: .92rem; cursor: pointer }
+td button[data-s="yes"] { background: #dcecdf; border-color: #5c907f; color: #214f45; font-weight: 700 }
+td button[data-s="no"] { background: #f3e3dd; border-color: #d8a99c; color: #8b3b30 }
+td button[data-s="wait"] { border-style: dashed; color: #6b7274 }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px }
+.row label { font-weight: 700 }
+.row input { flex: 1 1 130px; min-width: 0; padding: 4px 12px }
+.row select { padding: 4px 10px }
+.row button { padding: 4px 16px; background: #315774; border-color: #315774; color: #fff; font-weight: 700; cursor: pointer }
+.row { position: relative }
+.row input[type="file"] { position: absolute; width: 1px; min-height: 0; height: 1px; padding: 0; opacity: 0 }
+.row label.pick { padding: 8px 16px; border-radius: 10px; background: #2a6255; color: #fff; cursor: pointer }
+input:focus-visible + label.pick { outline: 3px solid #c58e50; outline-offset: 2px }
+.note { margin: 8px 0 0; font-size: .94rem; color: #8b5524 }
+#results td, #results th { padding: 6px 4px; font-size: .92rem; border-top: 1px solid #e4dccb; vertical-align: top; text-align: left; font-weight: 400 }
+#results th, #results tr > :last-child { font-weight: 700 }
+#results .bad { color: #8b3b30 } #results .good { color: #2a6255 }
+:focus-visible { outline: 3px solid #c58e50; outline-offset: 2px }
+footer { margin-top: 14px; font-size: .86rem; color: #62696a }
+</style>
+<main>
+<h1>哪天一起吃饭？</h1>
+<div class="days" id="days"></div>
+<p id="answer" aria-live="polite"></p>
+<p id="waiting"></p>
+<div class="row"><label for="must">一定要到</label><select id="must"></select></div>
+<div class="row"><input type="file" id="file" accept=".csv"><label class="pick" for="file">导入回复</label></div>
+<p class="note" id="imported" aria-live="polite"></p>
+<table>
+<thead><tr id="head"></tr></thead>
+<tbody id="people"></tbody>
+</table>
+<form class="row" id="add"><input id="name" maxlength="10" placeholder="再加一位朋友" aria-label="朋友的名字" required><button>加入</button></form>
+<div class="row"><button type="button" id="reset">清空，重新开始</button></div>
+<div class="row"><input type="file" id="cases" accept=".csv"><label class="pick" for="cases">跑考题</label></div>
+<p class="note" id="score" aria-live="polite"></p>
+<table id="results"></table>
+<footer>点格子可以切换：还没回 → 有空 → 没空。跑考题不会动到上面的回复。</footer>
+</main>
+<script>
+const words = { wait: "还没回", yes: "有空", no: "没空" };
+const next = { wait: "yes", yes: "no", no: "wait" };
+const start = {
+  days: ["周五", "周六", "周日"],
+  people: [{"name": "小安", "replies": ["yes", "yes", "no"]}, {"name": "阿哲", "replies": ["no", "yes", "yes"]}, {"name": "小雨", "replies": ["no", "yes", "yes"]}, {"name": "大勇", "replies": ["no", "no", "yes"]}],
+  must: "",
+};
+let plan = structuredClone(start);
+const $ = id => document.getElementById(id);
+const join = names => names.join("、");
+
+// 没回复的人不算有空，名字另外列出来。
+function count({ days, people }) {
+  return days.map((_, d) => people.filter(p => p.replies[d] === "yes").length);
+}
+// 一样多人就都推荐，不替用户决定。一定要到的人没空，那天就不推荐。
+function bestDays(plan) {
+  const guest = plan.people.find(p => p.name === plan.must);
+  const open = plan.days.map((_, d) => !guest || guest.replies[d] === "yes");
+  const counts = count(plan), most = Math.max(0, ...counts.filter((_, d) => open[d]));
+  return most ? plan.days.map((_, d) => d).filter(d => open[d] && counts[d] === most) : [];
+}
+const known = { yes: ["有空", "可以", "yes"], no: ["没空", "不行", "no"] };
+const toState = word => known.yes.includes(word.toLowerCase()) ? "yes" : known.no.includes(word.toLowerCase()) ? "no" : "wait";
+// 加了引号的格子，里面可以有逗号和换行。
+function toRows(text) {
+  const rows = [[""]];
+  let quoted = false;
+  text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], row = rows.at(-1), last = row.length - 1;
+    if (quoted && c === '"' && text[i + 1] === '"') row[last] += text[++i];
+    else if (c === '"' && (quoted || !row[last].trim())) quoted = !quoted;
+    else if (quoted || !",\n".includes(c)) row[last] += c;
+    else if (c === ",") row.push("");
+    else rows.push([""]);
+  }
+  return rows.map(row => row.map(cell => cell.trim())).filter(row => row.some(cell => cell));
+}
+
+const rowsOf = async file => toRows(await file.text().catch(() => ""));
+
+// 同一个人回两次，看后面那次。看不懂的回复不算有空，另外列出来。
+function readReplies(rows) {
+  const [head = [], ...lines] = rows, at = head.indexOf("名字");
+  const dayAt = head.map((_, i) => i).filter(i => i !== at && head[i] && !["时间戳记", "电子邮件地址", "电子邮件", "备注", "题目", "一定要到", "应该推荐"].includes(head[i]));
+  if (at < 0 || !dayAt.length) return null;
+  const people = [], unclear = new Map();
+  for (const line of lines) {
+    const name = line[at];
+    if (!name) continue;
+    const replies = dayAt.map(i => toState(line[i] || ""));
+    unclear.set(name, dayAt.filter((i, d) => replies[d] === "wait" && line[i] && line[i] !== words.wait)
+      .map(i => `${name} ${head[i]}“${line[i]}”`));
+    const same = people.find(p => p.name === name);
+    if (same) same.replies = replies; else people.push({ name, replies });
+  }
+  return { days: dayAt.map(i => head[i]), people, unclear: [...unclear.values()].flat() };
+}
+
+function draw() {
+  const { days, people } = plan, counts = count(plan), best = bestDays(plan);
+  try { localStorage.setItem("dinner-zh-Hans-b5", JSON.stringify(plan)); } catch { /* 浏览器不让网页存数据时，照常使用，只是不会留下来。 */ }
+  $("days").replaceChildren(...days.map((day, d) => {
+    const box = document.createElement("div"), number = document.createElement("b"), tag = document.createElement("small");
+    box.className = best.includes(d) ? "day best" : "day";
+    number.textContent = `${counts[d]} 人`;
+    tag.textContent = best.includes(d) ? "推荐" : "";
+    box.append(day, number, tag);
+    return box;
+  }));
+  $("answer").textContent = !best.length ? "目前选不出日期，先问问大家"
+    : best.length > 1 ? `${join(best.map(d => days[d]))}一样多人，由你决定`
+    : `建议约${days[best[0]]}`;
+  const waiting = people.filter(p => p.replies.includes("wait")).map(p => p.name);
+  $("waiting").textContent = waiting.length ? `还没回：${join(waiting)}` : "大家都回复了";
+  $("must").replaceChildren(new Option("没有", ""), ...people.map(p => new Option(p.name, p.name, false, p.name === plan.must)));
+  $("head").replaceChildren(...["朋友", ...days].map(text => {
+    const cell = document.createElement("th");
+    cell.scope = "col"; cell.textContent = text; return cell;
+  }));
+  $("people").replaceChildren(...people.map((p, i) => {
+    const row = document.createElement("tr"), head = document.createElement("th");
+    head.scope = "row"; head.textContent = p.name; row.append(head);
+    p.replies.forEach((state, d) => {
+      const cell = document.createElement("td"), button = document.createElement("button");
+      button.type = "button"; button.dataset.s = state; button.textContent = words[state];
+      button.setAttribute("aria-label", `${p.name} ${days[d]} ${words[state]}`);
+      button.onclick = () => { p.replies[d] = next[state]; draw(); $("people").rows[i].cells[d + 1].firstChild.focus(); };
+      cell.append(button); row.append(cell);
+    });
+    return row;
+  }));
+}
+$("add").onsubmit = event => {
+  event.preventDefault();
+  const name = $("name").value.trim();
+  if (!name || plan.people.some(p => p.name === name)) return;
+  plan.people.push({ name, replies: plan.days.map(() => "wait") });
+  $("name").value = ""; draw();
+};
+$("must").onchange = event => { plan.must = event.target.value; draw(); };
+$("reset").onclick = () => {
+  if (!confirm("要清掉填好的回复吗？")) return;
+  plan = structuredClone(start); draw();
+  if ($("imported")) $("imported").textContent = "";
+};
+try { plan = JSON.parse(localStorage.getItem("dinner-zh-Hans-b5")) || plan; } catch { /* 浏览器不让网页存数据时，照常使用，只是不会留下来。 */ }
+$("file").onchange = async event => {
+  const [file] = event.target.files;
+  if (!file) return;
+  const read = readReplies(await rowsOf(file));
+  event.target.value = "";
+  if (!read) { $("imported").textContent = "读不懂这个文件，原本的数据没有动。"; return; }
+  if (!confirm(`读到 ${read.people.length} 位朋友。要换掉画面上的回复吗？`)) return;
+  plan = { days: read.days, people: read.people, must: read.people.some(p => p.name === plan.must) ? plan.must : "" };
+  $("imported").textContent = `已导入 ${read.people.length} 位。` + (read.unclear.length ? `看不懂，先当成还没回：${join(read.unclear)}` : "");
+  draw();
+};
+$("cases").onchange = async event => {
+  const [file] = event.target.files;
+  if (!file) return;
+  const [head = [], ...lines] = await rowsOf(file), col = name => head.indexOf(name);
+  event.target.value = "";
+  if (col("题目") < 0 || !readReplies([head, ...lines])) { $("score").textContent = "读不懂这个文件，原本的数据没有动。"; return; }
+  const groups = new Map();
+  for (const line of lines) groups.set(line[col("题目")], [...(groups.get(line[col("题目")]) || []), line]);
+  let passed = 0;
+  $("results").replaceChildren(...[["题目", "应该推荐", "网页推荐"], ...groups].map((entry, i) => {
+    const row = document.createElement("tr");
+    let cells = entry;
+    if (i) {
+      const [title, group] = entry, test = readReplies([head, ...group]);
+      const first = name => group.map(line => line[col(name)]).find(cell => cell) || "";
+      const want = first("应该推荐").split(/[,，、]/).map(day => day.trim()).join("、"), must = first("一定要到");
+      const got = bestDays({ ...test, must }).map(d => test.days[d]).join("、") || "选不出来";
+      const good = got === want;
+      passed += good;
+      row.className = good ? "good" : "bad";
+      cells = [title, want, `${good ? "✓" : "✗"} ${got}`];
+    }
+    row.append(...cells.map(text => {
+      const cell = document.createElement(i ? "td" : "th");
+      cell.textContent = text; return cell;
+    }));
+    return row;
+  }));
+  $("score").textContent = `${groups.size} 题，对了 ${passed} 题。`;
+};
+draw();
+// Shown inside a lesson page: let the frame grow with the content.
+if (window.frameElement) new ResizeObserver(() => {
+  frameElement.style.height = Math.ceil(document.body.getBoundingClientRect().height) + 4 + "px";
+}).observe(document.body);
+</script>

@@ -159,7 +159,7 @@
 - Ollama 也有[雲端模型](https://docs.ollama.com/cloud)。只想用本機，依[常見問題](https://docs.ollama.com/faq)設定 `disable_ollama_cloud` 或 `OLLAMA_NO_CLOUD=1`。
 - LM Studio 下載好模型後可以[離線使用](https://lmstudio.ai/docs/app/offline)。哪些功能會連網，看[隱私說明](https://lmstudio.ai/app-privacy)。
 
-這份教材的練習用這三個本機模型：Stage 1–2 用 `gemma4:e4b`，C1–C3 的工具練習用 `qwen2.5:3b`，C4 用 `qwen3.5:4b`。這是教材的預設，不是模型排名。
+這份教材的練習主要用這幾個本機模型：Stage 1–2 用 `gemma4:e4b`，C1–C4 用 `qwen2.5:3b`，C2–C4 找資料再加 `qwen3-embedding:0.6b`，C4 的選做練習用 `qwen3.5:4b`。這是教材的預設，不是模型排名。
 
 </details>
 
@@ -228,7 +228,7 @@ uv venv --python 3.12 --seed .venv
 - Windows PowerShell 用 `.\.venv\Scripts\Activate.ps1`
 - Windows 命令提示字元（cmd）用 `.venv\Scripts\activate.bat`
 
-如果 PowerShell 不允許執行腳本，請改開命令提示字元（cmd）。回到專案最外層，執行上面 cmd 那一行。
+如果 PowerShell 不允許執行腳本，請改開命令提示字元（cmd）。回到專案最外層，執行上面 cmd 那一行。cmd 沒有 `cp`，練習要複製檔案時，用檔案總管就好。
 
 在剛才的視窗執行 `python -m pip --version`，確認路徑包含 `.venv`，版本顯示 `python 3.12`。回到 [C1](../stages/03-tool-use-and-hello-agent.md)，用同一個終端機做練習。
 
@@ -373,7 +373,7 @@ Claude Code 要付費方案、Console 帳號，或官方支援的雲端服務才
 
 **Skill（技能包）** 是一個資料夾，寫好名稱、什麼時候用、怎麼做，下次就能重複用。它不會幫你擋下危險動作。
 
-第一個動作：建立 `.claude/skills/hello-skill/SKILL.md`。
+先建立 `.claude/skills/hello-skill/SKILL.md`。測試時，分開看兩件事。回覆有兩種語言嗎？工具有記錄這次用到 `hello-skill` 嗎？
 
 <details markdown="1">
 <summary>查看可直接複製的 SKILL.md</summary>
@@ -386,14 +386,18 @@ description: 當使用者明確請你打招呼時，用兩種語言回覆。
 
 當使用者請你打招呼時：
 
-1. 用繁體中文說一次 hello。
-2. 用英文說一次 hello。
+1. 先用繁體中文打個招呼。
+2. 再用英文打個招呼。
 3. 不讀檔、不連網、不執行其他工具。
 ```
 
-在這個專案開啟 `claude`，輸入「請打招呼」。看到兩種語言，而且沒有多做其他動作，就完成了。
+在這個專案開啟 `claude`，輸入「請跟我打個招呼」。先看回覆是否先用繁體中文、再用英文，並確認沒有其他動作。
 
-想多了解，看 [B4 5.3 — Skills](../stages/05-claude-code-ecosystem.md#53--skillsclaude-code-的行為層-claude-code-生態最關鍵的一層)，更多範例看 [Cookbook](cookbook.md)。
+再查這次的使用紀錄，看看有沒有列出 `hello-skill`。如果工具沒有顯示紀錄，就只記下回覆是否符合預期。光看回答，無法確定助手用了哪個 Skill。
+
+換個說法再試一次，例如「請向新同事打招呼」。
+
+想多了解，看 [B3 5.3 — Skills](coding-agent-reference.md#53--skillsclaude-code-的行為層-claude-code-生態最關鍵的一層)，更多範例看 [Cookbook](cookbook.md)。
 
 </details>
 
@@ -420,8 +424,8 @@ description: 當使用者明確請你打招呼時，用兩種語言回覆。
 |:---|:---|
 | 認識模型、詞元和上下文視窗 | [Stage 1 — 認識語言模型](../stages/01-llm-basics.md) |
 | 直接學怎麼寫提示詞 | [Stage 2 — 提示詞設計](../stages/02-prompt-engineering.md) |
-| 用終端機裡的助手工作 | [B1 — 改一行，再還原](../tracks/cli/A1-cli-intro.md) |
-| 把工具接給助手，看各家還能做什麼 | [B4 — 接工具](../stages/05-claude-code-ecosystem.md) |
+| 用終端機裡的助手工作 | [B1 — 想清楚](../tracks/cli/A1-cli-intro.md) |
+| 把工具接給助手，看各家還能做什麼 | [B3 — 接工具](../stages/05-claude-code-ecosystem.md) |
 | 用自己電腦上的模型 | [Cookbook：本機模型教學](cookbook.md#6-用自己電腦上的模型改程式) |
 | 還分不清 OpenRouter、Ollama、OpenCode 或 Pi | [名詞表：先分清五種工具身分](glossary.md#-先分清五種工具身分) |
 
