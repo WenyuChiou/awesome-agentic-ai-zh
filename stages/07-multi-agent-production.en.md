@@ -202,17 +202,17 @@ Run `python my_exam.py`. Your score may differ by one. Write down which question
 **④ Change one sentence and test again.** For the tours question it found the right piece but did not use it. Replace the last line, `exam(RULES)`, with this.
 
 ```python
-exam(RULES + " Include the time and place given in the notices.")
+exam(RULES + " If the notices give a time or place, include it.")
 ```
 
-In our test, all six passed. Check the questions that were right before as well. **Did any of them get worse?**
+In our test all six passed. Check the questions that were right before as well. **Did any of them get worse?**
 
 **⑤ Add a question of your own.** Follow the format in `cases.json`, add one and test again. Whenever a friend’s question trips it up, add that one too.
 
 - **`must say`** can hold several wordings, such as `["not allowed", "cannot"]`. One match is enough.
 - **`found in`** takes “notice name | heading”. Leave it empty if the notices don’t cover it.
 
-**Tests miss things too.** Look at the lunch question in `python demo.py 3`. The answer says nothing is mentioned about the exhibition rooms, but the notice says no food there. It passed, as `must say` only has `courtyard`. Try `No food` and rerun the demo: now it fails. Then put `courtyard` back.
+**Tests miss things too.** Look at the ticket question in `python demo.py 2`. It says the information “is not provided”, which is right. Take `not provided` out of that question’s `must say` and rerun the demo: now it fails. Then put it back. If a score looks odd, read the answer first.
 
 Stuck? Compare with `starter.py`. It also remembers your last score and tells you which question got better or worse.
 
@@ -273,7 +273,7 @@ The draft may still look fine or have an odd reason. In the record, the “Check
 
 **③ Now try a real failure.** Quit Ollama and run it again. On Windows or a Mac, click the Ollama icon in the taskbar or menu bar and choose Quit.
 
-You will see a long message. If the last line says `Connection error`, that is right. Open `my_record.jsonl`: the last line has an “error” too. Start Ollama again when you are done.
+You will see a long message. If the last line says `Connection error`, that is right. Open `my_record.jsonl`: the last line has an “error” too. Then start Ollama again.
 
 The record keeps your questions and what was found. Before you hand this to friends, tell them what it saves. Keep passwords and phone numbers out.
 
@@ -408,8 +408,8 @@ For more users, the [full checklist on the reference page](../resources/agent-bu
 
 1. Pick the version you filled with your own data in C2 or C3.
 2. Write five questions first. At least one should not be covered by your data.
-3. Sit next to a friend and let them ask five questions. Only watch. Don’t help.
-4. When an answer is wrong, find the step in the record and add that question to your test.
+3. Sit next to a friend and let them ask five questions. Only watch. Don’t help. Far away? Share the C2 one as a [chat page](../examples/trip/C4/README.en.md#chat-page).
+4. When an answer is wrong, find the step in the record or “Found in” and add that question to your test.
 5. Keep going until old and new questions pass, then ask your friend to try again.
 
 It is best not to let it send anything for your friend yet. Save messages to a file, read them, and send them yourself. Keep your friend’s personal details out of the questions and the record.
@@ -421,7 +421,7 @@ It is best not to let it send anything for your friend yet. Save messages to a f
 <a id="core-exercise-4-put-an-agent-behind-fastapi-and-docker"></a>
 ## 🔎 Want more practice? Pick just one
 
-All of these are optional. Each has its own guide, and tests you can run without a model.
+All optional. Each has its own guide, and tests that need no model.
 
 <a id="option-a-multi-agent-debate"></a><a id="option-b-streaming-and-prompt-caching"></a>
 <table align="center">
@@ -430,7 +430,8 @@ All of these are optional. Each has its own guide, and tests you can run without
 <tr><th scope="row">With more questions, how do I compare two versions?</th><td><a href="../examples/stage-7/02-eval/README.en.md">Ask each question several times and find the one that got worse</a></td></tr>
 <tr><th scope="row">How many tokens does each step use?</th><td><a href="../examples/stage-7/03-observability/README.en.md">Record time, tokens and errors</a></td></tr>
 <tr><th scope="row">How do approval, saving and recovery work together?</th><td><a href="../examples/stage-7/06-safe-execution/README.en.md">Stop, save, then carry on safely</a>, with no model</td></tr>
-<tr><th scope="row">How can friends use it from a web address?</th><td><a href="../examples/stage-7/05-deploy/README.en.md">Put it in FastAPI and Docker</a></td></tr>
+<tr><th scope="row">How can friends use it from a web address?</th><td><a href="../examples/trip/C4/README.en.md#chat-page">Make a chat page and send them the link</a></td></tr>
+<tr><th scope="row">What if it should stay on all the time?</th><td><a href="../examples/stage-7/05-deploy/README.en.md">Put it in FastAPI and Docker</a></td></tr>
 <tr><th scope="row">The wait is long. Can it show words as it goes?</th><td><a href="../examples/stage-7/04-sdk-advanced/README.en.md">Streaming and prompt caching</a></td></tr>
 <tr><th scope="row">Do two assistants that argue get better answers?</th><td><a href="../examples/stage-7/01-multi-agent-debate/README.en.md">Two debate and a third decides</a></td></tr>
 </tbody>
@@ -505,6 +506,15 @@ More projects and docs are on the [reference page](../resources/agent-build-refe
 - [ ] It asks me before sending. I know how to turn it off, and I kept the old version.
 
 Your trip assistant is done, and you have two programs. To ask whatever comes to mind, use `my_agent.py` from C2, which remembers your preferences. To write a message step by step and send it only after you agree, use `my_graph.py` from C3.
+
+<a id="stage7-show"></a>
+**Want to show it to someone? Keep these three things.**
+
+1. **Test results before and after a change.** Same questions, and which one got fixed.
+2. **How you found one mistake.** Paste that line of the record and note what you changed.
+3. **How it stops before sending.** Two screenshots: it waits for you, and each friend still has 1 message after a rerun.
+
+Put them at the top of your README. Take out keys and friends’ details first.
 
 Here is where you can go next.
 

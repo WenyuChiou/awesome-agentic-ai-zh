@@ -9,6 +9,7 @@ from pathlib import Path
 import record
 import send_once
 import starter
+import web
 from demo import SAID, pages, said
 from starter import CASES, compare, exam, grade
 
@@ -100,6 +101,27 @@ def test_a_longer_trip_name_does_not_hide_a_shorter_one():
         send_once.send_all("星星")
         assert len(send_once.OUTBOX.read_text(encoding="utf-8").splitlines()) == 6
         assert not (folder / "progress.tmp").exists(), "寫到一半的檔案不能留著"
+
+
+def test_the_chat_page_answers_from_the_notices_and_shows_where():
+    seen = []
+
+    def reply(rules, found, question):
+        seen.append((rules, found, question))
+        return "上午 9 點到下午 5 點。"
+
+    text = web.chat(CASES[0]["問題"], [], answer=reply, search=pages)
+    assert text.startswith("上午 9 點到下午 5 點。") and CASES[0]["翻到"] in text
+    assert seen == [(starter.RULES, pages(CASES[0]["問題"]), CASES[0]["問題"])]
+
+
+def test_the_paid_model_never_gets_a_public_link():
+    assert web.pick_answer(["web.py", "share"]) is starter.answer
+    try:
+        web.pick_answer(["web.py", "cloud", "share"])
+    except SystemExit:
+        return
+    raise AssertionError("付費的模型不能開給別人用")
 
 
 if __name__ == "__main__":

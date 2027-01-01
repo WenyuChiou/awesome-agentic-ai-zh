@@ -21,6 +21,7 @@ examples/trip/**/C4/outbox.txt
 examples/trip/**/C4/progress.json
 examples/trip/**/C4/progress.tmp
 examples/trip/**/C4/record.jsonl
+examples/trip/**/.gradio/
 examples/stage-7/02-eval/reports/
 
 # Generated

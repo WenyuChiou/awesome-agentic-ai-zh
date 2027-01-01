@@ -33,7 +33,7 @@ C2 最後那一題，助手翻了公告，卻忘了查天氣。要做的事一�
 ## 📌 學習目標
 
 - 請模型先列步驟，再由程式一步一步照著做。
-- 看計畫就知道漏了哪一步，或多了哪一步。
+- 看計畫就知道漏了或多了哪一步。
 - 用 LangGraph 排順序、存進度，關掉視窗也能接著做。
 - 送出訊息這種收不回來的事，先停下來等你同意。
 
@@ -140,7 +140,7 @@ python starter.py
 python starter.py y
 ```
 
-看到「送出了」，再打開 `outbox.txt` 找剛才那則訊息。練習時不會真的寄給誰，存進這個檔案就當作送出。
+看到「送出了」，再打開 `outbox.txt` 找剛才那則訊息。練習時不會真的寄出。
 
 再執行一次同樣的指令，它會說「沒有草稿在等你」，不會多送一則。
 
@@ -270,7 +270,7 @@ def send(draft):
 
 練習 2 有個麻煩。它問「要送出嗎？」時，你把視窗關掉，剛才查的、寫的就全沒了。
 
-自己存進度當然可以，只是每換一個流程就要重寫。**框架**把這些做好了。這裡用 LangGraph，免費，用的人也多。
+自己存進度也行，只是換個流程就要重寫。**框架**把這些做好了。這裡用免費的 LangGraph。
 
 新增 `my_graph.py`。
 
@@ -430,7 +430,7 @@ python starter_anthropic.py y
 ## 🩺 結果怪怪的，先看計畫
 
 - **計畫少一步**　在 `PLANNER` 的例子裡，補上那種步驟。
-- **計畫多一步，或寫錯館名**　模型有時會照抄例子。實際試過問「週六去月河館好嗎？」，它也列了例子裡的「拍照」。先印出計畫看一眼，再讓程式動手。
+- **計畫多一步，或寫錯館名**　模型有時會照抄例子裡的「拍照」。先印出計畫看一眼，再讓程式動手。
 - **計畫對，查到的不對**　問題在 `do`，跟模型無關。
 - **都查對了，草稿卻漏掉時間**　模型常這樣。下一站教它寫完先檢查，沒寫到就重寫。
 
@@ -438,10 +438,10 @@ python starter_anthropic.py y
 <a id="-推薦小專案寫一篇台北旅遊簡介確認後再發布"></a>
 ## 🎒 推薦小專案：換成你自己的三步
 
-挑一件你常做、步驟差不多的事，例如「看冰箱剩什麼 → 查食譜 → 寫購物清單」，或「看行事曆 → 找空檔 → 寫邀約」。
+挑一件你常做、步驟差不多的事，例如「看冰箱剩什麼 → 查食譜 → 寫購物清單」。
 
 1. 改掉 `PLANNER` 裡的兩種步驟和例子。
-2. 在 `do` 裡，替每種步驟寫好要做的事。先用寫死的假資料就好。
+2. 在 `do` 裡，替每種步驟寫好要做的事。先用假資料就好。
 3. 最後一步停下來問你，再把結果存成檔案。
 
 **換上自己的三步前，先分清楚哪些收不回來。** 寄信、付款、刪檔案，都放在你同意之後。查資料那幾步，只讓它讀，不讓它改。
@@ -453,7 +453,7 @@ python starter_anthropic.py y
 <a id="練習-5答案格式不對就擋下來"></a>
 ## 🔎 想多練一點？挑一題就好
 
-都是選做，不做也能直接往下走。每題都有自己的說明，也能先跑不用模型的測試。
+都是選做，不做也能直接往下走。
 
 <a id="練習-1同一個-agent兩個-framework"></a>
 <a id="練習-2多-agent-角色分配"></a>
@@ -484,7 +484,7 @@ python starter_anthropic.py y
 <thead><tr><th scope="col">你遇到什麼</th><th scope="col">接著看</th></tr></thead>
 <tbody>
 <tr><th scope="row">想分給好幾個助手做<br>（Multi-Agent）</th><td>先讓一個做完。真的做不好，再看<a href="../resources/agent-build-reference.md#agent-patterns">查閱頁：一個做，還是分工做？</a></td></tr>
-<tr><th scope="row">不知道選哪個框架</th><td><a href="../resources/agent-build-reference.md#agent-frameworks">查閱頁：19 個專案比一比</a></td></tr>
+<tr><th scope="row">不知道選哪個框架</th><td><a href="../resources/agent-build-reference.md#agent-frameworks">查閱頁：21 個專案比一比</a></td></tr>
 <tr><th scope="row">想看 LangGraph 的另一個例子</th><td><a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph">Hugging Face：把信件分類</a>，英文</td></tr>
 <tr><th scope="row">想比較四種框架的寫法</th><td><a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md">Hello-Agents 第六章</a>，簡中，LangGraph 在 6.5 節</td></tr>
 <tr><th scope="row">想用現成的助手分工</th><td><a href="../resources/coding-agent-reference.md#track-b-start">怎麼把工作交給子助手（B3 查閱頁）</a></td></tr>
@@ -507,13 +507,15 @@ python starter_anthropic.py y
     <tr><td><a href="https://github.com/crewAIInc/crewAI">CrewAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想快速排出「查、寫、審」三個角色時看。</td><td>MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>其他寫法</th><td><a href="https://github.com/huggingface/smolagents">Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想讓模型寫程式來做事時看，要放在隔離環境裡跑。</td><td>Apache-2.0</td></tr>
-    <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想檢查每一格的格式時看。內容對不對，還是要自己核對。</td><td>MIT</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" nowrap>其他寫法</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想讓程式叫 Claude Code 改檔案時看，先設好權限。</td><td>MIT，另有 Anthropic 商業條款</td></tr>
+    <tr><td><a href="https://github.com/huggingface/smolagents">Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想讓模型寫程式來做事時看，要在隔離環境跑。</td><td>Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想檢查每一格的格式時看。內容還是要自己核對。</td><td>MIT</td></tr>
+    <tr><td><a href="https://github.com/google/adk-python">Google ADK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>平常用 Gemini 時看。</td><td>Apache-2.0</td></tr>
   </tbody>
 </table>
 </div>
 
-<small>專案狀態與授權查核於 2026-12-16 UTC。</small>
+<small>專案狀態與授權查核於 2026-12-31 UTC。</small>
 
 <a id="-進-stage-5-前的自我檢查"></a>
 ## ✅ 往下走之前的自我檢查
