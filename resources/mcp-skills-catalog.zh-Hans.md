@@ -1635,14 +1635,14 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 | 字段 | 内容 |
 |:---|:---|
 | 交付方式 | ChronoVM 官方托管远程 Streamable HTTP MCP（`https://chronovm.com/mcp`）；Bearer API key |
-| License | MIT（[`apenugon/chronovm`](https://github.com/apenugon/chronovm) 内的 SDK、adapter 与 skills）；托管 VMM 运行时为专有服务 |
+| License | Apache-2.0（[`apenugon/chronovm`](https://github.com/apenugon/chronovm) 根目录、`mcp-server` 与 skills）／MIT（部分包配置文件）<small>（核查 2027-01-01 UTC）</small>；托管 VMM 运行时为专有服务 |
 | 推荐度 | ⭐⭐⭐⭐（**官方供应商**） |
 
 </div>
 
-**教什么**：通过远程 Streamable HTTP MCP（`vm_fork`、`vm_exec`、`vm_checkpoint`、`chronofs_diff`、`chronofs_merge`），把 coding agent 的命令、测试与并行分支实验跑在独立的 Linux 6.12 KVM 微虚拟机里，无需在本机安装 Docker。
+**教什么**：通过远程 Streamable HTTP MCP（`vm_fork`、`vm_exec`、`vm_checkpoint`、`chronofs_diff`、`chronofs_merge`），把 coding agent 的命令、测试与并行分支实验跑在独立的裸金属 Linux 6.12 KVM 微虚拟机里，无需在本机安装 Docker。
 **适合谁**：想在 Claude Code、Codex 或 Cursor 上获得内核级隔离（每次执行独立 Linux kernel）与 copy-on-write 快照分叉、但不想自行维护本机虚拟化环境的开发者。
-**备注**：跟 `OpenShell`、`nono` 这类本机沙箱最大的取舍是数据位置：代码与命令是在 ChronoVM 远程 AWS `us-east-1` 主机执行，不要把未脱敏的生产环境密钥送进远程沙箱。工具发现与 5 个试用／估算工具免鉴权；完整 VM 操作需 Bearer API key（[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=awesome_agentic_ai_zh) 免费入门含 $5 额度、免信用卡、空闲休眠 $0/hr；付费方案 $29/月起）。
+**备注**：跟 `OpenShell`、`nono` 这类本机沙箱最大的取舍是数据位置：代码与命令是在 ChronoVM 远程 AWS `us-east-1` 主机执行，不要把未脱敏的生产环境密钥送进远程沙箱。工具发现与 5 个试用／估算工具免鉴权；完整 VM 操作需 Bearer API key。依[公开 MCP 定价表](https://chronovm.com/docs/mcp)（核查 2027-01-01），免费入门方案于 [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=awesome_agentic_ai_zh) 提供 $5 额度（免信用卡、空闲休眠 $0/hr），付费方案 $29/月起。
 
 </details>
 
