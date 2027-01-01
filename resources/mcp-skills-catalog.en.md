@@ -560,7 +560,7 @@ Collaboration tools may create issues, update PRs, or send messages; keep human 
 
 </div>
 
-**What it does**: Gives coding agents cross-session memory via MCP with 3-step progressive recall (`search`, `timeline`, `get_observations`) and project isolation. See the [upstream docs](https://docs.claude-mem.ai/) for setup.
+**What it does**: Gives coding agents cross-session memory via MCP with 3-step progressive recall (`search`, `timeline`, `get_observations`). It loads only the current project's memory by default, but queries can still reach other projects. See the [upstream docs](https://docs.claude-mem.ai/) for setup.
 **Audience**: Developers using Claude Code or other MCP clients across long-running projects who want prior decisions kept in reach.
 **Notes**: Saves session observations and explicit `save_memory` notes to local SQLite under `~/.claude-mem/` (`cmem.ai` cloud sync is optional). To remove it, run `npx claude-mem uninstall` and delete `~/.claude-mem/`. If cloud sync was enabled, clear data on `cmem.ai` too. [Usage analytics](https://docs.claude-mem.ai/telemetry) and [auto-update](https://docs.claude-mem.ai/auto-update) are on by default; you can turn both off.
 
