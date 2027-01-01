@@ -26,11 +26,11 @@ changes:
 - id: pick-a-dinner-date
   category: track-b
   zh-TW: >-
-    朋友陸續回覆，到底哪天最多人能到？B1 到 B5 請 Coding Agent 做一個約飯小網頁。先說清楚要什麼，再存規則、讀回覆、串流程，最後用六題考題確認。首頁就能點開做好的網頁試試。做完還能用同一套方法，再做一個自己的小工具，例如算出去玩誰還要補多少錢。
+    朋友陸續回覆，到底哪天最多人能到？B1 到 B5 請 Coding Agent 做一個約飯小網頁。先說清楚要什麼，再存規則、讀回覆、串流程，最後用六題考題確認。想先看成品，可以到 B5 點開做好的網頁。做完還能用同一套方法，再做一個自己的小工具，例如算出去玩誰還要補多少錢。
   zh-Hans: >-
-    朋友陆续回复，到底哪天最多人能到？B1 到 B5 请 Coding Agent 做一个约饭小网页。先说清楚要什么，再存规则、读回复、串流程，最后用六题考题确认。首页就能点开做好的网页试试。做完还能用同一套方法，再做一个自己的小工具，例如算出去玩谁还要补多少钱。
+    朋友陆续回复，到底哪天最多人能到？B1 到 B5 请 Coding Agent 做一个约饭小网页。先说清楚要什么，再存规则、读回复、串流程，最后用六题考题确认。想先看成品，可以到 B5 点开做好的网页。做完还能用同一套方法，再做一个自己的小工具，例如算出去玩谁还要补多少钱。
   en: >-
-    Your friends are replying one by one. Which day works for most of them? In B1 through B5, a coding agent helps you build a small dinner page. You’ll say what you want, save your rules, let it read the replies, ask for every step in one go, then check the page with six test cases. You can try the finished page from the home page. After that, the same approach works for a tool of your own, such as one that shows who owes what after a trip.
+    Your friends are replying one by one. Which day works for most of them? In B1 through B5, a coding agent helps you build a small dinner page. You’ll say what you want, save your rules, let it read the replies, ask for every step in one go, then check the page with six test cases. To see the result first, open the finished page in B5. After that, the same approach works for a tool of your own, such as one that shows who owes what after a trip.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/546
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/545
