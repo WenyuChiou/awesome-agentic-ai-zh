@@ -547,6 +547,21 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：在大型或不熟的 repo 上跑 coding agent、想快速定位又想省 token 的人。
 **备注**：大改后要重新索引（graph 会 stale）；把它的回答当“快速第一手”、load-bearing 的结论（谁调用 X / 这段是不是死码）再用实际代码验证。
 
+### [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) ⭐⭐⭐⭐
+
+<div align="center" markdown="1">
+
+| 字段 | 内容 |
+|:---|:---|
+| License | Apache-2.0 <small>（核查 2026-12-26 UTC）</small> |
+| 推荐度 | ⭐⭐⭐⭐（agent 跨会话记忆） |
+
+</div>
+
+**教什么**：通过 MCP 让 coding agent 记得之前的会话，查的时候先看列表、再看前后，最后读细节。[安装](https://docs.claude-mem.ai/)后，默认只带入当前项目的记忆，但仍能查到其他项目。
+**适合谁**：在长周期项目使用 Claude Code 或其他 MCP 客户端、想保留决策的开发者。
+**备注**：会话记录和 `save_memory` 笔记存在本机 `~/.claude-mem/`，也可同步到 `cmem.ai`。要移除，先跑 `npx claude-mem uninstall`，再删掉这个文件夹和同步过的数据。默认会[回传使用统计](https://docs.claude-mem.ai/telemetry)并[自动更新](https://docs.claude-mem.ai/auto-update)，两者都可以关掉。
+
 </details>
 
 ---
