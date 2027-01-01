@@ -93,7 +93,7 @@ Scope and retention matter. Short-term state can persist on disk. Long-term memo
 - Do not save passwords, API keys, payment details, medical secrets, or unconsented personal data by default.
 - Isolate memory by user, tenant, workspace and agent to prevent cross-access.
 - Check permissions before retrieval. Do not fetch a secret and then ask the model not to reveal it.
-- Check schema, source and prompt injection before writing; record author, source, update and expiry. Web text stored as your preference is **memory poisoning**; the C2 exercise shows it.
+- Memory is untrusted input. Check schema, source and prompt injection before writing; record author, source, update and expiry. Web text stored as your preference is **memory poisoning**.
 - Deletion must cover primary storage, search indexes, caches, and policy-managed backups.
 
 ## 🛠 A minimal Memory exercise
