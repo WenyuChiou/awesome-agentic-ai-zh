@@ -81,6 +81,8 @@ pages:
     path: branches/for-researcher.md
   - id: role-knowledge-worker
     path: branches/for-knowledge-worker.md
+  - id: role-student
+    path: branches/for-student.md
   - id: role-teacher
     path: branches/for-teacher.md
   - id: walkthrough-paper-bot

@@ -875,7 +875,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 
 **Haiku 5.5（2026-10-07 发布）** 适合分类、摘要和范围明确的子助手；复杂的程序开发仍先评估 Sonnet／Opus。API ID 是固定的 `claude-haiku-5-5`，没有日期后缀或另一个 alias。练习 1、3 改用 5.5；练习 2 和跨章示例保留 Haiku 4.5 兼容基线。5.5 默认 adaptive thinking，须按区块 `type` 取文本、保留 thinking 区块并重新计算 token；不能只换 ID。参考[发布公告](https://www.anthropic.com/claude-haiku-5-5)和 [Haiku 5.5 迁移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)。
 
-<small>型号与价格核查 · 2026-12-26 UTC</small>
+<small>型号与价格核查 · 2027-01-01 UTC</small>
 
 <small>核查日期 · Haiku · 2026-10-08 UTC · Fable / Mythos · 2026-11-09 UTC · Opus / Sonnet 5.6 · 2026-12-22 UTC</small>
 
@@ -936,7 +936,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 
 **新闻上看到 GPT-Ada？** 它目前只给 [OpenAI Voyager](https://openai.com/index/voyager/) 计划的合作公司和研究单位使用。你现在还不用找它，照上面的表选就好。
 
-<small>型号与价格核查 · 2026-12-26 UTC</small>
+<small>型号与价格核查 · 2027-01-01 UTC</small>
 
 <small>核查日期 · 2026-12-19 UTC · Astra 6.3 API 与价格 · 其他 GPT 型号 2026-10-26／2026-11-19 UTC</small>
 
@@ -979,7 +979,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
     <tr><td>Hydrogen Standard：每百万 tokens 输入／输出（含 thinking）$1.50/$7.50。隐式缓存输入 $0.075。工具费另计。</td></tr>
     <tr><td>Neon：输入／缓存／输出 $3/$0.15/$15。</td></tr>
     <tr><td>Carbon：输入／缓存／输出 $4/$0.20/$20。上市优惠已在 2026-11-30 结束。</td></tr>
-    <tr><td>Gemini 3.8 Flash 每百万 token 的输入／输出价。至 2026-12-31 为 $0.75/$3.75。自 2027-01-01 起为 $1.50/$7.50。</td></tr>
+    <tr><td>Gemini 3.8 Flash 每百万 token 输入／输出 $1.50/$7.50。这是 2027-01-01 起的价格，和 Helium、Hydrogen 相同。</td></tr>
     <tr><td>Google 已公告，2027-01-12 起，Gemini 4 写入缓存的词元按基本输入价的 1.25 倍计费。每次请求都能选择关闭写入。</td></tr>
     <tr><td>3.5 Flash-Lite 每百万词元输入 US$0.30，缓存读取 US$0.03，输出 US$2.50。</td></tr>
   </tbody>
@@ -1013,9 +1013,9 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 
 想在助手还没说完时接话？[Gemini Live Duplex 1](https://aistudio.google.com/docs/models/gemini-live-duplex-1) (`gemini-live-duplex-1`, `v1beta`) 能边听边回答。连接期间会持续收音，别让它一直开着。付费版[按秒计费](https://aistudio.google.com/docs/pricing#gemini-live-duplex-1)，纯语音每分钟 US$0.09，含视频 US$0.105。后台推理和工具可能另收费。
 
-<small>型号与价格核查 · 2026-12-26 UTC</small>
+<small>型号与价格核查 · 2027-01-01 UTC</small>
 
-<small>核查日期 · Gemini 家族 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon／Carbon 2026-11-19 UTC · Gemini 4 Live 2026-12-03 UTC · Helium / Antigravity / Argon / Live 1 2026-12-19 UTC · 3.8 Flash 与 Gemini 4 缓存费率 2026-12-20 UTC</small>
+<small>核查日期 · Gemini 家族 2026-10-29 UTC · Hydrogen 2026-11-15 UTC · Neon／Carbon 2026-11-19 UTC · Gemini 4 Live 2026-12-03 UTC · Helium / Antigravity / Argon / Live 1 2026-12-19 UTC · 3.8 Flash 与 Gemini 4 缓存费率 2027-01-01 UTC</small>
 
 <small>3.5 Flash-Lite / Live Duplex 1 · 2026-12-21 UTC</small>
 
@@ -1032,7 +1032,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
     <tr><th scope="row">当前推荐型号</th><td>Grok 4.7（<code>grok-4.7</code>）</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>正式可用</td></tr>
+    <tr><th scope="row">状态</th><td>Grok 4.7 正式可用。下一代 Grok 5（<code>grok-5-beta</code>）还在测试，API 只开放给部分企业团队。一般账号看不到它，可以先用 Grok 4.7。</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="row">Context</th><td>500K</td></tr>
@@ -1047,11 +1047,11 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
     <tr><th scope="row">限制</th><td>Grok Bot 是助手，Grok 4.7 是模型。美国区域端点另加 10%。服务器工具可能另计费。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方来源</th><td><a href="https://docs.grok.com/developers/models/grok-4.7">Grok 4.7 规格</a> · <a href="https://docs.grok.com/developers/pricing">Grok API 价格</a></td></tr>
+    <tr><th scope="row">官方来源</th><td><a href="https://docs.grok.com/developers/models/grok-4.7">Grok 4.7 规格</a> · <a href="https://docs.grok.com/developers/models">型号列表</a> · <a href="https://docs.grok.com/developers/pricing">Grok API 价格</a></td></tr>
   </tbody>
 </table>
 
-<small>核查日期 · 2026-12-21 UTC</small>
+<small>核查日期 · 2027-01-01 UTC</small>
 
 </details>
 
@@ -1074,8 +1074,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
     <tr><th scope="row">Context</th><td>TypeSafe direct 每次请求 64K，单题含共用内容 32K。Cloudflare route 为 32K。</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">价格或授权</th><td>TypeSafe direct 每百万输入 token US$0.042，输出不计费。Cloudflare route 以该平台价格为准。</td></tr>
-    <tr><td>Jev 1.16 每百万输入 token 优惠价 US$0.021，至 2026-12-31 UTC。2027-01-01 UTC 起恢复 US$0.042，输出仍免费。</td></tr>
+    <tr><th scope="row">价格或授权</th><td>TypeSafe direct 的 Jev 1.14 和 1.16，每百万输入 token 都是 US$0.042，输出不计费。Cloudflare route 以该平台价格为准。</td></tr>
   </tbody>
   <tbody data-field="use">
     <tr><th scope="row">适合做什么</th><td>例如把来信分成退货、换货或其他，再分给对应的人（routing）。也能照评分表（rubric）打分，标出需要人工复查的信（guardrail）。</td></tr>
@@ -1090,7 +1089,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 
 **类型化决策模型（Typed Decision Model）** 适合有固定选项的问题。例如，这封信该交给哪个组？Jev 可以选一个答案（Choice）、打分（Score），或估计一句话成立的概率（Noul）。没把握时交给人确认。
 
-<small>核查日期 · 2026-12-26 UTC</small>
+<small>核查日期 · 2027-01-01 UTC</small>
 
 </details>
 
@@ -1128,7 +1127,9 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 
 <p class="model-release-note"><code>qwen4-max-preview</code> 已于 2026-11-25 退役。旧 ID 转到 <code>qwen4-max</code>。按正式价格计费。 <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a></p>
 
-<small>型号与价格核查 · 2026-12-26 UTC</small>
+<p class="model-release-note">2026-12-30 推出语音和图片型号。录音转文字用 <code>qwen-audio-4-asr</code>，把文字念出来用 <code>qwen-audio-4-tts</code>。想边听边说，可以用 <code>qwen-audio-4-live</code>。要生成或修改图片，可以用 <code>qwen-image-3.5</code>。<a href="https://www.alibabacloud.com/help/en/model-studio/newly-released-models">官方新型号清单</a></p>
+
+<small>型号与价格核查 · 2027-01-01 UTC</small>
 
 <small>核查日期 · 2026-11-30 UTC · 官方文档，未实测 API</small>
 
@@ -1181,27 +1182,30 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 <table data-model-family="Kimi" align="center">
   <thead><tr><th scope="col">项目</th><th scope="col">内容</th></tr></thead>
   <tbody data-field="models">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">当前推荐型号</th><td>Kimi K3.1 Pro（<code>kimi-k3.1-pro</code>）</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">当前推荐型号</th><td>Kimi K3.1 Pro（<code>kimi-k3.1-pro</code>）</td></tr>
     <tr><td>Kimi K3.1 Pro Highspeed（<code>kimi-k3.1-pro-highspeed</code>）</td></tr>
+    <tr><td>Kimi K3.2 Flash（<code>kimi-k3.2-flash</code>）</td></tr>
   </tbody>
   <tbody data-field="status">
-    <tr><th scope="row">状态</th><td>API 正式可用。首次充值至少 US$1 后解锁。Moonshot 已提供<a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/main">官方权重分片</a>。采用自定义 <code>kimi-k3.1-pro</code> 许可证。硬件需求高，不适合入门本地练习。</td></tr>
+    <tr><th scope="row">状态</th><td>三款的 API 都正式可用。首次充值至少 US$1 后解锁。K3.1 Pro 另有<a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/main">官方权重分片</a>，采用自定义 <code>kimi-k3.1-pro</code> 许可证。硬件需求高，不适合入门本地练习。</td></tr>
   </tbody>
   <tbody data-field="context">
     <tr><th scope="row">Context</th><td>1,048,576 token。</td></tr>
   </tbody>
   <tbody data-field="pricing">
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">价格或授权</th><td>国际 API，每百万 token，US$ 输入／cache 读／cache 写（5 分钟）／输出；未含税。</td></tr>
+    <tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">价格或授权</th><td>国际 API，每百万 token，US$ 输入／cache 读／cache 写（5 分钟）／输出；未含税。</td></tr>
     <tr><td>Pro $2/$0.20/$2/$10。</td></tr>
     <tr><td>Highspeed $4/$0.20/$4/$20。</td></tr>
+    <tr><td>K3.2 Flash $0.30/$0.006/$0.30/$1.20。</td></tr>
     <tr><td>重复前缀自动缓存；1 小时保留另有写入费率。API 按量计费，不等于 Kimi 会员或 Kimi Code 订阅。</td></tr>
   </tbody>
   <tbody data-field="use">
-    <tr><th scope="row">适合做什么</th><td>长编程任务、看图与视频、整理长文档。先用自己的任务测试，不把供应商分数当成成果保证。</td></tr>
+    <tr><th scope="row">适合做什么</th><td>比较难的编程和规划，可以用 K3.1 Pro。整理文档、挑出数据这类常做的小事，可以先试便宜的 K3.2 Flash。K3.1 Pro 和 K3.2 Flash 都能看图片和视频。先用自己的任务测试，不把供应商分数当成成果保证。</td></tr>
   </tbody>
   <tbody data-field="limits">
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">限制</th><td>固定开启思考。<code>reasoning_effort</code> 可选 <code>low</code>／<code>high</code>／<code>max</code>，默认 <code>max</code>。工具对话须保留完整 assistant 消息。</td></tr>
-    <tr><td>K2.5 已弃用。K2.6 和 K2.7 Code（含高速版）也快退役了，官方预计在 2026 年 12 月底。新项目别再选。新的 K3.2 Flash 还没开放，要先联系官方销售。</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">限制</th><td>固定开启思考。<code>reasoning_effort</code> 可选 <code>low</code>／<code>high</code>／<code>max</code>，默认 <code>max</code>。K3.2 Flash 另有 <code>medium</code> 和 <code>xhigh</code>，官方建议日常任务先用 <code>high</code>。工具对话须保留完整 assistant 消息。</td></tr>
+    <tr><td>官方提醒，把 K3.2 Flash 当 Agent 用时，它偶尔会去看指定范围以外的文件。建议先限制它能打开的文件夹。</td></tr>
+    <tr><td>K2.5 已经停用。K2.6 和 K2.7 Code（含高速版），官方预计 2026 年 12 月底停用，现在可能已经不能用。新项目建议从 K3.1 Pro 或 K3.2 Flash 开始。</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">官方来源</th><td><a href="https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart">K3.1 Pro 指南</a> · <a href="https://platform.kimi.ai/docs/models">型号与迁移</a> · <a href="https://platform.kimi.ai/">国际 API 价格</a> · <a href="https://platform.kimi.ai/docs/pricing/chat">计费说明</a> · <a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart">K3.2 Flash</a> · <a href="https://platform.kimi.ai/docs/guide/context-caching">缓存计费</a></td></tr>
@@ -1210,7 +1214,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
 
 <p class="model-release-note">阿里云 Model Studio 另提供低延迟托管选项 <code>kimi-k3.1-pro-prime</code>，不是 Moonshot 直连的 API 型号，也不是另一套权重。 <a href="https://help.aliyun.com/en/model-studio/newly-released-models">Alibaba Cloud Model Studio</a></p>
 
-<small>核查日期 · 2026-12-26 UTC</small>
+<small>核查日期 · 2027-01-01 UTC</small>
 
 </details>
 
@@ -1372,7 +1376,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
   <tbody data-field="pricing">
     <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">价格或授权</th><td>广州区目录价，每百万 token 人民币（CNY）。依序是输入、缓存命中和输出。</td></tr>
     <tr><td>Hy4 · 6/0.30/18</td></tr>
-    <tr><td>只有 Hy4 享 50% 折扣。至 2026-12-31 23:59:59（北京时间）止，之后恢复目录价。</td></tr>
+    <tr><td>只有 Hy4 享 50% 折扣。官方已延长到 2027-03-31 23:59:59（北京时间），之后恢复目录价。</td></tr>
     <tr><td>Hy4.1 Flash · 0.50/0.02/2</td></tr>
     <tr><td>Hy3 · 1/0.25/4</td></tr>
     <tr><td>Hy4.1 Flash 权重 · Tencent Hy License 1.0</td></tr>
@@ -1389,7 +1393,7 @@ Fable 5.2 与 Mythos 5.2 于 2026-11-09 发布。这是文档更新，不是实�
   </tbody>
 </table>
 
-<small>核查日期 · 2026-12-20 UTC · Hy4.1 Flash 模型卡 2026-12-26 UTC · TokenHub API 2026-12-28 UTC</small>
+<small>核查日期 · 2026-12-20 UTC · Hy4.1 Flash 模型卡 2026-12-26 UTC · TokenHub API 2027-01-01 UTC · Hy3 单价 2026-12-28 UTC</small>
 
 </details>
 

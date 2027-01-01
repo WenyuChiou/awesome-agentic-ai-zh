@@ -29,6 +29,10 @@ OWN_LANGUAGE_PAGES = (
             "gemini/answer/13275745",
             "gemini/answer/13695044",
             "gemini/answer/16316416",
+            "gemini/answer/13278668",
+            "gemini/answer/16275879",
+            "gemini/answer/16448384",
+            "gemininotebook/answer/16958963",
             "gemini/answer/17094296",
         )
     ),
@@ -37,6 +41,21 @@ OWN_LANGUAGE_PAGES = (
         "https://wenyuchiou.github.io/awesome-agentic-ai-zh/",
         {"zh-TW": "", "zh-Hans": "zh-Hans/", "en": "en/"},
         "examples/dinner/",
+    ),
+    (
+        "https://wenyuchiou.github.io/awesome-agentic-ai-zh/",
+        {"zh-TW": "", "zh-Hans": "zh-Hans/", "en": "en/"},
+        "examples/practice-shop/",
+    ),
+    (
+        "https://help.openai.com/",
+        {"zh-TW": "zh-hant/", "zh-Hans": "zh-hans-cn/", "en": "en/"},
+        "articles/11780217-using-study-mode-in-chatgpt",
+    ),
+    (
+        "https://support.claude.com/",
+        {"zh-TW": "zh-TW/", "zh-Hans": "zh-CN/", "en": "en/"},
+        "articles/8114491-get-started-with-claude",
     ),
     *(
         (

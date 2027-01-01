@@ -81,7 +81,7 @@ prompt: 用 1-2 句话解释 AGI 跟 narrow AI 的差别。
 [Anthropic / claude-haiku-4-5]  latency=823ms  in=21 out=58
 AGI（通用人工智能）能跨领域学习与解题；narrow AI 只擅长单一任务...
 
-[OpenAI / gpt-5-mini]  latency=612ms  in=24 out=49
+[OpenAI / gpt-6-luna]  latency=612ms  in=24 out=49
 Narrow AI 专精于特定任务（如下棋、辨识）、AGI 则具备...
 
 ✅ 练习 4 完成：收到 2 份回答。可以看看回答内容、等待时间和用量。
@@ -91,7 +91,7 @@ Narrow AI 专精于特定任务（如下棋、辨识）、AGI 则具备...
 
 这道题用 [Gemini 3.6 Flash](https://aistudio.google.com/docs/models/gemini-3.6-flash) 时，[回答和思考的用量](https://aistudio.google.com/docs/thinking)都算输出。假设回答用了 50 个 token，思考用了 30 个，程序会显示 `out=80`。用[输出单价](https://aistudio.google.com/docs/pricing#gemini-3.6-flash)估算时，这 30 个已经算进去了。如果看到 `out=?`，说明用量不完整，这次就先不估算。
 
-<small>Gemini 3.6 Flash 型号与输出计费核对 · 2026-12-29 UTC</small>
+<small>Gemini 3.6 Flash 型号与输出计费核对 · 2026-12-29 UTC · [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) 型号核对 · 2027-01-01 UTC · 没有实际调用</small>
 
 ## 不花钱验证程序逻辑
 
@@ -126,6 +126,7 @@ python test.py
 2. **词元（token）的字段名称不同**：Anthropic 是 `input_tokens / output_tokens`，OpenAI 是 `prompt_tokens / completion_tokens`，Google 是 `prompt_token_count / (candidates_token_count + thoughts_token_count)`。
 3. **少一把密钥就整个停掉**：没设密钥的那家跳过就好。正式上线时也一样，一家连不上，其他家还要能回答。
 4. **没记下等待时间**：跑完才想比谁快，已经来不及。正式上线后，可以靠这个数字决定先问哪一家。
+5. **昨天能跑，今天说找不到模型**：型号会停用。这道题原本用 `gpt-5-mini`，OpenAI 在 2026-12-11 停用它。官方建议改用 `gpt-6.1-terra`。这道题只问一句话，所以选了更便宜的 `gpt-6-luna`。遇到这种错误，可以先查[官方的停用清单](https://developers.openai.com/api/docs/deprecations)，再挑一个还能用的型号。
 
 ## 想加更多家？
 

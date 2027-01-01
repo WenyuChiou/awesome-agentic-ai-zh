@@ -324,6 +324,16 @@ COURSE_PAGES_PER_LANGUAGE = (
         "https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/examples/dinner/B1/index.html",
         "https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B1/index.html",
     ),
+    (
+        "https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/practice-shop/index.html",
+        "https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/examples/practice-shop/index.html",
+        "https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/practice-shop/index.html",
+    ),
+    (
+        "https://help.openai.com/zh-hant/articles/11780217-using-study-mode-in-chatgpt",
+        "https://help.openai.com/zh-hans-cn/articles/11780217-using-study-mode-in-chatgpt",
+        "https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt",
+    ),
 )
 
 

@@ -342,7 +342,7 @@ This rule applies to the entire learning map. The goal is for a five-year-old to
 
 - Every Stage/Track that has completed a retrospective must put a visible core-term section before the first exercise. Core-term names and their shortest explanations must not go inside `<details>`.
 - Each core term must answer four questions on its own: **what it is**, **what it is like**, **what this chapter uses it for**, and **what the correct term is**. Put deeper theory in a collapsed section when needed.
-- For a new page, or when a chapter reaches its reader-experience revision, do not stack a long series of mini-headings when there are four or more core terms or at least two meaningful groups. Use one visible HTML table with columns for “problem to handle / core term / plain-language picture / how this page uses it.” Give each group its own `<tbody>` and merge its label with a real `<th scope="rowgroup" rowspan="N">`. Detailed boundaries may follow the table, but do not copy the same content into a second quick-reference list. Existing pages that have not reached their revision migrate in stacked-PR order instead of being rewritten all at once by this rule. Track A’s A1–A4 each have exactly four terms and most readers use a phone, so their tables have three columns and no groups.
+- For a new page, or when a chapter reaches its reader-experience revision, do not stack a long series of mini-headings when there are four or more core terms or at least two meaningful groups. Use one visible HTML table with columns for “problem to handle / core term / plain-language picture / how this page uses it.” Give each group its own `<tbody>` and merge its label with a real `<th scope="rowgroup" rowspan="N">`. Detailed boundaries may follow the table, but do not copy the same content into a second quick-reference list. Existing pages that have not reached their revision migrate in stacked-PR order instead of being rewritten all at once by this rule. Track A’s A1–A4 each have exactly four terms and most readers use a phone, so their tables have three columns and no groups. The student page does the same, because four columns leave only a word or two per line on a phone.
 - Collect only key concepts used later in the text, exercises, or self-check. Do not pull out every ordinary noun just to fill a quota, and do not delete necessary terms such as Zero-Shot, Token, or MCP because they seem “too detailed.”
 - Keep the concept, order, purpose, and limits consistent across the three languages. Keep English names, abbreviations, commands, and specification names exact.
 - `scripts/reader-ux-pages.yml` uses `core_terms` to record the core section, first exercise, terms/labels in all three languages, their order, and the minimum explanation length. Once added, it may only be maintained or strengthened; it must not be silently removed.
@@ -357,7 +357,7 @@ This rule applies to the entire learning map. The goal is for a five-year-old to
 - Exact numbers inside a diagram need the same official evidence as prose. When no fixed rule exists, write “multiple” or “varies by model” instead of inventing a neat range.
 - Route arrows only through whitespace. They must not cross text, icons, or other cards; arrowheads, icons, labels, and borders must not overlap. Cards on the same level share a grid, equal height, and consistent padding.
 - Inspect every image at original size for safe margins, text, locale characters, arrow direction, shared-grid alignment, and contrast. Any overlap among text, icons, arrows, or borders fails review. Then run the image-locale gate and all three MkDocs builds.
-- **Role map** `branch-decision-tree` uses the same five cards in each language. Give each card one task and link to the matching first exercise in that language. Move one icon at a time and keep the final two seconds still. Preserve lazy loading and the static PNG. Only this figure and the top banner use animated SVGs.
+- **Role map** `branch-decision-tree` uses the same six cards in each language. Give each card one task and link to the matching first exercise in that language. Move one icon at a time and keep the final two seconds still. Preserve lazy loading and the static PNG. Only this figure and the top banner use animated SVGs.
 - The docs site automatically gives below-fold teaching diagrams lazy loading, async decoding, and a keyboard-accessible full-size link; the top README banner stays eager. Do not hand-code that HTML in each chapter. New or replaced images must pass `scripts/check-image-delivery.py` for single-image, per-page, total, and rendered-HTML budgets. Human review must also verify captions, tables, touch targets, and legible diagram text at 320, 375, 768, and 1440 px.
 
 ### Eval teaching style
@@ -533,7 +533,7 @@ The identity table must distinguish Provider API, Router, Model Runtime, Coding 
 
 ## Related internal design docs
 
-This style guide covers "how to write an entry." For **design rationale** — why these 5 branches, why 8 stages — see:
+This style guide covers "how to write an entry." For **design rationale** — why these 6 branches, why 8 stages — see:
 
 - [`branches/DESIGN.md`](../branches/DESIGN.md) — Branch design notes (why these audiences, where entries belong) (zh)
 - [`stages/DESIGN.md`](../stages/DESIGN.md) — Stage design notes (why this structure, how exercises are chosen) (zh)

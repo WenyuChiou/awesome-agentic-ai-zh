@@ -265,4 +265,5 @@ AI 可以草拟家长信、会议摘要与常见问题。发出前删除不必�
 - 下次换单元还要再做一次：把活动草稿的步骤[做成 Skill](../tracks/personal/A3-save-the-method.zh-Hans.md)。
 - 想连学校的日历或网盘：先看[连接与权限](../tracks/personal/A2-check-calendar.zh-Hans.md)，再问校方能不能开。
 - 想让学生对着教材提问：走路线 C，从 [C1](../stages/03-tool-use-and-hello-agent.zh-Hans.md) 学到 [C2](../stages/06-memory-rag.zh-Hans.md)。
+- 想让学生自己练：把[学生路线](./for-student.zh-Hans.md)的练习给他们，先确认校方规定。
 - 也做研究：看[研究人员路线](./for-researcher.zh-Hans.md)。

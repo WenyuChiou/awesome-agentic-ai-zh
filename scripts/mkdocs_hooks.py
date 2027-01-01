@@ -106,6 +106,7 @@ _PAGE_TITLE_ICONS = {
     "resources/agent-build-reference": "reading",
     "branches/for-researcher": "researcher",
     "branches/for-developer": "developer",
+    "branches/for-student": "reading",
     "branches/for-teacher": "teacher",
     "branches/for-knowledge-worker": "knowledge-worker",
     "branches/for-everyday-users": "everyday-users",

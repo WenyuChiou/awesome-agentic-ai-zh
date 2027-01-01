@@ -549,6 +549,21 @@ Collaboration tools may create issues, update PRs, or send messages; keep human 
 **Audience**: people running coding agents on large or unfamiliar repos who want fast orientation and lower token use.
 **Notes**: re-index after big edits, since the graph can go stale; treat its answers as a fast first pass and verify load-bearing claims (who-calls-X / is-this-dead) against the actual code.
 
+### [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) ⭐⭐⭐⭐
+
+<div align="center" markdown="1">
+
+| Field | Value |
+|:---|:---|
+| License | Apache-2.0 <small>(Verified 2026-12-26 UTC)</small> |
+| Rating | ⭐⭐⭐⭐ (cross-session agent memory) |
+
+</div>
+
+**What it does**: Lets coding agents remember earlier sessions via MCP, recalled in three steps: a short list, what happened around it, then the details. Once [installed](https://docs.claude-mem.ai/), it loads only the current project's memory by default, but queries can still reach other projects.
+**Audience**: Developers using Claude Code or other MCP clients across long-running projects who want prior decisions kept in reach.
+**Notes**: Saves session observations and `save_memory` notes locally under `~/.claude-mem/`, with optional sync to `cmem.ai`. To remove it, run `npx claude-mem uninstall`, then delete that folder and any synced data. [Usage analytics](https://docs.claude-mem.ai/telemetry) and [auto-update](https://docs.claude-mem.ai/auto-update) are on by default; you can turn both off.
+
 </details>
 
 ---

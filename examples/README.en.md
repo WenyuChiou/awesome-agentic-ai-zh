@@ -149,6 +149,7 @@ Find your chapter in the left column, then look up its folder on the right. The 
 | [C2](../stages/06-memory-rag.en.md) | **Look things up and remember preferences** | [`trip/C2`](trip/C2/README.en.md). Optional: `stage-6/`, 5 |
 | [C4](../stages/07-multi-agent-production.en.md) | **Go live** | [`trip/C4`](trip/C4/README.en.md). Optional: `stage-7/`, 6. You can go Eval → Observability → Safe Execution → Deploy |
 | [B1–B5](../tracks/cli/A1-cli-intro.en.md) | Build a dinner page with a coding agent | [Dinner practice kit](dinner/README.en.md). Optional: [offline expense tracker](ledger/README.en.md), [shopping list](shopping-list/shopping-list.en.zip) |
+| [Optional: operate web pages](../stages/08-agent-interfaces.en.md) | Have an assistant shop for eggs and stop before paying | [Steps](../stages/08-agent-interfaces.en.md#s8-read). The page is in `practice-shop/`. Nothing to install |
 
 </div>
 

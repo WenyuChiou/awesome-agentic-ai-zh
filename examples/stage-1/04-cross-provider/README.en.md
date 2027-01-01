@@ -81,7 +81,7 @@ prompt: Explain the difference between AGI and narrow AI in 1-2 sentences.
 [Anthropic / claude-haiku-4-5]  latency=823ms  in=21 out=58
 AGI (artificial general intelligence) can learn and solve problems across domains; narrow AI is good at a single task...
 
-[OpenAI / gpt-5-mini]  latency=612ms  in=24 out=49
+[OpenAI / gpt-6-luna]  latency=612ms  in=24 out=49
 Narrow AI specializes in a specific task (chess, recognition); AGI by contrast has...
 
 ✅ Exercise 4 done: 2 answers received. Check the answers, response times and token counts.
@@ -91,7 +91,7 @@ To estimate what you spent, [compare costs](#extensions) using the `in` and `out
 
 [Gemini 3.6 Flash](https://aistudio.google.com/docs/models/gemini-3.6-flash) counts [both the answer and thinking](https://aistudio.google.com/docs/thinking) as output. An answer of 50 tokens plus 30 thinking tokens gives `out=80`. Those 30 are already included when you apply the [output price](https://aistudio.google.com/docs/pricing#gemini-3.6-flash). If you see `out=?`, the usage data is incomplete. Skip the estimate for that run.
 
-<small>Gemini 3.6 Flash model ID and output billing checked · 2026-12-29 UTC</small>
+<small>Gemini 3.6 Flash model ID and output billing checked · 2026-12-29 UTC · [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) model ID checked · 2027-01-01 UTC · not called live</small>
 
 ## Validate the logic without spending money
 
@@ -126,6 +126,7 @@ All 6 tests run offline. Tests that need a model response use simulated data. So
 2. **The token fields have different names.** Anthropic has `input_tokens / output_tokens`, OpenAI has `prompt_tokens / completion_tokens`, and Google has `prompt_token_count / (candidates_token_count + thoughts_token_count)`.
 3. **One missing key stops everything.** Skip that company and carry on. The same goes for a live product: when one company is down, the others should still answer.
 4. **No waiting time recorded.** You can’t compare speed after the run is over. In a live product, this number helps you decide which company to ask first.
+5. **It ran yesterday, and today the model can’t be found.** Companies retire model names. This exercise used `gpt-5-mini` until OpenAI shut it down on 2026-12-11. OpenAI suggests `gpt-6.1-terra` instead. This exercise asks one short question, so it uses the cheaper `gpt-6-luna`. If you see this error, look up the name on the [official deprecations page](https://developers.openai.com/api/docs/deprecations), then pick a model that is still available.
 
 ## Want more providers?
 

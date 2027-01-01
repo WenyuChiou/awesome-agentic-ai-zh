@@ -150,6 +150,7 @@ python starter_anthropic.py
 | [C2](../stages/06-memory-rag.md) | **查資料、記偏好** | [`trip/C2`](trip/C2/README.md)。選做：`stage-6/`，5 個 |
 | [C4](../stages/07-multi-agent-production.md) | **上線** | [`trip/C4`](trip/C4/README.md)。選做：`stage-7/`，6 個，可以照 Eval → Observability → Safe Execution → Deploy 的順序做 |
 | [B1–B5](../tracks/cli/A1-cli-intro.md) | 用 Coding Agent 做約飯網頁 | [約飯練習包](dinner/README.md)。選做：[離線記帳本](ledger/README.md)、[買菜清單](shopping-list/shopping-list.zip) |
+| [選修：操作網頁](../stages/08-agent-interfaces.md) | 請助手買一盒蛋，停在付款前 | [練習步驟](../stages/08-agent-interfaces.md#s8-read)，網頁在 `practice-shop/`，不用安裝 |
 
 </div>
 

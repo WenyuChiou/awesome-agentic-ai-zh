@@ -38,14 +38,9 @@ At 5–8 hours a week: A takes about 2&nbsp;weeks, B&nbsp;8–10 and C&nbsp;16�
 </div>
 </div>
 
-<div class="aaz-showcase">
-<a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/"><img src="examples/dinner/screens/B2.en.png" alt="The finished dinner page. Three people are free on Saturday and three on Sunday, so it suggests both days and leaves the choice to you."></a>
-<p><strong>See a finished page first</strong><br>Track B builds this dinner page. Tap Free or Busy beside a name, then see which day it suggests.<br><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/">Open it and try</a></p>
-</div>
-
 ## Course map
 
-Stages 0–3 are the shared foundation. Choose A to hand over small tasks on your phone (you can start right after Stage 0), B to have an assistant edit files or write code, or C to build your own agent. You can also [pick a role exercise](#role-exercises).<a id="shared-foundations"></a>
+All three tracks use Stages 0–3. Skip what you know. You can also [pick a role exercise](#role-exercises).<a id="shared-foundations"></a>
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -126,8 +121,6 @@ Rain changed your plans? It can check museum hours and prices. With permission t
 
 **New here?** <a href="stages/00-foundations.en.md" target="_self">Meet AI agents in Stage 0</a>. Choose A to use a **personal agent**, such as the <a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="20" height="20" align="absmiddle"> Meta Muse</a> app. Choose B to have a **coding agent** edit files or write code. Choose C to build your own agent and join its steps into an **agentic workflow**.
 
-<a href="stages/00-foundations.en.md#expense-practice" target="_self">Try a meal expense report</a>　Give your assistant three meal costs. Ask for the total spent and the total you can claim.
-
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> What comes first on each track?
 
 See the first exercise on each track, and when you can start a capstone project.
@@ -189,6 +182,10 @@ Try a task from your own work at any point.
 <li><a href="branches/for-developer.en.md#first-exercise">
     <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span>
     <span><strong>Developers</strong> <span class="aaz-role-task">Edit a line in the README and check what changed.</span></span>
+  </a></li>
+<li><a href="branches/for-student.en.md#first-exercise">
+    <span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span>
+    <span><strong>Students</strong> <span class="aaz-role-task">Get ready for one quiz question.</span></span>
   </a></li>
 <li><a href="branches/for-teacher.en.md#first-exercise">
     <span class="aaz-glyph aaz-glyph--teacher" aria-hidden="true"></span>

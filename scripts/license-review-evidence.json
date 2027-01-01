@@ -166,5 +166,12 @@
     "source_url": "https://github.com/onyx-dot-app/onyx/blob/main/LICENSE",
     "source_blob_sha": "adedc9c96af1a84fa0eeb35361cd4e04c8611b83",
     "scope": "License wording review; GitHub SPDX metadata remains unchanged."
+  },
+  {
+    "repository": "ankitects/anki",
+    "reviewed_on": "2026-12-31",
+    "source_url": "https://github.com/ankitects/anki/blob/main/LICENSE",
+    "source_blob_sha": "1296baf6f4a0381207f9ebf33481fa88ef3240d6",
+    "scope": "License wording review; GitHub SPDX metadata remains unchanged."
   }
 ]

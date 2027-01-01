@@ -86,6 +86,7 @@
 
 - [ ] <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> [**研究人员**](branches/for-researcher.zh-Hans.md)
 - [ ] <img class="course-symbol" src="resources/ui/course/developer.webp" width="28" height="28" align="absmiddle" alt=""> [**开发者**](branches/for-developer.zh-Hans.md)
+- [ ] <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> [**学生、自学的人**](branches/for-student.zh-Hans.md)
 - [ ] <img class="course-symbol" src="resources/ui/course/teacher.webp" width="28" height="28" align="absmiddle" alt=""> [**教师**](branches/for-teacher.zh-Hans.md)
 - [ ] <img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> [**知识工作者**](branches/for-knowledge-worker.zh-Hans.md)
 - [ ] <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> [**日常用户**](branches/for-everyday-users.zh-Hans.md)

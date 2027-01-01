@@ -547,6 +547,21 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 **適合誰**：在大型或不熟的 repo 上跑 coding agent、想快速定位又想省 token 的人。
 **備註**：大改後要重新索引（graph 會 stale）；把它的回答當「快速第一手」、load-bearing 的結論（誰呼叫 X / 這段是不是死碼）再用實際程式碼驗證。
 
+### [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) ⭐⭐⭐⭐
+
+<div align="center" markdown="1">
+
+| 欄位 | 內容 |
+|:---|:---|
+| License | Apache-2.0 <small>（查核 2026-12-26 UTC）</small> |
+| 推薦度 | ⭐⭐⭐⭐（agent 跨工作階段記憶） |
+
+</div>
+
+**教什麼**：透過 MCP 讓 coding agent 記得之前的工作階段，查的時候先看清單、再看前後，最後讀細節。[安裝](https://docs.claude-mem.ai/)後，預設只帶入目前專案的記憶，但仍能查到其他專案。
+**適合誰**：在長週期專案使用 Claude Code 或其他 MCP 客戶端、想保留決策的開發者。
+**備註**：工作紀錄和 `save_memory` 筆記存在本機 `~/.claude-mem/`，也可同步到 `cmem.ai`。要移除，先跑 `npx claude-mem uninstall`，再刪掉這個資料夾和同步過的資料。預設會[回傳使用統計](https://docs.claude-mem.ai/telemetry)並[自動更新](https://docs.claude-mem.ai/auto-update)，兩者都可以關掉。
+
 </details>
 
 ---

@@ -12,9 +12,9 @@
 
 > [← B、C 共用](../../stages/review-and-trim.zh-Hans.md) · **路线 B · 用 Coding Agent** · 下一站：[结业专题](../../CAPSTONE.zh-Hans.md#track-a-project)
 
-网页在你手上一直很好用。朋友也想拿去约自己的局，可是他的朋友不一样，日子也不一样，还会准吗？
+朋友也想拿你的网页去约自己的局。他的朋友不一样，日子也不一样，还会准吗？
 
-这一站，你会准备六题考题，用 [Loop](../../stages/harness-and-loop.zh-Hans.md#loop) 修到全部通过，再请朋友当一次组织者。做完这一站，从 B1 开始的那个想法，就真的变成别人也能用的工具了。
+这一站，你会准备六题考题，用 [Loop](../../stages/harness-and-loop.zh-Hans.md#loop) 修到全部通过，再请朋友当一次组织者。做完，B1 的想法就真的变成别人也能用的工具了。
 
 ## 📌 学习目标
 
@@ -56,7 +56,7 @@
 ## 📚 必读
 
 1. <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/10-ai-agents-production/README.md">微软：生产环境中的 AI 智能体</a>　简体中文，有视频。先看“离线评估”，就是这一站的六题考题。
-2. [上一页：请另一个助手挑错](../../stages/review-and-trim.zh-Hans.md)　看最上面路线 B 那段。考题没考到的，靠审查补上。
+2. [上一页：请另一个助手挑错](../../stages/review-and-trim.zh-Hans.md)　看路线 B 那段。考题没考到的，靠审查补上。
 
 <a id="ledger-b5"></a><a id="先试试第二份早餐"></a><a id="dinner-b5"></a>
 
@@ -64,7 +64,7 @@
 
 ### 练习 1：把容易出错的情况写成考题
 
-一路做到这里，你已经遇过好几种麻烦。把它们收成六题。
+把一路上遇过的麻烦收成六题。
 
 <table align="center">
 <thead><tr><th scope="col">考题</th><th scope="col">网页应该怎么做</th></tr></thead>
@@ -78,7 +78,7 @@
 </tbody>
 </table>
 
-题目都写在 `cases.csv` 里，每一题都有几个朋友的回复，还有应该推荐哪一天。先留一份旧的网页，再请助手加一个按钮。
+题目都在 `cases.csv` 里，每一题都有几个朋友的回复，还有应该推荐哪一天。先留一份旧的网页，再请助手加一个按钮。
 
 ```text
 请只改 index.html，
@@ -99,7 +99,7 @@
 <a id="fix-until-pass"></a>
 ### 练习 2：用 Loop 修到六题全过
 
-前面用 Loop 改过一份通知，这次换成改网页。一样先讲好范围、检查和停止条件。
+这次用 Loop 改网页。一样先讲好范围、检查和停止条件。
 
 ```text
 目标：cases.csv
@@ -119,7 +119,7 @@
 我把结果贴给你。
 ```
 
-**最后自己再按一次。** 六题都对，才算完成。以前过的也要重跑，因为修好第六题时，可能不小心弄坏第二题。
+**最后自己再按一次。** 六题都对，才算完成。以前过的也要重跑，修好第六题时，可能不小心弄坏第二题。
 
 <a class="aaz-live-demo" href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/examples/dinner/B5/index.html"><img src="../../examples/dinner/screens/B5.zh-Hans.png" alt="跑考题的结果，六题全对，每一题都列出应该推荐和网页推荐的日期。" width="560" /></a>
 
@@ -191,21 +191,40 @@
 
 </details>
 
-## 📦 回头看看，这个文件夹长大了多少
+<a id="-回头看看这个文件夹长大了多少"></a>
+<a id="b5-own-tool"></a>
+## 🎒 推荐小项目：换成你自己的麻烦事
+
+同一套方法还能再用。挑一件一页做得完、不用登录的小事，例如“出去玩，谁还要补多少钱”。
+
+用助手打开新的空文件夹，粘贴这段。
+
+```text
+我想做一个小网页，
+帮我解决这件事：
+（写下你的麻烦）
+
+先不要写代码。
+请一次问我一个问题，
+问三个就好，
+再存成 plan.txt，
+也写下先不做什么。
+```
+
+接着照顺序走，B2 到 B4 有需要再加。
 
 <table align="center">
-<thead><tr><th scope="col">在哪一站</th><th scope="col">多了什么</th><th scope="col">解决了什么</th></tr></thead>
+<thead><tr><th scope="col">在哪一站</th><th scope="col">这次怎么做</th></tr></thead>
 <tbody>
-<tr><td>B1</td><td><code>plan.txt</code>、草稿</td><td>说得清楚自己要什么</td></tr>
-<tr><td>B2</td><td>规则文件、<code>check-dinner</code></td><td>不用每次重讲</td></tr>
-<tr><td>B3</td><td>导入回复、连接器</td><td>不用一格一格抄</td></tr>
-<tr><td>B4</td><td><code>flow.md</code></td><td>交代一次就做完</td></tr>
-<tr><td>B、C 共用</td><td><code>check.py</code>、停止条件</td><td>它自己查、自己改</td></tr>
-<tr><td>B5</td><td><code>cases.csv</code>、<code>guide.txt</code></td><td>别人也能用</td></tr>
+<tr><td><a href="A1-cli-intro.zh-Hans.md#dinner-first">B1</a></td><td>看过 <code>plan.txt</code>，它猜错的先改，再做草稿</td></tr>
+<tr><td>B2</td><td>复制约饭的规则文件，改掉吃饭的部分</td></tr>
+<tr><td>B3</td><td>有现成表格再做导入</td></tr>
+<tr><td>B4</td><td>步骤固定再写 <code>flow.md</code></td></tr>
+<tr><td>B5</td><td>出五题考题，答案先自己算好</td></tr>
 </tbody>
 </table>
 
-换成别的题目，也可以照这个顺序走一次。想练手的话，试试[记账本](../../examples/ledger/README.zh-Hans.md)，或想一个你自己的麻烦。
+想跟着做，试试[记账本](../../examples/ledger/README.zh-Hans.md)。
 
 <a id="只记住这个-production-安全循环"></a><a id="先走安全阶梯"></a><a id="只记得这个-production-安全循环"></a><a id="要多开一项权限吗先问三个问题"></a>
 ## 🔑 想让它做更多？先问三个问题
@@ -214,7 +233,7 @@
 - **从哪里查它做过什么？** 记录、考题结果和前一版的文件，都查得到。
 - **做错了怎么还原？**
 
-有一题答不出来，就先维持原来的权限。助手升级后，也建议先重跑一次六题，再看看[规则能不能删短](../../stages/review-and-trim.zh-Hans.md#trim)。
+有一题答不出来，就先维持原来的权限。助手升级后，建议先重跑一次六题，再看[规则能不能删短](../../stages/review-and-trim.zh-Hans.md#trim)。
 
 <a id="github-practice"></a><a id="选做跟别人一起改程序"></a><a id="-先认识三个核心词"></a><a id="put-online"></a><a id="练习-1把项目放上-github"></a><a id="cli-10"></a><a id="练习-2请-github-也跑一次测试"></a><a id="plan-first"></a><a id="练习-3先看计划再同意动手"></a><a id="run-the-flow"></a><a id="练习-4放手让它做完再交给你"></a><a id="open-pr"></a><a id="练习-5开-pr确认检查真的有用"></a><a id="you-decide"></a><a id="练习-6由你决定要不要合并"></a><a id="动手练习-cli-11看一次运行的收据"></a><a id="cli-11"></a><a id="动手练习-cli-11看一次执行的收据"></a><a id="练习-7留一张收据"></a><a id="练习-7这次请助手帮忙花了多少时间"></a><a id="cli-12"></a><a id="动手练习-cli-12安全地把-skill-交给队友"></a><a id="动手练习-cli-12把-skill-安全交给队友"></a><a id="练习-8交给另一个人试试"></a><a id="ai-in-ci"></a><a id="动手练习-cli-10让-pr-多一个只读检查员"></a><a id="选做让-ai-也看一次-pr"></a><a id="-playbook-4派遣-subagent-跑独立任务"></a><a id="cli-9"></a><a id="动手练习-cli-9只连接一个-mcp-server"></a><a id="动手练习-cli-9只连一个-mcp-server"></a><a id="verify-list"></a><a id="borrow-accounts"></a><a id="换个人试试看"></a><a id="ledger-options"></a><a id="选做用另一个项目练习程序测试"></a>
 ### 还想学什么？
@@ -226,7 +245,7 @@
 
 ## 📖 想多懂一点？这些都免费
 
-先挑一个就好。论文是英文的，看开头的摘要就够。
+先挑一个就好。论文看开头的摘要就够。
 
 <table align="center">
 <thead><tr><th scope="col">你可能会想问</th><th scope="col">可以看这个</th></tr></thead>
@@ -242,7 +261,7 @@
 <a id="b5-resources"></a>
 ## 🎯 精选 Projects
 
-星号代表本教材的推荐度。五星是优先阅读的入口。安装前先确认来源和权限。
+先看五星的就好。安装前先确认来源和权限。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="CLI 工具与学习资源">
 <table align="center">

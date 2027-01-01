@@ -72,16 +72,6 @@ LANDING_AGENT_HEADINGS = {
     "en": _section_icon("key") + " First: what is an AI agent?",
     "zh-Hans": _section_icon("key") + " 先懂一件事：AI Agent 是什么？",
 }
-# One finished result, shown on both home pages before a visitor picks a track.
-FINISHED_EXAMPLE = {
-    locale: f"https://wenyuchiou.github.io/awesome-agentic-ai-zh/{prefix}examples/dinner/B5/"
-    for locale, prefix in {"zh-TW": "", "en": "en/", "zh-Hans": "zh-Hans/"}.items()
-}
-FINISHED_PICTURE = {
-    "zh-TW": "examples/dinner/screens/B2.png",
-    "en": "examples/dinner/screens/B2.en.png",
-    "zh-Hans": "examples/dinner/screens/B2.zh-Hans.png",
-}
 LANDING_AGENT_MARKERS = {
     "zh-TW": ("目標", "下一步", "工具", "結果", "繼續", "換個做法", "停下來問你", "權限", "博物館", "買票"),
     "zh-Hans": ("目标", "下一步", "工具", "结果", "继续", "换个做法", "停下来问你", "权限", "博物馆", "买票"),
@@ -130,6 +120,7 @@ OPTIONAL_LINKS = (
 ROLE_LINKS = (
     "branches/for-researcher",
     "branches/for-developer",
+    "branches/for-student",
     "branches/for-teacher",
     "branches/for-knowledge-worker",
     "branches/for-everyday-users",
@@ -335,16 +326,14 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     role_list = landing.split('<div class="aaz-role-links"', 1)[1].split("</ul>", 1)[0]
     roles = re.findall(r'<a href="(branches/for-[^"]+#[^"]+|tracks/personal/[^"]+)">', role_list)
     table = _section(visible, "branch-decision-tree", HEADINGS[locale][3])
-    assert len(roles) == 5
+    assert len(roles) == 6
     assert re.findall(r'href="([^"]+)"', table) == roles
     assert re.findall(r'href="([^"]+)"', start) == [
         "https://muse.ai/", roles[-1], *tracks[1:], f"resources/first-python{suffix}.md#developer-tools",
-        FINISHED_EXAMPLE[locale],
     ]
-    finished = _section(landing, 'class="aaz-showcase"', "\n## ")
-    for copy in (start, finished):
-        assert f'src="{FINISHED_PICTURE[locale]}"' in copy
-    assert re.findall(r'href="([^"]+)"', finished) == [FINISHED_EXAMPLE[locale]] * 2
+    # Both home pages stay short. The draft dinner page opens from B1, the finished one from B5.
+    for copy in (visible, landing):
+        assert "examples/dinner/" not in copy
     personal = TRACK_A_LINKS[1].format(suffix)
     opening = landing.split('class="aaz-map-foundation"', 1)[0]
     site_map = _section(landing, 'class="aaz-start"', 'class="aaz-role-links"')
@@ -518,7 +507,8 @@ def test_cover_uses_the_same_course_and_role_icons_in_each_locale(page: Path) ->
             assert image.getchannel("A").getextrema() == (0, 255)
 
     source = _without_details(_text(page))
-    roles = ("researcher", "developer", "teacher", "knowledge-worker", "everyday-users")
+    # Students share the open book with the reading chapters.
+    roles = ("researcher", "developer", "reading", "teacher", "knowledge-worker", "everyday-users")
     role_list = source.split('class="aaz-role-links"', 1)[1].split("</ul>", 1)[0]
     assert tuple(re.findall(r'aaz-glyph--([\w-]+)" aria-hidden="true"', role_list)) == roles
     route_icons = dict(re.findall(
@@ -534,8 +524,8 @@ def test_cover_uses_the_same_course_and_role_icons_in_each_locale(page: Path) ->
     choices = source.split('class="aaz-start-actions"', 1)[1].split("</div>", 1)[0]
     assert re.findall(r'aaz-glyph--([\w-]+)" aria-hidden="true"', choices) == ["everyday-users", "terminal", "tools"]
     assert choices.count('class="aaz-choice-task"') == 3
-    # Three route choices, 22 course nodes (three shared repeats), five roles and 23 chapter cards.
-    assert len(glyphs) == 53
+    # Three route choices, 22 course nodes (three shared repeats), six roles and 23 chapter cards.
+    assert len(glyphs) == 54
     # Track B fits any vendor, so no stop carries a product mark. Goals are lesson-only.
     assert set(glyphs) == icon_ids - {"goal"}
 
@@ -596,6 +586,10 @@ def test_readme_and_site_home_each_serve_their_own_readers(locale: str, page: Pa
     assert f"]({site})" in learners
     assert f"](examples/README{suffix}.md#first-run)" in coders
     assert '<a id="first-run"></a>' in _text(ROOT / f"examples/README{suffix}.md")
+    # The rank badge sits right under the other badges, and nowhere else.
+    badge = "api.star-history.com/badge?repo=WenyuChiou/awesome-agentic-ai-zh&type=rank"
+    assert readme.count(badge) == 1
+    assert top.rindex("img.shields.io") < top.index(badge) < top.index("\n</div>\n\n> ")
     # Site: the first screen offers a first exercise, and project matters stay out of the way.
     for project_matter in (
         "img.shields.io", "star-history", "contrib.rocks", "CONTRIBUTING", "CONTRIBUTORS",
@@ -715,7 +709,7 @@ def test_course_map_links_directly_to_the_first_exercises(locale: str, page: Pat
     assert "branch-decision-tree" in roles
     suffix = "" if locale == "zh-TW" else f".{locale}"
     first_steps = re.findall(r'href="((?:branches|tracks)/[^"]+)"', roles)
-    assert len(first_steps) == 5 and first_steps[-1] == TRACK_A_LINKS[0].format(suffix)
+    assert len(first_steps) == 6 and first_steps[-1] == TRACK_A_LINKS[0].format(suffix)
 
 
 @pytest.mark.parametrize("locale,page", PAGES.items())
@@ -848,7 +842,7 @@ def test_trilingual_links_and_stable_facts_match() -> None:
             if not re.match(r"(?:https?:|mailto:|#)", target)
         ]
         external[locale] = [
-            re.sub(r"(?<=github.io/awesome-agentic-ai-zh/)(?:en|zh-Hans)/(?=(?:about/)?$|examples/dinner/)", "", target)
+            re.sub(r"(?<=github.io/awesome-agentic-ai-zh/)(?:en|zh-Hans)/(?=(?:about/)?$)", "", target)
             for target in targets if re.match(r"https?://", target)
             and "img.shields.io/badge/" not in target
         ]
@@ -986,7 +980,7 @@ def test_homepage_route_tables_keep_names_and_complete_visible_fields(page: Path
     visible = _without_details(_text(page))
     tables = re.findall(r'<div class="reader-route-table" role="region" tabindex="0" aria-label="[^"]+">\s*(<table.*?</table>)\s*</div>', visible, re.DOTALL)
     assert len(tables) == 6
-    for index, (table, rows) in enumerate(zip(tables, (3, 4, 4, 6, 5, 5), strict=True)):
+    for index, (table, rows) in enumerate(zip(tables, (3, 4, 4, 6, 5, 6), strict=True)):
         # Keep each lesson's question and answer together on narrow GitHub views.
         assert len(re.findall(r'<th\b', table)) == 2
         if index == 0:
@@ -1044,5 +1038,5 @@ def test_role_lists_reuse_the_map_illustrations(locale: str) -> None:
     assert "> " + _section_icon("interface")[3:] in _text(PAGES[locale])
     for stem in ("CAPSTONE", "PROGRESS"):
         text = _text(ROOT / f"{stem}{suffix}.md")
-        for role in ("researcher", "developer", "teacher", "knowledge-worker", "everyday-users"):
+        for role in ("researcher", "developer", "reading", "teacher", "knowledge-worker", "everyday-users"):
             assert text.count(_section_icon(role)[3:]) == 1

@@ -9,6 +9,7 @@ from pathlib import Path
 import record
 import send_once
 import starter
+import web
 from demo import SAID, pages, said
 from starter import CASES, compare, exam, grade
 
@@ -100,6 +101,27 @@ def test_a_longer_trip_name_does_not_hide_a_shorter_one():
         send_once.send_all("stars")
         assert len(send_once.OUTBOX.read_text(encoding="utf-8").splitlines()) == 6
         assert not (folder / "progress.tmp").exists(), "No half-written file is left behind"
+
+
+def test_the_chat_page_answers_from_the_notices_and_shows_where():
+    seen = []
+
+    def reply(rules, found, question):
+        seen.append((rules, found, question))
+        return "From 9 am to 5 pm."
+
+    text = web.chat(CASES[0]["question"], [], answer=reply, search=pages)
+    assert text.startswith("From 9 am to 5 pm.") and CASES[0]["found in"] in text
+    assert seen == [(starter.RULES, pages(CASES[0]["question"]), CASES[0]["question"])]
+
+
+def test_the_paid_model_never_gets_a_public_link():
+    assert web.pick_answer(["web.py", "share"]) is starter.answer
+    try:
+        web.pick_answer(["web.py", "cloud", "share"])
+    except SystemExit:
+        return
+    raise AssertionError("a paid model must not be opened to other people")
 
 
 if __name__ == "__main__":

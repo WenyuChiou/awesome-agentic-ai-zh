@@ -104,7 +104,11 @@ def test_resume_links_and_weekly_report_order(suffix):
     assert f"03-tool-use-and-hello-agent{suffix}.md" in build
     assert "#expense-practice" not in build
     shared = home.split("</table>", 1)[1].split("<strong>A1</strong>", 1)[0]
-    assert f"00-foundations{suffix}.md#expense-practice" in shared
+    # The first exercise has one place on each home page: before the three choices.
+    for stem, choices in (("README", "<table"), ("index", 'class="aaz-primary"')):
+        opening, rest = page(stem).split(choices, 1)
+        assert opening.count(f"00-foundations{suffix}.md#expense-practice") == 1
+        assert "#expense-practice" not in rest
     assert f"01-llm-basics{suffix}.md" in shared
     production = page("tracks/cli/A3-cli-production")
     assert f"](../../stages/harness-and-loop{suffix}.md)" in production.split("<details", 1)[0].split("## 🚪", 1)[1]

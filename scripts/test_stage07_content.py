@@ -97,7 +97,6 @@ RESOURCE_URL_RATINGS = (
     ("https://github.com/langfuse/langfuse", "⭐⭐⭐⭐⭐"),
     ("https://github.com/Arize-ai/phoenix", "⭐⭐⭐⭐"),
     ("https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents", "⭐⭐⭐⭐⭐"),
-    ("https://github.com/anthropics/claude-agent-sdk-python", "⭐⭐⭐⭐⭐"),
     ("https://aistudio.google.com/docs/antigravity-agent", "⭐⭐⭐"),
     ("https://github.com/deepseek-ai/deepseek-harness", "⭐⭐⭐"),
     ("https://openai.github.io/openai-agents-python/human_in_the_loop/", "⭐⭐⭐⭐⭐"),
@@ -268,7 +267,7 @@ def test_three_locales_share_urls_and_current_fact_sources() -> None:
 @pytest.mark.parametrize(
     "page,expected,ratings",
     [(page, [2, 2, 1], C4_URL_RATINGS) for page in PAGES.values()]
-    + [(page, [5, 7, 7, 5], RESOURCE_URL_RATINGS) for page in REFERENCES.values()],
+    + [(page, [5, 7, 6, 5], RESOURCE_URL_RATINGS) for page in REFERENCES.values()],
 )
 def test_resource_tables_have_merged_groups_and_ratings(
     page: Path, expected: list[int], ratings: tuple[tuple[str, str], ...]

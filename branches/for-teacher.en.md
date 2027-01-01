@@ -273,4 +273,5 @@ Contributions of subject-specific templates, age-appropriate cases, safe LMS int
 - You’ll do this again for the next unit. [Turn the steps for drafting an activity into a Skill](../tracks/personal/A3-save-the-method.en.md).
 - You want to connect the school calendar or cloud drive. Read [Connections and permissions](../tracks/personal/A2-check-calendar.en.md) first, then ask your school if you can turn it on.
 - You want students to ask questions about your materials. Take Track C, from [C1](../stages/03-tool-use-and-hello-agent.en.md) to [C2](../stages/06-memory-rag.en.md).
+- You want students to practice on their own. Share the exercise on the [student path](./for-student.en.md), after you check your school’s policy.
 - You also do research. See the [Researcher path](./for-researcher.en.md).

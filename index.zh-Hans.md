@@ -39,16 +39,11 @@ B、C 建议先读完 Stage 0–3。<br>
 </div>
 </div>
 
-<div class="aaz-showcase">
-<a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/examples/dinner/B5/"><img src="examples/dinner/screens/B2.zh-Hans.png" alt="做好的约饭网页。周六、周日都有三个人有空，网页两天都推荐，由你决定。"></a>
-<p><strong>先看看做好的样子</strong><br>路线 B 会做出这个约饭网页。点名字旁的“有空”或“没空”，看它推荐哪一天。<br><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/examples/dinner/B5/">打开来点点看</a></p>
-</div>
-
 <a id="course-map"></a>
 
 ## 课程地图
 
-Stage 0–3 是共用基础。想用手机交代小事，选 A，读完 Stage 0 就能开始。想和助手做一个自己的小工具，选 B。想自己做 Agent，选 C。也可以[按情境挑练习](#role-exercises)。
+三条路线都会用到 Stage 0–3，熟悉的可以跳过。也可以[按情境挑练习](#role-exercises)。
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -129,8 +124,6 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A，读完 Stage 0 
 
 **第一次接触？** <a href="stages/00-foundations.zh-Hans.md" target="_self">从 Stage 0 认识 AI 智能体</a>。想用 <a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="20" height="20" align="absmiddle"> Meta Muse</a> 这类个人助手（**Personal Agent**），可以选 A。想请编程助手（**Coding Agent**）改文件或写代码，可以选 B。想自己做 Agent，把步骤串成工作流程（**Agentic Workflow**），可以选 C。
 
-<a href="stages/00-foundations.zh-Hans.md#expense-practice" target="_self">试试报销餐费</a>　用三笔餐费，请助手分别算出花了多少、能报销多少。
-
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 三条路线，第一步做什么？
 
 先看每条路线的第一个练习，再看什么时候能做结业专题。
@@ -192,6 +185,10 @@ Stage 0–3 是共用基础。想用手机交代小事，选 A，读完 Stage 0 
 <li><a href="branches/for-developer.zh-Hans.md#first-exercise">
     <span class="aaz-glyph aaz-glyph--developer" aria-hidden="true"></span>
     <span><strong>开发者</strong> <span class="aaz-role-task">改一句项目说明，对比修改前后</span></span>
+  </a></li>
+<li><a href="branches/for-student.zh-Hans.md#first-exercise">
+    <span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span>
+    <span><strong>学生、自学的人</strong> <span class="aaz-role-task">准备一道小测题，让助手问你</span></span>
   </a></li>
 <li><a href="branches/for-teacher.zh-Hans.md#first-exercise">
     <span class="aaz-glyph aaz-glyph--teacher" aria-hidden="true"></span>

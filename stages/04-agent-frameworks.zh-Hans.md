@@ -26,14 +26,14 @@ C2 最后那一题，助手没答出来，或只查了周六。要做的事一�
 同意就运行 python starter.py y，不要就换成 n
 ```
 
-先自己手写，再换成现成的框架，看看它帮你省下什么。[直接开始做](#stage4-practice)也可以。
+先手写，再换成现成的框架，看看它省下什么。[直接开始做](#stage4-practice)也可以。
 
 <a id="-先看一张选择地图"></a>
 
 ## 📌 学习目标
 
 - 请模型先列步骤，再由程序一步一步照着做。
-- 看计划就知道漏了哪一步，或多了哪一步。
+- 看计划就知道漏了或多了哪一步。
 - 用 LangGraph 排顺序、存进度，关掉窗口也能接着做。
 - 发出消息这种收不回来的事，先停下来等你同意。
 
@@ -140,7 +140,7 @@ python starter.py
 python starter.py y
 ```
 
-看到“发出了”，再打开 `outbox.txt` 找刚才那条消息。练习时不会真的发给谁，存进这个文件就当作发出。
+看到“发出了”，再打开 `outbox.txt` 找刚才那条消息。练习时不会真的发出。
 
 再运行一次同样的命令，它会说“没有草稿在等你”，不会多发一条。
 
@@ -228,7 +228,7 @@ if __name__ == "__main__":
 
 三步都做了，一步也没漏。**这里不让模型决定**，程序照着计划去查就好。翻公告还是会用到 Ollama。
 
-天气为什么要写“很可能下雨”？实际试过，只写“降雨概率 80%”，小模型反而挑了周六。查到的结果写得白话一点，它比较不会看错。
+天气为什么要写“很可能下雨”？实际试过，只写“降雨概率 80%”，小模型反而挑了周六。结果写白话一点，它比较不会看错。
 
 **③ 查齐了，再请模型写草稿。** 把这一段贴在 `if __name__` 的上面。
 
@@ -261,7 +261,7 @@ def send(draft):
 
 `send` 是程序在做，模型自己发不出去。**收不回来的事，交给程序拦比较保险**，只在规则里拜托模型不太够。
 
-卡住时，可以对照 `plan.py`。它多了几个参数，是为了测试时能换掉模型，做的事一样。
+卡住时，可以对照 `plan.py`。它多了几个参数，方便测试，做的事一样。
 
 <a id="stage4-graph"></a>
 <a id="-什么是-multi-agent-framework"></a>
@@ -270,7 +270,7 @@ def send(draft):
 
 练习 2 有个麻烦。它问“要发出吗？”时，你把窗口关掉，刚才查的、写的就全没了。
 
-自己存进度当然可以，只是每换一个流程就要重写。**框架**把这些做好了。这里用 LangGraph，它是免费的，用的人也多。
+自己存进度也行，只是换个流程就要重写。**框架**把这些做好了。这里用免费的 LangGraph。
 
 新建 `my_graph.py`。
 
@@ -390,7 +390,7 @@ python my_graph.py y
 
 它没有重新列计划，也没有重查，直接发出刚才那份草稿。再回答一次，它会说“没有草稿在等你”。
 
-**框架省下什么？** 你写的 `make_plan`、`do`、`write` 一行都没改。它帮你管的是顺序、进度和暂停。只有三步、当场就回答，练习 2 的写法就很够用。
+**框架省下什么？** 你写的 `make_plan`、`do`、`write` 一行都没改。它帮你管的是顺序、进度和暂停。只有三步、当场就回答，练习 2 的写法就够用。
 
 写好的版本在 `starter.py`。它多一道检查：计划是空的，就不写草稿。
 
@@ -438,10 +438,10 @@ python starter_anthropic.py y
 <a id="-推荐小项目写一篇台北旅游简介确认后再发布"></a>
 ## 🎒 推荐小项目：换成你自己的三步
 
-挑一件你常做、步骤差不多的事，例如“看冰箱剩什么 → 查食谱 → 写购物清单”，或“看日历 → 找空档 → 写邀请”。
+挑一件你常做、步骤差不多的事，例如“看冰箱剩什么 → 查食谱 → 写购物清单”。
 
 1. 改掉 `PLANNER` 里的两种步骤和例子。
-2. 在 `do` 里，替每种步骤写好要做的事。先用写死的假数据就好。
+2. 在 `do` 里，替每种步骤写好要做的事。先用假数据就好。
 3. 最后一步停下来问你，再把结果存成文件。
 
 **换上自己的三步前，先分清楚哪些收不回来。** 发邮件、付款、删文件，都放在你同意之后。查资料那几步，只让它读，不让它改。
@@ -453,7 +453,7 @@ python starter_anthropic.py y
 <a id="练习-5答案格式不对就挡下来"></a>
 ## 🔎 想多练一点？挑一题就好
 
-都是选做，不做也能直接往下走。每题都有自己的说明，也能先跑不用模型的测试。
+都是选做，不做也能直接往下走。
 
 <a id="练习-1同一个-agent两个-framework"></a>
 <a id="练习-2多-agent-角色分配"></a>
@@ -484,7 +484,7 @@ python starter_anthropic.py y
 <thead><tr><th scope="col">你遇到什么</th><th scope="col">接着看</th></tr></thead>
 <tbody>
 <tr><th scope="row">想分给好几个助手做<br>（Multi-Agent）</th><td>先让一个做完。真的做不好，再看<a href="../resources/agent-build-reference.zh-Hans.md#agent-patterns">查阅页：一个做，还是分工做？</a></td></tr>
-<tr><th scope="row">不知道选哪个框架</th><td><a href="../resources/agent-build-reference.zh-Hans.md#agent-frameworks">查阅页：19 个项目比一比</a></td></tr>
+<tr><th scope="row">不知道选哪个框架</th><td><a href="../resources/agent-build-reference.zh-Hans.md#agent-frameworks">查阅页：21 个项目比一比</a></td></tr>
 <tr><th scope="row">想看 LangGraph 的另一个例子</th><td><a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph">Hugging Face：把信件分类</a>，英文</td></tr>
 <tr><th scope="row">想比较四种框架的写法</th><td><a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md">Hello-Agents 第六章</a>，简中，LangGraph 在 6.5 节</td></tr>
 <tr><th scope="row">想用现成的助手分工</th><td><a href="../resources/coding-agent-reference.zh-Hans.md#track-b-start">怎么把工作交给子助手（B3 查阅页）</a></td></tr>
@@ -507,13 +507,15 @@ python starter_anthropic.py y
     <tr><td><a href="https://github.com/crewAIInc/crewAI">CrewAI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想快速排出“查、写、审”三个角色时看。</td><td>MIT</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" nowrap>其他写法</th><td><a href="https://github.com/huggingface/smolagents">Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想让模型写程序来做事时看，要放在隔离环境里跑。</td><td>Apache-2.0</td></tr>
-    <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想检查每一格的格式时看。内容对不对，还是要自己核对。</td><td>MIT</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" nowrap>其他写法</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想让程序叫 Claude Code 改文件时看，先设好权限。</td><td>MIT，另有 Anthropic 商业条款</td></tr>
+    <tr><td><a href="https://github.com/huggingface/smolagents">Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想让模型写程序来做事时看，要在隔离环境跑。</td><td>Apache-2.0</td></tr>
+    <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想检查每一格的格式时看。内容还是要自己核对。</td><td>MIT</td></tr>
+    <tr><td><a href="https://github.com/google/adk-python">Google ADK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>平常用 Gemini 时看。</td><td>Apache-2.0</td></tr>
   </tbody>
 </table>
 </div>
 
-<small>项目状态与授权核查于 2026-12-16 UTC。</small>
+<small>项目状态与授权核查于 2026-12-31 UTC。</small>
 
 <a id="-进-stage-5-前的自我检查"></a>
 ## ✅ 往下走之前的自我检查
@@ -524,6 +526,6 @@ python starter_anthropic.py y
 - [ ] 我关掉窗口再打开，`my_graph.py` 还接得下去。
 - [ ] 我知道什么时候练习 2 的写法就够用。
 
-再看一次刚才的草稿，它写了“晚上 7 点”吗？实际试过，常常没写到，朋友收到也不知道几点集合。
+再看一次刚才的草稿，它写了“晚上 7 点”吗？实际试过，常常没写，朋友也不知道几点集合。
 
 下两页是路线 B、C 共用的。先教它[写完自己检查，没过再改](harness-and-loop.zh-Hans.md)，再[请另一个助手挑错](review-and-trim.zh-Hans.md)，然后就进 C4。

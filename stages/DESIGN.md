@@ -39,12 +39,12 @@ README、PROGRESS、CAPSTONE、章節頁首、章末下一站與路線圖必須�
 - **B 不綁廠商。** 練習用任何 Coding Agent 都能做。各家專屬的零件收在 `resources/coding-agent-reference.md`，用到再查。
 - **C 才需要 RAG。** 要自己寫迴圈、自己接資料的人，才會用到 C1 的 Agent Loop 和 C2 的檢索。A、B 不教 RAG。
 - **邊界、Harness、Loop 由 B、C 一起學。** B 調整助手現成的設定，C 自己寫程式，觀念和練習資料夾相同。
-- **B1–B5 用同一個約飯網頁。** 練習包放在 `examples/dinner/`，網頁由 `src/page.html` 產生，改完執行 `scripts/build-dinner.py`。讀者一路用同一個資料夾 `dinner`，不用換例子。Stage 3 保留煮晚餐的例子。記帳本（`examples/ledger/`）和買菜清單（`examples/shopping-list/`）是選做的第二個作品。
+- **B1–B5 用同一個約飯網頁。** 練習包放在 `examples/dinner/`，網頁由 `src/page.html` 產生，改完執行 `scripts/build-dinner.py`。讀者一路用同一個資料夾 `dinner`，不用換例子。Stage 3 保留煮晚餐的例子，選修的練習 1 接著用它買蛋：練習店在 `examples/practice-shop/`，三語各一頁，商店程式要一樣。記帳本（`examples/ledger/`）和買菜清單（`examples/shopping-list/`）是選做的第二個作品。
 - **C1–C4 用同一個週末出遊小助手。** 練習包放在 `examples/trip/C1`–`C4`，英文和簡中各有一份（`examples/trip/en`、`examples/trip/zh-Hans`）。先自己手寫，再認識框架。讀者寫的檔案叫 `my_agent.py`、`my_search.py`、`my_plan.py`，下一站再複製過去。
 
 ### 主 README 的固定閱讀形狀
 
-- README 幫讀者選擇起點。可見主線固定為「學習目標 → 三選一（A、B、C）和一個做好的成品 → AI Agent 定義 → 課程地圖 → 五個角色練習 → 三步學法（先看目標、跑一次、只改一處再試）→ 常用學習資源 → 貢獻、重要啟發、支持與聯絡、Star 歷史、License」。圖片只整理關係，不能取代文字導航。
+- README 幫讀者選擇起點。可見主線固定為「學習目標 → 三選一（A、B、C）和一個做好的成品 → AI Agent 定義 → 課程地圖 → 六個角色練習 → 三步學法（先看目標、跑一次、只改一處再試）→ 常用學習資源 → 貢獻、重要啟發、支持與聯絡、Star 歷史、License」。圖片只整理關係，不能取代文字導航。
 - 三選一的每一列都寫第一站（A1、B1、C1）的必做練習要多久，不含安裝。整條路線的週數寫在課程地圖。
 - 路線 A 讀完 Stage 0 就能做 A1，A3 以前再讀 Stage 3。路線 B、C 建議先讀完 Stage 0–3。
 - 課程地圖開頭直接寫三條路線的總時間，都包含共用基礎。接著是共用基礎、路線 A、B、C 各一張表，再來是「B、C 共用」和「選修」兩份短清單。
@@ -219,7 +219,7 @@ Stage 7.5 保留一組低文字密度三語圖，用同一組 Eval 判斷一個 
 
 ### 公開入口固定結構
 
-**GitHub 首頁和文件站首頁是給不同的人看的。** `README*` 的讀者多半看得懂程式碼，想知道專案有什麼、能不能直接用。所以徽章下面放三行：第一次用的人去 Stage 0 算三餐，想讀教材的去文件站，想看程式的去 `examples/`。投稿、引用、授權、贊助和 Star 歷史都只放這裡。`index*` 的讀者是來學的，很多人用手機，不一定寫程式。所以第一個畫面是一句話和三個按鈕，點下去就是第一個練習，不放徽章和專案事務。課程地圖前面放一張約飯網頁的圖，點開就能試。
+**GitHub 首頁和文件站首頁是給不同的人看的。** `README*` 的讀者多半看得懂程式碼，想知道專案有什麼、能不能直接用。所以一排徽章下面先放 Star History 的排名徽章，再放三行：第一次用的人去 Stage 0 算三餐，想讀教材的去文件站，想看程式的去 `examples/`。投稿、引用、授權、贊助和 Star 歷史都只放這裡。`index*` 的讀者是來學的，很多人用手機，不一定寫程式。所以第一個畫面是一句話和三個按鈕，點下去就是第一個練習，不放徽章和專案事務。兩個首頁都不放練習的截圖和試玩連結，版面才乾淨。約飯網頁的草稿在 B1，成品在 B5。三餐練習的連結，每個首頁也只放一次。
 
 兩邊共用同一份路線、站名、時程、第一個練習和 AI Agent 的說明，由測試比對。文件站的「關於」頁是 README 的副本，建站時會拿掉「去文件站」那一行。
 
@@ -247,9 +247,9 @@ A 藍、B 綠、C 橘，大家共用的部分都用紫色。三條路線先走�
 
 三份 PNG 從同版 SVG 內嵌的原圖解碼輸出，沿用原檔名；減少動態模式只顯示這張原圖。README 的 banner 下方不再放靜態圖或文件站捷徑，避免首屏重複入口；文件站仍可從下方徽章與徽章下面的第二行進入。PNG 繼續供文件站的停止／播放控制、無 JavaScript 或系統偏好減少動態時的 fallback，以及 PDF 組稿。GitHub 是否播放必須以 README 嵌入實測，不能把檔案預覽等同 README；不支援時 SVG 本身仍須呈現完整靜態內容，不轉 GIF，也不提高圖片容量上限。
 
-下方角色圖用同一套五張卡片和各語言的第一個練習說明能試做什麼。畫風和圖示跟主圖一致，一次只動一個圖示，最後兩秒靜止。README 以圖下的表格連到練習，文件站則提供可直接點擊的角色卡片。研究、開發、教學、知識工作和日常使用是平行選項。
+下方角色圖用同一套六張卡片和各語言的第一個練習說明能試做什麼。畫風和圖示跟主圖一致，一次只動一個圖示，最後兩秒靜止。README 以圖下的表格連到練習，文件站則提供可直接點擊的角色卡片。研究、開發、讀書、教學、知識工作和日常使用是平行選項。
 
-角色圖有五張卡。「日常使用」那張連到路線 A，獨立的角色頁只有四頁。
+角色圖有六張卡，排成兩排，手機上字才看得清楚。「日常使用」那張連到路線 A，獨立的角色頁有五頁。封面和分享圖右側仍是原本的五個角色。
 
 角色圖仍是 lazy／async 的下方圖片，保留圖片與 caption 的原圖入口，加上與頂部共用的停止／播放控制。系統減少動態或無 JavaScript 時用同版 PNG，PDF 也用 PNG。動畫 SVG 例外目前只限 `banner` 與 `branch-decision-tree`，不推廣成全站重畫 SVG。README 課程地圖沿用封面動畫和章節表。舊圖把 A3 排在 Stage 5 前面，也漏了 Stage 7.5，已移除。
 
@@ -331,7 +331,7 @@ A 藍、B 綠、C 橘，大家共用的部分都用紫色。三條路線先走�
 - **Stage 5（B3）**：先匯入朋友的回覆，練習挑工具和檢查權限。五家主流助手的比較和 5.1–5.8 在 `resources/coding-agent-reference.md`，當查閱資料，不要求每一節都做練習。
 - **考題（Eval）**：C4 只用六題和「結果對不對、過程對不對」兩種看法。完整欄位在 `resources/agent-build-reference.md`，順序是先教 **Outcome**，再教完整 **Eval Case**、**Eval Suite** 與 **Reviewed Eval Set**；最後才補充 Golden／Reference Set 等外部常見名稱。Eval Case 至少交代 input、initial state、success criteria、forbidden actions、optional reference answer、grader 與 case metadata。Golden Set 不只是 input，也不等於訓練資料或 Few-shot；Development cases 用來調整，frozen holdout 只在 release candidate／最後驗證使用。報告保留 dataset version、split、trials、grader、Outcome、Trajectory 與 baseline；不能把 20–50 cases 說成所有專案的硬性最低數，也不能因單次隨機失敗直接判定 regression。
 - **Stage 7.5**：reading-map（進階概念 + reading path），沒有 動手練習、只有輕量 self-check——是 production 之後的 frontier 概念地圖，不寫 code
-- **Stage 8**：三條路線都能讀的選修，教怎麼選操作介面。可見主線先定義 8 個粗體核心詞，再用平行選擇圖分清 Search／Fetch、Browser Use、Computer Use、Sandbox，接著保留四道安全檢查、兩題第一步、五筆精選入口、22 筆完整五星資源與短版 self-check。Computer Use／benchmark、Browser Use、Sandbox、兩軌進階做法、安全案例與未來介面放進 9 個預設關閉選單；完整資源表固定用 `5／6／4／5／2` 五個真正合併的 rowgroup 並保持可見。四張介面卡不是固定升級順序，舊 heading 以空 anchor 保留深連結。
+- **Stage 8**：三條路線都能讀的選修，教怎麼選操作介面。可見主線先定義 8 個粗體核心詞，再用平行選擇圖分清 Search／Fetch、Browser Use、Computer Use、Sandbox，接著保留四道安全檢查、兩題第一步、五筆精選入口、21 筆完整五星資源與短版 self-check。Computer Use／benchmark、Browser Use、Sandbox、兩軌進階做法、安全案例與未來介面放進 9 個預設關閉選單；完整資源表固定用 `5／6／4／5／2` 五個真正合併的 rowgroup 並保持可見。四張介面卡不是固定升級順序，舊 heading 以空 anchor 保留深連結。
 
 每個 section 的功能：
 

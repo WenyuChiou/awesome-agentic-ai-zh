@@ -82,7 +82,7 @@
 看你用的那一家就好，大概五分鐘。英文的可以用瀏覽器翻譯。
 
 - <img class="aaz-brand-icon" src="../../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> **Gemini**　<a href="https://support.google.com/gemini/answer/13275745?hl=zh-Hant">使用 Gemini 系列應用程式</a>（繁中）
-- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude**　<a href="https://support.claude.com/en/articles/8114491-get-started-with-claude">第一次使用 Claude</a>
+- <img class="aaz-brand-icon" src="../../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> **Claude**　<a href="https://support.claude.com/zh-TW/articles/8114491-get-started-with-claude">第一次使用 Claude</a>
 - <picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../../resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle" /></picture> **ChatGPT**　<a href="https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively">怎麼把要求說清楚</a>
 
 ## 🛠 動手練習
@@ -251,7 +251,7 @@
 <a id="week-yours"></a>
 ## 🌱 換成自己的事
 
-挑三到五則真的訊息，再做一次。**貼上之前，先刪掉或改掉這些：**
+挑三到五則真的訊息，再做一次。傳截圖也行，先裁掉頭像。**不管貼文字還是傳圖，先拿掉這些：**
 
 - 電話、地址、身分證字號、帳號和驗證碼。
 - 小孩的名字、學校和班級。寫「小孩」「學校」就好。
@@ -274,9 +274,9 @@
 訊息：
 ```
 
-**排好以後，拿手機日曆對一次日期。** 訊息只寫「下週二」的話，助手偶爾會算錯一天。試這段的時候，就有一個模型把 3/9（二）寫成 3/10。
+**排好以後，拿手機日曆對一次日期。** 訊息只寫「下週二」的話，助手偶爾會算錯一天。
 
-公司或學校的內部訊息，貼上前先問能不能用 AI 處理。**回覆、付款和答應別人的事，還是你自己來。** 繳費從官方 App 進去，別點訊息裡的連結。
+公司或學校的內部訊息，貼上前先問能不能用 AI 處理。**回覆、付款和答應別人的事，還是你自己來。** 助手只幫你整理，沒有查寄件人是真是假。繳費就自己開官方 App，別點訊息裡的連結。
 
 ## 🙋 需要幫忙嗎？
 
@@ -287,7 +287,7 @@
 - **寫太長**　補一句「一項寫一行，其他的不用寫」。
 - **又替你選了時間**　補一句「先別選，告訴我還缺什麼」。
 - **只要它改一項，別的也變了**　把上一版貼回去，請它只改那一項。
-- **想傳截圖**　很多助手看得懂。先裁掉別人的頭像和名字，再對一次日期。
+- **傳了截圖，它看錯字**　把看錯的那一則改用文字貼上，再對一次日期。
 - **免費次數用完了**　等額度恢復，或換一個助手，把清單貼過去接著做。
 
 </details>

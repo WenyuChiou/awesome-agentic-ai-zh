@@ -48,7 +48,7 @@ A1–A4 只用到一個助手。這一頁把各家的設定位置、方案限制
 一次選一份就夠。寫不清楚要求，可以看 A1。要連帳號、存 Skill 或設提醒，可以找 A2–A4 的文件，邊做邊看。
 
 1. A1 · [OpenAI — Prompt engineering best practices for ChatGPT](https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively)：學會把要求和背景說清楚。
-2. A1 · [Anthropic — Get started with Claude](https://support.claude.com/en/articles/8114491-get-started-with-claude)：用一般對話開始，再慢慢加上限制。
+2. A1 · [Anthropic — Get started with Claude](https://support.claude.com/zh-TW/articles/8114491-get-started-with-claude)：用一般對話開始，再慢慢加上限制。
 3. A2 · [OpenAI — Managing app permissions in ChatGPT](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt)：看怎麼設定讀取和寫入。
 4. A2 · [Google — Gemini Apps Privacy Hub](https://support.google.com/gemini/answer/13594961)：連接資料前，先看活動紀錄和人工審查。
 5. A3 · [Anthropic — How to create custom Skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)：看名稱、使用時機和步驟怎麼寫，還有怎麼測試。
@@ -80,7 +80,7 @@ A1–A4 只用到一個助手。這一頁把各家的設定位置、方案限制
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">官方入門與安全指南</th><td><div data-field="entry"><strong><a href="https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively">OpenAI Prompt Guide</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">ChatGPT 官方指引</div><div data-field="use">學清楚、具體與逐步改寫 Prompt</div></td><td><div data-field="status">現行；官方指引</div><div data-field="limits">好 Prompt 不能保證正確，仍要查證</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/8114491-get-started-with-claude">Claude Get Started</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">Claude 官方入門</div><div data-field="use">第一次聊天與基本操作</div></td><td><div data-field="status">現行；官方指引</div><div data-field="limits">方案有使用限制；不要假設所有功能都可用</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://support.claude.com/zh-TW/articles/8114491-get-started-with-claude">Claude Get Started</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">Claude 官方入門</div><div data-field="use">第一次聊天與基本操作</div></td><td><div data-field="status">現行；官方指引</div><div data-field="limits">方案有使用限制；不要假設所有功能都可用</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://help.openai.com/en/articles/11487775-connectors-in">Connected apps in ChatGPT</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">App／Connector 官方說明</div><div data-field="use">了解搜尋、同步和對外動作</div></td><td><div data-field="status">商業；商業雲端服務</div><div data-field="limits">能力與權限不同；重要的動作保留人工確認</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemini/answer/13594961">Gemini Privacy Hub</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">Gemini 官方隱私指引</div><div data-field="use">連接 Google 或第三方資料前檢查設定</div></td><td><div data-field="status">現行；官方隱私指引</div><div data-field="limits">可能處理敏感內容；不想被別人看到的機密資料，不要連接</div></td></tr>
   </tbody>

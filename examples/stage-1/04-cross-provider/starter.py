@@ -67,7 +67,7 @@ def call_openai(prompt: str) -> Reply | None:
     client = OpenAI()
     t0 = time.time()
     r = client.chat.completions.create(
-        model="gpt-5-mini",
+        model="gpt-6-luna",
         # 推理模型不收 max_tokens。這個上限也包含看不到的推理 token，所以留寬一點。
         max_completion_tokens=1000,
         reasoning_effort="low",
@@ -75,7 +75,7 @@ def call_openai(prompt: str) -> Reply | None:
     )
     return Reply(
         provider="OpenAI",
-        model="gpt-5-mini",
+        model="gpt-6-luna",
         text=r.choices[0].message.content or "",
         in_tokens=r.usage.prompt_tokens,
         out_tokens=r.usage.completion_tokens,

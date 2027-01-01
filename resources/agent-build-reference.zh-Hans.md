@@ -38,7 +38,7 @@ C3、C4 只用到最少的几样东西。这一页把其他选择收在一起，
 
 </div>
 
-用 Ollama 练习时，先选 LangGraph 或 CrewAI。工具变多后，用同一组题目再测一次，看看上下文多占了多少空间、模型是不是更常选错工具、回答要等多久。再根据结果决定要不要换框架。
+用 Ollama 练习时，先选 LangGraph 或 CrewAI。工具变多后，用同一组题目再测一次，看看上下文多占多少、是不是更常选错工具、要等多久，再决定要不要换。
 
 <details markdown="1">
 <summary>工具越来越多，有哪些做法？</summary>
@@ -51,9 +51,10 @@ C3、C4 只用到最少的几样东西。这一页把其他选择收在一起，
 
 </details>
 
-### 19 个项目比一比
+<a id="19-个项目比一比"></a>
+### 21 个项目比一比
 
-星等是学习时的阅读建议，和 GitHub 的星数无关。要正式用之前，请再到官方文档看一次版本和许可证。
+星等是学习时的阅读建议，和 GitHub 的星数无关。正式用之前，请再到官方文档看版本和许可证。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精选项目与学习资源" data-stage-projects="true">
 <table align="center">
@@ -69,7 +70,7 @@ C3、C4 只用到最少的几样东西。这一页把其他选择收在一起，
   <tbody>
     <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" nowrap>排流程</th><td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>要保存进度、等人批准，还想重播每一步。</td><td>维护中；MIT。比较底层，很多设计要自己来。</td></tr>
     <tr><td><a href="https://github.com/microsoft/semantic-kernel">Microsoft Semantic Kernel</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>本来就用 Microsoft 的 .NET、Java 或 Python 工具。</td><td>维护中；MIT。想搬到 Agent Framework，Microsoft 有写指南。</td></tr>
-    <tr><td><a href="https://github.com/agno-agi/agno">Agno</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>要把 Agent、Team、Workflow 接到 AgentOS 管理。</td><td>维护中；Apache-2.0。平台范围大，先确认是否真的需要整套。</td></tr>
+    <tr><td><a href="https://github.com/agno-agi/agno">Agno</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>要把 Agent、Team、Workflow 接到 AgentOS 管理。</td><td>维护中；Apache-2.0。平台很大，先看需不需要。</td></tr>
     <tr><td><a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>新建 Python／.NET Microsoft Agent 项目。</td><td>Python 1.x stable；MIT。从 AutoGen 或 Semantic Kernel 搬过来，官方有写步骤。</td></tr>
   </tbody>
   <tbody>
@@ -81,10 +82,12 @@ C3、C4 只用到最少的几样东西。这一页把其他选择收在一起，
     <tr><td><a href="https://github.com/strands-agents/harness-sdk">Strands Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>AWS／Bedrock 团队，或需要 Python／TypeScript SDK。</td><td>维护中；Apache-2.0。canonical repo 已由旧 <code>sdk-python</code> 移到 <code>harness-sdk</code>。</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" nowrap>其他写法</th><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想比较“写代码来做”和“调用工具”，或平时就用 Hugging Face。</td><td>维护中；Apache-2.0。模型写的代码要放在隔离环境跑。</td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" nowrap>其他写法</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>想在自己的程序里用 Claude Code，让它读文件、改文件、跑命令。</td><td>维护中；代码采用 MIT，另受 Anthropic 商业条款约束。先设好权限。</td></tr>
+    <tr><td><a href="https://github.com/huggingface/smolagents">Hugging Face Smolagents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想比较“写代码来做”和“调用工具”，或平时就用 Hugging Face。</td><td>维护中；Apache-2.0。模型写的代码要放在隔离环境跑。</td></tr>
     <tr><td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>想给每个字段指定类型，让程序自动检查格式。</td><td>维护中，MIT。假设城市字段只要求文本，你问台北，助手填了高雄，仍能通过格式检查（Schema 验证）。还要核对内容。</td></tr>
     <tr><td><a href="https://github.com/letta-ai/letta-code">Letta</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td>想要一个聊很久、隔天还记得你、个性不变的助手。</td><td>现行代码在 <code>letta-code</code>，采 Apache-2.0。旧版 V1 API 服务器已退役。记忆设计见 C2。</td></tr>
     <tr><td><a href="https://github.com/vercel/eve">Vercel Eve</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>TypeScript／Vercel 团队，要中断能接着跑、有隔离环境，也能等人批准。</td><td>Apache-2.0。2026-06 开放 Public Preview，2026-11-17 正式推出 1.0。旧项目先看升级指南。</td></tr>
+    <tr><td><a href="https://github.com/google/adk-python">Google ADK</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>平时用 Gemini，想用 Python 排流程和考题。</td><td>维护中；Apache-2.0。也能接其他模型。</td></tr>
   </tbody>
   <tbody>
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" nowrap>专门用途</th><td><a href="https://github.com/run-llama/llama_index">LlamaIndex Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>文档很多，主要在查资料。</td><td>维护中；MIT。强项是查资料，不是排流程，所以比 C2 少两星。</td></tr>
@@ -98,7 +101,7 @@ C3、C4 只用到最少的几样东西。这一页把其他选择收在一起，
 </table>
 </div>
 
-<small>框架、版本和授权核查（含 Bifrost 和 AutoGen）于 2026-12-16 UTC 完成。</small>
+<small>框架、版本和授权核查（含 Bifrost 和 AutoGen）于 2026-12-16 UTC，Claude Agent SDK 和 Google ADK 于 2026-12-31 UTC。</small>
 
 <a id="agent-patterns"></a>
 ## 一个做，还是分工做？
@@ -392,8 +395,7 @@ Loop Engineering **不是 Harness 的下一代产品，也不会自动淘汰 Har
      <tr><td><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic — Demystifying evals for AI agents</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>一起检查 Outcome、Trajectory 与 grader</td><td>案例仍要从自己的真实工作与失败建立</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="7" align="center" valign="middle" nowrap>上线和隔离</th><td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK Python</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>阅读工具循环、权限和 subagent 实现</td><td>以 Claude runtime 为中心</td></tr>
-    <tr><td><a href="https://aistudio.google.com/docs/antigravity-agent">Google Antigravity（官方文档）</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>已完成单 Agent 者可看隔离环境如何保留文件。</td><td>Public Preview。仍需限制网络和工具权限。</td></tr>
+    <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" nowrap>上线和隔离</th><td><a href="https://aistudio.google.com/docs/antigravity-agent">Google Antigravity（官方文档）</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>已完成单 Agent 者可看隔离环境如何保留文件。</td><td>Public Preview。仍需限制网络和工具权限。</td></tr>
     <tr><td><a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a></td><td align="center" valign="middle">⭐⭐⭐</td><td>阅读 plugin-based harness 架构</td><td>Developer preview；可能有破坏性变更</td></tr>
     <tr><td><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/">OpenAI Agents SDK — Human-in-the-loop</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>暂停敏感工具、保存 RunState 并 resume</td><td>保存的 state 也可能含 context 与 runtime metadata，要按敏感资料管理</td></tr>
     <tr><td><a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph — Interrupts</a></td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td><td>批准、checkpoint、resume 与幂等副作用</td><td>production 要使用 durable checkpointer，不能只靠内存</td></tr>

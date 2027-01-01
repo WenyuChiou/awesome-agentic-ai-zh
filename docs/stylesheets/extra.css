@@ -1015,37 +1015,6 @@ body :is(.md-header, .md-tabs) {
   outline-offset: 3px;
 }
 
-/* One finished result, so a visitor sees what a track leads to before choosing. */
-.md-typeset .aaz-showcase {
-  align-items: center;
-  background: var(--aaz-track-b);
-  border: 1px solid var(--aaz-track-b-edge);
-  border-radius: .5rem;
-  display: grid;
-  gap: .6rem 1.4rem;
-  margin-block: 1.4rem 0;
-  padding: .8rem;
-}
-.md-typeset .aaz-showcase > p { margin: 0; }
-/* Show the answer at the top of the page: which day to pick. */
-.md-typeset .aaz-showcase img {
-  aspect-ratio: 1120 / 488;
-  border: 1px solid var(--aaz-track-b-edge);
-  border-radius: .4rem;
-  display: block;
-  object-fit: cover;
-  object-position: top;
-  width: 100%;
-}
-.md-typeset .aaz-showcase p a {
-  align-items: center;
-  display: inline-flex;
-  min-block-size: 44px;
-}
-@media (min-width: 48rem) {
-  .md-typeset .aaz-showcase { grid-template-columns: 20rem minmax(0, 1fr); }
-}
-
 .md-typeset .aaz-landing > h2 { margin: clamp(1.8rem, 4vw, 2.6rem) 0 .6rem; }
 
 .md-typeset .aaz-landing > p {
@@ -1155,7 +1124,7 @@ body :is(.md-header, .md-tabs) {
 
 @media (min-width: 54rem) {
   .md-typeset .aaz-role-links ul {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .md-typeset .aaz-landing .aaz-role-links a {

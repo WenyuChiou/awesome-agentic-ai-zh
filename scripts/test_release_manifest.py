@@ -29,7 +29,7 @@ def test_calendar_version_contract() -> None:
 
 def test_page_manifest_has_one_ordered_trilingual_source() -> None:
     manifest = rm.validate_pages_manifest(strict_urls=True)
-    assert len(manifest["pages"]) == 40
+    assert len(manifest["pages"]) == 41
     ids = [row["id"] for row in manifest["pages"]]
     # Every track builds on the shared foundation, so the PDF opens with all of it.
     assert ids[:5] == ["readme", "stage-00", "stage-01", "stage-02", "stage-tools-and-skills"]
@@ -41,7 +41,7 @@ def test_page_manifest_has_one_ordered_trilingual_source() -> None:
     assert rm.REQUIRED_PAGE_IDS <= set(ids)
     for locale in rm.LOCALES:
         markers = [page["body_markers"][locale] for page in manifest["pages"]]
-        assert len(markers) == len(set(markers)) == 40
+        assert len(markers) == len(set(markers)) == 41
         for page in manifest["pages"]:
             marker = page["body_markers"][locale]
             other_sources = [
@@ -89,22 +89,24 @@ def test_current_model_reference_keeps_public_api_ids(locale: str) -> None:
 @pytest.mark.parametrize("locale", rm.LOCALES)
 def test_current_notes_cover_the_release_window(locale: str) -> None:
     notes = rm.validate_notes_manifest()
-    assert notes["release_version"] == "v2026.12.29"
+    assert notes["release_version"] == "v2027.01.01"
     expected_changes = [
-        ("reply-to-a-client", (532,), ("A1", "A4")),
-        ("review-a-code-change", (534,), ("B1", "shopping.py", "shoping.py")),
-        ("check-the-tool-result", (535,), ("C1", "32", "89.6")),
-        ("find-the-next-exercise", (536,), ("A1",)),
-        ("remember-a-preference", (537,), ("Stage 3", "Skill")),
-        ("check-the-original", (538,), ("51.5%",)),
-        ("compare-model-usage", (539,), ("Stage 1", "token")),
-        ("check-a-delivery-date", (540,), ("Q28",)),
-        ("estimate-cloud-costs", (541,), ("C1", "API")),
+        ("find-your-first-exercise", (550, 547, 553), ("Stage 0", "C1")),
+        ("sort-a-busy-week", (549,), ("A1", "A4")),
+        ("pick-a-dinner-date", (546, 545, 553), ("B1", "B5", "Coding Agent")),
+        ("plan-a-weekend-trip", (548,), ("C1", "C4", "Python")),
+        ("explain-it-yourself-first", (552,), ({"zh-TW": "芒果", "zh-Hans": "芒果", "en": "mango"},)),
+        ("stop-before-paying", (551, 552), ({"zh-TW": "付款前", "zh-Hans": "付款前", "en": "before paying"},)),
+        ("try-it-with-a-friend", (553,), ("C2", "C4", "500")),
+        ("claim-a-lunch", (543, 544, 545), ("360", "GitHub")),
+        ("look-it-up-later", (545, 548, 549, 553), ("C3", "Claude Agent SDK", "Google ADK")),
+        ("stop-after-three-tries", (550,), ("/goal", "CLAUDE.md", "AGENTS.md")),
     ]
     assert [change["id"] for change in notes["changes"]] == [row[0] for row in expected_changes]
     for change, (_, prs, terms) in zip(notes["changes"], expected_changes, strict=True):
         for term in terms:
-            assert term.lower() in change[locale].lower(), (locale, change["id"], term)
+            needle = term[locale] if isinstance(term, dict) else term
+            assert needle.lower() in change[locale].lower(), (locale, change["id"], term)
         assert change["links"] == [
             f"https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/{pr}" for pr in prs
         ]
@@ -131,7 +133,7 @@ def test_release_notes_reject_a_different_dispatch_version() -> None:
 
 def test_assembled_pdf_source_expands_secondary_details() -> None:
     assembled = rm.assemble_markdown("zh-TW", "v2026.08.31")
-    assert assembled.count("<!-- release-page:") == 40
+    assert assembled.count("<!-- release-page:") == 41
     assert "<details" not in assembled.lower()
     assert "<summary" not in assembled.lower()
     assert '<div class="release-cover">' in assembled
@@ -248,8 +250,8 @@ def test_pdf_validator_checks_every_heading_and_all_three_assets(
     monkeypatch.setattr(rm.subprocess, "run", fake_run)
     payload = rm.validate_pdfs("v2026.08.31", tmp_path)
     assert set(payload["assets"]) == set(rm.LOCALES)
-    assert all(row["headings_verified"] == 40 for row in payload["assets"].values())
-    assert all(row["body_markers_verified"] == 40 for row in payload["assets"].values())
+    assert all(row["headings_verified"] == 41 for row in payload["assets"].values())
+    assert all(row["body_markers_verified"] == 41 for row in payload["assets"].values())
     assert all(row["geometry_pages_verified"] == 1 for row in payload["assets"].values())
 
 

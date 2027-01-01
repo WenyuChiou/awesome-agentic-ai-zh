@@ -30,8 +30,8 @@ and I'd like this sub to poke holes in the sequencing.
 - Then 3 tracks: use a personal agent, use a coding agent, or build
   your own agent (Agent Loop → RAG/memory → graphs → evals and deployment).
   Each stop has entry conditions + an end self-check.
-- First exercises for 5 roles (researcher / dev / teacher / knowledge worker /
-  everyday user).
+- First exercises for 6 roles (researcher / dev / student / teacher /
+  knowledge worker / everyday user).
 - Curated projects (audience / what it teaches / how to run)
   + small runnable exercises. MIT.
 

@@ -288,7 +288,7 @@ the full list again.
 <a id="week-yours"></a>
 ## 🌱 Try it with your own task
 
-Pick three to five real messages and do it again. **Before you paste them, delete or change these:**
+Do it again with three to five real messages. Screenshots are fine. Crop out profile photos. **Whether you paste text or send a picture, take these out:**
 
 - Phone numbers, addresses, ID numbers, account numbers and verification codes.
 - Your child’s name, school and class. “My kid” and “school” are enough.
@@ -318,9 +318,9 @@ for me yet.
 Messages:
 ```
 
-**When the list is ready, check the dates against your phone’s calendar.** If a message only says “next Tuesday”, the assistant is sometimes off by a day. When this prompt was tested, one model wrote March 10 instead of Tue, Mar 9.
+**When the list is ready, check the dates against your phone’s calendar.** If a message only says “next Tuesday”, the assistant is sometimes off by a day.
 
-Are the messages from work or school? Ask whether you’re allowed to use AI with them before you paste. **Replying, paying and saying yes to people are still up to you.** Pay bills in the official app, and don’t tap links in messages.
+Are the messages from work or school? Ask whether you’re allowed to use AI with them before you paste. **Replying, paying and saying yes to people are still up to you.** The assistant only sorts the messages. It doesn’t check whether a sender is real. Open the official app yourself to pay bills, and don’t tap links in messages.
 
 ## 🙋 Need help?
 
@@ -331,7 +331,7 @@ Are the messages from work or school? Ask whether you’re allowed to use AI wit
 - **It’s too long.** Add “One line per item, nothing else.”
 - **It picked a time for you again.** Add “Don’t choose yet. Tell me what’s still missing.”
 - **You asked for one change, but other things changed too.** Paste the earlier version back in. Ask it to change only that one item.
-- **You want to send a screenshot.** Many assistants can read one. Crop out other people’s photos and names first, then check the dates again.
+- **It misread your screenshot.** Paste that message as text instead, then check the dates again.
 - **You’ve used up your free messages.** Wait for the limit to reset. Or paste your list into another assistant and carry on there.
 
 </details>

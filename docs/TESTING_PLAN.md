@@ -316,8 +316,8 @@ terminology, Track A／B depth, security cases, and future interfaces. The four 
 cards are alternatives chosen by task need; the test rejects wording that turns them into a ladder.
 
 `scripts/test_stage08_content.py` locks the three locales to the same eight terms, nine closed
-disclosures, 22 visible resource URL/rating pairs, scoped content-check dates, the Cortex typed-MCP
-description and gRPC schema-only limitation, five accessible rowgroups (`5／6／4／5／2`), one matching
+disclosures, 21 visible resource URL/rating pairs, scoped content-check dates, the Cortex typed-MCP
+description and gRPC schema-only limitation, five accessible rowgroups (`5／5／4／5／2`), one matching
 freshness marker, all legacy H2／H3 anchors, safe `example.com` exercises, current tool and license
 facts, and identical official-source order. It rejects the old Computer Use preview contract,
 unsupported model rankings, volatile GitHub stars, fixed line/startup claims, blanket Gemini
@@ -339,13 +339,14 @@ the 90-day fact pack for Computer Use, Browser Use, sandboxes, availability, ben
 
 ### Role paths — progressive entry, current identities, and safe first tasks
 
-All five enrolled role paths keep the next safe action visible before optional detail. The researcher
+All six enrolled role paths keep the next safe action visible before optional detail. The researcher
 path starts with a public-paper citation check. The developer path starts with a one-sentence README
 edit, then a copyable `read-only plan → small change → diff → test → human approval → rollback` exercise
-that explicitly withholds push, merge, and deploy authority. The teacher path starts with a 15-minute
-shadow experiment, the knowledge-worker path with a fictional meeting-to-action table, and the
-everyday-user page is Track A itself. The other four pages end with a short table that points to
-Track A, B or C.
+that explicitly withholds push, merge, and deploy authority. The student path starts with explaining
+one school topic before asking for hints, then checks the notes against a textbook. The teacher path
+starts with a 15-minute shadow experiment, the knowledge-worker path with a fictional
+meeting-to-action table, and the everyday-user page is Track A itself. The other pages end with next
+steps on Track A, B or C.
 
 The current structural contract is:
 
@@ -353,13 +354,14 @@ The current structural contract is:
 |---|---:|---:|---:|---|
 | Researcher | 8 | 4 | 15 | `3／4／5／2／1` |
 | Developer | 8 | 3 | 14 | `5／6／2／1` |
+| Student | 6 | 2 | 6 | `2／2／2` |
 | Teacher | 8 | 5 | 12 | `3／3／3／3` |
 | Knowledge worker | 9 | 3 | 15 | `4／4／2／3／2` |
 | Everyday user (Track A) | 4 | 6 | 17 | `4／8／4／1` |
 
-`scripts/test_role_paths.py` compares the five role paths and three locales structurally rather than by keyword count.
+`scripts/test_role_paths.py` compares the six role paths and three locales structurally rather than by keyword count.
 It locks each resource row's identity, surface, status, license or service type, safety limitation,
-URL, and rating; the five rowgroup shapes and disclosure counts in the table above; freshness
+URL, and rating; the six rowgroup shapes and disclosure counts in the table above; freshness
 markers; copy-block steps; and semantic legacy-anchor landings. A mutation
 test proves that a row cannot borrow a surface or safety fact from the row above it. It also
 rejects volatile GitHub stars, maintainer self-promotion, fixed line-count safety rules, current use
@@ -375,7 +377,7 @@ starter workflows, and blanket local-privacy claims. Ollama cloud models and LM 
 features must remain distinct from local execution in the setup guide; write actions keep an
 Approval Gate and human confirmation.
 
-This gate covers the researcher, developer, teacher, knowledge-worker, and everyday-user pages
+This gate covers the researcher, developer, student, teacher, knowledge-worker, and everyday-user pages
 enrolled in `scripts/reader-ux-pages.yml`, across all three locales. Package and repository
 identifiers keep their published names. Cookbook, glossary, README, and other site-wide surfaces
 have separate contracts and release layers; passing the role-path gate does not claim those surfaces

@@ -15,6 +15,8 @@
 ![GitHub stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?logo=github)
 [![線上文件站](https://img.shields.io/badge/線上閱讀-立即開始-2ea44f?style=flat)](https://wenyuchiou.github.io/awesome-agentic-ai-zh/)
 
+[![Star History 全球排名](https://api.star-history.com/badge?repo=WenyuChiou/awesome-agentic-ai-zh&type=rank)](https://www.star-history.com/wenyuchiou/awesome-agentic-ai-zh)
+
 </div>
 
 > <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> **第一次用 AI 助手？** 拿起手機，[請它算一次三餐的報帳金額](stages/00-foundations.md#expense-practice)，約 5 分鐘。<br>
@@ -43,7 +45,6 @@
 </tbody>
 </table>
 </div>
-<p align="center"><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B5/"><img src="examples/dinner/screens/B2.png" width="240" alt="做好的約飯網頁。週六、週日都有三個人有空，網頁兩天都推薦，由你決定。"><br>點點看做好的約飯網頁</a></p>
 
 ## <img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> 什麼是 AI Agent？
 
@@ -54,12 +55,12 @@
 <a id="從-stage-0-到-stage-8另有-stage-75-閱讀站"></a>
 <a id="-課程地圖"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 課程地圖
-三條路線都會用到前面四章，熟悉的可以跳過，也可以[按情境挑練習](#依工作或日常需要挑練習)，或[請 AI 陪你練](resources/study-plan.md)。
+不想照順序讀？也可以[照工作、上學或日常挑練習](#依工作或日常需要挑練習)，或[請 AI 陪你練](resources/study-plan.md)。
 
 <a id="共用基礎stage-02"></a>**要花多久？** 每週學 5–8 小時，**路線 A 約 2 週、B 約 8–10 週、C 約 16–22 週**，包含共用基礎、閱讀，以及換成自己的例子再做一次。各章寫的分鐘數，只算跟著做一遍。
 
 ### 共用基礎：Stage 0–3
-[試一次餐費報帳](stages/00-foundations.md#expense-practice)　用三筆餐費，請助手分開算出花了多少、能報多少。
+三條路線都會用到這四章，熟悉的可以跳過。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="共用基礎各章">
 <table align="center">
@@ -181,17 +182,18 @@
 
 <a id="依你的身分繼續走"></a>
 ### 依工作或日常需要挑練習
-![你想先試哪件事？五種角色各有一個練習，挑一個就好，不用等到最後一章。](resources/diagrams/branch-decision-tree.svg)
+![你想先試哪件事？六種角色各有一個練習，挑一個就好，不用等到最後一章。](resources/diagrams/branch-decision-tree.svg)
 
 <details class="readme-fold" markdown="1">
-<summary>看五個練習，挑一個開始</summary>
+<summary>看六個練習，挑一個開始</summary>
 
-<div class="reader-route-table" role="region" tabindex="0" aria-label="五種角色的練習">
+<div class="reader-route-table" role="region" tabindex="0" aria-label="六種角色的練習">
 <table align="center">
 <thead><tr><th scope="col" width="31%">角色</th><th scope="col">第一個練習，做完檢查什麼？</th></tr></thead>
 <tbody>
 <tr><td>研究人員</td><td><a href="branches/for-researcher.md#-這條路幫你做什麼">核對文獻回顧裡的一個數字</a><br>原文的數字代表什麼？</td></tr>
 <tr><td>開發者</td><td><a href="branches/for-developer.md#first-exercise">改一句專案說明</a><br>只改了那一句嗎？</td></tr>
+<tr><td>學生、自學的人</td><td><a href="branches/for-student.md#first-exercise">準備一題小考</a><br>不看課本，講得出來嗎？</td></tr>
 <tr><td>教師</td><td><a href="branches/for-teacher.md#first-exercise">設計 15 分鐘的影子實驗</a><br>科學解釋正確嗎？</td></tr>
 <tr><td nowrap>知識工作者</td><td><a href="branches/for-knowledge-worker.md#first-exercise">從會議紀錄列出待辦事項</a><br>誰負責？何時完成？</td></tr>
 <tr><td>日常使用者</td><td><a href="tracks/personal/A1-read-messages.md">整理下週的訊息</a><br>也能設一個每週提醒（A4）</td></tr>
@@ -296,7 +298,6 @@
 
 <a id="-star-歷史"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> Star 歷史
-[![Star History 全球排名](https://api.star-history.com/badge?repo=WenyuChiou/awesome-agentic-ai-zh&type=rank)](https://www.star-history.com/wenyuchiou/awesome-agentic-ai-zh)<br>
 [![此專案的 GitHub Star 歷史圖](https://api.star-history.com/svg?repos=WenyuChiou/awesome-agentic-ai-zh&type=Date)](https://www.star-history.com/#WenyuChiou/awesome-agentic-ai-zh&Date)
 
 <a id="license"></a>
