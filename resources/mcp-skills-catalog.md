@@ -1624,6 +1624,22 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 **適合誰**：想要沙箱但不想為此裝一整套 container runtime 的人。
 **備註**：Rust 專案，由做 Sigstore 的團隊維護。零容器是它跟 OpenShell 最大的取捨差異：啟動快、但隔離強度受限於作業系統提供的機制。
 
+### [ChronoVM MCP](https://chronovm.com/docs/mcp) ⭐⭐⭐⭐
+
+<div align="center" markdown="1">
+
+| 欄位 | 內容 |
+|:---|:---|
+| 交付方式 | ChronoVM 官方託管遠端 Streamable HTTP MCP（`https://chronovm.com/mcp`）；Bearer API key |
+| License | MIT（[`apenugon/chronovm`](https://github.com/apenugon/chronovm) 內的 SDK、adapter 與 skills）；託管 VMM 執行期為專有服務 |
+| 推薦度 | ⭐⭐⭐⭐（**官方供應商**） |
+
+</div>
+
+**教什麼**：透過遠端 Streamable HTTP MCP（`vm_fork`、`vm_exec`、`vm_checkpoint`、`chronofs_diff`、`chronofs_merge`），把 coding agent 的指令、測試與平行分支實驗跑在獨立的 Linux 6.12 KVM 微虛擬機裡，不需在本機安裝 Docker。
+**適合誰**：想在 Claude Code、Codex 或 Cursor 上獲得核心級隔離（每次執行獨立 Linux kernel）與 copy-on-write 快照分叉、但不想自行維護本機虛擬化環境的開發者。
+**備註**：跟 `OpenShell`、`nono` 這類本機沙箱最大的取捨是資料位置：程式碼與指令是在 ChronoVM 遠端 AWS `us-east-1` 主機執行，不要把未遮罩的正式環境金鑰送進遠端沙箱。工具探索與 5 個試用／估算工具免驗證；完整 VM 操作需 Bearer API key（[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=awesome_agentic_ai_zh) 免費入門含 $5 額度、免信用卡、閒置休眠 $0/hr；付費方案 $29/月起）。
+
 </details>
 
 ---

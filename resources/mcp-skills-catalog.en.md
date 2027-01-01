@@ -1630,6 +1630,22 @@ Security governance tools narrow an Agent's permissions and execution scope; bui
 **Audience**: people who want a sandbox without installing a whole container runtime for it.
 **Notes**: Rust project, maintained by the team behind Sigstore. Going container-free is the main trade against OpenShell: faster to start, but the isolation is only as strong as what the OS provides.
 
+### [ChronoVM MCP](https://chronovm.com/docs/mcp) ⭐⭐⭐⭐
+
+<div align="center" markdown="1">
+
+| Field | Value |
+|:---|:---|
+| Delivery | ChronoVM hosted remote Streamable HTTP MCP (`https://chronovm.com/mcp`); Bearer API key |
+| License | MIT (SDKs, adapters & skills in [`apenugon/chronovm`](https://github.com/apenugon/chronovm)); hosted VMM runtime is proprietary |
+| Rating | ⭐⭐⭐⭐ (**official vendor**) |
+
+</div>
+
+**What it does**: runs coding-agent shell commands, tests, and parallel branch experiments inside separate bare-metal Linux 6.12 KVM microVMs over remote Streamable HTTP MCP (`vm_fork`, `vm_exec`, `vm_checkpoint`, `chronofs_diff`, `chronofs_merge`), with no local Docker daemon required.
+**Audience**: developers who want kernel-level isolation (a separate guest Linux kernel per run) or copy-on-write snapshot/fork workflows for Claude Code, Codex, or Cursor without maintaining local virtualization.
+**Notes**: The trade-off against local sandboxes like `OpenShell` and `nono` is data locality: code and commands execute on ChronoVM's remote AWS `us-east-1` hosts rather than your laptop, so do not send unredacted production secrets. Tool discovery and 5 read/trial tools work without authentication; full VM lifecycle uses a Bearer API key (free Starter tier includes $5 credit at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=awesome_agentic_ai_zh), no card required, $0/hr auto-sleep; paid plans start at $29/mo).
+
 </details>
 
 ---
