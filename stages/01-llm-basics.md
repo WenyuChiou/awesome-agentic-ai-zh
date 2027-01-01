@@ -1205,7 +1205,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
   <tbody data-field="limits">
     <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">限制</th><td>固定開啟思考。<code>reasoning_effort</code> 可選 <code>low</code>／<code>high</code>／<code>max</code>，預設 <code>max</code>。K3.2 Flash 另有 <code>medium</code> 和 <code>xhigh</code>，官方建議日常任務先用 <code>high</code>。工具對話須保留完整 assistant 訊息。</td></tr>
     <tr><td>官方提醒，把 K3.2 Flash 當 Agent 用時，它偶爾會去看指定範圍以外的檔案。建議先限制它能開的資料夾。</td></tr>
-    <tr><td>K2.5 已經停用。K2.6 和 K2.7 Code（含高速版）官方預計 2026 年 12 月底停用，現在可能已經不能用。新專案建議從 K3.1 Pro 或 K3.2 Flash 開始。</td></tr>
+    <tr><td>K2.5 已經停用。K2.6 和 K2.7 Code（含高速版），官方預計 2026 年 12 月底停用，現在可能已經不能用。新專案建議從 K3.1 Pro 或 K3.2 Flash 開始。</td></tr>
   </tbody>
   <tbody data-field="sources">
     <tr><th scope="row">官方來源</th><td><a href="https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart">K3.1 Pro 指南</a> · <a href="https://platform.kimi.ai/docs/models">型號與遷移</a> · <a href="https://platform.kimi.ai/">國際 API 價格</a> · <a href="https://platform.kimi.ai/docs/pricing/chat">計費說明</a> · <a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart">K3.2 Flash</a> · <a href="https://platform.kimi.ai/docs/guide/context-caching">快取計費</a></td></tr>
