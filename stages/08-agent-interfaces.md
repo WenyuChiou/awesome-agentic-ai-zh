@@ -524,6 +524,7 @@ Voice agent 讓模型聽與說；VLA（Vision-Language-Action）讓模型看見�
 
 - [LiveKit Agents](https://github.com/livekit/agents)：開放的 realtime／voice agent framework。
 - [OpenAI Voice Agents guide](https://developers.openai.com/api/docs/guides/voice-agents)：現行語音 agent 官方入口。
+- [MiniCPM-o 5.5](https://github.com/OpenBMB/MiniCPM-o)：可以下載的語音模型，能邊聽、邊看、邊說，也會呼叫工具，採 Apache 2.0 授權。它有 35B（約 350 億）個參數，一般筆電不一定跑得動，可以先看介紹就好。查核於 2027-01-01 UTC。
 - [OpenVLA](https://openvla.github.io/)：VLA research 入口。
 
 想讓助手開口說話，先看前兩個連結。想知道模型怎麼控制實體機器，再看 OpenVLA。這些都是選讀，可以直接往下做自我檢查。
