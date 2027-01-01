@@ -8,7 +8,7 @@ changes:
   zh-Hans: >-
     第一次来，该从哪里开始？首页先放一个约 5 分钟的练习，再列出三个起点，写出第一站大概要多久。读完 Stage 0 就能试路线 A。平常就在写代码的人，C1 也排了一条比较短的路。
   en: >-
-    First time here? The home page opens with an exercise that takes about 5 minutes, then shows three starting points and how long each first station takes. You can try Track A right after Stage 0. If you already write code, C1 has a shorter route.
+    First time here? The home page opens with an exercise that takes about 5 minutes, then lists three starting points, each with a rough time for its first station. You can try Track A right after Stage 0. If you already write code, C1 has a shorter route.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/550
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/547
@@ -26,11 +26,11 @@ changes:
 - id: pick-a-dinner-date
   category: track-b
   zh-TW: >-
-    朋友陸續回覆，到底哪天最多人能到？B1 到 B5 請 Coding Agent 做一個約飯小網頁。先說清楚要什麼，再存規則、讀回覆、串流程，最後用六題考題確認。做完還能換成自己的小工具，例如算出去玩誰還要補多少錢。
+    朋友陸續回覆，到底哪天最多人能到？B1 到 B5 請 Coding Agent 做一個約飯小網頁。先說清楚要什麼，再存規則、讀回覆、串流程，最後用六題考題確認。首頁就能點開做好的網頁試試。做完還能用同一套方法，再做一個自己的小工具，例如算出去玩誰還要補多少錢。
   zh-Hans: >-
-    朋友陆续回复，到底哪天最多人能到？B1 到 B5 请 Coding Agent 做一个约饭小网页。先说清楚要什么，再存规则、读回复、串流程，最后用六题考题确认。做完还能换成自己的小工具，例如算出去玩谁还要补多少钱。
+    朋友陆续回复，到底哪天最多人能到？B1 到 B5 请 Coding Agent 做一个约饭小网页。先说清楚要什么，再存规则、读回复、串流程，最后用六题考题确认。首页就能点开做好的网页试试。做完还能用同一套方法，再做一个自己的小工具，例如算出去玩谁还要补多少钱。
   en: >-
-    Your friends are replying one by one. Which day works for most of them? In B1 through B5, a coding agent helps you build a small dinner page. Say what you want, save your rules, read the replies, chain the steps, then check the page with six test cases. Next, you can build a tool of your own, such as one that shows who owes what after a trip.
+    Your friends are replying one by one. Which day works for most of them? In B1 through B5, a coding agent helps you build a small dinner page. You’ll say what you want, save your rules, let it read the replies and ask for every step in one go, then check the page with six test cases. You can try the finished page from the home page. After that, the same approach works for a tool of your own, such as one that shows who owes what after a trip.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/546
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/545
@@ -62,7 +62,7 @@ changes:
   zh-Hans: >-
     请助手买一盒蛋，它会不会多买一个袋子，或直接点付款？选修“操作网页”附了一家练习用的假商店，不用登录，也不会扣钱。你可以对照金额和截图，看它有没有停在付款前。
   en: >-
-    Ask an assistant to buy a box of eggs. Will it also buy a bag, or go ahead and pay? The elective on using web pages now has a practice shop with no sign-in and no real charges. Compare the total and the screenshot to see if it stopped before paying.
+    Ask an assistant to buy a box of eggs. Will it also buy a bag, or go ahead and pay? The optional chapter “Operate web pages” now has a practice shop with no sign-in and no real charges. Compare the total and the screenshot to see if it stopped before paying.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/551
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/552
@@ -81,7 +81,7 @@ changes:
   zh-TW: >-
     三餐共花了 360 元，能報多少？做完約飯網頁，可以再試試選做的記帳本，從勾選費用、處理退款，做到每月明細和備份。買菜清單和 GitHub 協作也還在，想多練再做就好。
   zh-Hans: >-
-    三餐共花了 360 元，能报多少？做完约饭网页，可以再试试选做的记账本，从勾选费用、处理退款，做到每月明细和备份。购物清单和 GitHub 协作也还在，想多练再做就好。
+    三餐共花了 360 元，能报多少？做完约饭网页，可以再试试选做的记账本，从勾选费用、处理退款，做到每月明细和备份。买菜清单和 GitHub 协作也还在，想多练再做就好。
   en: >-
     Three meals cost 360. How much can you claim? After the dinner page, you can try the optional ledger. It starts with choosing expenses and handling refunds, then adds monthly details and backups. The shopping list and GitHub exercises are still there if you want more practice.
   links:
@@ -91,11 +91,11 @@ changes:
 - id: look-it-up-later
   category: resources
   zh-TW: >-
-    想比較各家助手，或挑一個框架？三條路線各有一份查閱頁。第一次學可以先跳過，用到再查。C3 的挑工具表也補上 Claude Agent SDK 和 Google ADK。
+    想比較各家助手，或挑一個框架？三條路線各有一份查閱頁。第一次學可以先跳過，用到再查。C3 的「精選 Projects」也補上 Claude Agent SDK 和 Google ADK。
   zh-Hans: >-
-    想比较各家助手，或挑一个框架？三条路线各有一份查阅页。第一次学可以先跳过，用到再查。C3 的挑工具表也补上 Claude Agent SDK 和 Google ADK。
+    想比较各家助手，或挑一个框架？三条路线各有一份查阅页。第一次学可以先跳过，用到再查。C3 的“精选 Projects”也补上 Claude Agent SDK 和 Google ADK。
   en: >-
-    Want to compare assistants or choose a framework? Each track has its own look-up page. You can skip it the first time and come back when you need it. The C3 table also adds Claude Agent SDK and Google ADK.
+    Want to compare assistants or choose a framework? Each track has its own look-up page. You can skip it the first time and come back when you need it. C3’s curated projects also add Claude Agent SDK and Google ADK.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/545
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/548

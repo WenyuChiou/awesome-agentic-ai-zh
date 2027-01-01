@@ -95,8 +95,8 @@ def test_current_notes_cover_the_release_window(locale: str) -> None:
         ("sort-a-busy-week", (549,), ("A1", "A4")),
         ("pick-a-dinner-date", (546, 545, 553), ("B1", "B5", "Coding Agent")),
         ("plan-a-weekend-trip", (548,), ("C1", "C4", "Python")),
-        ("explain-it-yourself-first", (552,), ()),
-        ("stop-before-paying", (551, 552), ()),
+        ("explain-it-yourself-first", (552,), ({"zh-TW": "芒果", "zh-Hans": "芒果", "en": "mango"},)),
+        ("stop-before-paying", (551, 552), ({"zh-TW": "付款前", "zh-Hans": "付款前", "en": "before paying"},)),
         ("try-it-with-a-friend", (553,), ("C2", "C4", "500")),
         ("claim-a-lunch", (543, 544, 545), ("360", "GitHub")),
         ("look-it-up-later", (545, 548, 549, 553), ("C3", "Claude Agent SDK", "Google ADK")),
@@ -105,7 +105,8 @@ def test_current_notes_cover_the_release_window(locale: str) -> None:
     assert [change["id"] for change in notes["changes"]] == [row[0] for row in expected_changes]
     for change, (_, prs, terms) in zip(notes["changes"], expected_changes, strict=True):
         for term in terms:
-            assert term.lower() in change[locale].lower(), (locale, change["id"], term)
+            needle = term[locale] if isinstance(term, dict) else term
+            assert needle.lower() in change[locale].lower(), (locale, change["id"], term)
         assert change["links"] == [
             f"https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/{pr}" for pr in prs
         ]
