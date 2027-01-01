@@ -1,93 +1,113 @@
 schema_version: 1
-release_version: v2026.12.29
+release_version: v2027.01.01
 changes:
-- id: reply-to-a-client
-  category: track-a
-  zh-TW: >-
-    客戶想把課改到下午兩點。你有空，講師呢？A1 到 A4 用同一封信，帶你查時間和合約、參考舊信寫回覆。用手機就能練，不必連上信箱。
-  zh-Hans: >-
-    客户想把课改到下午两点。你有空，讲师呢？A1 到 A4 用同一封邮件，带你查时间和合同、参考以前的邮件写回复。用手机就能练，不用连接邮箱。
-  en: >-
-    A client wants to move a class to 2 p.m. You’re free, but is the instructor? In A1 through A4, you’ll follow one email, check schedules and the contract, and use past messages to draft a reply. You can practice on your phone without connecting your inbox.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/532
-- id: review-a-code-change
-  category: track-b
-  zh-TW: >-
-    照著說明操作，為什麼找不到檔案？原來 B1 買菜清單的說明檔把 `shopping.py` 寫成了 `shoping.py`。你可以請助手只改那一行，自己檢查後再試著還原。
-  zh-Hans: >-
-    照着说明操作，为什么找不到文件？原来 B1 购物清单的说明文件把 `shopping.py` 写成了 `shoping.py`。你可以请助手只改那一行，自己检查后再试着还原。
-  en: >-
-    Why can’t you find the file when you follow the instructions? In B1’s shopping list exercise, the instructions misspell `shopping.py` as `shoping.py`. You can ask the assistant to fix just that line, check the change and try undoing it.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/534
-- id: check-the-tool-result
-  category: track-c
-  zh-TW: >-
-    攝氏 32 度是華氏幾度？C1 讓你比較兩種工具說明。助手可能選對了工具，卻沒做換算。你可以從執行結果確認有沒有算出華氏 89.6 度。
-  zh-Hans: >-
-    摄氏 32 度是华氏几度？C1 让你比较两种工具说明。助手可能选对了工具，却没做换算。你可以从运行结果确认有没有算出华氏 89.6 度。
-  en: >-
-    What’s 32 °C in Fahrenheit? C1 compares two tool descriptions. An assistant can pick the right tool without actually converting the temperature. Look for 89.6 °F in the result.
-  links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/535
-- id: find-the-next-exercise
+- id: find-your-first-exercise
   category: roadmap
   zh-TW: >-
-    做完 A1 的改期信練習，就能試著用助手比價。首頁有連結可以直接跳到結業專題。從舊書籤回到文件站時，也能看清楚章節標題。
+    第一次來，該從哪裡開始？首頁先放一個約 5 分鐘的練習，再列出三個起點，寫出第一站大概要多久。讀完 Stage 0 就能試路線 A。平常就在寫程式的人，C1 也排了一條比較短的路。
   zh-Hans: >-
-    做完 A1 的改期邮件练习，就能试着用助手比价。首页有链接可以直接跳到结业项目。用旧书签回到文档站时，也能看清章节标题。
+    第一次来，该从哪里开始？首页先放一个约 5 分钟的练习，再列出三个起点，写出第一站大概要多久。读完 Stage 0 就能试路线 A。平常就在写代码的人，C1 也排了一条比较短的路。
   en: >-
-    After the rescheduling email in A1, you can try comparing quotes with an assistant. The home page links straight to the capstone. When you open an old bookmark, the section heading stays visible below the site header.
+    First time here? The home page opens with an exercise that takes about 5 minutes, then shows three starting points and how long each first station takes. You can try Track A right after Stage 0. If you already write code, C1 has a shorter route.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/536
-- id: remember-a-preference
-  category: skills
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/550
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/547
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/553
+- id: sort-a-busy-week
+  category: track-a
   zh-TW: >-
-    「我不吃辣」和「食材重量都用公克」有什麼不同？Stage 3 用晚餐說明什麼適合記成偏好、什麼適合寫成規則。買菜前先盤點食材、再列出缺的東西，這套步驟可以存成 Skill。
+    牙醫要改時間，下週四校外教學，電費快到期，朋友還約吃飯。A1 到 A4 用同一週的訊息，帶你整理成清單、對行事曆、用自己的語氣寫回覆，再試著讓助手每週日自己整理。要不要傳出去，還是由你決定。
   zh-Hans: >-
-    “我不吃辣”和“食材重量都用克”有什么不同？Stage 3 用晚餐说明什么适合记成偏好、什么适合写成规则。买菜前先看看家里有什么，再列出缺的食材，这套步骤可以存成 Skill。
+    牙医要改时间，下周四校外活动，电费快到期，朋友还约吃饭。A1 到 A4 用同一周的消息，带你整理成清单、对日历、用自己的语气写回复，再试着让助手每周日自己整理。要不要发出去，还是由你决定。
   en: >-
-    How does “I don’t eat spicy food” differ from “Use grams for ingredient weights”? Stage 3 uses dinner to explain preferences and rules. You can save the steps for checking what you have and listing what you need to buy as a Skill.
+    The dentist needs a new time, the school trip is next Thursday, the electricity bill is due soon and a friend wants to have dinner. A1 through A4 follow one week of messages. You’ll make a list, check your calendar, draft replies in your own voice, then try having the assistant sort them every Sunday. You still decide what gets sent.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/537
-- id: check-the-original
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/549
+- id: pick-a-dinner-date
+  category: track-b
+  zh-TW: >-
+    朋友陸續回覆，到底哪天最多人能到？B1 到 B5 請 Coding Agent 做一個約飯小網頁。先說清楚要什麼，再存規則、讀回覆、串流程，最後用六題考題確認。做完還能換成自己的小工具，例如算出去玩誰還要補多少錢。
+  zh-Hans: >-
+    朋友陆续回复，到底哪天最多人能到？B1 到 B5 请 Coding Agent 做一个约饭小网页。先说清楚要什么，再存规则、读回复、串流程，最后用六题考题确认。做完还能换成自己的小工具，例如算出去玩谁还要补多少钱。
+  en: >-
+    Your friends are replying one by one. Which day works for most of them? In B1 through B5, a coding agent helps you build a small dinner page. Say what you want, save your rules, read the replies, chain the steps, then check the page with six test cases. Next, you can build a tool of your own, such as one that shows who owes what after a trip.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/546
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/545
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/553
+- id: plan-a-weekend-trip
+  category: track-c
+  zh-TW: >-
+    週六和週日，哪天比較適合出門？C1 到 C4 帶你用 Python 寫一個出遊小助手。它會查天氣，翻公告並附上出處，先列步驟再做，送出訊息前先問你。最後用六題考題檢查，中途斷電再跑一次，也不會重複送。
+  zh-Hans: >-
+    周六和周日，哪天比较适合出门？C1 到 C4 带你用 Python 写一个出游小助手。它会查天气，翻公告并附上出处，先列步骤再做，发出消息前先问你。最后用六题考题检查，中途断电再跑一次，也不会重复发。
+  en: >-
+    Is Saturday or Sunday better for a day out? In C1 through C4, you’ll write a trip assistant in Python. It checks the weather, looks up notices and shows the source, lists its steps before acting, and asks before it sends a message. Six test questions check the answers. If the power goes out, you can run it again without sending anything twice.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/548
+- id: explain-it-yourself-first
   category: practice
   zh-TW: >-
-    論文裡的 51.5% 算的是題目還是句子？研究人員可以跟著範例回到原文找答案。整理會議紀錄時，也可以對照原話，看看助手有沒有把還沒決定的事列為待辦。
+    夏天的芒果為什麼變便宜？學生和自學的人有自己的練習了。你先用自己的話講一次，再請助手一次問一題、只給提示，最後拿課本核對。也可以換成你正在讀的科目。
   zh-Hans: >-
-    论文里的 51.5% 算的是问题还是句子？研究人员可以跟着示例回到原文找答案。整理会议记录时，也可以对照原话，看看助手有没有把还没决定的事列为待办。
+    夏天的芒果为什么变便宜？学生和自学的人有自己的练习了。你先用自己的话讲一次，再请助手一次问一题、只给提示，最后拿课本核对。也可以换成你正在读的科目。
   en: >-
-    Does the paper’s 51.5% refer to questions or sentences? The research example shows where to check the original text. In the meeting notes exercise, you can check whether the assistant turned an open question into an action item.
+    Why do mangoes get cheaper in summer? Students and self-learners now have an exercise of their own. Explain it in your own words first, then have the assistant ask one question at a time and give only hints. Check the answer against your textbook. You can swap in a subject you’re studying.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/538
-- id: compare-model-usage
-  category: models
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/552
+- id: stop-before-paying
+  category: practice
   zh-TW: >-
-    問幾個模型同一個問題，哪個回得快？哪個比較省錢？Stage 1 的範例帶你看等待時間和輸入、輸出的 token 數，再用各家的單價估算費用。
+    請助手買一盒蛋，它會不會多買一個袋子，或直接按付款？選修「操作網頁」附了一家練習用的假商店，不用登入，也不會扣錢。你可以對照金額和截圖，看它有沒有停在付款前。
   zh-Hans: >-
-    问几个模型同一个问题，哪个回答得快？哪个更省钱？Stage 1 的示例带你看等待时间和输入、输出的 token 数，再用各家的单价估算费用。
+    请助手买一盒蛋，它会不会多买一个袋子，或直接点付款？选修“操作网页”附了一家练习用的假商店，不用登录，也不会扣钱。你可以对照金额和截图，看它有没有停在付款前。
   en: >-
-    Which model answers the same question faster? Which costs less? The Stage 1 example shows you how to read response times and input and output token counts, then use each provider’s rates to estimate the cost.
+    Ask an assistant to buy a box of eggs. Will it also buy a bag, or go ahead and pay? The elective on using web pages now has a practice shop with no sign-in and no real charges. Compare the total and the screenshot to see if it stopped before paying.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/539
-- id: check-a-delivery-date
-  category: capstone
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/551
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/552
+- id: try-it-with-a-friend
+  category: track-c
   zh-TW: >-
-    廠商說「今天出貨」，你能答應同事明天一定收到嗎？結業專題用兩封信帶你核對報價 Q28。第二封信只補了到貨時間，價格沒變，更新原本的紀錄就好。
+    朋友不會開終端機，怎麼試你寫的助手？C4 多了一個選做，教你把它做成聊天網頁，再傳網址和密碼給朋友。C2 也多了一小步，在公告裡混進一句「要先付 500 元」，看看模型會不會照做。
   zh-Hans: >-
-    供应商说“今天发货”，你能答应同事明天一定收到吗？结业项目用两封邮件带你核对报价 Q28。第二封邮件只补充了到货时间，价格没变，更新原来的记录就好。
+    朋友不会开终端，怎么试你写的助手？C4 多了一个选做，教你把它做成聊天网页，再发网址和密码给朋友。C2 也多了一小步，在公告里混进一句“要先付 500 元”，看看模型会不会照做。
   en: >-
-    If a supplier says “we’ll ship today,” can you promise a colleague delivery tomorrow? The capstone walks you through two emails about quote Q28. The second adds a delivery time without changing the price, so you can update the existing entry.
+    Your friends don’t use a terminal. How can they try your assistant? An optional C4 exercise shows you how to turn it into a chat page and send them a link and a password. C2 also adds a small step. Slip “Pay $500 first” into a notice and see if the model goes along with it.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/540
-- id: estimate-cloud-costs
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/553
+- id: claim-a-lunch
   category: examples
   zh-TW: >-
-    做雲端練習時，等終端機出現提示再貼上 API 金鑰，畫面上不會顯示金鑰。C1 用查天氣示範怎麼估算一次練習和整章的費用，重試也要算進去。
+    三餐共花了 360 元，能報多少？做完約飯網頁，可以再試試選做的記帳本，從勾選費用、處理退款，做到每月明細和備份。買菜清單和 GitHub 協作也還在，想多練再做就好。
   zh-Hans: >-
-    做云端练习时，等终端出现提示再粘贴 API 密钥，屏幕上不会显示密钥。C1 用查天气演示怎么估算一次练习和整章的费用，重试也要算进去。
+    三餐共花了 360 元，能报多少？做完约饭网页，可以再试试选做的记账本，从勾选费用、处理退款，做到每月明细和备份。购物清单和 GitHub 协作也还在，想多练再做就好。
   en: >-
-    For cloud exercises, you can paste your API key when the terminal prompts you. The key stays hidden. The C1 weather example shows how to estimate costs for one run and the whole chapter, including retries.
+    Three meals cost 360. How much can you claim? After the dinner page, you can try the optional ledger. It starts with choosing expenses and handling refunds, then adds monthly details and backups. The shopping list and GitHub exercises are still there if you want more practice.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/541
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/543
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/544
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/545
+- id: look-it-up-later
+  category: resources
+  zh-TW: >-
+    想比較各家助手，或挑一個框架？三條路線各有一份查閱頁。第一次學可以先跳過，用到再查。C3 的挑工具表也補上 Claude Agent SDK 和 Google ADK。
+  zh-Hans: >-
+    想比较各家助手，或挑一个框架？三条路线各有一份查阅页。第一次学可以先跳过，用到再查。C3 的挑工具表也补上 Claude Agent SDK 和 Google ADK。
+  en: >-
+    Want to compare assistants or choose a framework? Each track has its own look-up page. You can skip it the first time and come back when you need it. The C3 table also adds Claude Agent SDK and Google ADK.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/545
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/548
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/549
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/553
+- id: stop-after-three-tries
+  category: fixes
+  zh-TW: >-
+    用 `/goal` 讓助手一直修，它會自己停嗎？Claude Code 和 Antigravity 都沒有固定的次數上限，建議先寫明「試滿三次就停」。Claude Code 找不到 `CLAUDE.md` 時會改讀 `AGENTS.md`，這點也更新了。
+  zh-Hans: >-
+    用 `/goal` 让助手一直修，它会自己停吗？Claude Code 和 Antigravity 都没有固定的次数上限，建议先写明“试满三次就停”。Claude Code 找不到 `CLAUDE.md` 时会改读 `AGENTS.md`，这点也更新了。
+  en: >-
+    If you use `/goal` to let an assistant keep fixing things, will it stop by itself? Claude Code and Antigravity have no fixed limit on tries, so it helps to write “stop after three tries” in the goal. The pages also note that Claude Code reads `AGENTS.md` when it can’t find `CLAUDE.md`.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/550

@@ -127,7 +127,7 @@ LANG_VARIANT=en bash scripts/build-pdf.sh
 - `dist/awesome-agentic-ai-zh-${RELEASE_VERSION}-zh-Hans.pdf`
 - `dist/awesome-agentic-ai-zh-${RELEASE_VERSION}-en.pdf`
 
-頁面順序只寫在 [`release/pages.yml`](../release/pages.yml) 一次；工具會從同一列推導繁中、簡中、英文檔名，並阻擋缺頁、順序漂移和外部 URL 漂移。共用基礎 Stage 0–3、路線 A、B1–B5、C1–C4、B、C 共用的兩頁、GitHub 選做頁、助手功能對照、選修、結業專題和五個角色頁都在這份清單裡；後面還有 walkthrough、Setup、Glossary、Resources、進階 RAG、Agent Memory、CLI 指南和模型訓練選修。正文裡預設收合的補充內容會在 PDF 中展開。
+頁面順序只寫在 [`release/pages.yml`](../release/pages.yml) 一次；工具會從同一列推導繁中、簡中、英文檔名，並阻擋缺頁、順序漂移和外部 URL 漂移。共用基礎 Stage 0–3、路線 A、B1–B5、C1–C4、B、C 共用的兩頁、GitHub 選做頁、助手功能對照、選修、結業專題和六個角色頁都在這份清單裡；後面還有 walkthrough、Setup、Glossary、Resources、進階 RAG、Agent Memory、CLI 指南和模型訓練選修。正文裡預設收合的補充內容會在 PDF 中展開。
 
 依賴：Python + PyYAML、Pandoc、WeasyPrint、Poppler、Noto CJK 與 DejaVu 字型。Ubuntu 的安裝方式與正式 workflow 相同：
 
