@@ -38,11 +38,11 @@ changes:
 - id: plan-a-weekend-trip
   category: track-c
   zh-TW: >-
-    週六和週日，哪天比較適合出門？C1 到 C4 帶你用 Python 寫一個出遊小助手。它會查天氣，翻公告並附上出處，先列步驟再做，送出訊息前先問你。最後用六題考題檢查，再練習斷電後重跑，怎麼讓同一則訊息只送一次。練習時不會真的寄出。
+    週六和週日，哪天比較適合出門？C1 到 C4 帶你用 Python 寫一個出遊小助手。它會查天氣，翻公告並附上出處，先列步驟再做，送出訊息前先問你。最後用六題考題檢查，再練習斷電後重跑，怎麼讓同一則訊息只送一次。練習用的天氣是固定數字，訊息也不會真的寄出。
   zh-Hans: >-
-    周六和周日，哪天比较适合出门？C1 到 C4 带你用 Python 写一个出游小助手。它会查天气，翻公告并附上出处，先列步骤再做，发出消息前先问你。最后用六题考题检查，再练习断电后重跑，怎么让同一条消息只发一次。练习时不会真的发出。
+    周六和周日，哪天比较适合出门？C1 到 C4 带你用 Python 写一个出游小助手。它会查天气，翻公告并附上出处，先列步骤再做，发出消息前先问你。最后用六题考题检查，再练习断电后重跑，怎么让同一条消息只发一次。练习用的天气是固定数字，消息也不会真的发出。
   en: >-
-    Is Saturday or Sunday better for a day out? In C1 through C4, you’ll write a trip assistant in Python. It checks the weather, looks up notices and shows the source, lists its steps before acting, and asks before it sends a message. Six test questions check the answers. You’ll also practice rerunning it after a power cut, so each message goes out only once. Nothing is really sent in the exercises.
+    Is Saturday or Sunday better for a day out? In C1 through C4, you’ll write a trip assistant in Python. It checks the weather, looks up notices and shows the source, lists its steps before acting, and asks before it sends a message. Six test questions check the answers. You’ll also practice rerunning it after a power cut, so each message goes out only once. In the exercises the weather is made up, and nothing is really sent.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/548
 - id: explain-it-yourself-first
