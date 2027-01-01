@@ -93,16 +93,8 @@ Scope and retention matter. Short-term state can persist on disk. Long-term memo
 - Do not save passwords, API keys, payment details, medical secrets, or unconsented personal data by default.
 - Isolate memory by user, tenant, workspace and agent to prevent cross-access.
 - Check permissions before retrieval. Do not fetch a secret and then ask the model not to reveal it.
-- Treat memory content as untrusted. Check schema, source and prompt-injection risks before writing.
-- Every memory must say who wrote it, where it came from, when it changed and when it goes.
+- Check schema, source and prompt injection before writing; record author, source, update and expiry. Web text stored as your preference is **memory poisoning**; the C2 exercise shows it.
 - Deletion must cover primary storage, search indexes, caches, and policy-managed backups.
-
-A web page can hide a line that sounds like a preference. The assistant may store it as yours and carry it into every later conversation. This is **memory poisoning**. Check two things before storing:
-
-1. **Who said it?** You can store what the user said. Hold content from web pages, documents, and tools for review.
-2. **What will be stored?** Show the reviewer the full original text and its source, not just a summary.
-
-Review stored memories regularly and delete any whose source you don't recognize. If users paste a web page themselves, the program can't tell and still stores it. [The C2 memory exercise](../examples/stage-6/05-long-term-memory/README.en.md#memory-source) shows how to hold it back.
 
 ## 🛠 A minimal Memory exercise
 
