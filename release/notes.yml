@@ -30,7 +30,7 @@ changes:
   zh-Hans: >-
     朋友陆续回复，到底哪天最多人能到？B1 到 B5 请 Coding Agent 做一个约饭小网页。先说清楚要什么，再存规则、读回复、串流程，最后用六题考题确认。首页就能点开做好的网页试试。做完还能用同一套方法，再做一个自己的小工具，例如算出去玩谁还要补多少钱。
   en: >-
-    Your friends are replying one by one. Which day works for most of them? In B1 through B5, a coding agent helps you build a small dinner page. You’ll say what you want, save your rules, let it read the replies and ask for every step in one go, then check the page with six test cases. You can try the finished page from the home page. After that, the same approach works for a tool of your own, such as one that shows who owes what after a trip.
+    Your friends are replying one by one. Which day works for most of them? In B1 through B5, a coding agent helps you build a small dinner page. You’ll say what you want, save your rules, let it read the replies, ask for every step in one go, then check the page with six test cases. You can try the finished page from the home page. After that, the same approach works for a tool of your own, such as one that shows who owes what after a trip.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/546
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/545
@@ -95,7 +95,7 @@ changes:
   zh-Hans: >-
     想比较各家助手，或挑一个框架？三条路线各有一份查阅页。第一次学可以先跳过，用到再查。C3 的“精选 Projects”也补上 Claude Agent SDK 和 Google ADK。
   en: >-
-    Want to compare assistants or choose a framework? Each track has its own look-up page. You can skip it the first time and come back when you need it. C3’s curated projects also add Claude Agent SDK and Google ADK.
+    Want to compare assistants or choose a framework? Each track has its own look-up page. You can skip it the first time and come back when you need it. C3’s curated projects now include Claude Agent SDK and Google ADK.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/545
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/548
