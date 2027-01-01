@@ -15,6 +15,8 @@
 ![GitHub stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?logo=github)
 [![在线文档站](https://img.shields.io/badge/在线阅读-立即开始-2ea44f?style=flat)](https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/)
 
+[![Star History 全球排名](https://api.star-history.com/badge?repo=WenyuChiou/awesome-agentic-ai-zh&type=rank)](https://www.star-history.com/wenyuchiou/awesome-agentic-ai-zh)
+
 </div>
 
 > <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> **第一次用 AI 助手？** 拿起手机，[请它算一次三餐的报销金额](stages/00-foundations.zh-Hans.md#expense-practice)，约 5 分钟。<br>
@@ -43,7 +45,6 @@
 </tbody>
 </table>
 </div>
-<p align="center"><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/zh-Hans/examples/dinner/B5/"><img src="examples/dinner/screens/B2.zh-Hans.png" width="240" alt="做好的约饭网页。周六、周日都有三个人有空，网页两天都推荐，由你决定。"><br>点点看做好的约饭网页</a></p>
 
 ## <img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> 什么是 AI Agent？
 
@@ -54,12 +55,12 @@
 <a id="从-stage-0-到-stage-8另有-stage-75-阅读站"></a>
 <a id="-课程地图"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> 课程地图
-三条路线都会用到前面四章，熟悉的可以跳过，也可以[按工作、上学或日常挑练习](#按工作或日常需求选练习)，或[请 AI 陪你练](resources/study-plan.zh-Hans.md)。
+不想按顺序读？也可以[按工作、上学或日常挑练习](#按工作或日常需求选练习)，或[请 AI 陪你练](resources/study-plan.zh-Hans.md)。
 
 <a id="共用基础stage-02"></a>**要花多久？** 每周学 5–8 小时，**路线 A 约 2 周、B 约 8–10 周、C 约 16–22 周**，包含共用基础、阅读，以及换成自己的例子再做一次。各章写的分钟数，只算跟着做一遍。
 
 ### 共用基础：Stage 0–3
-[试试报销餐费](stages/00-foundations.zh-Hans.md#expense-practice)　用三笔餐费，请助手分别算出花了多少、能报销多少。
+三条路线都会用到这四章，熟悉的可以跳过。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="共用基础各章">
 <table align="center">
@@ -297,7 +298,6 @@
 
 <a id="-star-历史"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> Star 历史
-[![Star History 全球排名](https://api.star-history.com/badge?repo=WenyuChiou/awesome-agentic-ai-zh&type=rank)](https://www.star-history.com/wenyuchiou/awesome-agentic-ai-zh)<br>
 [![本项目的 GitHub Star 历史图](https://api.star-history.com/svg?repos=WenyuChiou/awesome-agentic-ai-zh&type=Date)](https://www.star-history.com/#WenyuChiou/awesome-agentic-ai-zh&Date)
 
 <a id="license"></a>

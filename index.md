@@ -39,16 +39,11 @@ B、C 建議先讀完 Stage 0–3。<br>
 </div>
 </div>
 
-<div class="aaz-showcase">
-<a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B5/"><img src="examples/dinner/screens/B2.png" alt="做好的約飯網頁。週六、週日都有三個人有空，網頁兩天都推薦，由你決定。"></a>
-<p><strong>先看看做好的樣子</strong><br>路線 B 會做出這個約飯網頁。點名字旁的「有空」或「沒空」，看它推薦哪一天。<br><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/examples/dinner/B5/">打開來點點看</a></p>
-</div>
-
 <a id="course-map"></a>
 
 ## 課程地圖
 
-Stage 0–3 是共用基礎。想用手機交代小事，選 A，讀完 Stage 0 就能開始。想和助手做一個自己的小工具，選 B。想自己做 Agent，選 C。也可以[按情境挑練習](#role-exercises)。
+三條路線都會用到 Stage 0–3，熟悉的可以跳過。也可以[按情境挑練習](#role-exercises)。
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -128,8 +123,6 @@ Stage 0–3 是共用基礎。想用手機交代小事，選 A，讀完 Stage 0 
 下雨了，你想把逛公園改成逛博物館。助手可以查哪幾間有開、票價多少。就算有購票權限，也得先問你要不要買票。
 
 **第一次接觸？** <a href="stages/00-foundations.md" target="_self">從 Stage 0 認識 AI 代理人</a>。想用 <a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="20" height="20" align="absmiddle"> Meta Muse</a> 這類個人助手（**Personal Agent**），可以走 A。想請程式助手（**Coding Agent**）改檔案或寫程式，可以走 B。想自己做 Agent，把步驟串成工作流程（**Agentic Workflow**），可以走 C。
-
-<a href="stages/00-foundations.md#expense-practice" target="_self">試一次餐費報帳</a>　用三筆餐費，請助手分開算出花了多少、能報多少。
 
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 三條路線，第一步做什麼？
 

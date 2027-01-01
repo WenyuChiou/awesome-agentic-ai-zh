@@ -38,14 +38,9 @@ At 5–8 hours a week: A takes about 2&nbsp;weeks, B&nbsp;8–10 and C&nbsp;16�
 </div>
 </div>
 
-<div class="aaz-showcase">
-<a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/"><img src="examples/dinner/screens/B2.en.png" alt="The finished dinner page. Three people are free on Saturday and three on Sunday, so it suggests both days and leaves the choice to you."></a>
-<p><strong>See a finished page first</strong><br>Track B builds this dinner page. Tap Free or Busy beside a name, then see which day it suggests.<br><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/">Open it and try</a></p>
-</div>
-
 ## Course map
 
-Stages 0–3 are the shared foundation. Choose A to hand over small tasks on your phone (you can start right after Stage 0), B to have an assistant edit files or write code, or C to build your own agent. You can also [pick a role exercise](#role-exercises).<a id="shared-foundations"></a>
+All three tracks use Stages 0–3. Skip what you know. You can also [pick a role exercise](#role-exercises).<a id="shared-foundations"></a>
 
 <div class="aaz-map-foundation" markdown="1">
 
@@ -125,8 +120,6 @@ An **AI Agent** uses tools to reach a goal. Each result guides its next step. It
 Rain changed your plans? It can check museum hours and prices. With permission to buy tickets, it should still ask first.
 
 **New here?** <a href="stages/00-foundations.en.md" target="_self">Meet AI agents in Stage 0</a>. Choose A to use a **personal agent**, such as the <a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="20" height="20" align="absmiddle"> Meta Muse</a> app. Choose B to have a **coding agent** edit files or write code. Choose C to build your own agent and join its steps into an **agentic workflow**.
-
-<a href="stages/00-foundations.en.md#expense-practice" target="_self">Try a meal expense report</a>　Give your assistant three meal costs. Ask for the total spent and the total you can claim.
 
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> What comes first on each track?
 

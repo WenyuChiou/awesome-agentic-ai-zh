@@ -72,16 +72,6 @@ LANDING_AGENT_HEADINGS = {
     "en": _section_icon("key") + " First: what is an AI agent?",
     "zh-Hans": _section_icon("key") + " 先懂一件事：AI Agent 是什么？",
 }
-# One finished result, shown on both home pages before a visitor picks a track.
-FINISHED_EXAMPLE = {
-    locale: f"https://wenyuchiou.github.io/awesome-agentic-ai-zh/{prefix}examples/dinner/B5/"
-    for locale, prefix in {"zh-TW": "", "en": "en/", "zh-Hans": "zh-Hans/"}.items()
-}
-FINISHED_PICTURE = {
-    "zh-TW": "examples/dinner/screens/B2.png",
-    "en": "examples/dinner/screens/B2.en.png",
-    "zh-Hans": "examples/dinner/screens/B2.zh-Hans.png",
-}
 LANDING_AGENT_MARKERS = {
     "zh-TW": ("目標", "下一步", "工具", "結果", "繼續", "換個做法", "停下來問你", "權限", "博物館", "買票"),
     "zh-Hans": ("目标", "下一步", "工具", "结果", "继续", "换个做法", "停下来问你", "权限", "博物馆", "买票"),
@@ -340,12 +330,10 @@ def test_visible_mainline_keeps_reader_decisions_and_resources(locale: str, page
     assert re.findall(r'href="([^"]+)"', table) == roles
     assert re.findall(r'href="([^"]+)"', start) == [
         "https://muse.ai/", roles[-1], *tracks[1:], f"resources/first-python{suffix}.md#developer-tools",
-        FINISHED_EXAMPLE[locale],
     ]
-    finished = _section(landing, 'class="aaz-showcase"', "\n## ")
-    for copy in (start, finished):
-        assert f'src="{FINISHED_PICTURE[locale]}"' in copy
-    assert re.findall(r'href="([^"]+)"', finished) == [FINISHED_EXAMPLE[locale]] * 2
+    # Both home pages stay short. The draft dinner page opens from B1, the finished one from B5.
+    for copy in (visible, landing):
+        assert "examples/dinner/" not in copy
     personal = TRACK_A_LINKS[1].format(suffix)
     opening = landing.split('class="aaz-map-foundation"', 1)[0]
     site_map = _section(landing, 'class="aaz-start"', 'class="aaz-role-links"')
@@ -598,6 +586,10 @@ def test_readme_and_site_home_each_serve_their_own_readers(locale: str, page: Pa
     assert f"]({site})" in learners
     assert f"](examples/README{suffix}.md#first-run)" in coders
     assert '<a id="first-run"></a>' in _text(ROOT / f"examples/README{suffix}.md")
+    # The rank badge sits right under the other badges, and nowhere else.
+    badge = "api.star-history.com/badge?repo=WenyuChiou/awesome-agentic-ai-zh&type=rank"
+    assert readme.count(badge) == 1
+    assert top.rindex("img.shields.io") < top.index(badge) < top.index("\n</div>\n\n> ")
     # Site: the first screen offers a first exercise, and project matters stay out of the way.
     for project_matter in (
         "img.shields.io", "star-history", "contrib.rocks", "CONTRIBUTING", "CONTRIBUTORS",
@@ -850,7 +842,7 @@ def test_trilingual_links_and_stable_facts_match() -> None:
             if not re.match(r"(?:https?:|mailto:|#)", target)
         ]
         external[locale] = [
-            re.sub(r"(?<=github.io/awesome-agentic-ai-zh/)(?:en|zh-Hans)/(?=(?:about/)?$|examples/dinner/)", "", target)
+            re.sub(r"(?<=github.io/awesome-agentic-ai-zh/)(?:en|zh-Hans)/(?=(?:about/)?$)", "", target)
             for target in targets if re.match(r"https?://", target)
             and "img.shields.io/badge/" not in target
         ]

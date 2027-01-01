@@ -15,6 +15,8 @@
 ![GitHub stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?logo=github)
 [![Docs site](https://img.shields.io/badge/docs-start_reading-2ea44f?style=flat)](https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/)
 
+[![Global rank](https://api.star-history.com/badge?repo=WenyuChiou/awesome-agentic-ai-zh&type=rank)](https://www.star-history.com/wenyuchiou/awesome-agentic-ai-zh)
+
 </div>
 
 > <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> **New to AI assistants?** [Check a meal claim](stages/00-foundations.en.md#expense-practice), about 5 min.<br>
@@ -42,7 +44,6 @@ Read [Stage 0](stages/00-foundations.en.md) before A, or Stages 0–3 before B o
 </tbody>
 </table>
 </div>
-<p align="center"><a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/examples/dinner/B5/"><img src="examples/dinner/screens/B2.en.png" width="240" alt="Three are free Saturday, three Sunday. It suggests both. You choose."><br>Try the finished dinner page</a></p>
 
 ## <img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> What is an AI agent?
 An **AI Agent** uses tools to reach a goal. Each result guides its next step. It can keep going, try another approach or stop and ask you.
@@ -52,13 +53,13 @@ Rain changed your plans? It can check museum hours and prices. With permission t
 <a id="stage-0-through-stage-8-plus-the-stage-75-reading-stop"></a>
 <a id="-course-map"></a>
 ## <img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> Course map
-Stages 0–3 are shared. Skip what you know, [try a work or school task](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
+Want to skip around? [Try a work or school task](#choose-an-exercise-for-work-or-home) or [practice with AI](resources/study-plan.en.md).
 
 **How long?** At 5–8 hours/week, **Track A takes about 2 weeks, B 8–10 and C 16–22** with foundations, reading and retries. Chapter times cover one pass.
 
 <a id="shared-foundations-stages-02"></a>
 ### Shared foundation: Stages 0–3
-[Add up meals](stages/00-foundations.en.md#expense-practice): spent vs. claimable.
+All three tracks use these. Skip what you know.
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Shared foundation chapters">
 <table align="center">
@@ -297,7 +298,6 @@ Always free under MIT. Stars and issues welcome.
 
 <a id="-star-history"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> Star History
-[![Global rank](https://api.star-history.com/badge?repo=WenyuChiou/awesome-agentic-ai-zh&type=rank)](https://www.star-history.com/wenyuchiou/awesome-agentic-ai-zh)<br>
 [![GitHub star history](https://api.star-history.com/svg?repos=WenyuChiou/awesome-agentic-ai-zh&type=Date)](https://www.star-history.com/#WenyuChiou/awesome-agentic-ai-zh&Date)
 
 <a id="license"></a>
