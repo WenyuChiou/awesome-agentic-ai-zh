@@ -89,22 +89,24 @@ def test_current_model_reference_keeps_public_api_ids(locale: str) -> None:
 @pytest.mark.parametrize("locale", rm.LOCALES)
 def test_current_notes_cover_the_release_window(locale: str) -> None:
     notes = rm.validate_notes_manifest()
-    assert notes["release_version"] == "v2026.12.29"
+    assert notes["release_version"] == "v2027.01.01"
     expected_changes = [
-        ("reply-to-a-client", (532,), ("A1", "A4")),
-        ("review-a-code-change", (534,), ("B1", "shopping.py", "shoping.py")),
-        ("check-the-tool-result", (535,), ("C1", "32", "89.6")),
-        ("find-the-next-exercise", (536,), ("A1",)),
-        ("remember-a-preference", (537,), ("Stage 3", "Skill")),
-        ("check-the-original", (538,), ("51.5%",)),
-        ("compare-model-usage", (539,), ("Stage 1", "token")),
-        ("check-a-delivery-date", (540,), ("Q28",)),
-        ("estimate-cloud-costs", (541,), ("C1", "API")),
+        ("find-your-first-exercise", (550, 547, 553), ("Stage 0", "C1")),
+        ("sort-a-busy-week", (549,), ("A1", "A4")),
+        ("pick-a-dinner-date", (546, 545, 553), ("B1", "B5", "Coding Agent")),
+        ("plan-a-weekend-trip", (548,), ("C1", "C4", "Python")),
+        ("explain-it-yourself-first", (552,), ({"zh-TW": "芒果", "zh-Hans": "芒果", "en": "mango"},)),
+        ("stop-before-paying", (551, 552), ({"zh-TW": "付款前", "zh-Hans": "付款前", "en": "before paying"},)),
+        ("try-it-with-a-friend", (553,), ("C2", "C4", "500")),
+        ("claim-a-lunch", (543, 544, 545), ("360", "GitHub")),
+        ("look-it-up-later", (545, 548, 549, 553), ("C3", "Claude Agent SDK", "Google ADK")),
+        ("stop-after-three-tries", (550,), ("/goal", "CLAUDE.md", "AGENTS.md")),
     ]
     assert [change["id"] for change in notes["changes"]] == [row[0] for row in expected_changes]
     for change, (_, prs, terms) in zip(notes["changes"], expected_changes, strict=True):
         for term in terms:
-            assert term.lower() in change[locale].lower(), (locale, change["id"], term)
+            needle = term[locale] if isinstance(term, dict) else term
+            assert needle.lower() in change[locale].lower(), (locale, change["id"], term)
         assert change["links"] == [
             f"https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/{pr}" for pr in prs
         ]
