@@ -526,10 +526,11 @@ OmniParser’s model files (weights) aren’t CC-BY-4.0: <code>icon_detect_v3</c
 <details markdown="1">
 <summary>💡 Future interfaces: Voice agents and VLA</summary>
 
-A voice agent listens and speaks. VLA (Vision-Language-Action) lets a model see and control a physical machine. They are not the same layer as Browser / Computer / Sandbox, so this stage keeps only three entry points:
+A voice agent listens and speaks. VLA (Vision-Language-Action) lets a model see and control a physical machine. They are not the same layer as Browser / Computer / Sandbox, so this stage keeps only a few entry points:
 
 - [LiveKit Agents](https://github.com/livekit/agents): an open realtime and voice-agent framework.
 - [OpenAI Voice Agents guide](https://developers.openai.com/api/docs/guides/voice-agents): a current official voice-agent entry point.
+- [MiniCPM-o 5.5](https://github.com/OpenBMB/MiniCPM-o): a voice model you can download. It can listen, watch and talk at the same time, and call tools. The license is Apache 2.0. With 35B (35 billion) parameters, it may not run on an ordinary laptop, so reading the introduction is a fine start. Checked 2027-01-01 UTC.
 - [OpenVLA](https://openvla.github.io/): a VLA research entry point.
 
 For speech, start with the first two links. For an example of how a model controls a physical machine, see OpenVLA. Both are optional.
