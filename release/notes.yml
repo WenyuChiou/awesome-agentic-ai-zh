@@ -38,11 +38,11 @@ changes:
 - id: plan-a-weekend-trip
   category: track-c
   zh-TW: >-
-    週六和週日，哪天比較適合出門？C1 到 C4 帶你用 Python 寫一個出遊小助手。它會查天氣，翻公告並附上出處，先列步驟再做，送出訊息前先問你。最後用六題考題檢查，中途斷電再跑一次，也不會重複送。
+    週六和週日，哪天比較適合出門？C1 到 C4 帶你用 Python 寫一個出遊小助手。它會查天氣，翻公告並附上出處，先列步驟再做，送出訊息前先問你。最後用六題考題檢查，再練習斷電後重跑，怎麼讓同一則訊息只送一次。練習時不會真的寄出。
   zh-Hans: >-
-    周六和周日，哪天比较适合出门？C1 到 C4 带你用 Python 写一个出游小助手。它会查天气，翻公告并附上出处，先列步骤再做，发出消息前先问你。最后用六题考题检查，中途断电再跑一次，也不会重复发。
+    周六和周日，哪天比较适合出门？C1 到 C4 带你用 Python 写一个出游小助手。它会查天气，翻公告并附上出处，先列步骤再做，发出消息前先问你。最后用六题考题检查，再练习断电后重跑，怎么让同一条消息只发一次。练习时不会真的发出。
   en: >-
-    Is Saturday or Sunday better for a day out? In C1 through C4, you’ll write a trip assistant in Python. It checks the weather, looks up notices and shows the source, lists its steps before acting, and asks before it sends a message. Six test questions check the answers. If the power goes out, you can run it again without sending anything twice.
+    Is Saturday or Sunday better for a day out? In C1 through C4, you’ll write a trip assistant in Python. It checks the weather, looks up notices and shows the source, lists its steps before acting, and asks before it sends a message. Six test questions check the answers. You’ll also practice rerunning it after a power cut, so each message goes out only once. Nothing is really sent in the exercises.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/548
 - id: explain-it-yourself-first
@@ -69,11 +69,11 @@ changes:
 - id: try-it-with-a-friend
   category: track-c
   zh-TW: >-
-    朋友不會開終端機，怎麼試你寫的助手？C4 多了一個選做，教你把它做成聊天網頁，再傳網址和密碼給朋友。C2 也多了一小步，在公告裡混進一句「要先付 500 元」，看看模型會不會照做。
+    朋友不會開終端機，怎麼試你寫的助手？C4 多了一個選做，教你把翻公告的助手放進聊天網頁，再傳網址和密碼給朋友。它只會回答問題，不會寄信或付錢。C2 也多了一小步，在公告裡混進一句「要先付 500 元」，看看模型會不會照做。
   zh-Hans: >-
-    朋友不会开终端，怎么试你写的助手？C4 多了一个选做，教你把它做成聊天网页，再发网址和密码给朋友。C2 也多了一小步，在公告里混进一句“要先付 500 元”，看看模型会不会照做。
+    朋友不会开终端，怎么试你写的助手？C4 多了一个选做，教你把翻公告的助手放进聊天网页，再发网址和密码给朋友。它只会回答问题，不会发邮件或付钱。C2 也多了一小步，在公告里混进一句“要先付 500 元”，看看模型会不会照做。
   en: >-
-    Your friends don’t use a terminal. How can they try your assistant? An optional C4 exercise shows you how to turn it into a chat page and send them a link and a password. C2 also adds a small step. Slip “Pay $500 first” into a notice and see if the model goes along with it.
+    Your friends don’t use a terminal. How can they try your assistant? An optional C4 exercise puts the notice assistant on a chat page, so you can send them a link and a password. It only answers questions. It can’t send messages or pay. C2 also adds a small step. Slip “Pay $500 first” into a notice and see if the model goes along with it.
   links:
   - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/553
 - id: claim-a-lunch
