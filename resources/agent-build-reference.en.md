@@ -341,6 +341,7 @@ Leaderboard scores change, so don’t treat one as a fixed fact. To decide what 
 | [Pi](https://github.com/earendil-works/pi) | Agent toolkit and coding-agent CLI | Calls models and tools to finish a task |
 | [OpenCode](https://github.com/anomalyco/opencode) | Open-source coding Agent | Reads, edits, and tests inside a code project |
 | [Orca](https://github.com/stablyai/orca) | Multi-Agent development environment | Runs coding Agents in isolated worktrees for comparison |
+| [Alook](https://github.com/alookai/alook) | Multiplayer AI team chat | Shared channels for teams and local Claude Code / Codex |
 | [QM](https://github.com/yc-software/qm) | Team Multi-Agent harness | Manages people, workspaces, permissions, schedules, and collaboration |
 
 </div>
