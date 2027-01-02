@@ -271,6 +271,7 @@
 - [**Datawhale Hello-Agents**](https://github.com/datawhalechina/hello-agents) — 跟著章節做完整的 Agent 練習。
 - [**Datawhale 社群**](https://github.com/datawhalechina) — 和其他讀者一起用中文學機器學習。
 - [**ai-guide**](https://github.com/liyupi/ai-guide) — 按主題找更多 AI 工具和學習資源。
+- [Design Context](https://neocortexai.in/design-context) - Chrome extension to extract DESIGN.md specs, Tailwind v4 tokens, typography, and color palettes from any live page for AI coding agents.
 
 <details markdown="1">
 <summary><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> 看貢獻者與引用格式</summary>
