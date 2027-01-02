@@ -341,6 +341,7 @@ Anthropic 的 [Agent Eval 指南](https://www.anthropic.com/engineering/demystif
 | [Pi](https://github.com/earendil-works/pi) | Agent toolkit 與 coding-agent CLI | 會呼叫模型和工具，把任務做完 |
 | [OpenCode](https://github.com/anomalyco/opencode) | 開源 coding agent | 在程式碼專案裡讀、改、測 |
 | [Orca](https://github.com/stablyai/orca) | 多 Agent 開發環境 | 讓多個 coding agent 在隔離 worktree 平行工作與比較 |
+| [Alook](https://github.com/alookai/alook) | 多人 AI 團隊聊天室 | 讓團隊與本機 Claude Code / Codex 在同頻道協作 |
 | [QM](https://github.com/yc-software/qm) | 團隊用的多 Agent harness | 管理多人、workspace、權限、排程與協作 |
 
 </div>
